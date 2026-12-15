@@ -213,10 +213,241 @@ function landmark(p: Plot, f: Frame): Part[] {
   }
 }
 
+
+/** A ridged (gable) roof: steps narrow across the short side only. */
+function gableRoof(f: Frame, from: number, col: string, height: number, steps = 4): Part[] {
+  const out: Part[] = [];
+  for (let k = 0; k < steps; k++) {
+    const s = 1.03 - (k + 0.3) / steps;
+    out.push({
+      ring: f.L >= f.W ? f.scaled(1.03, Math.max(0.05, s)) : f.scaled(Math.max(0.05, s), 1.03),
+      b: from + (height * k) / steps,
+      t: from + (height * (k + 1)) / steps,
+      col,
+      body: 0,
+    });
+  }
+  return out;
+}
+
+/** Thin slabs wrapped round the walls at every storey. */
+function floorBands(f: Frame, h: number, col: string, storey = 3): Part[] {
+  const out: Part[] = [];
+  for (let z = storey; z < h - 0.6; z += storey) out.push({ ring: f.scaled(1.025, 1.025), b: z - 0.25, t: z + 0.15, col, body: 0 });
+  return out;
+}
+
+type Archetype =
+  | "church" | "pub" | "supermarket" | "carpark" | "health" | "fire" | "school" | "bank"
+  | "fastfood" | "hotel" | "flats" | "library" | "depot" | "court" | "gym";
+
+const ARCHETYPES: [RegExp, Archetype][] = [
+  [/car park|parking/i, "carpark"],
+  [/games area|football area|tennis|courts$/i, "court"],
+  [/church|chapel|convent|parish hall/i, "church"],
+  [/fire station/i, "fire"],
+  [/hospital|surgery|hospice|ambulance|dental|wellness|care home/i, "health"],
+  [/library/i, "library"],
+  [/arms$|rising sun|merchant|spread eagle|brave nelson|carvery|^the house$|rumours|teriss bar/i, "pub"],
+  [/^sainsbury's$|marks & spencer|iceland|superstore|tesco|nisa|robert dyas|mini market/i, "supermarket"],
+  [/bank|halifax|hsbc|natwest|santander|building society/i, "bank"],
+  [/mcdonald|kfc|nando|greggs|papa john|fish and chips|kitchen express/i, "fastfood"],
+  [/premier inn|hotel/i, "hotel"],
+  [/puregym|anytime fitness|sports hall|sports block$/i, "gym"],
+  [/royal mail|telephone exchange/i, "depot"],
+  [/school|block|building$|hall$|cafeteria|justin welby/i, "school"],
+  [/court|house$|almshouses|lodge|the beeches|the spires|the square|sf way|ravenscourt/i, "flats"],
+];
+
+/** The model family for a named building, if its name gives it away. */
+export function archetypeFor(p: Pick<Plot, "n" | "k">): Archetype | undefined {
+  if (!p.n || p.k === "park" || p.k === "landmark") return undefined;
+  for (const [re, a] of ARCHETYPES) if (re.test(p.n)) return a;
+  return undefined;
+}
+
+function named(kind: Archetype, p: Plot, f: Frame): Part[] {
+  const h = Math.max(3.5, p.h);
+  const small = Math.min(f.L, f.W);
+  const ex = f.L / 2;
+  const ey = f.W / 2;
+  const body = (t: number, col: string): Part => ({ ring: p.g, b: 0, t, col, body: 1 });
+  const box = (du: number, dv: number, hu: number, hv: number, b: number, t: number, col: string, sides = 4): Part => ({
+    ring: f.box(du, dv, hu, hv, sides), b, t, col, body: 0,
+  });
+  switch (kind) {
+    case "church": {
+      const nave = Math.max(5, h);
+      const roofH = clamp(small * 0.45, 2.5, 7);
+      const tw = clamp(small * 0.22, 1.6, 3.5);
+      const tu = -ex + tw + 0.3;
+      return [
+        body(nave, pick([STONE, "#d8cdb6", "#c9a184"], p.id)),
+        ...gableRoof(f, nave, "#7a5a4a", roofH, 5),
+        box(tu, 0, tw, tw, 0, nave + roofH + 3, STONE_DARK),
+        box(tu, 0, tw + 0.3, tw + 0.3, nave + roofH + 3, nave + roofH + 3.5, STONE),
+        ...spire(f, tu, 0, tw * 0.9, nave + roofH + 3.5, nave + roofH + 3.5 + tw * 3.2, SLATE, 8),
+      ];
+    }
+    case "pub": {
+      const eaves = Math.max(4.5, h - 2.5);
+      return [
+        body(eaves, "#f4efe2"),
+        { ring: f.scaled(1.02, 1.02), b: 2.7, t: 3.1, col: "#2f2a22", body: 0 },
+        { ring: f.scaled(1.02, 1.02), b: eaves - 0.3, t: eaves, col: "#2f2a22", body: 0 },
+        ...hipRoof(f, eaves, "#8a4a36", clamp(small * 0.35, 1.5, 3.5)),
+        box(-ex * 0.55, 0, 0.5, 0.5, eaves, eaves + 4.6, "#a8472f"),
+        box(ex * 0.55, 0, 0.5, 0.5, eaves, eaves + 4.6, "#a8472f"),
+        // hanging sign on a post
+        box(0, -ey - 1.2, 0.12, 0.12, 0, 3.6, "#2f2a22"),
+        box(0, -ey - 1.2, 0.6, 0.1, 2.6, 3.6, "#dba646"),
+      ];
+    }
+    case "supermarket": {
+      const wallH = Math.max(6, h);
+      const sign = pick(["#e8762c", "#2f6b4f", "#c4302b", "#2f5fa8"], p.id, 5);
+      const parts: Part[] = [
+        body(wallH, "#e6e0d2"),
+        { ring: f.scaled(1.015, 1.015), b: 0, t: 3, col: "#4d5c66", body: 0 },
+        { ring: f.scaled(1.03, 1.03), b: wallH - 1.6, t: wallH - 0.4, col: sign, body: 0 },
+        ...gableRoof(f, wallH, "#aeb4b8", clamp(small * 0.12, 1, 3), 3),
+        box(0, -ey - 1, Math.min(4, ex * 0.4), 1.2, 3, 3.4, sign),
+      ];
+      if (small > 20) parts.push(box(ex * 0.5, ey * 0.4, 2.5, 1.5, wallH, wallH + 2.5, "#a39d90"));
+      return parts;
+    }
+    case "carpark": {
+      const top = Math.max(9, h);
+      const parts: Part[] = [body(top, "#55524d")];
+      for (let z = 0; z < top - 0.5; z += 3) parts.push({ ring: f.scaled(1.03, 1.03), b: z + 1.9, t: z + 3, col: "#cfcabd", body: 0 });
+      parts.push(box(-ex + 2, -ey + 2, 2, 2, 0, top + 3, "#8e8a80"));
+      parts.push(box(ex * 0.3, 0, 0.9, 1.8, top, top + 1.4, "#c4573f"));
+      parts.push(box(-ex * 0.2, ey * 0.4, 0.9, 1.8, top, top + 1.4, "#3f5f9a"));
+      return parts;
+    }
+    case "health": {
+      const cross = clamp(small * 0.12, 0.8, 2.2);
+      return [
+        body(h, "#f2f0ea"),
+        { ring: f.scaled(1.02, 1.02), b: 2.8, t: 3.4, col: "#3f8f7a", body: 0 },
+        ...floorBands(f, h, "#bfd3da", 3.4).slice(1),
+        flatRoof(f, h, "#9aa3a6"),
+        box(0, 0, cross * 3, cross, h + 0.5, h + 0.9, "#3f8f7a"),
+        box(0, 0, cross, cross * 3, h + 0.5, h + 0.9, "#3f8f7a"),
+      ];
+    }
+    case "fire": {
+      const bays = 4;
+      const parts: Part[] = [body(h, "#b5453a"), flatRoof(f, h, "#6b6f78")];
+      for (let i = 0; i < bays; i++) {
+        const du = (-ex * 0.7) + (i * ex * 1.4) / (bays - 1);
+        parts.push(box(du, -ey - 0.15, ex * 0.14, 0.2, 0, 4, "#f4efe2"));
+      }
+      parts.push(box(ex - 1.8, ey - 1.8, 1.6, 1.6, 0, h + 9, "#c9584c"));
+      parts.push(box(ex - 1.8, ey - 1.8, 1.9, 1.9, h + 9, h + 9.5, "#f4efe2"));
+      return parts;
+    }
+    case "school": {
+      const wall = pick(["#b5553f", "#c46a50", "#c9a184"], p.id);
+      return [
+        body(h, wall),
+        ...floorBands(f, h, "#efe6d2", 3.6),
+        flatRoof(f, h, SLATE),
+        // glazed clerestory along the ridge
+        { ring: f.L >= f.W ? f.scaled(0.8, 0.3) : f.scaled(0.3, 0.8), b: h + 0.5, t: h + 2, col: "#bfd3da", body: 0 },
+        { ring: f.L >= f.W ? f.scaled(0.84, 0.36) : f.scaled(0.36, 0.84), b: h + 2, t: h + 2.4, col: SLATE, body: 0 },
+        box(-ex * 0.7, 0, 0.6, 0.6, h, h + 3.5, wall),
+      ];
+    }
+    case "bank": {
+      const parts: Part[] = [
+        body(h, "#ddd3bd"),
+        { ring: f.scaled(1.03, 1.03), b: h - 1, t: h - 0.4, col: "#f3ecda", body: 0 },
+        ...gableRoof(f, h, "#bdb39c", clamp(small * 0.15, 1, 2.2), 3),
+      ];
+      const n = clamp(Math.round(f.L / 3), 2, 6);
+      for (let i = 0; i < n; i++) {
+        const du = n === 1 ? 0 : -ex * 0.8 + (i * ex * 1.6) / (n - 1);
+        parts.push(box(du, -ey - 0.5, 0.3, 0.3, 0, h - 1, "#f3ecda", 8));
+      }
+      parts.push(box(0, -ey - 0.5, ex * 0.9, 0.6, 0, 0.4, "#bdb39c"));
+      return parts;
+    }
+    case "fastfood": {
+      const sign = pick(["#d62f2f", "#e8a21c", "#1f5f9a", "#b0302a"], p.id, 2);
+      return [
+        body(h, "#efe6d2"),
+        { ring: f.scaled(1.03, 1.03), b: 2.8, t: 3.8, col: sign, body: 0 },
+        flatRoof(f, h, "#7d7468"),
+        box(ex * 0.3, 0, 0.8, 0.8, h + 0.5, h + 1.6, "#a39d90"),
+        // totem sign by the door
+        box(-ex - 1, -ey - 1, 0.15, 0.15, 0, h + 3, "#55524d"),
+        box(-ex - 1, -ey - 1, 0.9, 0.15, h + 1.4, h + 3, sign),
+      ];
+    }
+    case "hotel": {
+      const top = Math.max(10, h);
+      return [
+        body(top, "#d9cdb4"),
+        ...floorBands(f, top, "#6a4c7d", 3),
+        flatRoof(f, top, "#7d7468"),
+        { ring: f.scaled(0.6, 0.6), b: top + 0.5, t: top + 3, col: "#c9bfa6", body: 0 },
+        { ring: f.scaled(0.66, 0.66), b: top + 3, t: top + 3.4, col: "#6a4c7d", body: 0 },
+        box(0, -ey - 1, Math.min(3, ex * 0.4), 1, 3, 3.4, "#6a4c7d"),
+      ];
+    }
+    case "flats": {
+      const top = Math.max(6, h);
+      const wall = pick(["#d9b08c", "#c98f6b", "#efe6d2", "#b9805f"], p.id);
+      const parts: Part[] = [body(top, wall), ...floorBands(f, top, "#f3ecda", 2.9)];
+      if (small < 14) parts.push(...gableRoof(f, top, pick(HOME_ROOFS, p.id, 7), clamp(small * 0.3, 1.5, 3.5)));
+      else parts.push(flatRoof(f, top, "#7d7468"), { ring: f.scaled(0.5, 0.5), b: top + 0.5, t: top + 2.8, col: wall, body: 0 });
+      // stair core standing proud of the roof
+      parts.push(box(0, ey * 0.6, 1.4, 1.4, 0, top + 1.5, "#bfd3da"));
+      return parts;
+    }
+    case "library":
+      return [
+        body(h, "#bfd3da"),
+        ...floorBands(f, h, "#5f7c8c", 3.2),
+        { ring: f.scaled(1.06, 1.06), b: h, t: h + 0.5, col: "#5f7c8c", body: 0 },
+        { ring: f.scaled(0.4, 0.4), b: h + 0.5, t: h + 2.2, col: "#e8f0f2", body: 0 },
+      ];
+    case "depot":
+      return [
+        body(h, "#c9584c"),
+        { ring: f.scaled(1.02, 1.02), b: 0, t: 1.2, col: "#6b6f78", body: 0 },
+        ...gableRoof(f, h, "#9aa3a6", clamp(small * 0.1, 0.8, 2), 2),
+        ...spire(f, ex * 0.6, ey * 0.5, 0.5, h, h + 12, "#d6d3cc"),
+      ];
+    case "gym":
+      return [
+        body(h, "#55606b"),
+        { ring: f.scaled(1.02, 1.02), b: 0.4, t: 3.2, col: "#bfd3da", body: 0 },
+        { ring: f.scaled(1.03, 1.03), b: h - 1.2, t: h - 0.3, col: pick(["#e8a21c", "#7a4a8c", "#2aa7a0"], p.id), body: 0 },
+        ...gableRoof(f, h, "#8e959b", clamp(small * 0.12, 1, 2.5), 4),
+      ];
+    case "court": {
+      // open-air pitch: coloured surface behind a wire fence
+      const post = (du: number, dv: number) => box(du, dv, 0.15, 0.15, 0, 4, "#8e959b");
+      return [
+        body(0.15, "#4f8f6a"),
+        { ring: f.inset(1), b: 0.15, t: 0.25, col: "#6fae84", body: 0 },
+        post(-ex, -ey), post(ex, -ey), post(-ex, ey), post(ex, ey),
+        box(0, -ey, ex, 0.06, 2.6, 2.8, "#8e959b"),
+        box(0, ey, ex, 0.06, 2.6, 2.8, "#8e959b"),
+        box(0, 0, 0.08, ey * 0.9, 0.25, 1.1, "#f4efe2"),
+      ];
+    }
+  }
+}
+
 /** All extruded parts for one plot. The first part is always the footprint. */
 export function buildModel(p: Plot): Part[] {
   const f = frame(p.g);
   if (p.k === "landmark") return landmark(p, f);
+  const arch = archetypeFor(p);
+  if (arch) return named(arch, p, f);
   const h = Math.max(3, p.h);
   const small = Math.min(f.L, f.W);
   const body = (t: number, col: string): Part => ({ ring: p.g, b: 0, t, col, body: 1 });
@@ -233,11 +464,28 @@ export function buildModel(p: Plot): Part[] {
     if (p.a > 600 || small > 16) return [body(h, wall), flatRoof(f, h, "#7d7468"), plant(h + 0.5)];
     const roofH = clamp(small * 0.4, 1.2, 4.5);
     const eaves = Math.max(2.4, h - roofH);
-    return [
-      body(eaves, wall),
-      ...hipRoof(f, eaves, pick(HOME_ROOFS, p.id, 7), roofH),
-      { ring: f.box(f.L * 0.22, 0, 0.45, 0.45), b: eaves, t: eaves + roofH + 1, col: "#8c5a48", body: 0 },
-    ];
+    const roofCol = pick(HOME_ROOFS, p.id, 7);
+    const chimney = (du: number): Part => ({ ring: f.box(du, 0, 0.45, 0.45), b: eaves, t: eaves + roofH + 1, col: "#8c5a48", body: 0 });
+    const style = pick([0, 1, 2, 3], p.id, 11);
+    if (style === 1) return [body(eaves, wall), ...gableRoof(f, eaves, roofCol, roofH), chimney(-f.L * 0.3)];
+    if (style === 2) {
+      // gabled house with a front porch and a bay
+      return [
+        body(eaves, wall),
+        ...gableRoof(f, eaves, roofCol, roofH),
+        { ring: f.box(-f.L * 0.2, -f.W / 2 - 0.5, 0.9, 0.6), b: 0, t: 2.4, col: "#f4efe2", body: 0 },
+        { ring: f.box(-f.L * 0.2, -f.W / 2 - 0.5, 1.1, 0.8), b: 2.4, t: 2.7, col: roofCol, body: 0 },
+        chimney(f.L * 0.3),
+      ];
+    }
+    if (style === 3 && f.L > f.W * 1.6) {
+      // terrace: one long ridge with a chimney for every house
+      const n = clamp(Math.round(f.L / 6), 2, 8);
+      const parts: Part[] = [body(eaves, wall), ...gableRoof(f, eaves, roofCol, roofH)];
+      for (let i = 0; i < n; i++) parts.push(chimney(-f.L / 2 + ((i + 0.5) * f.L) / n));
+      return parts;
+    }
+    return [body(eaves, wall), ...hipRoof(f, eaves, roofCol, roofH), chimney(f.L * 0.22)];
   }
   if (p.k === "shop") {
     // shopfront: glass-dark ground floor band, coloured fascia sign, flat roof
