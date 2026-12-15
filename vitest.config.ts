@@ -10,6 +10,8 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
+  // node_modules can sit outside the project root; let test imports reach them.
+  server: { fs: { strict: false } },
   resolve: {
     alias: { "@": path.resolve(__dirname, "./src") },
   },

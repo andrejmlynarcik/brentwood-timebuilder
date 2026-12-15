@@ -3,6 +3,7 @@ import type { Map as MlMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import type { CityData } from "@/game/data";
+import { buildModel } from "./models";
 
 // Canvas colours: WebGL paint cannot read CSS variables, so the map palette lives here.
 const C = {
@@ -18,13 +19,7 @@ const C = {
   path: "#b3a482",
   rail: "#4a4640",
   ink: "#3a342a",
-  home: "#c4573f",
-  shop: "#dba646",
-  civic: "#5f7c8c",
-  small: "#9b907d",
-  generic: "#b8704f",
   landmarkEmpty: "#f3da86",
-  landmark: "#f7f1e3",
 };
 
 export interface CityMapHandle {
@@ -60,12 +55,18 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
       if (cancelled || !el.current) return;
       ml.setWorkerUrl(workerUrl);
       const poly = (g: [number, number][]) => ({ type: "Polygon" as const, coordinates: [g] });
-      const plotFeatures = data.plots.map((p) => ({
-        type: "Feature" as const,
-        id: p.id,
-        properties: { k: p.k, h: p.h, w: p.w ?? 0 },
-        geometry: poly(p.g),
-      }));
+      // Each plot is one feature per model part; parts share the plot id, so one
+      // feature-state write raises the whole model.
+      const plotFeatures = data.plots.flatMap((p): unknown[] =>
+        p.k === "park"
+          ? [{ type: "Feature" as const, id: p.id, properties: { k: p.k, w: p.w ?? 0, body: 1 }, geometry: poly(p.g) }]
+          : buildModel(p).map((m) => ({
+              type: "Feature" as const,
+              id: p.id,
+              properties: { k: p.k, b: m.b, t: m.t, col: m.col, body: m.body },
+              geometry: poly(m.ring),
+            })),
+      );
       const fc = (features: unknown[]) => ({ type: "FeatureCollection", features }) as never;
 
       map = new ml.Map({
@@ -169,25 +170,12 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
               source: "plots",
               filter: ["!=", ["get", "k"], "park"],
               paint: {
-                "fill-extrusion-height": ["case", isBuilt, ["get", "h"], 0],
+                "fill-extrusion-height": ["case", isBuilt, ["get", "t"], 0],
+                "fill-extrusion-base": ["case", isBuilt, ["get", "b"], 0],
                 "fill-extrusion-color": [
                   "case",
                   isBuilt,
-                  [
-                    "match",
-                    ["get", "k"],
-                    "home",
-                    C.home,
-                    "shop",
-                    C.shop,
-                    "civic",
-                    C.civic,
-                    "small",
-                    C.small,
-                    "landmark",
-                    C.landmark,
-                    C.generic,
-                  ],
+                  ["get", "col"],
                   ["case", ["==", ["get", "k"], "landmark"], C.landmarkEmpty, C.plot],
                 ],
                 "fill-extrusion-vertical-gradient": true,
@@ -197,7 +185,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
               id: "plot-lines",
               type: "line",
               source: "plots",
-              filter: ["!=", ["get", "k"], "park"],
+              filter: ["all", ["!=", ["get", "k"], "park"], ["==", ["get", "body"], 1]],
               minzoom: 14.5,
               paint: {
                 "line-color": ["case", ["==", ["get", "k"], "landmark"], C.ink, C.plotLine],

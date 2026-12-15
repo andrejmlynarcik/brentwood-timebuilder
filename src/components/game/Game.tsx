@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BookOpen, CircleHelp, Coins, Hammer, Home, ListChecks, MapPin, TrendingUp, Users, X } from "lucide-react";
+import { BookOpen, Building2, CircleHelp, Coins, Hammer, Home, Landmark as LandmarkIcon, ListChecks, MapPin, Store, TreePine, TrendingUp, Users, Warehouse, X } from "lucide-react";
 import CityMap, { type CityMapHandle } from "./CityMap";
 import { loadCity, type CityData } from "@/game/data";
 import { LANDMARKS, TOWN_FACTS, landmarkById } from "@/game/landmarks";
@@ -18,6 +18,7 @@ import {
   type Plot,
 } from "@/game/rules";
 import { useGame } from "@/game/useGame";
+import { PHOTOS, plotBrandDomain, plotPhoto, type Photo } from "@/game/media";
 
 const money = (n: number) => `£${Math.floor(n).toLocaleString("en-GB")}`;
 const LIST_LIMIT = 40;
@@ -29,6 +30,7 @@ interface Story {
   era: string;
   fact: string;
   fresh: boolean;
+  photo?: Photo;
 }
 
 export default function Game() {
@@ -79,7 +81,7 @@ function Play({ data }: { data: CityData }) {
     if (!p) return;
     if (p.k === "landmark") {
       const lm = landmarkById(p.lm);
-      if (game.built.has(id) && lm) setStory({ title: lm.name, era: lm.era, fact: lm.fact, fresh: false });
+      if (game.built.has(id) && lm) setStory({ title: lm.name, era: lm.era, fact: lm.fact, fresh: false, ...photoOf(lm.id) });
       else {
         setStory(null);
         setSelected(id);
@@ -112,7 +114,7 @@ function Play({ data }: { data: CityData }) {
     const r = game.build(selected);
     if (!r.ok) return;
     setSelected(null);
-    setStory({ title: selectedLm.name, era: selectedLm.era, fact: selectedLm.fact, fresh: true });
+    setStory({ title: selectedLm.name, era: selectedLm.era, fact: selectedLm.fact, fresh: true, ...photoOf(selectedLm.id) });
   };
 
   const canBuild = listOpen ? affordablePlots(data.plots, game.built, game.money) : [];
@@ -203,6 +205,7 @@ function Play({ data }: { data: CityData }) {
         <Sheet onClose={() => setSelected(null)}>
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Landmark · {selectedLm.era}</p>
           <h2 className="mt-1 font-display text-2xl font-semibold">{selectedLm.name}</h2>
+          <PhotoFigure photo={PHOTOS[selectedLm.id]} alt={selectedLm.name} />
           <p className="mt-2 text-sm text-muted-foreground">Build it to unlock its story for your history book.</p>
           {game.money < selectedLm.cost && (
             <p className="mt-2 text-sm">
@@ -230,6 +233,7 @@ function Play({ data }: { data: CityData }) {
             {story.fresh ? "Story unlocked" : "From your history book"} · {story.era}
           </p>
           <h2 className="mt-1 font-display text-2xl font-semibold">{story.title}</h2>
+          <PhotoFigure photo={story.photo} alt={story.title} />
           <p className="mt-3 leading-relaxed">{story.fact}</p>
           <button onClick={() => setStory(null)} className="game-btn mt-4 w-full bg-accent text-accent-foreground">
             Keep building
@@ -280,7 +284,8 @@ function Play({ data }: { data: CityData }) {
                     key={p.id}
                     className="flex items-center justify-between gap-3 rounded-lg border-2 border-foreground bg-card p-3"
                   >
-                    <div className="min-w-0">
+                    <PlotThumb plot={p} />
+                    <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{plotName(p)}</p>
                       <p className="text-xs text-muted-foreground">
                         {KIND_LABEL[p.k]} · costs {money(plotCost(p))} · earns £{(plotIncome(p) * 60).toFixed(1)}/min
@@ -303,6 +308,9 @@ function Play({ data }: { data: CityData }) {
                 ))}
               </ul>
             )}
+            <p className="mt-4 text-xs text-muted-foreground">
+              Photos from Wikimedia Commons, credited where shown. Logos provided by Logo.dev and belong to their brands.
+            </p>
             {listed.length > LIST_LIMIT && (
               <p className="mt-3 text-xs text-muted-foreground">
                 Showing the top {LIST_LIMIT} of {listed.length} plots you can afford.
@@ -482,6 +490,71 @@ function Stat({ icon, label, value }: { icon: React.ReactNode; label: string; va
       <dt className="sr-only">{label}</dt>
       <dd className="truncate">{value}</dd>
     </div>
+  );
+}
+
+const photoOf = (id: string): { photo?: Photo } => {
+  const photo = PHOTOS[id];
+  return photo ? { photo } : {};
+};
+
+const LOGO_KEY = import.meta.env["VITE_LOVABLE_CONNECTOR_LOGO_DEV_API_KEY"] as string | undefined;
+
+const KIND_ICON: Record<Kind, typeof Home> = {
+  home: Home,
+  shop: Store,
+  civic: Building2,
+  small: Warehouse,
+  generic: Building2,
+  park: TreePine,
+  landmark: LandmarkIcon,
+};
+
+/** Real photo of the building, else its brand logo, else an icon for its type. */
+function PlotThumb({ plot }: { plot: Plot }) {
+  const [failed, setFailed] = useState(false);
+  const photo = plotPhoto(plot);
+  const domain = plotBrandDomain(plot);
+  const box = "grid size-12 shrink-0 place-items-center overflow-hidden rounded-md border-2 border-foreground bg-background";
+  if (photo && !failed)
+    return (
+      <a href={photo.page} target="_blank" rel="noreferrer" title={`Photo: ${photo.credit}`} className={box}>
+        <img src={photo.url} alt="" loading="lazy" onError={() => setFailed(true)} className="size-full object-cover" />
+      </a>
+    );
+  if (domain && LOGO_KEY && !failed)
+    return (
+      <span className={box}>
+        <img
+          src={`https://img.logo.dev/${domain}?token=${LOGO_KEY}&size=96&format=png&retina=true&fallback=404`}
+          alt={`${plot.n ?? domain} logo`}
+          loading="lazy"
+          onError={() => setFailed(true)}
+          className="size-full object-contain"
+        />
+      </span>
+    );
+  const Icon = KIND_ICON[plot.k];
+  return (
+    <span className={box}>
+      <Icon className="size-5 text-muted-foreground" />
+    </span>
+  );
+}
+
+function PhotoFigure({ photo, alt }: { photo: Photo | undefined; alt: string }) {
+  if (!photo) return null;
+  return (
+    <figure className="mt-3">
+      <img src={photo.url} alt={alt} loading="lazy" className="h-36 w-full rounded-lg border-2 border-foreground object-cover" />
+      <figcaption className="mt-1 text-[11px] text-muted-foreground">
+        Photo:{" "}
+        <a href={photo.page} target="_blank" rel="noreferrer" className="underline">
+          {photo.credit}
+        </a>
+        , via Wikimedia Commons
+      </figcaption>
+    </figure>
   );
 }
 
