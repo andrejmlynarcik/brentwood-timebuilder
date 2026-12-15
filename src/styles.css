@@ -206,7 +206,13 @@
 }
 
 /* Landmark pins are created by the map, outside React. */
+.landmark-marker {
+  /* Room for the rotated pin's tip, so the tip touches the landmark's spot. */
+  padding-bottom: 0.4rem;
+}
 .landmark-pin {
+  display: block;
+  padding: 0;
   width: 1.9rem;
   height: 1.9rem;
   border-radius: 999px 999px 999px 0;
@@ -223,7 +229,7 @@
   display: block;
   rotate: 45deg;
 }
-.landmark-pin[data-built="true"] {
+.landmark-marker[data-built="true"] .landmark-pin {
   background: var(--primary);
   color: var(--primary-foreground);
 }

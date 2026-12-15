@@ -267,11 +267,16 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
         const star = document.createElement("span");
         star.textContent = "★";
         pin.append(star);
+        // MapLibre positions the marker by writing a transform on its element, so the
+        // rotated pin must sit inside a plain wrapper or the two transforms fight.
+        const holder = document.createElement("div");
+        holder.className = "landmark-marker";
+        holder.append(pin);
         pin.addEventListener("click", (ev) => {
           ev.stopPropagation();
           tapRef.current(p.id);
         });
-        markers.current.set(p.id, new ml.Marker({ element: pin, anchor: "bottom" }).setLngLat(p.c).addTo(map));
+        markers.current.set(p.id, new ml.Marker({ element: holder, anchor: "bottom" }).setLngLat(p.c).addTo(map));
       }
 
       map.once("idle", () => !cancelled && setReady(true));

@@ -72,7 +72,12 @@ function Play({ data }: { data: CityData }) {
       return;
     }
     const r = game.build(id);
-    if (!r.ok) return say(`You need ${money(r.need)} more for this plot`);
+    if (!r.ok)
+      return say(
+        game.income > 0
+          ? `You need ${money(r.need)} more. Your buildings are earning ${money(game.income * 60)}/min`
+          : `You need ${money(r.need)} more. Build a cheaper plot first to start earning rent`,
+      );
     say(`${r.ids.length > 1 ? `${r.ids.length} plots built` : `${p.n ?? KIND_LABEL[p.k]} built`} · −${money(r.spent)}`);
     if (r.newTownFact !== null) {
       setSelected(null);
@@ -123,7 +128,7 @@ function Play({ data }: { data: CityData }) {
 
       {game.builtCount === 0 && !selectedPlot && !story && (
         <p className="panel absolute inset-x-6 top-28 z-10 mx-auto max-w-sm rounded-lg border-2 border-foreground bg-accent px-3 py-2 text-center text-sm font-medium text-accent-foreground">
-          Tap a dashed plot to build on it. Stars mark landmarks with a story to unlock.
+          Tap a dashed plot to build on it. Every building you finish pays you rent each second, so start with small homes and shops, then save up for the starred landmarks.
         </p>
       )}
 
@@ -162,6 +167,13 @@ function Play({ data }: { data: CityData }) {
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">Landmark · {selectedLm.era}</p>
           <h2 className="mt-1 font-display text-2xl font-semibold">{selectedLm.name}</h2>
           <p className="mt-2 text-sm text-muted-foreground">Build it to unlock its story for your history book.</p>
+          {game.money < selectedLm.cost && (
+            <p className="mt-2 text-sm">
+              {game.income > 0
+                ? `Your buildings earn ${money(game.income * 60)} a minute. Build more homes and shops to get there faster.`
+                : "Money comes from rent: build some homes and shops first and they will pay you every second."}
+            </p>
+          )}
           <button
             onClick={buildLandmark}
             disabled={game.money < selectedLm.cost}
