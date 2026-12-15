@@ -3,7 +3,7 @@ import type { Map as MlMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import type { CityData } from "@/game/data";
-import { GLB_MODELS } from "@/game/glbModels";
+import { glbModelFor } from "@/game/glbModels";
 import { buildModel } from "./models";
 import type { GlbLayer } from "./glbLayer";
 
@@ -86,7 +86,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
         // Plots with a hand-made GLB keep only a low plinth in the extrusion layer, so they
         // stay tappable while three.js draws the model itself.
         const glbModels = data.plots.flatMap((p) => {
-          const model = p.lm ? GLB_MODELS[p.lm] : undefined;
+          const model = glbModelFor(p);
           return model ? [{ plotId: p.id, model }] : [];
         });
         const glbPlots = new Set(glbModels.map((m) => m.plotId));
@@ -135,7 +135,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
             compact: true,
             customAttribution: [
               "© OpenStreetMap contributors",
-              ...glbModels.map((m) => m.model.credit),
+              ...glbModels.flatMap((m) => (m.model.credit ? [m.model.credit] : [])),
             ],
           },
           style: {
