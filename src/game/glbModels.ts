@@ -5,10 +5,10 @@ export interface GlbModel {
   url: string; // served from public/
   at: [number, number]; // lng, lat of the model origin (footprint centre, ground level)
   rotation: number; // degrees clockwise from north; 0 when the file already faces north
-  credit: string; // reference photos the model was made from, shown in the map attribution
+  credit?: string; // reference photos the model was made from, shown in the map attribution
 }
 
-// Keyed by landmark id.
+// Keyed by landmark id, or by plot name for other named buildings.
 export const GLB_MODELS: Record<string, GlbModel> = {
   cathedral: {
     url: "/models/cathedral.glb",
@@ -20,4 +20,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Cathedral model based on <a href="https://www.mapillary.com/app/?pKey=767575897234820" target="_blank" rel="noreferrer">Mapillary photos by essexboy</a>, CC BY-SA 4.0',
   },
+  // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
+  // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
+  "McDonald's": {
+    url: "/models/mcdonalds.glb",
+    at: [0.29999605, 51.6201073],
+    rotation: 0,
+  },
 };
+
+/** The hand-made model for a plot, if it has one. */
+export function glbModelFor(p: { lm?: string; n?: string }): GlbModel | undefined {
+  return (p.lm && GLB_MODELS[p.lm]) || (p.n && GLB_MODELS[p.n]) || undefined;
+}
