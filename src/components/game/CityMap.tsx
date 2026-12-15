@@ -33,7 +33,28 @@ interface Props {
 }
 
 const isBuilt = ["boolean", ["feature-state", "built"], false];
-const roadWidth = (m: number) => ["interpolate", ["exponential", 2], ["zoom"], 13, m * 0.12, 19, m * 7.5];
+const roadWidth = (m: number) => [
+  "interpolate",
+  ["exponential", 2],
+  ["zoom"],
+  13,
+  m * 0.12,
+  19,
+  m * 7.5,
+];
+
+// The map library is a separate download; on a flaky connection it can fail once,
+// so try a few times before giving up.
+async function loadMapLibrary() {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await import("maplibre-gl");
+    } catch (err) {
+      if (attempt >= 2) throw err;
+      await new Promise((r) => setTimeout(r, 800 * (attempt + 1)));
+    }
+  }
+}
 
 const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built, onTap }, ref) {
   const el = useRef<HTMLDivElement>(null);
@@ -43,6 +64,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
   const tapRef = useRef(onTap);
   tapRef.current = onTap;
   const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   useImperativeHandle(ref, () => ({
     focus: (c) => mapRef.current?.flyTo({ center: c, zoom: 17.6, speed: 1.4 }),
@@ -51,224 +73,259 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
   useEffect(() => {
     let cancelled = false;
     let map: MlMap | null = null;
-    void import("maplibre-gl").then((ml) => {
-      if (cancelled || !el.current) return;
-      ml.setWorkerUrl(workerUrl);
-      const poly = (g: [number, number][]) => ({ type: "Polygon" as const, coordinates: [g] });
-      // Each plot is one feature per model part; parts share the plot id, so one
-      // feature-state write raises the whole model.
-      const plotFeatures = data.plots.flatMap((p): unknown[] =>
-        p.k === "park"
-          ? [{ type: "Feature" as const, id: p.id, properties: { k: p.k, w: p.w ?? 0, body: 1 }, geometry: poly(p.g) }]
-          : buildModel(p).map((m) => ({
-              type: "Feature" as const,
-              id: p.id,
-              properties: { k: p.k, b: m.b, t: m.t, col: m.col, body: m.body },
-              geometry: poly(m.ring),
-            })),
-      );
-      const fc = (features: unknown[]) => ({ type: "FeatureCollection", features }) as never;
+    void loadMapLibrary().then(
+      (ml) => {
+        if (cancelled || !el.current) return;
+        ml.setWorkerUrl(workerUrl);
+        const poly = (g: [number, number][]) => ({ type: "Polygon" as const, coordinates: [g] });
+        // Each plot is one feature per model part; parts share the plot id, so one
+        // feature-state write raises the whole model.
+        const plotFeatures = data.plots.flatMap((p): unknown[] =>
+          p.k === "park"
+            ? [
+                {
+                  type: "Feature" as const,
+                  id: p.id,
+                  properties: { k: p.k, w: p.w ?? 0, body: 1 },
+                  geometry: poly(p.g),
+                },
+              ]
+            : buildModel(p).map((m) => ({
+                type: "Feature" as const,
+                id: p.id,
+                properties: { k: p.k, b: m.b, t: m.t, col: m.col, body: m.body },
+                geometry: poly(m.ring),
+              })),
+        );
+        const fc = (features: unknown[]) => ({ type: "FeatureCollection", features }) as never;
 
-      map = new ml.Map({
-        container: el.current,
-        center: [0.3032, 51.6201],
-        zoom: 16.4,
-        pitch: 52,
-        bearing: -18,
-        minZoom: 13.6,
-        maxZoom: 19.5,
-        maxPitch: 65,
-        maxBounds: [
-          [0.279, 51.603],
-          [0.329, 51.634],
-        ],
-        attributionControl: { compact: true, customAttribution: "© OpenStreetMap contributors" },
-        style: {
-          version: 8,
-          glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
-          sources: {
-            plots: { type: "geojson", data: fc(plotFeatures) },
-            water: {
-              type: "geojson",
-              data: fc(data.water.map((g) => ({ type: "Feature", properties: {}, geometry: poly(g) }))),
+        map = new ml.Map({
+          container: el.current,
+          center: [0.3032, 51.6201],
+          zoom: 16.4,
+          pitch: 52,
+          bearing: -18,
+          minZoom: 13.6,
+          maxZoom: 19.5,
+          maxPitch: 65,
+          maxBounds: [
+            [0.279, 51.603],
+            [0.329, 51.634],
+          ],
+          attributionControl: { compact: true, customAttribution: "© OpenStreetMap contributors" },
+          style: {
+            version: 8,
+            glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+            sources: {
+              plots: { type: "geojson", data: fc(plotFeatures) },
+              water: {
+                type: "geojson",
+                data: fc(
+                  data.water.map((g) => ({ type: "Feature", properties: {}, geometry: poly(g) })),
+                ),
+              },
+              roads: {
+                type: "geojson",
+                data: fc(
+                  data.roads.map((r) => ({
+                    type: "Feature",
+                    properties: { c: r.cls, n: r.name ?? "" },
+                    geometry: { type: "LineString", coordinates: r.line },
+                  })),
+                ),
+              },
+              rail: {
+                type: "geojson",
+                data: fc(
+                  data.rail.map((g) => ({
+                    type: "Feature",
+                    properties: {},
+                    geometry: { type: "LineString", coordinates: g },
+                  })),
+                ),
+              },
             },
-            roads: {
-              type: "geojson",
-              data: fc(
-                data.roads.map((r) => ({
-                  type: "Feature",
-                  properties: { c: r.cls, n: r.name ?? "" },
-                  geometry: { type: "LineString", coordinates: r.line },
-                })),
-              ),
-            },
-            rail: {
-              type: "geojson",
-              data: fc(
-                data.rail.map((g) => ({
-                  type: "Feature",
-                  properties: {},
-                  geometry: { type: "LineString", coordinates: g },
-                })),
-              ),
-            },
+            layers: [
+              { id: "bg", type: "background", paint: { "background-color": C.paper } },
+              {
+                id: "parks",
+                type: "fill",
+                source: "plots",
+                filter: ["==", ["get", "k"], "park"],
+                paint: {
+                  "fill-color": [
+                    "case",
+                    isBuilt,
+                    ["case", ["==", ["get", "w"], 1], C.wood, C.park],
+                    C.parkEmpty,
+                  ],
+                  "fill-outline-color": C.plotLine,
+                },
+              },
+              { id: "water", type: "fill", source: "water", paint: { "fill-color": C.water } },
+              {
+                id: "paths",
+                type: "line",
+                source: "roads",
+                filter: ["==", ["get", "c"], 3],
+                minzoom: 15,
+                paint: { "line-color": C.path, "line-width": 1.2, "line-dasharray": [2, 2] },
+              },
+              ...[2, 1, 0].flatMap((cls) => {
+                const m = [10, 7, 4][cls] ?? 4;
+                const filter = ["==", ["get", "c"], cls];
+                const layout = { "line-cap": "round", "line-join": "round" };
+                return [
+                  {
+                    id: `road-edge-${cls}`,
+                    type: "line",
+                    source: "roads",
+                    filter,
+                    layout,
+                    paint: {
+                      "line-color": C.roadEdge,
+                      "line-width": roadWidth(m),
+                      "line-gap-width": 0,
+                    },
+                  },
+                  {
+                    id: `road-${cls}`,
+                    type: "line",
+                    source: "roads",
+                    filter,
+                    layout,
+                    paint: { "line-color": C.road, "line-width": roadWidth(m * 0.78) },
+                  },
+                ];
+              }),
+              {
+                id: "rail",
+                type: "line",
+                source: "rail",
+                paint: { "line-color": C.rail, "line-width": roadWidth(3) },
+              },
+              {
+                id: "rail-ties",
+                type: "line",
+                source: "rail",
+                paint: {
+                  "line-color": C.paper,
+                  "line-width": roadWidth(1.6),
+                  "line-dasharray": [3, 3],
+                },
+              },
+              {
+                id: "buildings",
+                type: "fill-extrusion",
+                source: "plots",
+                filter: ["!=", ["get", "k"], "park"],
+                paint: {
+                  "fill-extrusion-height": ["case", isBuilt, ["get", "t"], 0],
+                  "fill-extrusion-base": ["case", isBuilt, ["get", "b"], 0],
+                  "fill-extrusion-color": [
+                    "case",
+                    isBuilt,
+                    ["get", "col"],
+                    ["case", ["==", ["get", "k"], "landmark"], C.landmarkEmpty, C.plot],
+                  ],
+                  "fill-extrusion-vertical-gradient": true,
+                },
+              },
+              {
+                id: "plot-lines",
+                type: "line",
+                source: "plots",
+                filter: ["all", ["!=", ["get", "k"], "park"], ["==", ["get", "body"], 1]],
+                minzoom: 14.5,
+                paint: {
+                  "line-color": ["case", ["==", ["get", "k"], "landmark"], C.ink, C.plotLine],
+                  "line-width": 1,
+                  "line-dasharray": [2, 1.5],
+                  "line-opacity": ["case", isBuilt, 0, 1],
+                },
+              },
+              {
+                id: "road-names",
+                type: "symbol",
+                source: "roads",
+                filter: ["!=", ["get", "n"], ""],
+                minzoom: 15,
+                layout: {
+                  "symbol-placement": "line",
+                  "text-field": ["get", "n"],
+                  "text-font": ["Noto Sans Regular"],
+                  "text-size": 11,
+                  "text-letter-spacing": 0.08,
+                },
+                paint: { "text-color": C.ink, "text-halo-color": C.road, "text-halo-width": 1.5 },
+              },
+            ] as never,
           },
-          layers: [
-            { id: "bg", type: "background", paint: { "background-color": C.paper } },
-            {
-              id: "parks",
-              type: "fill",
-              source: "plots",
-              filter: ["==", ["get", "k"], "park"],
-              paint: {
-                "fill-color": ["case", isBuilt, ["case", ["==", ["get", "w"], 1], C.wood, C.park], C.parkEmpty],
-                "fill-outline-color": C.plotLine,
-              },
-            },
-            { id: "water", type: "fill", source: "water", paint: { "fill-color": C.water } },
-            {
-              id: "paths",
-              type: "line",
-              source: "roads",
-              filter: ["==", ["get", "c"], 3],
-              minzoom: 15,
-              paint: { "line-color": C.path, "line-width": 1.2, "line-dasharray": [2, 2] },
-            },
-            ...[2, 1, 0].flatMap((cls) => {
-              const m = [10, 7, 4][cls] ?? 4;
-              const filter = ["==", ["get", "c"], cls];
-              const layout = { "line-cap": "round", "line-join": "round" };
-              return [
-                {
-                  id: `road-edge-${cls}`,
-                  type: "line",
-                  source: "roads",
-                  filter,
-                  layout,
-                  paint: { "line-color": C.roadEdge, "line-width": roadWidth(m), "line-gap-width": 0 },
-                },
-                {
-                  id: `road-${cls}`,
-                  type: "line",
-                  source: "roads",
-                  filter,
-                  layout,
-                  paint: { "line-color": C.road, "line-width": roadWidth(m * 0.78) },
-                },
-              ];
-            }),
-            { id: "rail", type: "line", source: "rail", paint: { "line-color": C.rail, "line-width": roadWidth(3) } },
-            {
-              id: "rail-ties",
-              type: "line",
-              source: "rail",
-              paint: { "line-color": C.paper, "line-width": roadWidth(1.6), "line-dasharray": [3, 3] },
-            },
-            {
-              id: "buildings",
-              type: "fill-extrusion",
-              source: "plots",
-              filter: ["!=", ["get", "k"], "park"],
-              paint: {
-                "fill-extrusion-height": ["case", isBuilt, ["get", "t"], 0],
-                "fill-extrusion-base": ["case", isBuilt, ["get", "b"], 0],
-                "fill-extrusion-color": [
-                  "case",
-                  isBuilt,
-                  ["get", "col"],
-                  ["case", ["==", ["get", "k"], "landmark"], C.landmarkEmpty, C.plot],
-                ],
-                "fill-extrusion-vertical-gradient": true,
-              },
-            },
-            {
-              id: "plot-lines",
-              type: "line",
-              source: "plots",
-              filter: ["all", ["!=", ["get", "k"], "park"], ["==", ["get", "body"], 1]],
-              minzoom: 14.5,
-              paint: {
-                "line-color": ["case", ["==", ["get", "k"], "landmark"], C.ink, C.plotLine],
-                "line-width": 1,
-                "line-dasharray": [2, 1.5],
-                "line-opacity": ["case", isBuilt, 0, 1],
-              },
-            },
-            {
-              id: "road-names",
-              type: "symbol",
-              source: "roads",
-              filter: ["!=", ["get", "n"], ""],
-              minzoom: 15,
-              layout: {
-                "symbol-placement": "line",
-                "text-field": ["get", "n"],
-                "text-font": ["Noto Sans Regular"],
-                "text-size": 11,
-                "text-letter-spacing": 0.08,
-              },
-              paint: { "text-color": C.ink, "text-halo-color": C.road, "text-halo-width": 1.5 },
-            },
-          ] as never,
-        },
-      });
-      mapRef.current = map;
-      map.touchPitch.disable();
-
-      map.on("click", (e) => {
-        if (!map) return;
-        const { x, y } = e.point;
-        const exact = map.queryRenderedFeatures(e.point, { layers: ["buildings"] });
-        const hits = exact.length
-          ? exact
-          : map.queryRenderedFeatures(
-              [
-                [x - 12, y - 12],
-                [x + 12, y + 12],
-              ],
-              { layers: ["buildings"] },
-            );
-        let best: number | null = null;
-        let bestD = Infinity;
-        for (const f of hits) {
-          const p = typeof f.id === "number" ? data.plots[f.id] : undefined;
-          if (!p) continue;
-          const d = Math.hypot((p.c[0] - e.lngLat.lng) * 0.62, p.c[1] - e.lngLat.lat);
-          if (d < bestD) {
-            bestD = d;
-            best = p.id;
-          }
-        }
-        if (best === null) {
-          const park = map.queryRenderedFeatures(e.point, { layers: ["parks"] })[0];
-          if (park && typeof park.id === "number") best = park.id;
-        }
-        if (best !== null) tapRef.current(best);
-      });
-
-      for (const p of data.plots) {
-        if (p.k !== "landmark") continue;
-        const pin = document.createElement("button");
-        pin.type = "button";
-        pin.className = "landmark-pin";
-        pin.setAttribute("aria-label", "Landmark");
-        const star = document.createElement("span");
-        star.textContent = "★";
-        pin.append(star);
-        // MapLibre positions the marker by writing a transform on its element, so the
-        // rotated pin must sit inside a plain wrapper or the two transforms fight.
-        const holder = document.createElement("div");
-        holder.className = "landmark-marker";
-        holder.append(pin);
-        pin.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          tapRef.current(p.id);
         });
-        markers.current.set(p.id, new ml.Marker({ element: holder, anchor: "bottom" }).setLngLat(p.c).addTo(map));
-      }
+        mapRef.current = map;
+        map.touchPitch.disable();
 
-      map.once("idle", () => !cancelled && setReady(true));
-    });
+        map.on("click", (e) => {
+          if (!map) return;
+          const { x, y } = e.point;
+          const exact = map.queryRenderedFeatures(e.point, { layers: ["buildings"] });
+          const hits = exact.length
+            ? exact
+            : map.queryRenderedFeatures(
+                [
+                  [x - 12, y - 12],
+                  [x + 12, y + 12],
+                ],
+                { layers: ["buildings"] },
+              );
+          let best: number | null = null;
+          let bestD = Infinity;
+          for (const f of hits) {
+            const p = typeof f.id === "number" ? data.plots[f.id] : undefined;
+            if (!p) continue;
+            const d = Math.hypot((p.c[0] - e.lngLat.lng) * 0.62, p.c[1] - e.lngLat.lat);
+            if (d < bestD) {
+              bestD = d;
+              best = p.id;
+            }
+          }
+          if (best === null) {
+            const park = map.queryRenderedFeatures(e.point, { layers: ["parks"] })[0];
+            if (park && typeof park.id === "number") best = park.id;
+          }
+          if (best !== null) tapRef.current(best);
+        });
+
+        for (const p of data.plots) {
+          if (p.k !== "landmark") continue;
+          const pin = document.createElement("button");
+          pin.type = "button";
+          pin.className = "landmark-pin";
+          pin.setAttribute("aria-label", "Landmark");
+          const star = document.createElement("span");
+          star.textContent = "★";
+          pin.append(star);
+          // MapLibre positions the marker by writing a transform on its element, so the
+          // rotated pin must sit inside a plain wrapper or the two transforms fight.
+          const holder = document.createElement("div");
+          holder.className = "landmark-marker";
+          holder.append(pin);
+          pin.addEventListener("click", (ev) => {
+            ev.stopPropagation();
+            tapRef.current(p.id);
+          });
+          markers.current.set(
+            p.id,
+            new ml.Marker({ element: holder, anchor: "bottom" }).setLngLat(p.c).addTo(map),
+          );
+        }
+
+        map.once("idle", () => !cancelled && setReady(true));
+      },
+      () => {
+        if (!cancelled) setFailed(true);
+      },
+    );
     return () => {
       cancelled = true;
       markers.current.clear();
@@ -282,15 +339,32 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
     const map = mapRef.current;
     if (!ready || !map) return;
     const prev = applied.current;
-    for (const id of built) if (!prev.has(id)) map.setFeatureState({ source: "plots", id }, { built: true });
-    for (const id of prev) if (!built.has(id)) map.setFeatureState({ source: "plots", id }, { built: false });
+    for (const id of built)
+      if (!prev.has(id)) map.setFeatureState({ source: "plots", id }, { built: true });
+    for (const id of prev)
+      if (!built.has(id)) map.setFeatureState({ source: "plots", id }, { built: false });
     applied.current = new Set(built);
-    for (const [id, m] of markers.current) m.getElement().dataset["built"] = built.has(id) ? "true" : "false";
+    for (const [id, m] of markers.current)
+      m.getElement().dataset["built"] = built.has(id) ? "true" : "false";
   }, [built, ready]);
 
   return (
     <div className="absolute inset-0" data-map-ready={ready ? "" : undefined}>
       <div ref={el} className="h-full w-full" />
+      {failed && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background px-6 text-center">
+          <p className="text-sm text-muted-foreground">
+            The map didn't finish loading. Check your connection and try again.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground"
+          >
+            Reload the map
+          </button>
+        </div>
+      )}
     </div>
   );
 });
