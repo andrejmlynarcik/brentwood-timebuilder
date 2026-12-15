@@ -1,0 +1,99 @@
+// Game rules. Pure TypeScript: no React, no map imports.
+import { landmarkById, TOWN_FACTS } from "./landmarks";
+
+export type Kind = "home" | "shop" | "civic" | "small" | "generic" | "park" | "landmark";
+
+export interface Plot {
+  id: number;
+  k: Kind;
+  h: number;
+  a: number; // footprint in m²
+  c: [number, number]; // centre lon, lat
+  g: [number, number][];
+  n?: string;
+  lm?: string;
+  w?: number;
+}
+
+export const START_MONEY = 250;
+export const CREW_SIZES = [1, 3, 6, 12, 25];
+export const CREW_UPGRADE_COSTS = [400, 1500, 6000, 20000];
+export const CREW_REACH_M = 140;
+
+const COST_PER_M2: Record<Exclude<Kind, "park" | "landmark">, number> = {
+  home: 0.5,
+  shop: 0.9,
+  civic: 1.2,
+  small: 0.3,
+  generic: 0.7,
+};
+const PAYBACK_SECONDS: Record<Kind, number> = {
+  home: 150,
+  shop: 90,
+  civic: 200,
+  small: 300,
+  generic: 120,
+  park: 250,
+  landmark: 100,
+};
+
+export const KIND_LABEL: Record<Kind, string> = {
+  home: "Home",
+  shop: "Shop",
+  civic: "Public building",
+  small: "Outbuilding",
+  generic: "Building",
+  park: "Green space",
+  landmark: "Landmark",
+};
+
+export function plotCost(p: Plot): number {
+  if (p.k === "landmark") return landmarkById(p.lm)?.cost ?? 1000;
+  if (p.k === "park") return Math.round(Math.min(300, Math.max(10, p.a * 0.01)));
+  return Math.max(10, Math.round(p.a * COST_PER_M2[p.k]));
+}
+
+export function plotIncome(p: Plot): number {
+  return plotCost(p) / PAYBACK_SECONDS[p.k];
+}
+
+export function plotPeople(p: Plot): number {
+  return p.k === "home" ? Math.max(1, Math.round(p.a / 30)) : 0;
+}
+
+function metres(a: [number, number], b: [number, number]): number {
+  const dx = (a[0] - b[0]) * 69200;
+  const dy = (a[1] - b[1]) * 110540;
+  return Math.hypot(dx, dy);
+}
+
+/** Plots a crew builds from one tap: the tapped plot, then its nearest unbuilt neighbours while the money lasts. */
+export function pickCrew(
+  plots: Plot[],
+  built: ReadonlySet<number>,
+  target: Plot,
+  crewSize: number,
+  money: number,
+): number[] {
+  let left = money - plotCost(target);
+  if (left < 0 || built.has(target.id)) return [];
+  const picked = [target.id];
+  if (crewSize <= 1) return picked;
+  const near = plots
+    .filter((p) => p.id !== target.id && p.k !== "landmark" && p.k === target.k && !built.has(p.id))
+    .map((p) => ({ p, d: metres(p.c, target.c) }))
+    .filter((x) => x.d <= CREW_REACH_M)
+    .sort((x, y) => x.d - y.d);
+  for (const { p } of near) {
+    if (picked.length >= crewSize) break;
+    const c = plotCost(p);
+    if (c > left) continue;
+    left -= c;
+    picked.push(p.id);
+  }
+  return picked;
+}
+
+export function townFactsUnlocked(builtCount: number): number {
+  return TOWN_FACTS.filter((f) => builtCount >= f.at).length;
+}

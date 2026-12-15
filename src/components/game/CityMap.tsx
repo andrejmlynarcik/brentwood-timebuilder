@@ -1,0 +1,305 @@
+import { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from "react";
+import type { Map as MlMap, Marker } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
+import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+import type { CityData } from "@/game/data";
+
+// Canvas colours: WebGL paint cannot read CSS variables, so the map palette lives here.
+const C = {
+  paper: "#f2ead8",
+  water: "#9cc3d6",
+  plot: "#dccfb0",
+  plotLine: "#85754f",
+  parkEmpty: "#e6e3c4",
+  park: "#93b874",
+  wood: "#6f9a5c",
+  road: "#fffaf0",
+  roadEdge: "#8a7a5c",
+  path: "#b3a482",
+  rail: "#4a4640",
+  ink: "#3a342a",
+  home: "#c4573f",
+  shop: "#dba646",
+  civic: "#5f7c8c",
+  small: "#9b907d",
+  generic: "#b8704f",
+  landmarkEmpty: "#f3da86",
+  landmark: "#f7f1e3",
+};
+
+export interface CityMapHandle {
+  focus: (c: [number, number]) => void;
+}
+
+interface Props {
+  data: CityData;
+  built: ReadonlySet<number>;
+  onTap: (plotId: number) => void;
+}
+
+const isBuilt = ["boolean", ["feature-state", "built"], false];
+const roadWidth = (m: number) => ["interpolate", ["exponential", 2], ["zoom"], 13, m * 0.12, 19, m * 7.5];
+
+const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built, onTap }, ref) {
+  const el = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<MlMap | null>(null);
+  const markers = useRef(new Map<number, Marker>());
+  const applied = useRef(new Set<number>());
+  const tapRef = useRef(onTap);
+  tapRef.current = onTap;
+  const [ready, setReady] = useState(false);
+
+  useImperativeHandle(ref, () => ({
+    focus: (c) => mapRef.current?.flyTo({ center: c, zoom: 17.6, speed: 1.4 }),
+  }));
+
+  useEffect(() => {
+    let cancelled = false;
+    let map: MlMap | null = null;
+    void import("maplibre-gl").then((ml) => {
+      if (cancelled || !el.current) return;
+      ml.setWorkerUrl(workerUrl);
+      const poly = (g: [number, number][]) => ({ type: "Polygon" as const, coordinates: [g] });
+      const plotFeatures = data.plots.map((p) => ({
+        type: "Feature" as const,
+        id: p.id,
+        properties: { k: p.k, h: p.h, w: p.w ?? 0 },
+        geometry: poly(p.g),
+      }));
+      const fc = (features: unknown[]) => ({ type: "FeatureCollection", features }) as never;
+
+      map = new ml.Map({
+        container: el.current,
+        center: [0.3032, 51.6201],
+        zoom: 16.4,
+        pitch: 52,
+        bearing: -18,
+        minZoom: 13.6,
+        maxZoom: 19.5,
+        maxPitch: 65,
+        maxBounds: [
+          [0.279, 51.603],
+          [0.329, 51.634],
+        ],
+        attributionControl: { compact: true, customAttribution: "© OpenStreetMap contributors" },
+        style: {
+          version: 8,
+          glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
+          sources: {
+            plots: { type: "geojson", data: fc(plotFeatures) },
+            water: {
+              type: "geojson",
+              data: fc(data.water.map((g) => ({ type: "Feature", properties: {}, geometry: poly(g) }))),
+            },
+            roads: {
+              type: "geojson",
+              data: fc(
+                data.roads.map((r) => ({
+                  type: "Feature",
+                  properties: { c: r.cls, n: r.name ?? "" },
+                  geometry: { type: "LineString", coordinates: r.line },
+                })),
+              ),
+            },
+            rail: {
+              type: "geojson",
+              data: fc(
+                data.rail.map((g) => ({
+                  type: "Feature",
+                  properties: {},
+                  geometry: { type: "LineString", coordinates: g },
+                })),
+              ),
+            },
+          },
+          layers: [
+            { id: "bg", type: "background", paint: { "background-color": C.paper } },
+            {
+              id: "parks",
+              type: "fill",
+              source: "plots",
+              filter: ["==", ["get", "k"], "park"],
+              paint: {
+                "fill-color": ["case", isBuilt, ["case", ["==", ["get", "w"], 1], C.wood, C.park], C.parkEmpty],
+                "fill-outline-color": C.plotLine,
+              },
+            },
+            { id: "water", type: "fill", source: "water", paint: { "fill-color": C.water } },
+            {
+              id: "paths",
+              type: "line",
+              source: "roads",
+              filter: ["==", ["get", "c"], 3],
+              minzoom: 15,
+              paint: { "line-color": C.path, "line-width": 1.2, "line-dasharray": [2, 2] },
+            },
+            ...[2, 1, 0].flatMap((cls) => {
+              const m = [10, 7, 4][cls] ?? 4;
+              const filter = ["==", ["get", "c"], cls];
+              const layout = { "line-cap": "round", "line-join": "round" };
+              return [
+                {
+                  id: `road-edge-${cls}`,
+                  type: "line",
+                  source: "roads",
+                  filter,
+                  layout,
+                  paint: { "line-color": C.roadEdge, "line-width": roadWidth(m), "line-gap-width": 0 },
+                },
+                {
+                  id: `road-${cls}`,
+                  type: "line",
+                  source: "roads",
+                  filter,
+                  layout,
+                  paint: { "line-color": C.road, "line-width": roadWidth(m * 0.78) },
+                },
+              ];
+            }),
+            { id: "rail", type: "line", source: "rail", paint: { "line-color": C.rail, "line-width": roadWidth(3) } },
+            {
+              id: "rail-ties",
+              type: "line",
+              source: "rail",
+              paint: { "line-color": C.paper, "line-width": roadWidth(1.6), "line-dasharray": [3, 3] },
+            },
+            {
+              id: "buildings",
+              type: "fill-extrusion",
+              source: "plots",
+              filter: ["!=", ["get", "k"], "park"],
+              paint: {
+                "fill-extrusion-height": ["case", isBuilt, ["get", "h"], 0],
+                "fill-extrusion-color": [
+                  "case",
+                  isBuilt,
+                  [
+                    "match",
+                    ["get", "k"],
+                    "home",
+                    C.home,
+                    "shop",
+                    C.shop,
+                    "civic",
+                    C.civic,
+                    "small",
+                    C.small,
+                    "landmark",
+                    C.landmark,
+                    C.generic,
+                  ],
+                  ["case", ["==", ["get", "k"], "landmark"], C.landmarkEmpty, C.plot],
+                ],
+                "fill-extrusion-vertical-gradient": true,
+              },
+            },
+            {
+              id: "plot-lines",
+              type: "line",
+              source: "plots",
+              filter: ["!=", ["get", "k"], "park"],
+              minzoom: 14.5,
+              paint: {
+                "line-color": ["case", ["==", ["get", "k"], "landmark"], C.ink, C.plotLine],
+                "line-width": 1,
+                "line-dasharray": [2, 1.5],
+                "line-opacity": ["case", isBuilt, 0, 1],
+              },
+            },
+            {
+              id: "road-names",
+              type: "symbol",
+              source: "roads",
+              filter: ["!=", ["get", "n"], ""],
+              minzoom: 15,
+              layout: {
+                "symbol-placement": "line",
+                "text-field": ["get", "n"],
+                "text-font": ["Noto Sans Regular"],
+                "text-size": 11,
+                "text-letter-spacing": 0.08,
+              },
+              paint: { "text-color": C.ink, "text-halo-color": C.road, "text-halo-width": 1.5 },
+            },
+          ] as never,
+        },
+      });
+      mapRef.current = map;
+      map.touchPitch.disable();
+
+      map.on("click", (e) => {
+        if (!map) return;
+        const { x, y } = e.point;
+        const exact = map.queryRenderedFeatures(e.point, { layers: ["buildings"] });
+        const hits = exact.length
+          ? exact
+          : map.queryRenderedFeatures(
+              [
+                [x - 12, y - 12],
+                [x + 12, y + 12],
+              ],
+              { layers: ["buildings"] },
+            );
+        let best: number | null = null;
+        let bestD = Infinity;
+        for (const f of hits) {
+          const p = typeof f.id === "number" ? data.plots[f.id] : undefined;
+          if (!p) continue;
+          const d = Math.hypot((p.c[0] - e.lngLat.lng) * 0.62, p.c[1] - e.lngLat.lat);
+          if (d < bestD) {
+            bestD = d;
+            best = p.id;
+          }
+        }
+        if (best === null) {
+          const park = map.queryRenderedFeatures(e.point, { layers: ["parks"] })[0];
+          if (park && typeof park.id === "number") best = park.id;
+        }
+        if (best !== null) tapRef.current(best);
+      });
+
+      for (const p of data.plots) {
+        if (p.k !== "landmark") continue;
+        const pin = document.createElement("button");
+        pin.type = "button";
+        pin.className = "landmark-pin";
+        pin.setAttribute("aria-label", "Landmark");
+        const star = document.createElement("span");
+        star.textContent = "★";
+        pin.append(star);
+        pin.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          tapRef.current(p.id);
+        });
+        markers.current.set(p.id, new ml.Marker({ element: pin, anchor: "bottom" }).setLngLat(p.c).addTo(map));
+      }
+
+      map.once("idle", () => !cancelled && setReady(true));
+    });
+    return () => {
+      cancelled = true;
+      markers.current.clear();
+      applied.current = new Set();
+      map?.remove();
+      mapRef.current = null;
+    };
+  }, [data]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
+    const prev = applied.current;
+    for (const id of built) if (!prev.has(id)) map.setFeatureState({ source: "plots", id }, { built: true });
+    for (const id of prev) if (!built.has(id)) map.setFeatureState({ source: "plots", id }, { built: false });
+    applied.current = new Set(built);
+    for (const [id, m] of markers.current) m.getElement().dataset["built"] = built.has(id) ? "true" : "false";
+  }, [built, ready]);
+
+  return (
+    <div className="absolute inset-0" data-map-ready={ready ? "" : undefined}>
+      <div ref={el} className="h-full w-full" />
+    </div>
+  );
+});
+
+export default memo(CityMap);

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Game architecture
+
+- Game rules, costs and history text live in `src/game/*` as plain TypeScript with no React or map imports; the map and UI only draw that state. Why: rules stay testable and tunable without touching rendering.
+- City geometry is a pre-processed OpenStreetMap extract in `public/data/`, fetched at runtime; plot ids are array indexes, so regenerating the file invalidates saved games (bump the storage key). Why: no live map API calls and stable saves.
+- MapLibre is imported dynamically inside an effect on an `ssr: false` route, and built status is pushed through feature-state. Why: the library is browser-only and feature-state avoids re-uploading all plots per tap.
