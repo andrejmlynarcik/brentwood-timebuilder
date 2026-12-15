@@ -3,7 +3,9 @@ import type { Map as MlMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import type { CityData } from "@/game/data";
+import { GLB_MODELS } from "@/game/glbModels";
 import { buildModel } from "./models";
+import type { GlbLayer } from "./glbLayer";
 
 // Canvas colours: WebGL paint cannot read CSS variables, so the map palette lives here.
 const C = {
@@ -61,6 +63,9 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
   const mapRef = useRef<MlMap | null>(null);
   const markers = useRef(new Map<number, Marker>());
   const applied = useRef(new Set<number>());
+  const glbRef = useRef<GlbLayer | null>(null);
+  const builtRef = useRef(built);
+  builtRef.current = built;
   const tapRef = useRef(onTap);
   tapRef.current = onTap;
   const [ready, setReady] = useState(false);
@@ -78,6 +83,20 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
         if (cancelled || !el.current) return;
         ml.setWorkerUrl(workerUrl);
         const poly = (g: [number, number][]) => ({ type: "Polygon" as const, coordinates: [g] });
+        // Plots with a hand-made GLB keep only a low plinth in the extrusion layer, so they
+        // stay tappable while three.js draws the model itself.
+        const glbModels = data.plots.flatMap((p) => {
+          const model = p.lm ? GLB_MODELS[p.lm] : undefined;
+          return model ? [{ plotId: p.id, model }] : [];
+        });
+        const glbPlots = new Set(glbModels.map((m) => m.plotId));
+        const plinth = (p: (typeof data.plots)[number]) => ({
+          ring: p.g,
+          b: 0,
+          t: 0.6,
+          col: "#cfc6b0",
+          body: 1 as const,
+        });
         // Each plot is one feature per model part; parts share the plot id, so one
         // feature-state write raises the whole model.
         const plotFeatures = data.plots.flatMap((p): unknown[] =>
@@ -90,7 +109,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
                   geometry: poly(p.g),
                 },
               ]
-            : buildModel(p).map((m) => ({
+            : (glbPlots.has(p.id) ? [plinth(p)] : buildModel(p)).map((m) => ({
                 type: "Feature" as const,
                 id: p.id,
                 properties: { k: p.k, b: m.b, t: m.t, col: m.col, body: m.body },
@@ -112,7 +131,13 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
             [0.279, 51.603],
             [0.329, 51.634],
           ],
-          attributionControl: { compact: true, customAttribution: "© OpenStreetMap contributors" },
+          attributionControl: {
+            compact: true,
+            customAttribution: [
+              "© OpenStreetMap contributors",
+              ...glbModels.map((m) => m.model.credit),
+            ],
+          },
           style: {
             version: 8,
             glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
@@ -320,6 +345,22 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
           );
         }
 
+        if (glbModels.length) {
+          const m = map;
+          m.once("load", () => {
+            void import("./glbLayer")
+              .then(({ createGlbLayer }) => createGlbLayer(m, ml.MercatorCoordinate, glbModels))
+              .then((layer) => {
+                if (cancelled) return;
+                m.addLayer(layer, "plot-lines");
+                glbRef.current = layer;
+                for (const { plotId } of glbModels)
+                  layer.setVisible(plotId, builtRef.current.has(plotId));
+              })
+              .catch(() => undefined); // keep the plinth if three.js fails to load
+          });
+        }
+
         map.once("idle", () => !cancelled && setReady(true));
       },
       () => {
@@ -330,6 +371,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
       cancelled = true;
       markers.current.clear();
       applied.current = new Set();
+      glbRef.current = null;
       map?.remove();
       mapRef.current = null;
     };
@@ -344,6 +386,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
     for (const id of prev)
       if (!built.has(id)) map.setFeatureState({ source: "plots", id }, { built: false });
     applied.current = new Set(built);
+    const glb = glbRef.current;
+    if (glb) for (const id of [...prev, ...built]) glb.setVisible(id, built.has(id));
     for (const [id, m] of markers.current)
       m.getElement().dataset["built"] = built.has(id) ? "true" : "false";
   }, [built, ready]);
