@@ -20,14 +20,14 @@ export const CREW_SIZES = [1, 3, 6, 12, 25];
 export const CREW_UPGRADE_COSTS = [400, 1500, 6000, 20000];
 export const CREW_REACH_M = 140;
 
-const COST_PER_M2: Record<Exclude<Kind, "park" | "landmark">, number> = {
+export const COST_PER_M2: Record<Exclude<Kind, "park" | "landmark">, number> = {
   home: 0.5,
   shop: 0.9,
   civic: 1.2,
   small: 0.3,
   generic: 0.7,
 };
-const PAYBACK_SECONDS: Record<Kind, number> = {
+export const PAYBACK_SECONDS: Record<Kind, number> = {
   home: 150,
   shop: 90,
   civic: 200,
@@ -96,4 +96,11 @@ export function pickCrew(
 
 export function townFactsUnlocked(builtCount: number): number {
   return TOWN_FACTS.filter((f) => builtCount >= f.at).length;
+}
+
+/** Unbuilt plots the player can pay for right now, best earners first. */
+export function affordablePlots(plots: Plot[], built: ReadonlySet<number>, money: number): Plot[] {
+  return plots
+    .filter((p) => !built.has(p.id) && plotCost(p) <= money)
+    .sort((a, b) => plotIncome(b) - plotIncome(a) || plotCost(a) - plotCost(b));
 }

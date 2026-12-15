@@ -1,12 +1,28 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BookOpen, Coins, Hammer, Home, MapPin, TrendingUp, Users, X } from "lucide-react";
+import { BookOpen, CircleHelp, Coins, Hammer, Home, ListChecks, MapPin, TrendingUp, Users, X } from "lucide-react";
 import CityMap, { type CityMapHandle } from "./CityMap";
 import { loadCity, type CityData } from "@/game/data";
 import { LANDMARKS, TOWN_FACTS, landmarkById } from "@/game/landmarks";
-import { KIND_LABEL, plotCost } from "@/game/rules";
+import {
+  COST_PER_M2,
+  CREW_REACH_M,
+  CREW_SIZES,
+  CREW_UPGRADE_COSTS,
+  KIND_LABEL,
+  PAYBACK_SECONDS,
+  START_MONEY,
+  affordablePlots,
+  plotCost,
+  plotIncome,
+  type Kind,
+  type Plot,
+} from "@/game/rules";
 import { useGame } from "@/game/useGame";
 
 const money = (n: number) => `£${Math.floor(n).toLocaleString("en-GB")}`;
+const LIST_LIMIT = 40;
+const LIST_KINDS: Kind[] = ["home", "shop", "civic", "generic", "small", "park", "landmark"];
+const plotName = (p: Plot) => (p.k === "landmark" ? landmarkById(p.lm)?.name : p.n) ?? KIND_LABEL[p.k];
 
 interface Story {
   title: string;
@@ -41,6 +57,9 @@ function Play({ data }: { data: CityData }) {
   const [selected, setSelected] = useState<number | null>(null);
   const [story, setStory] = useState<Story | null>(null);
   const [bookOpen, setBookOpen] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const [listOpen, setListOpen] = useState(false);
+  const [listKind, setListKind] = useState<Kind | "all">("all");
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -96,6 +115,14 @@ function Play({ data }: { data: CityData }) {
     setStory({ title: selectedLm.name, era: selectedLm.era, fact: selectedLm.fact, fresh: true });
   };
 
+  const canBuild = listOpen ? affordablePlots(data.plots, game.built, game.money) : [];
+  const listed = listKind === "all" ? canBuild : canBuild.filter((p) => p.k === listKind);
+  const showOnMap = (p: Plot) => {
+    setListOpen(false);
+    mapRef.current?.focus(p.c);
+    if (p.k === "landmark") onTap(p.id);
+  };
+
   const landmarkPlots = LANDMARKS.map((lm) => ({ lm, plot: data.plots.find((p) => p.lm === lm.id) }));
   const landmarksBuilt = landmarkPlots.filter((x) => x.plot && game.built.has(x.plot.id)).length;
   const townUnlocked = TOWN_FACTS.filter((f) => game.builtCount >= f.at).length;
@@ -110,8 +137,14 @@ function Play({ data }: { data: CityData }) {
         <div className="panel pointer-events-auto mx-auto max-w-xl rounded-xl border-2 border-foreground bg-card px-3 py-2">
           <div className="flex items-baseline justify-between gap-2">
             <h1 className="font-display text-lg font-semibold leading-none">Build Brentwood</h1>
-            <span className="text-xs text-muted-foreground">
+            <span className="flex items-center gap-2 text-xs text-muted-foreground">
               {game.builtCount} / {data.plots.length} plots
+              <button
+                onClick={() => setRulesOpen(true)}
+                className="flex items-center gap-1 font-semibold text-primary underline-offset-2 hover:underline"
+              >
+                <CircleHelp className="size-4" /> Rules
+              </button>
             </span>
           </div>
           <dl className="mt-2 grid grid-cols-3 gap-2 text-sm font-semibold tabular-nums">
@@ -135,7 +168,7 @@ function Play({ data }: { data: CityData }) {
       {toast && (
         <p
           role="status"
-          className="absolute inset-x-0 bottom-28 z-20 mx-auto w-fit max-w-[90%] rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background"
+          className="absolute inset-x-0 bottom-28 z-40 mx-auto w-fit max-w-[90%] rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background"
         >
           {toast}
         </p>
@@ -143,9 +176,13 @@ function Play({ data }: { data: CityData }) {
 
       <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-3 pb-10">
         <div className="pointer-events-auto mx-auto flex max-w-xl gap-2">
-          <button onClick={() => setBookOpen(true)} className="game-btn flex-1 bg-card text-card-foreground">
+          <button onClick={() => setBookOpen(true)} aria-label="History book" className="game-btn shrink-0 bg-card px-3 text-card-foreground">
             <BookOpen className="size-4" />
-            History {storiesFound}/{storiesTotal}
+            {storiesFound}/{storiesTotal}
+          </button>
+          <button onClick={() => setListOpen(true)} className="game-btn flex-1 bg-accent px-2 text-accent-foreground">
+            <ListChecks className="size-4" />
+            Build list
           </button>
           <button
             onClick={() => {
@@ -153,11 +190,11 @@ function Play({ data }: { data: CityData }) {
               if (!game.upgradeCrew()) say(`A bigger crew costs ${money(game.crewUpgradeCost)}`);
               else say("Bigger crew hired: one tap now builds more plots");
             }}
-            className="game-btn flex-1 bg-primary text-primary-foreground"
+            className="game-btn flex-1 whitespace-nowrap bg-primary px-2 text-primary-foreground"
           >
             <Hammer className="size-4" />
             Crew ×{game.crewSize}
-            {game.crewUpgradeCost !== null && <span className="opacity-80">· {money(game.crewUpgradeCost)}</span>}
+            {game.crewUpgradeCost !== null && <span className="opacity-80">{money(game.crewUpgradeCost)}</span>}
           </button>
         </div>
       </footer>
@@ -198,6 +235,154 @@ function Play({ data }: { data: CityData }) {
             Keep building
           </button>
         </Sheet>
+      )}
+
+      {listOpen && (
+        <div className="absolute inset-0 z-30 overflow-y-auto bg-background p-4">
+          <div className="mx-auto max-w-xl pb-10">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-3xl font-semibold">Build list</h2>
+              <button onClick={() => setListOpen(false)} aria-label="Close" className="game-btn bg-card px-3">
+                <X className="size-4" />
+              </button>
+            </div>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Everything you can afford right now with {money(game.money)}, best earners first.
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {(["all", ...LIST_KINDS] as const).map((k) => {
+                const n = k === "all" ? canBuild.length : canBuild.filter((p) => p.k === k).length;
+                return (
+                  <button
+                    key={k}
+                    onClick={() => setListKind(k)}
+                    aria-pressed={listKind === k}
+                    className={`rounded-full border-2 border-foreground px-3 py-1 text-xs font-semibold ${
+                      listKind === k ? "bg-foreground text-background" : "bg-card text-card-foreground"
+                    } ${n === 0 ? "opacity-50" : ""}`}
+                  >
+                    {k === "all" ? "All" : KIND_LABEL[k]} · {n}
+                  </button>
+                );
+              })}
+            </div>
+            {listed.length === 0 ? (
+              <p className="mt-6 rounded-lg border-2 border-foreground bg-card p-3 text-sm">
+                Nothing here fits your budget yet.{" "}
+                {game.income > 0
+                  ? `Your buildings are earning ${money(game.income * 60)} a minute, so check back soon.`
+                  : "Try another type above."}
+              </p>
+            ) : (
+              <ul className="mt-4 space-y-2">
+                {listed.slice(0, LIST_LIMIT).map((p) => (
+                  <li
+                    key={p.id}
+                    className="flex items-center justify-between gap-3 rounded-lg border-2 border-foreground bg-card p-3"
+                  >
+                    <div className="min-w-0">
+                      <p className="truncate font-semibold">{plotName(p)}</p>
+                      <p className="text-xs text-muted-foreground">
+                        {KIND_LABEL[p.k]} · costs {money(plotCost(p))} · earns £{(plotIncome(p) * 60).toFixed(1)}/min
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-3">
+                      <button
+                        onClick={() => showOnMap(p)}
+                        className="flex items-center gap-1 text-sm font-semibold text-primary underline-offset-2 hover:underline"
+                      >
+                        <MapPin className="size-4" /> Show
+                      </button>
+                      {p.k !== "landmark" && (
+                        <button onClick={() => onTap(p.id)} className="game-btn bg-primary px-3 text-primary-foreground">
+                          <Hammer className="size-4" /> Build
+                        </button>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {listed.length > LIST_LIMIT && (
+              <p className="mt-3 text-xs text-muted-foreground">
+                Showing the top {LIST_LIMIT} of {listed.length} plots you can afford.
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {rulesOpen && (
+        <div className="absolute inset-0 z-30 overflow-y-auto bg-background p-4">
+          <div className="mx-auto max-w-xl pb-10">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-3xl font-semibold">How to play</h2>
+              <button onClick={() => setRulesOpen(false)} aria-label="Close" className="game-btn bg-card px-3">
+                <X className="size-4" />
+              </button>
+            </div>
+            <ol className="mt-4 space-y-3 text-sm leading-relaxed">
+              <Rule title="1. Build on empty plots">
+                The map shows Brentwood's real streets with every building missing. Tap a dashed plot to build on it.
+                You start with {money(START_MONEY)}, and bigger plots cost more.
+              </Rule>
+              <Rule title="2. Buildings pay you rent">
+                Every finished building pays you money each second, for ever. That is the only way to earn. The more
+                you build, the faster your money grows.
+              </Rule>
+              <Rule title="3. Each type is different">
+                <table className="mt-2 w-full text-left text-xs tabular-nums">
+                  <thead>
+                    <tr className="text-muted-foreground">
+                      <th className="py-1 font-medium">Type</th>
+                      <th className="py-1 font-medium">Price</th>
+                      <th className="py-1 font-medium">Pays for itself in</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {LIST_KINDS.map((k) => (
+                      <tr key={k} className="border-t border-border">
+                        <td className="py-1 font-semibold">{KIND_LABEL[k]}</td>
+                        <td className="py-1">
+                          {k === "landmark"
+                            ? "fixed price"
+                            : k === "park"
+                              ? "£10 to £300"
+                              : `£${COST_PER_M2[k].toFixed(2)} per m²`}
+                        </td>
+                        <td className="py-1">
+                          {PAYBACK_SECONDS[k] % 60 === 0
+                            ? `${PAYBACK_SECONDS[k] / 60} min`
+                            : `${Math.floor(PAYBACK_SECONDS[k] / 60)} min ${PAYBACK_SECONDS[k] % 60} s`}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p className="mt-2">Homes also bring people to your town.</p>
+              </Rule>
+              <Rule title="4. Landmarks unlock history">
+                Stars mark {LANDMARKS.length} real landmarks. Each has its own price, and building one unlocks its
+                story in your History book.
+              </Rule>
+              <Rule title="5. The town has stories too">
+                More stories unlock when you have built {TOWN_FACTS.map((f) => f.at).join(", ")} plots.
+              </Rule>
+              <Rule title="6. Hire a bigger crew">
+                A bigger crew builds several plots of the same type within {CREW_REACH_M} m from one tap, as far as
+                your money goes. Crew sizes are {CREW_SIZES.join(", ")} and the upgrades cost{" "}
+                {CREW_UPGRADE_COSTS.map(money).join(", ")}.
+              </Rule>
+              <Rule title="7. Not sure what to build?">
+                Open the Build list. It only shows plots you can afford right now, with the best earners at the top.
+              </Rule>
+            </ol>
+            <p className="mt-6 text-xs text-muted-foreground">Your town is saved on this device.</p>
+            <button onClick={() => setRulesOpen(false)} className="game-btn mt-4 w-full bg-accent text-accent-foreground">
+              Start building
+            </button>
+          </div>
+        </div>
       )}
 
       {bookOpen && (
@@ -278,6 +463,15 @@ function Play({ data }: { data: CityData }) {
         </div>
       )}
     </main>
+  );
+}
+
+function Rule({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <li className="rounded-lg border-2 border-foreground bg-card p-3">
+      <h3 className="font-semibold">{title}</h3>
+      <div className="mt-1">{children}</div>
+    </li>
   );
 }
 
