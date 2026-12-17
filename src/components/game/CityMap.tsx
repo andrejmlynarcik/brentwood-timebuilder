@@ -6,6 +6,7 @@ import type { CityData } from "@/game/data";
 import { glbModelFor } from "@/game/glbModels";
 import { buildModel } from "./models";
 import type { GlbLayer } from "./glbLayer";
+import { addStreet } from "./streetLayer";
 
 // Canvas colours: WebGL paint cannot read CSS variables, so the map palette lives here.
 const C = {
@@ -78,6 +79,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
   useEffect(() => {
     let cancelled = false;
     let map: MlMap | null = null;
+    let stopStreet = () => {};
     void loadMapLibrary().then(
       (ml) => {
         if (cancelled || !el.current) return;
@@ -345,6 +347,13 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
           );
         }
 
+        {
+          const m = map;
+          m.once("load", () => {
+            if (!cancelled) stopStreet = addStreet(m, data, "plot-lines");
+          });
+        }
+
         if (glbModels.length) {
           const m = map;
           m.once("load", () => {
@@ -361,7 +370,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
           });
         }
 
-        map.once("idle", () => !cancelled && setReady(true));
+        // "load", not "idle": moving traffic keeps the map busy, so it never goes idle.
+        map.once("load", () => !cancelled && setReady(true));
       },
       () => {
         if (!cancelled) setFailed(true);
@@ -369,6 +379,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
     );
     return () => {
       cancelled = true;
+      stopStreet();
       markers.current.clear();
       applied.current = new Set();
       glbRef.current = null;

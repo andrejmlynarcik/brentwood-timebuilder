@@ -264,7 +264,15 @@ export function createTraffic(
   for (let i = 0; i < opts.cars; i++) spawn("car", i % 4 === 0 || !mainNodes.length ? anyNodes : mainNodes);
   for (let i = 0; i < opts.buses; i++) spawn("bus", mainNodes.length ? mainNodes : anyNodes);
 
-  const tracks = street.tracks.map((t) => makeTrack(t, graph.origin, street.station?.c ?? null));
+  // Trains stop level with the middle of the platforms; the station point itself marks the entrance.
+  const platformPts = street.platforms.flatMap((p) => p.g);
+  const halt: LL | null = platformPts.length
+    ? [
+        platformPts.reduce((x, p) => x + p[0], 0) / platformPts.length,
+        platformPts.reduce((x, p) => x + p[1], 0) / platformPts.length,
+      ]
+    : (street.station?.c ?? null);
+  const tracks = street.tracks.map((t) => makeTrack(t, graph.origin, halt));
   const trains: Train[] = [];
   const first = tracks[0];
   const last = tracks[tracks.length - 1];

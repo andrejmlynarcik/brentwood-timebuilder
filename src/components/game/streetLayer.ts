@@ -1,0 +1,231 @@
+// Street life on the map: traffic lights, lamps, bus stops, station platforms and moving
+// vehicles. Positions come from OpenStreetMap; movement comes from src/game/traffic.ts.
+import type { GeoJSONSource, Map as MlMap } from "maplibre-gl";
+import type { CityData } from "@/game/data";
+import {
+  KX,
+  KY,
+  createTraffic,
+  signalPhase,
+  stepTraffic,
+  trainPoses,
+  vehiclePose,
+  type LL,
+  type Pose,
+} from "@/game/traffic";
+
+const CAR_COLOURS = ["#3f5f8a", "#b8463a", "#e8e2d2", "#4a4a4a", "#6f8f6a", "#c9a23f", "#8a8f98"];
+const BUS = "#c8102e";
+const TRAIN = "#f1f0f4";
+const TRAIN_BAND = "#6950a1";
+const POLE = "#4a4640";
+const SIGNAL_COLOURS = ["#3fbf5f", "#f2b01e", "#e0362c"];
+
+type Feature = {
+  type: "Feature";
+  id?: number;
+  properties: Record<string, string | number>;
+  geometry: { type: "Polygon"; coordinates: LL[][] } | { type: "Point"; coordinates: LL };
+};
+const fc = (features: Feature[]) => ({ type: "FeatureCollection", features }) as never;
+
+/** A rectangle hl metres long and hw metres wide (half sizes), pointing along the heading. */
+function rect(c: LL, ux: number, uy: number, hl: number, hw: number): LL[] {
+  const corner = (a: number, b: number): LL => [
+    c[0] + (ux * hl * a - uy * hw * b) / KX,
+    c[1] + (uy * hl * a + ux * hw * b) / KY,
+  ];
+  return [corner(1, 1), corner(1, -1), corner(-1, -1), corner(-1, 1), corner(1, 1)];
+}
+const box = (
+  c: LL,
+  half: number,
+  b: number,
+  t: number,
+  col: string,
+  pose?: Pose,
+  halfW = half,
+  id?: number,
+): Feature => ({
+  type: "Feature",
+  ...(id === undefined ? {} : { id }),
+  properties: { b, t, col },
+  geometry: { type: "Polygon", coordinates: [rect(c, pose?.ux ?? 1, pose?.uy ?? 0, half, halfW)] },
+});
+
+function shrink(g: LL[], f: number): LL[] {
+  let x = 0;
+  let y = 0;
+  for (const p of g) {
+    x += p[0];
+    y += p[1];
+  }
+  x /= g.length || 1;
+  y /= g.length || 1;
+  return g.map((p): LL => [x + (p[0] - x) * f, y + (p[1] - y) * f]);
+}
+
+export function addStreet(map: MlMap, data: CityData, before: string): () => void {
+  const { street } = data;
+  const fixed: Feature[] = [];
+  const points: Feature[] = [];
+  for (const c of street.signals) fixed.push(box(c, 0.22, 0, 3.4, POLE));
+  for (const c of street.lamps) {
+    fixed.push(box(c, 0.14, 0, 5.2, POLE), box(c, 0.45, 5.2, 5.6, "#ffe9a8"));
+    points.push({ type: "Feature", properties: { k: "lamp" }, geometry: { type: "Point", coordinates: c } });
+  }
+  for (const s of street.stops) {
+    fixed.push(box(s.c, 0.12, 0, 2.6, POLE), box(s.c, 0.4, 2.6, 3.2, BUS));
+    points.push({
+      type: "Feature",
+      properties: { k: "stop", n: s.name },
+      geometry: { type: "Point", coordinates: s.c },
+    });
+  }
+  for (const p of street.platforms) {
+    fixed.push({
+      type: "Feature",
+      properties: { b: 0, t: 1, col: "#b9b2a2" },
+      geometry: { type: "Polygon", coordinates: [p.g] },
+    });
+    if (p.roof)
+      fixed.push({
+        type: "Feature",
+        properties: { b: 4, t: 4.4, col: "#7d8a8f" },
+        geometry: { type: "Polygon", coordinates: [shrink(p.g, 0.7)] },
+      });
+  }
+  if (street.station)
+    points.push({
+      type: "Feature",
+      properties: {
+        k: "station",
+        n: `${street.station.name} station${street.station.line ? ` · ${street.station.line} line` : ""}`,
+      },
+      geometry: { type: "Point", coordinates: street.station.c },
+    });
+  const heads = street.signals.map((c, i) => box(c, 0.55, 3.4, 4.8, POLE, undefined, 0.55, i));
+
+  map.addSource("street-fixed", { type: "geojson", data: fc(fixed) });
+  map.addSource("street-points", { type: "geojson", data: fc(points) });
+  map.addSource("street-signals", { type: "geojson", data: fc(heads) });
+  map.addSource("street-vehicles", { type: "geojson", data: fc([]) });
+
+  const extrusion = (id: string, source: string, color: unknown) =>
+    ({
+      id,
+      type: "fill-extrusion",
+      source,
+      minzoom: 14.5,
+      paint: {
+        "fill-extrusion-height": ["get", "t"],
+        "fill-extrusion-base": ["get", "b"],
+        "fill-extrusion-color": color,
+        "fill-extrusion-vertical-gradient": false,
+      },
+    }) as never;
+  map.addLayer(
+    {
+      id: "street-glow",
+      type: "circle",
+      source: "street-points",
+      filter: ["==", ["get", "k"], "lamp"],
+      minzoom: 15,
+      paint: {
+        "circle-radius": ["interpolate", ["exponential", 2], ["zoom"], 15, 3, 19, 46],
+        "circle-color": "#ffd76a",
+        "circle-opacity": 0.35,
+        "circle-blur": 0.8,
+        "circle-pitch-alignment": "map",
+      },
+    },
+    before,
+  );
+  map.addLayer(extrusion("street-fixed", "street-fixed", ["get", "col"]), before);
+  map.addLayer(extrusion("street-vehicles", "street-vehicles", ["get", "col"]), before);
+  map.addLayer(
+    extrusion("street-signals", "street-signals", [
+      "match",
+      ["number", ["feature-state", "ph"], 0],
+      1,
+      SIGNAL_COLOURS[1],
+      2,
+      SIGNAL_COLOURS[2],
+      SIGNAL_COLOURS[0],
+    ]),
+    before,
+  );
+  map.addLayer({
+    id: "street-stop-dots",
+    type: "circle",
+    source: "street-points",
+    filter: ["==", ["get", "k"], "stop"],
+    minzoom: 15,
+    paint: {
+      "circle-radius": ["interpolate", ["linear"], ["zoom"], 15, 2, 18, 5],
+      "circle-color": BUS,
+      "circle-stroke-color": "#fffaf0",
+      "circle-stroke-width": 1.5,
+    },
+  });
+  // Bus stop names only appear close up, so they do not crowd the town view.
+  for (const station of [true, false])
+    map.addLayer({
+      id: station ? "street-station-label" : "street-stop-labels",
+      type: "symbol",
+      source: "street-points",
+      filter: ["==", ["get", "k"], station ? "station" : "stop"],
+      minzoom: station ? 14 : 16.8,
+      layout: {
+        "text-field": ["get", "n"],
+        "text-font": ["Noto Sans Regular"],
+        "text-size": station ? 13 : 10,
+        "text-offset": [0, 1],
+        "text-anchor": "top",
+      },
+      paint: {
+        "text-color": station ? TRAIN_BAND : BUS,
+        "text-halo-color": "#fffaf0",
+        "text-halo-width": 1.6,
+      },
+    } as never);
+
+  // People who ask for reduced motion get the street furniture without moving traffic.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => undefined;
+
+  const sim = createTraffic(data.roads, street, { cars: 70, buses: 8 });
+  const phases = street.signals.map(() => -1);
+  let raf = 0;
+  let last = performance.now();
+  let drawn = 0;
+  const tick = (now: number) => {
+    raf = requestAnimationFrame(tick);
+    const dt = Math.min(0.1, (now - last) / 1000);
+    last = now;
+    if (document.hidden) return;
+    stepTraffic(sim, dt);
+    phases.forEach((prev, i) => {
+      const ph = signalPhase(i, sim.t);
+      if (ph === prev) return;
+      phases[i] = ph;
+      map.setFeatureState({ source: "street-signals", id: i }, { ph });
+    });
+    if (now - drawn < 40 || map.getZoom() < 14.5) return;
+    drawn = now;
+    const out: Feature[] = [];
+    for (const v of sim.vehicles) {
+      const p = vehiclePose(sim, v);
+      if (v.kind === "bus") out.push(box(p.c, 5.2, 0.3, 4.3, BUS, p, 1.25));
+      else {
+        const col = CAR_COLOURS[v.tint % CAR_COLOURS.length] ?? "#4a4a4a";
+        out.push(box(p.c, 2.1, 0.25, 1.1, col, p, 0.9), box(p.c, 1.1, 1.1, 1.6, "#2f3338", p, 0.8));
+      }
+    }
+    for (const tr of sim.trains)
+      for (const p of trainPoses(sim, tr))
+        out.push(box(p.c, 10.6, 0.4, 1.5, TRAIN_BAND, p, 1.4), box(p.c, 10.6, 1.5, 3.9, TRAIN, p, 1.4));
+    (map.getSource("street-vehicles") as GeoJSONSource | undefined)?.setData(fc(out));
+  };
+  raf = requestAnimationFrame(tick);
+  return () => cancelAnimationFrame(raf);
+}
