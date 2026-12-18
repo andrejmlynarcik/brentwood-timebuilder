@@ -387,3 +387,52 @@ export function trainPoses(sim: Traffic, tr: Train): Pose[] {
   }
   return out;
 }
+
+/** The vehicles out on the road when only this share of them is driving (0 to 1). */
+export function activeVehicles(sim: Traffic, share: number): Vehicle[] {
+  const total = { car: 0, bus: 0 };
+  for (const v of sim.vehicles) total[v.kind]++;
+  const seen = { car: 0, bus: 0 };
+  const k = Math.min(1, Math.max(0, share));
+  return sim.vehicles.filter((v) => seen[v.kind]++ < Math.ceil(total[v.kind] * k));
+}
+
+const LAMP_GAP_M = [38, 48, 75]; // by road class
+const LAMP_SIDE_M = [7.5, 5.5, 3.5]; // distance from the centre line
+const LAMP_CLEAR_M = 18;
+
+/**
+ * Street lamps scattered along the roads at uneven gaps, on either side. The map data only
+ * records a handful of real lamps, so these fill the rest of the town; the same seed always
+ * gives the same lamps.
+ */
+export function scatterLamps(roads: RoadIn[], real: LL[], seed = 1840): LL[] {
+  const rand = mulberry(seed);
+  const out: LL[] = [];
+  for (const r of roads) {
+    if (r.cls > 2) continue;
+    const gap = LAMP_GAP_M[r.cls] ?? 60;
+    const side = LAMP_SIDE_M[r.cls] ?? 4;
+    let next = gap * (0.3 + rand() * 0.7);
+    for (let k = 1; k < r.line.length; k++) {
+      const a = r.line[k - 1] as LL;
+      const b = r.line[k] as LL;
+      const dx = (b[0] - a[0]) * KX;
+      const dy = (b[1] - a[1]) * KY;
+      const len = Math.hypot(dx, dy);
+      if (len < 0.01) continue;
+      while (next <= len) {
+        const f = next / len;
+        const flip = rand() < 0.5 ? 1 : -1;
+        const p: LL = [
+          a[0] + (b[0] - a[0]) * f + ((-dy / len) * side * flip) / KX,
+          a[1] + (b[1] - a[1]) * f + ((dx / len) * side * flip) / KY,
+        ];
+        if (!real.some((q) => Math.hypot((q[0] - p[0]) * KX, (q[1] - p[1]) * KY) < LAMP_CLEAR_M)) out.push(p);
+        next += gap * (0.7 + rand() * 0.6);
+      }
+      next -= len;
+    }
+  }
+  return out;
+}

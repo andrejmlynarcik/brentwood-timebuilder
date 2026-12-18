@@ -1,4 +1,5 @@
 // Game rules. Pure TypeScript: no React, no map imports.
+import { DEFAULT_DAY_MIN } from "./daylight";
 import { landmarkById, TOWN_FACTS } from "./landmarks";
 
 export type Kind = "home" | "shop" | "civic" | "small" | "generic" | "park" | "landmark";
@@ -55,6 +56,16 @@ export function plotCost(p: Plot): number {
 
 export function plotIncome(p: Plot): number {
   return plotCost(p) / PAYBACK_SECONDS[p.k];
+}
+
+/** Rent for one game day. PAYBACK_SECONDS are real seconds on the default day length. */
+export function plotIncomePerDay(p: Plot): number {
+  return plotIncome(p) * DEFAULT_DAY_MIN * 60;
+}
+
+/** How many game days a building of this type takes to pay for itself. */
+export function paybackDays(k: Kind): number {
+  return PAYBACK_SECONDS[k] / (DEFAULT_DAY_MIN * 60);
 }
 
 export function plotPeople(p: Plot): number {

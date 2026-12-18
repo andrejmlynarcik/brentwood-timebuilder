@@ -3,6 +3,8 @@ import {
   BUS_STOP_WAIT_S,
   EMPTY_STREET,
   STOP_GAP_M,
+  activeVehicles,
+  scatterLamps,
   createTraffic,
   signalPhase,
   stepTraffic,
@@ -85,5 +87,25 @@ describe("trains", () => {
     }
     // The station is 20 km * 0.02 / ... = 1384 m along; the train's middle stops level with it.
     expect(stoppedAt).toBeCloseTo(1384 + 55, 0);
+  });
+});
+
+describe("traffic density", () => {
+  it("puts only a share of the vehicles on the road", () => {
+    const sim = createTraffic(roads, EMPTY_STREET, { cars: 20, buses: 4 });
+    expect(activeVehicles(sim, 1)).toHaveLength(24);
+    const quiet = activeVehicles(sim, 0.1);
+    expect(quiet.filter((v) => v.kind === "car")).toHaveLength(2);
+    expect(quiet.filter((v) => v.kind === "bus")).toHaveLength(1);
+  });
+});
+
+describe("scattered street lamps", () => {
+  it("stand beside the road, the same every time, and leave room for real lamps", () => {
+    const lamps = scatterLamps(roads, []);
+    expect(lamps.length).toBeGreaterThanOrEqual(2);
+    expect(scatterLamps(roads, [])).toEqual(lamps);
+    for (const p of lamps) expect(Math.abs(p[1] - 51.62) * 110540).toBeCloseTo(7.5, 3);
+    expect(scatterLamps(roads, lamps)).toHaveLength(0);
   });
 });

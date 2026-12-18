@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CityData } from "./data";
+import { DEFAULT_DAY_MIN, START_CLOCK, clampDayMin } from "./daylight";
 import {
   CREW_SIZES,
   CREW_UPGRADE_COSTS,
   START_MONEY,
   pickCrew,
   plotCost,
-  plotIncome,
+  plotIncomePerDay,
   plotPeople,
   townFactsUnlocked,
 } from "./rules";
@@ -17,9 +18,19 @@ interface Save {
   money: number;
   built: number[];
   crew: number;
+  dayMin: number; // real minutes one game day lasts
+  clock: number; // game days played, with the time of day as the fraction
 }
 
-const fresh = (): Save => ({ money: START_MONEY, built: [], crew: 0 });
+const fresh = (dayMin = DEFAULT_DAY_MIN): Save => ({
+  money: START_MONEY,
+  built: [],
+  crew: 0,
+  dayMin,
+  clock: START_CLOCK,
+});
+/** The ticker never counts more than this per tick, so a sleeping tab does not jump ahead. */
+const MAX_TICK_S = 2;
 
 function load(max: number): Save {
   try {
@@ -30,6 +41,8 @@ function load(max: number): Save {
       money: typeof s.money === "number" ? s.money : START_MONEY,
       built: Array.isArray(s.built) ? s.built.filter((i) => Number.isInteger(i) && i >= 0 && i < max) : [],
       crew: Math.min(CREW_SIZES.length - 1, Math.max(0, s.crew ?? 0)),
+      dayMin: clampDayMin(s.dayMin ?? DEFAULT_DAY_MIN),
+      clock: typeof s.clock === "number" && s.clock >= 0 ? s.clock : START_CLOCK,
     };
   } catch {
     return fresh();
@@ -45,25 +58,41 @@ export function useGame(data: CityData) {
   const built = useMemo(() => new Set(save.built), [save.built]);
 
   const stats = useMemo(() => {
-    let income = 0;
+    let incomeDay = 0;
     let people = 0;
     for (const id of save.built) {
       const p = data.plots[id];
       if (!p) continue;
-      income += plotIncome(p);
+      incomeDay += plotIncomePerDay(p);
       people += plotPeople(p);
     }
-    return { income, people };
+    return { incomeDay, people };
   }, [save.built, data.plots]);
 
-  const incomeRef = useRef(stats.income);
-  incomeRef.current = stats.income;
+  // The clock lives in a ref so the map can read it every frame; the save copies it each tick.
+  const live = useRef({ income: stats.incomeDay, dayMin: save.dayMin, clock: save.clock, at: 0 });
+  live.current.income = stats.incomeDay;
+  live.current.dayMin = save.dayMin;
   useEffect(() => {
+    live.current.at = performance.now();
     const t = setInterval(() => {
-      if (incomeRef.current > 0) setSave((s) => ({ ...s, money: s.money + incomeRef.current }));
+      const l = live.current;
+      const now = performance.now();
+      const days = Math.min(MAX_TICK_S, (now - l.at) / 1000) / (l.dayMin * 60);
+      l.at = now;
+      l.clock += days;
+      const clock = l.clock;
+      const earned = l.income * days;
+      setSave((s) => ({ ...s, clock, money: s.money + earned }));
     }, 1000);
     return () => clearInterval(t);
   }, []);
+  /** The clock right now, running smoothly between ticks. */
+  const getClock = useCallback(() => {
+    const l = live.current;
+    return l.clock + Math.min(MAX_TICK_S, Math.max(0, performance.now() - l.at) / 1000) / (l.dayMin * 60);
+  }, []);
+  const setDayMin = useCallback((n: number) => setSave((s) => ({ ...s, dayMin: clampDayMin(n) })), []);
 
   useEffect(() => {
     try {
@@ -100,7 +129,10 @@ export function useGame(data: CityData) {
     return true;
   }, [crewUpgradeCost, save.money]);
 
-  const reset = useCallback(() => setSave(fresh()), []);
+  const reset = useCallback(() => {
+    live.current.clock = START_CLOCK;
+    setSave((s) => fresh(s.dayMin));
+  }, []);
 
   return {
     money: save.money,
@@ -109,6 +141,10 @@ export function useGame(data: CityData) {
     crewSize: CREW_SIZES[save.crew] ?? 1,
     crewUpgradeCost,
     ...stats,
+    dayMin: save.dayMin,
+    clock: save.clock,
+    getClock,
+    setDayMin,
     build,
     upgradeCrew,
     reset,
