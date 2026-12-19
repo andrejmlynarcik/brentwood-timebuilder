@@ -7,6 +7,8 @@ type MercatorCtor = { fromLngLat: (ll: [number, number], alt?: number) => MC };
 
 export interface GlbLayer extends CustomLayerInterface {
   setVisible: (plotId: number, on: boolean) => void;
+  /** 0 by day, 1 at night. */
+  setDarkness: (d: number) => void;
 }
 
 export async function createGlbLayer(
@@ -19,7 +21,8 @@ export async function createGlbLayer(
   const { MeshoptDecoder } = await import("three/examples/jsm/libs/meshopt_decoder.module.js");
 
   const scene = new THREE.Scene();
-  scene.add(new THREE.HemisphereLight(0xfff8ec, 0x8a8170, 2.2));
+  const skyLight = new THREE.HemisphereLight(0xfff8ec, 0x8a8170, 2.2);
+  scene.add(skyLight);
   const sun = new THREE.DirectionalLight(0xffffff, 1.6);
   sun.position.set(-0.6, 1, 0.8); // from the south-west, matching the extrusion shading
   scene.add(sun);
@@ -80,6 +83,11 @@ export async function createGlbLayer(
       camera.projectionMatrix.copy(mvp).multiply(base);
       renderer.resetState();
       renderer.render(scene, camera);
+    },
+    setDarkness(d) {
+      skyLight.intensity = 2.2 * (1 - 0.72 * d);
+      sun.intensity = 1.6 * (1 - d);
+      map.triggerRepaint();
     },
     setVisible(plotId, on) {
       const g = groups.get(plotId);

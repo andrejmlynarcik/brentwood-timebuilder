@@ -233,3 +233,10 @@
   background: var(--primary);
   color: var(--primary-foreground);
 }
+
+/* Sunrise and sunset: a warm wash over the map, faded in and out by the game clock. */
+.sky-glow {
+  background: linear-gradient(to bottom, #ff7f50, #ffb35c 55%, #ffd89a);
+  mix-blend-mode: multiply;
+  transition: opacity 0.4s linear;
+}

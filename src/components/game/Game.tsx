@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BookOpen, Building2, CircleHelp, Coins, Hammer, Home, Landmark as LandmarkIcon, ListChecks, MapPin, Store, TreePine, TrendingUp, Users, Warehouse, X } from "lucide-react";
+import { BookOpen, Building2, CircleHelp, Coins, Hammer, Home, Landmark as LandmarkIcon, ListChecks, MapPin, Minus, Moon, Plus, Store, Sun, Sunrise, Sunset, TreePine, TrendingUp, Users, Warehouse, X } from "lucide-react";
+import { DEFAULT_DAY_MIN, MAX_DAY_MIN, MIN_DAY_MIN, SUNRISE_H, SUNSET_H, clockLabel, dayNumber, dayPart, hourOf, type DayPart } from "@/game/daylight";
 import CityMap, { type CityMapHandle } from "./CityMap";
 import { loadCity, type CityData } from "@/game/data";
 import { LANDMARKS, TOWN_FACTS, landmarkById } from "@/game/landmarks";
@@ -9,11 +10,11 @@ import {
   CREW_SIZES,
   CREW_UPGRADE_COSTS,
   KIND_LABEL,
-  PAYBACK_SECONDS,
   START_MONEY,
   affordablePlots,
   plotCost,
-  plotIncome,
+  paybackDays,
+  plotIncomePerDay,
   type Kind,
   type Plot,
 } from "@/game/rules";
@@ -22,6 +23,8 @@ import { PHOTOS, plotBrandDomain, plotPhoto, type Photo } from "@/game/media";
 
 const money = (n: number) => `£${Math.floor(n).toLocaleString("en-GB")}`;
 const LIST_LIMIT = 40;
+const DAY_PRESETS = [1, 3, 5, 10];
+const PART_ICON: Record<DayPart, typeof Sun> = { Day: Sun, Night: Moon, Sunrise, Sunset };
 const LIST_KINDS: Kind[] = ["home", "shop", "civic", "generic", "small", "park", "landmark"];
 const plotName = (p: Plot) => (p.k === "landmark" ? landmarkById(p.lm)?.name : p.n) ?? KIND_LABEL[p.k];
 
@@ -61,6 +64,9 @@ function Play({ data }: { data: CityData }) {
   const [bookOpen, setBookOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [listOpen, setListOpen] = useState(false);
+  const [dayOpen, setDayOpen] = useState(false);
+  const part = dayPart(hourOf(game.clock));
+  const PartIcon = PART_ICON[part];
   const [listKind, setListKind] = useState<Kind | "all">("all");
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -95,8 +101,8 @@ function Play({ data }: { data: CityData }) {
     const r = game.build(id);
     if (!r.ok)
       return say(
-        game.income > 0
-          ? `You need ${money(r.need)} more. Your buildings are earning ${money(game.income * 60)}/min`
+        game.incomeDay > 0
+          ? `You need ${money(r.need)} more. Your buildings are earning ${money(game.incomeDay)} a day`
           : `You need ${money(r.need)} more. Build a cheaper plot first to start earning rent`,
       );
     say(`${r.ids.length > 1 ? `${r.ids.length} plots built` : `${p.n ?? KIND_LABEL[p.k]} built`} · −${money(r.spent)}`);
@@ -133,7 +139,7 @@ function Play({ data }: { data: CityData }) {
 
   return (
     <main className="relative h-dvh overflow-hidden bg-background">
-      <CityMap ref={mapRef} data={data} built={game.built} onTap={onTap} />
+      <CityMap ref={mapRef} data={data} built={game.built} onTap={onTap} getClock={game.getClock} />
 
       <header className="pointer-events-none absolute inset-x-0 top-0 z-10 p-3">
         <div className="panel pointer-events-auto mx-auto max-w-xl rounded-xl border-2 border-foreground bg-card px-3 py-2">
@@ -154,16 +160,27 @@ function Play({ data }: { data: CityData }) {
             <Stat
               icon={<TrendingUp className="size-4 text-grass" />}
               label="Income"
-              value={`${money(game.income * 60)}/min`}
+              value={`${money(game.incomeDay)}/day`}
             />
             <Stat icon={<Users className="size-4 text-primary" />} label="People" value={game.people.toLocaleString("en-GB")} />
           </dl>
+          <button
+            onClick={() => setDayOpen(true)}
+            aria-label="Day length"
+            className="mt-2 flex w-full items-center justify-between gap-2 border-t border-border pt-2 text-xs font-semibold tabular-nums"
+          >
+            <span className="flex items-center gap-1.5">
+              <PartIcon className="size-4 text-gold" />
+              Day {dayNumber(game.clock)} · {clockLabel(game.clock)} · {part}
+            </span>
+            <span className="text-primary underline-offset-2 hover:underline">{game.dayMin} min day</span>
+          </button>
         </div>
       </header>
 
-      {game.builtCount === 0 && !selectedPlot && !story && (
-        <p className="panel absolute inset-x-6 top-28 z-10 mx-auto max-w-sm rounded-lg border-2 border-foreground bg-accent px-3 py-2 text-center text-sm font-medium text-accent-foreground">
-          Tap a dashed plot to build on it. Every building you finish pays you rent each second, so start with small homes and shops, then save up for the starred landmarks.
+      {game.builtCount === 0 && !selectedPlot && !story && !dayOpen && (
+        <p className="panel absolute inset-x-6 top-36 z-10 mx-auto max-w-sm rounded-lg border-2 border-foreground bg-accent px-3 py-2 text-center text-sm font-medium text-accent-foreground">
+          Tap a dashed plot to build on it. Every building you finish pays you rent every day, so start with small homes and shops, then save up for the starred landmarks.
         </p>
       )}
 
@@ -209,9 +226,9 @@ function Play({ data }: { data: CityData }) {
           <p className="mt-2 text-sm text-muted-foreground">Build it to unlock its story for your history book.</p>
           {game.money < selectedLm.cost && (
             <p className="mt-2 text-sm">
-              {game.income > 0
-                ? `Your buildings earn ${money(game.income * 60)} a minute. Build more homes and shops to get there faster.`
-                : "Money comes from rent: build some homes and shops first and they will pay you every second."}
+              {game.incomeDay > 0
+                ? `Your buildings earn ${money(game.incomeDay)} a day. Build more homes and shops to get there faster.`
+                : "Money comes from rent: build some homes and shops first and they will pay you every day."}
             </p>
           )}
           <button
@@ -224,6 +241,70 @@ function Play({ data }: { data: CityData }) {
               ? `Needs ${money(selectedLm.cost)} — ${money(selectedLm.cost - game.money)} to go`
               : `Build for ${money(plotCost(selectedPlot))}`}
           </button>
+        </Sheet>
+      )}
+
+      {dayOpen && !story && !(selectedPlot && selectedLm) && (
+        <Sheet onClose={() => setDayOpen(false)}>
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+            Day {dayNumber(game.clock)} · {clockLabel(game.clock)} · {part}
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-semibold">Day and night</h2>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Choose how many minutes one full day lasts. The sun rises at {SUNRISE_H}:00 and sets at {SUNSET_H}:00.
+          </p>
+          <div className="mt-3 flex items-center gap-2">
+            <button
+              onClick={() => game.setDayMin(game.dayMin - 1)}
+              disabled={game.dayMin <= MIN_DAY_MIN}
+              aria-label="Shorter day"
+              className="game-btn bg-card px-3 disabled:opacity-50"
+            >
+              <Minus className="size-4" />
+            </button>
+            <label className="flex flex-1 items-center justify-center gap-2 rounded-lg border-2 border-foreground bg-background px-3 py-2 text-sm font-semibold">
+              <input
+                type="number"
+                inputMode="numeric"
+                min={MIN_DAY_MIN}
+                max={MAX_DAY_MIN}
+                value={game.dayMin}
+                onChange={(e) => {
+                  const n = Number(e.target.value);
+                  if (e.target.value !== "" && Number.isFinite(n)) game.setDayMin(n);
+                }}
+                aria-label="Minutes per day"
+                className="w-14 bg-transparent text-center text-lg tabular-nums outline-hidden"
+              />
+              minutes per day
+            </label>
+            <button
+              onClick={() => game.setDayMin(game.dayMin + 1)}
+              disabled={game.dayMin >= MAX_DAY_MIN}
+              aria-label="Longer day"
+              className="game-btn bg-card px-3 disabled:opacity-50"
+            >
+              <Plus className="size-4" />
+            </button>
+          </div>
+          <div className="mt-3 flex flex-wrap gap-2">
+            {DAY_PRESETS.map((m) => (
+              <button
+                key={m}
+                onClick={() => game.setDayMin(m)}
+                aria-pressed={game.dayMin === m}
+                className={`rounded-full border-2 border-foreground px-3 py-1 text-xs font-semibold ${
+                  game.dayMin === m ? "bg-foreground text-background" : "bg-card text-card-foreground"
+                }`}
+              >
+                {m} min{m === DEFAULT_DAY_MIN ? " · standard" : ""}
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-sm">
+            Rent is paid by the day: your town earns {money(game.incomeDay)} a day, which is{" "}
+            {money(game.incomeDay / game.dayMin)} a minute at this speed. A shorter day pays you sooner.
+          </p>
         </Sheet>
       )}
 
@@ -273,8 +354,8 @@ function Play({ data }: { data: CityData }) {
             {listed.length === 0 ? (
               <p className="mt-6 rounded-lg border-2 border-foreground bg-card p-3 text-sm">
                 Nothing here fits your budget yet.{" "}
-                {game.income > 0
-                  ? `Your buildings are earning ${money(game.income * 60)} a minute, so check back soon.`
+                {game.incomeDay > 0
+                  ? `Your buildings are earning ${money(game.incomeDay)} a day, so check back soon.`
                   : "Try another type above."}
               </p>
             ) : (
@@ -288,7 +369,7 @@ function Play({ data }: { data: CityData }) {
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{plotName(p)}</p>
                       <p className="text-xs text-muted-foreground">
-                        {KIND_LABEL[p.k]} · costs {money(plotCost(p))} · earns £{(plotIncome(p) * 60).toFixed(1)}/min
+                        {KIND_LABEL[p.k]} · costs {money(plotCost(p))} · earns £{plotIncomePerDay(p).toFixed(1)}/day
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-3">
@@ -335,8 +416,8 @@ function Play({ data }: { data: CityData }) {
                 You start with {money(START_MONEY)}, and bigger plots cost more.
               </Rule>
               <Rule title="2. Buildings pay you rent">
-                Every finished building pays you money each second, for ever. That is the only way to earn. The more
-                you build, the faster your money grows.
+                Every finished building pays you rent every game day, for ever, trickling in through the day and
+                the night. That is the only way to earn. The more you build, the faster your money grows.
               </Rule>
               <Rule title="3. Each type is different">
                 <table className="mt-2 w-full text-left text-xs tabular-nums">
@@ -359,9 +440,7 @@ function Play({ data }: { data: CityData }) {
                               : `£${COST_PER_M2[k].toFixed(2)} per m²`}
                         </td>
                         <td className="py-1">
-                          {PAYBACK_SECONDS[k] % 60 === 0
-                            ? `${PAYBACK_SECONDS[k] / 60} min`
-                            : `${Math.floor(PAYBACK_SECONDS[k] / 60)} min ${PAYBACK_SECONDS[k] % 60} s`}
+                          {paybackDays(k).toFixed(1)} days
                         </td>
                       </tr>
                     ))}
@@ -381,7 +460,13 @@ function Play({ data }: { data: CityData }) {
                 your money goes. Crew sizes are {CREW_SIZES.join(", ")} and the upgrades cost{" "}
                 {CREW_UPGRADE_COSTS.map(money).join(", ")}.
               </Rule>
-              <Rule title="7. Not sure what to build?">
+              <Rule title="7. Day and night">
+                A full day lasts {game.dayMin} {game.dayMin === 1 ? "minute" : "minutes"}; tap the clock at the top
+                to choose between {MIN_DAY_MIN} and {MAX_DAY_MIN}. Rent is counted per day, so a shorter day pays
+                you sooner. The sun rises at {SUNRISE_H}:00 and sets at {SUNSET_H}:00. Roads are busiest at 8:00 and
+                17:00 and almost empty at night, when the street lamps and the windows of your buildings light up.
+              </Rule>
+              <Rule title="8. Not sure what to build?">
                 Open the Build list. It only shows plots you can afford right now, with the best earners at the top.
               </Rule>
             </ol>

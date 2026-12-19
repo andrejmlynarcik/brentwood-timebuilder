@@ -5,7 +5,9 @@ import type { CityData } from "@/game/data";
 import {
   KX,
   KY,
+  activeVehicles,
   createTraffic,
+  scatterLamps,
   signalPhase,
   stepTraffic,
   trainPoses,
@@ -13,12 +15,17 @@ import {
   type LL,
   type Pose,
 } from "@/game/traffic";
+import { darkness, hourOf, trafficShare } from "@/game/daylight";
+import { dayNight, mix, nightOf } from "./colour";
 
 const CAR_COLOURS = ["#3f5f8a", "#b8463a", "#e8e2d2", "#4a4a4a", "#6f8f6a", "#c9a23f", "#8a8f98"];
 const BUS = "#c8102e";
 const TRAIN = "#f1f0f4";
 const TRAIN_BAND = "#6950a1";
 const POLE = "#4a4640";
+const LAMP_HEAD = "#ffe9a8";
+const HEADLIGHT = "#fff6cf";
+const TAIL_LIGHT = "#ff3b30";
 const SIGNAL_COLOURS = ["#3fbf5f", "#f2b01e", "#e0362c"];
 
 type Feature = {
@@ -49,9 +56,22 @@ const box = (
 ): Feature => ({
   type: "Feature",
   ...(id === undefined ? {} : { id }),
-  properties: { b, t, col },
+  properties: { b, t, col, ncol: nightOf(col) },
   geometry: { type: "Polygon", coordinates: [rect(c, pose?.ux ?? 1, pose?.uy ?? 0, half, halfW)] },
 });
+
+/** Lamp heads and other lights keep their colour after dark. */
+const glowing = (f: Feature): Feature => {
+  f.properties["ncol"] = f.properties["col"] ?? "";
+  return f;
+};
+const ahead = (p: Pose, m: number): LL => [p.c[0] + (p.ux * m) / KX, p.c[1] + (p.uy * m) / KY];
+
+export interface StreetLife {
+  stop: () => void;
+  /** 0 by day, 1 at night: lamps glow and street furniture darkens. */
+  setDarkness: (d: number) => void;
+}
 
 function shrink(g: LL[], f: number): LL[] {
   let x = 0;
@@ -65,13 +85,19 @@ function shrink(g: LL[], f: number): LL[] {
   return g.map((p): LL => [x + (p[0] - x) * f, y + (p[1] - y) * f]);
 }
 
-export function addStreet(map: MlMap, data: CityData, before: string): () => void {
+export function addStreet(
+  map: MlMap,
+  data: CityData,
+  before: string,
+  getClock: () => number,
+): StreetLife {
   const { street } = data;
   const fixed: Feature[] = [];
   const points: Feature[] = [];
   for (const c of street.signals) fixed.push(box(c, 0.22, 0, 3.4, POLE));
-  for (const c of street.lamps) {
-    fixed.push(box(c, 0.14, 0, 5.2, POLE), box(c, 0.45, 5.2, 5.6, "#ffe9a8"));
+  // OpenStreetMap records very few lamps here, so the rest are scattered along the roads.
+  for (const c of [...street.lamps, ...scatterLamps(data.roads, street.lamps)]) {
+    fixed.push(box(c, 0.14, 0, 5.2, POLE), glowing(box(c, 0.45, 5.2, 5.6, LAMP_HEAD)));
     points.push({ type: "Feature", properties: { k: "lamp" }, geometry: { type: "Point", coordinates: c } });
   }
   for (const s of street.stops) {
@@ -85,13 +111,13 @@ export function addStreet(map: MlMap, data: CityData, before: string): () => voi
   for (const p of street.platforms) {
     fixed.push({
       type: "Feature",
-      properties: { b: 0, t: 1, col: "#b9b2a2" },
+      properties: { b: 0, t: 1, col: "#b9b2a2", ncol: nightOf("#b9b2a2") },
       geometry: { type: "Polygon", coordinates: [p.g] },
     });
     if (p.roof)
       fixed.push({
         type: "Feature",
-        properties: { b: 4, t: 4.4, col: "#7d8a8f" },
+        properties: { b: 4, t: 4.4, col: "#7d8a8f", ncol: nightOf("#7d8a8f") },
         geometry: { type: "Polygon", coordinates: [shrink(p.g, 0.7)] },
       });
   }
@@ -134,7 +160,7 @@ export function addStreet(map: MlMap, data: CityData, before: string): () => voi
       paint: {
         "circle-radius": ["interpolate", ["exponential", 2], ["zoom"], 15, 3, 19, 46],
         "circle-color": "#ffd76a",
-        "circle-opacity": 0.35,
+        "circle-opacity": 0,
         "circle-blur": 0.8,
         "circle-pitch-alignment": "map",
       },
@@ -190,8 +216,20 @@ export function addStreet(map: MlMap, data: CityData, before: string): () => voi
       },
     } as never);
 
+  let dark = 0;
+  const setDarkness = (d: number) => {
+    dark = d;
+    map.setPaintProperty(
+      "street-fixed",
+      "fill-extrusion-color",
+      dayNight(d, ["to-color", ["get", "col"]], ["to-color", ["get", "ncol"]]) as never,
+    );
+    map.setPaintProperty("street-glow", "circle-opacity", 0.04 + 0.5 * d);
+  };
+
   // People who ask for reduced motion get the street furniture without moving traffic.
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => undefined;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    return { stop: () => undefined, setDarkness };
 
   const sim = createTraffic(data.roads, street, { cars: 70, buses: 8 });
   const phases = street.signals.map(() => -1);
@@ -213,19 +251,39 @@ export function addStreet(map: MlMap, data: CityData, before: string): () => voi
     if (now - drawn < 40 || map.getZoom() < 14.5) return;
     drawn = now;
     const out: Feature[] = [];
-    for (const v of sim.vehicles) {
+    // Fewer vehicles are out at quiet hours; after dark they dim and switch their lights on.
+    const hour = hourOf(getClock());
+    const night = darkness(hour) > 0.4;
+    const shade = (col: string) => mix(col, "#121829", dark * 0.6);
+    for (const v of activeVehicles(sim, trafficShare(hour))) {
       const p = vehiclePose(sim, v);
-      if (v.kind === "bus") out.push(box(p.c, 5.2, 0.3, 4.3, BUS, p, 1.25));
+      const bus = v.kind === "bus";
+      const half = bus ? 5.2 : 2.1;
+      if (bus) out.push(box(p.c, half, 0.3, 4.3, shade(BUS), p, 1.25));
       else {
         const col = CAR_COLOURS[v.tint % CAR_COLOURS.length] ?? "#4a4a4a";
-        out.push(box(p.c, 2.1, 0.25, 1.1, col, p, 0.9), box(p.c, 1.1, 1.1, 1.6, "#2f3338", p, 0.8));
+        out.push(
+          box(p.c, half, 0.25, 1.1, shade(col), p, 0.9),
+          box(p.c, 1.1, 1.1, 1.6, shade("#2f3338"), p, 0.8),
+        );
+      }
+      if (night) {
+        const w = bus ? 1.25 : 0.9;
+        out.push(
+          box(ahead(p, half), 0.14, 0.5, 1, HEADLIGHT, p, w),
+          box(ahead(p, -half), 0.14, 0.5, 1, TAIL_LIGHT, p, w),
+        );
       }
     }
+    // Carriage windows stay lit, so trains show up at night.
     for (const tr of sim.trains)
       for (const p of trainPoses(sim, tr))
-        out.push(box(p.c, 10.6, 0.4, 1.5, TRAIN_BAND, p, 1.4), box(p.c, 10.6, 1.5, 3.9, TRAIN, p, 1.4));
+        out.push(
+          box(p.c, 10.6, 0.4, 1.5, shade(TRAIN_BAND), p, 1.4),
+          box(p.c, 10.6, 1.5, 3.9, mix(TRAIN, "#ffe9a8", dark * 0.5), p, 1.4),
+        );
     (map.getSource("street-vehicles") as GeoJSONSource | undefined)?.setData(fc(out));
   };
   raf = requestAnimationFrame(tick);
-  return () => cancelAnimationFrame(raf);
+  return { stop: () => cancelAnimationFrame(raf), setDarkness };
 }

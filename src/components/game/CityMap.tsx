@@ -6,24 +6,9 @@ import type { CityData } from "@/game/data";
 import { glbModelFor } from "@/game/glbModels";
 import { buildModel } from "./models";
 import type { GlbLayer } from "./glbLayer";
-import { addStreet } from "./streetLayer";
-
-// Canvas colours: WebGL paint cannot read CSS variables, so the map palette lives here.
-const C = {
-  paper: "#f2ead8",
-  water: "#9cc3d6",
-  plot: "#dccfb0",
-  plotLine: "#85754f",
-  parkEmpty: "#e6e3c4",
-  park: "#93b874",
-  wood: "#6f9a5c",
-  road: "#fffaf0",
-  roadEdge: "#8a7a5c",
-  path: "#b3a482",
-  rail: "#4a4640",
-  ink: "#3a342a",
-  landmarkEmpty: "#f3da86",
-};
+import { addStreet, type StreetLife } from "./streetLayer";
+import { DAY as C, startDaylight } from "./dayLayer";
+import { litOf, nightOf } from "./colour";
 
 export interface CityMapHandle {
   focus: (c: [number, number]) => void;
@@ -33,6 +18,8 @@ interface Props {
   data: CityData;
   built: ReadonlySet<number>;
   onTap: (plotId: number) => void;
+  /** Game days played so far, read every frame for the time of day. */
+  getClock: () => number;
 }
 
 const isBuilt = ["boolean", ["feature-state", "built"], false];
@@ -59,12 +46,14 @@ async function loadMapLibrary() {
   }
 }
 
-const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built, onTap }, ref) {
+const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built, onTap, getClock }, ref) {
   const el = useRef<HTMLDivElement>(null);
+  const sky = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const markers = useRef(new Map<number, Marker>());
   const applied = useRef(new Set<number>());
   const glbRef = useRef<GlbLayer | null>(null);
+  const darkRef = useRef(0);
   const builtRef = useRef(built);
   builtRef.current = built;
   const tapRef = useRef(onTap);
@@ -79,7 +68,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
   useEffect(() => {
     let cancelled = false;
     let map: MlMap | null = null;
-    let stopStreet = () => {};
+    let street: StreetLife | null = null;
+    let stopDay = () => {};
     void loadMapLibrary().then(
       (ml) => {
         if (cancelled || !el.current) return;
@@ -114,7 +104,15 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
             : (glbPlots.has(p.id) ? [plinth(p)] : buildModel(p)).map((m) => ({
                 type: "Feature" as const,
                 id: p.id,
-                properties: { k: p.k, b: m.b, t: m.t, col: m.col, body: m.body },
+                properties: {
+                  k: p.k,
+                  b: m.b,
+                  t: m.t,
+                  col: m.col,
+                  ncol: nightOf(m.col),
+                  lcol: litOf(m.col),
+                  body: m.body,
+                },
                 geometry: poly(m.ring),
               })),
         );
@@ -350,7 +348,19 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
         {
           const m = map;
           m.once("load", () => {
-            if (!cancelled) stopStreet = addStreet(m, data, "plot-lines");
+            if (cancelled) return;
+            street = addStreet(m, data, "plot-lines", getClock);
+            stopDay = startDaylight(m, {
+              plots: data.plots,
+              getClock,
+              getBuilt: () => builtRef.current,
+              sky: sky.current,
+              onDarkness: (d) => {
+                street?.setDarkness(d);
+                glbRef.current?.setDarkness(d);
+                darkRef.current = d;
+              },
+            });
           });
         }
 
@@ -363,6 +373,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
                 if (cancelled) return;
                 m.addLayer(layer, "plot-lines");
                 glbRef.current = layer;
+                layer.setDarkness(darkRef.current);
                 for (const { plotId } of glbModels)
                   layer.setVisible(plotId, builtRef.current.has(plotId));
               })
@@ -379,14 +390,15 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
     );
     return () => {
       cancelled = true;
-      stopStreet();
+      stopDay();
+      street?.stop();
       markers.current.clear();
       applied.current = new Set();
       glbRef.current = null;
       map?.remove();
       mapRef.current = null;
     };
-  }, [data]);
+  }, [data, getClock]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -406,6 +418,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
   return (
     <div className="absolute inset-0" data-map-ready={ready ? "" : undefined}>
       <div ref={el} className="h-full w-full" />
+      <div ref={sky} aria-hidden className="sky-glow pointer-events-none absolute inset-0 opacity-0" />
       {failed && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background px-6 text-center">
           <p className="text-sm text-muted-foreground">
