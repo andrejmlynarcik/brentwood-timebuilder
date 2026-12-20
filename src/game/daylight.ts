@@ -1,5 +1,4 @@
-// Day and night. Canvas colours for it live in src/components/game/dayLayer.ts.
-// Day and night rules. Pure TypeScript: no React, no map imports.
+// Day and night rules. Pure TypeScript: no React, no map imports. Map colours: dayLayer.ts.
 // The clock is counted in game days: 0.25 is 06:00 on the first day, 1.5 is noon on the second.
 
 export const DEFAULT_DAY_MIN = 3;

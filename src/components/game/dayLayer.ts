@@ -95,7 +95,7 @@ export function startDaylight(map: MlMap, o: Options): () => void {
   );
 
   const set = (layer: string, prop: string, value: unknown) => {
-    if (map.getLayer(layer)) map.setPaintProperty(layer, prop, value as never);
+    if (map.getLayer(layer)) map.setPaintProperty(layer, prop as never, value as never);
   };
   const lit = new Set<number>();
   let darkKey = -1;

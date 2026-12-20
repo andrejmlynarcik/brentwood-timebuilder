@@ -224,7 +224,7 @@ export function addStreet(
       "fill-extrusion-color",
       dayNight(d, ["to-color", ["get", "col"]], ["to-color", ["get", "ncol"]]) as never,
     );
-    map.setPaintProperty("street-glow", "circle-opacity", 0.04 + 0.5 * d);
+    map.setPaintProperty("street-glow", "circle-opacity", 0.03 + 0.62 * d);
   };
 
   // People who ask for reduced motion get the street furniture without moving traffic.
