@@ -30,6 +30,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'White Hart model based on <a href="https://commons.wikimedia.org/wiki/File:The_White_Hart,_Brentwood_High_Street_-_geograph.org.uk_-_54568.jpg" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
   },
+  // William Hunter Memorial, Shenfield Road. OSM plot outline; proportions and the
+  // pink granite obelisk follow John Winfield's 2005 Geograph photo (see tools/blender/).
+  hunter: {
+    url: "/models/hunter.glb",
+    at: [0.30611, 51.62138],
+    rotation: 0,
+    credit:
+      'William Hunter Memorial model based on <a href="https://commons.wikimedia.org/wiki/File:The_William_Hunter_Memorial,_Brentwood,_Essex_-_geograph.org.uk_-_34065.jpg" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
