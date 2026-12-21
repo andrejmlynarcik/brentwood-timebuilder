@@ -69,6 +69,17 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Brentwood School model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_School_(Essex).jpg" target="_blank" rel="noreferrer">a photo by John Winfield</a>, CC BY-SA 2.0',
   },
+  // Brentwood Theatre, 15 Shenfield Road, set behind the Hermitage. OSM way 551333853
+  // outline; the yellow walls, curved grey canopy roof, blue column, upper windows,
+  // blue "BRENTWOOD THEATRE" lettering, doors and starry hatch follow John Winfield's
+  // 2005 Geograph photo (see tools/blender/).
+  theatre: {
+    url: "/models/theatre.glb",
+    at: [0.3064755, 51.6222195],
+    rotation: 0,
+    credit:
+      'Brentwood Theatre model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_Theatre,_Shenfield_Road,_Brentwood,_Essex_-_geograph.org.uk_-_34064.jpg" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
