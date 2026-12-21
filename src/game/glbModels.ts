@@ -49,6 +49,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'William Hunter Memorial model based on <a href="https://commons.wikimedia.org/wiki/File:The_William_Hunter_Memorial,_Brentwood,_Essex_-_geograph.org.uk_-_34065.jpg" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
   },
+  // The Swan, 123 High Street. OSM plot outline; the red brick pub, maroon fascia,
+  // arched windows, hanging baskets and swan sign follow Martin Addison's Geograph
+  // photo (see tools/blender/).
+  swan: {
+    url: "/models/swan.glb",
+    at: [0.2987865, 51.6196815],
+    rotation: 0,
+    credit:
+      'The Swan model based on <a href="https://commons.wikimedia.org/wiki/File:High_Street,_Brentwood_-_geograph.org.uk_-_957099.jpg" target="_blank" rel="noreferrer">a photo by Martin Addison</a>, CC BY-SA 2.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
