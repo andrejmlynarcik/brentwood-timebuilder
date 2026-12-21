@@ -59,6 +59,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'The Swan model based on <a href="https://commons.wikimedia.org/wiki/File:High_Street,_Brentwood_-_geograph.org.uk_-_957099.jpg" target="_blank" rel="noreferrer">a photo by Martin Addison</a>, CC BY-SA 2.0',
   },
+  // Brentwood School. Large OSM plot on the Ingrave Road side of town; the red-brick
+  // Victorian school, clock tower, cupola, railings and "OPEN MORNING" banner follow
+  // John Winfield's Geograph photo (see tools/blender/).
+  school: {
+    url: "/models/school.glb",
+    at: [0.3075035, 51.619966],
+    rotation: 0,
+    credit:
+      'Brentwood School model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_School_(Essex).jpg" target="_blank" rel="noreferrer">a photo by John Winfield</a>, CC BY-SA 2.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
