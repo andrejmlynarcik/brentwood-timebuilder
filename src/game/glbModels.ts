@@ -20,6 +20,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Cathedral model based on <a href="https://www.mapillary.com/app/?pKey=767575897234820" target="_blank" rel="noreferrer">Mapillary photos by essexboy</a>, CC BY-SA 4.0',
   },
+  // The White Hart (now the Sugar Hut), High Street. OSM way 1396481727 outline; the
+  // 2005 Geograph photo gives the High Street front, the rear wing is estimated
+  // (see tools/blender/).
+  whitehart: {
+    url: "/models/whitehart.glb",
+    at: [0.30031135, 51.62013735],
+    rotation: 0,
+    credit:
+      'White Hart model based on <a href="https://commons.wikimedia.org/wiki/File:The_White_Hart,_Brentwood_High_Street_-_geograph.org.uk_-_54568.jpg" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
