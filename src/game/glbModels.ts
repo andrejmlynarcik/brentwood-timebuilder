@@ -30,6 +30,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'White Hart model based on <a href="https://commons.wikimedia.org/wiki/File:The_White_Hart,_Brentwood_High_Street_-_geograph.org.uk_-_54568.jpg" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
   },
+  // Ruins of the Chapel of St Thomas a Becket, High Street. OSM plot outline; the flint
+  // and brick walls, railing, plaque and parking sign follow John Salmon's Geograph
+  // photo (see tools/blender/).
+  chapel: {
+    url: "/models/chapel.glb",
+    at: [0.30216, 51.62007],
+    rotation: 0,
+    credit:
+      'Chapel ruin model based on <a href="https://commons.wikimedia.org/wiki/File:St_Thomas_Chapel,_Brentwood_-_Ruin_-_geograph.org.uk_-_2657554.jpg" target="_blank" rel="noreferrer">a photo by John Salmon</a>, CC BY-SA 2.0',
+  },
   // William Hunter Memorial, Shenfield Road. OSM plot outline; proportions and the
   // pink granite obelisk follow John Winfield's 2005 Geograph photo (see tools/blender/).
   hunter: {
