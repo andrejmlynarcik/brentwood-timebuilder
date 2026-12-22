@@ -124,6 +124,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Baytree Centre model based on <a href="https://commons.wikimedia.org/wiki/File:Baytree_and_Becket%27s_Chapel_-_geograph.org.uk_-_3359817.jpg" target="_blank" rel="noreferrer">a photo by Glyn Baker</a>, CC BY-SA 2.0',
   },
+  // Brentwood Community Hospital, Crescent Drive. OSM way 122850043 outline; the
+  // brown-brick ranges with hipped tile roofs, dormers and pedimented entrance bay
+  // follow John Winfield's Geograph photo of the north-east range (see tools/blender/).
+  "Brentwood Community Hospital": {
+    url: "/models/hospital.glb",
+    at: [0.316522, 51.623308],
+    rotation: 0,
+    credit:
+      'Hospital model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_Community_Hospital,_Brentwood,_Essex_-_geograph.org.uk_-_22892.jpg" target="_blank" rel="noreferrer">a photo by John Winfield</a>, CC BY-SA 2.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
