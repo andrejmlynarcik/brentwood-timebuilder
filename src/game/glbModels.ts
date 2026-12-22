@@ -182,6 +182,14 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.302581, 51.620713],
     rotation: 0,
   },
+  // Superdrug, 49 High Street. OSM way 1144035960 outline; no freely licensed photo
+  // of the store was found, so the brick unit, flat roof, glazed shopfront and pink
+  // "Superdrug" fascia are estimated (see tools/blender/).
+  Superdrug: {
+    url: "/models/superdrug.glb",
+    at: [0.302799, 51.620773],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
