@@ -309,6 +309,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.307015, 51.622504],
     rotation: 0,
   },
+  // Brentwood Ambulance Station, Merrymeade Chase. OSM way 891302809 outline; the
+  // single-storey brick station with white fascia and roller-shutter vehicle bays
+  // follows current Google Street View imagery used as reference (not
+  // redistributed; no photo credit is registered — see tools/blender/).
+  "Brentwood Ambulance Station": {
+    url: "/models/ambulancestation.glb",
+    at: [0.306623, 51.624247],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
