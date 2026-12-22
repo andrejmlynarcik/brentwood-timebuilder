@@ -190,6 +190,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.302799, 51.620773],
     rotation: 0,
   },
+  // Lloyds Bank, High Street (Wilsons Corner). OSM plot outline; the red-brick bank
+  // with stone quoins, dentil cornice, mullioned windows, projecting white canopy
+  // fascia and clock turret follows John Winfield's 2005 Geograph photo (see tools/blender/).
+  "Lloyds Bank": {
+    url: "/models/lloyds.glb",
+    at: [0.303121, 51.620839],
+    rotation: 0,
+    credit:
+      'Lloyds Bank model based on <a href="https://www.geograph.org.uk/photo/50657" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
