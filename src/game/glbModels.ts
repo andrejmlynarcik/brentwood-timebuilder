@@ -102,6 +102,17 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Brentwood station model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_station_3rd_June_2022_01.jpg" target="_blank" rel="noreferrer">a 2022 photo by Sunil060902</a>, CC BY-SA 4.0',
   },
+  // St Thomas of Canterbury Church, Saint Thomas Road. OSM way 148525687 outline;
+  // the knapped-flint cruciform church, west tower with clock and louvred belfry,
+  // and tall slate broach spire with lucarnes follow John Salmon's Geograph photos
+  // and ECetc Church Photos' tower view (see tools/blender/).
+  stthomas: {
+    url: "/models/stthomas.glb",
+    at: [0.304627, 51.61967],
+    rotation: 0,
+    credit:
+      'St Thomas model based on <a href="https://commons.wikimedia.org/wiki/File:St_Thomas_of_Canterbury,_Brentwood_-_geograph.org.uk_-_2657566.jpg" target="_blank" rel="noreferrer">photos by John Salmon</a>, CC BY-SA 2.0, and <a href="https://commons.wikimedia.org/wiki/File:St_Thomas_of_Canterbury_Church_Tower,_Brentwood,_Essex.jpg" target="_blank" rel="noreferrer">ECetc Church Photos</a>, CC BY 4.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
