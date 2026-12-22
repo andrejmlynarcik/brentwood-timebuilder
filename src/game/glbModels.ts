@@ -300,6 +300,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.302987, 51.618152],
     rotation: 0,
   },
+  // Sawyers Church, Sawyers Hall Lane. OSM building outline (way 243825554); the
+  // modern red-brick church with glazed entrance gable, tall brick pier, flat foyer
+  // roof and barrel-vault hall follows current Google Street View imagery used as
+  // reference (not redistributed; no photo credit is registered — see tools/blender/).
+  "Sawyers Church": {
+    url: "/models/sawyerschurch.glb",
+    at: [0.307015, 51.622504],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
