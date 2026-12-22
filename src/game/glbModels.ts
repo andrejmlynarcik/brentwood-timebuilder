@@ -241,6 +241,17 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.299203, 51.61917],
     rotation: 0,
   },
+  // The Merchant, 125-127 High Street. OSM way 1059891477 outline; the stone-clad
+  // three-storey block with large windows, red panels and timber shopfront follows
+  // Martin Addison's Geograph photo of the High Street (the same photograph used
+  // for The Swan, showing this building at its left edge — see tools/blender/).
+  "The Merchant": {
+    url: "/models/merchant.glb",
+    at: [0.298599, 51.619644],
+    rotation: 0,
+    credit:
+      'The Merchant model based on <a href="https://commons.wikimedia.org/wiki/File:High_Street,_Brentwood_-_geograph.org.uk_-_957099.jpg" target="_blank" rel="noreferrer">a photo by Martin Addison</a>, CC BY-SA 2.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
