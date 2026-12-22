@@ -200,6 +200,14 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Lloyds Bank model based on <a href="https://www.geograph.org.uk/photo/50657" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
   },
+  // Waterstones, High Street. OSM plot outline; no freely licensed photo of the
+  // store was found, so the brick unit, flat roof, glazed shopfront and dark green
+  // "Waterstones" fascia are estimated (see tools/blender/).
+  Waterstones: {
+    url: "/models/waterstones.glb",
+    at: [0.301733, 51.620381],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
