@@ -91,6 +91,17 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Brentwood Town Hall model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_Town_Hall_2023.jpg" target="_blank" rel="noreferrer">a 2023 photo by Richard Kelly</a>, CC BY-SA 4.0',
   },
+  // Brentwood Railway Station, Queens Road. OSM way 121250133 outline; the red-brick
+  // Victorian station building, gabled bays, tile roofs, purple Elizabeth line fascia
+  // and teal entrance doors follow Sunil060902's 2022 photo, with the platform canopy
+  // from Smiley.toerist's 2016 interior photo (see tools/blender/).
+  station: {
+    url: "/models/station.glb",
+    at: [0.299465, 51.61381],
+    rotation: 0,
+    credit:
+      'Brentwood station model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_station_3rd_June_2022_01.jpg" target="_blank" rel="noreferrer">a 2022 photo by Sunil060902</a>, CC BY-SA 4.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
