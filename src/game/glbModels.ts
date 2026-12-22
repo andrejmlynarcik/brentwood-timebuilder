@@ -144,6 +144,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Fire station model based on <a href="https://commons.wikimedia.org/wiki/File:Fire_Station,_Brentwood,_Essex_-_geograph.org.uk_-_32618.jpg" target="_blank" rel="noreferrer">a photo by John Winfield</a>, CC BY-SA 2.0',
   },
+  // Brentwood United Reformed Church, Library Hill. OSM plot outline; the stock-brick
+  // hall with white-barged gable, polygonal glazed lantern, and single-storey
+  // entrance wing with blue doors follow Stephen McKay's Geograph photo (see tools/blender/).
+  "Brentwood United Reformed Church": {
+    url: "/models/urc.glb",
+    at: [0.302716, 51.618579],
+    rotation: 0,
+    credit:
+      'URC model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_United_Reformed_Church_-_geograph.org.uk_-_7381477.jpg" target="_blank" rel="noreferrer">a photo by Stephen McKay</a>, CC BY-SA 2.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
