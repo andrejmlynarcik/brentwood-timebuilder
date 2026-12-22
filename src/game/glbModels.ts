@@ -271,6 +271,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.312881, 51.623282],
     rotation: 0,
   },
+  // The Square, High Street / Hart Street. OSM plot outline; the grey-brown brick
+  // apartment block with red-surround sash windows, cornice and dark shopfront
+  // follows a current Rightmove listing photograph used as reference (not
+  // redistributed; tenant fascia signage at street level is left blank — see
+  // tools/blender/).
+  "The Square": {
+    url: "/models/square.glb",
+    at: [0.298303, 51.618929],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
