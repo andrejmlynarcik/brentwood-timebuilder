@@ -262,6 +262,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.292767, 51.61755],
     rotation: 0,
   },
+  // Nuffield Health Brentwood Hospital, Warley Hill. OSM way 170991726 outline; the
+  // pale panel-clad hospital block and white entrance pavilion with glazed gable,
+  // canopy and green lettering follow the hospital's own website photograph used as
+  // reference (not redistributed; no photo credit is registered — see tools/blender/).
+  "Nuffield Hospital": {
+    url: "/models/nuffield.glb",
+    at: [0.312881, 51.623282],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
