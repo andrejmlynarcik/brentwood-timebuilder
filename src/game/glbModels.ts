@@ -174,6 +174,14 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.30336, 51.620972],
     rotation: 0,
   },
+  // Boots, 51 High Street. OSM way 1144035494 outline; no freely licensed photo of
+  // the store was found, so the brick unit, flat roof, glazed shopfront and blue
+  // "Boots" fascia are estimated (see tools/blender/).
+  Boots: {
+    url: "/models/boots.glb",
+    at: [0.302581, 51.620713],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
