@@ -252,6 +252,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'The Merchant model based on <a href="https://commons.wikimedia.org/wiki/File:High_Street,_Brentwood_-_geograph.org.uk_-_957099.jpg" target="_blank" rel="noreferrer">a photo by Martin Addison</a>, CC BY-SA 2.0',
   },
+  // The Beeches (Signature at The Beeches extra-care home), off Middleton Road.
+  // OSM way 871678062 outline; the red-brick garden range with cross-gabled bays,
+  // cream wing with tall arched windows, and stock-brick entrance pavilion with
+  // glazed arch and loggia follow the developer's project photographs used as
+  // reference (not redistributed; no photo credit is registered — see tools/blender/).
+  "The Beeches": {
+    url: "/models/beeches.glb",
+    at: [0.292767, 51.61755],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
