@@ -113,6 +113,17 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'St Thomas model based on <a href="https://commons.wikimedia.org/wiki/File:St_Thomas_of_Canterbury,_Brentwood_-_geograph.org.uk_-_2657566.jpg" target="_blank" rel="noreferrer">photos by John Salmon</a>, CC BY-SA 2.0, and <a href="https://commons.wikimedia.org/wiki/File:St_Thomas_of_Canterbury_Church_Tower,_Brentwood,_Essex.jpg" target="_blank" rel="noreferrer">ECetc Church Photos</a>, CC BY 4.0',
   },
+  // The Baytree Centre, off the High Street by Becket's Chapel. OSM way 156883797
+  // outline; the Y-shaped covered mall, brick and rendered elevations, shopfronts,
+  // arm roofs and glazed entrances with green "the baytree" signs follow Glyn
+  // Baker's Geograph photo of the west entrance (see tools/blender/).
+  baytree: {
+    url: "/models/baytree.glb",
+    at: [0.3023615, 51.6195235],
+    rotation: 0,
+    credit:
+      'Baytree Centre model based on <a href="https://commons.wikimedia.org/wiki/File:Baytree_and_Becket%27s_Chapel_-_geograph.org.uk_-_3359817.jpg" target="_blank" rel="noreferrer">a photo by Glyn Baker</a>, CC BY-SA 2.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
