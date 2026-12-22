@@ -318,6 +318,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.306623, 51.624247],
     rotation: 0,
   },
+  // Brentwood Preparatory School, Middleton Hall Lane. OSM way 199011569 outline;
+  // the red-brick school with stone quoins, cream bay, gabled northern range and
+  // chimneys follows current Google Street View imagery used as reference (not
+  // redistributed; no photo credit is registered — see tools/blender/).
+  "Brentwood Preparatory School": {
+    url: "/models/prepschool.glb",
+    at: [0.311942, 51.62283],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
