@@ -208,6 +208,14 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.301733, 51.620381],
     rotation: 0,
   },
+  // Tesco Express, High Street. OSM plot outline; no freely licensed photo of the
+  // store was found, so the brick unit, flat roof, glazed shopfront and blue
+  // "TESCO express" fascia are estimated (see tools/blender/).
+  "Tesco Express": {
+    url: "/models/tesco.glb",
+    at: [0.30197, 51.620448],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
