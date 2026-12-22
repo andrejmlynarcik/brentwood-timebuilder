@@ -290,6 +290,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.303172, 51.618945],
     rotation: 0,
   },
+  // Brentwood Baptist Church, Library Hill. OSM plot outline; the red-brick church
+  // hall with white sash windows, arched brick porch, slate roof and boundary wall
+  // follows current Google Street View imagery used as reference (not
+  // redistributed; no photo credit is registered — see tools/blender/).
+  "Brentwood Baptist Church": {
+    url: "/models/baptistchurch.glb",
+    at: [0.302987, 51.618152],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
