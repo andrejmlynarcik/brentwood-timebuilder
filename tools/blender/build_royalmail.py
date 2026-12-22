@@ -11,7 +11,9 @@ sorting office from the street corner: a two-storey main block with a stone corn
 rows of tall white windows, a slate pitched roof with a tall brick chimney, a red
 Royal Mail sign and a glazed corner door; a single-storey wing with a mono-pitch
 grey roof and roller shutters fronts the yard to the west, enclosed by a brick wall
-with railings, red signs and a red gate.
+with railings, red signs and a red gate. The red sign was confirmed unchanged in
+current Google Street View imagery (accessed December 2026, used as a modelling
+reference only and not redistributed; see royalmail-sources.md).
 """
 import math
 import os
@@ -154,9 +156,11 @@ for s, vt in ((6.5, True), (14.5, False), (22.5, False)):
 wf = m.wall((16.00, 27.43), (16.00, 1.50))
 gable_tri(wf, 0.0, wf.len, 6.55, 9.40)
 wf.rect("Stone", 0.0, wf.len, 6.05, 6.45, 0, 0.16)
-# sign blanked: the 2005 reference photo's Royal Mail signage is left off so current
-# signage can be added later from an updated photograph
-wf.rect("BrickDark", 20.2, 23.4, 4.55, 5.55, 0, 0.07)
+# red Royal Mail sign on the west face: the 2005 photo's sign was verified still in
+# place (same red board) in current Google Street View imagery (see sources file)
+wf.rect("White", 20.2, 23.4, 4.55, 5.55, 0, 0.07)
+wf.rect("RedDoor", 20.45, 23.15, 4.75, 5.25, 0.07, 0.11)
+wf.rect("Gold", 21.65, 22.15, 4.85, 5.15, 0.11, 0.13)
 wf.rect("BrickDark", 24.25, 24.39, 0.0, 6.50, 0.02, 0.13)
 wf.rect("White", 0.55, 2.55, 0.10, 3.00, 0, 0.08)
 wf.rect("GlassLite", 0.70, 2.40, 0.15, 2.90, 0.08, 0.12)

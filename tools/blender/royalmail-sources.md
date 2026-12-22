@@ -10,6 +10,11 @@ helpers, exported as GLB and run through `gltf-transform optimize --compress mes
 - [Brentwood Sorting Office](https://www.geograph.org.uk/photo/50647) by John
   Winfield (Geograph 50647), CC BY-SA 2.0, taken 8 September 2005 from the street
   corner south-east of the building.
+- Current Google Street View imagery (©2026, accessed December 2026 via the Street
+  View thumbnail service) was used to check the signage: the red Royal Mail sign
+  high on the west face is still in place and unchanged. That imagery is used as a
+  modelling reference only and is not redistributed; no photo credit is registered
+  for it.
 
 What the photo gives (and the model follows):
 

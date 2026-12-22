@@ -156,8 +156,9 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   },
   // Royal Mail Brentwood Delivery Office (sorting office), High Street / Saint Thomas
   // Road corner. OSM plot outline; the red-brick main block with stone cornice, tall
-  // windows and chimney, mono-pitch wing with roller shutters, and fenced yard with
-  // red signs and gate follow John Winfield's 2005 Geograph photo (see tools/blender/).
+  // windows and chimney, red sign (checked unchanged in current Street View imagery),
+  // mono-pitch wing with roller shutters, and fenced yard with red signs and gate
+  // follow John Winfield's 2005 Geograph photo (see tools/blender/).
   "Royal Mail Brentwood HQ": {
     url: "/models/royalmail.glb",
     at: [0.303583, 51.6204],
