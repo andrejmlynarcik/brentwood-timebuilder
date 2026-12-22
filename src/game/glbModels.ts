@@ -165,6 +165,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Royal Mail sorting office model based on <a href="https://www.geograph.org.uk/photo/50647" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
   },
+  // Marks & Spencer, 43-45 High Street. OSM way 1144034766 outline; no freely licensed
+  // photo of the store was found, so the brick department store, glazed frontage,
+  // green "MARKS & SPENCER" fascia, entrance canopy and slate roof are estimated
+  // (see tools/blender/).
+  "Marks & Spencer": {
+    url: "/models/marksandspencer.glb",
+    at: [0.30336, 51.620972],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
