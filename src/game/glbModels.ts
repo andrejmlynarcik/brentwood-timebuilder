@@ -154,6 +154,17 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'URC model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_United_Reformed_Church_-_geograph.org.uk_-_7381477.jpg" target="_blank" rel="noreferrer">a photo by Stephen McKay</a>, CC BY-SA 2.0',
   },
+  // Royal Mail Brentwood Delivery Office (sorting office), High Street / Saint Thomas
+  // Road corner. OSM plot outline; the red-brick main block with stone cornice, tall
+  // windows and chimney, mono-pitch wing with roller shutters, and fenced yard with
+  // red signs and gate follow John Winfield's 2005 Geograph photo (see tools/blender/).
+  "Royal Mail Brentwood HQ": {
+    url: "/models/royalmail.glb",
+    at: [0.303583, 51.6204],
+    rotation: 0,
+    credit:
+      'Royal Mail sorting office model based on <a href="https://www.geograph.org.uk/photo/50647" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
