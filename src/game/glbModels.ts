@@ -80,6 +80,17 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Brentwood Theatre model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_Theatre,_Shenfield_Road,_Brentwood,_Essex_-_geograph.org.uk_-_34064.jpg" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
   },
+  // Brentwood Town Hall, Ingrave Road. OSM way 147246389 outline; the red-brick civic
+  // block, green doors with balcony and coat of arms, glazed canopy entrance, clock
+  // bay and pitched-roof south-east block follow Richard Kelly's 2023 photo plus older
+  // Geograph/Wikipedia views (see tools/blender/).
+  townhall: {
+    url: "/models/townhall.glb",
+    at: [0.30786, 51.6183565],
+    rotation: 0,
+    credit:
+      'Brentwood Town Hall model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_Town_Hall_2023.jpg" target="_blank" rel="noreferrer">a 2023 photo by Richard Kelly</a>, CC BY-SA 4.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
