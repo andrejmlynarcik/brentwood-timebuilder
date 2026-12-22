@@ -232,6 +232,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.303323, 51.620255],
     rotation: 0,
   },
+  // The Gardeners Arms, 27 Hart Street. OSM way 1059887754 outline; the red-brick
+  // corner pub with white ground-floor bay, black fascia lettering, dentil cornice
+  // and chamfered corner follows a 2017 pub-blog photograph used as reference
+  // (not redistributed; no photo credit is registered — see tools/blender/).
+  "The Gardeners Arms": {
+    url: "/models/gardenersarms.glb",
+    at: [0.299203, 51.61917],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
