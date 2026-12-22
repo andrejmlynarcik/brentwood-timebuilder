@@ -216,6 +216,14 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.30197, 51.620448],
     rotation: 0,
   },
+  // PureGym, High Street. OSM plot outline; no freely licensed photo of the gym was
+  // found, so the brick unit, flat roof, glazed shopfront and purple "PureGym"
+  // fascia are estimated (see tools/blender/).
+  PureGym: {
+    url: "/models/puregym.glb",
+    at: [0.300921, 51.620158],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
