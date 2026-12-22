@@ -134,6 +134,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Hospital model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_Community_Hospital,_Brentwood,_Essex_-_geograph.org.uk_-_22892.jpg" target="_blank" rel="noreferrer">a photo by John Winfield</a>, CC BY-SA 2.0',
   },
+  // Brentwood Fire Station, North Road. OSM plot outline; the grey concrete station,
+  // three red appliance doors, window-strip tower, and projecting admin block with
+  // glazed entrance canopy follow John Winfield's Geograph photo (see tools/blender/).
+  "Brentwood Fire Station": {
+    url: "/models/firestation.glb",
+    at: [0.300623, 51.622993],
+    rotation: 0,
+    credit:
+      'Fire station model based on <a href="https://commons.wikimedia.org/wiki/File:Fire_Station,_Brentwood,_Essex_-_geograph.org.uk_-_32618.jpg" target="_blank" rel="noreferrer">a photo by John Winfield</a>, CC BY-SA 2.0',
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
