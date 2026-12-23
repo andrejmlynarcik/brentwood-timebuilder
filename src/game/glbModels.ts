@@ -822,6 +822,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.304235, 51.620671],
     rotation: 0,
   },
+  // Vodafone, High Street. OSM plot outline; the phone shop with red fascia in a
+  // two-storey red-brick block with tall white sash upper windows follows current
+  // Google Street View imagery used as reference (not redistributed; no photo
+  // credit is registered — see tools/blender/).
+  Vodafone: {
+    url: "/models/vodafone.glb",
+    at: [0.304309, 51.62069],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
