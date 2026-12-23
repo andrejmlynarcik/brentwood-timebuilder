@@ -750,6 +750,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.300844, 51.619814],
     rotation: 0,
   },
+  // Beresfords Letting Agents, High Street. OSM plot outline; the estate
+  // agency with green fascia and glazed frontage in a tall brick building
+  // follows current Google Street View imagery used as reference (not
+  // redistributed; no photo credit is registered — see tools/blender/).
+  "Beresfords Letting Agents": {
+    url: "/models/beresfords.glb",
+    at: [0.301097, 51.620212],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
