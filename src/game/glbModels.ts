@@ -569,6 +569,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.298591, 51.61932],
     rotation: 0,
   },
+  // Papa John's, High Street. OSM plot outline; the takeaway with grey fascia and
+  // glazed corner shopfront in a three-storey red-brick block (long first-floor
+  // window band, small second-floor windows) follows current Google Street View
+  // imagery used as reference (not redistributed; no photo credit is registered
+  // — see tools/blender/).
+  "Papa John's": {
+    url: "/models/papajohns.glb",
+    at: [0.298707, 51.619342],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
