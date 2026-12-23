@@ -560,6 +560,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.297763, 51.619707],
     rotation: 0,
   },
+  // Turkish Kitchen Brentwood (The Kor), High Street. OSM plot outline; the
+  // restaurant with black fascia and glazed frontage in a three-storey brick
+  // block with strip windows follows current Google Street View imagery used as
+  // reference (not redistributed; no photo credit is registered — see tools/blender/).
+  "Turkish Kitchen Brentwood": {
+    url: "/models/turkishkitchen.glb",
+    at: [0.298591, 51.61932],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
