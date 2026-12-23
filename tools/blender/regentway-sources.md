@@ -42,3 +42,12 @@ What it shows (and the models follow):
   frontage of each house (taken as the long edge nearest the road), and the
   surgeries' elevations (modelled as generic brick clinics with a blank sign
   panel). Boundary fences and parked cars are not modelled.
+
+## Redo (Ongar Road houses)
+
+The 28 numbered Ongar Road houses were rebuilt in Blender with
+`tools/blender/build_ongar.py`: north frontages to Ongar Road with entrance
+porches, brick gable triangles front and back, true lofted gable roofs, ridge
+chimneys and varied brick/render finishes, replacing the first-pass stepped
+roof models. The flats blocks, bungalows and surgeries keep their first-pass
+models.
