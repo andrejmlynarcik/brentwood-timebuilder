@@ -669,6 +669,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.300196, 51.61941],
     rotation: 0,
   },
+  // Hey Joe, High Street. OSM plot outline; the bar unit with dark fascia and
+  // glazed frontage in a rendered block follows current Google Street View
+  // imagery used as reference (not redistributed; no photo credit is registered
+  // — see tools/blender/).
+  "Hey Joe": {
+    url: "/models/heyjoe.glb",
+    at: [0.300386, 51.619422],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
