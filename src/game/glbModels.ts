@@ -336,6 +336,211 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.301666, 51.618528],
     rotation: 0,
   },
+  // Regent Way / Ongar Road buildings (40 plots). OSM plot outlines; the
+  // red-brick semis, flats blocks, bungalows and surgeries follow current
+  // Google Street View imagery used as reference (not redistributed; no
+  // photo credit is registered ? see tools/blender/regentway-sources.md).
+  // Plot names were completed from OSM addresses in public/data/brentwood.json.
+  "Highwood Surgery": {
+    url: "/models/regentway_285.glb",
+    at: [0.29496, 51.6267],
+    rotation: 0,
+  },
+  "The Brambles Surgery": {
+    url: "/models/regentway_434.glb",
+    at: [0.29486, 51.62658],
+    rotation: 0,
+  },
+  "266 Ongar Road": {
+    url: "/models/regentway_435.glb",
+    at: [0.295461, 51.627779],
+    rotation: 0,
+  },
+  "Regent Way flats 3": {
+    url: "/models/regentway_875.glb",
+    at: [0.296303, 51.626948],
+    rotation: 0,
+  },
+  "Regent Way flats 2": {
+    url: "/models/regentway_876.glb",
+    at: [0.29617, 51.62708],
+    rotation: 0,
+  },
+  "Regent Way flats 1": {
+    url: "/models/regentway_877.glb",
+    at: [0.295827, 51.627117],
+    rotation: 0,
+  },
+  "Regent Way bungalow A": {
+    url: "/models/regentway_1599.glb",
+    at: [0.297109, 51.627528],
+    rotation: 0,
+  },
+  "Regent Way bungalow B": {
+    url: "/models/regentway_1600.glb",
+    at: [0.297167, 51.62751],
+    rotation: 0,
+  },
+  "Regent Way bungalow C": {
+    url: "/models/regentway_1601.glb",
+    at: [0.296981, 51.627587],
+    rotation: 0,
+  },
+  "274 Ongar Road": {
+    url: "/models/regentway_1603.glb",
+    at: [0.295164, 51.627877],
+    rotation: 0,
+  },
+  "276 Ongar Road": {
+    url: "/models/regentway_1607.glb",
+    at: [0.295093, 51.627896],
+    rotation: 0,
+  },
+  "272 Ongar Road": {
+    url: "/models/regentway_1608.glb",
+    at: [0.295234, 51.627856],
+    rotation: 0,
+  },
+  "270 Ongar Road": {
+    url: "/models/regentway_1609.glb",
+    at: [0.295314, 51.627833],
+    rotation: 0,
+  },
+  "268 Ongar Road": {
+    url: "/models/regentway_1610.glb",
+    at: [0.295382, 51.627804],
+    rotation: 0,
+  },
+  "256 Ongar Road": {
+    url: "/models/regentway_1615.glb",
+    at: [0.295811, 51.627682],
+    rotation: 0,
+  },
+  "258 Ongar Road": {
+    url: "/models/regentway_1616.glb",
+    at: [0.295741, 51.627704],
+    rotation: 0,
+  },
+  "260 Ongar Road": {
+    url: "/models/regentway_1617.glb",
+    at: [0.295671, 51.627722],
+    rotation: 0,
+  },
+  "262 Ongar Road": {
+    url: "/models/regentway_1618.glb",
+    at: [0.295601, 51.627743],
+    rotation: 0,
+  },
+  "264 Ongar Road": {
+    url: "/models/regentway_1619.glb",
+    at: [0.295531, 51.627767],
+    rotation: 0,
+  },
+  "Regent Way bungalow D": {
+    url: "/models/regentway_1620.glb",
+    at: [0.296475, 51.627797],
+    rotation: 0,
+  },
+  "Regent Way bungalow E": {
+    url: "/models/regentway_1621.glb",
+    at: [0.296581, 51.627767],
+    rotation: 0,
+  },
+  "Regent Way bungalow F": {
+    url: "/models/regentway_1622.glb",
+    at: [0.296744, 51.627709],
+    rotation: 0,
+  },
+  "Regent Way bungalow G": {
+    url: "/models/regentway_1623.glb",
+    at: [0.296865, 51.627629],
+    rotation: 0,
+  },
+  "244 Ongar Road": {
+    url: "/models/regentway_1633.glb",
+    at: [0.296348, 51.627485],
+    rotation: 0,
+  },
+  "246 Ongar Road": {
+    url: "/models/regentway_1634.glb",
+    at: [0.296275, 51.627514],
+    rotation: 0,
+  },
+  "248 Ongar Road": {
+    url: "/models/regentway_1635.glb",
+    at: [0.296203, 51.62754],
+    rotation: 0,
+  },
+  "250 Ongar Road": {
+    url: "/models/regentway_1636.glb",
+    at: [0.29613, 51.627568],
+    rotation: 0,
+  },
+  "252 Ongar Road": {
+    url: "/models/regentway_1637.glb",
+    at: [0.296057, 51.627596],
+    rotation: 0,
+  },
+  "254 Ongar Road": {
+    url: "/models/regentway_1638.glb",
+    at: [0.295984, 51.627622],
+    rotation: 0,
+  },
+  "236 Ongar Road": {
+    url: "/models/regentway_1639.glb",
+    at: [0.296652, 51.627361],
+    rotation: 0,
+  },
+  "234 Ongar Road": {
+    url: "/models/regentway_1640.glb",
+    at: [0.296716, 51.627327],
+    rotation: 0,
+  },
+  "232 Ongar Road": {
+    url: "/models/regentway_1641.glb",
+    at: [0.296781, 51.627309],
+    rotation: 0,
+  },
+  "228 Ongar Road": {
+    url: "/models/regentway_1642.glb",
+    at: [0.296937, 51.627246],
+    rotation: 0,
+  },
+  "226 Ongar Road": {
+    url: "/models/regentway_1643.glb",
+    at: [0.297003, 51.627226],
+    rotation: 0,
+  },
+  "224 Ongar Road": {
+    url: "/models/regentway_1644.glb",
+    at: [0.297068, 51.627195],
+    rotation: 0,
+  },
+  "222 Ongar Road": {
+    url: "/models/regentway_1650.glb",
+    at: [0.297133, 51.627171],
+    rotation: 0,
+  },
+  "230 Ongar Road": {
+    url: "/models/regentway_1651.glb",
+    at: [0.296846, 51.627284],
+    rotation: 0,
+  },
+  "242 Ongar Road": {
+    url: "/models/regentway_1652.glb",
+    at: [0.296443, 51.627437],
+    rotation: 0,
+  },
+  "240 Ongar Road": {
+    url: "/models/regentway_1653.glb",
+    at: [0.296505, 51.627421],
+    rotation: 0,
+  },
+  "238 Ongar Road": {
+    url: "/models/regentway_1654.glb",
+    at: [0.296566, 51.627395],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
