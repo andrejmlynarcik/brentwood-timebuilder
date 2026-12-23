@@ -327,6 +327,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.311942, 51.62283],
     rotation: 0,
   },
+  // Coptfold Road Multi-Storey Car Park. OSM way 149534355 outline; the four-deck
+  // red-brick car park with dark open-deck slots, concrete slab edges and top-deck
+  // railing follows current Google Street View imagery used as reference (not
+  // redistributed; no photo credit is registered — see tools/blender/).
+  "Coptfold Road Multi-Storey Car Park": {
+    url: "/models/coptfoldcarpark.glb",
+    at: [0.301666, 51.618528],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
