@@ -786,6 +786,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.301673, 51.620726],
     rotation: 0,
   },
+  // NatWest, High Street. OSM plot outline; the bank with purple fascia, stone
+  // surround and glazed frontage in a brick building is estimated from current
+  // Google Street View imagery used as reference (not redistributed; no photo
+  // credit is registered — see tools/blender/).
+  NatWest: {
+    url: "/models/natwest.glb",
+    at: [0.301797, 51.620066],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
