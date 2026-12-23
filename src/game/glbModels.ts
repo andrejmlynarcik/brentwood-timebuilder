@@ -651,6 +651,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.300158, 51.619958],
     rotation: 0,
   },
+  // Coral, High Street. OSM plot outline; the betting shop with blue fascia in
+  // a modern pale-rendered block follows current Google Street View imagery
+  // used as reference (not redistributed; no photo credit is registered — see
+  // tools/blender/).
+  Coral: {
+    url: "/models/coral.glb",
+    at: [0.300171, 51.619556],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
