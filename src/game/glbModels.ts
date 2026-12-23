@@ -541,6 +541,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.296566, 51.627395],
     rotation: 0,
   },
+  // St Helen's Catholic Junior School, Sawyers Hall Lane. OSM way 169276108 outline
+  // (added to the game data as a new civic plot — it was missing from the original
+  // plan); the low red-brick school blocks with dark pitched roofs, white windows
+  // and entrance sign panel follow current Google Street View imagery used as
+  // reference (not redistributed; no photo credit is registered — see tools/blender/).
+  "St Helen's Catholic Junior School": {
+    url: "/models/sthelensjuniorschool.glb",
+    at: [0.303309, 51.628612],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
