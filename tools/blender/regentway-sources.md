@@ -49,5 +49,10 @@ The 28 numbered Ongar Road houses were rebuilt in Blender with
 `tools/blender/build_ongar.py`: north frontages to Ongar Road with entrance
 porches, brick gable triangles front and back, true lofted gable roofs, ridge
 chimneys and varied brick/render finishes, replacing the first-pass stepped
-roof models. The flats blocks, bungalows and surgeries keep their first-pass
-models.
+roof models.
+
+The flats blocks, bungalows and surgeries were then rebuilt the same way with
+`tools/blender/build_regent2.py`: lofted gable roofs with brick gable plates
+(flats, surgeries), porches, a small gable window on the flats blocks, blank
+sign panels on the surgeries, and bungalows with side-gable roofs and plain
+slate ends.
