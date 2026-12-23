@@ -831,6 +831,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.304309, 51.62069],
     rotation: 0,
   },
+  // Halifax, High Street. OSM plot outline; the bank with blue fascia and glazed
+  // frontage in a three-storey red-brick block with tall white sash upper windows
+  // follows current Google Street View imagery used as reference (not
+  // redistributed; no photo credit is registered — see tools/blender/).
+  Halifax: {
+    url: "/models/halifax.glb",
+    at: [0.30479, 51.620791],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
