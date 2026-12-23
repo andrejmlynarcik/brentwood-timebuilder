@@ -687,6 +687,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.300479, 51.619462],
     rotation: 0,
   },
+  // HSBC UK, High Street. OSM plot outline; the bank with stone portico
+  // frontage and red sign panel in a brick block follows current Google Street
+  // View imagery used as reference (not redistributed; no photo credit is
+  // registered — see tools/blender/).
+  "HSBC UK": {
+    url: "/models/hsbcuk.glb",
+    at: [0.300577, 51.62015],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
