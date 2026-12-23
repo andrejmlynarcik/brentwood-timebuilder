@@ -813,6 +813,15 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.303101, 51.620329],
     rotation: 0,
   },
+  // Specsavers, High Street. OSM plot outline; the optician with green fascia
+  // and glazed corner shopfront in a brick building follows current Google
+  // Street View imagery used as reference (not redistributed; no photo credit is
+  // registered — see tools/blender/).
+  Specsavers: {
+    url: "/models/specsavers.glb",
+    at: [0.304235, 51.620671],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
