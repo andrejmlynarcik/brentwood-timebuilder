@@ -850,6 +850,16 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.305013, 51.620854],
     rotation: 0,
   },
+  // Caffè Nero, High Street. OSM plot outline; the corner cafe with a white
+  // painted ground floor, navy fascia and dark-framed glazing wrapping the street
+  // corner, under two red-brick storeys of white sash windows, follows current
+  // Google Street View imagery used as reference (not redistributed; no photo
+  // credit is registered — see tools/blender/).
+  "Caffè Nero": {
+    url: "/models/caffenro.glb",
+    at: [0.303891, 51.620578],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
