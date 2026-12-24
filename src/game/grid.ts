@@ -36,6 +36,19 @@ export interface Bounds {
   n: number;
 }
 
+/** Every tile in this box, and this many more past each edge. */
+export function tilesIn(b: Bounds, margin = 0): TileId[] {
+  const col = (x: number) => Math.floor((x * 1e6 - WEST) / STEP_LON);
+  const row = (y: number) => Math.floor((y * 1e6 - SOUTH) / STEP_LAT);
+  const out: TileId[] = [];
+  for (let r = row(b.s) - margin; r <= row(b.n) + margin; r++)
+    for (let c = col(b.w) - margin; c <= col(b.e) + margin; c++) {
+      const id = idOf(c, r);
+      if (id) out.push(id);
+    }
+  return out;
+}
+
 export function tileBounds(id: TileId): Bounds {
   const [col, row] = tileColRow(id);
   return {

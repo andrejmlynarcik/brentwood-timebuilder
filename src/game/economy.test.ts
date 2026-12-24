@@ -16,7 +16,7 @@ import {
   type RunShop,
 } from "./economy";
 import { neighbours, tileBounds, tileIdAt, type TileId } from "./grid";
-import type { TileData } from "./tileLoader";
+import { packTile, type PackedTile } from "./packTile";
 import type { TileInfo } from "./tiles";
 import { plotIncomePerDay } from "./rules";
 import { freshSave, readSave } from "./save";
@@ -29,7 +29,7 @@ const oldTown = cityFrom(
   streetFrom(read("brentwood-street") as RawStreet),
   read("tiles/index").tiles as TileInfo[],
 );
-const tile = (id: TileId): [TileId, TileData] => [id, read(`tiles/${id}`) as TileData];
+const tile = (id: TileId): [TileId, PackedTile] => [id, packTile(read(`tiles/${id}`))];
 const city = withTiles(oldTown, TUNING.startTiles.map(tile));
 const start = new Set(TUNING.startTiles);
 const own = (h: Partial<Holdings> = {}): Holdings => ({

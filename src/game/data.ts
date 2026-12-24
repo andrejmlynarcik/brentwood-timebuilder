@@ -1,7 +1,7 @@
-import type { Plot } from "./rules";
+import type { DrawnPlot, Plot } from "./rules";
 import { landmarkById } from "./landmarks";
 import type { TileId } from "./grid";
-import type { TileData } from "./tileLoader";
+import type { PackedTile } from "./packTile";
 import type { TileInfo } from "./tiles";
 import { EMPTY_STREET, type LL, type RawNetwork, type StreetData } from "./traffic";
 import type { RailwayData } from "./trains";
@@ -11,12 +11,14 @@ export interface CityData {
   rail: [number, number][][];
   water: [number, number][][];
   plots: Plot[];
+  /** The plots of the old town, with their outlines. */
+  oldPlots: DrawnPlot[];
   plotById: ReadonlyMap<number, Plot>;
   street: StreetData;
   /** Every tile there is, loaded or not. */
   tiles: ReadonlyMap<TileId, TileInfo>;
   /** The tiles loaded so far. Their plots are also in `plots`. */
-  land: ReadonlyMap<TileId, TileData>;
+  land: ReadonlyMap<TileId, PackedTile>;
 }
 
 export interface RawStreet {
@@ -68,7 +70,7 @@ export interface Raw {
   roads: [number, [number, number][], string?][];
   rail: [number, number][][];
   water: [number, number][][];
-  plots: Omit<Plot, "id">[];
+  plots: Omit<DrawnPlot, "id">[];
 }
 
 /** Turns the map file of the old town, and the list of tiles, into the game's data. */
@@ -80,6 +82,7 @@ export function cityFrom(raw: Raw, street: StreetData, infos: TileInfo[]): CityD
     water: raw.water,
     street,
     plots,
+    oldPlots: plots,
     plotById: new Map(plots.map((p) => [p.id, p])),
     tiles: new Map(infos.map((t) => [t.id, t])),
     land: new Map(),
@@ -87,7 +90,7 @@ export function cityFrom(raw: Raw, street: StreetData, infos: TileInfo[]): CityD
 }
 
 /** The same city with more tiles loaded. */
-export function withTiles(city: CityData, loaded: [TileId, TileData][]): CityData {
+export function withTiles(city: CityData, loaded: [TileId, PackedTile][]): CityData {
   const fresh = loaded.filter(([id]) => !city.land.has(id));
   if (!fresh.length) return city;
   const plots = [...city.plots, ...fresh.flatMap(([, t]) => t.plots)];

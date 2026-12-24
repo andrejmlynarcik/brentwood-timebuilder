@@ -1,7 +1,7 @@
 // Fetches map tiles and decides which ones are near enough to draw in full.
 // No React, no map imports.
-import { tileCentre, type TileId } from "./grid";
-import type { Plot } from "./rules";
+import { tileCentre, tilesIn, type Bounds, type TileId } from "./grid";
+import type { DrawnPlot } from "./rules";
 import { KX, KY, type LL } from "./traffic";
 
 export interface TileData {
@@ -9,7 +9,7 @@ export interface TileData {
   roads: [cls: number, line: LL[], name?: string][];
   rail: LL[][];
   water: LL[][];
-  plots: Plot[];
+  plots: DrawnPlot[];
   street?: {
     stops?: [number, number, string][];
     signals?: LL[];
@@ -43,19 +43,38 @@ export function pickTiles(
     .map((t) => t.id);
 }
 
+/** Tiles of ground kept drawn past each edge of the view, so a short pan needs no redraw. */
+const MARGIN = 2;
+
+/**
+ * The open tiles whose ground (roads, water, green space) is drawn: those in view and a margin
+ * round them. Returns null while the tiles drawn now still fill the view.
+ */
+export function pickGround(
+  open: ReadonlySet<TileId>,
+  view: Bounds,
+  shown: ReadonlySet<TileId>,
+): Set<TileId> | null {
+  const ofMine = (margin: number) => tilesIn(view, margin).filter((id) => open.has(id));
+  if (ofMine(0).every((id) => shown.has(id))) return null;
+  return new Set(ofMine(MARGIN));
+}
+
 export async function fetchTile(id: TileId): Promise<TileData> {
   const res = await fetch(`/data/tiles/${id}.json`);
   if (!res.ok) throw new Error(`Could not load map tile ${id}`);
   return (await res.json()) as TileData;
 }
 
-/** Fetches tiles together, trying each a few times. Rejects if any cannot be had. */
-export async function fetchTiles(
+const AT_ONCE = 24; // more would pile up in memory before they are packed
+
+/** Fetches tiles, trying each a few times. Rejects if any cannot be had. */
+export async function fetchTiles<T>(
   ids: TileId[],
-  get = fetchTile,
+  get: (id: TileId) => Promise<T>,
   pauseMs = 800,
-): Promise<[TileId, TileData][]> {
-  const patient = async (id: TileId): Promise<[TileId, TileData]> => {
+): Promise<[TileId, T][]> {
+  const patient = async (id: TileId): Promise<[TileId, T]> => {
     for (let attempt = 1; ; attempt++) {
       try {
         return [id, await get(id)];
@@ -65,5 +84,11 @@ export async function fetchTiles(
       }
     }
   };
-  return Promise.all(ids.map(patient));
+  const out: [TileId, T][] = [];
+  let next = 0;
+  const work = async () => {
+    for (let i = next++; i < ids.length; i = next++) out[i] = await patient(ids[i] as TileId);
+  };
+  await Promise.all(Array.from({ length: Math.min(AT_ONCE, ids.length) }, work));
+  return out;
 }

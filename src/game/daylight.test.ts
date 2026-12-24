@@ -36,7 +36,7 @@ describe("day and night", () => {
 });
 
 describe("rent follows the length of the day", () => {
-  const home: Plot = { id: 0, k: "home", a: 100, h: 6, c: [0.3, 51.62], g: [] };
+  const home: Plot = { id: 0, k: "home", a: 100, h: 6, c: [0.3, 51.62] };
 
   it("pays the same per second as before on the default 3 minute day", () => {
     expect(rentPerSecond(plotIncomePerDay(home), 3)).toBeCloseTo(plotIncome(home));
