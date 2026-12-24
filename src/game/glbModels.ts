@@ -5,7 +5,7 @@ export interface GlbModel {
   url: string; // served from public/
   at: [number, number]; // lng, lat of the model origin (footprint centre, ground level)
   rotation: number; // degrees clockwise from north; 0 when the file already faces north
-  credit?: string; // reference photos the model was made from, shown in the map attribution
+  credit?: string; // reference photos the model was made from, listed on the Credits screen
 }
 
 // Keyed by landmark id, or by plot name for other named buildings.
