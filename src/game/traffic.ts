@@ -1,4 +1,6 @@
 // Street life: traffic lights, cars, buses and trains. Pure TypeScript: no React, no map imports.
+import { planBuses, startBuses, stepBuses, type Bus, type BusRun } from "./buses";
+
 export type LL = [number, number];
 
 export interface StreetData {
@@ -36,13 +38,11 @@ export function signalPhase(index: number, t: number): Phase {
 
 /** Vehicles wait this far before a light that is not green. */
 export const STOP_GAP_M = 5;
-export const BUS_STOP_WAIT_S = 4;
 export const TRAIN_STOP_WAIT_S = 8;
 const CAR_SPEED = [11, 9, 6]; // m/s by road class
 const CLASS_PULL = [6, 3, 1]; // how strongly a turn prefers bigger roads
 const LANE_OFFSET = [2.6, 1.8, 1]; // metres left of the centre line (UK: drive on the left)
 const SIGNAL_SNAP_M = 20;
-const STOP_SNAP_M = 30;
 
 interface Edge {
   to: number;
@@ -55,7 +55,7 @@ export interface Graph {
   origin: LL;
   adj: Edge[][];
   signal: number[]; // signal index at this node, or -1
-  stop: boolean[]; // a bus stop is beside this node
+  index: Map<string, number>; // node at "lon,lat"
 }
 
 export interface RoadIn {
@@ -113,12 +113,7 @@ export function buildGraph(roads: RoadIn[], street: StreetData): Graph {
     const n = nearest(s, SIGNAL_SNAP_M);
     if (n >= 0) signal[n] = i;
   });
-  const stop = pos.map(() => false);
-  for (const s of street.stops) {
-    const n = nearest(s.c, STOP_SNAP_M);
-    if (n >= 0) stop[n] = true;
-  }
-  return { pos, origin, adj, signal, stop };
+  return { pos, origin, adj, signal, index };
 }
 
 export interface Vehicle {
@@ -131,6 +126,7 @@ export interface Vehicle {
   pace: number; // personal speed factor
   wait: number; // seconds left standing at a bus stop
   tint: number;
+  run?: BusRun; // buses only: the route being driven
 }
 
 interface Track {
@@ -156,6 +152,7 @@ const TRAIN_SPEED = 24;
 export interface Traffic {
   graph: Graph;
   vehicles: Vehicle[];
+  buses: Bus[]; // every bus in service, including those off the map
   tracks: Track[];
   trains: Train[];
   t: number;
@@ -172,14 +169,26 @@ function mulberry(seed: number) {
   };
 }
 
-/** Picks the next stretch of road at a junction: mostly straight on, mostly along bigger roads. */
-function nextEdge(g: Graph, from: number, at: number, bus: boolean, rand: () => number): Edge | null {
+/**
+ * Picks the next stretch of road at a junction. Buses follow their route, and get null where it
+ * leaves the map; everyone else goes mostly straight on, mostly along bigger roads.
+ */
+function nextEdge(
+  g: Graph,
+  from: number,
+  at: number,
+  run: BusRun | undefined,
+  rand: () => number,
+): Edge | null {
   const all = g.adj[at] ?? [];
-  let options = all.filter((e) => e.to !== from);
-  if (bus) {
-    const main = options.filter((e) => e.cls <= 1);
-    if (main.length) options = main;
+  if (run) {
+    const to = run.trip.nodes[run.planned + 1];
+    const e = all.find((x) => x.to === to);
+    if (!e) return null;
+    run.planned++;
+    return e;
   }
+  let options = all.filter((e) => e.to !== from);
   if (options.length === 0) options = all; // dead end: turn round
   if (options.length === 0) return null;
   const a = g.pos[from] as LL;
@@ -231,7 +240,7 @@ function makeTrack(line: LL[], origin: LL, station: LL | null): Track {
 export function createTraffic(
   roads: RoadIn[],
   street: StreetData,
-  opts: { cars: number; buses: number; seed?: number },
+  opts: { cars: number; buses: boolean; seed?: number },
 ): Traffic {
   const graph = buildGraph(roads, street);
   const rand = mulberry(opts.seed ?? 1840);
@@ -242,27 +251,29 @@ export function createTraffic(
     if (edges.some((e) => e.cls <= 1)) mainNodes.push(i);
   });
   const vehicles: Vehicle[] = [];
-  const spawn = (kind: Vehicle["kind"], pool: number[]) => {
+  const spawn = (pool: number[]) => {
     const from = pool[Math.floor(rand() * pool.length)];
     if (from === undefined) return;
-    const edges = (graph.adj[from] ?? []).filter((e) => kind === "car" || e.cls <= 1);
-    const e = edges[Math.floor(rand() * edges.length)] ?? graph.adj[from]?.[0];
+    const edges = graph.adj[from] ?? [];
+    const e = edges[Math.floor(rand() * edges.length)];
     if (!e) return;
     vehicles.push({
-      kind,
+      kind: "car",
       from,
       to: e.to,
       s: rand() * e.len * 0.5,
       len: e.len,
       cls: e.cls,
-      pace: (kind === "bus" ? 0.75 : 0.85) + rand() * 0.3,
+      pace: 0.85 + rand() * 0.3,
       wait: 0,
       tint: Math.floor(rand() * 1000),
     });
   };
   // Most cars start on the bigger roads, where real traffic is.
-  for (let i = 0; i < opts.cars; i++) spawn("car", i % 4 === 0 || !mainNodes.length ? anyNodes : mainNodes);
-  for (let i = 0; i < opts.buses; i++) spawn("bus", mainNodes.length ? mainNodes : anyNodes);
+  for (let i = 0; i < opts.cars; i++)
+    spawn(i % 4 === 0 || !mainNodes.length ? anyNodes : mainNodes);
+  const buses = opts.buses ? startBuses(graph, planBuses(graph, roads)) : [];
+  for (const b of buses) if (b.vehicle) vehicles.push(b.vehicle);
 
   // Trains stop level with the middle of the platforms; the station point itself marks the entrance.
   const platformPts = street.platforms.flatMap((p) => p.g);
@@ -285,7 +296,7 @@ export function createTraffic(
       wait: 0,
       called: false,
     });
-  return { graph, vehicles, tracks, trains, t: 0, rand };
+  return { graph, vehicles, buses, tracks, trains, t: 0, rand };
 }
 
 export function stepTraffic(sim: Traffic, dt: number): void {
@@ -304,8 +315,7 @@ export function stepTraffic(sim: Traffic, dt: number): void {
     }
     v.s += ds;
     if (v.s < v.len) continue;
-    if (v.kind === "bus" && g.stop[v.to]) v.wait = BUS_STOP_WAIT_S;
-    const e = nextEdge(g, v.from, v.to, v.kind === "bus", sim.rand);
+    const e = nextEdge(g, v.from, v.to, v.run, sim.rand);
     if (!e) continue;
     v.from = v.to;
     v.to = e.to;
@@ -313,6 +323,7 @@ export function stepTraffic(sim: Traffic, dt: number): void {
     v.cls = e.cls;
     v.s = 0;
   }
+  stepBuses(sim, dt);
   for (const tr of sim.trains) {
     const track = sim.tracks[tr.track];
     if (!track) continue;
@@ -390,11 +401,12 @@ export function trainPoses(sim: Traffic, tr: Train): Pose[] {
 
 /** The vehicles out on the road when only this share of them is driving (0 to 1). */
 export function activeVehicles(sim: Traffic, share: number): Vehicle[] {
-  const total = { car: 0, bus: 0 };
-  for (const v of sim.vehicles) total[v.kind]++;
-  const seen = { car: 0, bus: 0 };
   const k = Math.min(1, Math.max(0, share));
-  return sim.vehicles.filter((v) => seen[v.kind]++ < Math.ceil(total[v.kind] * k));
+  const cars = Math.ceil(sim.vehicles.filter((v) => v.kind === "car").length * k);
+  const buses = Math.ceil(sim.buses.length * k);
+  let seen = 0;
+  // Buses go by rank, not order, so none vanishes mid-road when another leaves the map.
+  return sim.vehicles.filter((v) => (v.kind === "bus" ? v.tint < buses : seen++ < cars));
 }
 
 const LAMP_GAP_M = [38, 48, 75]; // by road class

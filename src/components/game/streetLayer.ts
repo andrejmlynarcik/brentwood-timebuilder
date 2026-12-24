@@ -15,11 +15,22 @@ import {
   type LL,
   type Pose,
 } from "@/game/traffic";
+import { allBusStops, type BusRoute } from "@/game/buses";
 import { darkness, hourOf, trafficShare } from "@/game/daylight";
 import { dayNight, mix, nightOf } from "./colour";
 
 const CAR_COLOURS = ["#3f5f8a", "#b8463a", "#e8e2d2", "#4a4a4a", "#6f8f6a", "#c9a23f", "#8a8f98"];
 const BUS = "#c8102e";
+const BUS_GLASS = "#2b3238";
+const BUS_BLIND = "#ffb52e";
+// First and Brentwood Community Transport run green and blue buses; the other two are approximate.
+const BUS_COLOURS: Record<BusRoute["operator"], string> = {
+  "Stagecoach London": BUS,
+  "First Essex": "#3f9b46",
+  NIBSbuses: "#c9921a",
+  "Central Connect": "#7a4a9c",
+  "Brentwood Community Transport": "#2f6fb5",
+};
 const TRAIN = "#f1f0f4";
 const TRAIN_BAND = "#6950a1";
 const POLE = "#4a4640";
@@ -67,6 +78,26 @@ const glowing = (f: Feature): Feature => {
 };
 const ahead = (p: Pose, m: number): LL => [p.c[0] + (p.ux * m) / KX, p.c[1] + (p.uy * m) / KY];
 
+/** A bus body: coloured panels with a band of windows on each deck and a lit blind at the front. */
+function busParts(
+  route: BusRoute,
+  p: Pose,
+  shade: (col: string) => string,
+  lit: number,
+): Feature[] {
+  const body = shade(BUS_COLOURS[route.operator]);
+  const glass = mix(BUS_GLASS, "#ffe9a8", lit * 0.6);
+  const [half, wide] = route.doubleDecker ? [5.45, 1.27] : [4.9, 1.22];
+  // Heights where the paint changes, from the skirt up; every second band is windows.
+  const bands = route.doubleDecker ? [0.3, 1.3, 2.1, 2.75, 3.6, 4.35] : [0.3, 1.25, 2.3, 2.9];
+  const parts = bands
+    .slice(1)
+    .map((top, i) => box(p.c, half, bands[i] ?? 0, top, i % 2 ? glass : body, p, wide));
+  const blind = route.doubleDecker ? 2.2 : 2.4;
+  parts.push(box(ahead(p, half), 0.08, blind, blind + 0.4, BUS_BLIND, p, wide * 0.7));
+  return parts;
+}
+
 export interface StreetLife {
   stop: () => void;
   /** 0 by day, 1 at night: lamps glow and street furniture darkens. */
@@ -98,9 +129,13 @@ export function addStreet(
   // OpenStreetMap records very few lamps here, so the rest are scattered along the roads.
   for (const c of [...street.lamps, ...scatterLamps(data.roads, street.lamps)]) {
     fixed.push(box(c, 0.14, 0, 5.2, POLE), glowing(box(c, 0.45, 5.2, 5.6, LAMP_HEAD)));
-    points.push({ type: "Feature", properties: { k: "lamp" }, geometry: { type: "Point", coordinates: c } });
+    points.push({
+      type: "Feature",
+      properties: { k: "lamp" },
+      geometry: { type: "Point", coordinates: c },
+    });
   }
-  for (const s of street.stops) {
+  for (const s of allBusStops(street)) {
     fixed.push(box(s.c, 0.12, 0, 2.6, POLE), box(s.c, 0.4, 2.6, 3.2, BUS));
     points.push({
       type: "Feature",
@@ -136,6 +171,7 @@ export function addStreet(
   map.addSource("street-points", { type: "geojson", data: fc(points) });
   map.addSource("street-signals", { type: "geojson", data: fc(heads) });
   map.addSource("street-vehicles", { type: "geojson", data: fc([]) });
+  map.addSource("street-bus-numbers", { type: "geojson", data: fc([]) });
 
   const extrusion = (id: string, source: string, color: unknown) =>
     ({
@@ -216,6 +252,22 @@ export function addStreet(
       },
     } as never);
 
+  map.addLayer({
+    id: "street-bus-numbers",
+    type: "symbol",
+    source: "street-bus-numbers",
+    minzoom: 15,
+    layout: {
+      "text-field": ["get", "n"],
+      "text-font": ["Noto Sans Regular"],
+      "text-size": ["interpolate", ["linear"], ["zoom"], 15, 10, 18, 15],
+      "text-offset": [0, -1.4],
+      "text-allow-overlap": true,
+      "text-ignore-placement": true,
+    },
+    paint: { "text-color": "#fffaf0", "text-halo-color": ["get", "col"], "text-halo-width": 2.5 },
+  } as never);
+
   let dark = 0;
   const setDarkness = (d: number) => {
     dark = d;
@@ -231,7 +283,7 @@ export function addStreet(
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
     return { stop: () => undefined, setDarkness };
 
-  const sim = createTraffic(data.roads, street, { cars: 70, buses: 8 });
+  const sim = createTraffic(data.roads, street, { cars: 70, buses: true });
   const phases = street.signals.map(() => -1);
   let raf = 0;
   let last = performance.now();
@@ -251,16 +303,23 @@ export function addStreet(
     if (now - drawn < 40 || map.getZoom() < 14.5) return;
     drawn = now;
     const out: Feature[] = [];
+    const numbers: Feature[] = [];
     // Fewer vehicles are out at quiet hours; after dark they dim and switch their lights on.
     const hour = hourOf(getClock());
     const night = darkness(hour) > 0.4;
     const shade = (col: string) => mix(col, "#121829", dark * 0.6);
     for (const v of activeVehicles(sim, trafficShare(hour))) {
       const p = vehiclePose(sim, v);
-      const bus = v.kind === "bus";
-      const half = bus ? 5.2 : 2.1;
-      if (bus) out.push(box(p.c, half, 0.3, 4.3, shade(BUS), p, 1.25));
-      else {
+      const route = v.run?.route;
+      const half = route ? (route.doubleDecker ? 5.45 : 4.9) : 2.1;
+      if (route) {
+        out.push(...busParts(route, p, shade, dark));
+        numbers.push({
+          type: "Feature",
+          properties: { n: route.no, col: BUS_COLOURS[route.operator] },
+          geometry: { type: "Point", coordinates: p.c },
+        });
+      } else {
         const col = CAR_COLOURS[v.tint % CAR_COLOURS.length] ?? "#4a4a4a";
         out.push(
           box(p.c, half, 0.25, 1.1, shade(col), p, 0.9),
@@ -268,7 +327,7 @@ export function addStreet(
         );
       }
       if (night) {
-        const w = bus ? 1.25 : 0.9;
+        const w = route ? 1.22 : 0.9;
         out.push(
           box(ahead(p, half), 0.14, 0.5, 1, HEADLIGHT, p, w),
           box(ahead(p, -half), 0.14, 0.5, 1, TAIL_LIGHT, p, w),
@@ -283,6 +342,7 @@ export function addStreet(
           box(p.c, 10.6, 1.5, 3.9, mix(TRAIN, "#ffe9a8", dark * 0.5), p, 1.4),
         );
     (map.getSource("street-vehicles") as GeoJSONSource | undefined)?.setData(fc(out));
+    (map.getSource("street-bus-numbers") as GeoJSONSource | undefined)?.setData(fc(numbers));
   };
   raf = requestAnimationFrame(tick);
   return { stop: () => cancelAnimationFrame(raf), setDarkness };
