@@ -883,6 +883,19 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.30382, 51.620967],
     rotation: 0,
   },
+  // Royal Mail delivery office, St Thomas Road (OSM way 1144103086, name
+  // "Royal Mail"). The tall single-storey red-brick depot behind the High Street
+  // sorting office: flat roof behind a brick parapet, east frontage with tall
+  // white multi-pane end windows flanking a red door under a concrete band and
+  // three top-light windows, and brick service elevations with high windows,
+  // roller shutters and blank boards. Follows current Google Street View imagery
+  // used as reference (not redistributed; no photo credit is registered - see
+  // tools/blender/).
+  "Royal Mail": {
+    url: "/models/royalmaildelivery.glb",
+    at: [0.303907, 51.619884],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
