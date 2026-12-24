@@ -4,9 +4,11 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import type { CityData } from "@/game/data";
 import { glbModelFor } from "@/game/glbModels";
+import { TRAIN_CREDIT } from "@/game/trains";
 import { buildModel } from "./models";
 import type { GlbLayer } from "./glbLayer";
 import { addStreet, type StreetLife } from "./streetLayer";
+import type { TrainLife } from "./trainLayer";
 import { DAY as C, startDaylight } from "./dayLayer";
 import { litOf, nightOf } from "./colour";
 
@@ -69,6 +71,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
     let cancelled = false;
     let map: MlMap | null = null;
     let street: StreetLife | null = null;
+    let trains: TrainLife | null = null;
     let stopDay = () => {};
     void loadMapLibrary().then(
       (ml) => {
@@ -135,6 +138,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
             compact: true,
             customAttribution: [
               "© OpenStreetMap contributors",
+              TRAIN_CREDIT,
               ...glbModels.flatMap((m) => (m.model.credit ? [m.model.credit] : [])),
             ],
           },
@@ -357,10 +361,26 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
               sky: sky.current,
               onDarkness: (d) => {
                 street?.setDarkness(d);
+                trains?.setDarkness(d);
                 glbRef.current?.setDarkness(d);
                 darkRef.current = d;
               },
             });
+          });
+        }
+
+        {
+          const m = map;
+          m.once("load", () => {
+            void import("./trainLayer")
+              .then(({ addTrains }) =>
+                addTrains(m, ml.MercatorCoordinate, data.street, "plot-lines", getClock, () => cancelled),
+              )
+              .then((life) => {
+                trains = life;
+                life?.setDarkness(darkRef.current);
+              })
+              .catch(() => undefined); // the town works without trains if three.js fails to load
           });
         }
 
@@ -392,6 +412,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
       cancelled = true;
       stopDay();
       street?.stop();
+      trains?.stop();
       markers.current.clear();
       applied.current = new Set();
       glbRef.current = null;

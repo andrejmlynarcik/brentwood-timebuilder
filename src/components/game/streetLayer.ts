@@ -1,5 +1,5 @@
-// Street life on the map: traffic lights, lamps, bus stops, station platforms and moving
-// vehicles. Positions come from OpenStreetMap; movement comes from src/game/traffic.ts.
+// Street life on the map: traffic lights, lamps, bus stops, station platforms, cars and buses.
+// Trains are 3D models: see trainLayer.ts. Positions come from OpenStreetMap; movement comes from src/game/traffic.ts.
 import type { GeoJSONSource, Map as MlMap } from "maplibre-gl";
 import type { CityData } from "@/game/data";
 import {
@@ -9,7 +9,6 @@ import {
   createTraffic,
   scatterLamps,
   stepTraffic,
-  trainPoses,
   vehiclePose,
   type LL,
   type Pose,
@@ -29,8 +28,7 @@ const BUS_COLOURS: Record<BusRoute["operator"], string> = {
   "Central Connect": "#7a4a9c",
   "Brentwood Community Transport": "#2f6fb5",
 };
-const TRAIN = "#f1f0f4";
-const TRAIN_BAND = "#6950a1";
+const ELIZABETH = "#6950a1";
 const POLE = "#4a4640";
 const LAMP_HEAD = "#ffe9a8";
 // Red, amber and green lenses, lit and unlit, and which are lit for each thing a light shows.
@@ -183,7 +181,6 @@ export function addStreet(
   map.addSource("street-fixed", { type: "geojson", data: fc(fixed) });
   map.addSource("street-points", { type: "geojson", data: fc(points) });
   map.addSource("street-marks", { type: "geojson", data: fc(marks) });
-  map.addSource("street-vehicles", { type: "geojson", data: fc([]) });
   map.addSource("street-bus-numbers", { type: "geojson", data: fc([]) });
 
   const extrusion = (id: string, source: string, color: unknown) =>
@@ -217,7 +214,6 @@ export function addStreet(
     before,
   );
   map.addLayer(extrusion("street-fixed", "street-fixed", ["get", "col"]), before);
-  map.addLayer(extrusion("street-vehicles", "street-vehicles", ["get", "col"]), before);
   map.addLayer(
     {
       id: "street-marks",
@@ -257,7 +253,7 @@ export function addStreet(
         "text-anchor": "top",
       },
       paint: {
-        "text-color": station ? TRAIN_BAND : BUS,
+        "text-color": station ? ELIZABETH : BUS,
         "text-halo-color": "#fffaf0",
         "text-halo-width": 1.6,
       },
@@ -362,9 +358,7 @@ export function addStreet(
     if (now - drawn < 40 || map.getZoom() < 14.5) return;
     drawn = now;
     if (models) showSignals(models);
-    const out: Feature[] = [];
     const numbers: Feature[] = [];
-    const shade = (col: string) => mix(col, "#121829", dark * 0.6);
     const buses = new Map<string, Placed[]>([
       [busModel(true), []],
       [busModel(false), []],
@@ -393,14 +387,6 @@ export function addStreet(
     }
     carTypes.forEach((t, i) => models?.place(t.id, cars[i] ?? []));
     for (const [id, copies] of buses) models?.place(id, copies);
-    // Carriage windows stay lit, so trains show up at night.
-    for (const tr of sim.trains)
-      for (const p of trainPoses(sim, tr))
-        out.push(
-          box(p.c, 10.6, 0.4, 1.5, shade(TRAIN_BAND), p, 1.4),
-          box(p.c, 10.6, 1.5, 3.9, mix(TRAIN, "#ffe9a8", dark * 0.5), p, 1.4),
-        );
-    (map.getSource("street-vehicles") as GeoJSONSource | undefined)?.setData(fc(out));
     (map.getSource("street-bus-numbers") as GeoJSONSource | undefined)?.setData(fc(numbers));
   };
   raf = requestAnimationFrame(tick);
