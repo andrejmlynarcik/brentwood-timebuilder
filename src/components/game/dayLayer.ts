@@ -1,6 +1,6 @@
 // Paints the time of day onto the map: ground and building colours, lit windows, the
 // sunrise and sunset sky. The clock and its curves come from src/game/daylight.ts.
-import type { Map as MlMap } from "maplibre-gl";
+import type { GeoJSONSource, Map as MlMap } from "maplibre-gl";
 import type { Plot } from "@/game/rules";
 import { darkness, hourOf, litShare, warmth } from "@/game/daylight";
 import { dayNight, mix } from "./colour";
@@ -19,6 +19,8 @@ export const DAY = {
   rail: "#4a4640",
   ink: "#3a342a",
   landmarkEmpty: "#f3da86",
+  fog: "#c9bfa6",
+  fogLine: "#8a7a5c",
 };
 type Palette = typeof DAY;
 const NIGHT: Palette = {
@@ -35,6 +37,8 @@ const NIGHT: Palette = {
   rail: "#0c0f16",
   ink: "#dde1ee",
   landmarkEmpty: "#6d6030",
+  fog: "#0f1420",
+  fogLine: "#7683a3",
 };
 
 const isBuilt = ["boolean", ["feature-state", "built"], false];
@@ -46,7 +50,8 @@ const order = (id: number) => {
 };
 
 interface Options {
-  plots: Plot[];
+  /** The plots with buildings drawn at the moment. */
+  getPlots: () => Plot[];
   getClock: () => number;
   getBuilt: () => ReadonlySet<number>;
   sky: HTMLElement | null;
@@ -54,12 +59,18 @@ interface Options {
   onDarkness: (d: number) => void;
 }
 
-export function startDaylight(map: MlMap, o: Options): () => void {
-  map.addSource("plot-glow", {
-    type: "geojson",
-    data: {
+export interface Daylight {
+  stop: () => void;
+  /** Moves the window glow to the plots that are drawn now. */
+  refresh: () => void;
+}
+
+export function startDaylight(map: MlMap, o: Options): Daylight {
+  const glow = () =>
+    ({
       type: "FeatureCollection",
-      features: o.plots
+      features: o
+        .getPlots()
         .filter((p) => p.k !== "park")
         .map((p) => ({
           type: "Feature",
@@ -67,8 +78,8 @@ export function startDaylight(map: MlMap, o: Options): () => void {
           properties: { r: Math.min(28, Math.max(7, Math.sqrt(p.a) * 0.9)) },
           geometry: { type: "Point", coordinates: p.c },
         })),
-    } as never,
-  });
+    }) as never;
+  map.addSource("plot-glow", { type: "geojson", data: glow() });
   map.addLayer(
     {
       id: "plot-glow",
@@ -130,6 +141,11 @@ export function startDaylight(map: MlMap, o: Options): () => void {
     set("plot-lines", "line-color", ["case", ["==", ["get", "k"], "landmark"], c.ink, c.plotLine]);
     set("road-names", "text-color", c.ink);
     set("road-names", "text-halo-color", c.road);
+    set("fog", "fill-color", c.fog);
+    set("tiles-for-sale", "fill-color", c.fog);
+    set("tiles-for-sale-line", "line-color", c.fogLine);
+    set("tile-prices", "text-color", c.ink);
+    set("tile-prices", "text-halo-color", c.fog);
     set("plot-glow", "circle-opacity", ["case", isLit, 0.5 * d, 0]);
     o.onDarkness(d);
   };
@@ -172,5 +188,8 @@ export function startDaylight(map: MlMap, o: Options): () => void {
   };
   apply();
   const timer = setInterval(apply, 250);
-  return () => clearInterval(timer);
+  return {
+    stop: () => clearInterval(timer),
+    refresh: () => (map.getSource("plot-glow") as GeoJSONSource | undefined)?.setData(glow()),
+  };
 }

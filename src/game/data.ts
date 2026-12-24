@@ -1,5 +1,8 @@
 import type { Plot } from "./rules";
 import { landmarkById } from "./landmarks";
+import type { TileId } from "./grid";
+import type { TileData } from "./tileLoader";
+import type { TileInfo } from "./tiles";
 import { EMPTY_STREET, type LL, type StreetData } from "./traffic";
 
 export interface CityData {
@@ -7,10 +10,15 @@ export interface CityData {
   rail: [number, number][][];
   water: [number, number][][];
   plots: Plot[];
+  plotById: ReadonlyMap<number, Plot>;
   street: StreetData;
+  /** Every tile there is, loaded or not. */
+  tiles: ReadonlyMap<TileId, TileInfo>;
+  /** The tiles loaded so far. Their plots are also in `plots`. */
+  land: ReadonlyMap<TileId, TileData>;
 }
 
-interface RawStreet {
+export interface RawStreet {
   signals: LL[];
   lamps: LL[];
   stops: [number, number, string][];
@@ -19,41 +27,68 @@ interface RawStreet {
   tracks: LL[][];
 }
 
+export const streetFrom = (raw: RawStreet): StreetData => ({
+  signals: raw.signals,
+  lamps: raw.lamps,
+  stops: raw.stops.map(([lon, lat, name]) => ({ c: [lon, lat], name })),
+  platforms: raw.platforms.map((p) => ({ ref: p.ref, roof: p.roof === 1, g: p.g })),
+  station: raw.station,
+  tracks: raw.tracks,
+});
+
 // Street furniture is decoration: if its file fails to load the game still runs without it.
 async function loadStreet(): Promise<StreetData> {
   try {
     const res = await fetch("/data/brentwood-street.json");
     if (!res.ok) return EMPTY_STREET;
-    const raw = (await res.json()) as RawStreet;
-    return {
-      signals: raw.signals,
-      lamps: raw.lamps,
-      stops: raw.stops.map(([lon, lat, name]) => ({ c: [lon, lat], name })),
-      platforms: raw.platforms.map((p) => ({ ref: p.ref, roof: p.roof === 1, g: p.g })),
-      station: raw.station,
-      tracks: raw.tracks,
-    };
+    return streetFrom((await res.json()) as RawStreet);
   } catch {
     return EMPTY_STREET;
   }
 }
 
-interface Raw {
+export interface Raw {
   roads: [number, [number, number][], string?][];
   rail: [number, number][][];
   water: [number, number][][];
   plots: Omit<Plot, "id">[];
 }
 
-export async function loadCity(): Promise<CityData> {
-  const [res, street] = await Promise.all([fetch("/data/brentwood.json"), loadStreet()]);
-  if (!res.ok) throw new Error("Could not load the map of Brentwood");
-  const raw = (await res.json()) as Raw;
+/** Turns the map file of the old town, and the list of tiles, into the game's data. */
+export function cityFrom(raw: Raw, street: StreetData, infos: TileInfo[]): CityData {
+  const plots = raw.plots.map((p, id) => ({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h }));
   return {
     roads: raw.roads.map(([cls, line, name]) => (name ? { cls, line, name } : { cls, line })),
     rail: raw.rail,
     water: raw.water,
     street,
-    plots: raw.plots.map((p, id) => ({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h })),
+    plots,
+    plotById: new Map(plots.map((p) => [p.id, p])),
+    tiles: new Map(infos.map((t) => [t.id, t])),
+    land: new Map(),
   };
+}
+
+/** The same city with more tiles loaded. */
+export function withTiles(city: CityData, loaded: [TileId, TileData][]): CityData {
+  const fresh = loaded.filter(([id]) => !city.land.has(id));
+  if (!fresh.length) return city;
+  const plots = [...city.plots, ...fresh.flatMap(([, t]) => t.plots)];
+  return {
+    ...city,
+    plots,
+    plotById: new Map(plots.map((p) => [p.id, p])),
+    land: new Map([...city.land, ...fresh]),
+  };
+}
+
+export async function loadCity(): Promise<CityData> {
+  const [res, list, street] = await Promise.all([
+    fetch("/data/brentwood.json"),
+    fetch("/data/tiles/index.json"),
+    loadStreet(),
+  ]);
+  if (!res.ok || !list.ok) throw new Error("Could not load the map of Brentwood");
+  const { tiles } = (await list.json()) as { tiles: TileInfo[] };
+  return cityFrom((await res.json()) as Raw, street, tiles);
 }

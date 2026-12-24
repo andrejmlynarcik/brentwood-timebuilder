@@ -2,21 +2,27 @@
 // Trains are 3D models: see trainLayer.ts. Positions come from OpenStreetMap; movement comes from src/game/traffic.ts.
 import type { GeoJSONSource, Map as MlMap } from "maplibre-gl";
 import type { CityData } from "@/game/data";
+import type { TileData } from "@/game/tileLoader";
 import {
+  EMPTY_STREET,
   KX,
   KY,
   activeVehicles,
   createTraffic,
   scatterLamps,
+  setBusFleet,
   stepTraffic,
   vehiclePose,
   type LL,
   type Pose,
+  type RoadIn,
+  type StreetData,
 } from "@/game/traffic";
 import { hourOf, trafficShare } from "@/game/daylight";
 import { allBusStops, withOneWay, type BusRoute } from "@/game/buses";
 import { ROAD_HALF_M, headAspect, type Aspect } from "@/game/signals";
 import type { Placed, VehicleLayer } from "./vehicleLayer";
+import { nearOpen } from "./landLayer";
 import { dayNight, mix, nightOf } from "./colour";
 
 const BUS = "#c8102e";
@@ -86,7 +92,14 @@ export interface StreetLife {
   stop: () => void;
   /** 0 by day, 1 at night: lamps glow and street furniture darkens. */
   setDarkness: (d: number) => void;
+  /** Redraws the street furniture after the player's land has changed. */
+  refresh: () => void;
+  /** How many buses the player runs on each route. */
+  setFleet: (buses: Record<string, number>) => void;
 }
+
+const firstPoint = ({ geometry: g }: Feature): LL =>
+  g.type === "Point" ? g.coordinates : (g.coordinates[0]?.[0] ?? [0, 0]);
 
 function shrink(g: LL[], f: number): LL[] {
   let x = 0;
@@ -100,17 +113,12 @@ function shrink(g: LL[], f: number): LL[] {
   return g.map((p): LL => [x + (p[0] - x) * f, y + (p[1] - y) * f]);
 }
 
-export function addStreet(
-  map: MlMap,
-  data: CityData,
-  before: string,
-  getClock: () => number,
-): StreetLife {
-  const { street } = data;
+/** Lamps, bus stops, platforms and station signs, as solid shapes and as points for the labels. */
+function furnish(roads: RoadIn[], street: StreetData, stops: StreetData["stops"]) {
   const fixed: Feature[] = [];
   const points: Feature[] = [];
   // OpenStreetMap records very few lamps here, so the rest are scattered along the roads.
-  for (const c of [...street.lamps, ...scatterLamps(data.roads, street.lamps)]) {
+  for (const c of [...street.lamps, ...scatterLamps(roads, street.lamps)]) {
     fixed.push(box(c, 0.14, 0, 5.2, POLE), glowing(box(c, 0.45, 5.2, 5.6, LAMP_HEAD)));
     points.push({
       type: "Feature",
@@ -118,7 +126,7 @@ export function addStreet(
       geometry: { type: "Point", coordinates: c },
     });
   }
-  for (const s of allBusStops(street)) {
+  for (const s of stops) {
     fixed.push(box(s.c, 0.12, 0, 2.6, POLE), box(s.c, 0.4, 2.6, 3.2, BUS));
     points.push({
       type: "Feature",
@@ -129,13 +137,13 @@ export function addStreet(
   for (const p of street.platforms) {
     fixed.push({
       type: "Feature",
-      properties: { b: 0, t: 1, col: "#b9b2a2", ncol: nightOf("#b9b2a2") },
+      properties: { edge: 1, b: 0, t: 1, col: "#b9b2a2", ncol: nightOf("#b9b2a2") },
       geometry: { type: "Polygon", coordinates: [p.g] },
     });
     if (p.roof)
       fixed.push({
         type: "Feature",
-        properties: { b: 4, t: 4.4, col: "#7d8a8f", ncol: nightOf("#7d8a8f") },
+        properties: { edge: 1, b: 4, t: 4.4, col: "#7d8a8f", ncol: nightOf("#7d8a8f") },
         geometry: { type: "Polygon", coordinates: [shrink(p.g, 0.7)] },
       });
   }
@@ -148,6 +156,41 @@ export function addStreet(
       },
       geometry: { type: "Point", coordinates: street.station.c },
     });
+  return { fixed, points };
+}
+
+/** The same for a tile beyond the old town. */
+const furnished = new WeakMap<TileData, ReturnType<typeof furnish>>();
+function furnishTile(t: TileData) {
+  let done = furnished.get(t);
+  if (!done) {
+    const s = t.street ?? {};
+    const street: StreetData = {
+      ...EMPTY_STREET,
+      lamps: s.lamps ?? [],
+      stops: (s.stops ?? []).map(([lon, lat, name]) => ({ c: [lon, lat], name })),
+      platforms: (s.platforms ?? []).map((p) => ({ ...p, roof: p.roof === 1 })),
+      station: s.station ?? null,
+    };
+    const roads = t.roads.map(([cls, line]) => ({ cls, line }));
+    done = furnish(roads, street, street.stops);
+    furnished.set(t, done);
+  }
+  return done;
+}
+
+export function addStreet(
+  map: MlMap,
+  data: CityData,
+  before: string,
+  getClock: () => number,
+  /** Only things on open land are drawn. */
+  isOpen: (c: LL) => boolean,
+  /** The tiles near the view, whose street furniture is drawn with the old town's. */
+  nearTiles: () => TileData[],
+): StreetLife {
+  const { street } = data;
+  const { fixed, points } = furnish(data.roads, street, allBusStops(street));
 
   const sim = createTraffic(withOneWay(data.roads), street, { cars: CARS, buses: true });
   const { signals, origin } = sim.graph;
@@ -178,9 +221,20 @@ export function addStreet(
         );
   }
 
-  map.addSource("street-fixed", { type: "geojson", data: fc(fixed) });
-  map.addSource("street-points", { type: "geojson", data: fc(points) });
-  map.addSource("street-marks", { type: "geojson", data: fc(marks) });
+  setBusFleet(sim, {});
+  // Platforms (marked "edge") may reach a little past the player's land, like the trains.
+  const isNear = nearOpen(isOpen);
+  const furniture = () => {
+    const near = nearTiles().map(furnishTile);
+    const open = (all: Feature[]) => 
+      all.filter((f) => (f.properties["edge"] ? isNear : isOpen)(firstPoint(f)));
+    return Object.entries({
+      "street-fixed": [...open(fixed), ...near.flatMap((t) => t.fixed)],
+      "street-points": [...open(points), ...near.flatMap((t) => t.points)],
+      "street-marks": open(marks),
+    });
+  };
+  for (const [id, all] of furniture()) map.addSource(id, { type: "geojson", data: fc(all) });
   map.addSource("street-bus-numbers", { type: "geojson", data: fc([]) });
 
   const extrusion = (id: string, source: string, color: unknown) =>
@@ -280,14 +334,15 @@ export function addStreet(
   let models: VehicleLayer | null = null;
   let carTypes: { id: string; colours: string[] }[] = [];
   let stopped = false;
-  const posts = signals.heads.flatMap((h, head) =>
+  const allPosts = signals.heads.flatMap((h, head) =>
     h.posts.map((p) => ({ head, c: lonLat(p), ux: h.ux, uy: h.uy })),
   );
+  let posts = allPosts.filter((p) => isOpen(p.c));
   const busModel = (doubleDecker = false) => (doubleDecker ? "bus-double" : "bus-single");
   const shown: Aspect[] = [];
-  const showSignals = (layer: VehicleLayer) => {
+  const showSignals = (layer: VehicleLayer, always = false) => {
     const now = signals.heads.map((_, i) => headAspect(signals, i, sim.t));
-    if (now.every((a, i) => a === shown[i])) return;
+    if (!always && now.every((a, i) => a === shown[i])) return;
     now.forEach((a, i) => (shown[i] = a));
     for (const lens of [0, 1, 2]) {
       const lit = (p: { head: number }) => LIT[now[p.head] ?? "red"][lens] ?? false;
@@ -314,11 +369,11 @@ export function addStreet(
       map.addLayer(layer, before);
       for (const t of m.CAR_TYPES) layer.addModel(t.id, t.build(), CARS);
       for (const double of [true, false])
-        layer.addModel(busModel(double), buildBus(double), sim.buses.length);
-      layer.addModel("signal", m.buildSignalPost(), posts.length);
+        layer.addModel(busModel(double), buildBus(double), sim.depot.length);
+      layer.addModel("signal", m.buildSignalPost(), allPosts.length);
       for (const lens of [0, 1, 2]) {
-        layer.addModel(`lens-${lens}`, m.buildLens(lens), posts.length);
-        layer.addModel(`halo-${lens}`, m.buildHalo(lens), posts.length);
+        layer.addModel(`lens-${lens}`, m.buildLens(lens), allPosts.length);
+        layer.addModel(`halo-${lens}`, m.buildHalo(lens), allPosts.length);
       }
       layer.place("signal", posts);
       showSignals(layer);
@@ -340,9 +395,18 @@ export function addStreet(
     models?.setDarkness(d);
   };
 
+  const refresh = () => {
+    for (const [id, all] of furniture())
+      (map.getSource(id) as GeoJSONSource | undefined)?.setData(fc(all));
+    posts = allPosts.filter((p) => isOpen(p.c));
+    models?.place("signal", posts);
+    if (models) showSignals(models, true);
+  };
+  const setFleet = (buses: Record<string, number>) => setBusFleet(sim, buses);
+
   // People who ask for reduced motion get the street furniture without moving traffic.
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-    return { stop: () => void (stopped = true), setDarkness };
+    return { stop: () => void (stopped = true), setDarkness, refresh, setFleet };
 
   let raf = 0;
   let last = performance.now();
@@ -366,6 +430,7 @@ export function addStreet(
     const cars = carTypes.map((): Placed[] => []);
     for (const v of activeVehicles(sim, share)) {
       const p = vehiclePose(sim, v);
+      if (!isOpen(p.c)) continue;
       if (v.kind === "car") {
         const type = v.tint % (carTypes.length || 1);
         const paints = carTypes[type]?.colours ?? [];
@@ -396,5 +461,7 @@ export function addStreet(
       cancelAnimationFrame(raf);
     },
     setDarkness,
+    refresh,
+    setFleet,
   };
 }
