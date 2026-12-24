@@ -1,0 +1,627 @@
+// Small 3D models built in code: four cars shaped after ones common on Essex roads, and a
+// UK traffic light. Metres, Y up, +X forward, +Z to the right, standing on Y = 0.
+import * as THREE from "three";
+import { mergeGeometries, toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+
+/** Geometry by material: see vehicleLayer.ts. Paint takes the colour of each copy. */
+export interface Model {
+  paint?: THREE.BufferGeometry;
+  glass?: THREE.BufferGeometry;
+  trim?: THREE.BufferGeometry;
+  lamps?: THREE.BufferGeometry;
+  glow?: THREE.BufferGeometry;
+  /** Like glow, but only after dark. */
+  beams?: THREE.BufferGeometry;
+  /** Colours every part of a copy, not only the paint. */
+  tintAll?: boolean;
+}
+
+type V3 = [number, number, number];
+type Line = [number, number][]; // x (from the nose, going back) against a value
+
+const BLACK = "#16181a";
+const TYRE = "#1c1d1f";
+const ALLOY = "#b9bec4";
+const CHROME = "#cfd4d8";
+const HEADLIGHT = "#f4f8ff";
+const TAIL = "#d3121b";
+const PLATE_FRONT = "#f7f7f2";
+const PLATE_REAR = "#f5c518";
+
+// Drawn a little larger than life, so that shapes and lights read from above.
+const CAR_SCALE = 1.2;
+const SIGNAL_SCALE = 1.4;
+
+function grown(model: Model, by: number): Model {
+  for (const part of [model.paint, model.glass, model.trim, model.lamps, model.glow, model.beams])
+    part?.scale(by, by, by);
+  return model;
+}
+
+function valueAt(line: Line, x: number): number {
+  for (let i = 1; i < line.length; i++) {
+    const a = line[i - 1] as [number, number];
+    const b = line[i] as [number, number];
+    if (x <= b[0]) return a[1] + ((b[1] - a[1]) * (x - a[0])) / (b[0] - a[0] || 1);
+  }
+  return line[line.length - 1]?.[1] ?? 0;
+}
+
+function coloured(g: THREE.BufferGeometry, colour: string): THREE.BufferGeometry {
+  const out = g.index ? g.toNonIndexed() : g;
+  out.deleteAttribute("uv");
+  const c = new THREE.Color(colour);
+  const n = out.getAttribute("position").count;
+  const data = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) data.set([c.r, c.g, c.b], i * 3);
+  out.setAttribute("color", new THREE.BufferAttribute(data, 3));
+  return out;
+}
+
+const plain = (g: THREE.BufferGeometry) => {
+  const out = g.index ? g.toNonIndexed() : g;
+  out.deleteAttribute("uv");
+  return out;
+};
+
+function block(at: V3, size: V3, yaw = 0, pitch = 0): THREE.BufferGeometry {
+  return new THREE.BoxGeometry(...size)
+    .rotateZ(pitch)
+    .rotateY(yaw)
+    .translate(...at);
+}
+
+interface CarShape {
+  length: number;
+  width: number;
+  /** Distances back from the nose. */
+  axles: [number, number];
+  wheel: number; // radius
+  /** The outline along the middle: bonnet, windscreen, roof, tail. */
+  top: Line;
+  /** The bottom edge of the side windows. */
+  belt: Line;
+  screen: [number, number]; // foot and head of the windscreen
+  rear: [number, number]; // head and foot of the back window
+  windows: [number, number][];
+  sill: number; // ground clearance
+  noseRound: number; // how much the nose narrows, 0 to 1
+  roofHalf: number; // half width of the roof against the body
+  glassRoof?: boolean;
+  blackRoof?: boolean;
+  cladding?: boolean; // black plastic round the bottom
+  face: (add: Adders) => void;
+}
+
+interface Adders {
+  trim: (colour: string, ...g: THREE.BufferGeometry[]) => void;
+  lamp: (colour: string, ...g: THREE.BufferGeometry[]) => void;
+  paint: (...g: THREE.BufferGeometry[]) => void;
+  /** Mirrors a block onto both sides of the car. x is measured back from the nose. */
+  pair: (at: V3, size: V3, yaw?: number, pitch?: number) => THREE.BufferGeometry[];
+  one: (at: V3, size: V3, pitch?: number) => THREE.BufferGeometry;
+  /** A lamp lying on both flanks from x0 to x1, given its lower and upper edge at each end. */
+  wrap: (
+    x0: number,
+    edge0: [number, number],
+    x1: number,
+    edge1: [number, number],
+  ) => THREE.BufferGeometry[];
+}
+
+function buildCar(c: CarShape): Model {
+  const half = c.length / 2;
+  const w = c.width / 2;
+  const tris = { paint: [] as number[], glass: [] as number[], dark: [] as number[] };
+  const quad = (to: number[], p: V3, q: V3, r: V3, s: V3) =>
+    to.push(...p, ...q, ...r, ...p, ...r, ...s);
+
+  // The body is a skin stretched over cross-sections, from the nose to the tail.
+  const cuts = new Set<number>([
+    0,
+    0.05,
+    0.14,
+    0.3,
+    c.length - 0.3,
+    c.length - 0.14,
+    c.length - 0.05,
+    c.length,
+  ]);
+  for (const line of [c.top, c.belt]) for (const [x] of line) cuts.add(x);
+  for (const x of [...c.screen, ...c.rear, ...c.windows.flat()]) cuts.add(x);
+  const xs = [...cuts].sort((a, b) => a - b);
+  const narrow: Line = [
+    [0, 1 - c.noseRound],
+    [0.05, 1 - c.noseRound * 0.62],
+    [0.14, 1 - c.noseRound * 0.32],
+    [0.3, 1 - c.noseRound * 0.1],
+    [0.7, 1],
+    [c.length - 0.5, 1],
+    [c.length - 0.3, 0.98],
+    [c.length - 0.14, 0.95],
+    [c.length - 0.05, 0.91],
+    [c.length, 0.86],
+  ];
+  const ring = (x: number): V3[] => {
+    const top = valueAt(c.top, x);
+    const cabin = Math.min(1, Math.max(0, (top - valueAt(c.belt, x)) / 0.4));
+    const belt = Math.min(valueAt(c.belt, x), top - 0.05);
+    const k = valueAt(narrow, x) * w;
+    const lift = x < 0.14 || x > c.length - 0.14 ? 0.06 : 0;
+    const roof = k * (0.9 + (c.roofHalf - 0.9) * cabin);
+    const X = half - x;
+    return [
+      [X, c.sill + lift, k * 0.88],
+      [X, c.sill + 0.1 + lift, k * 0.97],
+      [X, (c.sill + belt) / 2 + 0.08, k],
+      [X, belt - 0.07, k * 0.985],
+      [X, belt, k * 0.945],
+      [X, top - 0.03 - 0.05 * cabin, roof],
+      [X, top - 0.008, roof * 0.78],
+      [X, top, 0],
+    ];
+  };
+  const inside = (x: number, r: [number, number]) => x > r[0] && x < r[1];
+  for (let i = 1; i < xs.length; i++) {
+    const a = ring(xs[i - 1] as number);
+    const b = ring(xs[i] as number);
+    const mid = ((xs[i - 1] as number) + (xs[i] as number)) / 2;
+    const sideGlass = c.windows.some((r) => inside(mid, r));
+    const first = c.windows[0] as [number, number];
+    const last = c.windows[c.windows.length - 1] as [number, number];
+    const pillar = !sideGlass && mid > first[0] && mid < last[1];
+    const roof = mid > c.screen[1] && mid < c.rear[0];
+    for (let j = 1; j < a.length; j++) {
+      let to = tris.paint;
+      if (j === 5) to = sideGlass ? tris.glass : pillar ? tris.dark : tris.paint;
+      if (j >= 6) {
+        if (inside(mid, c.screen) || inside(mid, c.rear) || (roof && c.glassRoof)) to = tris.glass;
+        else if (roof && c.blackRoof) to = tris.dark;
+      }
+      if (j <= 1 && c.cladding) to = tris.dark;
+      const [p, q, r, s] = [a[j - 1], b[j - 1], b[j], a[j]] as [V3, V3, V3, V3];
+      const flip = (v: V3): V3 => [v[0], v[1], -v[2]];
+      quad(to, p, s, r, q);
+      quad(to, flip(p), flip(q), flip(r), flip(s));
+    }
+  }
+  for (const [x, dir] of [
+    [0, 1],
+    [c.length, -1],
+  ] as const) {
+    const e = ring(x);
+    for (let j = 1; j < e.length; j++) {
+      const p = e[j - 1] as V3;
+      const q = e[j] as V3;
+      const pm: V3 = [p[0], p[1], -p[2]];
+      const qm: V3 = [q[0], q[1], -q[2]];
+      if (dir > 0) quad(tris.paint, p, pm, qm, q);
+      else quad(tris.paint, p, q, qm, pm);
+    }
+  }
+  const skin = (list: number[]) => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(list), 3));
+    g.computeVertexNormals();
+    return toCreasedNormals(g, 0.6);
+  };
+
+  const paint = [skin(tris.paint)];
+  const trim: THREE.BufferGeometry[] = [];
+  const lamps: THREE.BufferGeometry[] = [];
+  if (tris.dark.length) trim.push(coloured(skin(tris.dark), BLACK));
+  // Underside, so the car does not look hollow from low angles.
+  trim.push(coloured(block([0, c.sill + 0.06, 0], [c.length - 0.5, 0.08, c.width * 0.84]), BLACK));
+
+  for (const axle of c.axles)
+    for (const side of [1, -1]) {
+      const X = half - axle;
+      const r = c.wheel;
+      const face = side * (w + 0.012);
+      const disc = (radius: number, depth: number, out: number, seg = 22) =>
+        new THREE.CylinderGeometry(radius, radius, depth, seg)
+          .rotateX(Math.PI / 2)
+          .translate(X, r, face + side * (out - depth / 2));
+      const arch = new THREE.CylinderGeometry(r * 1.2, r * 1.2, 0.3, 22, 1, false, 0, Math.PI)
+        .rotateX(Math.PI / 2)
+        .rotateZ(Math.PI / 2)
+        .translate(X, r * 0.94, face - side * 0.156);
+      // The half disc must bulge upwards whichever way the rotation leaves it.
+      arch.computeBoundingBox();
+      if ((arch.boundingBox?.max.y ?? 0) < r * 1.2)
+        arch
+          .translate(-X, -r * 0.94, 0)
+          .rotateZ(Math.PI)
+          .translate(X, r * 0.94, 0);
+      trim.push(
+        coloured(arch, c.cladding ? "#2a2c2e" : BLACK),
+        coloured(disc(r, 0.2, 0.012), TYRE),
+        coloured(disc(r * 0.7, 0.02, 0.018), "#33363a"),
+        coloured(disc(r * 0.17, 0.02, 0.032, 10), ALLOY),
+      );
+      for (let k = 0; k < 5; k++) {
+        const spoke = new THREE.BoxGeometry(r * 0.17, r * 0.62, 0.02)
+          .translate(0, r * 0.38, 0)
+          .rotateZ((k * Math.PI * 2) / 5)
+          .translate(X, r, face + side * 0.018);
+        trim.push(coloured(spoke, ALLOY));
+      }
+      const rim = new THREE.TorusGeometry(r * 0.68, r * 0.045, 4, 22).translate(
+        X,
+        r,
+        face + side * 0.014,
+      );
+      trim.push(coloured(rim, ALLOY));
+    }
+
+  const flank = (x: number, y: number): number => {
+    const r = ring(x);
+    for (let j = 1; j < r.length; j++) {
+      const [p, q] = [r[j - 1] as V3, r[j] as V3];
+      if (y <= q[1]) return p[2] + ((q[2] - p[2]) * Math.max(0, y - p[1])) / (q[1] - p[1] || 1);
+    }
+    return 0;
+  };
+  const wrap: Adders["wrap"] = (x0, e0, x1, e1) => {
+    const out: number[] = [];
+    const lie = (x: number, k: 0 | 1): V3 => {
+      const f = (x - x0) / (x1 - x0);
+      const y = e0[k] + (e1[k] - e0[k]) * f;
+      const nose = x < 0.3 ? 0.014 : x > c.length - 0.3 ? -0.014 : 0;
+      return [half - x + nose, y, flank(x, y) + 0.014];
+    };
+    const stops = [x0, ...xs.filter((x) => x > x0 && x < x1), x1];
+    for (let i = 1; i < stops.length; i++) {
+      const [a, b] = [stops[i - 1] as number, stops[i] as number];
+      const [p, q, r, t] = [lie(a, 0), lie(b, 0), lie(b, 1), lie(a, 1)];
+      const flip = (v: V3): V3 => [v[0], v[1], -v[2]];
+      quad(out, p, t, r, q);
+      quad(out, flip(p), flip(q), flip(r), flip(t));
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(out), 3));
+    g.computeVertexNormals();
+    return [g];
+  };
+
+  const add: Adders = {
+    wrap,
+    trim: (colour, ...g) => trim.push(...g.map((x) => coloured(x, colour))),
+    lamp: (colour, ...g) => lamps.push(...g.map((x) => coloured(x, colour))),
+    paint: (...g) => paint.push(...g.map(plain)),
+    pair: ([x, y, z], size, yaw = 0, pitch = 0) => [
+      block([half - x, y, z], size, yaw, pitch),
+      block([half - x, y, -z], size, -yaw, pitch),
+    ],
+    one: ([x, y, z], size, pitch = 0) => block([half - x, y, z], size, 0, pitch),
+  };
+  c.face(add);
+  const mirrorAt = (c.windows[0] as [number, number])[0] + 0.12;
+  add.paint(
+    ...add.pair([mirrorAt, valueAt(c.belt, mirrorAt) + 0.05, w + 0.015], [0.12, 0.13, 0.26]),
+  );
+  add.trim(PLATE_FRONT, add.one([-0.012, c.sill + 0.24, 0], [0.02, 0.11, 0.52]));
+  add.trim(PLATE_REAR, add.one([c.length + 0.012, c.sill + 0.42, 0], [0.02, 0.11, 0.52]));
+
+  return grown(
+    {
+      paint: mergeGeometries(paint),
+      glass: skin(tris.glass),
+      trim: mergeGeometries(trim),
+      lamps: mergeGeometries(lamps),
+      beams: beam(half),
+    },
+    CAR_SCALE,
+  );
+}
+
+/** Fades from the first vertex, the middle of a round shape, to nothing at its edge. */
+function fade(g: THREE.BufferGeometry, r: number, green: number, b: number): THREE.BufferGeometry {
+  const shade = new Float32Array(g.getAttribute("position").count * 3);
+  shade.set([r, green, b], 0);
+  g.deleteAttribute("uv");
+  g.setAttribute("color", new THREE.BufferAttribute(shade, 3));
+  return g;
+}
+
+/** The pool of light on the road in front of a car whose nose is at this x. */
+export function beam(nose: number): THREE.BufferGeometry {
+  const pool = new THREE.CircleGeometry(1, 20).rotateX(-Math.PI / 2).scale(4.2, 1, 1.5);
+  return fade(pool.translate(nose + 3.6, 0.05, 0), 0.3, 0.27, 0.18);
+}
+
+/** A small hatchback in the manner of a Ford Fiesta. */
+const FORD: CarShape = {
+  length: 4.05,
+  width: 1.74,
+  axles: [0.8, 3.29],
+  wheel: 0.31,
+  top: [
+    [0, 0.7],
+    [0.14, 0.78],
+    [0.45, 0.88],
+    [1.02, 1.0],
+    [1.78, 1.42],
+    [2.15, 1.47],
+    [2.8, 1.46],
+    [3.45, 1.38],
+    [3.88, 1.0],
+    [4.0, 0.92],
+    [4.05, 0.8],
+  ],
+  belt: [
+    [0, 0.8],
+    [1.0, 0.9],
+    [3.6, 1.02],
+    [4.05, 0.9],
+  ],
+  screen: [1.02, 1.78],
+  rear: [3.45, 3.88],
+  windows: [
+    [1.42, 2.28],
+    [2.36, 3.2],
+  ],
+  sill: 0.17,
+  noseRound: 0.3,
+  roofHalf: 0.72,
+  face: ({ trim, lamp, wrap, pair, one }) => {
+    trim(BLACK, one([-0.004, 0.55, 0], [0.03, 0.17, 0.92]), one([0.0, 0.3, 0], [0.03, 0.12, 1.1]));
+    trim(
+      CHROME,
+      one([-0.018, 0.63, 0], [0.02, 0.018, 0.9]),
+      one([-0.018, 0.55, 0], [0.02, 0.014, 0.88]),
+    );
+    lamp(HEADLIGHT, ...wrap(0, [0.56, 0.67], 0.5, [0.72, 0.78]));
+    lamp(TAIL, ...wrap(3.8, [0.68, 0.88], 4.05, [0.54, 0.74]));
+    trim(BLACK, one([4.045, 0.33, 0], [0.03, 0.14, 1.1]));
+  },
+};
+
+/** A long estate in the manner of a Skoda Octavia. */
+const SKODA: CarShape = {
+  length: 4.69,
+  width: 1.83,
+  axles: [0.88, 3.57],
+  wheel: 0.33,
+  top: [
+    [0, 0.74],
+    [0.1, 0.83],
+    [0.45, 0.91],
+    [1.25, 1.0],
+    [2.02, 1.42],
+    [2.45, 1.47],
+    [3.4, 1.47],
+    [4.2, 1.42],
+    [4.55, 1.02],
+    [4.64, 0.94],
+    [4.69, 0.8],
+  ],
+  belt: [
+    [0, 0.84],
+    [1.2, 0.92],
+    [4.3, 0.98],
+    [4.69, 0.9],
+  ],
+  screen: [1.25, 2.02],
+  rear: [4.2, 4.55],
+  windows: [
+    [1.62, 2.5],
+    [2.57, 3.4],
+    [3.5, 4.12],
+  ],
+  sill: 0.16,
+  noseRound: 0.2,
+  roofHalf: 0.75,
+  face: ({ trim, lamp, wrap, pair, one }) => {
+    trim(BLACK, one([-0.004, 0.62, 0], [0.03, 0.22, 0.86]), one([0.0, 0.29, 0], [0.03, 0.12, 1.2]));
+    trim(CHROME, one([-0.016, 0.735, 0], [0.03, 0.025, 0.9]));
+    for (let k = -4; k <= 4; k++)
+      trim("#8d9398", one([-0.016, 0.62, k * 0.09], [0.02, 0.19, 0.012]));
+    lamp(
+      HEADLIGHT,
+      ...wrap(0, [0.6, 0.71], 0.4, [0.69, 0.77]),
+      ...pair([-0.004, 0.66, 0.54], [0.03, 0.09, 0.22]),
+    );
+    lamp(
+      TAIL,
+      ...wrap(4.4, [0.8, 0.9], 4.69, [0.66, 0.78]),
+      ...pair([4.692, 0.72, 0.62], [0.03, 0.1, 0.26]),
+    );
+    trim(CHROME, ...pair([3.1, 1.46, 0.6], [2.0, 0.05, 0.04]));
+  },
+};
+
+/** A smooth electric saloon in the manner of a Tesla Model 3: no grille, all-glass roof. */
+const TESLA: CarShape = {
+  length: 4.69,
+  width: 1.85,
+  axles: [0.84, 3.72],
+  wheel: 0.335,
+  top: [
+    [0, 0.58],
+    [0.1, 0.68],
+    [0.4, 0.79],
+    [1.0, 0.9],
+    [1.25, 0.95],
+    [2.1, 1.38],
+    [2.5, 1.44],
+    [3.0, 1.4],
+    [3.6, 1.24],
+    [4.1, 1.05],
+    [4.5, 1.0],
+    [4.65, 0.94],
+    [4.69, 0.8],
+  ],
+  belt: [
+    [0, 0.7],
+    [1.2, 0.88],
+    [4.0, 0.98],
+    [4.69, 0.92],
+  ],
+  screen: [1.25, 2.1],
+  rear: [2.95, 4.1],
+  windows: [
+    [1.6, 2.6],
+    [2.66, 3.5],
+  ],
+  sill: 0.14,
+  noseRound: 0.34,
+  roofHalf: 0.7,
+  glassRoof: true,
+  face: ({ trim, lamp, wrap, pair, one }) => {
+    trim(BLACK, one([0.0, 0.27, 0], [0.03, 0.09, 1.0]), one([4.68, 0.27, 0], [0.04, 0.14, 1.3]));
+    lamp(HEADLIGHT, ...wrap(0.04, [0.49, 0.55], 0.55, [0.66, 0.73]));
+    lamp(
+      TAIL,
+      ...wrap(4.35, [0.8, 0.88], 4.69, [0.64, 0.76]),
+      ...pair([4.692, 0.73, 0.62], [0.03, 0.06, 0.28]),
+    );
+  },
+};
+
+/** A square-shouldered SUV in the manner of a Toyota RAV4. */
+const TOYOTA: CarShape = {
+  length: 4.6,
+  width: 1.86,
+  axles: [0.92, 3.61],
+  wheel: 0.37,
+  top: [
+    [0, 0.92],
+    [0.08, 1.0],
+    [0.4, 1.07],
+    [1.15, 1.14],
+    [1.78, 1.6],
+    [2.1, 1.68],
+    [3.3, 1.68],
+    [4.0, 1.62],
+    [4.42, 1.18],
+    [4.55, 1.08],
+    [4.6, 0.95],
+  ],
+  belt: [
+    [0, 0.98],
+    [1.1, 1.06],
+    [4.2, 1.14],
+    [4.6, 1.05],
+  ],
+  screen: [1.15, 1.78],
+  rear: [4.0, 4.42],
+  windows: [
+    [1.48, 2.4],
+    [2.47, 3.3],
+    [3.42, 3.8],
+  ],
+  sill: 0.24,
+  noseRound: 0.16,
+  roofHalf: 0.78,
+  blackRoof: true,
+  cladding: true,
+  face: ({ trim, lamp, wrap, pair, one }) => {
+    trim(
+      BLACK,
+      one([-0.004, 0.76, 0], [0.03, 0.2, 1.0]),
+      one([-0.004, 0.5, 0], [0.03, 0.22, 1.24]),
+    );
+    trim(
+      "#8d9398",
+      one([-0.012, 0.34, 0], [0.03, 0.06, 1.0]),
+      one([4.61, 0.4, 0], [0.03, 0.08, 0.9]),
+    );
+    lamp(
+      HEADLIGHT,
+      ...wrap(0, [0.77, 0.88], 0.4, [0.86, 0.96]),
+      ...pair([-0.004, 0.82, 0.64], [0.03, 0.09, 0.2]),
+    );
+    lamp(
+      TAIL,
+      ...wrap(4.3, [0.93, 1.05], 4.6, [0.8, 0.92]),
+      ...pair([4.602, 0.86, 0.6], [0.03, 0.09, 0.34]),
+    );
+    trim("#8d9398", ...pair([2.8, 1.67, 0.64], [1.9, 0.05, 0.04]));
+  },
+};
+
+export interface CarType {
+  id: string;
+  build: () => Model;
+  /** Paint colours, commonest first. */
+  colours: string[];
+}
+
+export const CAR_TYPES: CarType[] = [
+  {
+    id: "ford",
+    build: () => buildCar(FORD),
+    colours: ["#1f56a8", "#b3202a", "#eef0ef", "#2a2d31", "#8c949b"],
+  },
+  {
+    id: "skoda",
+    build: () => buildCar(SKODA),
+    colours: ["#7d868d", "#eef0ef", "#23364f", "#2f5b45", "#202224"],
+  },
+  {
+    id: "tesla",
+    build: () => buildCar(TESLA),
+    colours: ["#f3f4f4", "#a8141f", "#3a3f45", "#1b1d20", "#27456f"],
+  },
+  {
+    id: "toyota",
+    build: () => buildCar(TOYOTA),
+    colours: ["#d9dcdc", "#7e2a2c", "#5d6a5b", "#2f4a66", "#3a3d40"],
+  },
+];
+
+const LENS_R = 0.16;
+const LENS_Y = [3.02, 2.62, 2.22]; // red, amber, green
+const FACE_X = -0.13;
+
+/** Post and head of a UK traffic light. It faces -X, towards the traffic coming at it. */
+export function buildSignalPost(): Model {
+  const parts: THREE.BufferGeometry[] = [
+    coloured(new THREE.CylinderGeometry(0.06, 0.07, 3.3, 10).translate(0.08, 1.65, 0), "#8b9094"),
+    coloured(block([0, 2.62, 0], [0.04, 1.44, 0.68]), "#f2f2ee"), // white border
+    coloured(block([-0.012, 2.62, 0], [0.04, 1.34, 0.58]), BLACK),
+    coloured(block([-0.05, 2.62, 0], [0.13, 1.24, 0.42]), "#1d1f21"),
+    coloured(block([-0.02, 0.9, 0], [0.12, 0.3, 0.2]), "#e2b714"), // push button box
+  ];
+  for (const y of LENS_Y) {
+    // A hood over each lens, open underneath.
+    const hood: number[] = [];
+    const rim = (k: number, x: number): V3 => {
+      const a = (k * Math.PI) / 8;
+      return [x, y + Math.sin(a) * (LENS_R + 0.02), Math.cos(a) * (LENS_R + 0.02)];
+    };
+    for (let k = 0; k < 8; k++) {
+      const [p, q, r, t] = [
+        rim(k, FACE_X),
+        rim(k + 1, FACE_X),
+        rim(k + 1, FACE_X - 0.2),
+        rim(k, FACE_X - 0.2),
+      ];
+      hood.push(...p, ...q, ...r, ...p, ...r, ...t, ...p, ...r, ...q, ...p, ...t, ...r); // both sides
+    }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(hood), 3));
+    g.computeVertexNormals();
+    parts.push(coloured(g, "#1d1f21"));
+  }
+  return grown({ trim: mergeGeometries(parts) }, SIGNAL_SCALE);
+}
+
+/** One lens, lit or dark depending on the colour each copy is given: 0 red, 1 amber, 2 green. */
+export function buildLens(which: number): Model {
+  const y = LENS_Y[which] as number;
+  const disc = new THREE.CircleGeometry(LENS_R, 18)
+    .rotateY(-Math.PI / 2)
+    .translate(FACE_X - 0.012, y, 0);
+  return grown({ lamps: coloured(disc, "#ffffff"), tintAll: true }, SIGNAL_SCALE);
+}
+
+/** The soft glow round a lens that is lit: bright in the middle, fading to nothing. */
+export function buildHalo(which: number): Model {
+  const y = LENS_Y[which] as number;
+  const halo = new THREE.CircleGeometry(0.7, 20)
+    .rotateY(-Math.PI / 2)
+    .translate(FACE_X - 0.21, y, 0);
+  return grown({ glow: fade(halo, 0.6, 0.6, 0.6), tintAll: true }, SIGNAL_SCALE);
+}
