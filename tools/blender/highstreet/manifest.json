@@ -1,0 +1,288 @@
+[
+ {
+  "plot": 1415,
+  "name": "Detached villa, London Road / Tower Hill",
+  "file": "hs_1415.glb",
+  "at": [
+   0.2952715,
+   51.618925
+  ],
+  "rotation": 0,
+  "triangles": 1262,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1416,
+  "name": "Terrace house 1 of 4 (west end), London Road / Tower Hill",
+  "file": "hs_1416.glb",
+  "at": [
+   0.29541,
+   51.6189855
+  ],
+  "rotation": 0,
+  "triangles": 1224,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1417,
+  "name": "Terrace house 2 of 4, London Road / Tower Hill",
+  "file": "hs_1417.glb",
+  "at": [
+   0.295493,
+   51.6190075
+  ],
+  "rotation": 0,
+  "triangles": 1222,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1418,
+  "name": "Terrace house 3 of 4, London Road / Tower Hill",
+  "file": "hs_1418.glb",
+  "at": [
+   0.295576,
+   51.6190305
+  ],
+  "rotation": 0,
+  "triangles": 1222,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1419,
+  "name": "Terrace house 4 of 4 (east end, ivy-covered), London Road / Tower Hill",
+  "file": "hs_1419.glb",
+  "at": [
+   0.295659,
+   51.6190525
+  ],
+  "rotation": 0,
+  "triangles": 1394,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 197,
+  "name": "17-25 Tower Hill (flats)",
+  "file": "hs_197.glb",
+  "at": [
+   0.295952,
+   51.619077
+  ],
+  "rotation": 0,
+  "triangles": 2548,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 763,
+  "name": "82-84 High Street (vacant)",
+  "file": "hs_763.glb",
+  "at": [
+   0.299856,
+   51.619583
+  ],
+  "rotation": 0,
+  "triangles": 2200,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 761,
+  "name": "High Street / Crown Street corner block (shops with flats above)",
+  "file": "hs_761.glb",
+  "at": [
+   0.3001885,
+   51.619697
+  ],
+  "rotation": 0,
+  "triangles": 2688,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 857,
+  "name": "75 High Street (vacant former offices)",
+  "file": "hs_857.glb",
+  "at": [
+   0.301278,
+   51.620345
+  ],
+  "rotation": 0,
+  "triangles": 1928,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1666,
+  "name": "73-73A High Street (Burger King and Costa)",
+  "file": "hs_1666.glb",
+  "at": [
+   0.3014885,
+   51.620384
+  ],
+  "rotation": 0,
+  "triangles": 1804,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1589,
+  "name": "PetsCorner",
+  "file": "hs_1589.glb",
+  "at": [
+   0.3037135,
+   51.6209315
+  ],
+  "rotation": 0,
+  "triangles": 1358,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1591,
+  "name": "Smile HQ (dentist, per OpenStreetMap)",
+  "file": "hs_1591.glb",
+  "at": [
+   0.304475,
+   51.621207
+  ],
+  "rotation": 0,
+  "triangles": 680,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1592,
+  "name": "Giggling Squid, 23 High Street",
+  "file": "hs_1592.glb",
+  "at": [
+   0.3047105,
+   51.6212295
+  ],
+  "rotation": 0,
+  "triangles": 1476,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 861,
+  "name": "Saffron Building Society, 21 High Street",
+  "file": "hs_861.glb",
+  "at": [
+   0.3048095,
+   51.621244
+  ],
+  "rotation": 0,
+  "triangles": 1130,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 862,
+  "name": "Rossi, 17 High Street",
+  "file": "hs_862.glb",
+  "at": [
+   0.304954,
+   51.6212815
+  ],
+  "rotation": 0,
+  "triangles": 1140,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1304,
+  "name": "Icon Nails & Spa, 15 High Street (listed as The Beauty Bar)",
+  "file": "hs_1304.glb",
+  "at": [
+   0.3050255,
+   51.6213
+  ],
+  "rotation": 0,
+  "triangles": 1070,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 863,
+  "name": "Dogs Trust, 13 High Street",
+  "file": "hs_863.glb",
+  "at": [
+   0.3050985,
+   51.6213175
+  ],
+  "rotation": 0,
+  "triangles": 1122,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1588,
+  "name": "Navateet, 9-11 High Street",
+  "file": "hs_1588.glb",
+  "at": [
+   0.305163,
+   51.6214235
+  ],
+  "rotation": 0,
+  "triangles": 2980,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1306,
+  "name": "Brentwood Mini Market, 7 High Street",
+  "file": "hs_1306.glb",
+  "at": [
+   0.3053145,
+   51.6213775
+  ],
+  "rotation": 0,
+  "triangles": 1142,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 641,
+  "name": "High Street / Ingrave Road corner block (Bairstow Eves, Cake Box, Nationwide and others)",
+  "file": "hs_641.glb",
+  "at": [
+   0.305385,
+   51.620928
+  ],
+  "rotation": 0,
+  "triangles": 3334,
+  "source": "mapillary",
+  "credit": "Modelled from photos: <a href=\"https://www.mapillary.com/app/?pKey=265525941982318\">Mapillary 265525941982318</a> © essexboy (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>); <a href=\"https://www.mapillary.com/app/?pKey=241909777713534\">Mapillary 241909777713534</a> © essexboy (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>); <a href=\"https://www.geograph.org.uk/photo/7373018\">Geograph 7373018</a> © David Howard (<a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>)"
+ },
+ {
+  "plot": 1307,
+  "name": "PizzaExpress, 5 High Street",
+  "file": "hs_1307.glb",
+  "at": [
+   0.3053835,
+   51.621409
+  ],
+  "rotation": 0,
+  "triangles": 1212,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1305,
+  "name": "Cut 'N' Shave, 1 High Street",
+  "file": "hs_1305.glb",
+  "at": [
+   0.3055125,
+   51.621455
+  ],
+  "rotation": 0,
+  "triangles": 1700,
+  "source": "geograph",
+  "credit": "Modelled from photos: <a href=\"https://www.geograph.org.uk/photo/8109619\">Geograph 8109619</a> © Roger Cornfoot (<a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>); <a href=\"https://www.mapillary.com/app/?pKey=2539979809640267\">Mapillary 2539979809640267</a> © essexboy (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>); <a href=\"https://www.mapillary.com/app/?pKey=1597469161639464\">Mapillary 1597469161639464</a> © IpswichEdits (<a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>)"
+ }
+]
