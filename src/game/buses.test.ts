@@ -1,13 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import {
-  BUS_ROUTES,
-  BUS_STOPS,
-  BUS_STOP_WAIT_S,
-  ONE_WAY_ROADS,
-  allBusStops,
-  planBuses,
-} from "./buses";
+import { BUS_ROUTES, BUS_STOPS, allBusStops, planBuses, withOneWay } from "./buses";
 import {
   KX,
   KY,
@@ -30,8 +23,8 @@ const street: StreetData = {
   ...raw,
   stops: raw.stops.map((s: [number, number, string]) => ({ c: [s[0], s[1]], name: s[2] })),
 };
-const graph = buildGraph(roads, street);
-const plans = planBuses(graph, roads);
+const graph = buildGraph(withOneWay(roads), street);
+const plans = planBuses(graph);
 const tripsOf = (no: string) => plans.find((p) => p.route.no === no)?.trips ?? [];
 
 describe("bus routes", () => {
@@ -49,19 +42,14 @@ describe("bus routes", () => {
   });
 
   it("drive on joined-up roads, never turning back or going the wrong way round", () => {
-    const wrongWay = new Set<string>();
-    const at = (p: LL | undefined) => graph.index.get(`${p?.[0]},${p?.[1]}`);
-    for (const r of ONE_WAY_ROADS) {
-      const line = roads[r]?.line ?? [];
-      for (let k = 1; k < line.length; k++) wrongWay.add(`${at(line[k])}-${at(line[k - 1])}`);
-    }
     for (const plan of plans)
       for (const { nodes } of plan.trips)
         for (let i = 1; i < nodes.length; i++) {
           const [a, b] = [nodes[i - 1] as number, nodes[i] as number];
-          expect(graph.adj[a]?.some((e) => e.to === b)).toBe(true);
+          const edge = graph.adj[a]?.find((e) => e.to === b);
+          expect(edge).toBeDefined();
+          expect(edge?.wrongWay).toBeUndefined();
           expect(nodes[i + 1]).not.toBe(a);
-          expect(wrongWay.has(`${a}-${b}`)).toBe(false);
         }
   });
 
@@ -81,7 +69,7 @@ describe("bus routes", () => {
 
 describe("buses", () => {
   it("call at every stop in order, leave the map and come back", () => {
-    const sim = createTraffic(roads, street, { cars: 0, buses: true });
+    const sim = createTraffic(withOneWay(roads), street, { cars: 0, buses: true });
     const bus = sim.buses[0]!;
     expect(bus.plan.route.no).toBe("498");
     const all = sim.vehicles.length;
@@ -103,7 +91,10 @@ describe("buses", () => {
         called.length = 0;
       }
       if (v.run.halt !== halt) {
-        expect(v.wait).toBeCloseTo(BUS_STOP_WAIT_S, 5);
+        expect(v.wait).toBeGreaterThan(3);
+        const { trip, at } = v.run;
+        const h = trip.halts[halt]!;
+        expect((trip.cum[at] ?? 0) + v.s).toBeCloseTo((trip.cum[h.i] ?? 0) + h.s, 0);
         called.push(v.run.trip.halts[halt]?.stop.name ?? "");
         halt = v.run.halt;
       }
@@ -112,7 +103,7 @@ describe("buses", () => {
   });
 
   it("thin out at quiet hours without swapping one bus for another", () => {
-    const sim = createTraffic(roads, street, { cars: 0, buses: true });
+    const sim = createTraffic(withOneWay(roads), street, { cars: 0, buses: true });
     const quiet = () => activeVehicles(sim, 0.2).map((v) => v.tint);
     const few = Math.ceil(sim.buses.length * 0.2);
     for (let i = 0; i < 3000; i++) {
@@ -120,6 +111,24 @@ describe("buses", () => {
       expect(quiet().every((rank) => rank < few)).toBe(true);
     }
   });
+});
+
+describe("buses in full traffic", () => {
+  it("all keep getting round their routes", () => {
+    const sim = createTraffic(withOneWay(roads), street, { cars: 160, buses: true });
+    const calls = sim.buses.map(() => 0);
+    const halt = sim.buses.map((b) => b.vehicle?.run?.halt ?? 0);
+    for (let i = 0; i < 6000; i++) {
+      stepTraffic(sim, 0.1);
+      sim.buses.forEach((b, k) => {
+        const h = b.vehicle?.run?.halt ?? 0;
+        if (h > (halt[k] ?? 0)) calls[k] = (calls[k] ?? 0) + 1;
+        halt[k] = h;
+      });
+    }
+    // Ten minutes: every bus should have called at several stops.
+    expect(Math.min(...calls), calls.join()).toBeGreaterThan(4);
+  }, 60000);
 });
 
 describe("bus stops on the map", () => {

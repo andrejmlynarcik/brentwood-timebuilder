@@ -8,21 +8,19 @@ import {
   activeVehicles,
   createTraffic,
   scatterLamps,
-  signalPhase,
   stepTraffic,
   trainPoses,
   vehiclePose,
   type LL,
   type Pose,
 } from "@/game/traffic";
-import { allBusStops, type BusRoute } from "@/game/buses";
-import { darkness, hourOf, trafficShare } from "@/game/daylight";
+import { hourOf, trafficShare } from "@/game/daylight";
+import { allBusStops, withOneWay, type BusRoute } from "@/game/buses";
+import { ROAD_HALF_M, headAspect, type Aspect } from "@/game/signals";
+import type { Placed, VehicleLayer } from "./vehicleLayer";
 import { dayNight, mix, nightOf } from "./colour";
 
-const CAR_COLOURS = ["#3f5f8a", "#b8463a", "#e8e2d2", "#4a4a4a", "#6f8f6a", "#c9a23f", "#8a8f98"];
 const BUS = "#c8102e";
-const BUS_GLASS = "#2b3238";
-const BUS_BLIND = "#ffb52e";
 // First and Brentwood Community Transport run green and blue buses; the other two are approximate.
 const BUS_COLOURS: Record<BusRoute["operator"], string> = {
   "Stagecoach London": BUS,
@@ -35,9 +33,18 @@ const TRAIN = "#f1f0f4";
 const TRAIN_BAND = "#6950a1";
 const POLE = "#4a4640";
 const LAMP_HEAD = "#ffe9a8";
-const HEADLIGHT = "#fff6cf";
-const TAIL_LIGHT = "#ff3b30";
-const SIGNAL_COLOURS = ["#3fbf5f", "#f2b01e", "#e0362c"];
+// Red, amber and green lenses, lit and unlit, and which are lit for each thing a light shows.
+const LENS_LIT = ["#ff2a1c", "#ffa812", "#1fe07a"];
+const LENS_OFF = ["#3a100d", "#3a290c", "#0c2e1c"];
+const LIT: Record<Aspect, boolean[]> = {
+  red: [true, false, false],
+  ready: [true, true, false],
+  green: [false, false, true],
+  amber: [false, true, false],
+};
+const CARS = 160;
+const MARKING = "#6f6552"; // the daytime road is cream, so its paint has to be dark
+const MARKING_NIGHT = "#c9cede";
 
 type Feature = {
   type: "Feature";
@@ -76,27 +83,6 @@ const glowing = (f: Feature): Feature => {
   f.properties["ncol"] = f.properties["col"] ?? "";
   return f;
 };
-const ahead = (p: Pose, m: number): LL => [p.c[0] + (p.ux * m) / KX, p.c[1] + (p.uy * m) / KY];
-
-/** A bus body: coloured panels with a band of windows on each deck and a lit blind at the front. */
-function busParts(
-  route: BusRoute,
-  p: Pose,
-  shade: (col: string) => string,
-  lit: number,
-): Feature[] {
-  const body = shade(BUS_COLOURS[route.operator]);
-  const glass = mix(BUS_GLASS, "#ffe9a8", lit * 0.6);
-  const [half, wide] = route.doubleDecker ? [5.45, 1.27] : [4.9, 1.22];
-  // Heights where the paint changes, from the skirt up; every second band is windows.
-  const bands = route.doubleDecker ? [0.3, 1.3, 2.1, 2.75, 3.6, 4.35] : [0.3, 1.25, 2.3, 2.9];
-  const parts = bands
-    .slice(1)
-    .map((top, i) => box(p.c, half, bands[i] ?? 0, top, i % 2 ? glass : body, p, wide));
-  const blind = route.doubleDecker ? 2.2 : 2.4;
-  parts.push(box(ahead(p, half), 0.08, blind, blind + 0.4, BUS_BLIND, p, wide * 0.7));
-  return parts;
-}
 
 export interface StreetLife {
   stop: () => void;
@@ -125,7 +111,6 @@ export function addStreet(
   const { street } = data;
   const fixed: Feature[] = [];
   const points: Feature[] = [];
-  for (const c of street.signals) fixed.push(box(c, 0.22, 0, 3.4, POLE));
   // OpenStreetMap records very few lamps here, so the rest are scattered along the roads.
   for (const c of [...street.lamps, ...scatterLamps(data.roads, street.lamps)]) {
     fixed.push(box(c, 0.14, 0, 5.2, POLE), glowing(box(c, 0.45, 5.2, 5.6, LAMP_HEAD)));
@@ -165,11 +150,39 @@ export function addStreet(
       },
       geometry: { type: "Point", coordinates: street.station.c },
     });
-  const heads = street.signals.map((c, i) => box(c, 0.55, 3.4, 4.8, POLE, undefined, 0.55, i));
+
+  const sim = createTraffic(withOneWay(data.roads), street, { cars: CARS, buses: true });
+  const { signals, origin } = sim.graph;
+  const lonLat = (m: LL): LL => [origin[0] + m[0] / KX, origin[1] + m[1] / KY];
+  // Stop lines on the approach side, and studs either side of where people cross.
+  const marks: Feature[] = [];
+  const mark = (m: LL, ux: number, uy: number, along: number, across: number) =>
+    marks.push({
+      type: "Feature",
+      properties: {},
+      geometry: { type: "Polygon", coordinates: [rect(lonLat(m), ux, uy, along, across)] },
+    });
+  for (const h of signals.heads) {
+    const w = (ROAD_HALF_M[h.cls] ?? 1.5) / 2;
+    mark([h.line[0] - h.uy * w, h.line[1] + h.ux * w], h.ux, h.uy, 0.16, w - 0.15);
+  }
+  for (const c of signals.sites) {
+    if (c.kind !== "crossing") continue;
+    const w = ROAD_HALF_M[c.cls] ?? 1.5;
+    for (const row of [-1.4, 1.4])
+      for (let k = -w + 0.3; k < w; k += 0.6)
+        mark(
+          [c.centre[0] + c.ux * row - c.uy * k, c.centre[1] + c.uy * row + c.ux * k],
+          c.ux,
+          c.uy,
+          0.09,
+          0.09,
+        );
+  }
 
   map.addSource("street-fixed", { type: "geojson", data: fc(fixed) });
   map.addSource("street-points", { type: "geojson", data: fc(points) });
-  map.addSource("street-signals", { type: "geojson", data: fc(heads) });
+  map.addSource("street-marks", { type: "geojson", data: fc(marks) });
   map.addSource("street-vehicles", { type: "geojson", data: fc([]) });
   map.addSource("street-bus-numbers", { type: "geojson", data: fc([]) });
 
@@ -206,16 +219,14 @@ export function addStreet(
   map.addLayer(extrusion("street-fixed", "street-fixed", ["get", "col"]), before);
   map.addLayer(extrusion("street-vehicles", "street-vehicles", ["get", "col"]), before);
   map.addLayer(
-    extrusion("street-signals", "street-signals", [
-      "match",
-      ["number", ["feature-state", "ph"], 0],
-      1,
-      SIGNAL_COLOURS[1],
-      2,
-      SIGNAL_COLOURS[2],
-      SIGNAL_COLOURS[0],
-    ]),
-    before,
+    {
+      id: "street-marks",
+      type: "fill",
+      source: "street-marks",
+      minzoom: 16,
+      paint: { "fill-color": MARKING },
+    },
+    "buildings", // under everything that stands up
   );
   map.addLayer({
     id: "street-stop-dots",
@@ -269,6 +280,58 @@ export function addStreet(
   } as never);
 
   let dark = 0;
+  // Cars and lights are 3D models, drawn by a layer that loads with three.js.
+  let models: VehicleLayer | null = null;
+  let carTypes: { id: string; colours: string[] }[] = [];
+  let stopped = false;
+  const posts = signals.heads.flatMap((h, head) =>
+    h.posts.map((p) => ({ head, c: lonLat(p), ux: h.ux, uy: h.uy })),
+  );
+  const busModel = (doubleDecker = false) => (doubleDecker ? "bus-double" : "bus-single");
+  const shown: Aspect[] = [];
+  const showSignals = (layer: VehicleLayer) => {
+    const now = signals.heads.map((_, i) => headAspect(signals, i, sim.t));
+    if (now.every((a, i) => a === shown[i])) return;
+    now.forEach((a, i) => (shown[i] = a));
+    for (const lens of [0, 1, 2]) {
+      const lit = (p: { head: number }) => LIT[now[p.head] ?? "red"][lens] ?? false;
+      const on = LENS_LIT[lens] ?? "";
+      layer.place(
+        `lens-${lens}`,
+        posts.map((p) => ({ ...p, tint: lit(p) ? on : (LENS_OFF[lens] ?? "") })),
+      );
+      layer.place(
+        `halo-${lens}`,
+        posts.filter(lit).map((p) => ({ ...p, tint: on })),
+      );
+    }
+  };
+  void Promise.all([
+    import("maplibre-gl"),
+    import("./vehicleLayer"),
+    import("./vehicleModels"),
+    import("./busModels"),
+  ])
+    .then(([ml, { createVehicleLayer }, m, { buildBus }]) => {
+      if (stopped) return;
+      const layer = createVehicleLayer(map, ml.MercatorCoordinate, "street-models", origin, 14.5);
+      map.addLayer(layer, before);
+      for (const t of m.CAR_TYPES) layer.addModel(t.id, t.build(), CARS);
+      for (const double of [true, false])
+        layer.addModel(busModel(double), buildBus(double), sim.buses.length);
+      layer.addModel("signal", m.buildSignalPost(), posts.length);
+      for (const lens of [0, 1, 2]) {
+        layer.addModel(`lens-${lens}`, m.buildLens(lens), posts.length);
+        layer.addModel(`halo-${lens}`, m.buildHalo(lens), posts.length);
+      }
+      layer.place("signal", posts);
+      showSignals(layer);
+      layer.setDarkness(dark);
+      carTypes = m.CAR_TYPES;
+      models = layer;
+    })
+    .catch(() => undefined); // without three.js the streets are only emptier
+
   const setDarkness = (d: number) => {
     dark = d;
     map.setPaintProperty(
@@ -277,14 +340,14 @@ export function addStreet(
       dayNight(d, ["to-color", ["get", "col"]], ["to-color", ["get", "ncol"]]) as never,
     );
     map.setPaintProperty("street-glow", "circle-opacity", 0.03 + 0.62 * d);
+    map.setPaintProperty("street-marks", "fill-color", mix(MARKING, MARKING_NIGHT, d));
+    models?.setDarkness(d);
   };
 
   // People who ask for reduced motion get the street furniture without moving traffic.
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-    return { stop: () => undefined, setDarkness };
+    return { stop: () => void (stopped = true), setDarkness };
 
-  const sim = createTraffic(data.roads, street, { cars: 70, buses: true });
-  const phases = street.signals.map(() => -1);
   let raf = 0;
   let last = performance.now();
   let drawn = 0;
@@ -293,47 +356,43 @@ export function addStreet(
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (document.hidden) return;
-    stepTraffic(sim, dt);
-    phases.forEach((prev, i) => {
-      const ph = signalPhase(i, sim.t);
-      if (ph === prev) return;
-      phases[i] = ph;
-      map.setFeatureState({ source: "street-signals", id: i }, { ph });
-    });
+    const hour = hourOf(getClock());
+    const share = trafficShare(hour);
+    stepTraffic(sim, dt, share);
     if (now - drawn < 40 || map.getZoom() < 14.5) return;
     drawn = now;
+    if (models) showSignals(models);
     const out: Feature[] = [];
     const numbers: Feature[] = [];
-    // Fewer vehicles are out at quiet hours; after dark they dim and switch their lights on.
-    const hour = hourOf(getClock());
-    const night = darkness(hour) > 0.4;
     const shade = (col: string) => mix(col, "#121829", dark * 0.6);
-    for (const v of activeVehicles(sim, trafficShare(hour))) {
+    const buses = new Map<string, Placed[]>([
+      [busModel(true), []],
+      [busModel(false), []],
+    ]);
+    const cars = carTypes.map((): Placed[] => []);
+    for (const v of activeVehicles(sim, share)) {
       const p = vehiclePose(sim, v);
-      const route = v.run?.route;
-      const half = route ? (route.doubleDecker ? 5.45 : 4.9) : 2.1;
-      if (route) {
-        out.push(...busParts(route, p, shade, dark));
-        numbers.push({
-          type: "Feature",
-          properties: { n: route.no, col: BUS_COLOURS[route.operator] },
-          geometry: { type: "Point", coordinates: p.c },
+      if (v.kind === "car") {
+        const type = v.tint % (carTypes.length || 1);
+        const paints = carTypes[type]?.colours ?? [];
+        cars[type]?.push({
+          ...p,
+          tint: paints[Math.floor(v.tint / 4) % paints.length] ?? "#8c949b",
         });
-      } else {
-        const col = CAR_COLOURS[v.tint % CAR_COLOURS.length] ?? "#4a4a4a";
-        out.push(
-          box(p.c, half, 0.25, 1.1, shade(col), p, 0.9),
-          box(p.c, 1.1, 1.1, 1.6, shade("#2f3338"), p, 0.8),
-        );
+        continue;
       }
-      if (night) {
-        const w = route ? 1.22 : 0.9;
-        out.push(
-          box(ahead(p, half), 0.14, 0.5, 1, HEADLIGHT, p, w),
-          box(ahead(p, -half), 0.14, 0.5, 1, TAIL_LIGHT, p, w),
-        );
-      }
+      const route = v.run?.route;
+      if (!route) continue;
+      const col = BUS_COLOURS[route.operator];
+      buses.get(busModel(route.doubleDecker))?.push({ ...p, tint: col });
+      numbers.push({
+        type: "Feature",
+        properties: { n: route.no, col },
+        geometry: { type: "Point", coordinates: p.c },
+      });
     }
+    carTypes.forEach((t, i) => models?.place(t.id, cars[i] ?? []));
+    for (const [id, copies] of buses) models?.place(id, copies);
     // Carriage windows stay lit, so trains show up at night.
     for (const tr of sim.trains)
       for (const p of trainPoses(sim, tr))
@@ -345,5 +404,11 @@ export function addStreet(
     (map.getSource("street-bus-numbers") as GeoJSONSource | undefined)?.setData(fc(numbers));
   };
   raf = requestAnimationFrame(tick);
-  return { stop: () => cancelAnimationFrame(raf), setDarkness };
+  return {
+    stop: () => {
+      stopped = true;
+      cancelAnimationFrame(raf);
+    },
+    setDarkness,
+  };
 }

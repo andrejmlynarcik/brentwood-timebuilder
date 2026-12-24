@@ -5,6 +5,7 @@
 import {
   KX,
   KY,
+  newVehicle,
   type Graph,
   type LL,
   type RoadIn,
@@ -361,6 +362,11 @@ export const ONE_WAY_ROADS = [
   ...[369, 370, 371, 388, 389, 390, 413, 414, 545], // Queen's Road
 ];
 
+const oneWay = new Set(ONE_WAY_ROADS);
+/** The town's roads with the one-way ones marked. */
+export const withOneWay = (roads: RoadIn[]): RoadIn[] =>
+  roads.map((r, i) => (oneWay.has(i) ? { ...r, oneWay: true } : r));
+
 /** Stops to draw: the routes' own, plus any others in the street data. */
 export function allBusStops(street: StreetData): { c: LL; name: string }[] {
   const ours: { c: LL; name: string }[] = Object.values(BUS_STOPS);
@@ -370,6 +376,8 @@ export function allBusStops(street: StreetData): { c: LL; name: string }[] {
 
 export interface BusTrip {
   nodes: number[];
+  /** Metres from the start of the trip to each node. */
+  cum: number[];
   /** Halts in travel order: s metres along the stretch from nodes[i] to nodes[i + 1]. */
   halts: { i: number; s: number; stop: BusStop }[];
 }
@@ -401,19 +409,10 @@ interface Spot {
   len: number;
 }
 
-function planner(g: Graph, roads: RoadIn[], oneWay: number[]) {
+function planner(g: Graph) {
   const n = g.pos.length;
   const id = (a: number, b: number) => a * n + b;
-  const banned = new Set<number>();
   const nodeOf = (p: LL) => g.index.get(`${p[0]},${p[1]}`);
-  for (const r of oneWay) {
-    const line = roads[r]?.line ?? [];
-    for (let k = 1; k < line.length; k++) {
-      const a = nodeOf(line[k - 1] as LL);
-      const b = nodeOf(line[k] as LL);
-      if (a !== undefined && b !== undefined) banned.add(id(b, a));
-    }
-  }
 
   const spots = new Map<BusStop, Spot | null>();
   /** The stretch of road a stop is on, in the direction that has the stop on the left. */
@@ -427,7 +426,7 @@ function planner(g: Graph, roads: RoadIn[], oneWay: number[]) {
     g.adj.forEach((edges, a) => {
       const p = g.pos[a] as LL;
       for (const e of edges) {
-        if (e.cls > 1 || banned.has(id(a, e.to))) continue;
+        if (e.cls > 1 || e.wrongWay) continue;
         const q = g.pos[e.to] as LL;
         const ux = (q[0] - p[0]) / e.len;
         const uy = (q[1] - p[1]) / e.len;
@@ -437,7 +436,8 @@ function planner(g: Graph, roads: RoadIn[], oneWay: number[]) {
         if (d >= bestD || (!left && !s.either)) continue;
         bestD = d;
         const arcs = [{ a, b: e.to }];
-        if (s.either && !banned.has(id(e.to, a))) arcs.push({ a: e.to, b: a });
+        if (s.either && !g.adj[e.to]?.find((x) => x.to === a)?.wrongWay)
+          arcs.push({ a: e.to, b: a });
         best = { arcs, along, len: e.len };
       }
     });
@@ -497,7 +497,7 @@ function planner(g: Graph, roads: RoadIn[], oneWay: number[]) {
       const b = arc % n;
       for (const e of g.adj[b] ?? []) {
         const next = id(b, e.to);
-        if (banned.has(next) || done.has(next)) continue;
+        if (e.wrongWay || done.has(next)) continue;
         const c = d + e.len * (CLASS_COST[e.cls] ?? 4) + (e.to === a ? U_TURN_COST : 0);
         if (c >= (cost.get(next) ?? Infinity)) continue;
         cost.set(next, c);
@@ -511,8 +511,7 @@ function planner(g: Graph, roads: RoadIn[], oneWay: number[]) {
   return (places: Place[]): BusTrip | null => {
     const [first, ...rest] = places;
     const start = first && first in EXITS ? nodeOf(EXITS[first as keyof typeof EXITS]) : undefined;
-    const out =
-      start === undefined ? undefined : g.adj[start]?.find((e) => !banned.has(id(start, e.to)));
+    const out = start === undefined ? undefined : g.adj[start]?.find((e) => !e.wrongWay);
     if (start === undefined || !out) return null;
     const nodes = [start, out.to];
     const halts: BusTrip["halts"] = [];
@@ -545,19 +544,19 @@ function planner(g: Graph, roads: RoadIn[], oneWay: number[]) {
       const k = spot.arcs.findIndex((x) => x.a === a && x.b === nodes[nodes.length - 1]);
       halts.push({ i: nodes.length - 2, s: alongOf(k), stop: s });
     }
-    return { nodes, halts };
+    const cum = [0];
+    for (let i = 1; i < nodes.length; i++) {
+      const e = g.adj[nodes[i - 1] as number]?.find((x) => x.to === nodes[i]);
+      cum.push((cum[i - 1] ?? 0) + (e?.len ?? 0));
+    }
+    return { nodes, cum, halts };
   };
 }
 
 /** Works out the drive for every route. Routes that do not fit the given roads are left out. */
-export function planBuses(
-  g: Graph,
-  roads: RoadIn[],
-  routes = BUS_ROUTES,
-  oneWay = ONE_WAY_ROADS,
-): BusPlan[] {
-  const plan = planner(g, roads, oneWay);
-  return routes.flatMap((route) => {
+export function planBuses(g: Graph): BusPlan[] {
+  const plan = planner(g);
+  return BUS_ROUTES.flatMap((route) => {
     const trips = route.trips.map(plan);
     return trips.every((t) => t !== null) ? [{ route, trips }] : [];
   });
@@ -575,6 +574,8 @@ export interface Bus {
 export const BUS_STOP_WAIT_S = 4;
 export const BUS_AWAY_S = 20;
 const BUS_PACE = 0.85;
+const ENTRY_SPEED = 7; // m/s
+const HALT_REACHED_M = 0.05;
 
 function enter(g: Graph, bus: Bus, at: number): Vehicle | null {
   const trip = bus.plan.trips[bus.trip] as BusTrip;
@@ -584,14 +585,9 @@ function enter(g: Graph, bus: Bus, at: number): Vehicle | null {
   if (!e) return null;
   const halt = trip.halts.findIndex((h) => h.i >= at);
   return {
-    kind: "bus",
-    from,
-    to,
-    s: 0,
-    len: e.len,
-    cls: e.cls,
+    ...newVehicle("bus", from, e),
+    speed: ENTRY_SPEED,
     pace: BUS_PACE,
-    wait: 0,
     tint: bus.rank,
     run: {
       route: bus.plan.route,
@@ -626,7 +622,10 @@ export function startBuses(g: Graph, plans: BusPlan[]): Bus[] {
   return buses;
 }
 
-/** Halts buses at their stops and takes them off and onto the map. Runs after the vehicles have moved. */
+/**
+ * Halts buses at their stops, tells them how far the next one is, and takes them off and onto the
+ * map. Runs before the vehicles move.
+ */
 export function stepBuses(sim: Traffic, dt: number): void {
   for (const bus of sim.buses) {
     const v = bus.vehicle;
@@ -639,14 +638,23 @@ export function stepBuses(sim: Traffic, dt: number): void {
       continue;
     }
     const { run } = v;
-    const { nodes, halts } = run.trip;
+    const { nodes, cum, halts } = run.trip;
     while (run.at < nodes.length - 2 && (nodes[run.at] !== v.from || nodes[run.at + 1] !== v.to))
       run.at++;
-    const h = halts[run.halt];
-    if (h && (run.at > h.i || (run.at === h.i && v.s >= h.s))) {
+    const gone = (cum[run.at] ?? 0) + v.s;
+    const next = () => {
+      const h = halts[run.halt];
+      return h && (cum[h.i] ?? 0) + h.s - gone;
+    };
+    let left = next();
+    if (left !== undefined && left < HALT_REACHED_M) {
       run.halt++;
       v.wait = BUS_STOP_WAIT_S;
-    } else if (run.at === nodes.length - 2 && v.s >= v.len) {
+      left = next();
+    }
+    if (left === undefined) delete v.haltIn;
+    else v.haltIn = left;
+    if (run.at === nodes.length - 2 && v.s >= v.len && v.wait <= 0) {
       sim.vehicles.splice(sim.vehicles.indexOf(v), 1);
       bus.vehicle = null;
       bus.away = BUS_AWAY_S;
