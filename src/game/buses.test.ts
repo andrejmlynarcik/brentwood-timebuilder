@@ -28,20 +28,43 @@ describe("bus lines", () => {
   });
 
   it("drive the way they were worked out (if not, run tools/osm/drives.ts)", () => {
-    expect(net.drives).toEqual(allDrives(graph));
+    const now = busPlans(graph, allDrives(graph), BUS_ROUTES);
+    // A stop right at a junction may count as on either side of it, so compare the distances.
+    const calls = (p: (typeof plans)[number]) =>
+      p.trips.map((t) => t.halts.map((h) => (t.cum[h.i] ?? 0) + h.s));
+    now.forEach((p, i) => {
+      const was = plans[i]!;
+      expect(was.trips.map((t) => t.nodes)).toEqual(p.trips.map((t) => t.nodes));
+      const [a, b] = [calls(was).flat(), calls(p).flat()];
+      expect(a.length).toBe(b.length);
+      a.forEach((s, k) => expect(Math.abs(s - b[k]!)).toBeLessThan(0.2));
+    });
   }, 60000);
 
-  it("run the 498 from Harold Hill to Sainsbury's and back", () => {
+  it("run the 498 from Queen's Hospital to Sainsbury's and back", () => {
     const names = tripsOf("498").flatMap((t) => t.halts.map((h) => h.stop.name));
-    expect(names).toHaveLength(30);
+    expect(names).toHaveLength(51);
     expect(names).toContain("Sainsburys");
-    expect(names[0]).toContain("Gallows");
+    expect(names[0]).toBe("Queens Hospital");
   });
 
   it("include lines that never reach Brentwood", () => {
     const numbers = BUS_ROUTES.filter((r) => !tilesOfStops(r).some((t) => HIGH_STREET.has(t)));
     expect(numbers.map((r) => r.no)).toEqual(
-      expect.arrayContaining(["174", "256", "294", "346", "496", "499", "12", "300"]),
+      expect.arrayContaining([
+        "174",
+        "256",
+        "294",
+        "346",
+        "496",
+        "499",
+        "12",
+        "300",
+        "5",
+        "248",
+        "B1",
+        "20",
+      ]),
     );
   });
 
@@ -73,7 +96,7 @@ describe("bus lines", () => {
 describe("buses", () => {
   it("call at every stop in order, leave the map and come back", () => {
     const sim = createTraffic(net, { cars: 0, buses: false });
-    setBusFleet(sim, { "565": 1 });
+    setBusFleet(sim, { "66": 1 });
     const bus = sim.buses[0]!;
     const called = bus.parts.map((): string[] => []);
     let away = 0;

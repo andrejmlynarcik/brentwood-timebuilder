@@ -1,14 +1,7 @@
 // The player's land on the map: fog over everything else, and the tiles next door that are for
 // sale. The fog only covers the ground, so the other layers leave out what stands on closed land.
 import type { GeoJSONSource, GeoJSONSourceSpecification, Map as MlMap } from "maplibre-gl";
-import {
-  GRID_COLS,
-  GRID_ROWS,
-  tileBounds,
-  tileCentre,
-  type Bounds,
-  type TileId,
-} from "@/game/grid";
+import { GRID, tileBounds, tileCentre, type Bounds, type TileId } from "@/game/grid";
 import type { CityData } from "@/game/data";
 import { DAY } from "./dayLayer";
 
@@ -35,9 +28,10 @@ const fc = (features: unknown[]) => ({ type: "FeatureCollection", features }) as
 const FAR = 0.5; // degrees of fog around the grid
 
 const grid: Bounds = {
-  ...tileBounds("0_0"),
-  e: tileBounds(`${GRID_COLS - 1}_0`).e,
-  n: tileBounds(`0_${GRID_ROWS - 1}`).n,
+  w: tileBounds(`${GRID.west}_0`).w,
+  s: tileBounds(`0_${GRID.south}`).s,
+  e: tileBounds(`${GRID.east}_0`).e,
+  n: tileBounds(`0_${GRID.north}`).n,
 };
 
 /** Fog everywhere but on the given tiles, as one strip per run of closed tiles in a row. */
@@ -49,10 +43,10 @@ function fogAround(clear: ReadonlySet<TileId>) {
     area({ w: w - FAR, e: w, s, n }),
     area({ w: e, e: e + FAR, s, n }),
   ];
-  for (let row = 0; row < GRID_ROWS; row++) {
-    let from = 0;
-    for (let col = 0; col <= GRID_COLS; col++) {
-      if (col < GRID_COLS && !clear.has(`${col}_${row}`)) continue;
+  for (let row = GRID.south; row <= GRID.north; row++) {
+    let from = GRID.west;
+    for (let col = GRID.west; col <= GRID.east + 1; col++) {
+      if (col <= GRID.east && !clear.has(`${col}_${row}`)) continue;
       if (col > from) {
         const first = tileBounds(`${from}_${row}`);
         out.push(area({ ...first, e: tileBounds(`${col - 1}_${row}`).e }));
@@ -87,10 +81,7 @@ export const nearOpen =
     [-1, 0, 1].some((i) => [-1, 0, 1].some((j) => isOpen([x + i * EDGE_LON, y + j * EDGE_LAT])));
 
 /** Road names on open land only: each road is cut into the stretches that lie there. */
-export function openRoadNames(
-  roads: CityData["roads"],
-  isOpen: (c: LL) => boolean,
-): unknown[] {
+export function openRoadNames(roads: CityData["roads"], isOpen: (c: LL) => boolean): unknown[] {
   const out: unknown[] = [];
   for (const r of roads) {
     if (!r.name) continue;

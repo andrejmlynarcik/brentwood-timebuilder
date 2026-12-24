@@ -1,5 +1,6 @@
-// The square tiles the map is sold in. One fixed grid over the whole area, from Harold Hill to
-// Billericay, counted from the south-west. Pure TypeScript: no React, no map imports.
+// The square tiles the map is sold in. One fixed grid over the whole area, from Romford to
+// Billericay and from Ongar to Bulphan. Tile 0_0 is where the first map began, so numbers go below
+// zero west and south of it, and saved towns keep their tiles. Pure TypeScript: no React, no map imports.
 export type TileId = string; // "col_row"
 type LL = [number, number];
 
@@ -8,11 +9,12 @@ const WEST = 201_600;
 const SOUTH = 51_577_500; // chosen so that the High Street lies inside one row
 const STEP_LON = 7_200;
 const STEP_LAT = 4_500;
-export const GRID_COLS = 35;
-export const GRID_ROWS = 19;
+export const GRID = { west: -9, east: 36, south: -13, north: 31 }; // first and last of each
 
 const idOf = (col: number, row: number): TileId | null =>
-  col >= 0 && col < GRID_COLS && row >= 0 && row < GRID_ROWS ? `${col}_${row}` : null;
+  col >= GRID.west && col <= GRID.east && row >= GRID.south && row <= GRID.north
+    ? `${col}_${row}`
+    : null;
 
 export function tileColRow(id: TileId): [number, number] {
   const [col = 0, row = 0] = id.split("_").map(Number);

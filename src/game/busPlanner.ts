@@ -5,7 +5,7 @@ import { KX, KY, roadsNear, type Graph, type LL } from "./traffic";
 
 const STOP_SNAP_M = 30;
 const CLASS_COST = [1, 1.4, 4]; // buses keep to bigger roads
-const U_TURN_COST = 1500;
+const U_TURN_COST = 5000;
 const EXIT_COST = [0, 300, 3000]; // and leave the map by them
 // A stop belongs to the nearest road, on its left. Where that makes no sensible drive, say
 // because the position is a little off, another road close by will do.
