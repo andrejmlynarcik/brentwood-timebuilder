@@ -78,6 +78,14 @@ export function landBounds(tiles: Iterable<TileId>): [LL, LL] {
   ];
 }
 
+const EDGE_LON = 0.0008; // about 55 m
+const EDGE_LAT = 0.0005;
+/** On open land or just past its edge: the railway runs along one, and half a train looks broken. */
+export const nearOpen =
+  (isOpen: (c: LL) => boolean) =>
+  ([x, y]: LL): boolean =>
+    [-1, 0, 1].some((i) => [-1, 0, 1].some((j) => isOpen([x + i * EDGE_LON, y + j * EDGE_LAT])));
+
 /** Road names on open land only: each road is cut into the stretches that lie there. */
 export function openRoadNames(
   roads: CityData["roads"],
@@ -148,7 +156,7 @@ export const priceLayer = {
     "text-color": DAY.ink,
     "text-halo-color": DAY.fog,
     "text-halo-width": 2,
-    "text-opacity": ["case", ["get", "affordable"], 1, 0.6],
+    "text-opacity": ["case", ["get", "affordable"], 1, 0.75],
   },
 };
 

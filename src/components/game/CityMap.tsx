@@ -17,6 +17,7 @@ import {
   fogLayers,
   landBounds,
   landSources,
+  nearOpen,
   openRoadNames,
   priceLayer,
   showLand,
@@ -552,7 +553,15 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           m.once("load", () => {
             void import("./trainLayer")
               .then(({ addTrains }) =>
-                addTrains(m, ml.MercatorCoordinate, data.street, "plot-lines", getClock, () => cancelled, isOpen),
+                addTrains(
+                  m,
+                  ml.MercatorCoordinate,
+                  data.street,
+                  "plot-lines",
+                  getClock,
+                  () => cancelled,
+                  nearOpen(isOpen),
+                ),
               )
               .then((life) => {
                 trains = life;
