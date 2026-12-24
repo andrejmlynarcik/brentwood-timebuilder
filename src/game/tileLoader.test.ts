@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { tileCentre } from "./grid";
-import { fetchTiles, pickTiles, type TileData } from "./tileLoader";
+import { tileBounds, tileCentre } from "./grid";
+import { fetchTiles, pickGround, pickTiles, type TileData } from "./tileLoader";
 
 const tile = (area: string): TileData => ({ area, roads: [], rail: [], water: [], plots: [] });
 
@@ -21,7 +21,43 @@ describe("pickTiles", () => {
   });
 });
 
+describe("pickGround", () => {
+  const open = new Set(["10_9", "13_9", "14_9", "15_9", "16_9", "17_9"]);
+  const middle = (id: string) => {
+    const [x, y] = tileCentre(id);
+    return { w: x, s: y, e: x, n: y };
+  };
+
+  it("draws the open tiles in view and a margin round them", () => {
+    expect(pickGround(open, middle("13_9"), new Set())).toEqual(new Set(["13_9", "14_9", "15_9"]));
+    const wide = { ...tileBounds("13_9"), e: tileCentre("15_9")[0] };
+    expect(pickGround(open, wide, new Set())?.has("17_9")).toBe(true);
+  });
+
+  it("changes nothing until the view leaves what is drawn", () => {
+    const shown = new Set(["13_9", "14_9", "15_9"]);
+    expect(pickGround(open, middle("15_9"), shown)).toBeNull();
+    expect(pickGround(open, middle("16_9"), shown)).toEqual(
+      new Set(["14_9", "15_9", "16_9", "17_9"]),
+    );
+  });
+});
+
 describe("fetchTiles", () => {
+  it("keeps the order asked for, with only some downloads at once", async () => {
+    let busy = 0;
+    let most = 0;
+    const ids = Array.from({ length: 100 }, (_, i) => `${i}`);
+    const got = await fetchTiles(ids, async (id) => {
+      most = Math.max(most, ++busy);
+      await new Promise((r) => setTimeout(r, Number(id) % 3));
+      busy--;
+      return id;
+    });
+    expect(got.map(([id]) => id)).toEqual(ids);
+    expect(most).toBeLessThan(ids.length);
+  });
+
   it("tries again after a failed download", async () => {
     const get = vi.fn(async (id: string) => tile(id)).mockRejectedValueOnce(new Error("offline"));
     await expect(fetchTiles(["a"], get, 0)).resolves.toEqual([["a", tile("a")]]);

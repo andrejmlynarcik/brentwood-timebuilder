@@ -2,21 +2,23 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { neighbours, tileBounds, tileIdAt } from "./grid";
-import type { Plot } from "./rules";
+import { packTile, unpackTile } from "./packTile";
+import type { DrawnPlot } from "./rules";
+import type { TileData } from "./tileLoader";
 
 type LL = [number, number];
 interface TileFile {
   roads: [number, LL[], string?][];
   rail: LL[][];
   water: LL[][];
-  plots: Plot[];
+  plots: DrawnPlot[];
 }
 const read = <T>(f: string) => JSON.parse(readFileSync(`public/data/${f}`, "utf8")) as T;
 const index = read<{
   nextId: number;
   tiles: { id: string; plots: number; station: string | null; area: string }[];
 }>("tiles/index.json");
-const base = read<{ plots: Plot[] }>("brentwood.json");
+const base = read<{ plots: DrawnPlot[] }>("brentwood.json");
 const files = new Map(index.tiles.map((t) => [t.id, read<TileFile>(`tiles/${t.id}.json`)]));
 
 describe("map tiles", () => {
@@ -61,6 +63,10 @@ describe("map tiles", () => {
     expect(base.plots.filter((p) => !files.has(tileIdAt(p.c) ?? "")).length).toBe(0);
     const fresh = [...files.values()].reduce((n, f) => n + f.plots.length, 0);
     expect(index.tiles.reduce((n, t) => n + t.plots, 0)).toBe(fresh + base.plots.length);
+  });
+
+  it("packs every tile small and gets back exactly what was in the file", () => {
+    for (const [id, f] of files) expect(unpackTile(packTile(f as TileData)), id).toEqual(f);
   });
 
   it("is one connected area, so every tile can be reached from the High Street", () => {

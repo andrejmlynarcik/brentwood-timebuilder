@@ -3,9 +3,10 @@ import type { GeoJSONSource, Map as MlMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { loadTransport, type CityData } from "@/game/data";
-import { tileIdAt, type TileId } from "@/game/grid";
-import type { Plot } from "@/game/rules";
-import { pickTiles, tilesAtZoom, type TileData } from "@/game/tileLoader";
+import { tileBounds, tileIdAt, type TileId } from "@/game/grid";
+import type { DrawnPlot } from "@/game/rules";
+import { unpackTile } from "@/game/packTile";
+import { pickGround, pickTiles, tilesAtZoom, type TileData } from "@/game/tileLoader";
 import { LAST_TOWN_ID, glbModelFor } from "@/game/glbModels";
 import { buildModel } from "./models";
 import type { GlbLayer } from "./glbLayer";
@@ -102,6 +103,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     trains: null,
   });
   const redrawLand = useRef<() => void>(() => {});
+  const syncBuilt = useRef<() => void>(() => {});
   const interiorRef = useRef<number | null>(null);
   const hiddenLabels = useRef<string[]>([]);
   const onInteriorRef = useRef(onInteriorChange);
@@ -180,12 +182,12 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         const poly = (g: [number, number][]) => ({ type: "Polygon" as const, coordinates: [g] });
         // Plots with a hand-made GLB keep only a low plinth in the extrusion layer, so they
         // stay tappable while three.js draws the model itself.
-        const glbModels = data.plots.flatMap((p) => {
+        const glbModels = data.oldPlots.flatMap((p) => {
           const model = glbModelFor(p);
           return model ? [{ plotId: p.id, model }] : [];
         });
         const glbPlots = new Set(glbModels.map((m) => m.plotId));
-        const plinth = (p: Plot) => ({
+        const plinth = (p: DrawnPlot) => ({
           ring: p.g,
           b: 0,
           t: 0.6,
@@ -198,7 +200,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           const id = tileIdAt(c);
           return id !== null && landRef.current.tiles.has(id);
         };
-        const featuresOf = (p: Plot): unknown[] =>
+        const featuresOf = (p: DrawnPlot): unknown[] =>
           p.k === "park"
             ? [
                 {
@@ -223,21 +225,29 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 geometry: poly(m.ring),
               }));
         const fc = (features: unknown[]) => ({ type: "FeatureCollection", features }) as never;
-        const oldPlots = new Map<TileId, Plot[]>();
-        for (const p of data.plots) {
+        const oldPlots = new Map<TileId, DrawnPlot[]>();
+        for (const p of data.oldPlots) {
           if (p.id > LAST_TOWN_ID) continue;
           const id = tileIdAt(p.c);
           if (id) oldPlots.set(id, [...(oldPlots.get(id) ?? []), p]);
         }
         /** Loaded tiles that are the player's. A tile can be bought before it has arrived. */
+        const unpacked = new Map<TileId, TileData>(); // the drawn ones only
         const landOf = (ids: Iterable<TileId>): TileData[] =>
-          [...ids].flatMap((id) => dataRef.current.land.get(id) ?? []);
-        const plotsOf = (id: TileId): Plot[] => [
+          [...ids].flatMap((id) => {
+            const packed = dataRef.current.land.get(id);
+            if (!packed) return [];
+            const tile = unpacked.get(id) ?? unpackTile(packed);
+            unpacked.set(id, tile);
+            return tile;
+          });
+        const plotsOf = (id: TileId): DrawnPlot[] => [
           ...(oldPlots.get(id) ?? []),
-          ...(dataRef.current.land.get(id)?.plots ?? []),
+          ...landOf([id]).flatMap((t) => t.plots),
         ];
-        // Green space, roads and water are drawn on all open land, but buildings only on the
-        // tiles nearest the view, because they are most of the work for a phone.
+        // Green space, roads and water are drawn on the open land in view and a margin round it,
+        // but buildings only on the tiles nearest the middle, because they are most of the work
+        // for a phone.
         const START: [number, number] = [0.3032, 51.6201];
         const START_ZOOM = 16.4;
         let near = new Set<TileId>();
@@ -250,7 +260,21 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           near = new Set(now);
           return !same;
         };
+        let ground = new Set<TileId>();
+        /** Picks the tiles to draw the ground of. True if they changed. */
+        const lookGround = (afresh = false): boolean => {
+          const v = map?.getBounds();
+          const view = v
+            ? { w: v.getWest(), s: v.getSouth(), e: v.getEast(), n: v.getNorth() }
+            : tileBounds(tileIdAt(START) ?? "13_9");
+          const now = pickGround(landRef.current.tiles, view, afresh ? new Set() : ground);
+          if (now) ground = now;
+          for (const id of unpacked.keys())
+            if (!ground.has(id) && !near.has(id)) unpacked.delete(id);
+          return now !== null;
+        };
         lookNear();
+        lookGround();
         const buildingsOf = new Map<TileId, { size: number; features: unknown[] }>();
         const tileBuildings = (id: TileId): unknown[] => {
           const plots = plotsOf(id);
@@ -262,7 +286,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         };
         const plotFeatures = () => {
           for (const id of buildingsOf.keys()) if (!near.has(id)) buildingsOf.delete(id);
-          const parks = [...landRef.current.tiles]
+          const parks = [...ground]
             .flatMap(plotsOf)
             .filter((p) => p.k === "park")
             .flatMap(featuresOf);
@@ -280,7 +304,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
               t.roads.flatMap(([, l, n]) => (n ? [line(l, { n })] : [])),
             ),
           ]);
-        const open = () => landOf(landRef.current.tiles);
+        const open = () => landOf(ground);
         const waterFeatures = () =>
           fc(
             [...data.water, ...open().flatMap((t) => t.water)].map((g) => ({
@@ -502,7 +526,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           if (cv.style.cursor !== want) cv.style.cursor = want;
         });
 
-        for (const p of data.plots) {
+        for (const p of data.oldPlots) {
           if (p.k !== "landmark") continue;
           const pin = document.createElement("button");
           pin.type = "button";
@@ -547,7 +571,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
             day = startDaylight(m, {
               getPlots: () => [...near].flatMap(plotsOf),
               getClock,
-              getBuilt: () => builtRef.current,
+              getBuilt: () => applied.current,
               sky: sky.current,
               onDarkness: (d) => {
                 street?.setDarkness(d);
@@ -605,20 +629,46 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
 
         const set = (id: string, d: never) =>
           (map?.getSource(id) as GeoJSONSource | undefined)?.setData(d);
+        /** Raises the finished buildings among the plots drawn now, and forgets the others. */
+        syncBuilt.current = () => {
+          if (!map) return;
+          const built = builtRef.current;
+          const want = new Set<number>();
+          const add = (p: DrawnPlot) => built.has(p.id) && want.add(p.id);
+          for (const id of ground) for (const p of plotsOf(id)) if (p.k === "park") add(p);
+          for (const id of near) for (const p of plotsOf(id)) add(p);
+          const had = applied.current;
+          for (const id of want)
+            if (!had.has(id)) map.setFeatureState({ source: "plots", id }, { built: true });
+          for (const id of had)
+            if (!want.has(id)) map.removeFeatureState({ source: "plots", id }, "built");
+          applied.current = want;
+          for (const { plotId } of glbModels) glbRef.current?.setVisible(plotId, built.has(plotId));
+        };
         const drawNear = () => {
           set("plots", fc(plotFeatures()));
+          syncBuilt.current();
           set("road-names", roadNames());
           street?.refresh();
           day?.refresh();
         };
-        map.on("moveend", () => lookNear() && drawNear());
-        redrawLand.current = () => {
-          if (!map) return;
-          lookNear();
-          drawNear();
+        const drawGround = () => {
           set("water", waterFeatures());
           set("roads", roadFeatures());
           set("rail", railFeatures());
+        };
+        map.on("moveend", () => {
+          const newNear = lookNear();
+          const newGround = lookGround();
+          if (newGround) drawGround();
+          if (newNear || newGround) drawNear();
+        });
+        redrawLand.current = () => {
+          if (!map) return;
+          lookNear();
+          lookGround(true);
+          drawNear();
+          drawGround();
           trains?.refresh();
           for (const [id, mk] of markers.current) {
             const p = data.plotById.get(id);
@@ -644,22 +694,15 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
       glbRef.current = null;
       lifeRef.current = { street: null, trains: null };
       redrawLand.current = () => {};
+      syncBuilt.current = () => {};
       map?.remove();
       mapRef.current = null;
     };
   }, [getClock]);
 
   useEffect(() => {
-    const map = mapRef.current;
-    if (!ready || !map) return;
-    const prev = applied.current;
-    for (const id of built)
-      if (!prev.has(id)) map.setFeatureState({ source: "plots", id }, { built: true });
-    for (const id of prev)
-      if (!built.has(id)) map.setFeatureState({ source: "plots", id }, { built: false });
-    applied.current = new Set(built);
-    const glb = glbRef.current;
-    if (glb) for (const id of [...prev, ...built]) glb.setVisible(id, built.has(id));
+    if (!ready) return;
+    syncBuilt.current();
     for (const [id, m] of markers.current)
       m.getElement().dataset["built"] = built.has(id) ? "true" : "false";
   }, [built, ready]);

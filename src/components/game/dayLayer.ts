@@ -50,7 +50,7 @@ const order = (id: number) => {
 };
 
 interface Options {
-  /** The plots with buildings drawn at the moment. */
+  /** The plots with buildings drawn at the moment, and those of them that are finished. */
   getPlots: () => Plot[];
   getClock: () => number;
   getBuilt: () => ReadonlySet<number>;
@@ -118,7 +118,12 @@ export function startDaylight(map: MlMap, o: Options): Daylight {
       (Object.keys(DAY) as (keyof Palette)[]).map((k) => [k, mix(DAY[k], NIGHT[k], d)]),
     ) as Palette;
     set("bg", "background-color", c.paper);
-    set("parks", "fill-color", ["case", isBuilt, ["case", ["==", ["get", "w"], 1], c.wood, c.park], c.parkEmpty]);
+    set("parks", "fill-color", [
+      "case",
+      isBuilt,
+      ["case", ["==", ["get", "w"], 1], c.wood, c.park],
+      c.parkEmpty,
+    ]);
     set("parks", "fill-outline-color", c.plotLine);
     set("water", "fill-color", c.water);
     set("paths", "line-color", c.path);
@@ -134,7 +139,10 @@ export function startDaylight(map: MlMap, o: Options): Daylight {
       dayNight(
         d,
         ["to-color", ["get", "col"]],
-        ["to-color", ["case", ["all", isLit, ["==", ["get", "body"], 1]], ["get", "lcol"], ["get", "ncol"]]],
+        [
+          "to-color",
+          ["case", ["all", isLit, ["==", ["get", "body"], 1]], ["get", "lcol"], ["get", "ncol"]],
+        ],
       ),
       ["case", ["==", ["get", "k"], "landmark"], c.landmarkEmpty, c.plot],
     ]);
@@ -155,8 +163,9 @@ export function startDaylight(map: MlMap, o: Options): Daylight {
     const flip = (id: number, on: boolean) => {
       if (on) lit.add(id);
       else lit.delete(id);
-      map.setFeatureState({ source: "plots", id }, { lit: on });
-      map.setFeatureState({ source: "plot-glow", id }, { lit: on });
+      for (const source of ["plots", "plot-glow"])
+        if (on) map.setFeatureState({ source, id }, { lit: true });
+        else map.removeFeatureState({ source, id }, "lit");
     };
     for (const id of [...lit]) if (!built.has(id)) flip(id, false);
     for (const id of built) {
@@ -190,6 +199,10 @@ export function startDaylight(map: MlMap, o: Options): Daylight {
   const timer = setInterval(apply, 250);
   return {
     stop: () => clearInterval(timer),
-    refresh: () => (map.getSource("plot-glow") as GeoJSONSource | undefined)?.setData(glow()),
+    refresh: () => {
+      (map.getSource("plot-glow") as GeoJSONSource | undefined)?.setData(glow());
+      litKey = ""; // other plots are drawn now, so look again at which are lit
+      apply();
+    },
   };
 }

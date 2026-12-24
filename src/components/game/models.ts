@@ -1,6 +1,6 @@
 // Procedural 3D models: every plot becomes a stack of extruded parts (walls, roof steps,
 // chimneys, towers) that the map draws with one fill-extrusion layer.
-import type { Plot } from "@/game/rules";
+import type { DrawnPlot, Plot } from "@/game/rules";
 
 type Ring = [number, number][];
 export interface Part {
@@ -107,7 +107,7 @@ function spire(f: Frame, du: number, dv: number, half: number, from: number, to:
   return out;
 }
 
-function landmark(p: Plot, f: Frame): Part[] {
+function landmark(p: DrawnPlot, f: Frame): Part[] {
   const h = p.h;
   const body = (t: number, col: string): Part => ({ ring: p.g, b: 0, t, col, body: 1 });
   const box = (du: number, dv: number, hu: number, hv: number, b: number, t: number, col: string, sides = 4): Part => ({
@@ -266,7 +266,7 @@ export function archetypeFor(p: Pick<Plot, "n" | "k">): Archetype | undefined {
   return undefined;
 }
 
-function named(kind: Archetype, p: Plot, f: Frame): Part[] {
+function named(kind: Archetype, p: DrawnPlot, f: Frame): Part[] {
   const h = Math.max(3.5, p.h);
   const small = Math.min(f.L, f.W);
   const ex = f.L / 2;
@@ -443,7 +443,7 @@ function named(kind: Archetype, p: Plot, f: Frame): Part[] {
 }
 
 /** All extruded parts for one plot. The first part is always the footprint. */
-export function buildModel(p: Plot): Part[] {
+export function buildModel(p: DrawnPlot): Part[] {
   const f = frame(p.g);
   if (p.k === "landmark") return landmark(p, f);
   const arch = archetypeFor(p);

@@ -2,9 +2,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { loadCity, withTiles, type CityData } from "./data";
 import type { TileId } from "./grid";
 import { savedTiles } from "./save";
-import { fetchTiles } from "./tileLoader";
+import { packTile } from "./packTile";
+import { fetchTile, fetchTiles } from "./tileLoader";
 
 const RETRY_MS = 5000;
+const fetchPacked = async (id: TileId) => packTile(await fetchTile(id));
 
 /** The map: the old town and the player's saved land at first, then each tile as it is opened. */
 export function useCity() {
@@ -17,7 +19,7 @@ export function useCity() {
     gone.current = false;
     const start = async () => {
       const city = await loadCity();
-      const loaded = await fetchTiles(savedTiles(city));
+      const loaded = await fetchTiles(savedTiles(city), fetchPacked);
       if (gone.current) return;
       for (const [id] of loaded) asked.current.add(id);
       setData(withTiles(city, loaded));
@@ -35,7 +37,7 @@ export function useCity() {
       asked.current.add(id);
       const get = () => {
         if (gone.current) return;
-        fetchTiles([id]).then(
+        fetchTiles([id], fetchPacked).then(
           (loaded) => setData((d) => d && withTiles(d, loaded)),
           () => setTimeout(get, RETRY_MS),
         );

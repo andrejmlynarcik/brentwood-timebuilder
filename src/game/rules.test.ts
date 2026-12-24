@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { affordablePlots, plotCost, type Plot } from "./rules";
 
-const plot = (id: number, k: Plot["k"], a: number): Plot => ({ id, k, a, h: 6, c: [0.3, 51.62], g: [] });
+const plot = (id: number, k: Plot["k"], a: number): Plot => ({ id, k, a, h: 6, c: [0.3, 51.62] });
 
 describe("build list", () => {
   const plots = [plot(0, "home", 100), plot(1, "shop", 200), plot(2, "civic", 1000), plot(3, "home", 400)];

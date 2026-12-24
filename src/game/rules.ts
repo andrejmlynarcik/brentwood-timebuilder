@@ -10,10 +10,14 @@ export interface Plot {
   h: number;
   a: number; // footprint in m²
   c: [number, number]; // centre lon, lat
-  g: [number, number][];
   n?: string;
   lm?: string;
   w?: number;
+}
+
+/** A plot with its outline, which only the map needs. */
+export interface DrawnPlot extends Plot {
+  g: [number, number][];
 }
 
 export const START_MONEY = 250;
