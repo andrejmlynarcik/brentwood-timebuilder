@@ -6,6 +6,7 @@ import {
   PRICE_LEVELS,
   TUNING,
   busBlocked,
+  emptyHoldings,
   openStops,
   report,
   staffFor,
@@ -33,12 +34,7 @@ const tile = (id: TileId): [TileId, TileData] => [id, read(`tiles/${id}`) as Til
 const city = withTiles(oldTown, TUNING.startTiles.map(tile));
 const start = new Set(TUNING.startTiles);
 const own = (h: Partial<Holdings> = {}): Holdings => ({
-  built: new Set(),
-  tiles: start,
-  shops: [],
-  buses: {},
-  trains: 0,
-  landSpent: 0,
+  ...emptyHoldings(),
   ...h,
 });
 const named = (n: string) => city.plots.find((p) => p.n === n)!;
@@ -187,7 +183,11 @@ describe("land beyond the old town", () => {
 
   it("keeps buildings there when the save is read back", () => {
     const more = withTiles(city, [far]);
-    const s = { ...freshSave(), tiles: [...TUNING.startTiles, far[0]], built: [far[1].plots[0]!.id] };
+    const s = {
+      ...freshSave(),
+      tiles: [...TUNING.startTiles, far[0]],
+      built: [far[1].plots[0]!.id],
+    };
     expect(readSave(JSON.parse(JSON.stringify(s)), more)).toEqual(s);
   });
 });

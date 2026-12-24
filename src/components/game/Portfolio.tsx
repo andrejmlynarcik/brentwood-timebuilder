@@ -14,6 +14,7 @@ import {
 import type { TileId } from "@/game/grid";
 import type { Plot } from "@/game/rules";
 import type { GameState } from "@/game/useGame";
+import Row from "./Row";
 import { Line, money } from "./parts";
 
 interface Props {
@@ -71,6 +72,18 @@ export default function Portfolio({ game, nameOf, onShop, onTile, say, onClose }
               />
               <Line label={count(books.busCount, "bus", "buses")} value={money(books.busProfit)} />
               <Line label={count(holdings.trains, "train")} value={money(books.trainProfit)} />
+              {holdings.clubs.length > 0 && (
+                <Line
+                  label={count(holdings.clubs.length, "football club")}
+                  value={money(books.clubProfit)}
+                />
+              )}
+              {holdings.council.open && (
+                <>
+                  <Line label="Council tax" value={money(books.tax)} />
+                  <Line label="Public services" value={money(-books.serviceCost)} />
+                </>
+              )}
               <Line label="Total" value={money(books.incomeDay)} strong />
             </dl>
             <h3 className="mt-6 font-display text-xl font-semibold">What you own</h3>
@@ -81,6 +94,9 @@ export default function Portfolio({ game, nameOf, onShop, onTile, say, onClose }
               />
               <Line label="Shop businesses" value={money(books.worth.shops)} />
               <Line label="Buses and trains" value={money(books.worth.transport)} />
+              {holdings.clubs.length > 0 && (
+                <Line label="Football clubs" value={money(books.worth.clubs)} />
+              )}
               <Line label="Land bought" value={money(books.worth.land)} />
               <Line label="In the bank" value={money(game.money)} />
               <Line label="Total" value={money(worth)} strong />
@@ -214,31 +230,5 @@ export default function Portfolio({ game, nameOf, onShop, onTile, say, onClose }
 function Note({ children }: { children: ReactNode }) {
   return (
     <p className="mt-4 rounded-lg border-2 border-foreground bg-card p-3 text-sm">{children}</p>
-  );
-}
-
-function Row(props: {
-  icon: ReactNode;
-  title: string;
-  detail: string;
-  action: string;
-  disabled?: boolean;
-  onAction: () => void;
-}) {
-  return (
-    <li className="flex items-center gap-3 rounded-lg border-2 border-foreground bg-card p-3">
-      <span className="shrink-0 text-primary">{props.icon}</span>
-      <div className="min-w-0 flex-1">
-        <p className="truncate font-semibold">{props.title}</p>
-        <p className="text-xs text-muted-foreground tabular-nums">{props.detail}</p>
-      </div>
-      <button
-        onClick={props.onAction}
-        disabled={props.disabled}
-        className="game-btn shrink-0 bg-primary px-3 text-primary-foreground disabled:opacity-50"
-      >
-        {props.action}
-      </button>
-    </li>
   );
 }

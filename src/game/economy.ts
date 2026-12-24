@@ -1,8 +1,24 @@
 // The business side of the game: land, shops you run yourself, buses, trains and the portfolio
 // that adds them up. Pure TypeScript: no React, no map imports.
-// Every price and threshold is in TUNING, so the game can be rebalanced in one place.
+// Prices and thresholds are in TUNING here, COUNCIL and SERVICES in council.ts, and FOOTBALL in
+// football.ts, so the game can be rebalanced without touching the rules.
 import { BUS_ROUTES, BUS_STOPS, type BusRoute } from "./buses";
+import {
+  COUNCIL,
+  SERVICES,
+  SERVICE_IDS,
+  appealOf,
+  effectsOf,
+  freshCouncil,
+  noTeams,
+  serviceOf,
+  type CouncilState,
+  type Counts,
+  type Part,
+  type Standing,
+} from "./council";
 import type { CityData } from "./data";
+import { clubInvested, footballPoints, runClub, type Club, type ClubReport } from "./football";
 import { neighbours, tileIdAt, type TileId } from "./grid";
 import { plotCost, plotIncomePerDay, plotPeople, type Plot } from "./rules";
 import type { TileInfo } from "./tiles";
@@ -26,6 +42,8 @@ export const TUNING = {
     servedPerStaff: 25, // shoppers one member of staff can serve a day
     wage: 25, // pounds a day
   },
+  /** How much of the rent on shops, offices and the like follows how full the homes are. */
+  tenantShare: 0.5,
   shoppers: { passersBy: 1000, perPerson: 5, perBus: 400, perTrain: 2500 },
   bus: {
     unlockWorth: 100_000, // portfolio value needed before buses are for sale
@@ -50,7 +68,17 @@ export type PriceLevel = "low" | "normal" | "high";
 export const PRICE_LEVELS: PriceLevel[] = ["low", "normal", "high"];
 const PRICE_FACTOR: Record<PriceLevel, number> = { low: 0.8, normal: 1, high: 1.3 };
 
-export type Trade = "groceries" | "takeaway" | "restaurant" | "services" | "goods";
+export type Trade =
+  "groceries" | "takeaway" | "restaurant" | "pub" | "barber" | "services" | "goods";
+export const TRADE_IDS: Trade[] = [
+  "groceries",
+  "takeaway",
+  "restaurant",
+  "pub",
+  "barber",
+  "services",
+  "goods",
+];
 interface TradeInfo {
   label: string;
   /** What the player is told about the customers. */
@@ -74,6 +102,16 @@ export const TRADES: Record<Trade, TradeInfo> = {
     hint: "Diners here pay more for a good evening.",
     appeal: { low: 1.2, normal: 1, high: 0.75 },
   },
+  pub: {
+    label: "Pub",
+    hint: "Regulars here come more often when the beer is cheap.",
+    appeal: { low: 1.8, normal: 1, high: 0.55 },
+  },
+  barber: {
+    label: "Barber",
+    hint: "Customers here gladly pay more for a good cut.",
+    appeal: { low: 1.1, normal: 1, high: 0.8 },
+  },
   services: {
     label: "Services",
     hint: "Customers here care more about trust than price.",
@@ -87,6 +125,11 @@ export const TRADES: Record<Trade, TradeInfo> = {
 };
 
 const TRADE_WORDS: [Trade, RegExp][] = [
+  ["barber", /barber|hair|cut 'n' shave/i],
+  [
+    "pub",
+    /\bpub\b|\barms\b|\binn\b(?!,)(?<!premier inn|holiday inn)|\bhead\b|white horse|black horse|coach & horses|rose & crown|red lion|the bull\b|the crown\b|robin hood|king harold|saxon king|brewery tap|cocktail bar|harry's bar|teriss bar|tavern/i,
+  ],
   [
     "groceries",
     /tesco|sainsbury|iceland|co-op\b|marks & spencer|mini market|nisa|aldi|lidl|percy ingle/i,
@@ -95,13 +138,10 @@ const TRADE_WORDS: [Trade, RegExp][] = [
     "takeaway",
     /greggs|kfc|mcdonald|papa john|domino|subway|cr[eê]perie|eighttea|caff|coffee|costa/i,
   ],
-  [
-    "restaurant",
-    /nando|pizza|zizzi|squid|peking|taro|bar\b|restaurant|grill|carvery|rossi|yaya|inn\b/i,
-  ],
+  ["restaurant", /nando|pizza|zizzi|squid|peking|taro|bar\b|restaurant|grill|carvery|rossi|yaya/i],
   [
     "services",
-    /bank|hsbc|halifax|natwest|santander|building society|funeral|hair|barber|shave|gym|letting|brown|beauty|solicitor|insurance|coral|betfred|specsavers|hospital/i,
+    /bank|hsbc|halifax|natwest|santander|building society|funeral|gym|letting|brown|beauty|solicitor|insurance|coral|betfred|specsavers|hospital/i,
   ],
 ];
 export const tradeOf = (p: Pick<Plot, "n">): Trade =>
@@ -113,7 +153,12 @@ export interface RunShop {
   level: number; // 0 as bought, then one per refit
   staff: number;
   price: PriceLevel;
+  trade?: Trade; // chosen by the player, for a shop the map has no name for
 }
+/** A shop without a real name can be opened as anything. */
+export const canChooseTrade = (p: Pick<Plot, "n">) => !p.n;
+export const tradeRun = (p: Pick<Plot, "n">, s: RunShop): Trade =>
+  (canChooseTrade(p) && s.trade) || tradeOf(p);
 
 /** Everything the player owns, apart from cash. */
 export interface Holdings {
@@ -123,7 +168,23 @@ export interface Holdings {
   buses: Record<string, number>; // by route number
   trains: number;
   landSpent: number;
+  population: number;
+  council: CouncilState;
+  clubs: Club[];
 }
+
+/** Holdings with nothing in them but the start land. */
+export const emptyHoldings = (): Holdings => ({
+  built: new Set(),
+  tiles: new Set(TUNING.startTiles),
+  shops: [],
+  buses: {},
+  trains: 0,
+  landSpent: 0,
+  population: 0,
+  council: freshCouncil(1),
+  clubs: [],
+});
 
 export const canRun = (p: Plot) => p.k === "shop";
 
@@ -132,7 +193,7 @@ const wantedBy = (p: Plot, s: RunShop) =>
   p.a *
   TUNING.shop.shoppersPerM2 *
   (TUNING.shop.size[s.level] ?? 1) *
-  TRADES[tradeOf(p)].appeal[s.price];
+  TRADES[tradeRun(p, s)].appeal[s.price];
 
 /** Staff needed to serve everyone who could want to come. */
 export const staffFor = (p: Plot, s: RunShop) =>
@@ -206,35 +267,124 @@ export const busProfit = (r: BusRoute, stops: number) =>
 export const trainProfit = (people: number) =>
   TUNING.train.fares + people * TUNING.train.faresPerPerson - TUNING.train.running;
 
+/** Sums over everything built, which only change when the player builds or takes over a shop. */
+export interface Tally {
+  homeRent: number; // when every home is exactly full
+  otherRent: number;
+  homes: number; // places for people in them
+  property: number;
+  shopArea: number; // m²
+  parkArea: number;
+  stations: Counts; // buildings that house a service
+}
+export function tally(
+  data: Pick<CityData, "plotById">,
+  built: Iterable<number>,
+  running: ReadonlySet<number>,
+): Tally {
+  const t: Tally = {
+    homeRent: 0,
+    otherRent: 0,
+    homes: 0,
+    property: 0,
+    shopArea: 0,
+    parkArea: 0,
+    stations: noTeams(),
+  };
+  for (const id of built) {
+    const p = data.plotById.get(id);
+    if (!p) continue;
+    t.property += plotCost(p);
+    t.homes += plotPeople(p);
+    if (p.k === "home") t.homeRent += plotIncomePerDay(p);
+    else if (!running.has(id)) t.otherRent += plotIncomePerDay(p);
+    if (p.k === "shop") t.shopArea += p.a;
+    if (p.k === "park") t.parkArea += p.a;
+    const service = p.lm === "school" ? "school" : p.k === "park" ? null : serviceOf(p.n);
+    if (service) t.stations[service]++;
+  }
+  return t;
+}
+
+export interface ServiceReport {
+  teams: number; // hired, plus one for each station built
+  free: number;
+  served: number; // share of residents, 0 to 1
+  cost: number;
+}
+
 export interface Report {
   rent: number; // all figures are per game day
   shopProfit: number;
   busProfit: number;
   trainProfit: number;
+  clubProfit: number;
+  tax: number;
+  serviceCost: number;
   incomeDay: number;
   people: number;
+  homes: number; // places in the homes built
+  appeal: { total: number; parts: Part[] };
+  standing: Standing;
+  services: Record<keyof Counts, ServiceReport>;
+  clubs: ClubReport[];
   shoppers: number;
   shoppersWanted: number; // by the shops you run
   busy: number;
   shops: ShopReport[];
   busCount: number;
-  worth: { property: number; shops: number; transport: number; land: number };
+  worth: { property: number; shops: number; transport: number; clubs: number; land: number };
   /** Everything owned except cash. */
   assets: number;
 }
 
-export function report(data: Pick<CityData, "plotById">, h: Holdings): Report {
-  const running = new Map(h.shops.map((s) => [s.id, s]));
-  let rent = 0;
-  let people = 0;
-  let property = 0;
-  for (const id of h.built) {
-    const p = data.plotById.get(id);
-    if (!p) continue;
-    property += plotCost(p);
-    people += plotPeople(p);
-    if (!running.has(id)) rent += plotIncomePerDay(p);
-  }
+const enough = (have: number, need: number) => (need > 0 ? Math.min(1, have / need) : 1);
+
+export function report(
+  data: Pick<CityData, "plotById">,
+  h: Holdings,
+  t: Tally = tally(data, h.built, new Set(h.shops.map((s) => s.id))),
+): Report {
+  const people = Math.round(h.population);
+  const { council } = h;
+  const effects = effectsOf(council);
+  const full = t.homes ? h.population / t.homes : 1;
+  // Tenants of shops and offices do well in a full town and badly in an empty one.
+  const trade = 1 + TUNING.tenantShare * (full - 1);
+  const rent = (t.otherRent * trade + t.homeRent * full) * (1 + effects.rent);
+
+  const serviceReport = (id: keyof Counts): ServiceReport => {
+    const free = t.stations[id];
+    const teams = council.teams[id] + free;
+    return {
+      teams,
+      free,
+      served: enough(teams * SERVICES[id].serves, people),
+      cost: council.open ? council.teams[id] * SERVICES[id].cost * (1 + effects.services) : 0,
+    };
+  };
+  const services = {
+    school: serviceReport("school"),
+    police: serviceReport("police"),
+    ambulance: serviceReport("ambulance"),
+    fire: serviceReport("fire"),
+  };
+  const needs = {
+    coverage: {
+      school: services.school.served,
+      police: services.police.served,
+      ambulance: services.ambulance.served,
+      fire: services.fire.served,
+    },
+    parks: enough(t.parkArea, people * COUNCIL.parkM2PerPerson),
+    shops: enough(t.shopArea, people * COUNCIL.shopM2PerPerson),
+  };
+  const appeal = appealOf(council, needs, footballPoints(h.clubs));
+  const tax = council.open ? people * council.tax : 0;
+  const serviceCost = SERVICE_IDS.reduce((n, id) => n + services[id].cost, 0);
+
+  const clubs = h.clubs.map((c) => runClub(c, people));
+  const clubProfit = clubs.reduce((n, c) => n + c.profit, 0);
 
   let busCount = 0;
   let buses = 0;
@@ -246,10 +396,13 @@ export function report(data: Pick<CityData, "plotById">, h: Holdings): Report {
     buses += n * busProfit(r, openStops(r, h.tiles));
     transport += n * busPrice(r);
   }
-  const trains = h.trains * trainProfit(people);
+  buses *= 1 + effects.fares;
+  const trains = h.trains * trainProfit(people) * (1 + effects.fares);
 
   const s = TUNING.shoppers;
-  const shoppers = s.passersBy + people * s.perPerson + busCount * s.perBus + h.trains * s.perTrain;
+  const shoppers =
+    (s.passersBy + people * s.perPerson + busCount * s.perBus + h.trains * s.perTrain) *
+    (1 + effects.shoppers);
   const mine = h.shops.flatMap((shop) => {
     const plot = data.plotById.get(shop.id);
     return plot ? [{ shop, plot }] : [];
@@ -263,9 +416,10 @@ export function report(data: Pick<CityData, "plotById">, h: Holdings): Report {
   const shops = mine.map(({ shop, plot }) => runShop(plot, shop, busy));
   const shopProfit = shops.reduce((sum, r) => sum + r.profit, 0);
   const worth = {
-    property,
+    property: t.property,
     shops: mine.reduce((sum, { shop, plot }) => sum + shopInvested(plot, shop), 0),
     transport,
+    clubs: h.clubs.reduce((sum, c) => sum + clubInvested(c), 0),
     land: h.landSpent,
   };
   return {
@@ -273,15 +427,23 @@ export function report(data: Pick<CityData, "plotById">, h: Holdings): Report {
     shopProfit,
     busProfit: buses,
     trainProfit: trains,
-    incomeDay: rent + shopProfit + buses + trains,
+    clubProfit,
+    tax,
+    serviceCost,
+    incomeDay: rent + shopProfit + buses + trains + clubProfit + tax - serviceCost,
     people,
+    homes: t.homes,
+    appeal,
+    standing: { ...needs, tax: council.tax, appeal: appeal.total },
+    services,
+    clubs,
     shoppers,
     shoppersWanted,
     busy,
     shops,
     busCount,
     worth,
-    assets: worth.property + worth.shops + worth.transport + worth.land,
+    assets: worth.property + worth.shops + worth.transport + worth.clubs + worth.land,
   };
 }
 
