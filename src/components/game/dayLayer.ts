@@ -1,6 +1,6 @@
 // Paints the time of day onto the map: ground and building colours, lit windows, the
 // sunrise and sunset sky. The clock and its curves come from src/game/daylight.ts.
-import type { Map as MlMap } from "maplibre-gl";
+import type { GeoJSONSource, Map as MlMap } from "maplibre-gl";
 import type { Plot } from "@/game/rules";
 import { darkness, hourOf, litShare, warmth } from "@/game/daylight";
 import { dayNight, mix } from "./colour";
@@ -50,7 +50,8 @@ const order = (id: number) => {
 };
 
 interface Options {
-  plots: Plot[];
+  /** The plots with buildings drawn at the moment. */
+  getPlots: () => Plot[];
   getClock: () => number;
   getBuilt: () => ReadonlySet<number>;
   sky: HTMLElement | null;
@@ -58,12 +59,18 @@ interface Options {
   onDarkness: (d: number) => void;
 }
 
-export function startDaylight(map: MlMap, o: Options): () => void {
-  map.addSource("plot-glow", {
-    type: "geojson",
-    data: {
+export interface Daylight {
+  stop: () => void;
+  /** Moves the window glow to the plots that are drawn now. */
+  refresh: () => void;
+}
+
+export function startDaylight(map: MlMap, o: Options): Daylight {
+  const glow = () =>
+    ({
       type: "FeatureCollection",
-      features: o.plots
+      features: o
+        .getPlots()
         .filter((p) => p.k !== "park")
         .map((p) => ({
           type: "Feature",
@@ -71,8 +78,8 @@ export function startDaylight(map: MlMap, o: Options): () => void {
           properties: { r: Math.min(28, Math.max(7, Math.sqrt(p.a) * 0.9)) },
           geometry: { type: "Point", coordinates: p.c },
         })),
-    } as never,
-  });
+    }) as never;
+  map.addSource("plot-glow", { type: "geojson", data: glow() });
   map.addLayer(
     {
       id: "plot-glow",
@@ -181,5 +188,8 @@ export function startDaylight(map: MlMap, o: Options): () => void {
   };
   apply();
   const timer = setInterval(apply, 250);
-  return () => clearInterval(timer);
+  return {
+    stop: () => clearInterval(timer),
+    refresh: () => (map.getSource("plot-glow") as GeoJSONSource | undefined)?.setData(glow()),
+  };
 }

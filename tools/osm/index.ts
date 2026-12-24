@@ -2,9 +2,12 @@
 // previewed without loading them. Run after tiles.py, and after any change to costs or rents.
 // Usage: bun tools/osm/index.ts
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import { tileCentre, tileColRow, tileIdAt } from "../../src/game/grid";
+import { allBusStops } from "../../src/game/buses";
+import { streetFrom, type RawStreet } from "../../src/game/data";
+import { tileColRow, tileIdAt } from "../../src/game/grid";
 import { landmarkById } from "../../src/game/landmarks";
 import { plotCost, plotIncomePerDay, plotPeople, type Plot } from "../../src/game/rules";
+import type { TileInfo } from "../../src/game/tiles";
 
 type LL = [number, number];
 interface TileFile {
@@ -19,9 +22,7 @@ const read = <T>(path: string) => JSON.parse(readFileSync(path, "utf8")) as T;
 const base = read<{ roads: TileFile["roads"]; plots: Omit<Plot, "id">[] }>(
   "public/data/brentwood.json",
 );
-const street = read<{ stops: [number, number, string][]; station: { c: LL; name: string } }>(
-  "public/data/brentwood-street.json",
-);
+const street = read<RawStreet>("public/data/brentwood-street.json");
 const { nextId } = read<{ nextId: number }>(`${DIR}/index.json`);
 
 const inTile = <T>(items: T[], at: (t: T) => LL) => {
@@ -36,7 +37,7 @@ const basePlots = inTile(
   base.plots.map((p, id) => ({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h })),
   (p) => p.c,
 );
-const baseStops = inTile(street.stops, (s) => [s[0], s[1]]);
+const baseStops = inTile(allBusStops(streetFrom(street)), (s) => s.c);
 
 /** Metres of each named road in each tile, bigger roads counting for more. */
 const roadNames = new Map<string, Map<string, number>>();
@@ -66,17 +67,15 @@ const files = readdirSync(DIR)
     return ar - br || ac - bc;
   });
 const money = (n: number) => Math.round(n * 100) / 100;
-const tiles = files.map((id) => {
+const tiles = files.map((id): TileInfo => {
   const file = read<TileFile>(`${DIR}/${id}.json`);
   addRoads(file.roads, id);
   const plots = [...(basePlots.get(id) ?? []), ...file.plots];
   const count = (k: Plot["k"]) => plots.filter((p) => p.k === k).length;
   const sum = (f: (p: Plot) => number) => plots.reduce((n, p) => n + f(p), 0);
-  const road = [...(roadNames.get(id) ?? [])].sort((a, b) => b[1] - a[1])[0]?.[0];
   return {
     id,
-    c: tileCentre(id),
-    name: road ?? `${file.area} countryside`,
+    name: "",
     area: file.area,
     plots: plots.length,
     homes: count("home"),
@@ -89,8 +88,17 @@ const tiles = files.map((id) => {
     stops: (baseStops.get(id)?.length ?? 0) + (file.street?.stops?.length ?? 0),
     station:
       file.street?.station?.name ??
-      (tileIdAt(street.station.c) === id ? street.station.name : null),
+      (street.station && tileIdAt(street.station.c) === id ? street.station.name : null),
   };
 });
+// Fullest tiles choose first, so a long road names one tile and its others go by a side street.
+const NAMES: Record<string, string> = { "13_9": "High Street west", "14_9": "High Street east" };
+const taken = new Set(Object.entries(NAMES).map(([, name]) => `Brentwood ${name}`));
+for (const t of [...tiles].sort((a, b) => b.plots - a.plots)) {
+  const names = [...(roadNames.get(t.id) ?? [])].sort((a, b) => b[1] - a[1]).map(([n]) => n);
+  const free = names.find((n) => !taken.has(`${t.area} ${n}`));
+  t.name = NAMES[t.id] ?? free ?? names[0] ?? `${t.area} countryside`;
+  taken.add(`${t.area} ${t.name}`);
+}
 writeFileSync(`${DIR}/index.json`, JSON.stringify({ nextId, tiles }));
 console.log(`${tiles.length} tiles, ${tiles.reduce((n, t) => n + t.plots, 0)} plots`);

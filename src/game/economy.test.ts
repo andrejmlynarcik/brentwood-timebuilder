@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BUS_ROUTES } from "./buses";
-import { cityFrom, streetFrom, type Raw, type RawStreet } from "./data";
+import { cityFrom, streetFrom, withTiles, type Raw, type RawStreet } from "./data";
 import {
   PRICE_LEVELS,
   TUNING,
@@ -14,7 +14,9 @@ import {
   type Holdings,
   type RunShop,
 } from "./economy";
-import { neighbours, tileBounds, tileIdAt } from "./grid";
+import { neighbours, tileBounds, tileIdAt, type TileId } from "./grid";
+import type { TileData } from "./tileLoader";
+import type { TileInfo } from "./tiles";
 import { plotIncomePerDay } from "./rules";
 import { freshSave, readSave } from "./save";
 import { createTraffic, setBusFleet, stepTraffic } from "./traffic";
@@ -22,7 +24,13 @@ import { withOneWay } from "./buses";
 import { createRailway, stepRailway } from "./trains";
 
 const read = (name: string) => JSON.parse(readFileSync(`public/data/${name}.json`, "utf8"));
-const city = cityFrom(read("brentwood") as Raw, streetFrom(read("brentwood-street") as RawStreet));
+const oldTown = cityFrom(
+  read("brentwood") as Raw,
+  streetFrom(read("brentwood-street") as RawStreet),
+  read("tiles/index").tiles as TileInfo[],
+);
+const tile = (id: TileId): [TileId, TileData] => [id, read(`tiles/${id}`) as TileData];
+const city = withTiles(oldTown, TUNING.startTiles.map(tile));
 const start = new Set(TUNING.startTiles);
 const own = (h: Partial<Holdings> = {}): Holdings => ({
   built: new Set(),
@@ -166,6 +174,21 @@ describe("transport", () => {
       for (const t of rail.trains) lines.add(t.line);
     }
     expect([...lines].sort()).toEqual([0, 1]);
+  });
+});
+
+describe("land beyond the old town", () => {
+  const far = tile("30_11"); // Billericay station
+  it("adds a tile's plots once", () => {
+    const more = withTiles(city, [far]);
+    expect(more.plots).toHaveLength(city.plots.length + far[1].plots.length);
+    expect(withTiles(more, [far])).toBe(more);
+  });
+
+  it("keeps buildings there when the save is read back", () => {
+    const more = withTiles(city, [far]);
+    const s = { ...freshSave(), tiles: [...TUNING.startTiles, far[0]], built: [far[1].plots[0]!.id] };
+    expect(readSave(JSON.parse(JSON.stringify(s)), more)).toEqual(s);
   });
 });
 

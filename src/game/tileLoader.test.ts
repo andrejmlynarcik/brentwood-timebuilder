@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { tileCentre } from "./grid";
-import { createTileStore, pickTiles, type TileData } from "./tileLoader";
+import { fetchTiles, pickTiles, type TileData } from "./tileLoader";
 
 const tile = (area: string): TileData => ({ area, roads: [], rail: [], water: [], plots: [] });
 
@@ -21,25 +21,14 @@ describe("pickTiles", () => {
   });
 });
 
-describe("tile store", () => {
-  it("downloads a tile once and drops the least recently used", async () => {
-    const get = vi.fn(async (id: string) => tile(id));
-    const store = createTileStore(get, 2);
-    await Promise.all([store.load("a"), store.load("a")]);
-    expect(get).toHaveBeenCalledTimes(1);
-    await store.load("b");
-    await store.load("a");
-    await store.load("c"); // pushes out b
-    await store.load("a");
-    expect(get).toHaveBeenCalledTimes(3);
-    await store.load("b");
-    expect(get).toHaveBeenCalledTimes(4);
-  });
-
+describe("fetchTiles", () => {
   it("tries again after a failed download", async () => {
     const get = vi.fn(async (id: string) => tile(id)).mockRejectedValueOnce(new Error("offline"));
-    const store = createTileStore(get);
-    await expect(store.load("a")).rejects.toThrow("offline");
-    await expect(store.load("a")).resolves.toMatchObject({ area: "a" });
+    await expect(fetchTiles(["a"], get, 0)).resolves.toEqual([["a", tile("a")]]);
+  });
+
+  it("gives up in the end, so that a saved town is never read without its plots", async () => {
+    const get = vi.fn().mockRejectedValue(new Error("offline"));
+    await expect(fetchTiles(["a"], get, 0)).rejects.toThrow("offline");
   });
 });

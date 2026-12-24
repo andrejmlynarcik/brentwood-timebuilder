@@ -2,7 +2,9 @@
 // Trains are 3D models: see trainLayer.ts. Positions come from OpenStreetMap; movement comes from src/game/traffic.ts.
 import type { GeoJSONSource, Map as MlMap } from "maplibre-gl";
 import type { CityData } from "@/game/data";
+import type { TileData } from "@/game/tileLoader";
 import {
+  EMPTY_STREET,
   KX,
   KY,
   activeVehicles,
@@ -13,6 +15,8 @@ import {
   vehiclePose,
   type LL,
   type Pose,
+  type RoadIn,
+  type StreetData,
 } from "@/game/traffic";
 import { hourOf, trafficShare } from "@/game/daylight";
 import { allBusStops, withOneWay, type BusRoute } from "@/game/buses";
@@ -108,19 +112,12 @@ function shrink(g: LL[], f: number): LL[] {
   return g.map((p): LL => [x + (p[0] - x) * f, y + (p[1] - y) * f]);
 }
 
-export function addStreet(
-  map: MlMap,
-  data: CityData,
-  before: string,
-  getClock: () => number,
-  /** Only things on open land are drawn. */
-  isOpen: (c: LL) => boolean,
-): StreetLife {
-  const { street } = data;
+/** Lamps, bus stops, platforms and station signs, as solid shapes and as points for the labels. */
+function furnish(roads: RoadIn[], street: StreetData, stops: StreetData["stops"]) {
   const fixed: Feature[] = [];
   const points: Feature[] = [];
   // OpenStreetMap records very few lamps here, so the rest are scattered along the roads.
-  for (const c of [...street.lamps, ...scatterLamps(data.roads, street.lamps)]) {
+  for (const c of [...street.lamps, ...scatterLamps(roads, street.lamps)]) {
     fixed.push(box(c, 0.14, 0, 5.2, POLE), glowing(box(c, 0.45, 5.2, 5.6, LAMP_HEAD)));
     points.push({
       type: "Feature",
@@ -128,7 +125,7 @@ export function addStreet(
       geometry: { type: "Point", coordinates: c },
     });
   }
-  for (const s of allBusStops(street)) {
+  for (const s of stops) {
     fixed.push(box(s.c, 0.12, 0, 2.6, POLE), box(s.c, 0.4, 2.6, 3.2, BUS));
     points.push({
       type: "Feature",
@@ -158,6 +155,41 @@ export function addStreet(
       },
       geometry: { type: "Point", coordinates: street.station.c },
     });
+  return { fixed, points };
+}
+
+/** The same for a tile beyond the old town. */
+const furnished = new WeakMap<TileData, ReturnType<typeof furnish>>();
+function furnishTile(t: TileData) {
+  let done = furnished.get(t);
+  if (!done) {
+    const s = t.street ?? {};
+    const street: StreetData = {
+      ...EMPTY_STREET,
+      lamps: s.lamps ?? [],
+      stops: (s.stops ?? []).map(([lon, lat, name]) => ({ c: [lon, lat], name })),
+      platforms: (s.platforms ?? []).map((p) => ({ ...p, roof: p.roof === 1 })),
+      station: s.station ?? null,
+    };
+    const roads = t.roads.map(([cls, line]) => ({ cls, line }));
+    done = furnish(roads, street, street.stops);
+    furnished.set(t, done);
+  }
+  return done;
+}
+
+export function addStreet(
+  map: MlMap,
+  data: CityData,
+  before: string,
+  getClock: () => number,
+  /** Only things on open land are drawn. */
+  isOpen: (c: LL) => boolean,
+  /** The tiles near the view, whose street furniture is drawn with the old town's. */
+  nearTiles: () => TileData[],
+): StreetLife {
+  const { street } = data;
+  const { fixed, points } = furnish(data.roads, street, allBusStops(street));
 
   const sim = createTraffic(withOneWay(data.roads), street, { cars: CARS, buses: true });
   const { signals, origin } = sim.graph;
@@ -189,10 +221,16 @@ export function addStreet(
   }
 
   setBusFleet(sim, {});
-  const open = (all: Feature[]) => fc(all.filter((f) => isOpen(firstPoint(f))));
-  const furniture = { "street-fixed": fixed, "street-points": points, "street-marks": marks };
-  for (const [id, all] of Object.entries(furniture))
-    map.addSource(id, { type: "geojson", data: open(all) });
+  const furniture = () => {
+    const near = nearTiles().map(furnishTile);
+    const open = (all: Feature[]) => all.filter((f) => isOpen(firstPoint(f)));
+    return Object.entries({
+      "street-fixed": [...open(fixed), ...near.flatMap((t) => t.fixed)],
+      "street-points": [...open(points), ...near.flatMap((t) => t.points)],
+      "street-marks": open(marks),
+    });
+  };
+  for (const [id, all] of furniture()) map.addSource(id, { type: "geojson", data: fc(all) });
   map.addSource("street-bus-numbers", { type: "geojson", data: fc([]) });
 
   const extrusion = (id: string, source: string, color: unknown) =>
@@ -354,8 +392,8 @@ export function addStreet(
   };
 
   const refresh = () => {
-    for (const [id, all] of Object.entries(furniture))
-      (map.getSource(id) as GeoJSONSource | undefined)?.setData(open(all));
+    for (const [id, all] of furniture())
+      (map.getSource(id) as GeoJSONSource | undefined)?.setData(fc(all));
     posts = allPosts.filter((p) => isOpen(p.c));
     models?.place("signal", posts);
     if (models) showSignals(models, true);

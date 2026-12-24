@@ -79,7 +79,10 @@ export function landBounds(tiles: Iterable<TileId>): [LL, LL] {
 }
 
 /** Road names on open land only: each road is cut into the stretches that lie there. */
-export function openRoadNames(roads: CityData["roads"], isOpen: (c: LL) => boolean) {
+export function openRoadNames(
+  roads: CityData["roads"],
+  isOpen: (c: LL) => boolean,
+): unknown[] {
   const out: unknown[] = [];
   for (const r of roads) {
     if (!r.name) continue;
@@ -99,7 +102,7 @@ export function openRoadNames(roads: CityData["roads"], isOpen: (c: LL) => boole
     }
     end();
   }
-  return fc(out);
+  return out;
 }
 
 /** Sources and layers for the fog, to go into the map's style. */

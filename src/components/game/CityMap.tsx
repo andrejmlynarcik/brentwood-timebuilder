@@ -4,12 +4,14 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import type { CityData } from "@/game/data";
 import { tileIdAt, type TileId } from "@/game/grid";
-import { glbModelFor } from "@/game/glbModels";
+import type { Plot } from "@/game/rules";
+import { pickTiles, tilesAtZoom, type TileData } from "@/game/tileLoader";
+import { LAST_TOWN_ID, glbModelFor } from "@/game/glbModels";
 import { buildModel } from "./models";
 import type { GlbLayer } from "./glbLayer";
 import { addStreet, type StreetLife } from "./streetLayer";
 import type { TrainLife } from "./trainLayer";
-import { DAY as C, startDaylight } from "./dayLayer";
+import { DAY as C, startDaylight, type Daylight } from "./dayLayer";
 import { litOf, nightOf } from "./colour";
 import {
   fogLayers,
@@ -81,6 +83,9 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   const applied = useRef(new Set<number>());
   const glbRef = useRef<GlbLayer | null>(null);
   const darkRef = useRef(0);
+  // The map is made once: tiles loaded later reach it through this ref and redrawLand.
+  const dataRef = useRef(data);
+  dataRef.current = data;
   const builtRef = useRef(built);
   builtRef.current = built;
   const tapRef = useRef(onTap);
@@ -165,7 +170,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     let map: MlMap | null = null;
     let street: StreetLife | null = null;
     let trains: TrainLife | null = null;
-    let stopDay = () => {};
+    let day: Daylight | null = null;
+    const data = dataRef.current; // the old town, which never changes
     void loadMapLibrary().then(
       (ml) => {
         if (cancelled || !el.current) return;
@@ -178,7 +184,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           return model ? [{ plotId: p.id, model }] : [];
         });
         const glbPlots = new Set(glbModels.map((m) => m.plotId));
-        const plinth = (p: (typeof data.plots)[number]) => ({
+        const plinth = (p: Plot) => ({
           ring: p.g,
           b: 0,
           t: 0.6,
@@ -191,7 +197,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           const id = tileIdAt(c);
           return id !== null && landRef.current.tiles.has(id);
         };
-        const featuresOf = (p: (typeof data.plots)[number]): unknown[] =>
+        const featuresOf = (p: Plot): unknown[] =>
           p.k === "park"
             ? [
                 {
@@ -215,14 +221,85 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 },
                 geometry: poly(m.ring),
               }));
-        const plotFeatures = () => data.plots.filter((p) => isOpen(p.c)).flatMap(featuresOf);
-        const roadNames = () => openRoadNames(data.roads, isOpen);
         const fc = (features: unknown[]) => ({ type: "FeatureCollection", features }) as never;
+        const oldPlots = new Map<TileId, Plot[]>();
+        for (const p of data.plots) {
+          if (p.id > LAST_TOWN_ID) continue;
+          const id = tileIdAt(p.c);
+          if (id) oldPlots.set(id, [...(oldPlots.get(id) ?? []), p]);
+        }
+        /** Loaded tiles that are the player's. A tile can be bought before it has arrived. */
+        const landOf = (ids: Iterable<TileId>): TileData[] =>
+          [...ids].flatMap((id) => dataRef.current.land.get(id) ?? []);
+        const plotsOf = (id: TileId): Plot[] => [
+          ...(oldPlots.get(id) ?? []),
+          ...(dataRef.current.land.get(id)?.plots ?? []),
+        ];
+        // Green space, roads and water are drawn on all open land, but buildings only on the
+        // tiles nearest the view, because they are most of the work for a phone.
+        const START: [number, number] = [0.3032, 51.6201];
+        const START_ZOOM = 16.4;
+        let near = new Set<TileId>();
+        const lookNear = (): boolean => {
+          const c = map?.getCenter();
+          const at: [number, number] = c ? [c.lng, c.lat] : START;
+          const max = tilesAtZoom(map?.getZoom() ?? START_ZOOM);
+          const now = pickTiles(landRef.current.tiles, at, near, max);
+          const same = now.length === near.size && now.every((id) => near.has(id));
+          near = new Set(now);
+          return !same;
+        };
+        lookNear();
+        const buildingsOf = new Map<TileId, { size: number; features: unknown[] }>();
+        const tileBuildings = (id: TileId): unknown[] => {
+          const plots = plotsOf(id);
+          const held = buildingsOf.get(id);
+          if (held?.size === plots.length) return held.features;
+          const features = plots.filter((p) => p.k !== "park").flatMap(featuresOf);
+          buildingsOf.set(id, { size: plots.length, features });
+          return features;
+        };
+        const plotFeatures = () => {
+          for (const id of buildingsOf.keys()) if (!near.has(id)) buildingsOf.delete(id);
+          const parks = [...landRef.current.tiles]
+            .flatMap(plotsOf)
+            .filter((p) => p.k === "park")
+            .flatMap(featuresOf);
+          return [...parks, ...[...near].flatMap(tileBuildings)];
+        };
+        const line = (coordinates: [number, number][], properties: object = {}) => ({
+          type: "Feature",
+          properties,
+          geometry: { type: "LineString", coordinates },
+        });
+        const roadNames = () =>
+          fc([
+            ...openRoadNames(data.roads, isOpen),
+            ...landOf(near).flatMap((t) =>
+              t.roads.flatMap(([, l, n]) => (n ? [line(l, { n })] : [])),
+            ),
+          ]);
+        const open = () => landOf(landRef.current.tiles);
+        const waterFeatures = () =>
+          fc(
+            [...data.water, ...open().flatMap((t) => t.water)].map((g) => ({
+              type: "Feature",
+              properties: {},
+              geometry: poly(g),
+            })),
+          );
+        const roadFeatures = () =>
+          fc([
+            ...data.roads.map((r) => line(r.line, { c: r.cls })),
+            ...open().flatMap((t) => t.roads.map(([c, l]) => line(l, { c }))),
+          ]);
+        const railFeatures = () =>
+          fc([...data.rail, ...open().flatMap((t) => t.rail)].map((l) => line(l)));
 
         map = new ml.Map({
           container: el.current,
-          center: [0.3032, 51.6201],
-          zoom: 16.4,
+          center: START,
+          zoom: START_ZOOM,
           pitch: 52,
           bearing: -18,
           minZoom: 13.6,
@@ -241,32 +318,9 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
               ...landSources,
               "road-names": { type: "geojson", data: roadNames() },
               plots: { type: "geojson", data: fc(plotFeatures()) },
-              water: {
-                type: "geojson",
-                data: fc(
-                  data.water.map((g) => ({ type: "Feature", properties: {}, geometry: poly(g) })),
-                ),
-              },
-              roads: {
-                type: "geojson",
-                data: fc(
-                  data.roads.map((r) => ({
-                    type: "Feature",
-                    properties: { c: r.cls },
-                    geometry: { type: "LineString", coordinates: r.line },
-                  })),
-                ),
-              },
-              rail: {
-                type: "geojson",
-                data: fc(
-                  data.rail.map((g) => ({
-                    type: "Feature",
-                    properties: {},
-                    geometry: { type: "LineString", coordinates: g },
-                  })),
-                ),
-              },
+              water: { type: "geojson", data: waterFeatures() },
+              roads: { type: "geojson", data: roadFeatures() },
+              rail: { type: "geojson", data: railFeatures() },
             },
             layers: [
               { id: "bg", type: "background", paint: { "background-color": C.paper } },
@@ -423,7 +477,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           let best: number | null = null;
           let bestD = Infinity;
           for (const f of hits) {
-            const p = typeof f.id === "number" ? data.plotById.get(f.id) : undefined;
+            const p = typeof f.id === "number" ? dataRef.current.plotById.get(f.id) : undefined;
             if (!p) continue;
             const d = Math.hypot((p.c[0] - e.lngLat.lng) * 0.62, p.c[1] - e.lngLat.lat);
             if (d < bestD) {
@@ -475,11 +529,11 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           const m = map;
           m.once("load", () => {
             if (cancelled) return;
-            street = addStreet(m, data, "plot-lines", getClock, isOpen);
+            street = addStreet(m, data, "plot-lines", getClock, isOpen, () => landOf(near));
             street.setFleet(fleetRef.current.buses);
             lifeRef.current.street = street;
-            stopDay = startDaylight(m, {
-              plots: data.plots,
+            day = startDaylight(m, {
+              getPlots: () => [...near].flatMap(plotsOf),
               getClock,
               getBuilt: () => builtRef.current,
               sky: sky.current,
@@ -527,13 +581,22 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           });
         }
 
-        redrawLand.current = () => {
-          if (!map) return;
-          const set = (id: string, d: never) =>
-            (map?.getSource(id) as GeoJSONSource | undefined)?.setData(d);
+        const set = (id: string, d: never) =>
+          (map?.getSource(id) as GeoJSONSource | undefined)?.setData(d);
+        const drawNear = () => {
           set("plots", fc(plotFeatures()));
           set("road-names", roadNames());
           street?.refresh();
+          day?.refresh();
+        };
+        map.on("moveend", () => lookNear() && drawNear());
+        redrawLand.current = () => {
+          if (!map) return;
+          lookNear();
+          drawNear();
+          set("water", waterFeatures());
+          set("roads", roadFeatures());
+          set("rail", railFeatures());
           for (const [id, mk] of markers.current) {
             const p = data.plotById.get(id);
             mk.getElement().hidden = !p || !isOpen(p.c);
@@ -549,7 +612,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     );
     return () => {
       cancelled = true;
-      stopDay();
+      day?.stop();
       street?.stop();
       trains?.stop();
       markers.current.clear();
@@ -561,7 +624,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
       map?.remove();
       mapRef.current = null;
     };
-  }, [data, getClock]);
+  }, [getClock]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -581,8 +644,11 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   // Buying a tile lifts the fog and draws what was under it.
   useEffect(() => {
     const map = mapRef.current;
+    if (ready && map) redrawLand.current();
+  }, [tiles, data, ready]);
+  useEffect(() => {
+    const map = mapRef.current;
     if (!ready || !map) return;
-    redrawLand.current();
     const { forSale: sale } = landRef.current;
     showLand(map, tiles, sale);
     map.setMaxBounds(landBounds([...tiles, ...sale.map((t) => t.id)]));

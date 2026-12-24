@@ -6,7 +6,8 @@ import Portfolio from "./Portfolio";
 import ShopSheet from "./ShopSheet";
 import TileSheet from "./TileSheet";
 import { Sheet, money } from "./parts";
-import { loadCity, type CityData } from "@/game/data";
+import type { CityData } from "@/game/data";
+import { useCity } from "@/game/useCity";
 import { LANDMARKS, TOWN_FACTS, landmarkById } from "@/game/landmarks";
 import {
   COST_PER_M2,
@@ -43,11 +44,7 @@ interface Story {
 }
 
 export default function Game() {
-  const [data, setData] = useState<CityData | null>(null);
-  const [failed, setFailed] = useState(false);
-  useEffect(() => {
-    loadCity().then(setData, () => setFailed(true));
-  }, []);
+  const { data, failed, open } = useCity();
   if (!data)
     return (
       <main className="grid h-dvh place-items-center bg-background px-6 text-center">
@@ -59,11 +56,17 @@ export default function Game() {
         </div>
       </main>
     );
-  return <Play data={data} />;
+  return <Play data={data} openLand={open} />;
 }
 
-function Play({ data }: { data: CityData }) {
+interface PlayProps {
+  data: CityData;
+  openLand: (ids: Iterable<TileId>) => void;
+}
+
+function Play({ data, openLand }: PlayProps) {
   const game = useGame(data);
+  useEffect(() => openLand(game.tiles), [openLand, game.tiles]);
   const mapRef = useRef<CityMapHandle>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [story, setStory] = useState<Story | null>(null);
@@ -664,6 +667,13 @@ function Play({ data }: { data: CityData }) {
               <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
                 OpenStreetMap contributors
               </a>
+              , and beyond the old town from{" "}
+              <a href="https://docs.overturemaps.org/attribution/" target="_blank" rel="noreferrer">
+                Overture Maps Foundation
+              </a>
+              , with building outlines by Microsoft, all under the Open Database License. Some shop
+              and business names come from Overture Maps, Meta, Microsoft, Foursquare and
+              AllThePlaces.
             </p>
             <h3 className="mt-6 font-display text-xl font-semibold">3D models</h3>
             <ul className="mt-2 divide-y divide-border text-sm leading-relaxed [&_a]:text-primary [&_a]:underline">

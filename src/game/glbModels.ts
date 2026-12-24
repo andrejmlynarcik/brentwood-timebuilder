@@ -920,7 +920,7 @@ export const GLB_MODELS: Record<string, GlbModel> = {
 
 /** The hand-made model for a plot, if it has one. */
 /** The last plot id in brentwood.json. The models are of buildings in that file. */
-const LAST_TOWN_ID = 1772;
+export const LAST_TOWN_ID = 1772;
 
 /** Models are matched by name, so a branch of the same chain in another town must not get one. */
 export function glbModelFor(p: { id?: number; lm?: string; n?: string }): GlbModel | undefined {

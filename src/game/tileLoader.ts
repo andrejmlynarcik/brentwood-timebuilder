@@ -1,4 +1,5 @@
-// Fetches map tiles and decides which ones to keep in memory. No React, no map imports.
+// Fetches map tiles and decides which ones are near enough to draw in full.
+// No React, no map imports.
 import { tileCentre, type TileId } from "./grid";
 import type { Plot } from "./rules";
 import { KX, KY, type LL } from "./traffic";
@@ -18,8 +19,11 @@ export interface TileData {
   };
 }
 
-/** Tiles drawn at once. A phone cannot hold every building from Harold Hill to Billericay. */
+/** Tiles with buildings drawn at once. A phone cannot draw every town the player owns. */
 export const MAX_TILES = 25;
+const CLOSE_ZOOM = 15.3; // from here in, the view holds fewer tiles
+const CLOSE_TILES = 12;
+export const tilesAtZoom = (zoom: number) => (zoom >= CLOSE_ZOOM ? CLOSE_TILES : MAX_TILES);
 /** A drawn tile is only swapped for one at least this much nearer, so panning does not flicker. */
 const STICK_M = 250;
 
@@ -39,35 +43,27 @@ export function pickTiles(
     .map((t) => t.id);
 }
 
-export interface TileStore {
-  /** The tile's data, from memory when it is there. Rejects if it cannot be downloaded. */
-  load: (id: TileId) => Promise<TileData>;
-}
-
-/** Keeps the most recently used tiles, and never downloads one twice at the same time. */
-export function createTileStore(
-  fetchTile: (id: TileId) => Promise<TileData> = download,
-  keep = MAX_TILES * 2,
-): TileStore {
-  const held = new Map<TileId, Promise<TileData>>();
-  return {
-    load(id) {
-      const tile = held.get(id) ?? fetchTile(id);
-      held.delete(id);
-      held.set(id, tile); // latest last
-      // A failed download is forgotten, so that the next look tries again.
-      tile.catch(() => held.get(id) === tile && held.delete(id));
-      for (const old of held.keys()) {
-        if (held.size <= keep) break;
-        held.delete(old);
-      }
-      return tile;
-    },
-  };
-}
-
-async function download(id: TileId): Promise<TileData> {
+export async function fetchTile(id: TileId): Promise<TileData> {
   const res = await fetch(`/data/tiles/${id}.json`);
   if (!res.ok) throw new Error(`Could not load map tile ${id}`);
   return (await res.json()) as TileData;
+}
+
+/** Fetches tiles together, trying each a few times. Rejects if any cannot be had. */
+export async function fetchTiles(
+  ids: TileId[],
+  get = fetchTile,
+  pauseMs = 800,
+): Promise<[TileId, TileData][]> {
+  const patient = async (id: TileId): Promise<[TileId, TileData]> => {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        return [id, await get(id)];
+      } catch (err) {
+        if (attempt >= 3) throw err;
+        await new Promise((r) => setTimeout(r, pauseMs * attempt));
+      }
+    }
+  };
+  return Promise.all(ids.map(patient));
 }

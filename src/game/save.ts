@@ -84,13 +84,27 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
   };
 }
 
-export function loadSave(data: Pick<CityData, "plotById" | "tiles">): Save {
+const stored = (): Partial<Save> | null => {
   try {
     const raw = localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY);
-    return raw ? readSave(JSON.parse(raw) as Partial<Save>, data) : freshSave();
+    return raw ? (JSON.parse(raw) as Partial<Save>) : null;
   } catch {
-    return freshSave();
+    return null;
   }
+};
+
+/**
+ * The tiles a save needs. They must all be loaded before loadSave(), which drops buildings whose
+ * plots it cannot find.
+ */
+export function savedTiles(data: Pick<CityData, "plotById" | "tiles">): TileId[] {
+  const s = stored();
+  return s ? readSave(s, data).tiles : freshSave().tiles;
+}
+
+export function loadSave(data: Pick<CityData, "plotById" | "tiles">): Save {
+  const s = stored();
+  return s ? readSave(s, data) : freshSave();
 }
 
 export function storeSave(save: Save): void {
