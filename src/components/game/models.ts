@@ -1,5 +1,6 @@
 // Procedural 3D models: every plot becomes a stack of extruded parts (walls, roof steps,
 // chimneys, towers) that the map draws with one fill-extrusion layer.
+import { landmarkById } from "@/game/landmarks";
 import type { DrawnPlot, Plot } from "@/game/rules";
 
 type Ring = [number, number][];
@@ -153,6 +154,13 @@ function landmark(p: DrawnPlot, f: Frame): Part[] {
         ...spire(f, 0, 0, 2.2, h + 5.6, h + 9, "#6f9a8c", 8),
       ];
     case "station":
+    case "shenfieldstation":
+    case "ingatestonestation":
+    case "ongarstation":
+    case "haroldwoodstation":
+    case "gideaparkstation":
+    case "romfordstation":
+    case "elmparkstation":
       return [
         body(h - 2.5, "#d9b08c"),
         { ring: f.scaled(1.04, 1.25), b: 3.4, t: 3.8, col: "#f4efe2", body: 0 },
@@ -208,8 +216,38 @@ function landmark(p: DrawnPlot, f: Frame): Part[] {
       parts.push(box(0, 0, f.L * 0.2, f.W * 0.2, h - 3, h + 2.5, "#3f5f9a"));
       return parts;
     }
+    case "windmill": {
+      // smock mill: brick base, eight tapering sides, a cap and four sails
+      const r = Math.min(f.L, f.W) * 0.4;
+      const parts: Part[] = [body(0.6, STONE_DARK), box(0, 0, r, r, 0, 3, "#a8472f", 8)];
+      for (let k = 0; k < 5; k++) {
+        const s = r * (0.92 - k * 0.09);
+        parts.push(box(0, 0, s, s, 3 + (k * (h - 5)) / 5, 3 + ((k + 1) * (h - 5)) / 5, "#f4efe2", 8));
+      }
+      const face = -r * 0.75;
+      parts.push(
+        box(0, 0, r * 0.55, r * 0.55, h - 2, h, "#3a342a", 8),
+        box(0, face, 0.35, 0.15, h - 8, h + 6, "#fbf6ea"),
+        box(0, face, 7, 0.15, h - 1.35, h - 0.65, "#fbf6ea"),
+      );
+      return parts;
+    }
+    case "tithebarn":
+      return [body(3, "#4a4036"), ...gableRoof(f, 3, "#a08a5c", h - 3, 6)];
+    case "epen": // earth banks round two parking bays, open to one side
+      return [
+        body(0.2, "#a9a294"),
+        box(0, ey - 1.5, ex, 1.5, 0, h, "#8f9c66"),
+        ...[-ex + 1.5, 0, ex - 1.5].map((du) => box(du, 0, 1.5, ey, 0, h, "#8f9c66")),
+      ];
+    case "churchhouse":
+      return named("pub", p, f);
+    case "fairkytes":
+      return buildModel({ ...p, k: "home" });
+    case "oldchapel":
+      return buildModel({ ...p, k: "civic", n: "" });
     default:
-      return [body(h, STONE), flatRoof(f, h)];
+      return buildModel({ ...p, k: "civic", n: landmarkById(p.lm)?.name ?? "" });
   }
 }
 
