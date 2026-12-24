@@ -313,6 +313,7 @@ GREEN = {  # class: (smallest worth having in m², wood, name to fall back on)
 }
 greens = [(c, g, n) for _, c, g, n in land_use] + [(l["class"], geom(l), name_of(l)) for l in layer("land")]
 old_green = unary_union([metres(Polygon(p["g"])).buffer(1) for p in base["plots"] if p["k"] == "park"])
+green_plots = collections.defaultdict(list)
 for cls, g, name in greens:
     if cls not in GREEN or "Polygon" not in g.geom_type:
         continue
@@ -330,7 +331,21 @@ for cls, g, name in greens:
                 plot = {"k": "park", "h": 0.4, "a": round(piece.area), "c": lonlat(c.x, c.y), "g": ring(piece), "w": wood}
                 if name or fallback:
                     plot["n"] = name or fallback
-                new_plots.append((k, plot))
+                green_plots[k].append((piece.buffer(0), plot, bool(name)))
+
+# The same ground is often mapped twice, say as a park and as the wood that fills it. Keep one,
+# with its proper name if either has one, and as a wood if either is.
+for k, found in green_plots.items():
+    kept_here = []
+    for g, plot, named in sorted(found, key=lambda t: not t[2]):
+        twin = next(
+            (q for h, q in kept_here if g.intersects(h) and g.intersection(h).area > 0.9 * g.union(h).area), None
+        )
+        if twin:
+            twin["w"] = max(twin["w"], plot["w"])
+        else:
+            kept_here.append((g, plot))
+    new_plots += [(k, plot) for _, plot in kept_here]
 
 # --- Ids: keep the one used last time for a plot in the same place ---------------------------
 before = {}
