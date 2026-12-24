@@ -5,7 +5,7 @@ import CityMap, { type CityMapHandle } from "./CityMap";
 import Portfolio from "./Portfolio";
 import ShopSheet from "./ShopSheet";
 import TileSheet from "./TileSheet";
-import { Sheet, money } from "./parts";
+import { Sheet, money, shortMoney } from "./parts";
 import { loadCity, type CityData } from "@/game/data";
 import { LANDMARKS, TOWN_FACTS, landmarkById } from "@/game/landmarks";
 import {
@@ -251,11 +251,11 @@ function Play({ data }: { data: CityData }) {
             </span>
           </div>
           <dl className="mt-2 grid grid-cols-3 gap-2 text-sm font-semibold tabular-nums">
-            <Stat icon={<Coins className="size-4 text-gold" />} label="Money" value={money(game.money)} />
+            <Stat icon={<Coins className="size-4 text-gold" />} label="Money" value={game.money < 1e7 ? money(game.money) : shortMoney(game.money)} />
             <Stat
               icon={<TrendingUp className="size-4 text-grass" />}
               label="Income"
-              value={`${money(game.incomeDay)}/day`}
+              value={`${shortMoney(game.incomeDay)}/day`}
             />
             <Stat icon={<Users className="size-4 text-primary" />} label="People" value={game.people.toLocaleString("en-GB")} />
           </dl>

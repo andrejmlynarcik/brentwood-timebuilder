@@ -18,6 +18,7 @@ import { hourOf, trafficShare } from "@/game/daylight";
 import { allBusStops, withOneWay, type BusRoute } from "@/game/buses";
 import { ROAD_HALF_M, headAspect, type Aspect } from "@/game/signals";
 import type { Placed, VehicleLayer } from "./vehicleLayer";
+import { nearOpen } from "./landLayer";
 import { dayNight, mix, nightOf } from "./colour";
 
 const BUS = "#c8102e";
@@ -139,13 +140,13 @@ export function addStreet(
   for (const p of street.platforms) {
     fixed.push({
       type: "Feature",
-      properties: { b: 0, t: 1, col: "#b9b2a2", ncol: nightOf("#b9b2a2") },
+      properties: { edge: 1, b: 0, t: 1, col: "#b9b2a2", ncol: nightOf("#b9b2a2") },
       geometry: { type: "Polygon", coordinates: [p.g] },
     });
     if (p.roof)
       fixed.push({
         type: "Feature",
-        properties: { b: 4, t: 4.4, col: "#7d8a8f", ncol: nightOf("#7d8a8f") },
+        properties: { edge: 1, b: 4, t: 4.4, col: "#7d8a8f", ncol: nightOf("#7d8a8f") },
         geometry: { type: "Polygon", coordinates: [shrink(p.g, 0.7)] },
       });
   }
@@ -189,7 +190,10 @@ export function addStreet(
   }
 
   setBusFleet(sim, {});
-  const open = (all: Feature[]) => fc(all.filter((f) => isOpen(firstPoint(f))));
+  // Platforms (marked "edge") may reach a little past the player's land, like the trains.
+  const isNear = nearOpen(isOpen);
+  const open = (all: Feature[]) =>
+    fc(all.filter((f) => (f.properties["edge"] ? isNear : isOpen)(firstPoint(f))));
   const furniture = { "street-fixed": fixed, "street-points": points, "street-marks": marks };
   for (const [id, all] of Object.entries(furniture))
     map.addSource(id, { type: "geojson", data: open(all) });
