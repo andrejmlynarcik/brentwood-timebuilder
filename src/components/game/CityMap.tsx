@@ -4,7 +4,6 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import type { CityData } from "@/game/data";
 import { glbModelFor } from "@/game/glbModels";
-import { TRAIN_CREDIT } from "@/game/trains";
 import { buildModel } from "./models";
 import type { GlbLayer } from "./glbLayer";
 import { addStreet, type StreetLife } from "./streetLayer";
@@ -198,14 +197,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
             [0.279, 51.603],
             [0.329, 51.634],
           ],
-          attributionControl: {
-            compact: true,
-            customAttribution: [
-              "© OpenStreetMap contributors",
-              TRAIN_CREDIT,
-              ...glbModels.flatMap((m) => (m.model.credit ? [m.model.credit] : [])),
-            ],
-          },
+          // Credits live on the Credits screen in Game.tsx: MapLibre's own box covers a phone screen.
+          attributionControl: false,
           style: {
             version: 8,
             glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",

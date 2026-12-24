@@ -18,6 +18,7 @@ import {
   type Kind,
   type Plot,
 } from "@/game/rules";
+import { MODEL_CREDITS } from "@/game/credits";
 import { useGame } from "@/game/useGame";
 import { PHOTOS, plotBrandDomain, plotPhoto, type Photo } from "@/game/media";
 
@@ -63,6 +64,7 @@ function Play({ data }: { data: CityData }) {
   const [story, setStory] = useState<Story | null>(null);
   const [bookOpen, setBookOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [creditsOpen, setCreditsOpen] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   const [dayOpen, setDayOpen] = useState(false);
   const part = dayPart(hourOf(game.clock));
@@ -252,6 +254,12 @@ function Play({ data }: { data: CityData }) {
             {game.crewUpgradeCost !== null && <span className="opacity-80">{money(game.crewUpgradeCost)}</span>}
           </button>
         </div>
+        <button
+          onClick={() => setCreditsOpen(true)}
+          className="pointer-events-auto absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-card/80 px-3 py-1.5 text-[11px] leading-none text-card-foreground"
+        >
+          © OpenStreetMap · Credits
+        </button>
       </footer>
 
       {!story && selectedPlot && selectedLm && (
@@ -446,7 +454,13 @@ function Play({ data }: { data: CityData }) {
                 <X className="size-4" />
               </button>
             </div>
-            <ol className="mt-4 space-y-3 text-sm leading-relaxed">
+            <button
+              onClick={() => setCreditsOpen(true)}
+              className="mt-1 py-2 text-sm font-semibold text-primary underline-offset-2 hover:underline"
+            >
+              Map and photo credits
+            </button>
+            <ol className="mt-2 space-y-3 text-sm leading-relaxed">
               <Rule title="1. Build on empty plots">
                 The map shows Brentwood's real streets with every building missing. Tap a dashed plot to build on it.
                 You start with {money(START_MONEY)}, and bigger plots cost more.
@@ -510,6 +524,32 @@ function Play({ data }: { data: CityData }) {
             <button onClick={() => setRulesOpen(false)} className="game-btn mt-4 w-full bg-accent text-accent-foreground">
               Start building
             </button>
+          </div>
+        </div>
+      )}
+
+      {creditsOpen && (
+        <div className="absolute inset-0 z-30 overflow-y-auto bg-background p-4">
+          <div className="mx-auto max-w-xl pb-10">
+            <div className="flex items-center justify-between">
+              <h2 className="font-display text-3xl font-semibold">Credits</h2>
+              <button onClick={() => setCreditsOpen(false)} aria-label="Close" className="game-btn bg-card px-3">
+                <X className="size-4" />
+              </button>
+            </div>
+            <h3 className="mt-4 font-display text-xl font-semibold">Map</h3>
+            <p className="mt-1 text-sm [&_a]:text-primary [&_a]:underline">
+              Streets and building outlines ©{" "}
+              <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+                OpenStreetMap contributors
+              </a>
+            </p>
+            <h3 className="mt-6 font-display text-xl font-semibold">3D models</h3>
+            <ul className="mt-2 divide-y divide-border text-sm leading-relaxed [&_a]:text-primary [&_a]:underline">
+              {MODEL_CREDITS.map((credit) => (
+                <li key={credit} className="py-2" dangerouslySetInnerHTML={{ __html: credit }} />
+              ))}
+            </ul>
           </div>
         </div>
       )}
