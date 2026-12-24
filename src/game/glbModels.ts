@@ -150,8 +150,8 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   // entrance wing with blue doors follow Stephen McKay's Geograph photo (see tools/blender/).
   "Brentwood United Reformed Church": {
     url: "/models/urc.glb",
-    at: [0.302716, 51.618579],
-    rotation: 0,
+    at: [0.302686, 51.618579],
+    rotation: -48.8, // the file's hall runs NNE; the real one runs along New Road (NNW)
     credit:
       'URC model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_United_Reformed_Church_-_geograph.org.uk_-_7381477.jpg" target="_blank" rel="noreferrer">a photo by Stephen McKay</a>, CC BY-SA 2.0',
   },

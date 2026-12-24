@@ -195,19 +195,8 @@ m.prism("Brick", PLOT, 0.0, 6.20)
 m.prism("RoofFlat", m.inset(PLOT, -0.15), 6.20, 6.45)
 m.ring("Brick", PLOT, -0.05, 0.38, 6.45, 7.05)
 m.ring("Stone", PLOT, -0.12, 0.30, 7.05, 7.16)
-arm_roof((-48, 52), (-14, 20), 7.0, 6.45, 8.00)
-arm_roof((17, 46), (26, 24), 6.5, 6.45, 8.00)
-arm_roof((48, -29), (24, -33), 7.0, 6.45, 8.00)
-arm_roof((-34, -52), (-20, -34), 7.0, 6.45, 8.00)
-for bx, by, bw_, bd in ((-40, 45, 4.0, 2.5), (-25, 30, 3.0, 2.0), (18, 40, 3.5, 2.5),
-                        (24, 28, 3.0, 2.0), (40, -28, 4.0, 2.5), (25, -36, 3.0, 2.0),
-                        (-28, -48, 3.5, 2.5), (-12, -38, 3.0, 2.0), (2, 2, 4.0, 3.0),
-                        (10, -8, 3.0, 2.0), (-6, 22, 3.0, 2.0)):
-    m.box("CladRib", bx - bw_ / 2, bx + bw_ / 2, by - bd / 2, by + bd / 2, 6.45, 7.15)
-    m.box("Clad", bx - bw_ / 2 - 0.08, bx + bw_ / 2 + 0.08, by - bd / 2 - 0.08,
-          by + bd / 2 + 0.08, 7.15, 7.24)
-for vx, vy in ((-33, 38), (20, 34), (33, -32), (-20, -44), (6, -2)):
-    m.prism("CladRib", m.ngon(8, 0.20, vx, vy, 0), 6.45, 7.35)
+# No arm roofs, plant boxes or vents: in the game they read as stray objects floating
+# on the roof (removed 2026-12-24 at Andrej's request), so the roof stays flat.
 
 # white rendered upper panels on the west-entrance flank and NE arm (photo)
 for ei in (27, 28, 24):
