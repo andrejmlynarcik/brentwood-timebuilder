@@ -1,17 +1,24 @@
 // Landmark and town-story content. Pure data: no React, no map imports.
+import type { Plot } from "./rules";
+import { WIDER_LANDMARKS } from "./widerLandmarks";
+
 export interface Landmark {
   id: string;
   name: string;
+  place: string; // town or village, for the History book
+  at: [number, number]; // lng, lat
   era: string;
   cost: number;
-  height: number;
+  height?: number; // the plot's own height when left out
   fact: string;
 }
 
-export const LANDMARKS: Landmark[] = [
+const TOWN_LANDMARKS: Landmark[] = [
   {
     id: "chapel",
     name: "Chapel of St Thomas à Becket",
+    place: "Brentwood",
+    at: [0.30216, 51.62007],
     era: "c. 1221",
     cost: 300,
     height: 5,
@@ -20,6 +27,8 @@ export const LANDMARKS: Landmark[] = [
   {
     id: "whitehart",
     name: "The White Hart",
+    place: "Brentwood",
+    at: [0.300306, 51.620154],
     era: "Medieval inn",
     cost: 900,
     height: 10,
@@ -28,6 +37,8 @@ export const LANDMARKS: Landmark[] = [
   {
     id: "swan",
     name: "The Swan",
+    place: "Brentwood",
+    at: [0.298787, 51.619681],
     era: "1555",
     cost: 600,
     height: 10,
@@ -36,6 +47,8 @@ export const LANDMARKS: Landmark[] = [
   {
     id: "hunter",
     name: "William Hunter Memorial",
+    place: "Brentwood",
+    at: [0.30611, 51.62138],
     era: "1861",
     cost: 400,
     height: 9,
@@ -44,6 +57,8 @@ export const LANDMARKS: Landmark[] = [
   {
     id: "school",
     name: "Brentwood School",
+    place: "Brentwood",
+    at: [0.307503, 51.619966],
     era: "1557",
     cost: 2500,
     height: 14,
@@ -52,6 +67,8 @@ export const LANDMARKS: Landmark[] = [
   {
     id: "station",
     name: "Brentwood Railway Station",
+    place: "Brentwood",
+    at: [0.29948, 51.613805],
     era: "1840",
     cost: 1800,
     height: 8,
@@ -60,6 +77,8 @@ export const LANDMARKS: Landmark[] = [
   {
     id: "stthomas",
     name: "St Thomas of Canterbury Church",
+    place: "Brentwood",
+    at: [0.30467, 51.619674],
     era: "1880s",
     cost: 3000,
     height: 24,
@@ -68,6 +87,8 @@ export const LANDMARKS: Landmark[] = [
   {
     id: "cathedral",
     name: "Brentwood Cathedral",
+    place: "Brentwood",
+    at: [0.30652, 51.619674],
     era: "1861 / 1991",
     cost: 5000,
     height: 20,
@@ -76,6 +97,8 @@ export const LANDMARKS: Landmark[] = [
   {
     id: "townhall",
     name: "Brentwood Town Hall",
+    place: "Brentwood",
+    at: [0.307817, 51.618336],
     era: "1957",
     cost: 3500,
     height: 14,
@@ -84,6 +107,8 @@ export const LANDMARKS: Landmark[] = [
   {
     id: "baytree",
     name: "The Baytree Centre",
+    place: "Brentwood",
+    at: [0.302346, 51.619506],
     era: "1970s",
     cost: 6000,
     height: 12,
@@ -92,12 +117,16 @@ export const LANDMARKS: Landmark[] = [
   {
     id: "theatre",
     name: "Brentwood Theatre",
+    place: "Brentwood",
+    at: [0.306537, 51.622215],
     era: "1993",
     cost: 1500,
     height: 11,
     fact: "A small community theatre that opened in 1993 after years of local fundraising. It is run as a charity and hosts local drama groups as well as touring shows.",
   },
 ];
+
+export const LANDMARKS: Landmark[] = [...TOWN_LANDMARKS, ...WIDER_LANDMARKS];
 
 export interface TownFact {
   at: number; // buildings needed
@@ -137,7 +166,50 @@ export const TOWN_FACTS: TownFact[] = [
     era: "18th century",
     fact: "In the age of the stagecoach Brentwood was a busy stop on the London road. Its High Street was lined with inns where horses were changed and travellers fed.",
   },
+  {
+    at: 1000,
+    title: "The palace on the hill",
+    era: "1066 to 1638",
+    fact: "For almost 600 years Havering-atte-Bower was a royal manor with a palace. For much of that time it belonged to the queen, and two queens died there: Joan of Scotland in 1238 and Joan of Navarre in 1437. By 1816 not one wall could be seen above the ground.",
+  },
+  {
+    at: 1600,
+    title: "Romford market",
+    era: "1247",
+    fact: "Romford has held a market since 1247. In 1465 a royal charter made the area the Liberty of Havering, which ran its own affairs from a court house in the market place. The Liberty lasted until 1892.",
+  },
+  {
+    at: 2400,
+    title: "The Battle of Billericay",
+    era: "1381",
+    fact: "The Peasants' Revolt that began in Brentwood ended near Billericay. On 28 June 1381 the king's soldiers defeated the last Essex rebels at Norsey Wood. About 500 of them are thought to have been killed.",
+  },
+  {
+    at: 3500,
+    title: "Beer from Romford",
+    era: "1708 to 1993",
+    fact: "A brewery opened beside Romford's Star Inn in 1708. Edward Ind bought it in 1799, and as Ind Coope it became one of the best-known names in British beer. It closed in 1993, and The Brewery shopping centre kept one of its tall chimneys.",
+  },
+  {
+    at: 5000,
+    title: "Airships in the night",
+    era: "1916",
+    fact: "In September 1916 Lieutenant William Leefe Robinson took off from Sutton's Farm in Hornchurch and shot down a German airship raiding London. He was given the Victoria Cross. That same year another airship came down in flames at Billericay.",
+  },
+  {
+    at: 7500,
+    title: "A new town for Londoners",
+    era: "1948 to 1958",
+    fact: "After the Second World War the London County Council bought the Dagnams estate to house families from the crowded city. Between 1948 and 1958 it built more than 7,600 homes there for about 25,000 people, and Harold Hill was born.",
+  },
 ];
 
-export const landmarkById = (id: string | undefined) =>
-  id ? LANDMARKS.find((l) => l.id === id) : undefined;
+const byId = new Map(LANDMARKS.map((l) => [l.id, l]));
+export const landmarkById = (id: string | undefined) => (id ? byId.get(id) : undefined);
+
+const byPlot = new Map(WIDER_LANDMARKS.map((l) => [l.plot, l]));
+/** Turns a plot of the tile files into the landmark that stands on it, if there is one. */
+export function withLandmark<P extends Plot>(p: P): P {
+  const lm = byPlot.get(p.id);
+  return lm ? { ...p, k: "landmark" as const, lm: lm.id, h: lm.height ?? p.h } : p;
+}

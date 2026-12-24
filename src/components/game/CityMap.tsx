@@ -4,6 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { loadTransport, type CityData } from "@/game/data";
 import { tileBounds, tileIdAt, type TileId } from "@/game/grid";
+import { WIDER_LANDMARKS } from "@/game/widerLandmarks";
 import type { DrawnPlot } from "@/game/rules";
 import { unpackTile } from "@/game/packTile";
 import { pickGround, pickTiles, tilesAtZoom, type TileData } from "@/game/tileLoader";
@@ -199,6 +200,10 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         const isOpen = (c: [number, number]) => {
           const id = tileIdAt(c);
           return id !== null && landRef.current.tiles.has(id);
+        };
+        const isForSale = (c: [number, number]) => {
+          const id = tileIdAt(c);
+          return landRef.current.forSale.some((t) => t.id === id);
         };
         const featuresOf = (p: DrawnPlot): unknown[] =>
           p.k === "park"
@@ -526,8 +531,11 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           if (cv.style.cursor !== want) cv.style.cursor = want;
         });
 
-        for (const p of data.oldPlots) {
-          if (p.k !== "landmark") continue;
+        const pins = [
+          ...data.oldPlots.flatMap((p) => (p.k === "landmark" ? [{ id: p.id, c: p.c }] : [])),
+          ...WIDER_LANDMARKS.map((l) => ({ id: l.plot, c: l.at })),
+        ];
+        for (const { id, c } of pins) {
           const pin = document.createElement("button");
           pin.type = "button";
           pin.className = "landmark-pin";
@@ -542,11 +550,13 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           holder.append(pin);
           pin.addEventListener("click", (ev) => {
             ev.stopPropagation();
-            tapRef.current(p.id);
+            const tile = tileIdAt(c);
+            if (isOpen(c)) tapRef.current(id);
+            else if (tile) tileTapRef.current(tile);
           });
           markers.current.set(
-            p.id,
-            new ml.Marker({ element: holder, anchor: "bottom" }).setLngLat(p.c).addTo(map),
+            id,
+            new ml.Marker({ element: holder, anchor: "bottom" }).setLngLat(c).addTo(map),
           );
         }
 
@@ -671,8 +681,13 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           drawGround();
           trains?.refresh();
           for (const [id, mk] of markers.current) {
-            const p = data.plotById.get(id);
-            mk.getElement().hidden = !p || !isOpen(p.c);
+            const { lng, lat } = mk.getLngLat();
+            const mine = isOpen([lng, lat]);
+            // On land for sale the star shows what is there to buy.
+            const next = !mine && isForSale([lng, lat]);
+            const pin = mk.getElement();
+            pin.hidden = next ? false : !mine || !dataRef.current.plotById.has(id);
+            pin.dataset["next"] = next ? "true" : "false";
           }
         };
 

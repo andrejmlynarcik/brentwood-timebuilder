@@ -288,6 +288,7 @@ function Play({ data, openLand }: PlayProps) {
     lm,
     plot: data.plots.find((p) => p.lm === lm.id),
   }));
+  const places = [...new Set(LANDMARKS.map((l) => l.place))];
   const landmarksBuilt = landmarkPlots.filter((x) => x.plot && game.built.has(x.plot.id)).length;
   const townUnlocked = TOWN_FACTS.filter((f) => game.builtCount >= f.at).length;
   const storiesFound = landmarksBuilt + townUnlocked;
@@ -810,8 +811,9 @@ function Play({ data, openLand }: PlayProps) {
                 players and stands to climb the divisions.
               </Rule>
               <Rule title="10. Landmarks unlock history">
-                Stars mark {LANDMARKS.length} real landmarks. Each has its own price, and building
-                one unlocks its story in your History book.
+                Stars mark {LANDMARKS.length} real landmarks, from Brentwood to Romford, Ongar and
+                Billericay. Each has its own price, and building one unlocks its story in your
+                History book. A white star with a dashed edge stands on land you can buy.
               </Rule>
               <Rule title="11. The town has stories too">
                 More stories unlock when you have built {TOWN_FACTS.map((f) => f.at).join(", ")}{" "}
@@ -900,40 +902,56 @@ function Play({ data, openLand }: PlayProps) {
               {storiesFound} of {storiesTotal} stories found
             </p>
 
-            <h3 className="mt-6 font-display text-xl font-semibold">Landmarks</h3>
-            <ul className="mt-2 space-y-2">
-              {landmarkPlots.map(({ lm, plot }) => {
-                const done = !!plot && game.built.has(plot.id);
-                return (
-                  <li key={lm.id} className="rounded-lg border-2 border-foreground bg-card p-3">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="font-semibold">{lm.name}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {done
-                            ? lm.era
-                            : plot && isOpen(plot)
-                              ? `Not built yet · ${money(lm.cost)}`
-                              : "On land you have not bought yet"}
-                        </p>
-                      </div>
-                      {plot && isOpen(plot) && (
-                        <button
-                          onClick={() => {
-                            setBookOpen(false);
-                            mapRef.current?.focus(plot.c);
-                          }}
-                          className="flex shrink-0 items-center gap-1 text-sm font-semibold text-primary underline-offset-2 hover:underline"
+            {places.map((place) => {
+              const here = landmarkPlots.filter((x) => x.lm.place === place);
+              const found = here.filter((x) => x.plot && game.built.has(x.plot.id)).length;
+              return (
+                <section key={place}>
+                  <h3 className="mt-6 flex items-baseline justify-between gap-3 font-display text-xl font-semibold">
+                    {place}
+                    <span className="font-sans text-xs font-normal text-muted-foreground">
+                      {found} of {here.length} found
+                    </span>
+                  </h3>
+                  <ul className="mt-2 space-y-2">
+                    {here.map(({ lm, plot }) => {
+                      const done = !!plot && game.built.has(plot.id);
+                      return (
+                        <li
+                          key={lm.id}
+                          className="rounded-lg border-2 border-foreground bg-card p-3"
                         >
-                          <MapPin className="size-4" /> Show
-                        </button>
-                      )}
-                    </div>
-                    {done && <p className="mt-2 text-sm leading-relaxed">{lm.fact}</p>}
-                  </li>
-                );
-              })}
-            </ul>
+                          <div className="flex items-start justify-between gap-3">
+                            <div>
+                              <p className="font-semibold">{lm.name}</p>
+                              <p className="text-xs text-muted-foreground">
+                                {done
+                                  ? lm.era
+                                  : plot && isOpen(plot)
+                                    ? `Not built yet · ${money(lm.cost)}`
+                                    : "On land you have not bought yet"}
+                              </p>
+                            </div>
+                            {plot && isOpen(plot) && (
+                              <button
+                                onClick={() => {
+                                  setBookOpen(false);
+                                  mapRef.current?.focus(plot.c);
+                                }}
+                                className="flex shrink-0 items-center gap-1 text-sm font-semibold text-primary underline-offset-2 hover:underline"
+                              >
+                                <MapPin className="size-4" /> Show
+                              </button>
+                            )}
+                          </div>
+                          {done && <p className="mt-2 text-sm leading-relaxed">{lm.fact}</p>}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </section>
+              );
+            })}
 
             <h3 className="mt-6 font-display text-xl font-semibold">Town story</h3>
             <ul className="mt-2 space-y-2">

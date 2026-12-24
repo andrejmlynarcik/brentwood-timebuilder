@@ -234,6 +234,13 @@
   color: var(--primary-foreground);
 }
 
+/* A landmark on land that is still for sale. */
+.landmark-marker[data-next="true"] .landmark-pin {
+  background: var(--card);
+  border-style: dashed;
+  box-shadow: none;
+}
+
 /* Sunrise and sunset: a warm wash over the map, faded in and out by the game clock. */
 .sky-glow {
   background: linear-gradient(to bottom, #ff7f50, #ffb35c 55%, #ffd89a);

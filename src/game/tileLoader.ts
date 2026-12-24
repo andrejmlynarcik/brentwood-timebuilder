@@ -1,6 +1,7 @@
 // Fetches map tiles and decides which ones are near enough to draw in full.
 // No React, no map imports.
 import { tileCentre, tilesIn, type Bounds, type TileId } from "./grid";
+import { withLandmark } from "./landmarks";
 import type { DrawnPlot } from "./rules";
 import { KX, KY, type LL } from "./traffic";
 
@@ -63,7 +64,8 @@ export function pickGround(
 export async function fetchTile(id: TileId): Promise<TileData> {
   const res = await fetch(`/data/tiles/${id}.json`);
   if (!res.ok) throw new Error(`Could not load map tile ${id}`);
-  return (await res.json()) as TileData;
+  const tile = (await res.json()) as TileData;
+  return { ...tile, plots: tile.plots.map(withLandmark) };
 }
 
 const AT_ONCE = 24; // more would pile up in memory before they are packed

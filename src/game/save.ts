@@ -3,7 +3,15 @@
 import type { CityData } from "./data";
 import { COUNCIL, PARTIES, SERVICE_IDS, freshCouncil, noTeams, type CouncilState } from "./council";
 import { DEFAULT_DAY_MIN, START_CLOCK, clampDayMin } from "./daylight";
-import { TUNING, TRADE_IDS, canRun, maxStaff, PRICE_LEVELS, type RunShop } from "./economy";
+import {
+  TUNING,
+  TRADE_IDS,
+  canRun,
+  maxStaff,
+  PRICE_LEVELS,
+  shopInvested,
+  type RunShop,
+} from "./economy";
 import { FOOTBALL, clubOf, newClub, type Club } from "./football";
 import type { News } from "./turn";
 import { BUS_ROUTES } from "./buses";
@@ -97,8 +105,15 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
   const grounds = new Set(plots.map(clubOf));
   const clubs = Array.isArray(s.clubs) ? s.clubs : [];
   const seen = new Set<number>();
+  // A shop whose plot has since become a landmark can no longer be run: its owner is paid back.
+  const refund = shops.reduce((sum, x) => {
+    const p = data.plotById.get(x.id);
+    const level = whole(x.level, TUNING.shop.refits.length);
+    return p?.k === "landmark" && have.has(x.id) ? sum + shopInvested(p, { ...x, level }) : sum;
+  }, 0);
   return {
-    money: typeof s.money === "number" && Number.isFinite(s.money) ? s.money : START_MONEY,
+    money:
+      (typeof s.money === "number" && Number.isFinite(s.money) ? s.money : START_MONEY) + refund,
     built,
     crew: whole(s.crew, CREW_SIZES.length - 1),
     dayMin: clampDayMin(s.dayMin ?? DEFAULT_DAY_MIN),
