@@ -13,7 +13,7 @@ export const TUNING = {
   tile: {
     base: 5000, // price of empty countryside
     valueShare: 2, // plus this many times what its plots cost to build
-    risePerTile: 0.2, // each tile bought adds this much of the price to the next one
+    risePerTile: 0.1, // each tile bought adds this much of the price to the next one
   },
   shop: {
     takeover: 1.5, // price of the business, as a multiple of what the building cost
@@ -40,8 +40,8 @@ export const TUNING = {
     unlockWorth: 1_000_000,
     price: 750_000,
     max: 4,
-    fares: 60_000, // pounds a day
-    faresPerPerson: 25,
+    fares: 75_000, // pounds a day
+    faresPerPerson: 3,
     running: 25_000,
   },
 };

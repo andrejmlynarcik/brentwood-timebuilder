@@ -188,8 +188,9 @@ export default function Portfolio({ game, nameOf, onShop, onTile, say, onClose }
                   title={info.name}
                   detail={
                     info.plots === 0
-                      ? "Countryside"
+                      ? `${info.area} · countryside`
                       : [
+                          info.area,
                           count(info.plots, "plot"),
                           info.shops > 0 && count(info.shops, "shop"),
                           info.landmarks > 0 && count(info.landmarks, "landmark"),
