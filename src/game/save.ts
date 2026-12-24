@@ -1,11 +1,14 @@
 // The saved game: its shape, a fresh start, and how older saves are brought up to date.
 // Pure TypeScript apart from localStorage: no React, no map imports.
 import type { CityData } from "./data";
+import { COUNCIL, PARTIES, SERVICE_IDS, freshCouncil, noTeams, type CouncilState } from "./council";
 import { DEFAULT_DAY_MIN, START_CLOCK, clampDayMin } from "./daylight";
-import { TUNING, canRun, maxStaff, PRICE_LEVELS, type RunShop } from "./economy";
+import { TUNING, TRADE_IDS, canRun, maxStaff, PRICE_LEVELS, type RunShop } from "./economy";
+import { FOOTBALL, clubOf, newClub, type Club } from "./football";
+import type { News } from "./turn";
 import { BUS_ROUTES } from "./buses";
 import { tileIdAt, type TileId } from "./grid";
-import { CREW_SIZES, START_MONEY } from "./rules";
+import { CREW_SIZES, START_MONEY, plotPeople } from "./rules";
 
 const KEY = "build-brentwood-v2";
 /** Saves from before land had to be bought. Read once, then left alone as a backup. */
@@ -22,7 +25,13 @@ export interface Save {
   shops: RunShop[];
   buses: Record<string, number>;
   trains: number;
+  population: number;
+  council: CouncilState;
+  clubs: Club[];
+  news: News[]; // latest first
 }
+
+const newSeed = () => Math.floor(Math.random() * 1e6);
 
 export const freshSave = (dayMin = DEFAULT_DAY_MIN): Save => ({
   money: START_MONEY,
@@ -35,10 +44,40 @@ export const freshSave = (dayMin = DEFAULT_DAY_MIN): Save => ({
   shops: [],
   buses: {},
   trains: 0,
+  population: 0,
+  council: freshCouncil(newSeed()),
+  clubs: [],
+  news: [],
 });
 
 const whole = (n: unknown, max: number) =>
   typeof n === "number" && Number.isFinite(n) ? Math.min(max, Math.max(0, Math.floor(n))) : 0;
+
+function readCouncil(c: Partial<CouncilState> | undefined): CouncilState {
+  const fresh = freshCouncil(typeof c?.seed === "number" ? whole(c.seed, 1e9) : newSeed());
+  if (!c) return fresh;
+  const party = (n: unknown) => typeof n === "number" && n in PARTIES;
+  const teams = noTeams();
+  for (const id of SERVICE_IDS) teams[id] = whole(c.teams?.[id], 1e6);
+  return {
+    ...fresh,
+    open: c.open === true,
+    tax: typeof c.tax === "number" ? whole(c.tax, COUNCIL.tax.max) : fresh.tax,
+    teams,
+    election: Math.max(1, whole(c.election, 1e6)),
+    electionDay: typeof c.electionDay === "number" ? c.electionDay : null,
+    ruling:
+      c.ruling && party(c.ruling.party)
+        ? { election: whole(c.ruling.election, 1e6), party: c.ruling.party }
+        : null,
+    backing: party(c.backing) ? (c.backing as number) : null,
+    donations: whole(c.donations, COUNCIL.maxDonations),
+    trust:
+      typeof c.trust === "number"
+        ? Math.min(COUNCIL.maxTrust, Math.max(-COUNCIL.maxTrust, c.trust))
+        : 0,
+  };
+}
 
 /** Reads a save of any age, dropping whatever does not fit the map. */
 export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "tiles">): Save {
@@ -53,6 +92,10 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
   });
   const bought = Array.isArray(s.tiles) ? s.tiles.filter((t) => data.tiles.has(t)) : [];
   const shops = Array.isArray(s.shops) ? s.shops : [];
+  const plots = built.flatMap((i) => data.plotById.get(i) ?? []);
+  const homes = plots.reduce((n, p) => n + plotPeople(p), 0);
+  const grounds = new Set(plots.map(clubOf));
+  const clubs = Array.isArray(s.clubs) ? s.clubs : [];
   const seen = new Set<number>();
   return {
     money: typeof s.money === "number" && Number.isFinite(s.money) ? s.money : START_MONEY,
@@ -71,6 +114,7 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
         level: whole(x.level, TUNING.shop.refits.length),
         staff: 0,
         price: PRICE_LEVELS.includes(x.price) ? x.price : "normal",
+        ...(x.trade && TRADE_IDS.includes(x.trade) ? { trade: x.trade } : {}),
       };
       return [{ ...shop, staff: whole(x.staff, maxStaff(p, shop)) }];
     }),
@@ -81,6 +125,24 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
       }),
     ),
     trains: whole(s.trains, TUNING.train.max),
+    // Towns from before people could move had exactly full homes.
+    population:
+      typeof s.population === "number" && s.population >= 0
+        ? Math.min(s.population, homes * COUNCIL.fullest)
+        : homes,
+    council: readCouncil(s.council),
+    clubs: clubs
+      .filter((c) => grounds.has(c.name))
+      .map((c) => ({
+        ...newClub(c.name),
+        squad: whole(c.squad, FOOTBALL.squads.length - 1),
+        ground: whole(c.ground, FOOTBALL.grounds.length - 1),
+        division: Math.max(1, whole(c.division, FOOTBALL.divisions)),
+        played: whole(c.played, FOOTBALL.season - 1),
+        points: whole(c.points, FOOTBALL.season * 3),
+        last: typeof c.last === "string" ? c.last : null,
+      })),
+    news: Array.isArray(s.news) ? s.news : [],
   };
 }
 

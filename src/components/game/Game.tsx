@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BookOpen, BriefcaseBusiness, Building2, CircleHelp, Coins, Hammer, Home, Landmark as LandmarkIcon, ListChecks, MapPin, Minus, Moon, Plus, Store, Sun, Sunrise, Sunset, TreePine, TrendingUp, Users, Warehouse, X } from "lucide-react";
+import { BookOpen, BriefcaseBusiness, Building2, Vote, CircleHelp, Coins, Hammer, Home, Landmark as LandmarkIcon, ListChecks, MapPin, Minus, Moon, Plus, Store, Sun, Sunrise, Sunset, TreePine, TrendingUp, Users, Warehouse, X } from "lucide-react";
 import { DEFAULT_DAY_MIN, MAX_DAY_MIN, MIN_DAY_MIN, SUNRISE_H, SUNSET_H, clockLabel, dayNumber, dayPart, hourOf, type DayPart } from "@/game/daylight";
 import CityMap, { type CityMapHandle } from "./CityMap";
 import Portfolio from "./Portfolio";
 import ShopSheet from "./ShopSheet";
 import TileSheet from "./TileSheet";
+import Town, { type TownTab } from "./Town";
 import { Sheet, money, shortMoney } from "./parts";
 import type { CityData } from "@/game/data";
 import { useCity } from "@/game/useCity";
@@ -24,7 +25,9 @@ import {
   type Plot,
 } from "@/game/rules";
 import { MODEL_CREDITS } from "@/game/credits";
-import { TUNING } from "@/game/economy";
+import { COUNCIL } from "@/game/council";
+import { TUNING, tradeOf } from "@/game/economy";
+import { clubOf } from "@/game/football";
 import { tileCentre, tileIdAt, type TileId } from "@/game/grid";
 import { useGame } from "@/game/useGame";
 import { PHOTOS, plotBrandDomain, plotPhoto, type Photo } from "@/game/media";
@@ -33,6 +36,22 @@ const LIST_LIMIT = 40;
 const DAY_PRESETS = [1, 3, 5, 10];
 const PART_ICON: Record<DayPart, typeof Sun> = { Day: Sun, Night: Moon, Sunrise, Sunset };
 const LIST_KINDS: Kind[] = ["home", "shop", "civic", "generic", "small", "park", "landmark"];
+/** Lists of one trade, beside those of one kind of plot. */
+const LIST_EXTRA = {
+  pub: { label: "Pubs", has: (p: Plot) => p.k === "shop" && tradeOf(p) === "pub" },
+  barber: { label: "Barbers", has: (p: Plot) => p.k === "shop" && tradeOf(p) === "barber" },
+  football: { label: "Football", has: (p: Plot) => clubOf(p) !== null },
+};
+type ListKey = Kind | "all" | keyof typeof LIST_EXTRA;
+const LIST_KEYS: ListKey[] = ["all", ...LIST_KINDS, "pub", "barber", "football"];
+const inList = (key: ListKey, p: Plot) =>
+  key === "all" || (key in LIST_EXTRA ? LIST_EXTRA[key as keyof typeof LIST_EXTRA].has(p) : p.k === key);
+const listLabel = (key: ListKey) =>
+  key === "all"
+    ? "All"
+    : key in LIST_EXTRA
+      ? LIST_EXTRA[key as keyof typeof LIST_EXTRA].label
+      : KIND_LABEL[key as Kind];
 const plotName = (p: Plot) => (p.k === "landmark" ? landmarkById(p.lm)?.name : p.n) ?? KIND_LABEL[p.k];
 
 interface Story {
@@ -77,10 +96,20 @@ function Play({ data, openLand }: PlayProps) {
   const [dayOpen, setDayOpen] = useState(false);
   const part = dayPart(hourOf(game.clock));
   const PartIcon = PART_ICON[part];
-  const [listKind, setListKind] = useState<Kind | "all">("all");
+  const [listKind, setListKind] = useState<ListKey>("all");
   const [interior, setInterior] = useState<number | null>(null);
   const insidePlot = interior === null ? undefined : data.plotById.get(interior);
   const [portfolioOpen, setPortfolioOpen] = useState(false);
+  const [townTab, setTownTab] = useState<TownTab | null>(null);
+  const lastTownTab = useRef<TownTab>("People");
+  const openTown = (t: TownTab) => {
+    lastTownTab.current = t;
+    setTownTab(t);
+  };
+  // News that arrives while playing pops up; older news waits in the Town screen.
+  const latest = game.news[0];
+  const [seenNews, setSeenNews] = useState(latest?.id ?? 0);
+  const popUp = game.news.filter((n) => n.id > seenNews && n.kind !== "town").at(-1);
   const [tileId, setTileId] = useState<TileId | null>(null);
   const [shopId, setShopId] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -162,7 +191,8 @@ function Play({ data, openLand }: PlayProps) {
       if (p.k === "shop") {
         closeSheets();
         setShopId(id);
-      } else say(`${p.n ?? KIND_LABEL[p.k]} · ${money(plotIncomePerDay(p))} a day`);
+      } else if (clubOf(p)) openTown("Football");
+      else say(`${p.n ?? KIND_LABEL[p.k]} · ${money(plotIncomePerDay(p) * (p.k === "home" ? game.people / Math.max(1, game.books.homes) : 1))} a day`);
       return;
     }
     const r = game.build(id);
@@ -191,7 +221,7 @@ function Play({ data, openLand }: PlayProps) {
   };
 
   const canBuild = listOpen ? affordablePlots(game.openPlots, game.built, game.money) : [];
-  const listed = listKind === "all" ? canBuild : canBuild.filter((p) => p.k === listKind);
+  const listed = canBuild.filter((p) => inList(listKind, p));
   const showOnMap = (p: Plot) => {
     setListOpen(false);
     mapRef.current?.focus(p.c);
@@ -298,18 +328,24 @@ function Play({ data, openLand }: PlayProps) {
         <div className="pointer-events-auto mx-auto flex max-w-xl gap-2">
           <button
             onClick={() => setBookOpen(true)}
-            aria-label="History book"
+            aria-label={`History book, ${storiesFound} of ${storiesTotal} stories`}
             className="game-btn shrink-0 bg-card px-3 text-card-foreground"
           >
             <BookOpen className="size-4" />
-            {storiesFound}/{storiesTotal}
           </button>
           <button
             onClick={() => setListOpen(true)}
             className="game-btn flex-1 whitespace-nowrap bg-accent px-2 text-accent-foreground"
           >
             <ListChecks className="size-4" />
-            Build list
+            Build
+          </button>
+          <button
+            onClick={() => openTown(lastTownTab.current)}
+            className="game-btn flex-1 whitespace-nowrap bg-card px-2 text-card-foreground"
+          >
+            <Vote className="size-4" />
+            Town
           </button>
           <button
             onClick={() => setPortfolioOpen(true)}
@@ -442,15 +478,55 @@ function Play({ data, openLand }: PlayProps) {
 
       {shopPlot && (
         <ShopSheet
+          key={shopPlot.id}
           plot={shopPlot}
           name={plotName(shopPlot)}
           cash={game.money}
           trading={game.books.shops.find((x) => x.plot.id === shopPlot.id)}
-          onTakeOver={() => game.takeOverShop(shopPlot.id)}
+          onTakeOver={(trade) => game.takeOverShop(shopPlot.id, trade)}
           onSet={(set) => game.setShop(shopPlot.id, set)}
           onRefit={() => game.refitShop(shopPlot.id)}
           onLetOut={() => game.letShopOut(shopPlot.id)}
           onClose={() => setShopId(null)}
+        />
+      )}
+
+      {popUp && !story && (
+        <Sheet onClose={() => setSeenNews(popUp.id)}>
+          <p className="text-xs font-semibold uppercase tracking-widest text-primary">
+            Town news · Day {popUp.day}
+          </p>
+          <h2 className="mt-1 font-display text-2xl font-semibold">{popUp.title}</h2>
+          <p className="mt-2 text-sm">{popUp.text}</p>
+          <button
+            onClick={() => {
+              setSeenNews(popUp.id);
+              openTown(
+                popUp.kind === "football"
+                  ? "Football"
+                  : popUp.kind === "election" || game.council.electionDay !== null
+                    ? "Election"
+                    : "Services",
+              );
+            }}
+            className="game-btn mt-4 w-full bg-accent text-accent-foreground"
+          >
+            Open the Town screen
+          </button>
+        </Sheet>
+      )}
+
+      {townTab && (
+        <Town
+          game={game}
+          tab={townTab}
+          onTab={openTown}
+          say={say}
+          onShow={(p) => {
+            setTownTab(null);
+            mapRef.current?.focus(p.c);
+          }}
+          onClose={() => setTownTab(null)}
         />
       )}
 
@@ -488,8 +564,8 @@ function Play({ data, openLand }: PlayProps) {
               Everything you can afford right now with {money(game.money)}, best earners first.
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
-              {(["all", ...LIST_KINDS] as const).map((k) => {
-                const n = k === "all" ? canBuild.length : canBuild.filter((p) => p.k === k).length;
+              {LIST_KEYS.map((k) => {
+                const n = canBuild.filter((p) => inList(k, p)).length;
                 return (
                   <button
                     key={k}
@@ -499,7 +575,7 @@ function Play({ data, openLand }: PlayProps) {
                       listKind === k ? "bg-foreground text-background" : "bg-card text-card-foreground"
                     } ${n === 0 ? "opacity-50" : ""}`}
                   >
-                    {k === "all" ? "All" : KIND_LABEL[k]} · {n}
+                    {listLabel(k)} · {n}
                   </button>
                 );
               })}
@@ -622,25 +698,39 @@ function Play({ data, openLand }: PlayProps) {
                 They earn more the more of their stops are on your land. Trains unlock at{" "}
                 {money(TUNING.train.unlockWorth)}, once you have built the station.
               </Rule>
-              <Rule title="7. Landmarks unlock history">
+              <Rule title="7. Look after your people">
+                At {COUNCIL.opensAt} people your town gets a council. Collect council tax and hire schools, police,
+                ambulances and firefighters on the Town screen. A town with a good score fills its homes, which
+                brings more rent, tax, shoppers and football fans. In a badly run town people move away.
+              </Rule>
+              <Rule title="8. Vote">
+                At {COUNCIL.electionsAt.toLocaleString("en-GB")} people the town holds an election every{" "}
+                {COUNCIL.termDays} days. Back a party whose programme suits your town. Its policies then apply, and
+                keeping its pledge wins trust.
+              </Rule>
+              <Rule title="9. Football clubs">
+                Build a real club's ground, then buy the club on the Town screen. Pay for better players and stands to
+                climb the divisions.
+              </Rule>
+              <Rule title="10. Landmarks unlock history">
                 Stars mark {LANDMARKS.length} real landmarks. Each has its own price, and building one unlocks its
                 story in your History book.
               </Rule>
-              <Rule title="8. The town has stories too">
+              <Rule title="11. The town has stories too">
                 More stories unlock when you have built {TOWN_FACTS.map((f) => f.at).join(", ")} plots.
               </Rule>
-              <Rule title="9. Hire a bigger crew">
+              <Rule title="12. Hire a bigger crew">
                 Hire one from your Portfolio. A bigger crew builds several plots of the same type within {CREW_REACH_M} m from one tap, as far as
                 your money goes. Crew sizes are {CREW_SIZES.join(", ")} and the upgrades cost{" "}
                 {CREW_UPGRADE_COSTS.map(money).join(", ")}.
               </Rule>
-              <Rule title="10. Day and night">
+              <Rule title="13. Day and night">
                 A full day lasts {game.dayMin} {game.dayMin === 1 ? "minute" : "minutes"}; tap the clock at the top
                 to choose between {MIN_DAY_MIN} and {MAX_DAY_MIN}. Rent is counted per day, so a shorter day pays
                 you sooner. The sun rises at {SUNRISE_H}:00 and sets at {SUNSET_H}:00. Roads are busiest at 8:00 and
                 17:00 and almost empty at night, when the street lamps and the windows of your buildings light up.
               </Rule>
-              <Rule title="11. Not sure what to build?">
+              <Rule title="14. Not sure what to build?">
                 Open the Build list. It only shows plots you can afford right now, with the best earners at the top.
               </Rule>
             </ol>
@@ -753,6 +843,7 @@ function Play({ data, openLand }: PlayProps) {
               onClick={() => {
                 if (window.confirm("Clear the whole town and start again?")) {
                   game.reset();
+                  setSeenNews(0);
                   setBookOpen(false);
                 }
               }}

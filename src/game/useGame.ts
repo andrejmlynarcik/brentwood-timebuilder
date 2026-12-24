@@ -9,6 +9,7 @@ import {
   maxStaff,
   refitCost,
   report,
+  tally,
   shopSaleValue,
   staffFor,
   takeoverCost,
@@ -18,10 +19,21 @@ import {
   type Holdings,
   type PriceLevel,
   type RunShop,
+  type Trade,
 } from "./economy";
+import { COUNCIL, type ServiceId } from "./council";
+import { FOOTBALL, clubOf, groundUpgrade, newClub, squadUpgrade, type Club } from "./football";
+import { advance } from "./turn";
 import { tileIdAt, type TileId } from "./grid";
 import { freshSave, loadSave, storeSave, type Save } from "./save";
-import { CREW_SIZES, CREW_UPGRADE_COSTS, pickCrew, plotCost, townFactsUnlocked } from "./rules";
+import {
+  CREW_SIZES,
+  CREW_UPGRADE_COSTS,
+  pickCrew,
+  plotCost,
+  plotPeople,
+  townFactsUnlocked,
+} from "./rules";
 
 /** The ticker never counts more than this per tick, so a sleeping tab does not jump ahead. */
 const MAX_TICK_S = 2;
@@ -43,18 +55,23 @@ export function useGame(data: CityData) {
       }),
     [data.plots, tiles],
   );
-  const { shops, buses, trains, landSpent } = save;
+  const { shops, buses, trains, landSpent, population, council, clubs } = save;
   const holdings: Holdings = useMemo(
-    () => ({ built, tiles, shops, buses, trains, landSpent }),
-    [built, tiles, shops, buses, trains, landSpent],
+    () => ({ built, tiles, shops, buses, trains, landSpent, population, council, clubs }),
+    [built, tiles, shops, buses, trains, landSpent, population, council, clubs],
   );
-  const books = useMemo(() => report(data, holdings), [data, holdings]);
+  // The slow sum over every building, apart from the figures that move with the population.
+  const totals = useMemo(
+    () => tally(data, built, new Set(shops.map((s) => s.id))),
+    [data, built, shops],
+  );
+  const books = useMemo(() => report(data, holdings, totals), [data, holdings, totals]);
   const offers = useMemo(() => tileOffers(data.tiles, tiles), [data.tiles, tiles]);
   const station = useMemo(() => data.plots.find((p) => p.lm === "station"), [data.plots]);
 
   // The clock lives in a ref so the map can read it every frame; the save copies it each tick.
-  const live = useRef({ income: books.incomeDay, dayMin: save.dayMin, clock: save.clock, at: 0 });
-  live.current.income = books.incomeDay;
+  const live = useRef({ books, dayMin: save.dayMin, clock: save.clock, at: 0 });
+  live.current.books = books;
   live.current.dayMin = save.dayMin;
   useEffect(() => {
     live.current.at = performance.now();
@@ -65,8 +82,8 @@ export function useGame(data: CityData) {
       l.at = now;
       l.clock += days;
       const clock = l.clock;
-      const earned = l.income * days;
-      setSave((s) => ({ ...s, clock, money: Math.max(0, s.money + earned) }));
+      const standing = l.books;
+      setSave((s) => advance(s, days, clock, standing));
     }, 1000);
     return () => clearInterval(t);
   }, []);
@@ -93,13 +110,21 @@ export function useGame(data: CityData) {
       const ids = pickCrew(openPlots, built, target, size, save.money);
       if (ids.length === 0) return { ok: false, need: Math.ceil(plotCost(target) - save.money) };
       let spent = 0;
+      let movingIn = 0;
       for (const id of ids) {
         const p = data.plotById.get(id);
-        if (p) spent += plotCost(p);
+        if (!p) continue;
+        spent += plotCost(p);
+        movingIn += plotPeople(p);
       }
       const before = townFactsUnlocked(save.built.length);
       const after = townFactsUnlocked(save.built.length + ids.length);
-      setSave((s) => ({ ...s, money: s.money - spent, built: [...s.built, ...ids] }));
+      setSave((s) => ({
+        ...s,
+        money: s.money - spent,
+        built: [...s.built, ...ids],
+        population: s.population + movingIn,
+      }));
       return { ok: true, ids, spent, newTownFact: after > before ? after - 1 : null };
     },
     [data.plotById, openPlots, tiles, built, save.money, save.crew, save.built.length],
@@ -131,10 +156,10 @@ export function useGame(data: CityData) {
     }));
   };
 
-  const takeOverShop = (id: number): boolean => {
+  const takeOverShop = (id: number, trade?: Trade): boolean => {
     const p = data.plotById.get(id);
     if (!p || !canRun(p) || !built.has(id) || shops.some((s) => s.id === id)) return false;
-    const shop: RunShop = { id, level: 0, staff: 0, price: "normal" };
+    const shop: RunShop = { id, level: 0, staff: 0, price: "normal", ...(trade && { trade }) };
     shop.staff = staffFor(p, shop);
     return pay(takeoverCost(p), (s) => ({ shops: [...s.shops, shop] }));
   };
@@ -179,6 +204,38 @@ export function useGame(data: CityData) {
     trainBlocked(station, holdings, worth) === null &&
     pay(TUNING.train.price, (s) => ({ trains: s.trains + 1 }));
 
+  const setCouncil = (change: Partial<Save["council"]>) =>
+    pay(0, (s) => ({ council: { ...s.council, ...change } }));
+  const setTax = (tax: number) => {
+    if (council.open) setCouncil({ tax: Math.min(COUNCIL.tax.max, Math.max(0, tax)) });
+  };
+  const hire = (id: ServiceId, teams: number) => {
+    if (council.open) setCouncil({ teams: { ...council.teams, [id]: Math.max(0, teams) } });
+  };
+  /** Backs a party. Money given to another one stays spent. */
+  const backParty = (party: number) => {
+    if (council.electionDay !== null && council.backing !== party)
+      setCouncil({ backing: party, donations: 0 });
+  };
+  const donationCost = Math.max(1000, Math.round(books.incomeDay * COUNCIL.donationShare));
+  const donate = (): boolean =>
+    council.backing !== null &&
+    council.donations < COUNCIL.maxDonations &&
+    pay(donationCost, (s) => ({ council: { ...s.council, donations: s.council.donations + 1 } }));
+
+  const buyClub = (name: string): boolean => {
+    if (clubs.some((c) => c.name === name)) return false;
+    if (!openPlots.some((p) => built.has(p.id) && clubOf(p) === name)) return false;
+    return pay(FOOTBALL.price, (s) => ({ clubs: [...s.clubs, newClub(name)] }));
+  };
+  const improveClub = (name: string, what: "squad" | "ground"): boolean => {
+    const club = clubs.find((c) => c.name === name);
+    const cost = club && (what === "squad" ? squadUpgrade(club) : groundUpgrade(club));
+    if (cost === undefined || cost === null) return false;
+    const up = (c: Club) => (c.name === name ? { ...c, [what]: c[what] + 1 } : c);
+    return pay(cost, (s) => ({ clubs: s.clubs.map(up) }));
+  };
+
   const reset = useCallback(() => {
     live.current.clock = START_CLOCK;
     setSave((s) => freshSave(s.dayMin));
@@ -206,6 +263,15 @@ export function useGame(data: CityData) {
     letShopOut,
     buyBus,
     buyTrain,
+    news: save.news,
+    council,
+    setTax,
+    hire,
+    backParty,
+    donationCost,
+    donate,
+    buyClub,
+    improveClub,
     dayMin: save.dayMin,
     clock: save.clock,
     getClock,

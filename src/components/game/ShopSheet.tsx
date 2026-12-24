@@ -1,5 +1,6 @@
 // One shop: take it over from the tenant, then set prices and staff, refit it or let it out again.
 import { Minus, Plus, Store } from "lucide-react";
+import { useState } from "react";
 import {
   PRICE_LEVELS,
   TRADES,
@@ -8,9 +9,13 @@ import {
   refitCost,
   shopSaleValue,
   takeoverCost,
+  TRADE_IDS,
+  canChooseTrade,
   tradeOf,
+  tradeRun,
   type PriceLevel,
   type ShopReport,
+  type Trade,
 } from "@/game/economy";
 import { plotIncomePerDay, type Plot } from "@/game/rules";
 import { Line, Sheet, money } from "./parts";
@@ -21,7 +26,7 @@ interface Props {
   cash: number;
   /** Today's figures, when the player runs this shop. */
   trading: ShopReport | undefined;
-  onTakeOver: () => void;
+  onTakeOver: (trade?: Trade) => void;
   onSet: (set: { staff?: number; price?: PriceLevel }) => void;
   onRefit: () => void;
   onLetOut: () => void;
@@ -32,22 +37,43 @@ const PRICE_LABEL: Record<PriceLevel, string> = { low: "Low", normal: "Normal", 
 
 export default function ShopSheet(props: Props) {
   const { plot, name, cash, trading, onTakeOver, onSet, onRefit, onLetOut, onClose } = props;
-  const trade = TRADES[tradeOf(plot)];
+  const [chosen, setChosen] = useState<Trade>("goods");
+  const free = canChooseTrade(plot);
+  const trade = TRADES[trading ? tradeRun(plot, trading.shop) : free ? chosen : tradeOf(plot)];
   if (!trading) {
     const cost = takeoverCost(plot);
     return (
       <Sheet onClose={onClose}>
         <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-          {trade.label} · let to a tenant
+          {free ? "Shop" : trade.label} · let to a tenant
         </p>
         <h2 className="mt-1 font-display text-2xl font-semibold">{name}</h2>
         <p className="mt-2 text-sm">
           The tenant pays you {money(plotIncomePerDay(plot))} a day. Buy the business and you keep
           the profit instead of the rent, but you also pay for stock and staff.
         </p>
+        {free && (
+          <>
+            <p className="mt-3 text-sm font-semibold">Open it as</p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {TRADE_IDS.map((t) => (
+                <button
+                  key={t}
+                  onClick={() => setChosen(t)}
+                  aria-pressed={chosen === t}
+                  className={`min-h-11 rounded-full border-2 border-foreground px-3 text-sm font-semibold ${
+                    chosen === t ? "bg-foreground text-background" : "bg-card text-card-foreground"
+                  }`}
+                >
+                  {TRADES[t].label}
+                </button>
+              ))}
+            </div>
+          </>
+        )}
         <p className="mt-2 text-sm text-muted-foreground">{trade.hint}</p>
         <button
-          onClick={onTakeOver}
+          onClick={() => onTakeOver(free ? chosen : undefined)}
           disabled={cash < cost}
           className="game-btn mt-4 w-full bg-primary text-primary-foreground disabled:opacity-50"
         >
