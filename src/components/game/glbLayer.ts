@@ -16,6 +16,8 @@ export interface GlbInteraction {
 }
 
 export interface GlbLayer extends CustomLayerInterface {
+  /** Adds models for plots that arrive later, such as those on newly loaded tiles. */
+  add: (models: { plotId: number; model: GlbModel }[]) => void;
   setVisible: (plotId: number, on: boolean) => void;
   /** 0 by day, 1 at night. */
   setDarkness: (d: number) => void;
@@ -81,7 +83,8 @@ export async function createGlbLayer(
   const visible = new Set<number>();
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
-  for (const { plotId, model } of models) {
+  const addOne = (plotId: number, model: GlbModel) => {
+    if (slots.has(plotId)) return;
     const g = new THREE.Group();
     const p = Mercator.fromLngLat(model.at, 0);
     // Offset in metres from the shared origin (east +x, north -z in glTF space).
@@ -128,7 +131,8 @@ export async function createGlbLayer(
       undefined,
       () => slots.delete(plotId), // a missing model falls back to the procedural one
     );
-  }
+  };
+  for (const { plotId, model } of models) addOne(plotId, model);
 
   const camera = new THREE.Camera();
   const interiorCam = new THREE.PerspectiveCamera(42, 1, 0.5, 900);
@@ -253,6 +257,9 @@ export async function createGlbLayer(
       darkness = d;
       applyLighting();
       map.triggerRepaint();
+    },
+    add(more) {
+      for (const { plotId, model } of more) addOne(plotId, model);
     },
     setVisible(plotId, on) {
       const slot = slots.get(plotId);

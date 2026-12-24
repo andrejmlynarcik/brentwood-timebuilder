@@ -1057,19 +1057,25 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Cut \'N\' Shave model based on <a href="https://www.geograph.org.uk/photo/8109619" target="_blank" rel="noreferrer">a 2025 photo by Roger Cornfoot</a>, CC BY-SA 2.0, and Mapillary photos by essexboy and IpswichEdits, CC BY-SA 4.0',
   },
+  // Regent Way, Brentwood: 1-11 (the old hospital block) and the bungalows 12-14, a plot added
+  // by hand in tools/osm/extra_plots.json. Street View was the reference; nothing to credit.
+  "#29142": { url: "/models/rw_29142.glb", at: [0.2952165, 51.627264], rotation: 0 },
+  "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
 };
 
-/** The hand-made model for a plot, if it has one. */
 /** The last plot id in brentwood.json. The models are of buildings in that file. */
 export const LAST_TOWN_ID = 1772;
 
-/** Models are matched by name, so a branch of the same chain in another town must not get one. */
+/**
+ * Landmark ids and "#<plot id>" keys work anywhere on the map. Names only match in the old
+ * town, so a branch of the same chain in another town does not get that town's model.
+ */
 export function glbModelFor(p: { id?: number; lm?: string; n?: string }): GlbModel | undefined {
-  if (p.id !== undefined && p.id > LAST_TOWN_ID) return undefined;
+  const inTown = p.id === undefined || p.id <= LAST_TOWN_ID;
   return (
     (p.lm && GLB_MODELS[p.lm]) ||
-    (p.n && GLB_MODELS[p.n]) ||
     (p.id !== undefined && GLB_MODELS[`#${p.id}`]) ||
+    (inTown && p.n && GLB_MODELS[p.n]) ||
     undefined
   );
 }

@@ -306,6 +306,11 @@ for b in layer("building"):
             plot["n"] = name
         new_plots.append((k, plot))
 
+# --- Buildings Overture misses, drawn by hand (tools/osm/extra_plots.json) -------------------
+for extra in json.load(open(os.path.join(os.path.dirname(__file__), "extra_plots.json"))):
+    plot = {k: v for k, v in extra.items() if k != "why"}
+    new_plots.append((tile_at(m_point(*plot["c"])), plot))
+
 # --- Green spaces: a plot each, cut at the tile edges ---------------------------------------
 GREEN = {  # class: (smallest worth having in m², wood, name to fall back on)
     "wood": (800, 1, ""), "forest": (800, 1, ""), "scrub": (2000, 1, ""), "park": (0, 0, ""),

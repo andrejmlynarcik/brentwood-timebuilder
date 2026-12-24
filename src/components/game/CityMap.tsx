@@ -188,6 +188,17 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           return model ? [{ plotId: p.id, model }] : [];
         });
         const glbPlots = new Set(glbModels.map((m) => m.plotId));
+        /** Plots on tiles loaded later can have a model too; they join the list when drawn. */
+        const hasGlb = (p: DrawnPlot): boolean => {
+          if (glbPlots.has(p.id)) return true;
+          const model = p.id > LAST_TOWN_ID ? glbModelFor(p) : undefined;
+          if (!model) return false;
+          glbPlots.add(p.id);
+          glbModels.push({ plotId: p.id, model });
+          glbRef.current?.add([{ plotId: p.id, model }]);
+          glbRef.current?.setVisible(p.id, builtRef.current.has(p.id));
+          return true;
+        };
         const plinth = (p: DrawnPlot) => ({
           ring: p.g,
           b: 0,
@@ -215,7 +226,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                   geometry: poly(p.g),
                 },
               ]
-            : (glbPlots.has(p.id) ? [plinth(p)] : buildModel(p)).map((m) => ({
+            : (hasGlb(p) ? [plinth(p)] : buildModel(p)).map((m) => ({
                 type: "Feature" as const,
                 id: p.id,
                 properties: {
@@ -628,6 +639,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
               .then((layer) => {
                 if (cancelled) return;
                 m.addLayer(layer, "plot-lines");
+                layer.add(glbModels); // any that tiles brought in while three.js loaded
                 glbRef.current = layer;
                 layer.setDarkness(darkRef.current);
                 for (const { plotId } of glbModels)
