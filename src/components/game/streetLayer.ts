@@ -1,5 +1,5 @@
-// Street life on the map: traffic lights, lamps, bus stops, station platforms and moving
-// vehicles. Positions come from OpenStreetMap; movement comes from src/game/traffic.ts.
+// Street life on the map: traffic lights, lamps, bus stops, station platforms, cars and buses.
+// Trains are 3D models: see trainLayer.ts. Positions come from OpenStreetMap; movement comes from src/game/traffic.ts.
 import type { GeoJSONSource, Map as MlMap } from "maplibre-gl";
 import type { CityData } from "@/game/data";
 import {
@@ -10,7 +10,6 @@ import {
   scatterLamps,
   signalPhase,
   stepTraffic,
-  trainPoses,
   vehiclePose,
   type LL,
   type Pose,
@@ -20,8 +19,7 @@ import { dayNight, mix, nightOf } from "./colour";
 
 const CAR_COLOURS = ["#3f5f8a", "#b8463a", "#e8e2d2", "#4a4a4a", "#6f8f6a", "#c9a23f", "#8a8f98"];
 const BUS = "#c8102e";
-const TRAIN = "#f1f0f4";
-const TRAIN_BAND = "#6950a1";
+const ELIZABETH = "#6950a1";
 const POLE = "#4a4640";
 const LAMP_HEAD = "#ffe9a8";
 const HEADLIGHT = "#fff6cf";
@@ -210,7 +208,7 @@ export function addStreet(
         "text-anchor": "top",
       },
       paint: {
-        "text-color": station ? TRAIN_BAND : BUS,
+        "text-color": station ? ELIZABETH : BUS,
         "text-halo-color": "#fffaf0",
         "text-halo-width": 1.6,
       },
@@ -275,13 +273,6 @@ export function addStreet(
         );
       }
     }
-    // Carriage windows stay lit, so trains show up at night.
-    for (const tr of sim.trains)
-      for (const p of trainPoses(sim, tr))
-        out.push(
-          box(p.c, 10.6, 0.4, 1.5, shade(TRAIN_BAND), p, 1.4),
-          box(p.c, 10.6, 1.5, 3.9, mix(TRAIN, "#ffe9a8", dark * 0.5), p, 1.4),
-        );
     (map.getSource("street-vehicles") as GeoJSONSource | undefined)?.setData(fc(out));
   };
   raf = requestAnimationFrame(tick);

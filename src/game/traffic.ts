@@ -1,4 +1,4 @@
-// Street life: traffic lights, cars, buses and trains. Pure TypeScript: no React, no map imports.
+// Street life: traffic lights, cars and buses (trains: trains.ts). Pure TypeScript: no React, no map imports.
 export type LL = [number, number];
 
 export interface StreetData {
@@ -37,7 +37,6 @@ export function signalPhase(index: number, t: number): Phase {
 /** Vehicles wait this far before a light that is not green. */
 export const STOP_GAP_M = 5;
 export const BUS_STOP_WAIT_S = 4;
-export const TRAIN_STOP_WAIT_S = 8;
 const CAR_SPEED = [11, 9, 6]; // m/s by road class
 const CLASS_PULL = [6, 3, 1]; // how strongly a turn prefers bigger roads
 const LANE_OFFSET = [2.6, 1.8, 1]; // metres left of the centre line (UK: drive on the left)
@@ -133,36 +132,14 @@ export interface Vehicle {
   tint: number;
 }
 
-interface Track {
-  pts: LL[]; // metres
-  cum: number[];
-  total: number;
-  stopAt: number; // metres along the track, level with the station
-}
-
-export interface Train {
-  track: number;
-  dir: 1 | -1;
-  s: number; // position of the front, metres along the track
-  wait: number;
-  called: boolean; // has already stopped at the station on this run
-}
-
-export const TRAIN_CARS = 5;
-export const TRAIN_CAR_M = 22;
-const TRAIN_LEN = TRAIN_CARS * TRAIN_CAR_M;
-const TRAIN_SPEED = 24;
-
 export interface Traffic {
   graph: Graph;
   vehicles: Vehicle[];
-  tracks: Track[];
-  trains: Train[];
   t: number;
   rand: () => number;
 }
 
-function mulberry(seed: number) {
+export function mulberry(seed: number) {
   let a = seed >>> 0;
   return () => {
     a = (a + 0x6d2b79f5) >>> 0;
@@ -196,36 +173,6 @@ function nextEdge(g: Graph, from: number, at: number, bus: boolean, rand: () => 
     if (r <= 0) return options[i] ?? null;
   }
   return options[options.length - 1] ?? null;
-}
-
-function makeTrack(line: LL[], origin: LL, station: LL | null): Track {
-  const pts = line.map((p): LL => [(p[0] - origin[0]) * KX, (p[1] - origin[1]) * KY]);
-  const cum = [0];
-  for (let i = 1; i < pts.length; i++) {
-    const a = pts[i - 1] as LL;
-    const b = pts[i] as LL;
-    cum.push((cum[i - 1] ?? 0) + Math.hypot(b[0] - a[0], b[1] - a[1]));
-  }
-  const total = cum[cum.length - 1] ?? 0;
-  let stopAt = total / 2;
-  if (station) {
-    const sm: LL = [(station[0] - origin[0]) * KX, (station[1] - origin[1]) * KY];
-    let bestD = Infinity;
-    for (let i = 1; i < pts.length; i++) {
-      const a = pts[i - 1] as LL;
-      const b = pts[i] as LL;
-      const dx = b[0] - a[0];
-      const dy = b[1] - a[1];
-      const l2 = dx * dx + dy * dy || 1;
-      const f = Math.min(1, Math.max(0, ((sm[0] - a[0]) * dx + (sm[1] - a[1]) * dy) / l2));
-      const d = Math.hypot(a[0] + dx * f - sm[0], a[1] + dy * f - sm[1]);
-      if (d < bestD) {
-        bestD = d;
-        stopAt = (cum[i - 1] ?? 0) + Math.sqrt(l2) * f;
-      }
-    }
-  }
-  return { pts, cum, total, stopAt };
 }
 
 export function createTraffic(
@@ -263,29 +210,7 @@ export function createTraffic(
   // Most cars start on the bigger roads, where real traffic is.
   for (let i = 0; i < opts.cars; i++) spawn("car", i % 4 === 0 || !mainNodes.length ? anyNodes : mainNodes);
   for (let i = 0; i < opts.buses; i++) spawn("bus", mainNodes.length ? mainNodes : anyNodes);
-
-  // Trains stop level with the middle of the platforms; the station point itself marks the entrance.
-  const platformPts = street.platforms.flatMap((p) => p.g);
-  const halt: LL | null = platformPts.length
-    ? [
-        platformPts.reduce((x, p) => x + p[0], 0) / platformPts.length,
-        platformPts.reduce((x, p) => x + p[1], 0) / platformPts.length,
-      ]
-    : (street.station?.c ?? null);
-  const tracks = street.tracks.map((t) => makeTrack(t, graph.origin, halt));
-  const trains: Train[] = [];
-  const first = tracks[0];
-  const last = tracks[tracks.length - 1];
-  if (first) trains.push({ track: 0, dir: 1, s: Math.max(0, first.stopAt - 500), wait: 0, called: false });
-  if (last && tracks.length > 1)
-    trains.push({
-      track: tracks.length - 1,
-      dir: -1,
-      s: Math.min(last.total, last.stopAt + 1100),
-      wait: 0,
-      called: false,
-    });
-  return { graph, vehicles, tracks, trains, t: 0, rand };
+  return { graph, vehicles, t: 0, rand };
 }
 
 export function stepTraffic(sim: Traffic, dt: number): void {
@@ -313,32 +238,6 @@ export function stepTraffic(sim: Traffic, dt: number): void {
     v.cls = e.cls;
     v.s = 0;
   }
-  for (const tr of sim.trains) {
-    const track = sim.tracks[tr.track];
-    if (!track) continue;
-    if (tr.wait > 0) {
-      tr.wait -= dt;
-      continue;
-    }
-    // The train stops with its middle level with the station.
-    const target = track.stopAt + (tr.dir * TRAIN_LEN) / 2;
-    const ahead = (target - tr.s) * tr.dir;
-    const speed = Math.min(TRAIN_SPEED, 2 + Math.abs(ahead) * 0.22);
-    const move = speed * dt;
-    if (!tr.called && ahead <= move) {
-      tr.s = target;
-      tr.called = true;
-      tr.wait = TRAIN_STOP_WAIT_S;
-      continue;
-    }
-    tr.s += move * tr.dir;
-    const gone = tr.dir === 1 ? tr.s - TRAIN_LEN > track.total : tr.s + TRAIN_LEN < 0;
-    if (gone) {
-      tr.s = tr.dir === 1 ? 0 : track.total;
-      tr.called = false;
-      tr.wait = 12 + sim.rand() * 20;
-    }
-  }
 }
 
 export interface Pose {
@@ -358,34 +257,6 @@ export function vehiclePose(sim: Traffic, v: Vehicle): Pose {
   const x = a[0] + ux * s - uy * off;
   const y = a[1] + uy * s + ux * off;
   return { c: [g.origin[0] + x / KX, g.origin[1] + y / KY], ux, uy };
-}
-
-/** Where each carriage of a train is; carriages beyond the ends of the track are left out. */
-export function trainPoses(sim: Traffic, tr: Train): Pose[] {
-  const track = sim.tracks[tr.track];
-  if (!track || tr.wait > 0 && !tr.called) return [];
-  const out: Pose[] = [];
-  for (let i = 0; i < TRAIN_CARS; i++) {
-    const s = tr.s - tr.dir * (i + 0.5) * TRAIN_CAR_M;
-    if (s < 0 || s > track.total) continue;
-    let k = 1;
-    while (k < track.cum.length - 1 && (track.cum[k] ?? 0) < s) k++;
-    const a = track.pts[k - 1] as LL;
-    const b = track.pts[k] as LL;
-    const seg = (track.cum[k] ?? 0) - (track.cum[k - 1] ?? 0) || 1;
-    const f = (s - (track.cum[k - 1] ?? 0)) / seg;
-    const ux = ((b[0] - a[0]) / seg) * tr.dir;
-    const uy = ((b[1] - a[1]) / seg) * tr.dir;
-    out.push({
-      c: [
-        sim.graph.origin[0] + (a[0] + (b[0] - a[0]) * f) / KX,
-        sim.graph.origin[1] + (a[1] + (b[1] - a[1]) * f) / KY,
-      ],
-      ux,
-      uy,
-    });
-  }
-  return out;
 }
 
 /** The vehicles out on the road when only this share of them is driving (0 to 1). */

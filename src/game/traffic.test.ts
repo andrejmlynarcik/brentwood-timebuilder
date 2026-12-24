@@ -67,29 +67,6 @@ describe("buses", () => {
   });
 });
 
-describe("trains", () => {
-  it("call at the station before carrying on", () => {
-    const track: LL[] = [
-      [0.28, 51.613],
-      [0.32, 51.613],
-    ];
-    const street: StreetData = {
-      ...EMPTY_STREET,
-      tracks: [track],
-      station: { c: [0.3, 51.6131], name: "Brentwood", line: "Elizabeth" },
-    };
-    const sim = createTraffic(roads, street, { cars: 0, buses: 0 });
-    const train = sim.trains[0]!;
-    let stoppedAt: number | null = null;
-    for (let i = 0; i < 1200 && stoppedAt === null; i++) {
-      stepTraffic(sim, 0.1);
-      if (train.wait > 0 && train.called) stoppedAt = train.s;
-    }
-    // The station is 20 km * 0.02 / ... = 1384 m along; the train's middle stops level with it.
-    expect(stoppedAt).toBeCloseTo(1384 + 55, 0);
-  });
-});
-
 describe("traffic density", () => {
   it("puts only a share of the vehicles on the road", () => {
     const sim = createTraffic(roads, EMPTY_STREET, { cars: 20, buses: 4 });
