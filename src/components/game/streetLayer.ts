@@ -8,6 +8,7 @@ import {
   activeVehicles,
   createTraffic,
   scatterLamps,
+  setBusFleet,
   stepTraffic,
   vehiclePose,
   type LL,
@@ -86,7 +87,14 @@ export interface StreetLife {
   stop: () => void;
   /** 0 by day, 1 at night: lamps glow and street furniture darkens. */
   setDarkness: (d: number) => void;
+  /** Redraws the street furniture after the player's land has changed. */
+  refresh: () => void;
+  /** How many buses the player runs on each route. */
+  setFleet: (buses: Record<string, number>) => void;
 }
+
+const firstPoint = ({ geometry: g }: Feature): LL =>
+  g.type === "Point" ? g.coordinates : (g.coordinates[0]?.[0] ?? [0, 0]);
 
 function shrink(g: LL[], f: number): LL[] {
   let x = 0;
@@ -105,6 +113,8 @@ export function addStreet(
   data: CityData,
   before: string,
   getClock: () => number,
+  /** Only things on open land are drawn. */
+  isOpen: (c: LL) => boolean,
 ): StreetLife {
   const { street } = data;
   const fixed: Feature[] = [];
@@ -178,9 +188,11 @@ export function addStreet(
         );
   }
 
-  map.addSource("street-fixed", { type: "geojson", data: fc(fixed) });
-  map.addSource("street-points", { type: "geojson", data: fc(points) });
-  map.addSource("street-marks", { type: "geojson", data: fc(marks) });
+  setBusFleet(sim, {});
+  const open = (all: Feature[]) => fc(all.filter((f) => isOpen(firstPoint(f))));
+  const furniture = { "street-fixed": fixed, "street-points": points, "street-marks": marks };
+  for (const [id, all] of Object.entries(furniture))
+    map.addSource(id, { type: "geojson", data: open(all) });
   map.addSource("street-bus-numbers", { type: "geojson", data: fc([]) });
 
   const extrusion = (id: string, source: string, color: unknown) =>
@@ -280,14 +292,15 @@ export function addStreet(
   let models: VehicleLayer | null = null;
   let carTypes: { id: string; colours: string[] }[] = [];
   let stopped = false;
-  const posts = signals.heads.flatMap((h, head) =>
+  const allPosts = signals.heads.flatMap((h, head) =>
     h.posts.map((p) => ({ head, c: lonLat(p), ux: h.ux, uy: h.uy })),
   );
+  let posts = allPosts.filter((p) => isOpen(p.c));
   const busModel = (doubleDecker = false) => (doubleDecker ? "bus-double" : "bus-single");
   const shown: Aspect[] = [];
-  const showSignals = (layer: VehicleLayer) => {
+  const showSignals = (layer: VehicleLayer, always = false) => {
     const now = signals.heads.map((_, i) => headAspect(signals, i, sim.t));
-    if (now.every((a, i) => a === shown[i])) return;
+    if (!always && now.every((a, i) => a === shown[i])) return;
     now.forEach((a, i) => (shown[i] = a));
     for (const lens of [0, 1, 2]) {
       const lit = (p: { head: number }) => LIT[now[p.head] ?? "red"][lens] ?? false;
@@ -314,11 +327,11 @@ export function addStreet(
       map.addLayer(layer, before);
       for (const t of m.CAR_TYPES) layer.addModel(t.id, t.build(), CARS);
       for (const double of [true, false])
-        layer.addModel(busModel(double), buildBus(double), sim.buses.length);
-      layer.addModel("signal", m.buildSignalPost(), posts.length);
+        layer.addModel(busModel(double), buildBus(double), sim.depot.length);
+      layer.addModel("signal", m.buildSignalPost(), allPosts.length);
       for (const lens of [0, 1, 2]) {
-        layer.addModel(`lens-${lens}`, m.buildLens(lens), posts.length);
-        layer.addModel(`halo-${lens}`, m.buildHalo(lens), posts.length);
+        layer.addModel(`lens-${lens}`, m.buildLens(lens), allPosts.length);
+        layer.addModel(`halo-${lens}`, m.buildHalo(lens), allPosts.length);
       }
       layer.place("signal", posts);
       showSignals(layer);
@@ -340,9 +353,18 @@ export function addStreet(
     models?.setDarkness(d);
   };
 
+  const refresh = () => {
+    for (const [id, all] of Object.entries(furniture))
+      (map.getSource(id) as GeoJSONSource | undefined)?.setData(open(all));
+    posts = allPosts.filter((p) => isOpen(p.c));
+    models?.place("signal", posts);
+    if (models) showSignals(models, true);
+  };
+  const setFleet = (buses: Record<string, number>) => setBusFleet(sim, buses);
+
   // People who ask for reduced motion get the street furniture without moving traffic.
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches)
-    return { stop: () => void (stopped = true), setDarkness };
+    return { stop: () => void (stopped = true), setDarkness, refresh, setFleet };
 
   let raf = 0;
   let last = performance.now();
@@ -366,6 +388,7 @@ export function addStreet(
     const cars = carTypes.map((): Placed[] => []);
     for (const v of activeVehicles(sim, share)) {
       const p = vehiclePose(sim, v);
+      if (!isOpen(p.c)) continue;
       if (v.kind === "car") {
         const type = v.tint % (carTypes.length || 1);
         const paints = carTypes[type]?.colours ?? [];
@@ -396,5 +419,7 @@ export function addStreet(
       cancelAnimationFrame(raf);
     },
     setDarkness,
+    refresh,
+    setFleet,
   };
 }

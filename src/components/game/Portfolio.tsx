@@ -1,0 +1,243 @@
+// Everything the player owns and what it earns, with buses, trains and land to buy.
+import { Bus, Hammer, MapPin, Store, TrainFront, X } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { BUS_ROUTES } from "@/game/buses";
+import {
+  TUNING,
+  busBlocked,
+  busPrice,
+  busProfit,
+  openStops,
+  trainBlocked,
+  trainProfit,
+} from "@/game/economy";
+import type { TileId } from "@/game/grid";
+import type { Plot } from "@/game/rules";
+import type { GameState } from "@/game/useGame";
+import { Line, money } from "./parts";
+
+interface Props {
+  game: GameState;
+  nameOf: (p: Plot) => string;
+  onShop: (plotId: number) => void;
+  onTile: (id: TileId) => void;
+  say: (msg: string) => void;
+  onClose: () => void;
+}
+
+const TABS = ["Summary", "Shops", "Transport", "Land"] as const;
+const count = (n: number, one: string, many = `${one}s`) =>
+  `${n.toLocaleString("en-GB")} ${n === 1 ? one : many}`;
+
+export default function Portfolio({ game, nameOf, onShop, onTile, say, onClose }: Props) {
+  const [tab, setTab] = useState<(typeof TABS)[number]>("Summary");
+  const { books, holdings, worth } = game;
+  return (
+    <div className="absolute inset-0 z-30 overflow-y-auto bg-background p-4">
+      <div className="mx-auto max-w-xl pb-10">
+        <div className="flex items-center justify-between">
+          <h2 className="font-display text-3xl font-semibold">Portfolio</h2>
+          <button onClick={onClose} aria-label="Close" className="game-btn bg-card px-3">
+            <X className="size-4" />
+          </button>
+        </div>
+        <p className="mt-1 text-sm text-muted-foreground tabular-nums">
+          Worth {money(worth)}, with {money(game.money)} in the bank
+        </p>
+        <div role="tablist" className="mt-4 grid grid-cols-4 gap-1">
+          {TABS.map((t) => (
+            <button
+              key={t}
+              role="tab"
+              aria-selected={tab === t}
+              onClick={() => setTab(t)}
+              className={`min-h-11 rounded-lg border-2 border-foreground text-sm font-semibold ${
+                tab === t ? "bg-foreground text-background" : "bg-card text-card-foreground"
+              }`}
+            >
+              {t}
+            </button>
+          ))}
+        </div>
+
+        {tab === "Summary" && (
+          <>
+            <h3 className="mt-6 font-display text-xl font-semibold">Income a day</h3>
+            <dl className="mt-1">
+              <Line label="Rent from tenants" value={money(books.rent)} />
+              <Line
+                label={`Profit from ${count(books.shops.length, "shop")} you run`}
+                value={money(books.shopProfit)}
+              />
+              <Line label={count(books.busCount, "bus", "buses")} value={money(books.busProfit)} />
+              <Line label={count(holdings.trains, "train")} value={money(books.trainProfit)} />
+              <Line label="Total" value={money(books.incomeDay)} strong />
+            </dl>
+            <h3 className="mt-6 font-display text-xl font-semibold">What you own</h3>
+            <dl className="mt-1">
+              <Line
+                label={count(game.builtCount, "building")}
+                value={money(books.worth.property)}
+              />
+              <Line label="Shop businesses" value={money(books.worth.shops)} />
+              <Line label="Buses and trains" value={money(books.worth.transport)} />
+              <Line label="Land bought" value={money(books.worth.land)} />
+              <Line label="In the bank" value={money(game.money)} />
+              <Line label="Total" value={money(worth)} strong />
+            </dl>
+            <button
+              onClick={() => {
+                if (game.crewUpgradeCost === null) return;
+                if (game.upgradeCrew()) say("Bigger crew hired: one tap now builds more plots");
+              }}
+              disabled={game.crewUpgradeCost === null || game.money < game.crewUpgradeCost}
+              className="game-btn mt-6 w-full bg-primary text-primary-foreground disabled:opacity-50"
+            >
+              <Hammer className="size-4" />
+              {game.crewUpgradeCost === null
+                ? `Building crew ×${game.crewSize}, the biggest there is`
+                : `Bigger building crew for ${money(game.crewUpgradeCost)}`}
+            </button>
+          </>
+        )}
+
+        {tab === "Shops" && (
+          <>
+            <p className="mt-4 text-sm">
+              {count(Math.round(books.shoppers), "shopper")} a day are out in your town
+              {books.shops.length > 0 &&
+                `, and your shops have room for ${Math.round(books.shoppersWanted).toLocaleString("en-GB")}`}
+              . Homes, buses and trains bring more.
+            </p>
+            {books.shops.length === 0 ? (
+              <Note>
+                You do not run any shops yet. Build a shop, then tap it on the map to buy the
+                business from its tenant.
+              </Note>
+            ) : (
+              <ul className="mt-4 space-y-2">
+                {[...books.shops]
+                  .sort((a, b) => a.profit - a.rentGivenUp - (b.profit - b.rentGivenUp))
+                  .map((r) => (
+                    <Row
+                      key={r.plot.id}
+                      icon={<Store className="size-5" />}
+                      title={nameOf(r.plot)}
+                      detail={`${money(r.profit)}/day${r.profit < r.rentGivenUp ? " · less than rent" : ""}`}
+                      action="Manage"
+                      onAction={() => onShop(r.plot.id)}
+                    />
+                  ))}
+              </ul>
+            )}
+          </>
+        )}
+
+        {tab === "Transport" && (
+          <>
+            <ul className="mt-4 space-y-2">
+              <Row
+                icon={<TrainFront className="size-5" />}
+                title={`Elizabeth line · ${holdings.trains} of ${TUNING.train.max}`}
+                detail={
+                  trainBlocked(game.station, holdings, worth) ??
+                  `Each earns ${money(trainProfit(books.people))}/day`
+                }
+                action={money(TUNING.train.price)}
+                disabled={
+                  trainBlocked(game.station, holdings, worth) !== null ||
+                  game.money < TUNING.train.price
+                }
+                onAction={() => game.buyTrain() && say("Your train is on its way to the station")}
+              />
+              {[...BUS_ROUTES]
+                .map((r) => ({ r, stops: openStops(r, holdings.tiles) }))
+                .sort((a, b) => busProfit(b.r, b.stops) - busProfit(a.r, a.stops))
+                .map(({ r, stops }) => {
+                  const blocked = busBlocked(r, holdings, worth);
+                  return (
+                    <Row
+                      key={r.no}
+                      icon={<Bus className="size-5" />}
+                      title={`Route ${r.no} · ${holdings.buses[r.no] ?? 0} of ${r.buses}`}
+                      detail={
+                        blocked ??
+                        `${stops} stops on your land · each bus earns ${money(busProfit(r, stops))}/day`
+                      }
+                      action={money(busPrice(r))}
+                      disabled={blocked !== null || game.money < busPrice(r)}
+                      onAction={() => game.buyBus(r.no) && say(`A new bus is out on route ${r.no}`)}
+                    />
+                  );
+                })}
+            </ul>
+          </>
+        )}
+
+        {tab === "Land" && (
+          <>
+            <p className="mt-4 text-sm">
+              You own {count(game.tiles.size, "tile")}. You can buy any tile next to your land, and
+              each one you buy makes the next dearer.
+            </p>
+            <ul className="mt-4 space-y-2">
+              {game.offers.map(({ info, price }) => (
+                <Row
+                  key={info.id}
+                  icon={<MapPin className="size-5" />}
+                  title={info.name}
+                  detail={
+                    info.plots === 0
+                      ? "Countryside"
+                      : [
+                          count(info.plots, "plot"),
+                          info.shops > 0 && count(info.shops, "shop"),
+                          info.landmarks > 0 && count(info.landmarks, "landmark"),
+                          info.station && "station",
+                        ]
+                          .filter(Boolean)
+                          .join(" · ")
+                  }
+                  action={money(price)}
+                  onAction={() => onTile(info.id)}
+                />
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function Note({ children }: { children: ReactNode }) {
+  return (
+    <p className="mt-4 rounded-lg border-2 border-foreground bg-card p-3 text-sm">{children}</p>
+  );
+}
+
+function Row(props: {
+  icon: ReactNode;
+  title: string;
+  detail: string;
+  action: string;
+  disabled?: boolean;
+  onAction: () => void;
+}) {
+  return (
+    <li className="flex items-center gap-3 rounded-lg border-2 border-foreground bg-card p-3">
+      <span className="shrink-0 text-primary">{props.icon}</span>
+      <div className="min-w-0 flex-1">
+        <p className="truncate font-semibold">{props.title}</p>
+        <p className="text-xs text-muted-foreground tabular-nums">{props.detail}</p>
+      </div>
+      <button
+        onClick={props.onAction}
+        disabled={props.disabled}
+        className="game-btn shrink-0 bg-primary px-3 text-primary-foreground disabled:opacity-50"
+      >
+        {props.action}
+      </button>
+    </li>
+  );
+}

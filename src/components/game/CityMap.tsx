@@ -1,8 +1,9 @@
 import { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from "react";
-import type { Map as MlMap, Marker } from "maplibre-gl";
+import type { GeoJSONSource, Map as MlMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import type { CityData } from "@/game/data";
+import { tileIdAt, type TileId } from "@/game/grid";
 import { glbModelFor } from "@/game/glbModels";
 import { buildModel } from "./models";
 import type { GlbLayer } from "./glbLayer";
@@ -10,9 +11,19 @@ import { addStreet, type StreetLife } from "./streetLayer";
 import type { TrainLife } from "./trainLayer";
 import { DAY as C, startDaylight } from "./dayLayer";
 import { litOf, nightOf } from "./colour";
+import {
+  fogLayers,
+  landBounds,
+  landSources,
+  openRoadNames,
+  priceLayer,
+  showLand,
+  showPrices,
+  type TileForSale,
+} from "./landLayer";
 
 export interface CityMapHandle {
-  focus: (c: [number, number]) => void;
+  focus: (c: [number, number], zoom?: number) => void;
   /** Leave a building interior if the player is in one. */
   leaveInterior: () => void;
 }
@@ -20,7 +31,15 @@ export interface CityMapHandle {
 interface Props {
   data: CityData;
   built: ReadonlySet<number>;
+  /** The player's land. Nothing outside it is drawn. */
+  tiles: ReadonlySet<TileId>;
+  /** Tiles next door that can be bought. */
+  forSale: TileForSale[];
+  /** How many buses run on each route, and how many trains. */
+  buses: Record<string, number>;
+  trains: number;
   onTap: (plotId: number) => void;
+  onTileTap: (id: TileId) => void;
   /** Game days played so far, read every frame for the time of day. */
   getClock: () => number;
   /** Called when the player enters or leaves a building interior (plot id, or null outside). */
@@ -52,7 +71,7 @@ async function loadMapLibrary() {
 }
 
 const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
-  { data, built, onTap, getClock, onInteriorChange },
+  { data, built, tiles, forSale, buses, trains, onTap, onTileTap, getClock, onInteriorChange },
   ref,
 ) {
   const el = useRef<HTMLDivElement>(null);
@@ -66,6 +85,17 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   builtRef.current = built;
   const tapRef = useRef(onTap);
   tapRef.current = onTap;
+  const tileTapRef = useRef(onTileTap);
+  tileTapRef.current = onTileTap;
+  const landRef = useRef({ tiles, forSale });
+  landRef.current = { tiles, forSale };
+  const fleetRef = useRef({ buses, trains });
+  fleetRef.current = { buses, trains };
+  const lifeRef = useRef<{ street: StreetLife | null; trains: TrainLife | null }>({
+    street: null,
+    trains: null,
+  });
+  const redrawLand = useRef<() => void>(() => {});
   const interiorRef = useRef<number | null>(null);
   const hiddenLabels = useRef<string[]>([]);
   const onInteriorRef = useRef(onInteriorChange);
@@ -126,7 +156,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   };
 
   useImperativeHandle(ref, () => ({
-    focus: (c) => mapRef.current?.flyTo({ center: c, zoom: 17.6, speed: 1.4 }),
+    focus: (c, zoom = 17.6) => mapRef.current?.flyTo({ center: c, zoom, speed: 1.4 }),
     leaveInterior: () => leaveInterior.current(),
   }));
 
@@ -157,7 +187,11 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         });
         // Each plot is one feature per model part; parts share the plot id, so one
         // feature-state write raises the whole model.
-        const plotFeatures = data.plots.flatMap((p): unknown[] =>
+        const isOpen = (c: [number, number]) => {
+          const id = tileIdAt(c);
+          return id !== null && landRef.current.tiles.has(id);
+        };
+        const featuresOf = (p: (typeof data.plots)[number]): unknown[] =>
           p.k === "park"
             ? [
                 {
@@ -180,8 +214,9 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                   body: m.body,
                 },
                 geometry: poly(m.ring),
-              })),
-        );
+              }));
+        const plotFeatures = () => data.plots.filter((p) => isOpen(p.c)).flatMap(featuresOf);
+        const roadNames = () => openRoadNames(data.roads, isOpen);
         const fc = (features: unknown[]) => ({ type: "FeatureCollection", features }) as never;
 
         map = new ml.Map({
@@ -193,17 +228,19 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           minZoom: 13.6,
           maxZoom: 19.5,
           maxPitch: 65,
-          maxBounds: [
-            [0.279, 51.603],
-            [0.329, 51.634],
-          ],
+          maxBounds: landBounds([
+            ...landRef.current.tiles,
+            ...landRef.current.forSale.map((t) => t.id),
+          ]),
           // Credits live on the Credits screen in Game.tsx: MapLibre's own box covers a phone screen.
           attributionControl: false,
           style: {
             version: 8,
             glyphs: "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf",
             sources: {
-              plots: { type: "geojson", data: fc(plotFeatures) },
+              ...landSources,
+              "road-names": { type: "geojson", data: roadNames() },
+              plots: { type: "geojson", data: fc(plotFeatures()) },
               water: {
                 type: "geojson",
                 data: fc(
@@ -215,7 +252,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 data: fc(
                   data.roads.map((r) => ({
                     type: "Feature",
-                    properties: { c: r.cls, n: r.name ?? "" },
+                    properties: { c: r.cls },
                     geometry: { type: "LineString", coordinates: r.line },
                   })),
                 ),
@@ -300,6 +337,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                   "line-dasharray": [3, 3],
                 },
               },
+              ...fogLayers,
               {
                 id: "buildings",
                 type: "fill-extrusion",
@@ -333,8 +371,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
               {
                 id: "road-names",
                 type: "symbol",
-                source: "roads",
-                filter: ["!=", ["get", "n"], ""],
+                source: "road-names",
                 minzoom: 15,
                 layout: {
                   "symbol-placement": "line",
@@ -345,6 +382,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 },
                 paint: { "text-color": C.ink, "text-halo-color": C.road, "text-halo-width": 1.5 },
               },
+              priceLayer,
             ] as never,
           },
         });
@@ -367,6 +405,12 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           }
           const { x, y } = e.point;
           const exact = map.queryRenderedFeatures(e.point, { layers: ["buildings"] });
+          const ground: [number, number] = [e.lngLat.lng, e.lngLat.lat];
+          if (!exact.length && !isOpen(ground)) {
+            const tile = tileIdAt(ground);
+            if (tile) tileTapRef.current(tile);
+            return;
+          }
           const hits = exact.length
             ? exact
             : map.queryRenderedFeatures(
@@ -379,7 +423,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           let best: number | null = null;
           let bestD = Infinity;
           for (const f of hits) {
-            const p = typeof f.id === "number" ? data.plots[f.id] : undefined;
+            const p = typeof f.id === "number" ? data.plotById.get(f.id) : undefined;
             if (!p) continue;
             const d = Math.hypot((p.c[0] - e.lngLat.lng) * 0.62, p.c[1] - e.lngLat.lat);
             if (d < bestD) {
@@ -431,7 +475,9 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           const m = map;
           m.once("load", () => {
             if (cancelled) return;
-            street = addStreet(m, data, "plot-lines", getClock);
+            street = addStreet(m, data, "plot-lines", getClock, isOpen);
+            street.setFleet(fleetRef.current.buses);
+            lifeRef.current.street = street;
             stopDay = startDaylight(m, {
               plots: data.plots,
               getClock,
@@ -452,10 +498,12 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           m.once("load", () => {
             void import("./trainLayer")
               .then(({ addTrains }) =>
-                addTrains(m, ml.MercatorCoordinate, data.street, "plot-lines", getClock, () => cancelled),
+                addTrains(m, ml.MercatorCoordinate, data.street, "plot-lines", getClock, () => cancelled, isOpen),
               )
               .then((life) => {
                 trains = life;
+                lifeRef.current.trains = life;
+                life?.setFleet(fleetRef.current.trains);
                 life?.setDarkness(darkRef.current);
               })
               .catch(() => undefined); // the town works without trains if three.js fails to load
@@ -479,6 +527,19 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           });
         }
 
+        redrawLand.current = () => {
+          if (!map) return;
+          const set = (id: string, d: never) =>
+            (map?.getSource(id) as GeoJSONSource | undefined)?.setData(d);
+          set("plots", fc(plotFeatures()));
+          set("road-names", roadNames());
+          street?.refresh();
+          for (const [id, mk] of markers.current) {
+            const p = data.plotById.get(id);
+            mk.getElement().hidden = !p || !isOpen(p.c);
+          }
+        };
+
         // "load", not "idle": moving traffic keeps the map busy, so it never goes idle.
         map.once("load", () => !cancelled && setReady(true));
       },
@@ -495,6 +556,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
       applied.current = new Set();
       interiorRef.current = null;
       glbRef.current = null;
+      lifeRef.current = { street: null, trains: null };
+      redrawLand.current = () => {};
       map?.remove();
       mapRef.current = null;
     };
@@ -514,6 +577,25 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     for (const [id, m] of markers.current)
       m.getElement().dataset["built"] = built.has(id) ? "true" : "false";
   }, [built, ready]);
+
+  // Buying a tile lifts the fog and draws what was under it.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
+    redrawLand.current();
+    const { forSale: sale } = landRef.current;
+    showLand(map, tiles, sale);
+    map.setMaxBounds(landBounds([...tiles, ...sale.map((t) => t.id)]));
+  }, [tiles, ready]);
+  useEffect(() => {
+    if (ready && mapRef.current) showPrices(mapRef.current, forSale);
+  }, [forSale, ready]);
+  useEffect(() => {
+    lifeRef.current.street?.setFleet(buses);
+  }, [buses, ready]);
+  useEffect(() => {
+    lifeRef.current.trains?.setFleet(trains);
+  }, [trains, ready]);
 
   return (
     <div className="absolute inset-0" data-map-ready={ready ? "" : undefined}>
