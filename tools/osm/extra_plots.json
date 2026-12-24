@@ -1,0 +1,35 @@
+[
+ {
+  "k": "home",
+  "h": 5.2,
+  "a": 208,
+  "c": [
+   0.295565,
+   51.626935
+  ],
+  "g": [
+   [
+    0.295431,
+    51.626877
+   ],
+   [
+    0.295563,
+    51.626833
+   ],
+   [
+    0.295699,
+    51.626993
+   ],
+   [
+    0.295567,
+    51.627037
+   ],
+   [
+    0.295431,
+    51.626877
+   ]
+  ],
+  "n": "12-14 Regent Way",
+  "why": "Pair of bungalows missing from Overture buildings. Outline estimated from Street View and address points, Dec 2026."
+ }
+]

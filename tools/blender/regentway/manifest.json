@@ -1,0 +1,62 @@
+[
+ {
+  "plot": 29142,
+  "numbers": [
+   1,
+   3,
+   5,
+   7,
+   9,
+   11
+  ],
+  "name": "1-11 Regent Way",
+  "file": "rw_29142.glb",
+  "at": [
+   0.2952165,
+   51.627264
+  ],
+  "rotation": 0,
+  "triangles": 2994,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": null,
+  "numbers": [
+   12,
+   14
+  ],
+  "name": "12-14 Regent Way",
+  "file": "rw_12-14.glb",
+  "at": [
+   0.295565,
+   51.626935
+  ],
+  "rotation": 0,
+  "triangles": 1028,
+  "source": "streetview",
+  "credit": null,
+  "outline": [
+   [
+    0.2954306,
+    51.6268773
+   ],
+   [
+    0.2955634,
+    51.626833
+   ],
+   [
+    0.2956994,
+    51.6269927
+   ],
+   [
+    0.2955666,
+    51.627037
+   ],
+   [
+    0.2954306,
+    51.6268773
+   ]
+  ]
+ }
+]

@@ -8,7 +8,8 @@ export interface GlbModel {
   credit?: string; // reference photos the model was made from, listed on the Credits screen
 }
 
-// Keyed by landmark id, or by plot name for other named buildings.
+// Keyed by landmark id, by plot name for other named buildings, or by "#<plot id>" for
+// unnamed plots in brentwood.json.
 export const GLB_MODELS: Record<string, GlbModel> = {
   cathedral: {
     url: "/models/cathedral.glb",
@@ -916,14 +917,165 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.29999605, 51.6201073],
     rotation: 0,
   },
+  // The last 22 plots on Brentwood High Street (24 Dec 2026), built by
+  // tools/blender/build_highstreet.py. Plots 641 and 1305 follow open photos; the others
+  // follow current Google Street View imagery used as reference only (not
+  // redistributed). Per-plot sources and guesses: tools/blender/highstreet/.
+  // Detached villa, London Road / Tower Hill
+  "#1415": {
+    url: "/models/hs_1415.glb",
+    at: [0.2952715, 51.618925],
+    rotation: 0,
+  },
+  // Terrace house 1 of 4 (west end), London Road / Tower Hill
+  "#1416": {
+    url: "/models/hs_1416.glb",
+    at: [0.29541, 51.6189855],
+    rotation: 0,
+  },
+  // Terrace house 2 of 4, London Road / Tower Hill
+  "#1417": {
+    url: "/models/hs_1417.glb",
+    at: [0.295493, 51.6190075],
+    rotation: 0,
+  },
+  // Terrace house 3 of 4, London Road / Tower Hill
+  "#1418": {
+    url: "/models/hs_1418.glb",
+    at: [0.295576, 51.6190305],
+    rotation: 0,
+  },
+  // Terrace house 4 of 4 (east end, ivy-covered), London Road / Tower Hill
+  "#1419": {
+    url: "/models/hs_1419.glb",
+    at: [0.295659, 51.6190525],
+    rotation: 0,
+  },
+  // 17-25 Tower Hill (flats)
+  "#197": {
+    url: "/models/hs_197.glb",
+    at: [0.295952, 51.619077],
+    rotation: 0,
+  },
+  // 82-84 High Street (vacant)
+  "#763": {
+    url: "/models/hs_763.glb",
+    at: [0.299856, 51.619583],
+    rotation: 0,
+  },
+  // High Street / Crown Street corner block (shops with flats above)
+  "#761": {
+    url: "/models/hs_761.glb",
+    at: [0.3001885, 51.619697],
+    rotation: 0,
+  },
+  // 75 High Street (vacant former offices)
+  "#857": {
+    url: "/models/hs_857.glb",
+    at: [0.301278, 51.620345],
+    rotation: 0,
+  },
+  // 73-73A High Street (Burger King and Costa)
+  "#1666": {
+    url: "/models/hs_1666.glb",
+    at: [0.3014885, 51.620384],
+    rotation: 0,
+  },
+  // PetsCorner
+  "#1589": {
+    url: "/models/hs_1589.glb",
+    at: [0.3037135, 51.6209315],
+    rotation: 0,
+  },
+  // Smile HQ (dentist, per OpenStreetMap)
+  "#1591": {
+    url: "/models/hs_1591.glb",
+    at: [0.304475, 51.621207],
+    rotation: 0,
+  },
+  // Giggling Squid, 23 High Street
+  "#1592": {
+    url: "/models/hs_1592.glb",
+    at: [0.3047105, 51.6212295],
+    rotation: 0,
+  },
+  // Saffron Building Society, 21 High Street
+  "#861": {
+    url: "/models/hs_861.glb",
+    at: [0.3048095, 51.621244],
+    rotation: 0,
+  },
+  // Rossi, 17 High Street
+  "#862": {
+    url: "/models/hs_862.glb",
+    at: [0.304954, 51.6212815],
+    rotation: 0,
+  },
+  // Icon Nails & Spa, 15 High Street (listed as The Beauty Bar)
+  "#1304": {
+    url: "/models/hs_1304.glb",
+    at: [0.3050255, 51.6213],
+    rotation: 0,
+  },
+  // Dogs Trust, 13 High Street
+  "#863": {
+    url: "/models/hs_863.glb",
+    at: [0.3050985, 51.6213175],
+    rotation: 0,
+  },
+  // Navateet, 9-11 High Street
+  "#1588": {
+    url: "/models/hs_1588.glb",
+    at: [0.305163, 51.6214235],
+    rotation: 0,
+  },
+  // Brentwood Mini Market, 7 High Street
+  "#1306": {
+    url: "/models/hs_1306.glb",
+    at: [0.3053145, 51.6213775],
+    rotation: 0,
+  },
+  // High Street / Ingrave Road corner block (Bairstow Eves, Cake Box, Nationwide and others)
+  "#641": {
+    url: "/models/hs_641.glb",
+    at: [0.305385, 51.620928],
+    rotation: 0,
+    credit:
+      'Ingrave Road corner block model based on <a href="https://www.mapillary.com/app/?pKey=265525941982318" target="_blank" rel="noreferrer">a Mapillary photo by essexboy</a>, CC BY-SA 4.0',
+  },
+  // PizzaExpress, 5 High Street
+  "#1307": {
+    url: "/models/hs_1307.glb",
+    at: [0.3053835, 51.621409],
+    rotation: 0,
+  },
+  // Cut 'N' Shave, 1 High Street
+  "#1305": {
+    url: "/models/hs_1305.glb",
+    at: [0.3055125, 51.621455],
+    rotation: 0,
+    credit:
+      'Cut \'N\' Shave model based on <a href="https://www.geograph.org.uk/photo/8109619" target="_blank" rel="noreferrer">a 2025 photo by Roger Cornfoot</a>, CC BY-SA 2.0, and Mapillary photos by essexboy and IpswichEdits, CC BY-SA 4.0',
+  },
+  // Regent Way, Brentwood: 1-11 (the old hospital block) and the bungalows 12-14, a plot added
+  // by hand in tools/osm/extra_plots.json. Street View was the reference; nothing to credit.
+  "#29142": { url: "/models/rw_29142.glb", at: [0.2952165, 51.627264], rotation: 0 },
+  "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
 };
 
-/** The hand-made model for a plot, if it has one. */
 /** The last plot id in brentwood.json. The models are of buildings in that file. */
 export const LAST_TOWN_ID = 1772;
 
-/** Models are matched by name, so a branch of the same chain in another town must not get one. */
+/**
+ * Landmark ids and "#<plot id>" keys work anywhere on the map. Names only match in the old
+ * town, so a branch of the same chain in another town does not get that town's model.
+ */
 export function glbModelFor(p: { id?: number; lm?: string; n?: string }): GlbModel | undefined {
-  if (p.id !== undefined && p.id > LAST_TOWN_ID) return undefined;
-  return (p.lm && GLB_MODELS[p.lm]) || (p.n && GLB_MODELS[p.n]) || undefined;
+  const inTown = p.id === undefined || p.id <= LAST_TOWN_ID;
+  return (
+    (p.lm && GLB_MODELS[p.lm]) ||
+    (p.id !== undefined && GLB_MODELS[`#${p.id}`]) ||
+    (inTown && p.n && GLB_MODELS[p.n]) ||
+    undefined
+  );
 }
