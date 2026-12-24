@@ -5,7 +5,7 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { BUS_STOPS } from "../../src/game/buses";
 import { streetFrom, type RawStreet } from "../../src/game/data";
 import { tileColRow, tileIdAt } from "../../src/game/grid";
-import { landmarkById } from "../../src/game/landmarks";
+import { landmarkById, withLandmark } from "../../src/game/landmarks";
 import { plotCost, plotIncomePerDay, plotPeople, type Plot } from "../../src/game/rules";
 import type { TileInfo } from "../../src/game/tiles";
 
@@ -84,7 +84,7 @@ const money = (n: number) => Math.round(n * 100) / 100;
 const tiles = files.map((id): TileInfo => {
   const file = read<TileFile>(`${DIR}/${id}.json`);
   addRoads(file.roads, id);
-  const plots = [...(basePlots.get(id) ?? []), ...file.plots];
+  const plots = [...(basePlots.get(id) ?? []), ...file.plots.map(withLandmark)];
   const count = (k: Plot["k"]) => plots.filter((p) => p.k === k).length;
   const sum = (f: (p: Plot) => number) => plots.reduce((n, p) => n + f(p), 0);
   return {
