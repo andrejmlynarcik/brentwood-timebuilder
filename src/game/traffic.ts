@@ -47,6 +47,7 @@ export interface Edge {
   to: number;
   len: number;
   cls: number;
+  wrongWay?: boolean; // against a one-way road
 }
 
 export interface Graph {
@@ -59,6 +60,7 @@ export interface Graph {
 
 export interface RoadIn {
   cls: number;
+  oneWay?: boolean; // traffic follows the order of the line
   line: LL[];
 }
 
@@ -90,7 +92,7 @@ export function buildGraph(roads: RoadIn[], street: StreetData): Graph {
       const len = Math.hypot(pb[0] - pa[0], pb[1] - pa[1]);
       if (len < 0.01) continue;
       (adj[a] as Edge[]).push({ to: b, len, cls: r.cls });
-      (adj[b] as Edge[]).push({ to: a, len, cls: r.cls });
+      (adj[b] as Edge[]).push({ to: a, len, cls: r.cls, ...(r.oneWay ? { wrongWay: true } : {}) });
     }
   }
   const nearest = (p: LL, max: number) => {
@@ -204,6 +206,8 @@ function nextEdge(g: Graph, from: number, at: number, bus: boolean, rand: () => 
     const main = options.filter((e) => e.cls <= 1);
     if (main.length) options = main;
   }
+  const allowed = options.filter((e) => !e.wrongWay);
+  if (allowed.length) options = allowed;
   if (options.length === 0) options = all; // dead end: turn round
   if (options.length === 0) return null;
   const a = g.pos[from] as LL;
@@ -269,7 +273,7 @@ export function createTraffic(
   const spawn = (kind: Vehicle["kind"], pool: number[]) => {
     const from = pool[Math.floor(rand() * pool.length)];
     if (from === undefined) return;
-    const edges = (graph.adj[from] ?? []).filter((e) => kind === "car" || e.cls <= 1);
+    const edges = (graph.adj[from] ?? []).filter((e) => !e.wrongWay && (kind === "car" || e.cls <= 1));
     const e = edges[Math.floor(rand() * edges.length)] ?? graph.adj[from]?.[0];
     if (!e) return;
     vehicles.push({

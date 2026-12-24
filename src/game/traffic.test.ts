@@ -125,6 +125,26 @@ describe("trains", () => {
   });
 });
 
+describe("one-way roads", () => {
+  it("are only driven the way they run", () => {
+    // Two ways round a block, joined to an ordinary road at each end.
+    const [a, b, c, d]: LL[] = [[0.299, 51.62], [0.3, 51.62], [0.301, 51.6205], [0.301, 51.6195]];
+    const [e, f]: LL[] = [[0.302, 51.62], [0.303, 51.62]];
+    const net = [
+      { cls: 0, line: [a, b] as LL[] },
+      { cls: 0, line: [b, c, e] as LL[], oneWay: true },
+      { cls: 0, line: [e, d, b] as LL[], oneWay: true },
+      { cls: 0, line: [e, f] as LL[] },
+    ];
+    const sim = createTraffic(net, EMPTY_STREET, { cars: 6, buses: 0 });
+    for (let i = 0; i < 3000; i++) {
+      stepTraffic(sim, 0.1);
+      for (const v of sim.vehicles)
+        expect(sim.graph.adj[v.from]?.find((x) => x.to === v.to)?.wrongWay).toBeUndefined();
+    }
+  });
+});
+
 describe("traffic density", () => {
   it("puts only a share of the vehicles on the road", () => {
     const sim = createTraffic(roads, EMPTY_STREET, { cars: 20, buses: 4 });

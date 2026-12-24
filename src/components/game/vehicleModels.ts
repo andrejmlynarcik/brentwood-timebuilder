@@ -10,6 +10,8 @@ export interface Model {
   trim?: THREE.BufferGeometry;
   lamps?: THREE.BufferGeometry;
   glow?: THREE.BufferGeometry;
+  /** Like glow, but only after dark. */
+  beams?: THREE.BufferGeometry;
   /** Colours every part of a copy, not only the paint. */
   tintAll?: boolean;
 }
@@ -31,7 +33,7 @@ const CAR_SCALE = 1.2;
 const SIGNAL_SCALE = 1.4;
 
 function grown(model: Model, by: number): Model {
-  for (const part of [model.paint, model.glass, model.trim, model.lamps, model.glow])
+  for (const part of [model.paint, model.glass, model.trim, model.lamps, model.glow, model.beams])
     part?.scale(by, by, by);
   return model;
 }
@@ -307,7 +309,7 @@ function buildCar(c: CarShape): Model {
       glass: skin(tris.glass),
       trim: mergeGeometries(trim),
       lamps: mergeGeometries(lamps),
-      glow: beam(half),
+      beams: beam(half),
     },
     CAR_SCALE,
   );

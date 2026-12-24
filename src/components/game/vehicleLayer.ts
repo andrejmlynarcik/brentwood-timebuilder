@@ -52,7 +52,9 @@ export function createVehicleLayer(
     depthWrite: false,
     side: THREE.DoubleSide,
   });
-  const materials = { paint, glass, trim, lamps, glow };
+  const beams = glow.clone(); // headlight pools, which daylight hides completely
+  beams.opacity = 0;
+  const materials = { paint, glass, trim, lamps, glow, beams };
 
   const o = Mercator.fromLngLat(origin, 0);
   const s = o.meterInMercatorCoordinateUnits();
@@ -136,6 +138,7 @@ export function createVehicleLayer(
       sky.intensity = 2.2 * (1 - 0.72 * d);
       sun.intensity = 1.8 * (1 - d);
       glow.opacity = 0.2 + 0.8 * d;
+      beams.opacity = d;
       map.triggerRepaint();
     },
   };
