@@ -896,6 +896,19 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.303907, 51.619884],
     rotation: 0,
   },
+  // Sainsbury's superstore, 51 William Hunter Way (OSM way 147247984, name
+  // "Sainsbury's"). Long sales hall with pale roof lights, white north-light
+  // east range, white-clad first-floor corner block with ribbon glazing and
+  // blank orange fascia panels, blue entrance canopy and trolley bay, car-park
+  // deck and service wing. The GLB also carries an interior node and clickable
+  // entrance/exit portal for walking into the store. Reference photos used as
+  // modelling reference only (not redistributed; no photo credit is registered
+  // - see tools/blender/).
+  "Sainsbury's": {
+    url: "/models/sainsburys.glb",
+    at: [0.302556, 51.622266],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {

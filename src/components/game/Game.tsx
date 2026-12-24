@@ -68,8 +68,18 @@ function Play({ data }: { data: CityData }) {
   const part = dayPart(hourOf(game.clock));
   const PartIcon = PART_ICON[part];
   const [listKind, setListKind] = useState<Kind | "all">("all");
+  const [interior, setInterior] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    if (interior === null) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") mapRef.current?.leaveInterior();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [interior]);
 
   const say = useCallback((msg: string) => {
     setToast(msg);
@@ -139,7 +149,33 @@ function Play({ data }: { data: CityData }) {
 
   return (
     <main className="relative h-dvh overflow-hidden bg-background">
-      <CityMap ref={mapRef} data={data} built={game.built} onTap={onTap} getClock={game.getClock} />
+      <CityMap
+        ref={mapRef}
+        data={data}
+        built={game.built}
+        onTap={onTap}
+        getClock={game.getClock}
+        onInteriorChange={setInterior}
+      />
+
+      {interior !== null && data.plots[interior] && (
+        <div className="pointer-events-none absolute inset-x-0 bottom-24 z-20 p-3">
+          <div className="panel pointer-events-auto mx-auto flex max-w-xl items-center justify-between gap-3 rounded-xl border-2 border-foreground bg-card px-3 py-2">
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold">Inside {plotName(data.plots[interior])}</p>
+              <p className="text-xs text-muted-foreground">
+                Click the exit doors or press Esc to step back outside.
+              </p>
+            </div>
+            <button
+              onClick={() => mapRef.current?.leaveInterior()}
+              className="game-btn shrink-0 bg-primary px-3 text-primary-foreground"
+            >
+              Leave
+            </button>
+          </div>
+        </div>
+      )}
 
       <header className="pointer-events-none absolute inset-x-0 top-0 z-10 p-3">
         <div className="panel pointer-events-auto mx-auto max-w-xl rounded-xl border-2 border-foreground bg-card px-3 py-2">

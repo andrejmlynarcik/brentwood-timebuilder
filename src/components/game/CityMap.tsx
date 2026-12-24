@@ -14,6 +14,8 @@ import { litOf, nightOf } from "./colour";
 
 export interface CityMapHandle {
   focus: (c: [number, number]) => void;
+  /** Leave a building interior if the player is in one. */
+  leaveInterior: () => void;
 }
 
 interface Props {
@@ -22,6 +24,8 @@ interface Props {
   onTap: (plotId: number) => void;
   /** Game days played so far, read every frame for the time of day. */
   getClock: () => number;
+  /** Called when the player enters or leaves a building interior (plot id, or null outside). */
+  onInteriorChange?: (plotId: number | null) => void;
 }
 
 const isBuilt = ["boolean", ["feature-state", "built"], false];
@@ -48,7 +52,10 @@ async function loadMapLibrary() {
   }
 }
 
-const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built, onTap, getClock }, ref) {
+const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
+  { data, built, onTap, getClock, onInteriorChange },
+  ref,
+) {
   const el = useRef<HTMLDivElement>(null);
   const sky = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
@@ -60,11 +67,68 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
   builtRef.current = built;
   const tapRef = useRef(onTap);
   tapRef.current = onTap;
+  const interiorRef = useRef<number | null>(null);
+  const hiddenLabels = useRef<string[]>([]);
+  const onInteriorRef = useRef(onInteriorChange);
+  onInteriorRef.current = onInteriorChange;
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
 
+  /** Swap between the map view and a building interior; locks map gestures while inside. */
+  const leaveInterior = useRef<() => void>(() => {});
+  leaveInterior.current = () => {
+    const glb = glbRef.current;
+    if (!glb || interiorRef.current === null) return;
+    glb.exit();
+    interiorRef.current = null;
+    const m = mapRef.current;
+    if (m) {
+      m.dragPan.enable();
+      m.scrollZoom.enable();
+      m.touchZoomRotate.enable();
+      m.boxZoom.enable();
+      m.keyboard.enable();
+      for (const id of hiddenLabels.current) m.setLayoutProperty(id, "visibility", "visible");
+      hiddenLabels.current = [];
+      markers.current.forEach((mk) => {
+        mk.getElement().style.display = "";
+      });
+      const cv = m.getCanvas();
+      cv.style.cursor = "";
+      m.triggerRepaint();
+    }
+    onInteriorRef.current?.(null);
+  };
+  const enterInterior = useRef<(plotId: number) => void>(() => {});
+  enterInterior.current = (plotId) => {
+    const glb = glbRef.current;
+    const m = mapRef.current;
+    if (!glb || !m) return;
+    if (!glb.enter(plotId)) return;
+    interiorRef.current = plotId;
+    m.dragPan.disable();
+    m.scrollZoom.disable();
+    m.touchZoomRotate.disable();
+    m.boxZoom.disable();
+    m.keyboard.disable();
+    // The interior is a full-screen three.js view: hide map labels and pins over it.
+    const labels = (m.getStyle()?.layers ?? [])
+      .filter((l) => l.type === "symbol" && l.layout?.visibility !== "none")
+      .map((l) => l.id);
+    hiddenLabels.current = labels;
+    for (const id of labels) m.setLayoutProperty(id, "visibility", "none");
+    markers.current.forEach((mk) => {
+      mk.getElement().style.display = "none";
+    });
+    const cv = m.getCanvas();
+    cv.style.cursor = "";
+    m.triggerRepaint();
+    onInteriorRef.current?.(plotId);
+  };
+
   useImperativeHandle(ref, () => ({
     focus: (c) => mapRef.current?.flyTo({ center: c, zoom: 17.6, speed: 1.4 }),
+    leaveInterior: () => leaveInterior.current(),
   }));
 
   useEffect(() => {
@@ -296,6 +360,18 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
 
         map.on("click", (e) => {
           if (!map) return;
+          // Interior mode: only the exit object responds; otherwise the click is swallowed.
+          if (interiorRef.current !== null) {
+            const it = glbRef.current?.pick(e.point);
+            if (it?.kind === "exit") leaveInterior.current();
+            return;
+          }
+          // Clicking a building's entrance (e.g. Sainsbury's) steps inside it.
+          const it = glbRef.current?.pick(e.point);
+          if (it?.kind === "enter") {
+            enterInterior.current(it.plotId);
+            return;
+          }
           const { x, y } = e.point;
           const exact = map.queryRenderedFeatures(e.point, { layers: ["buildings"] });
           const hits = exact.length
@@ -323,6 +399,15 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
             if (park && typeof park.id === "number") best = park.id;
           }
           if (best !== null) tapRef.current(best);
+        });
+
+        // Show a pointer cursor over clickable entrance / exit objects.
+        map.on("mousemove", (e) => {
+          const cv = map?.getCanvas();
+          if (!cv) return;
+          const it = glbRef.current?.pick(e.point);
+          const want = it ? "pointer" : "";
+          if (cv.style.cursor !== want) cv.style.cursor = want;
         });
 
         for (const p of data.plots) {
@@ -415,6 +500,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
       trains?.stop();
       markers.current.clear();
       applied.current = new Set();
+      interiorRef.current = null;
       glbRef.current = null;
       map?.remove();
       mapRef.current = null;
@@ -439,7 +525,11 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap({ data, built,
   return (
     <div className="absolute inset-0" data-map-ready={ready ? "" : undefined}>
       <div ref={el} className="h-full w-full" />
-      <div ref={sky} aria-hidden className="sky-glow pointer-events-none absolute inset-0 opacity-0" />
+      <div
+        ref={sky}
+        aria-hidden
+        className="sky-glow pointer-events-none absolute inset-0 opacity-0"
+      />
       {failed && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-background px-6 text-center">
           <p className="text-sm text-muted-foreground">
