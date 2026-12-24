@@ -44,10 +44,10 @@ describe("Elizabeth line", () => {
     expect(TRAIN_LEN).toBeCloseTo(204.73, 2);
   });
 
-  it("calls at Harold Wood, Brentwood and Shenfield, and back", () => {
+  it("calls at every station from Romford to Shenfield, and back", () => {
     expect(createRailway(data).lines.map((l) => l.stops.map((s) => s.name))).toEqual([
-      ["Harold Wood", "Brentwood", "Shenfield"],
-      ["Shenfield", "Brentwood", "Harold Wood"],
+      ["Romford", "Gidea Park", "Harold Wood", "Brentwood", "Shenfield"],
+      ["Shenfield", "Brentwood", "Harold Wood", "Gidea Park", "Romford"],
     ]);
   });
 
@@ -142,8 +142,8 @@ describe("Elizabeth line", () => {
       );
       expect(beyondPoints.length).toBeLessThan(2);
     }
-    // An hour and a bit: each train goes round about every quarter of an hour.
-    expect(turns).toBeGreaterThan(12);
+    // An hour and a bit: each train goes round about every 25 minutes.
+    expect(turns).toBeGreaterThan(8);
   });
 
   it("skips the land the player has not opened", () => {

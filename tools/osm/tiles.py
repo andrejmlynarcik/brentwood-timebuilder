@@ -14,7 +14,8 @@ from shapely import STRtree, wkb
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.ops import unary_union
 
-W, S, DX, DY, COLS, ROWS = 0.2016, 51.5775, 0.0072, 0.0045, 35, 19
+W, S, DX, DY = 0.2016, 51.5775, 0.0072, 0.0045
+COLS, ROWS = range(-9, 37), range(-13, 32)
 KX, KY = 69200, 110540  # metres per degree, as in src/game/traffic.ts
 FIRST_ID = 10000
 OUT = "public/data/tiles"
@@ -24,6 +25,8 @@ PERIMETER = [
     (0.3255, 51.6295), (0.3558, 51.6303), (0.4168, 51.6245), (0.4304, 51.6150),
 ]
 REACH_M = 1700
+# And everything as far from the middle of Brentwood as the far side of Romford.
+MIDDLE, RADIUS_M = (0.3020, 51.6202), 11300
 # Inside this box brentwood.json already has every road, green space and pond.
 COMPLETE = (0.2870, 51.6085, 0.3205, 51.6265)
 
@@ -57,10 +60,10 @@ def m_point(lon, lat):
 
 
 TW, TH = DX * KX, DY * KY
-hull = MultiPoint([m_point(*p) for p in PERIMETER]).convex_hull.buffer(REACH_M)
+hull = MultiPoint([m_point(*p) for p in PERIMETER]).convex_hull.buffer(REACH_M).union(m_point(*MIDDLE).buffer(RADIUS_M))
 cells = {}
-for col in range(COLS):
-    for row in range(ROWS):
+for col in COLS:
+    for row in ROWS:
         cell = box(col * TW, row * TH, (col + 1) * TW, (row + 1) * TH)
         if hull.intersects(cell.centroid):
             cells[(col, row)] = cell
@@ -354,8 +357,8 @@ for f in glob.glob(f"{OUT}/*_*.json"):
     for p in json.load(open(f))["plots"]:
         top = max(top, p["id"])
         before.setdefault((p["k"] == "park", round(p["c"][0] * 20000), round(p["c"][1] * 30000)), []).append(p)
-ids = json.load(open(f"{OUT}/index.json")).get("nextId", 0) if os.path.exists(f"{OUT}/index.json") else 0
-next_id = max(top + 1, ids)
+index = json.load(open(f"{OUT}/index.json")) if os.path.exists(f"{OUT}/index.json") else {}
+next_id = max(top + 1, index.get("nextId", 0))
 kept = 0
 new_plots.sort(key=lambda t: (t[0], t[1]["k"] != "park", -t[1]["a"] if t[1]["k"] == "park" else 0, t[1]["c"]))
 waiting = []
@@ -396,11 +399,11 @@ for i in layer("infrastructure"):
             tiles[k]["street"]["platforms"].append(
                 {"ref": tags.get("ref", ""), "roof": 1 if tags.get("shelter") == "yes" else 0, "g": ring(polygons(g)[0])}
             )
-    elif cls == "railway_station":
+    elif cls in ("railway_station", "subway_station"):
         k = tile_at(g.centroid)
         if k and not g.intersects(complete):
             tiles[k]["street"]["station"] = {
-                "c": lonlat(g.centroid.x, g.centroid.y), "name": name_of(i), "line": dict(i["source_tags"] or []).get("line", ""),
+                "c": lonlat(g.centroid.x, g.centroid.y), "name": name_of(i), "line": " and ".join(l.removesuffix(" line") for l in dict(i["source_tags"] or []).get("line", "").split(";")),
             }
 
 # --- Areas -----------------------------------------------------------------------------------
@@ -422,6 +425,6 @@ for (col, row), t in tiles.items():
     with open(f"{OUT}/{col}_{row}.json", "w") as f:
         json.dump(out, f, separators=(",", ":"), ensure_ascii=False)
         total += f.tell()
-json.dump({"nextId": next_id}, open(f"{OUT}/index.json", "w"))
+json.dump({**index, "nextId": next_id}, open(f"{OUT}/index.json", "w"))  # index.ts keeps the names
 print(len(tiles), "tiles,", round(total / 1e6, 1), "MB,", len(new_plots), "plots,", kept, "ids kept, next id", next_id)
 print(collections.Counter(p["k"] for _, p in new_plots))

@@ -56,6 +56,7 @@ export interface Edge {
   len: number;
   cls: number;
   wrongWay?: boolean; // against a one-way road
+  busOnly?: boolean;
 }
 
 export interface Graph {
@@ -70,6 +71,7 @@ export interface Graph {
 export interface RoadIn {
   cls: number;
   oneWay?: boolean; // traffic follows the order of the line
+  busOnly?: boolean;
   line: LL[];
 }
 
@@ -83,7 +85,7 @@ export interface Network {
 
 /** network.json: whole millionths of a degree, as a first point and then steps. */
 export interface RawNetwork {
-  roads: number[][]; // class * 2 + one-way, then the line
+  roads: number[][]; // class * 2 + one-way, plus 6 for buses only, then the line
   signals: LL[];
   exits: LL[];
   drives: Record<string, RawDrive[]>;
@@ -100,7 +102,12 @@ export const networkFrom = (raw: RawNetwork): Network => ({
       y += steps[i + 1] ?? 0;
       line.push([x / 1e6, y / 1e6]);
     }
-    return { cls: kind >> 1, line, ...(kind % 2 ? { oneWay: true } : {}) };
+    return {
+      cls: (kind % 6) >> 1,
+      line,
+      ...(kind % 2 ? { oneWay: true } : {}),
+      ...(kind >= 6 ? { busOnly: true } : {}),
+    };
   }),
 });
 
@@ -157,10 +164,12 @@ export function buildGraph(net: Network): Graph {
       if (a === b) continue;
       const pa = pos[a] as LL;
       const pb = pos[b] as LL;
-      const len = Math.hypot(pb[0] - pa[0], pb[1] - pa[1]);
+      // Not Math.hypot, which differs a hair from one browser to the next and could tip a bus route.
+      const len = Math.sqrt((pb[0] - pa[0]) ** 2 + (pb[1] - pa[1]) ** 2);
       if (len < 0.01) continue;
-      const out: Edge = { to: b, len, cls: r.cls };
-      const back: Edge = { to: a, len, cls: r.cls, ...(r.oneWay ? { wrongWay: true } : {}) };
+      const common = { len, cls: r.cls, ...(r.busOnly ? { busOnly: true } : {}) };
+      const out: Edge = { to: b, ...common };
+      const back: Edge = { to: a, ...common, ...(r.oneWay ? { wrongWay: true } : {}) };
       (adj[a] as Edge[]).push(out);
       (adj[b] as Edge[]).push(back);
       file(a, out);
@@ -274,10 +283,11 @@ function nextEdge(
     run.planned++;
     return e;
   }
-  let options = all.filter((e) => e.to !== from);
+  const open = all.filter((e) => !e.busOnly);
+  let options = open.filter((e) => e.to !== from);
   const allowed = options.filter((e) => !e.wrongWay);
   if (allowed.length) options = allowed;
-  if (options.length === 0) options = all; // dead end: turn round
+  if (options.length === 0) options = open.length ? open : all; // dead end: turn round
   if (options.length === 0) return null;
   const a = g.pos[from] as LL;
   const b = g.pos[at] as LL;
@@ -336,14 +346,15 @@ function sendCar(sim: Traffic, from: number, e: Edge, s: number): void {
 /** Scatters cars over some nodes. Most start on the bigger roads, where real traffic is. */
 function addCars(sim: Traffic, nodes: number[], count: number): void {
   const { graph: g, rand } = sim;
-  const any = nodes.filter((i) => g.adj[i]?.length);
-  const main = any.filter((i) => g.adj[i]?.some((e) => e.cls <= 1));
+  const any = nodes.filter((i) => g.adj[i]?.some((e) => !e.busOnly));
+  const main = any.filter((i) => g.adj[i]?.some((e) => e.cls <= 1 && !e.busOnly));
   for (let i = 0; i < count; i++) {
     const pool = i % 4 === 0 || !main.length ? any : main;
     const from = pool[Math.floor(rand() * pool.length)];
     if (from === undefined) return;
-    const edges = (g.adj[from] ?? []).filter((e) => !e.wrongWay);
-    const e = edges[Math.floor(rand() * edges.length)] ?? g.adj[from]?.[0];
+    const mine = (g.adj[from] ?? []).filter((e) => !e.busOnly);
+    const edges = mine.filter((e) => !e.wrongWay);
+    const e = edges[Math.floor(rand() * edges.length)] ?? mine[0];
     if (e) sendCar(sim, from, e, rand() * e.len * 0.5);
   }
 }
@@ -367,11 +378,12 @@ export function setCarArea(sim: Traffic, tiles: ReadonlySet<TileId>, max: number
   let wantedFresh = 0;
   g.adj.forEach((edges, i) => {
     if (!inside(i)) {
-      for (const e of edges) if (!e.wrongWay && e.cls < 2 && inside(e.to)) ways.push([i, e]);
+      for (const e of edges)
+        if (!e.wrongWay && !e.busOnly && e.cls < 2 && inside(e.to)) ways.push([i, e]);
       return;
     }
     let here = 0;
-    for (const e of edges) here += (e.len / 2000) * (CARS_PER_KM[e.cls] ?? 0);
+    for (const e of edges) if (!e.busOnly) here += (e.len / 2000) * (CARS_PER_KM[e.cls] ?? 0);
     wanted += here;
     if (before.has(tileOf(i) as TileId)) return;
     fresh.push(i);

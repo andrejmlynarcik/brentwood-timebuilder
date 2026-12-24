@@ -49,9 +49,13 @@ MOTOR = {"vehicle", "motor_vehicle", "car"}
 
 
 def access(seg):
-    """For each stretch: which ways cars may drive, as (from, to, forward, backward)."""
+    """For each stretch: which ways may be driven, as (from, to, forward, backward, by buses only)."""
     marks = {0.0, 1.0}
     rules = []
+    buses = any(
+        r["access_type"] in ("allowed", "designated") and "bus" in ((r["when"] or {}).get("mode") or [])
+        for r in seg["access_restrictions"] or []
+    )
     for r in seg["access_restrictions"] or []:
         when = r["when"] or {}
         mode = set(when.get("mode") or [])
@@ -67,7 +71,8 @@ def access(seg):
     for a, b in zip(marks, marks[1:]):
         on = [h for x, y, h in rules if x <= a and b <= y]
         shut = None in on
-        yield a, b, not shut and "forward" not in on, not shut and "backward" not in on
+        open_ = buses or not shut
+        yield a, b, open_ and "forward" not in on, open_ and "backward" not in on, shut
 
 
 signals = [Point((p[0] - W) * KX, (p[1] - S) * KY) for p in street["signals"]]
@@ -78,7 +83,7 @@ for i in layer("infrastructure"):
             signals.append(g)
 signal_tree = STRtree(signals)
 
-ways = []  # class, one-way, points in metres; ends are junctions
+ways = []  # class (3 more for buses only), one-way, points in metres; ends are junctions
 for s in segments:
     if s["subtype"] != "road" or s["class"] not in CLASS or s["subclass"] in SKIP_SUB:
         continue
@@ -101,7 +106,7 @@ for s in segments:
     ats = sorted(knots)
     for a, b in zip(ats, ats[1:]):
         mid = (a + b) / 2
-        fwd, back = next((f, r) for x, y, f, r in rules if x <= mid <= y)
+        fwd, back, buses = next((f, r, o) for x, y, f, r, o in rules if x <= mid <= y)
         if not fwd and not back:
             continue
         piece = substring(line, a, b, normalized=True)
@@ -111,7 +116,7 @@ for s in segments:
         pts = [knots[a], *pts[1:-1], knots[b]]
         if not fwd:
             pts.reverse()
-        ways.append([CLASS[s["class"]], fwd != back, pts])
+        ways.append([CLASS[s["class"]] + 3 * buses, fwd != back, pts])
 
 # Cut at the edge of the map.
 inside = []
@@ -141,7 +146,7 @@ while True:
     ends = collections.Counter(p for _, _, pts in ways for p in (pts[0], pts[-1]))
     keep = [
         w for w in ways
-        if w[0] < 2 or w[2][0] in lit or w[2][-1] in lit or all(ends[p] > 1 or edge_of_map(p) for p in (w[2][0], w[2][-1]))
+        if w[0] != 2 or w[2][0] in lit or w[2][-1] in lit or all(ends[p] > 1 or edge_of_map(p) for p in (w[2][0], w[2][-1]))
     ]
     if len(keep) == len(ways):
         break
@@ -287,13 +292,21 @@ def clipped(pts):
 
 
 tile = lambda name: json.load(open(f"public/data/tiles/{name}.json"))["street"]["platforms"]
+gidea = tile("0_0") + tile("0_1")
 platform = lambda all_, ref: next(p["g"] for p in all_ if p["ref"] == ref)
 stations = [
+    {"name": "Romford", "down": platform(tile("-3_-1"), "5"), "up": platform(tile("-3_-1"), "4")},
+    {"name": "Gidea Park", "down": platform(gidea, "4"), "up": platform(gidea, "3")},
     {"name": "Harold Wood", "down": platform(tile("4_3"), "4"), "up": platform(tile("4_3"), "3")},
     {"name": "Brentwood", "down": platform(street["platforms"], "4"), "up": platform(street["platforms"], "3")},
     {"name": "Shenfield", "down": platform(tile("17_11"), "5"), "up": platform(tile("17_11"), "5")},
 ]
 railway = {"down": clipped(down), "up": clipped(up)[::-1], "stations": stations}
+
+for s in stations:
+    for way in ("down", "up"):
+        to = [LineString([m for m in (((x - W) * KX, (y - S) * KY) for x, y in g)]) for g in (railway[way], s[way])]
+        print(s["name"], way, "platform", round(to[0].distance(to[1]), 1), "m from the track")
 
 with open("public/data/network.json", "w") as f:
     json.dump(
@@ -303,13 +316,14 @@ with open("public/data/network.json", "w") as f:
     print(len(roads), "roads,", sum(len(r) // 2 for r in roads), "points,", len(signals), "signals,", f.tell() // 1000, "kB")
 
 # --- Bus lines ------------------------------------------------------------------------------
+well_inside = area.buffer(-300)  # nearer the edge, the roads a bus turns round on may be cut off
 stops = {"1500IM1249": ("Eagle Way", 0.2999, 51.600666)}  # only on bustimes.org
 for i in layer("infrastructure"):
     tags = dict(i["source_tags"] or [])
-    if i["class"] != "bus_stop" or "naptan:AtcoCode" not in tags:
+    if i["class"] not in ("bus_stop", "platform") or "naptan:AtcoCode" not in tags:
         continue
     g = geom(i).centroid
-    if area.contains(g):
+    if well_inside.contains(g):
         name = tags.get("naptan:CommonName") or (i["names"] or {}).get("primary") or "Bus stop"
         if name.startswith("The Drill"):
             name = "The Drill Roundabout"

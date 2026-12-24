@@ -12,9 +12,9 @@ import pyarrow.fs as fs
 import pyarrow.parquet as pq
 
 RELEASE = "2026-12-16.0"  # list them at https://overturemaps-us-west-2.s3.amazonaws.com/?prefix=release/&delimiter=/
-BBOX = (0.2016, 51.5775, 0.4536, 51.6630)
+BBOX = (0.1368, 51.5190, 0.4680, 51.7215)
 LAYERS = [
-    "transportation/segment", "buildings/building", "places/place", "base/water", "base/land_use",
+    "transportation/segment", "transportation/connector", "buildings/building", "places/place", "base/water", "base/land_use",
     "base/land", "base/infrastructure", "divisions/division",
 ]
 
