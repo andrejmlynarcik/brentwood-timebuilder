@@ -33,6 +33,9 @@ const count = (n: number, one: string, many = `${one}s`) =>
 export default function Portfolio({ game, nameOf, onShop, onTile, say, onClose }: Props) {
   const [tab, setTab] = useState<(typeof TABS)[number]>("Summary");
   const { books, holdings, worth } = game;
+  const lines = BUS_ROUTES.map((r) => ({ r, stops: openStops(r, holdings.tiles) }));
+  const inReach = lines.filter(({ r, stops }) => stops > 0 || holdings.buses[r.no]);
+  const further = lines.length - inReach.length;
   return (
     <div className="absolute inset-0 z-30 overflow-y-auto bg-background p-4">
       <div className="mx-auto max-w-xl pb-10">
@@ -166,8 +169,7 @@ export default function Portfolio({ game, nameOf, onShop, onTile, say, onClose }
                 }
                 onAction={() => game.buyTrain() && say("Your train is on its way to the station")}
               />
-              {[...BUS_ROUTES]
-                .map((r) => ({ r, stops: openStops(r, holdings.tiles) }))
+              {inReach
                 .sort((a, b) => busProfit(b.r, b.stops) - busProfit(a.r, a.stops))
                 .map(({ r, stops }) => {
                   const blocked = busBlocked(r, holdings, worth);
@@ -175,11 +177,11 @@ export default function Portfolio({ game, nameOf, onShop, onTile, say, onClose }
                     <Row
                       key={r.no}
                       icon={<Bus className="size-5" />}
-                      title={`Route ${r.no} · ${holdings.buses[r.no] ?? 0} of ${r.buses}`}
-                      detail={
+                      title={`${r.no} ${r.ends}`}
+                      detail={`${holdings.buses[r.no] ?? 0} of ${r.buses} · ${
                         blocked ??
-                        `${stops} stops on your land · each bus earns ${money(busProfit(r, stops))}/day`
-                      }
+                        `${count(stops, "stop")} on your land · each bus earns ${money(busProfit(r, stops))}/day`
+                      }`}
                       action={money(busPrice(r))}
                       disabled={blocked !== null || game.money < busPrice(r)}
                       onAction={() => game.buyBus(r.no) && say(`A new bus is out on route ${r.no}`)}
@@ -187,6 +189,12 @@ export default function Portfolio({ game, nameOf, onShop, onTile, say, onClose }
                   );
                 })}
             </ul>
+            {further > 0 && (
+              <Note>
+                {count(further, "more real bus line")} {further === 1 ? "runs" : "run"} elsewhere on
+                the map. Open more land and {further === 1 ? "it" : "they"} will appear here.
+              </Note>
+            )}
           </>
         )}
 

@@ -3,8 +3,17 @@
 import type { CustomLayerInterface, Map as MlMap, MercatorCoordinate as MC } from "maplibre-gl";
 import type { InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, WebGLRenderer } from "three";
 import { hourOf } from "@/game/daylight";
-import type { LL, StreetData } from "@/game/traffic";
-import { carPoses, createRailway, parkTrains, stepRailway, type CarPose } from "@/game/trains";
+import type { LL } from "@/game/traffic";
+import {
+  carPoses,
+  createRailway,
+  parkTrains,
+  setTrainLand,
+  setTrains,
+  stepRailway,
+  type CarPose,
+  type RailwayData,
+} from "@/game/trains";
 
 type MercatorCtor = { fromLngLat: (ll: [number, number], alt?: number) => MC };
 
@@ -18,13 +27,15 @@ export interface TrainLife {
   setDarkness: (d: number) => void;
   /** How many trains the player runs. */
   setFleet: (n: number) => void;
+  /** Lets the trains run on land that has just been opened. */
+  refresh: () => void;
 }
 
 /** Resolves to null when the map was closed while the model was loading. */
 export async function addTrains(
   map: MlMap,
   Mercator: MercatorCtor,
-  street: StreetData,
+  data: RailwayData,
   before: string,
   getClock: () => number,
   cancelled: () => boolean,
@@ -32,8 +43,8 @@ export async function addTrains(
   isOpen: (c: LL) => boolean,
 ): Promise<TrainLife | null> {
   const hour = () => hourOf(getClock());
-  const rail = createRailway(street, hour(), undefined, 0);
-  if (!rail.lines.length) return null;
+  const rail = createRailway(data);
+  setTrainLand(rail, isOpen);
   const THREE = await import("three");
   const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
   const { MeshoptDecoder } = await import("three/examples/jsm/libs/meshopt_decoder.module.js");
@@ -47,7 +58,7 @@ export async function addTrains(
   sun.position.set(-0.6, 1, 0.8);
   scene.add(skyLight, sun);
 
-  const origin = street.station?.c ?? rail.lines[0]?.origin ?? [0, 0];
+  const origin = data.stations[1]?.down[0] ?? data.down[0] ?? [0, 0];
   const o = Mercator.fromLngLat(origin, 0);
   const s = o.meterInMercatorCoordinateUnits();
   // glTF is Y-up with -Z north; mercator is Z-up with +Y south.
@@ -175,11 +186,14 @@ export async function addTrains(
   return {
     stop: () => cancelAnimationFrame(raf),
     setFleet(n) {
-      rail.fleet = n;
-      rail.trains.length = Math.min(rail.trains.length, n);
+      setTrains(rail, n, hour());
       if (still) parkTrains(rail);
       place();
       map.triggerRepaint();
+    },
+    refresh() {
+      setTrainLand(rail, isOpen);
+      if (still) parkTrains(rail);
     },
     setDarkness(d) {
       skyLight.intensity = 2.2 * (1 - 0.72 * d);

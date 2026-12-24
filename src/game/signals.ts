@@ -1,7 +1,7 @@
 // Traffic lights: which directions each real signal controls, and when it changes.
 // Pure TypeScript: no React, no map imports. Vehicles obey them in traffic.ts and
 // streetLayer.ts draws them.
-import type { Graph, LL } from "./traffic";
+import { roadsNear, type Graph, type LL } from "./traffic";
 
 /** The four things a UK signal shows, in order: red, red with amber, green, amber. */
 export type Aspect = "red" | "ready" | "green" | "amber";
@@ -86,7 +86,7 @@ export function headAspect(signals: Signals, head: number, t: number): Aspect {
   return h && site ? aspectAt(site, h.stage, t) : "green";
 }
 
-type Net = Pick<Graph, "pos" | "adj">;
+type Net = Pick<Graph, "pos" | "adj" | "near">;
 
 /** Whether b can be reached from a within max metres without passing a side road. */
 function sameStretch(g: Net, a: number, b: number, max: number): boolean {
@@ -141,21 +141,16 @@ function stopLine(g: Net, node: number, via: number, back: number) {
 }
 
 function clearOfRoads(g: Net, p: LL): boolean {
-  return g.adj.every((edges, i) =>
-    edges.every((e) => {
-      if (e.to < i) return true; // each stretch is listed from both ends
-      const a = g.pos[i] as LL;
-      const b = g.pos[e.to] as LL;
-      const dx = b[0] - a[0];
-      const dy = b[1] - a[1];
-      const f = Math.min(
-        1,
-        Math.max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (e.len * e.len)),
-      );
-      const d = Math.hypot(a[0] + dx * f - p[0], a[1] + dy * f - p[1]);
-      return d > (ROAD_HALF_M[e.cls] ?? 1.5) + 0.2;
-    }),
-  );
+  for (const [i, e] of roadsNear(g, p, 5)) {
+    const a = g.pos[i] as LL;
+    const b = g.pos[e.to] as LL;
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const f = Math.min(1, Math.max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (e.len * e.len)));
+    const d = Math.hypot(a[0] + dx * f - p[0], a[1] + dy * f - p[1]);
+    if (d <= (ROAD_HALF_M[e.cls] ?? 1.5) + 0.2) return false;
+  }
+  return true;
 }
 
 /**

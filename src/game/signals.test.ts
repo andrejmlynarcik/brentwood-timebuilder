@@ -1,16 +1,16 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { withOneWay } from "./buses";
 import { aspectAt, cycleOf, headAspect, type SignalSite } from "./signals";
 import {
-  EMPTY_STREET,
   KX,
   KY,
   VEHICLE_LEN_M,
   createTraffic,
+  networkFrom,
+  setCarArea,
   stepTraffic,
   type LL,
-  type RoadIn,
+  type Vehicle,
 } from "./traffic";
 
 const site = (kind: SignalSite["kind"], stages: number): SignalSite => ({
@@ -44,13 +44,15 @@ describe("signal timing", () => {
 });
 
 describe("Brentwood's lights", () => {
-  const load = (f: string) => JSON.parse(readFileSync(`public/data/${f}.json`, "utf8"));
-  const roads: RoadIn[] = load("brentwood").roads.map(([cls, line]: [number, LL[]]) => ({
-    cls,
-    line,
-  }));
-  const signals: LL[] = load("brentwood-street").signals;
-  const sim = createTraffic(withOneWay(roads), { ...EMPTY_STREET, signals }, { cars: 160, buses: true });
+  const net = networkFrom(JSON.parse(readFileSync("public/data/network.json", "utf8")));
+  // Only the old town's lights: the ones that have been checked against the streets.
+  const signals: LL[] = JSON.parse(
+    readFileSync("public/data/brentwood-street.json", "utf8"),
+  ).signals;
+  const sim = createTraffic({ ...net, signals }, { cars: 0, buses: true });
+  const town = new Set<string>();
+  for (let col = 9; col < 18; col++) for (let row = 6; row < 13; row++) town.add(`${col}_${row}`);
+  setCarArea(sim, town, 160);
   const lights = sim.graph.signals;
   const siteNear = (lon: number, lat: number) => {
     const m = [(lon - sim.graph.origin[0]) * KX, (lat - sim.graph.origin[1]) * KY] as const;
@@ -78,7 +80,8 @@ describe("Brentwood's lights", () => {
   });
 
   it("are obeyed, and traffic keeps moving", () => {
-    const moved = new Map(sim.vehicles.map((v) => [v, 0]));
+    const standing = new Map<Vehicle, number>();
+    let longest = 0; // seconds
     let ranRed = 0;
     let idle = 0;
     for (let i = 0; i < 6000; i++) {
@@ -88,8 +91,12 @@ describe("Brentwood's lights", () => {
         return { v, h, line, nose: v.s + VEHICLE_LEN_M[v.kind] / 2, from: v.from, s: v.s };
       });
       stepTraffic(sim, 0.1);
+      for (const v of sim.vehicles) {
+        const stood = v.speed < 0.1 ? (standing.get(v) ?? 0) + 0.1 : 0;
+        standing.set(v, stood);
+        longest = Math.max(longest, stood);
+      }
       for (const b of before) {
-        moved.set(b.v, (moved.get(b.v) ?? 0) + b.v.speed * 0.1);
         if (b.h === undefined || b.v.from !== b.from || headAspect(lights, b.h, sim.t) !== "red")
           continue;
         if (b.nose < b.line && b.v.s + VEHICLE_LEN_M[b.v.kind] / 2 >= b.line) ranRed++;
@@ -97,7 +104,7 @@ describe("Brentwood's lights", () => {
       if (i > 3000) idle += sim.vehicles.filter((v) => v.speed < 0.1).length / sim.vehicles.length;
     }
     expect(ranRed).toBe(0);
-    expect(Math.min(...[...moved].flatMap(([v, m]) => (v.kind === "car" ? [m] : [])))).toBeGreaterThan(300); // nobody stuck in ten minutes
+    expect(longest).toBeLessThan(180); // nobody stuck in ten minutes
     expect(idle / 3000).toBeLessThan(0.5);
   }, 60000);
 });

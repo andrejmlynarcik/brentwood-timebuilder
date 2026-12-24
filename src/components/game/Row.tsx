@@ -13,7 +13,7 @@ export default function Row(props: {
     <li className="flex items-center gap-3 rounded-lg border-2 border-foreground bg-card p-3">
       <span className="shrink-0 text-primary">{props.icon}</span>
       <div className="min-w-0 flex-1">
-        <p className="truncate font-semibold">{props.title}</p>
+        <p className="font-semibold leading-tight">{props.title}</p>
         <p className="text-xs text-muted-foreground tabular-nums">{props.detail}</p>
       </div>
       <button

@@ -1,5 +1,6 @@
 // What a tile next door holds, and the button that buys it.
 import { MapPin } from "lucide-react";
+import { linesAt } from "@/game/buses";
 import type { TileOffer } from "@/game/economy";
 import { Line, Sheet, money } from "./parts";
 
@@ -13,6 +14,7 @@ interface Props {
 export default function TileSheet({ offer, cash, onBuy, onClose }: Props) {
   const { info, price } = offer;
   const short = price - cash;
+  const lines = linesAt(info.id);
   const other = info.plots - info.homes - info.shops - info.landmarks;
   return (
     <Sheet onClose={onClose}>
@@ -31,6 +33,7 @@ export default function TileSheet({ offer, cash, onBuy, onClose }: Props) {
           <Line label="Other plots" value={other} />
           {info.landmarks > 0 && <Line label="Landmarks" value={info.landmarks} />}
           {info.stops > 0 && <Line label="Bus stops" value={info.stops} />}
+          {lines.length > 0 && <Line label="Bus lines" value={lines.join(", ")} />}
           {info.station && <Line label="Station" value={info.station} />}
           <Line label="Rent once it is all built" value={`${money(info.rentPerDay)}/day`} />
         </dl>

@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import {
-  EMPTY_STREET,
   STOP_GAP_M,
   VEHICLE_LEN_M,
   activeVehicles,
@@ -9,7 +8,6 @@ import {
   newVehicle,
   stepTraffic,
   type LL,
-  type StreetData,
   type Vehicle,
   type Traffic,
 } from "./traffic";
@@ -40,8 +38,9 @@ describe("traffic lights", () => {
     [0.3012, 51.62],
     [0.303, 51.62],
   ];
-  const street: StreetData = { ...EMPTY_STREET, signals: [road[1] as LL, road[2] as LL] };
-  const start = () => createTraffic([{ cls: 0, line: road }], street, { cars: 0, buses: false });
+  const signals = [road[1] as LL, road[2] as LL];
+  const start = () =>
+    createTraffic({ roads: [{ cls: 0, line: road }], signals }, { cars: 0, buses: false });
 
   it.each(["car", "bus"] as const)(
     "hold a %s behind the line on red and let it go on green",
@@ -105,7 +104,7 @@ describe("one-way roads", () => {
       { cls: 0, line: [e, d, b] as LL[], oneWay: true },
       { cls: 0, line: [e, f] as LL[] },
     ];
-    const sim = createTraffic(net, EMPTY_STREET, { cars: 6, buses: false });
+    const sim = createTraffic({ roads: net }, { cars: 6, buses: false });
     for (let i = 0; i < 3000; i++) {
       stepTraffic(sim, 0.1);
       for (const v of sim.vehicles)
@@ -116,7 +115,7 @@ describe("one-way roads", () => {
 
 describe("traffic density", () => {
   it("puts only a share of the cars on the road", () => {
-    const sim = createTraffic(roads, EMPTY_STREET, { cars: 20, buses: false });
+    const sim = createTraffic({ roads }, { cars: 20, buses: false });
     expect(activeVehicles(sim, 1)).toHaveLength(20);
     expect(activeVehicles(sim, 0.1)).toHaveLength(2);
   });

@@ -61,7 +61,7 @@ import {
 } from "@/game/rules";
 import { MODEL_CREDITS } from "@/game/credits";
 import { COUNCIL } from "@/game/council";
-import { TUNING, tradeOf } from "@/game/economy";
+import { TUNING, linesOn, tradeOf } from "@/game/economy";
 import { clubOf } from "@/game/football";
 import { tileCentre, tileIdAt, type TileId } from "@/game/grid";
 import { useGame } from "@/game/useGame";
@@ -192,7 +192,14 @@ function Play({ data, openLand }: PlayProps) {
     if (!offer || !game.buyTile(offer.info.id)) return;
     setTileId(null);
     mapRef.current?.focus(tileCentre(offer.info.id), 16);
-    say(`${offer.info.name} is yours: tap its plots to build`);
+    const lines = linesOn(new Set([...game.tiles, offer.info.id]))
+      .map((r) => r.no)
+      .filter((no) => !linesOn(game.tiles).some((r) => r.no === no));
+    say(
+      lines.length
+        ? `${offer.info.name} is yours, and ${lines.length === 1 ? "a new bus line reaches" : "new bus lines reach"} you: ${lines.join(", ")}`
+        : `${offer.info.name} is yours: tap its plots to build`,
+    );
   };
   // A new list only when a price or what is affordable changes, not on every tick of the till.
   const saleKey = game.offers.map((o) => (game.money >= o.price ? "1" : "0")).join("");
@@ -783,8 +790,9 @@ function Play({ data, openLand }: PlayProps) {
               </Rule>
               <Rule title="6. Buses and trains">
                 When your portfolio is worth {money(TUNING.bus.unlockWorth)} you can buy buses for
-                the real routes. They earn more the more of their stops are on your land. Trains
-                unlock at {money(TUNING.train.unlockWorth)}, once you have built the station.
+                the real bus lines that call on your land, and opening more of the map brings more
+                of them. They earn more the more of their stops are on your land. Trains unlock at{" "}
+                {money(TUNING.train.unlockWorth)}, once you have built the station.
               </Rule>
               <Rule title="7. Look after your people">
                 At {COUNCIL.opensAt} people your town gets a council. Collect council tax and hire
