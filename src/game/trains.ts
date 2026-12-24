@@ -46,6 +46,7 @@ export interface Train {
 export interface Railway {
   lines: Line[];
   trains: Train[];
+  fleet: number; // most trains out at once
   rand: () => number;
 }
 
@@ -125,7 +126,12 @@ function easeApart(tracks: { pts: LL[]; platform: LL[]; halt: LL }[]): void {
 /** Where the nose stands when the middle of the train is level with the middle of the platform. */
 const noseAtStop = (l: Line) => l.stopAt + (l.dir * TRAIN_LEN) / 2;
 
-export function createRailway(street: StreetData, hour: number, seed = 1840): Railway {
+export function createRailway(
+  street: StreetData,
+  hour: number,
+  seed = 1840,
+  fleet = Infinity,
+): Railway {
   const origin: LL = street.tracks[0]?.[0] ?? [0, 0];
   const toM = (p: LL): LL => [(p[0] - origin[0]) * KX, (p[1] - origin[1]) * KY];
   const all = street.tracks.filter((t) => t.length > 1).map((t) => t.map(toM));
@@ -162,10 +168,10 @@ export function createRailway(street: StreetData, hour: number, seed = 1840): Ra
       next: 0,
     };
   });
-  const rail: Railway = { lines, trains: [], rand: mulberry(seed) };
+  const rail: Railway = { lines, trains: [], fleet, rand: mulberry(seed) };
   // Start with the Shenfield train about to pull in and the London one further off.
   if (inService(hour))
-    lines.forEach((l, line) => {
+    lines.slice(0, fleet).forEach((l, line) => {
       const away = l.dir === 1 ? 600 : 1500;
       const s = Math.min(l.total, Math.max(0, noseAtStop(l) - l.dir * away));
       rail.trains.push({ line, s, v: TOP_SPEED, wait: 0, called: false });
@@ -176,7 +182,7 @@ export function createRailway(street: StreetData, hour: number, seed = 1840): Ra
 
 /** Puts one train at each platform, for people who ask for reduced motion. */
 export function parkTrains(rail: Railway): void {
-  rail.trains = rail.lines.map((l, line) => ({
+  rail.trains = rail.lines.slice(0, rail.fleet).map((l, line) => ({
     line,
     s: noseAtStop(l),
     v: 0,
@@ -211,11 +217,14 @@ export function stepRailway(rail: Railway, dt: number, hour: number): void {
     const l = rail.lines[tr.line] as Line;
     return l.dir === 1 ? tr.s - TRAIN_LEN < l.total : tr.s + TRAIN_LEN > 0;
   });
-  rail.lines.forEach((l, line) => {
-    l.next -= dt;
+  for (const l of rail.lines) l.next -= dt;
+  // The line that has waited longest goes first, so a small fleet serves both ways.
+  const order = [...rail.lines].sort((a, b) => a.next - b.next);
+  order.forEach((l) => {
+    const line = rail.lines.indexOf(l);
     // A new train waits until the one before it has left the platform.
     const blocked = rail.trains.some((tr) => tr.line === line && (!tr.called || tr.wait > 0));
-    if (l.next > 0 || blocked || !inService(hour)) return;
+    if (l.next > 0 || blocked || !inService(hour) || rail.trains.length >= rail.fleet) return;
     rail.trains.push({ line, s: l.dir === 1 ? 0 : l.total, v: TOP_SPEED, wait: 0, called: false });
     l.next = HEADWAY_S * (0.85 + rail.rand() * 0.3);
   });

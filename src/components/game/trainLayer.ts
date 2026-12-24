@@ -3,7 +3,7 @@
 import type { CustomLayerInterface, Map as MlMap, MercatorCoordinate as MC } from "maplibre-gl";
 import type { InstancedMesh, Matrix4, Mesh, MeshStandardMaterial, WebGLRenderer } from "three";
 import { hourOf } from "@/game/daylight";
-import type { StreetData } from "@/game/traffic";
+import type { LL, StreetData } from "@/game/traffic";
 import { carPoses, createRailway, parkTrains, stepRailway, type CarPose } from "@/game/trains";
 
 type MercatorCtor = { fromLngLat: (ll: [number, number], alt?: number) => MC };
@@ -16,6 +16,8 @@ export interface TrainLife {
   stop: () => void;
   /** 0 by day, 1 at night: carriage windows light up. */
   setDarkness: (d: number) => void;
+  /** How many trains the player runs. */
+  setFleet: (n: number) => void;
 }
 
 /** Resolves to null when the map was closed while the model was loading. */
@@ -26,9 +28,11 @@ export async function addTrains(
   before: string,
   getClock: () => number,
   cancelled: () => boolean,
+  /** Only the parts of a train on open land are drawn. */
+  isOpen: (c: LL) => boolean,
 ): Promise<TrainLife | null> {
   const hour = () => hourOf(getClock());
-  const rail = createRailway(street, hour());
+  const rail = createRailway(street, hour(), undefined, 0);
   if (!rail.lines.length) return null;
   const THREE = await import("three");
   const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js");
@@ -102,7 +106,7 @@ export async function addTrains(
     for (const tr of rail.trains)
       for (const p of carPoses(rail, tr)) {
         const i = counts[p.kind];
-        if (i >= MAX_CARS) continue;
+        if (i >= MAX_CARS || !isOpen(p.c)) continue;
         counts[p.kind]++;
         seen ||= view.contains(p.c);
         const m = Mercator.fromLngLat(p.c, 0);
@@ -145,11 +149,9 @@ export async function addTrains(
   };
 
   let raf = 0;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   // People who ask for reduced motion see trains standing at the platforms.
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    parkTrains(rail);
-    place();
-  } else {
+  if (!still) {
     let last = performance.now();
     let drawn = 0;
     let seen = false;
@@ -172,6 +174,13 @@ export async function addTrains(
 
   return {
     stop: () => cancelAnimationFrame(raf),
+    setFleet(n) {
+      rail.fleet = n;
+      rail.trains.length = Math.min(rail.trains.length, n);
+      if (still) parkTrains(rail);
+      place();
+      map.triggerRepaint();
+    },
     setDarkness(d) {
       skyLight.intensity = 2.2 * (1 - 0.72 * d);
       sun.intensity = 1.6 * (1 - d);

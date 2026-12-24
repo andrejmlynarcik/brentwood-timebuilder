@@ -157,6 +157,7 @@ export interface Traffic {
   graph: Graph;
   vehicles: Vehicle[];
   buses: Bus[]; // every bus in service, including those off the map
+  depot: Bus[]; // every bus the routes could have, in service or not
   t: number;
   rand: () => number;
 }
@@ -243,7 +244,25 @@ export function createTraffic(
     spawn(i % 4 === 0 || !mainNodes.length ? anyNodes : mainNodes);
   const buses = opts.buses ? startBuses(graph, planBuses(graph)) : [];
   for (const b of buses) if (b.vehicle) vehicles.push(b.vehicle);
-  return { graph, vehicles, buses, t: 0, rand };
+  return { graph, vehicles, buses, depot: buses, t: 0, rand };
+}
+
+/** Puts only this many buses of each route into service; the others leave the road. */
+export function setBusFleet(sim: Traffic, fleet: Record<string, number>): void {
+  const out: Record<string, number> = {};
+  const buses = sim.depot.filter(({ plan }) => {
+    const no = plan.route.no;
+    out[no] = (out[no] ?? 0) + 1;
+    return (out[no] ?? 0) <= (fleet[no] ?? 0);
+  });
+  // Ranks run from 0 without gaps, because activeVehicles() takes the lowest share of them.
+  buses.forEach((b, i) => {
+    b.rank = i;
+    if (b.vehicle) b.vehicle.tint = i;
+  });
+  sim.buses = buses;
+  const onRoad = buses.flatMap((b) => (b.vehicle ? [b.vehicle] : []));
+  sim.vehicles = [...sim.vehicles.filter((v) => v.kind === "car"), ...onRoad];
 }
 
 /** Chooses the road ahead, one junction at a time, until enough of it is known. */

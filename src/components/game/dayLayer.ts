@@ -19,6 +19,8 @@ export const DAY = {
   rail: "#4a4640",
   ink: "#3a342a",
   landmarkEmpty: "#f3da86",
+  fog: "#c9bfa6",
+  fogLine: "#8a7a5c",
 };
 type Palette = typeof DAY;
 const NIGHT: Palette = {
@@ -35,6 +37,8 @@ const NIGHT: Palette = {
   rail: "#0c0f16",
   ink: "#dde1ee",
   landmarkEmpty: "#6d6030",
+  fog: "#0f1420",
+  fogLine: "#7683a3",
 };
 
 const isBuilt = ["boolean", ["feature-state", "built"], false];
@@ -130,6 +134,11 @@ export function startDaylight(map: MlMap, o: Options): () => void {
     set("plot-lines", "line-color", ["case", ["==", ["get", "k"], "landmark"], c.ink, c.plotLine]);
     set("road-names", "text-color", c.ink);
     set("road-names", "text-halo-color", c.road);
+    set("fog", "fill-color", c.fog);
+    set("tiles-for-sale", "fill-color", c.fog);
+    set("tiles-for-sale-line", "line-color", c.fogLine);
+    set("tile-prices", "text-color", c.ink);
+    set("tile-prices", "text-halo-color", c.fog);
     set("plot-glow", "circle-opacity", ["case", isLit, 0.5 * d, 0]);
     o.onDarkness(d);
   };

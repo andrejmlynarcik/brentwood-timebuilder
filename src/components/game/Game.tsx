@@ -1,7 +1,11 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import { BookOpen, Building2, CircleHelp, Coins, Hammer, Home, Landmark as LandmarkIcon, ListChecks, MapPin, Minus, Moon, Plus, Store, Sun, Sunrise, Sunset, TreePine, TrendingUp, Users, Warehouse, X } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { BookOpen, BriefcaseBusiness, Building2, CircleHelp, Coins, Hammer, Home, Landmark as LandmarkIcon, ListChecks, MapPin, Minus, Moon, Plus, Store, Sun, Sunrise, Sunset, TreePine, TrendingUp, Users, Warehouse, X } from "lucide-react";
 import { DEFAULT_DAY_MIN, MAX_DAY_MIN, MIN_DAY_MIN, SUNRISE_H, SUNSET_H, clockLabel, dayNumber, dayPart, hourOf, type DayPart } from "@/game/daylight";
 import CityMap, { type CityMapHandle } from "./CityMap";
+import Portfolio from "./Portfolio";
+import ShopSheet from "./ShopSheet";
+import TileSheet from "./TileSheet";
+import { Sheet, money } from "./parts";
 import { loadCity, type CityData } from "@/game/data";
 import { LANDMARKS, TOWN_FACTS, landmarkById } from "@/game/landmarks";
 import {
@@ -19,10 +23,11 @@ import {
   type Plot,
 } from "@/game/rules";
 import { MODEL_CREDITS } from "@/game/credits";
+import { TUNING } from "@/game/economy";
+import { tileCentre, tileIdAt, type TileId } from "@/game/grid";
 import { useGame } from "@/game/useGame";
 import { PHOTOS, plotBrandDomain, plotPhoto, type Photo } from "@/game/media";
 
-const money = (n: number) => `£${Math.floor(n).toLocaleString("en-GB")}`;
 const LIST_LIMIT = 40;
 const DAY_PRESETS = [1, 3, 5, 10];
 const PART_ICON: Record<DayPart, typeof Sun> = { Day: Sun, Night: Moon, Sunrise, Sunset };
@@ -71,6 +76,10 @@ function Play({ data }: { data: CityData }) {
   const PartIcon = PART_ICON[part];
   const [listKind, setListKind] = useState<Kind | "all">("all");
   const [interior, setInterior] = useState<number | null>(null);
+  const insidePlot = interior === null ? undefined : data.plotById.get(interior);
+  const [portfolioOpen, setPortfolioOpen] = useState(false);
+  const [tileId, setTileId] = useState<TileId | null>(null);
+  const [shopId, setShopId] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -94,20 +103,63 @@ function Play({ data }: { data: CityData }) {
     if (f) setStory({ title: f.title, era: f.era, fact: f.fact, fresh: true });
   };
 
+  /** Only one sheet shows at a time. */
+  const closeSheets = () => {
+    setSelected(null);
+    setStory(null);
+    setDayOpen(false);
+    setTileId(null);
+    setShopId(null);
+  };
+
+  const onTileTap = (id: TileId) => {
+    if (!game.offers.some((o) => o.info.id === id))
+      return say("You can only buy land next to your own");
+    closeSheets();
+    setTileId(id);
+  };
+  const offer = game.offers.find((o) => o.info.id === tileId);
+  const buyLand = () => {
+    if (!offer || !game.buyTile(offer.info.id)) return;
+    setTileId(null);
+    mapRef.current?.focus(tileCentre(offer.info.id), 16);
+    say(`${offer.info.name} is yours: tap its plots to build`);
+  };
+  // A new list only when a price or what is affordable changes, not on every tick of the till.
+  const saleKey = game.offers.map((o) => (game.money >= o.price ? "1" : "0")).join("");
+  const forSale = useMemo(
+    () =>
+      game.offers.map(({ info, price }, i) => ({
+        id: info.id,
+        label: `${info.name}\n${money(price)}`,
+        affordable: saleKey[i] === "1",
+      })),
+    [game.offers, saleKey],
+  );
+  const isOpen = (p: Plot) => {
+    const t = tileIdAt(p.c);
+    return t !== null && game.tiles.has(t);
+  };
+
+  const shopPlot = shopId === null ? undefined : data.plotById.get(shopId);
+
   const onTap = (id: number) => {
-    const p = data.plots[id];
+    const p = data.plotById.get(id);
     if (!p) return;
     if (p.k === "landmark") {
       const lm = landmarkById(p.lm);
       if (game.built.has(id) && lm) setStory({ title: lm.name, era: lm.era, fact: lm.fact, fresh: false, ...photoOf(lm.id) });
       else {
-        setStory(null);
+        closeSheets();
         setSelected(id);
       }
       return;
     }
     if (game.built.has(id)) {
-      say(p.n ?? KIND_LABEL[p.k]);
+      if (p.k === "shop") {
+        closeSheets();
+        setShopId(id);
+      } else say(`${p.n ?? KIND_LABEL[p.k]} · ${money(plotIncomePerDay(p))} a day`);
       return;
     }
     const r = game.build(id);
@@ -124,7 +176,7 @@ function Play({ data }: { data: CityData }) {
     }
   };
 
-  const selectedPlot = selected !== null ? data.plots[selected] : undefined;
+  const selectedPlot = selected !== null ? data.plotById.get(selected) : undefined;
   const selectedLm = landmarkById(selectedPlot?.lm);
 
   const buildLandmark = () => {
@@ -135,7 +187,7 @@ function Play({ data }: { data: CityData }) {
     setStory({ title: selectedLm.name, era: selectedLm.era, fact: selectedLm.fact, fresh: true, ...photoOf(selectedLm.id) });
   };
 
-  const canBuild = listOpen ? affordablePlots(data.plots, game.built, game.money) : [];
+  const canBuild = listOpen ? affordablePlots(game.openPlots, game.built, game.money) : [];
   const listed = listKind === "all" ? canBuild : canBuild.filter((p) => p.k === listKind);
   const showOnMap = (p: Plot) => {
     setListOpen(false);
@@ -155,16 +207,21 @@ function Play({ data }: { data: CityData }) {
         ref={mapRef}
         data={data}
         built={game.built}
+        tiles={game.tiles}
+        forSale={forSale}
+        buses={game.holdings.buses}
+        trains={game.holdings.trains}
         onTap={onTap}
+        onTileTap={onTileTap}
         getClock={game.getClock}
         onInteriorChange={setInterior}
       />
 
-      {interior !== null && data.plots[interior] && (
+      {insidePlot && (
         <div className="pointer-events-none absolute inset-x-0 bottom-24 z-20 p-3">
           <div className="panel pointer-events-auto mx-auto flex max-w-xl items-center justify-between gap-3 rounded-xl border-2 border-foreground bg-card px-3 py-2">
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">Inside {plotName(data.plots[interior])}</p>
+              <p className="truncate text-sm font-semibold">Inside {plotName(insidePlot)}</p>
               <p className="text-xs text-muted-foreground">
                 Click the exit doors or press Esc to step back outside.
               </p>
@@ -184,7 +241,7 @@ function Play({ data }: { data: CityData }) {
           <div className="flex items-baseline justify-between gap-2">
             <h1 className="font-display text-lg font-semibold leading-none">Build Brentwood</h1>
             <span className="flex items-center gap-2 text-xs text-muted-foreground">
-              {game.builtCount} / {data.plots.length} plots
+              {game.builtCount} / {game.openPlots.length} plots
               <button
                 onClick={() => setRulesOpen(true)}
                 className="flex items-center gap-1 font-semibold text-primary underline-offset-2 hover:underline"
@@ -203,7 +260,10 @@ function Play({ data }: { data: CityData }) {
             <Stat icon={<Users className="size-4 text-primary" />} label="People" value={game.people.toLocaleString("en-GB")} />
           </dl>
           <button
-            onClick={() => setDayOpen(true)}
+            onClick={() => {
+              closeSheets();
+              setDayOpen(true);
+            }}
             aria-label="Day length"
             className="mt-2 flex w-full items-center justify-between gap-2 border-t border-border pt-2 text-xs font-semibold tabular-nums"
           >
@@ -216,9 +276,9 @@ function Play({ data }: { data: CityData }) {
         </div>
       </header>
 
-      {game.builtCount === 0 && !selectedPlot && !story && !dayOpen && (
+      {game.builtCount === 0 && !selectedPlot && !story && !dayOpen && !offer && (
         <p className="panel absolute inset-x-6 top-36 z-10 mx-auto max-w-sm rounded-lg border-2 border-foreground bg-accent px-3 py-2 text-center text-sm font-medium text-accent-foreground">
-          Tap a dashed plot to build on it. Every building you finish pays you rent every day, so start with small homes and shops, then save up for the starred landmarks.
+          The High Street is yours. Tap a dashed plot to build on it, and every building pays you rent each day. Save up to run your own shops and to buy the land next door.
         </p>
       )}
 
@@ -233,25 +293,27 @@ function Play({ data }: { data: CityData }) {
 
       <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-3 pb-10">
         <div className="pointer-events-auto mx-auto flex max-w-xl gap-2">
-          <button onClick={() => setBookOpen(true)} aria-label="History book" className="game-btn shrink-0 bg-card px-3 text-card-foreground">
+          <button
+            onClick={() => setBookOpen(true)}
+            aria-label="History book"
+            className="game-btn shrink-0 bg-card px-3 text-card-foreground"
+          >
             <BookOpen className="size-4" />
             {storiesFound}/{storiesTotal}
           </button>
-          <button onClick={() => setListOpen(true)} className="game-btn flex-1 bg-accent px-2 text-accent-foreground">
+          <button
+            onClick={() => setListOpen(true)}
+            className="game-btn flex-1 whitespace-nowrap bg-accent px-2 text-accent-foreground"
+          >
             <ListChecks className="size-4" />
             Build list
           </button>
           <button
-            onClick={() => {
-              if (game.crewUpgradeCost === null) return say("Your crew is as big as it gets");
-              if (!game.upgradeCrew()) say(`A bigger crew costs ${money(game.crewUpgradeCost)}`);
-              else say("Bigger crew hired: one tap now builds more plots");
-            }}
+            onClick={() => setPortfolioOpen(true)}
             className="game-btn flex-1 whitespace-nowrap bg-primary px-2 text-primary-foreground"
           >
-            <Hammer className="size-4" />
-            Crew ×{game.crewSize}
-            {game.crewUpgradeCost !== null && <span className="opacity-80">{money(game.crewUpgradeCost)}</span>}
+            <BriefcaseBusiness className="size-4" />
+            Portfolio
           </button>
         </div>
         <button
@@ -366,6 +428,50 @@ function Play({ data }: { data: CityData }) {
         </Sheet>
       )}
 
+      {offer && (
+        <TileSheet
+          offer={offer}
+          cash={game.money}
+          onBuy={buyLand}
+          onClose={() => setTileId(null)}
+        />
+      )}
+
+      {shopPlot && (
+        <ShopSheet
+          plot={shopPlot}
+          name={plotName(shopPlot)}
+          cash={game.money}
+          trading={game.books.shops.find((x) => x.plot.id === shopPlot.id)}
+          onTakeOver={() => game.takeOverShop(shopPlot.id)}
+          onSet={(set) => game.setShop(shopPlot.id, set)}
+          onRefit={() => game.refitShop(shopPlot.id)}
+          onLetOut={() => game.letShopOut(shopPlot.id)}
+          onClose={() => setShopId(null)}
+        />
+      )}
+
+      {portfolioOpen && (
+        <Portfolio
+          game={game}
+          nameOf={plotName}
+          say={say}
+          onShop={(id) => {
+            const p = data.plotById.get(id);
+            setPortfolioOpen(false);
+            closeSheets();
+            setShopId(id);
+            if (p) mapRef.current?.focus(p.c);
+          }}
+          onTile={(id) => {
+            setPortfolioOpen(false);
+            onTileTap(id);
+            mapRef.current?.focus(tileCentre(id), 15.5);
+          }}
+          onClose={() => setPortfolioOpen(false)}
+        />
+      )}
+
       {listOpen && (
         <div className="absolute inset-0 z-30 overflow-y-auto bg-background p-4">
           <div className="mx-auto max-w-xl pb-10">
@@ -462,12 +568,12 @@ function Play({ data }: { data: CityData }) {
             </button>
             <ol className="mt-2 space-y-3 text-sm leading-relaxed">
               <Rule title="1. Build on empty plots">
-                The map shows Brentwood's real streets with every building missing. Tap a dashed plot to build on it.
-                You start with {money(START_MONEY)}, and bigger plots cost more.
+                You start on Brentwood High Street with {money(START_MONEY)}. The streets are real and every
+                building is missing. Tap a dashed plot to build on it. Bigger plots cost more.
               </Rule>
               <Rule title="2. Buildings pay you rent">
                 Every finished building pays you rent every game day, for ever, trickling in through the day and
-                the night. That is the only way to earn. The more you build, the faster your money grows.
+                the night. The more you build, the faster your money grows.
               </Rule>
               <Rule title="3. Each type is different">
                 <table className="mt-2 w-full text-left text-xs tabular-nums">
@@ -498,25 +604,40 @@ function Play({ data }: { data: CityData }) {
                 </table>
                 <p className="mt-2">Homes also bring people to your town.</p>
               </Rule>
-              <Rule title="4. Landmarks unlock history">
+              <Rule title="4. Run your own shops">
+                Tap a shop you have built to buy the business from its tenant. You then keep the profit instead of
+                the rent. Set the prices, hire staff and refit the shop to sell more. Every kind of shop has its own
+                customers, so try different prices. Shoppers come from homes, buses and trains, and too many shops
+                have to share them.
+              </Rule>
+              <Rule title="5. Buy land to open up the map">
+                The rest of the map is hidden. Tiles next to your land show their price: buy one to see its streets
+                and build there. Each tile you buy makes the next one dearer.
+              </Rule>
+              <Rule title="6. Buses and trains">
+                When your portfolio is worth {money(TUNING.bus.unlockWorth)} you can buy buses for the real routes.
+                They earn more the more of their stops are on your land. Trains unlock at{" "}
+                {money(TUNING.train.unlockWorth)}, once you have built the station.
+              </Rule>
+              <Rule title="7. Landmarks unlock history">
                 Stars mark {LANDMARKS.length} real landmarks. Each has its own price, and building one unlocks its
                 story in your History book.
               </Rule>
-              <Rule title="5. The town has stories too">
+              <Rule title="8. The town has stories too">
                 More stories unlock when you have built {TOWN_FACTS.map((f) => f.at).join(", ")} plots.
               </Rule>
-              <Rule title="6. Hire a bigger crew">
-                A bigger crew builds several plots of the same type within {CREW_REACH_M} m from one tap, as far as
+              <Rule title="9. Hire a bigger crew">
+                Hire one from your Portfolio. A bigger crew builds several plots of the same type within {CREW_REACH_M} m from one tap, as far as
                 your money goes. Crew sizes are {CREW_SIZES.join(", ")} and the upgrades cost{" "}
                 {CREW_UPGRADE_COSTS.map(money).join(", ")}.
               </Rule>
-              <Rule title="7. Day and night">
+              <Rule title="10. Day and night">
                 A full day lasts {game.dayMin} {game.dayMin === 1 ? "minute" : "minutes"}; tap the clock at the top
                 to choose between {MIN_DAY_MIN} and {MAX_DAY_MIN}. Rent is counted per day, so a shorter day pays
                 you sooner. The sun rises at {SUNRISE_H}:00 and sets at {SUNSET_H}:00. Roads are busiest at 8:00 and
                 17:00 and almost empty at night, when the street lamps and the windows of your buildings light up.
               </Rule>
-              <Rule title="8. Not sure what to build?">
+              <Rule title="11. Not sure what to build?">
                 Open the Build list. It only shows plots you can afford right now, with the best earners at the top.
               </Rule>
             </ol>
@@ -577,10 +698,14 @@ function Play({ data }: { data: CityData }) {
                       <div>
                         <p className="font-semibold">{lm.name}</p>
                         <p className="text-xs text-muted-foreground">
-                          {done ? lm.era : `Not built yet · ${money(lm.cost)}`}
+                          {done
+                            ? lm.era
+                            : plot && isOpen(plot)
+                              ? `Not built yet · ${money(lm.cost)}`
+                              : "On land you have not bought yet"}
                         </p>
                       </div>
-                      {plot && (
+                      {plot && isOpen(plot) && (
                         <button
                           onClick={() => {
                             setBookOpen(false);
@@ -716,18 +841,5 @@ function PhotoFigure({ photo, alt }: { photo: Photo | undefined; alt: string }) 
         , via Wikimedia Commons
       </figcaption>
     </figure>
-  );
-}
-
-function Sheet({ children, onClose }: { children: React.ReactNode; onClose: () => void }) {
-  return (
-    <div className="absolute inset-x-0 bottom-0 z-20 p-3 pb-10">
-      <div className="panel sheet-in relative mx-auto max-w-xl rounded-xl border-2 border-foreground bg-card p-4 pr-10">
-        <button onClick={onClose} aria-label="Close" className="absolute right-3 top-3 text-muted-foreground">
-          <X className="size-5" />
-        </button>
-        {children}
-      </div>
-    </div>
   );
 }
