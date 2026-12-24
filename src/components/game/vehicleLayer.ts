@@ -1,0 +1,142 @@
+// Draws many copies of small 3D models (vehicles, traffic lights) with three.js, sharing
+// MapLibre's WebGL context. Each model is a handful of instanced meshes, so a town full of
+// cars costs a few draw calls. Loaded lazily; models come from vehicleModels.ts.
+import type { CustomLayerInterface, Map as MlMap, MercatorCoordinate as MC } from "maplibre-gl";
+import * as THREE from "three";
+import type { LL } from "@/game/traffic";
+import type { Model } from "./vehicleModels";
+
+type MercatorCtor = { fromLngLat: (ll: [number, number], alt?: number) => MC };
+
+export interface Placed {
+  c: LL; // lon, lat
+  ux: number; // unit heading, east
+  uy: number; // unit heading, north
+  tint?: string; // colour of the painted parts
+}
+
+export interface VehicleLayer extends CustomLayerInterface {
+  /** Registers a model and how many copies of it can be shown at once. */
+  addModel: (id: string, model: Model, max: number) => void;
+  /** Places the copies of a model; any earlier copies are replaced. */
+  place: (id: string, copies: Placed[]) => void;
+  /** 0 by day, 1 at night: paint dims and lamps come on. */
+  setDarkness: (d: number) => void;
+}
+
+export function createVehicleLayer(
+  map: MlMap,
+  Mercator: MercatorCtor,
+  id: string,
+  origin: LL,
+  minZoom: number,
+): VehicleLayer {
+  const scene = new THREE.Scene();
+  const sky = new THREE.HemisphereLight(0xfff8ec, 0x8a8170, 2.2);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+  sun.position.set(-0.6, 1, 0.8); // the same sun as glbLayer.ts
+  scene.add(sky, sun);
+
+  const paint = new THREE.MeshPhongMaterial({ shininess: 70, specular: 0x555555 });
+  const glass = new THREE.MeshPhongMaterial({
+    color: 0x1d262e,
+    shininess: 120,
+    specular: 0xaab4bd,
+  });
+  const trim = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const lamps = new THREE.MeshBasicMaterial({ vertexColors: true });
+  const glow = new THREE.MeshBasicMaterial({
+    vertexColors: true,
+    transparent: true,
+    blending: THREE.AdditiveBlending,
+    depthWrite: false,
+    side: THREE.DoubleSide,
+  });
+  const materials = { paint, glass, trim, lamps, glow };
+
+  const o = Mercator.fromLngLat(origin, 0);
+  const s = o.meterInMercatorCoordinateUnits();
+  // Models are Y-up with +X forward and -Z north; mercator is Z-up with +Y south.
+  const base = new THREE.Matrix4()
+    .makeTranslation(o.x, o.y, o.z ?? 0)
+    .scale(new THREE.Vector3(s, -s, s))
+    .multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2));
+
+  const models = new Map<string, { meshes: THREE.InstancedMesh[]; max: number }>();
+  const camera = new THREE.Camera();
+  const mvp = new THREE.Matrix4();
+  const at = new THREE.Matrix4();
+  const colour = new THREE.Color();
+  let renderer: THREE.WebGLRenderer | null = null;
+
+  return {
+    id,
+    type: "custom",
+    renderingMode: "3d",
+    onAdd(_map, gl) {
+      renderer = new THREE.WebGLRenderer({ canvas: map.getCanvas(), context: gl, antialias: true });
+      renderer.autoClear = false;
+    },
+    onRemove() {
+      for (const { meshes } of models.values())
+        for (const m of meshes) {
+          m.geometry.dispose();
+          m.dispose();
+        }
+      for (const m of Object.values(materials)) m.dispose();
+      renderer?.dispose();
+      renderer = null;
+    },
+    render(_gl, args) {
+      if (!renderer || map.getZoom() < minZoom) return;
+      mvp.fromArray(args.defaultProjectionData.mainMatrix as unknown as number[]);
+      camera.projectionMatrix.copy(mvp).multiply(base);
+      renderer.resetState();
+      renderer.render(scene, camera);
+    },
+    addModel(modelId, model, max) {
+      const meshes = (Object.keys(materials) as (keyof typeof materials)[]).flatMap((part) => {
+        const geometry = model[part];
+        if (!geometry) return [];
+        const mesh = new THREE.InstancedMesh(geometry, materials[part], max);
+        mesh.count = 0;
+        mesh.frustumCulled = false; // the camera matrix holds everything, so culling cannot work
+        if (part === "paint" || model.tintAll)
+          mesh.instanceColor = new THREE.InstancedBufferAttribute(
+            new Float32Array(max * 3).fill(1),
+            3,
+          );
+        scene.add(mesh);
+        return [mesh];
+      });
+      models.set(modelId, { meshes, max });
+    },
+    place(modelId, copies) {
+      const entry = models.get(modelId);
+      if (!entry) return;
+      const n = Math.min(copies.length, entry.max);
+      for (let i = 0; i < n; i++) {
+        const { c, ux, uy, tint } = copies[i] as Placed;
+        const p = Mercator.fromLngLat(c, 0);
+        at.makeRotationY(Math.atan2(uy, ux)).setPosition((p.x - o.x) / s, 0, (p.y - o.y) / s);
+        if (tint) colour.set(tint);
+        for (const m of entry.meshes) {
+          m.setMatrixAt(i, at);
+          if (tint && m.instanceColor) m.setColorAt(i, colour);
+        }
+      }
+      for (const m of entry.meshes) {
+        m.count = n;
+        m.instanceMatrix.needsUpdate = true;
+        if (m.instanceColor) m.instanceColor.needsUpdate = true;
+      }
+      map.triggerRepaint();
+    },
+    setDarkness(d) {
+      sky.intensity = 2.2 * (1 - 0.72 * d);
+      sun.intensity = 1.8 * (1 - d);
+      glow.opacity = 0.2 + 0.8 * d;
+      map.triggerRepaint();
+    },
+  };
+}

@@ -1,4 +1,6 @@
 // Street life: traffic lights, cars, buses and trains. Pure TypeScript: no React, no map imports.
+import { buildSignals, headAspect, legKey, type Signals } from "./signals";
+
 export type LL = [number, number];
 
 export interface StreetData {
@@ -23,28 +25,25 @@ export const EMPTY_STREET: StreetData = {
 export const KX = 69200;
 export const KY = 110540;
 
-/** 0 green, 1 amber, 2 red. */
-export type Phase = 0 | 1 | 2;
-export const SIGNAL_CYCLE_S = 24;
-const GREEN_S = 10;
-const AMBER_S = 2;
-/** Each light runs the same cycle, shifted so neighbouring lights are out of step. */
-export function signalPhase(index: number, t: number): Phase {
-  const x = (((t + index * 7) % SIGNAL_CYCLE_S) + SIGNAL_CYCLE_S) % SIGNAL_CYCLE_S;
-  return x < GREEN_S ? 0 : x < GREEN_S + AMBER_S ? 1 : 2;
-}
-
-/** Vehicles wait this far before a light that is not green. */
-export const STOP_GAP_M = 5;
+/** Gap left between a stopped vehicle's nose and the stop line. */
+export const STOP_GAP_M = 1;
 export const BUS_STOP_WAIT_S = 4;
 export const TRAIN_STOP_WAIT_S = 8;
 const CAR_SPEED = [11, 9, 6]; // m/s by road class
-const CLASS_PULL = [6, 3, 1]; // how strongly a turn prefers bigger roads
-const LANE_OFFSET = [2.6, 1.8, 1]; // metres left of the centre line (UK: drive on the left)
+const CLASS_PULL = [16, 4, 1]; // how strongly a turn prefers bigger roads
+const LANE_OFFSET = [1.75, 1.25, 0.8]; // metres left of the centre line (UK: drive on the left)
 const SIGNAL_SNAP_M = 20;
 const STOP_SNAP_M = 30;
+const ACCEL = 2.2; // m/s²
+const BRAKE = 3; // comfortable braking, m/s²
+const HARD_BRAKE = 4.5; // drivers who would need more than this carry on through amber
+const FOLLOW_GAP_M = 1.8; // bumper to bumper in a queue
+const PLAN_M = 60; // how far ahead each driver has decided the way
+const TRAIL_M = 10; // how much road behind is remembered, for the rear axle
+const TURN_SPEED = 4.5; // m/s round a sharp corner
+export const VEHICLE_LEN_M = { car: 5.6, bus: 10.8 };
 
-interface Edge {
+export interface Edge {
   to: number;
   len: number;
   cls: number;
@@ -54,7 +53,7 @@ export interface Graph {
   pos: LL[]; // metres from the first node
   origin: LL;
   adj: Edge[][];
-  signal: number[]; // signal index at this node, or -1
+  signals: Signals;
   stop: boolean[]; // a bus stop is beside this node
 }
 
@@ -108,17 +107,21 @@ export function buildGraph(roads: RoadIn[], street: StreetData): Graph {
     }
     return best;
   };
-  const signal = pos.map(() => -1);
-  street.signals.forEach((s, i) => {
-    const n = nearest(s, SIGNAL_SNAP_M);
-    if (n >= 0) signal[n] = i;
-  });
+  const signals = buildSignals(
+    { pos, adj },
+    street.signals.map((s) => nearest(s, SIGNAL_SNAP_M)).filter((n) => n >= 0),
+  );
   const stop = pos.map(() => false);
   for (const s of street.stops) {
     const n = nearest(s.c, STOP_SNAP_M);
     if (n >= 0) stop[n] = true;
   }
-  return { pos, origin, adj, signal, stop };
+  return { pos, origin, adj, signals, stop };
+}
+
+/** One stretch of road between two nodes, in the direction it is driven. */
+export interface Leg extends Edge {
+  from: number;
 }
 
 export interface Vehicle {
@@ -129,8 +132,29 @@ export interface Vehicle {
   len: number;
   cls: number;
   pace: number; // personal speed factor
+  speed: number; // m/s
+  ahead: Leg[]; // the road already chosen after this stretch
+  trail: Leg[]; // the road just driven, latest first
   wait: number; // seconds left standing at a bus stop
+  haltIn?: number; // metres to the next place it has to pull up, if it has one
   tint: number;
+}
+
+export function newVehicle(kind: Vehicle["kind"], from: number, e: Edge): Vehicle {
+  return {
+    kind,
+    from,
+    to: e.to,
+    s: 0,
+    len: e.len,
+    cls: e.cls,
+    pace: 1,
+    speed: 0,
+    ahead: [],
+    trail: [],
+    wait: 0,
+    tint: 0,
+  };
 }
 
 interface Track {
@@ -249,14 +273,9 @@ export function createTraffic(
     const e = edges[Math.floor(rand() * edges.length)] ?? graph.adj[from]?.[0];
     if (!e) return;
     vehicles.push({
-      kind,
-      from,
-      to: e.to,
+      ...newVehicle(kind, from, e),
       s: rand() * e.len * 0.5,
-      len: e.len,
-      cls: e.cls,
       pace: (kind === "bus" ? 0.75 : 0.85) + rand() * 0.3,
-      wait: 0,
       tint: Math.floor(rand() * 1000),
     });
   };
@@ -288,31 +307,128 @@ export function createTraffic(
   return { graph, vehicles, tracks, trains, t: 0, rand };
 }
 
-export function stepTraffic(sim: Traffic, dt: number): void {
-  sim.t += dt;
+/** Chooses the road ahead, one junction at a time, until enough of it is known. */
+function planAhead(sim: Traffic, v: Vehicle): void {
+  let known = v.len - v.s + v.ahead.reduce((m, l) => m + l.len, 0);
+  while (known < PLAN_M) {
+    const last = v.ahead[v.ahead.length - 1] ?? v;
+    const e = nextEdge(sim.graph, last.from, last.to, v.kind === "bus", sim.rand);
+    if (!e) return;
+    v.ahead.push({ ...e, from: last.to });
+    known += e.len;
+  }
+}
+
+/** The fastest speed from which a vehicle can slow to `end` within d metres. */
+const brakeTo = (d: number, end = 0) => Math.sqrt(end * end + 2 * BRAKE * Math.max(0, d));
+
+/** How fast a driver may go now, and how far they may move, given the road ahead. */
+function limits(sim: Traffic, v: Vehicle, onLeg: Map<string, Vehicle[]>) {
   const g = sim.graph;
-  for (const v of sim.vehicles) {
+  const half = VEHICLE_LEN_M[v.kind] / 2;
+  let speed = (CAR_SPEED[v.cls] ?? 6) * v.pace;
+  let room = Infinity;
+  let start = -v.s; // where the leg being looked at begins, relative to the vehicle
+  let led = false;
+  if (v.haltIn !== undefined) {
+    speed = Math.min(speed, brakeTo(v.haltIn, 0.3));
+    room = Math.max(0, v.haltIn);
+  }
+  const legs: Leg[] = [v, ...v.ahead];
+  for (let i = 0; i < legs.length && start < PLAN_M; i++) {
+    const leg = legs[i] as Leg;
+    const key = legKey(leg.from, leg.to);
+    if (!led) {
+      let lead: Vehicle | null = null;
+      for (const o of onLeg.get(key) ?? [])
+        if (o !== v && (i > 0 || o.s > v.s) && (!lead || o.s < lead.s)) lead = o;
+      if (lead) {
+        led = true;
+        const gap = start + lead.s - half - VEHICLE_LEN_M[lead.kind] / 2 - FOLLOW_GAP_M;
+        speed = Math.min(speed, gap > 0 ? brakeTo(gap, lead.speed) : 0);
+        room = Math.min(room, Math.max(0, gap + lead.speed * 0.1));
+      }
+    }
+    const end = start + leg.len;
+    const h = g.signals.byLeg.get(key);
+    if (h !== undefined) {
+      const d = end - (g.signals.heads[h]?.setback ?? 0) - half - STOP_GAP_M;
+      const show = headAspect(g.signals, h, sim.t);
+      const held =
+        d > -STOP_GAP_M && // past the line already: clear the junction
+        show !== "green" &&
+        !(show === "amber" && v.speed * v.speed > 2 * HARD_BRAKE * Math.max(0, d));
+      if (held) {
+        speed = Math.min(speed, brakeTo(d));
+        room = Math.min(room, Math.max(0, d));
+      }
+    }
+    if (i === legs.length - 1) speed = Math.min(speed, brakeTo(end)); // the way ends here
+    if (v.kind === "bus" && g.stop[leg.to]) speed = Math.min(speed, brakeTo(end, 1));
+    const next = legs[i + 1];
+    if (next) {
+      const a = g.pos[leg.from] as LL;
+      const b = g.pos[leg.to] as LL;
+      const c = g.pos[next.to] as LL;
+      const cos =
+        ((b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1])) / (leg.len * next.len);
+      if (cos < 0.75) speed = Math.min(speed, brakeTo(end, TURN_SPEED));
+      speed = Math.min(speed, brakeTo(end, (CAR_SPEED[next.cls] ?? 6) * v.pace));
+    }
+    start = end;
+  }
+  return { speed, room };
+}
+
+function drive(sim: Traffic, v: Vehicle, ds: number): void {
+  v.s += ds;
+  while (v.s >= v.len) {
+    const next = v.ahead.shift();
+    if (!next) {
+      v.s = v.len;
+      return;
+    }
+    v.trail.unshift({ from: v.from, to: v.to, len: v.len, cls: v.cls });
+    let kept = 0;
+    v.trail = v.trail.filter((l) => (kept += l.len) - l.len < TRAIL_M);
+    const calls = v.kind === "bus" && sim.graph.stop[v.to];
+    v.s = calls ? 0 : v.s - v.len;
+    v.from = next.from;
+    v.to = next.to;
+    v.len = next.len;
+    v.cls = next.cls;
+    if (calls) {
+      v.wait = BUS_STOP_WAIT_S;
+      v.speed = 0;
+      return;
+    }
+  }
+}
+
+/** Moves everything on by dt seconds. Only the share of vehicles that is out takes part. */
+export function stepTraffic(sim: Traffic, dt: number, share = 1): void {
+  sim.t += dt;
+  const out = activeVehicles(sim, share);
+  const onLeg = new Map<string, Vehicle[]>();
+  for (const v of out) {
+    const key = legKey(v.from, v.to);
+    const there = onLeg.get(key);
+    if (there) there.push(v);
+    else onLeg.set(key, [v]);
+    planAhead(sim, v);
+  }
+  // Everyone looks before anyone moves, so the order of the list does not matter.
+  const moves = out.map((v) => {
     if (v.wait > 0) {
       v.wait -= dt;
-      continue;
+      v.speed = 0;
+      return 0;
     }
-    let ds = (CAR_SPEED[v.cls] ?? 6) * v.pace * dt;
-    const sig = g.signal[v.to] ?? -1;
-    if (sig >= 0 && signalPhase(sig, sim.t) !== 0) {
-      const line = Math.max(0, v.len - STOP_GAP_M);
-      if (v.s <= line) ds = Math.min(ds, line - v.s);
-    }
-    v.s += ds;
-    if (v.s < v.len) continue;
-    if (v.kind === "bus" && g.stop[v.to]) v.wait = BUS_STOP_WAIT_S;
-    const e = nextEdge(g, v.from, v.to, v.kind === "bus", sim.rand);
-    if (!e) continue;
-    v.from = v.to;
-    v.to = e.to;
-    v.len = e.len;
-    v.cls = e.cls;
-    v.s = 0;
-  }
+    const { speed, room } = limits(sim, v, onLeg);
+    v.speed = Math.min(speed, v.speed + ACCEL * dt);
+    return Math.min(v.speed * dt, room);
+  });
+  out.forEach((v, i) => drive(sim, v, moves[i] ?? 0));
   for (const tr of sim.trains) {
     const track = sim.tracks[tr.track];
     if (!track) continue;
@@ -347,17 +463,61 @@ export interface Pose {
   uy: number; // unit heading, north
 }
 
+const BEND_M = 5; // corners are rounded over this distance either side of a node
+
+/** A point in the vehicle's lane, d metres ahead of its middle (behind when negative). */
+function lanePoint(g: Graph, v: Vehicle, d: number): LL {
+  let leg: Leg = v;
+  let s = v.s + d;
+  let i = 0; // 0 is the current leg, above it the plan, below it the trail
+  const at = (k: number): Leg | undefined => (k === 0 ? v : k > 0 ? v.ahead[k - 1] : v.trail[-k - 1]);
+  for (let next = at(1); s > leg.len && next; next = at(i + 1)) {
+    s -= leg.len;
+    leg = next;
+    i++;
+  }
+  for (let prev = at(-1); s < 0 && prev && i <= 0; prev = at(i - 1)) {
+    leg = prev;
+    s += leg.len;
+    i--;
+  }
+  const left = (l: Leg): LL => {
+    const a = g.pos[l.from] as LL;
+    const b = g.pos[l.to] as LL;
+    const off = (LANE_OFFSET[l.cls] ?? 1) / l.len;
+    return [-(b[1] - a[1]) * off, (b[0] - a[0]) * off];
+  };
+  // Near a node the lane slides towards the middle of the bend, so nothing jumps sideways.
+  const own = left(leg);
+  const reach = Math.min(BEND_M, leg.len / 2);
+  const other = s < leg.len / 2 ? at(i - 1) : at(i + 1);
+  const away = s < leg.len / 2 ? s : leg.len - s;
+  const w = other ? 0.5 * (1 - Math.min(1, Math.max(0, away / reach))) : 0;
+  const o = other ? left(other) : own;
+  const a = g.pos[leg.from] as LL;
+  const b = g.pos[leg.to] as LL;
+  return [
+    a[0] + ((b[0] - a[0]) * s) / leg.len + own[0] * (1 - w) + o[0] * w,
+    a[1] + ((b[1] - a[1]) * s) / leg.len + own[1] * (1 - w) + o[1] * w,
+  ];
+}
+
 export function vehiclePose(sim: Traffic, v: Vehicle): Pose {
   const g = sim.graph;
+  const axle = VEHICLE_LEN_M[v.kind] * 0.3;
+  const front = lanePoint(g, v, axle);
+  const rear = lanePoint(g, v, -axle);
   const a = g.pos[v.from] as LL;
   const b = g.pos[v.to] as LL;
-  const ux = (b[0] - a[0]) / v.len;
-  const uy = (b[1] - a[1]) / v.len;
-  const off = LANE_OFFSET[v.cls] ?? 1;
-  const s = Math.min(v.s, v.len);
-  const x = a[0] + ux * s - uy * off;
-  const y = a[1] + uy * s + ux * off;
-  return { c: [g.origin[0] + x / KX, g.origin[1] + y / KY], ux, uy };
+  let ux = (b[0] - a[0]) / v.len;
+  let uy = (b[1] - a[1]) / v.len;
+  const span = Math.hypot(front[0] - rear[0], front[1] - rear[1]);
+  if (span > axle * 0.5) {
+    ux = (front[0] - rear[0]) / span;
+    uy = (front[1] - rear[1]) / span;
+  }
+  const c: LL = [(front[0] + rear[0]) / 2, (front[1] + rear[1]) / 2];
+  return { c: [g.origin[0] + c[0] / KX, g.origin[1] + c[1] / KY], ux, uy };
 }
 
 /** Where each carriage of a train is; carriages beyond the ends of the track are left out. */
