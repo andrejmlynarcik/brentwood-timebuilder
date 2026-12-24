@@ -3,7 +3,8 @@ import { landmarkById } from "./landmarks";
 import type { TileId } from "./grid";
 import type { TileData } from "./tileLoader";
 import type { TileInfo } from "./tiles";
-import { EMPTY_STREET, type LL, type StreetData } from "./traffic";
+import { EMPTY_STREET, type LL, type RawNetwork, type StreetData } from "./traffic";
+import type { RailwayData } from "./trains";
 
 export interface CityData {
   roads: { cls: number; line: [number, number][]; name?: string }[];
@@ -45,6 +46,22 @@ async function loadStreet(): Promise<StreetData> {
   } catch {
     return EMPTY_STREET;
   }
+}
+
+export type Transport = RawNetwork & { railway: RailwayData };
+
+/** The roads and rails that traffic runs on. It is decoration too, so nothing waits for it. */
+export async function loadTransport(): Promise<Transport | null> {
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch("/data/network.json");
+      if (res.ok) return (await res.json()) as Transport;
+    } catch {
+      // try again
+    }
+    await new Promise((r) => setTimeout(r, 2000 * attempt));
+  }
+  return null;
 }
 
 export interface Raw {

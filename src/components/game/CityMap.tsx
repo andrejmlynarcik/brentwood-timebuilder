@@ -2,7 +2,7 @@ import { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } fr
 import type { GeoJSONSource, Map as MlMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
-import type { CityData } from "@/game/data";
+import { loadTransport, type CityData } from "@/game/data";
 import { tileIdAt, type TileId } from "@/game/grid";
 import type { Plot } from "@/game/rules";
 import { pickTiles, tilesAtZoom, type TileData } from "@/game/tileLoader";
@@ -526,11 +526,22 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           );
         }
 
+        const transport = loadTransport();
         {
           const m = map;
           m.once("load", () => {
             if (cancelled) return;
-            street = addStreet(m, data, "plot-lines", getClock, isOpen, () => landOf(near));
+            street = addStreet(
+              m,
+              data,
+              "plot-lines",
+              getClock,
+              isOpen,
+              () => landOf(near),
+              () => near,
+              () => landRef.current.tiles.size,
+            );
+            void transport.then((t) => t && street?.start(t));
             street.setFleet(fleetRef.current.buses);
             lifeRef.current.street = street;
             day = startDaylight(m, {
@@ -551,17 +562,19 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         {
           const m = map;
           m.once("load", () => {
-            void import("./trainLayer")
-              .then(({ addTrains }) =>
-                addTrains(
-                  m,
-                  ml.MercatorCoordinate,
-                  data.street,
-                  "plot-lines",
-                  getClock,
-                  () => cancelled,
-                  nearOpen(isOpen),
-                ),
+            void Promise.all([import("./trainLayer"), transport])
+              .then(
+                ([{ addTrains }, t]) =>
+                  t &&
+                  addTrains(
+                    m,
+                    ml.MercatorCoordinate,
+                    t.railway,
+                    "plot-lines",
+                    getClock,
+                    () => cancelled,
+                    nearOpen(isOpen),
+                  ),
               )
               .then((life) => {
                 trains = life;
@@ -606,6 +619,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           set("water", waterFeatures());
           set("roads", roadFeatures());
           set("rail", railFeatures());
+          trains?.refresh();
           for (const [id, mk] of markers.current) {
             const p = data.plotById.get(id);
             mk.getElement().hidden = !p || !isOpen(p.c);

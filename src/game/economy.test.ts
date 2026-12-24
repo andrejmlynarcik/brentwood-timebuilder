@@ -20,9 +20,8 @@ import type { TileData } from "./tileLoader";
 import type { TileInfo } from "./tiles";
 import { plotIncomePerDay } from "./rules";
 import { freshSave, readSave } from "./save";
-import { createTraffic, setBusFleet, stepTraffic } from "./traffic";
-import { withOneWay } from "./buses";
-import { createRailway, stepRailway } from "./trains";
+import { createTraffic, networkFrom, setBusFleet, stepTraffic } from "./traffic";
+import { createRailway, setTrains, stepRailway } from "./trains";
 
 const read = (name: string) => JSON.parse(readFileSync(`public/data/${name}.json`, "utf8"));
 const oldTown = cityFrom(
@@ -125,6 +124,9 @@ describe("shops", () => {
   });
 });
 
+const shipped = JSON.parse(readFileSync("public/data/network.json", "utf8"));
+const network = networkFrom(shipped);
+
 describe("transport", () => {
   const all = new Set(city.tiles.keys());
   it("sells buses once the portfolio is big enough and the route serves the player's land", () => {
@@ -146,7 +148,7 @@ describe("transport", () => {
   });
 
   it("only drives the buses the player owns", () => {
-    const sim = createTraffic(withOneWay(city.roads), city.street, { cars: 5, buses: true });
+    const sim = createTraffic(network, { cars: 5, buses: true });
     const out = () => sim.vehicles.filter((v) => v.kind === "bus").map((v) => v.run?.route.no);
     setBusFleet(sim, {});
     stepTraffic(sim, 0.1);
@@ -159,15 +161,15 @@ describe("transport", () => {
   });
 
   it("runs one train in both directions when the player owns one", () => {
-    const rail = createRailway(city.street, 12, 1840, 0);
+    const rail = createRailway(shipped.railway);
     for (let i = 0; i < 100; i++) stepRailway(rail, 0.5, 12);
     expect(rail.trains).toHaveLength(0);
-    rail.fleet = 1;
+    setTrains(rail, 1, 12);
     const lines = new Set<number>();
     for (let i = 0; i < 3000; i++) {
       stepRailway(rail, 0.5, 12);
       expect(rail.trains.length).toBeLessThanOrEqual(1);
-      for (const t of rail.trains) lines.add(t.line);
+      for (const t of rail.trains) if (t.out) lines.add(t.line);
     }
     expect([...lines].sort()).toEqual([0, 1]);
   });

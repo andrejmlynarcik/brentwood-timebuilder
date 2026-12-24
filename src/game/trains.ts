@@ -1,7 +1,8 @@
-// The Elizabeth line through Brentwood. Pure TypeScript: no React, no map imports.
-// Trains run on the real tracks and call at the real platforms: 4 towards Shenfield and 3
-// towards London (platforms 1 and 2 are on the main line, which these trains do not use).
-import { KX, KY, mulberry, type LL, type StreetData } from "./traffic";
+// The Elizabeth line from Harold Wood to Shenfield. Pure TypeScript: no React, no map imports.
+// Trains run on the real tracks and call at the real platforms: at Harold Wood and Brentwood 4
+// towards Shenfield and 3 towards London, and at Shenfield 5, where they turn round. (The main
+// line beside it, and the branch to Billericay, belong to other trains.)
+import { KX, KY, type LL } from "./traffic";
 
 /** Reference photos the train model was made from, shown in the map attribution. */
 export const TRAIN_CREDIT =
@@ -16,38 +17,50 @@ const PIVOT_M = 7.9;
 export const TOP_SPEED = 27; // m/s, about 60 mph
 const ACCEL = 0.9; // m/s², speeding up and braking
 export const DWELL_S = 20;
-/** Real seconds between trains each way. Eight an hour in real life, thinned for short game days. */
-const HEADWAY_S = 75;
+const AWAY_S = 25; // at most: nobody waits for a train to cross land they cannot see
+const APART_M = 40; // left between a train and the one in front, or the points it waits at
+const ENTRY_CLEAR_M = 400;
 
 // Timetable: the last train is about 01:30 and the first about 04:45.
 const LAST_TRAIN_H = 1.5;
 const FIRST_TRAIN_H = 4.75;
 export const inService = (hour: number) => hour < LAST_TRAIN_H || hour >= FIRST_TRAIN_H;
 
+/** network.json: both tracks from west to east, and the platform each way at each station. */
+export interface RailwayData {
+  down: LL[]; // to Shenfield
+  up: LL[]; // to London
+  stations: { name: string; down: LL[]; up: LL[] }[];
+}
+
+/** One of the two tracks, in the direction it is driven. */
 export interface Line {
-  platform: string;
-  dir: 1 | -1; // 1 runs east to Shenfield, -1 west to London; tracks are drawn west to east
   pts: LL[]; // metres from the origin
   origin: LL; // lon, lat
   cum: number[];
   total: number;
-  stopAt: number; // metres along the track, level with the middle of the platform
-  next: number; // seconds until the next train may enter
+  /** Metres along the track, level with the middle of each platform, in the order of calling. */
+  stops: { name: string; at: number }[];
+  /** Where it shares the platform track at Shenfield with the other line. */
+  shared: [from: number, to: number];
 }
 
 export interface Train {
   line: number;
+  span: number; // the stretch of open land it is on, or will be next
+  out: boolean; // on the tracks, not away beyond open land
+  away: number; // seconds until it may come back
   s: number; // position of the nose, metres along the track
   v: number;
   wait: number; // seconds left standing at the platform
-  called: boolean; // has already stopped at the station
+  next: number; // next stop
 }
 
 export interface Railway {
-  lines: Line[];
+  lines: Line[]; // to Shenfield, then to London
   trains: Train[];
-  fleet: number; // most trains out at once
-  rand: () => number;
+  /** Where a nose may be for part of the train to be on open land, in the order driven. */
+  spans: { line: number; from: number; to: number }[];
 }
 
 /** Nearest point to p on the stretch of a line between two of its points. */
@@ -83,6 +96,7 @@ const RAIL_STEP_M = 8;
 const PLATFORM_CLEAR_M = 1.42; // track centre to platform edge; a car is 1.39 m either side
 const STATION_REACH_M = 160; // platforms lie within this of their middle
 const TRACKS_CLEAR_M = 3.5; // between track centres
+const SAME_TRACK_M = 2.2; // closer than this they are one track, or meeting at points
 
 /** Evenly spaced points along a line, about RAIL_STEP_M apart. */
 function resample(pts: LL[]): LL[] {
@@ -92,18 +106,45 @@ function resample(pts: LL[]): LL[] {
   return Array.from({ length: n + 1 }, (_, i) => pointAt({ pts, cum }, (total * i) / n));
 }
 
+interface Track {
+  pts: LL[];
+  platforms: { g: LL[]; mid: LL }[];
+}
+
+/** For each point of one track, the nearest point of another that runs beside it. */
+function alongside(a: LL[], b: LL[]): number[] {
+  let k = nearestOn(a[0] as LL, b).i;
+  return a.map((p) => (k = nearestOn(p, b, k - 12, k + 12).i));
+}
+
 /**
  * The map's tracks are drawn by hand and in places run up to a metre too close to a platform or
- * to each other for a full-width train. This smooths the bends and eases them apart.
+ * to each other for a full-width train. This smooths the bends and eases them apart, except
+ * near points, where they belong together.
  */
-function easeApart(tracks: { pts: LL[]; platform: LL[]; halt: LL }[]): void {
+function easeApart(tracks: [Track, Track]): void {
   const push = (p: LL, away: LL, d: number, by: number) => {
     if (by <= 0 || d === 0) return;
     p[0] += ((p[0] - away[0]) / d) * by;
     p[1] += ((p[1] - away[1]) / d) * by;
   };
+  const beside = tracks.map((t, k) => {
+    const other = (tracks[1 - k] as Track).pts;
+    const near = alongside(t.pts, other);
+    const joined = t.pts.map(
+      (p, i) => nearestOn(p, other, (near[i] ?? 0) - 12, (near[i] ?? 0) + 12).d < SAME_TRACK_M,
+    );
+    // Well clear of the points too, so that the track does not jump where they start.
+    return near.map((j, i) => (joined.slice(Math.max(0, i - 15), i + 16).includes(true) ? -1 : j));
+  });
+  const platforms = tracks.map((t) =>
+    t.pts.map((p) =>
+      t.platforms.filter(({ mid }) => Math.hypot(p[0] - mid[0], p[1] - mid[1]) < STATION_REACH_M),
+    ),
+  );
   for (let round = 0; round < 25; round++)
-    for (const t of tracks) {
+    tracks.forEach((t, k) => {
+      const other = (tracks[1 - k] as Track).pts;
       const old = t.pts.map((p): LL => [p[0], p[1]]);
       for (let i = 1; i < t.pts.length - 1; i++) {
         const p = t.pts[i] as LL;
@@ -111,123 +152,232 @@ function easeApart(tracks: { pts: LL[]; platform: LL[]; halt: LL }[]): void {
         const b = old[i + 1] as LL;
         p[0] = p[0] / 2 + (a[0] + b[0]) / 4;
         p[1] = p[1] / 2 + (a[1] + b[1]) / 4;
-        for (const other of tracks) {
-          if (other === t) continue;
-          const o = nearestOn(p, other.pts, i - 12, i + 12);
+        const j = beside[k]?.[i] ?? -1;
+        if (j >= 0) {
+          const o = nearestOn(p, other, j - 12, j + 12);
           push(p, o.q, o.d, (TRACKS_CLEAR_M - o.d) / 2);
         }
-        if (Math.abs(p[0] - t.halt[0]) > STATION_REACH_M) continue;
-        const e = nearestOn(p, t.platform);
-        push(p, e.q, e.d, PLATFORM_CLEAR_M - e.d);
+        for (const { g } of platforms[k]?.[i] ?? []) {
+          const e = nearestOn(p, g);
+          push(p, e.q, e.d, PLATFORM_CLEAR_M - e.d);
+        }
       }
-    }
+    });
 }
 
 /** Where the nose stands when the middle of the train is level with the middle of the platform. */
-const noseAtStop = (l: Line) => l.stopAt + (l.dir * TRAIN_LEN) / 2;
+const noseAt = (stop: Line["stops"][number]) => stop.at + TRAIN_LEN / 2;
 
-export function createRailway(
-  street: StreetData,
-  hour: number,
-  seed = 1840,
-  fleet = Infinity,
-): Railway {
-  const origin: LL = street.tracks[0]?.[0] ?? [0, 0];
+export function createRailway(data: RailwayData): Railway {
+  const origin: LL = data.down[0] ?? [0, 0];
   const toM = (p: LL): LL => [(p[0] - origin[0]) * KX, (p[1] - origin[1]) * KY];
-  const all = street.tracks.filter((t) => t.length > 1).map((t) => t.map(toM));
-  const found = (
-    [
-      ["4", 1],
-      ["3", -1],
-    ] as const
-  ).flatMap(([ref, dir]) => {
-    const platform = street.platforms.find((p) => p.ref === ref)?.g.map(toM);
-    if (!platform || !all.length) return [];
-    const mid = (k: 0 | 1) => {
-      const v = platform.map((p) => p[k]);
-      return (Math.min(...v) + Math.max(...v)) / 2;
-    };
-    const halt: LL = [mid(0), mid(1)];
-    const track = all.reduce((a, b) => (nearestOn(halt, b).d < nearestOn(halt, a).d ? b : a));
-    return [{ ref, dir, halt, platform, pts: resample(track) }];
+  const track = (way: "down" | "up"): Track => ({
+    pts: resample(data[way].map(toM)),
+    platforms: data.stations.map((s) => {
+      const g = s[way].map(toM);
+      const mid = (k: 0 | 1) => {
+        const v = g.map((p) => p[k]);
+        return (Math.min(...v) + Math.max(...v)) / 2;
+      };
+      return { g, mid: [mid(0), mid(1)] };
+    }),
   });
-  easeApart(found);
-  const lines = found.map(({ ref, dir, halt, pts }): Line => {
+  const tracks: [Track, Track] = [track("down"), track("up")];
+  easeApart(tracks);
+  tracks[1].pts.reverse();
+  tracks[1].platforms.reverse();
+  const names = data.stations.map((s) => s.name);
+  const lines = tracks.map(({ pts, platforms }, k): Line => {
     const cum = distances(pts);
-    const { i, f } = nearestOn(halt, pts);
-    const before = cum[i - 1] ?? 0;
-    const stopAt = before + ((cum[i] ?? 0) - before) * f;
+    const other = tracks[1 - k] as Track;
+    const terminus = platforms[k ? 0 : platforms.length - 1]?.mid ?? [0, 0];
+    // The two lines share the rails from the points before the terminus to its buffers.
+    const together = pts.flatMap((p, i) =>
+      Math.hypot(p[0] - terminus[0], p[1] - terminus[1]) < 600 &&
+      nearestOn(p, other.pts).d < SAME_TRACK_M
+        ? [cum[i] ?? 0]
+        : [],
+    );
     return {
-      platform: ref,
-      dir,
       pts,
       origin,
       cum,
       total: cum[cum.length - 1] ?? 0,
-      stopAt,
-      next: 0,
+      stops: platforms.map(({ mid }, n) => {
+        const { i, f } = nearestOn(mid, pts);
+        const before = cum[i - 1] ?? 0;
+        const name = names[k ? names.length - 1 - n : n] ?? "";
+        return { name, at: before + ((cum[i] ?? 0) - before) * f };
+      }),
+      shared: [Math.min(...together), Math.max(...together)],
     };
   });
-  const rail: Railway = { lines, trains: [], fleet, rand: mulberry(seed) };
-  // Start with the Shenfield train about to pull in and the London one further off.
-  if (inService(hour))
-    lines.slice(0, fleet).forEach((l, line) => {
-      const away = l.dir === 1 ? 600 : 1500;
-      const s = Math.min(l.total, Math.max(0, noseAtStop(l) - l.dir * away));
-      rail.trains.push({ line, s, v: TOP_SPEED, wait: 0, called: false });
-      l.next = HEADWAY_S;
-    });
+  const rail: Railway = { lines, trains: [], spans: [] };
+  setTrainLand(rail, () => true);
   return rail;
 }
 
-/** Puts one train at each platform, for people who ask for reduced motion. */
+const MERGE_M = 600; // a gap in open land shorter than this is simply driven across
+
+/** Runs the trains on this land only: they skip whatever lies between. */
+export function setTrainLand(rail: Railway, isOpen: (c: LL) => boolean): void {
+  const spans: Railway["spans"] = [];
+  rail.lines.forEach((l, line) => {
+    let last: Railway["spans"][number] | undefined;
+    l.pts.forEach((p, i) => {
+      if (!isOpen([l.origin[0] + p[0] / KX, l.origin[1] + p[1] / KY])) return;
+      const at = l.cum[i] ?? 0;
+      if (!last || at - last.to > MERGE_M) spans.push((last = { line, from: at, to: at }));
+      last.to = at + TRAIN_LEN;
+    });
+  });
+  rail.spans = spans;
+  for (const tr of rail.trains) {
+    const here = spanAt(rail, tr.line, tr.s);
+    if (tr.out && here < 0) tr.out = false;
+    tr.span = tr.out ? here : Math.min(tr.span, Math.max(0, spans.length - 1));
+  }
+}
+
+const spanAt = (rail: Railway, line: number, s: number) =>
+  rail.spans.findIndex((x) => x.line === line && x.from <= s && s <= x.to);
+
+/** The first stop a train with its nose here can still call at. */
+const stopAfter = (l: Line, s: number) => {
+  const next = l.stops.findIndex((x) => noseAt(x) > s);
+  return next < 0 ? l.stops.length : next;
+};
+
+const isClear = (rail: Railway, line: number, s: number, but?: Train) =>
+  !rail.trains.some(
+    (o) =>
+      o !== but &&
+      o.out &&
+      o.line === line &&
+      o.s > s - TRAIN_LEN &&
+      o.s - TRAIN_LEN < s + ENTRY_CLEAR_M,
+  );
+
+/** Changes how many trains there are. A new one is about to pull in at Brentwood if it can be. */
+export function setTrains(rail: Railway, count: number, hour: number): void {
+  rail.trains.length = Math.min(rail.trains.length, count);
+  while (rail.trains.length < count) {
+    const k = rail.trains.length;
+    const line = k % 2;
+    const l = rail.lines[line] as Line;
+    const next = l.stops.findIndex((s) => s.name === "Brentwood");
+    const stop = l.stops[next];
+    const s = stop ? noseAt(stop) - (line ? 1500 : 600) : -1;
+    const span = Math.max(
+      spanAt(rail, line, s),
+      rail.spans.findIndex((x) => x.line === line),
+      0,
+    );
+    const out = k < 2 && inService(hour) && spanAt(rail, line, s) >= 0 && isClear(rail, line, s);
+    const away = out ? 0 : 5 + 60 * (k >> 1);
+    rail.trains.push({ line, span, out, away, s, v: TOP_SPEED, wait: 0, next: Math.max(0, next) });
+  }
+}
+
+/** Puts the trains at platforms, for people who ask for reduced motion. */
 export function parkTrains(rail: Railway): void {
-  rail.trains = rail.lines.slice(0, rail.fleet).map((l, line) => ({
-    line,
-    s: noseAtStop(l),
-    v: 0,
-    wait: 0,
-    called: true,
-  }));
+  const at = rail.lines.flatMap((l, line) =>
+    l.stops.flatMap((stop, next) => {
+      const s = noseAt(stop);
+      // One train at Shenfield, not one on top of the other.
+      return spanAt(rail, line, s) < 0 || (line === 1 && next === 0) ? [] : [{ line, s, next }];
+    }),
+  );
+  const first = ({ line, next }: { line: number; next: number }) =>
+    rail.lines[line]?.stops[next]?.name === "Brentwood" ? 0 : 1;
+  at.sort((a, b) => first(a) - first(b));
+  rail.trains.forEach((tr, k) => {
+    const place = at[k];
+    Object.assign(tr, { out: !!place, v: 0, wait: 0 }, place);
+  });
+}
+
+/** Brings a train that is away onto the next stretch of open land, once that is clear. */
+function enter(rail: Railway, tr: Train, hour: number): void {
+  const span = rail.spans[tr.span];
+  const l = span && rail.lines[span.line];
+  if (!span || !l || !inService(hour) || !isClear(rail, span.line, span.from, tr)) return;
+  const next = stopAfter(l, span.from);
+  const stop = l.stops[next];
+  const room = stop ? noseAt(stop) - span.from : Infinity;
+  const v = Math.min(TOP_SPEED, Math.sqrt(2 * ACCEL * room));
+  Object.assign(tr, { line: span.line, out: true, s: span.from, v, wait: 0, next });
+}
+
+function leave(rail: Railway, tr: Train): void {
+  const done = rail.spans[tr.span];
+  tr.out = false;
+  tr.span = (tr.span + 1) % (rail.spans.length || 1);
+  const next = rail.spans[tr.span];
+  const gap = next && done && next.line === done.line ? next.from - tr.s : -1;
+  tr.away = gap > 0 ? Math.min(AWAY_S, gap / TOP_SPEED) : AWAY_S;
+}
+
+/** The fastest speed from which a train can stop within d metres. */
+const brakeTo = (d: number) => Math.sqrt(2 * ACCEL * Math.max(0, d));
+
+/** How far a train may go before it has to be able to stop for another one. */
+function roomAhead(rail: Railway, tr: Train): number {
+  const l = rail.lines[tr.line] as Line;
+  let room = Infinity;
+  for (const o of rail.trains) {
+    if (o === tr || !o.out) continue;
+    if (o.line === tr.line && o.s > tr.s) room = Math.min(room, o.s - TRAIN_LEN - APART_M - tr.s);
+    // One train at a time beyond the points at Shenfield.
+    const points = l.shared[0] - APART_M;
+    if (
+      tr.line === 0 &&
+      tr.s <= points &&
+      o.line === 1 &&
+      o.s - TRAIN_LEN < (rail.lines[1]?.shared[1] ?? 0)
+    )
+      room = Math.min(room, points - tr.s);
+  }
+  return room;
 }
 
 export function stepRailway(rail: Railway, dt: number, hour: number): void {
   for (const tr of rail.trains) {
+    if (!tr.out) {
+      tr.away -= dt;
+      if (tr.away <= 0) enter(rail, tr, hour);
+      continue;
+    }
     const l = rail.lines[tr.line] as Line;
     if (tr.wait > 0) {
       tr.wait -= dt;
+      if (tr.wait > 0 || tr.line === 1 || tr.next < l.stops.length) continue;
+      // The end of the line: the driver walks through, and the tail becomes the nose.
+      const back = rail.lines[1] as Line;
+      const from = back.stops[0];
+      if (!from) continue;
+      Object.assign(tr, { line: 1, s: noseAt(from), v: 0, wait: DWELL_S / 2, next: 1 });
+      tr.span = Math.max(0, spanAt(rail, 1, tr.s));
       continue;
     }
-    tr.v = Math.min(TOP_SPEED, tr.v + ACCEL * dt);
-    if (!tr.called) {
-      const left = (noseAtStop(l) - tr.s) * l.dir;
+    const room = roomAhead(rail, tr);
+    tr.v = Math.min(TOP_SPEED, tr.v + ACCEL * dt, brakeTo(room));
+    const stop = l.stops[tr.next];
+    if (stop) {
+      const left = noseAt(stop) - tr.s;
       // Never faster than the brakes can handle; the last centimetres are at a crawl.
-      tr.v = Math.min(tr.v, Math.max(0.3, Math.sqrt(2 * ACCEL * Math.max(0, left))));
+      if (room > left) tr.v = Math.min(tr.v, Math.max(0.3, brakeTo(left)));
       if (left <= tr.v * dt) {
-        tr.s = noseAtStop(l);
+        tr.s = noseAt(stop);
         tr.v = 0;
-        tr.called = true;
+        tr.next++;
         tr.wait = DWELL_S;
         continue;
       }
     }
-    tr.s += tr.v * dt * l.dir;
+    tr.s += Math.min(tr.v * dt, Math.max(0, room));
+    if (tr.s >= Math.min(rail.spans[tr.span]?.to ?? 0, l.total + TRAIN_LEN)) leave(rail, tr);
   }
-  rail.trains = rail.trains.filter((tr) => {
-    const l = rail.lines[tr.line] as Line;
-    return l.dir === 1 ? tr.s - TRAIN_LEN < l.total : tr.s + TRAIN_LEN > 0;
-  });
-  for (const l of rail.lines) l.next -= dt;
-  // The line that has waited longest goes first, so a small fleet serves both ways.
-  const order = [...rail.lines].sort((a, b) => a.next - b.next);
-  order.forEach((l) => {
-    const line = rail.lines.indexOf(l);
-    // A new train waits until the one before it has left the platform.
-    const blocked = rail.trains.some((tr) => tr.line === line && (!tr.called || tr.wait > 0));
-    if (l.next > 0 || blocked || !inService(hour) || rail.trains.length >= rail.fleet) return;
-    rail.trains.push({ line, s: l.dir === 1 ? 0 : l.total, v: TOP_SPEED, wait: 0, called: false });
-    l.next = HEADWAY_S * (0.85 + rail.rand() * 0.3);
-  });
 }
 
 export interface CarPose {
@@ -253,15 +403,15 @@ function pointAt(l: Pick<Line, "pts" | "cum">, s: number): LL {
  */
 export function carPoses(rail: Railway, tr: Train): CarPose[] {
   const l = rail.lines[tr.line];
-  if (!l) return [];
+  if (!l || !tr.out) return [];
   const out: CarPose[] = [];
   let back = 0;
   CAR_LENGTHS.forEach((len, i) => {
-    const mid = tr.s - l.dir * (back + len / 2);
+    const mid = tr.s - (back + len / 2);
     back += len;
     if (mid - PIVOT_M < 0 || mid + PIVOT_M > l.total) return;
-    const a = pointAt(l, mid + l.dir * PIVOT_M);
-    const b = pointAt(l, mid - l.dir * PIVOT_M);
+    const a = pointAt(l, mid + PIVOT_M);
+    const b = pointAt(l, mid - PIVOT_M);
     const d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1;
     out.push({
       kind: i === 0 ? "front" : i === CAR_LENGTHS.length - 1 ? "rear" : i === 1 ? "panto" : "mid",

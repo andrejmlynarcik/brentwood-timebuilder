@@ -1,5 +1,15 @@
 // Street life: traffic lights, cars and buses (trains: trains.ts). Pure TypeScript: no React, no map imports.
-import { planBuses, startBuses, stepBuses, type Bus, type BusRun } from "./buses";
+import {
+  BUS_ROUTES,
+  openRoads,
+  busPlans,
+  startBuses,
+  stepBuses,
+  type Bus,
+  type BusRun,
+  type RawDrive,
+} from "./buses";
+import { tileIdAt, type TileId } from "./grid";
 import { buildSignals, headAspect, legKey, type Signals } from "./signals";
 
 export type LL = [number, number];
@@ -53,7 +63,8 @@ export interface Graph {
   origin: LL;
   adj: Edge[][];
   signals: Signals;
-  index: Map<string, number>; // node at "lon,lat"
+  exits: number[]; // nodes where roads run on beyond the map
+  near: Map<number, [from: number, edge: Edge][]>; // roads by square: see roadsNear
 }
 
 export interface RoadIn {
@@ -62,10 +73,53 @@ export interface RoadIn {
   line: LL[];
 }
 
-export function buildGraph(roads: RoadIn[], street: StreetData): Graph {
-  const origin: LL = roads[0]?.line[0] ?? [0, 0];
+/** The roads traffic runs on, joined at their ends wherever they meet. */
+export interface Network {
+  roads: RoadIn[];
+  signals?: LL[];
+  exits?: LL[]; // where roads run on beyond the map
+  drives?: Record<string, RawDrive[]>; // how each bus line drives, by its number
+}
+
+/** network.json: whole millionths of a degree, as a first point and then steps. */
+export interface RawNetwork {
+  roads: number[][]; // class * 2 + one-way, then the line
+  signals: LL[];
+  exits: LL[];
+  drives: Record<string, RawDrive[]>;
+}
+
+export const networkFrom = (raw: RawNetwork): Network => ({
+  ...raw,
+  roads: raw.roads.map(([kind = 0, ...steps]) => {
+    let x = 0;
+    let y = 0;
+    const line: LL[] = [];
+    for (let i = 0; i < steps.length; i += 2) {
+      x += steps[i] ?? 0;
+      y += steps[i + 1] ?? 0;
+      line.push([x / 1e6, y / 1e6]);
+    }
+    return { cls: kind >> 1, line, ...(kind % 2 ? { oneWay: true } : {}) };
+  }),
+});
+
+const SQUARE_M = 40;
+const squareAt = (x: number, y: number) =>
+  (Math.floor(x / SQUARE_M) + 5000) * 10000 + Math.floor(y / SQUARE_M) + 5000;
+
+/** The stretches of road that may lie within r metres of a point, each from both its ends. */
+export function* roadsNear(g: Pick<Graph, "near">, p: LL, r: number): Generator<[number, Edge]> {
+  const reach = r + SQUARE_M / 2; // roads are filed at points half a square apart
+  for (let x = p[0] - reach; x < p[0] + reach + SQUARE_M; x += SQUARE_M)
+    for (let y = p[1] - reach; y < p[1] + reach + SQUARE_M; y += SQUARE_M)
+      yield* g.near.get(squareAt(x, y)) ?? [];
+}
+
+export function buildGraph(net: Network): Graph {
+  const origin: LL = net.roads[0]?.line[0] ?? [0, 0];
   const toM = (p: LL): LL => [(p[0] - origin[0]) * KX, (p[1] - origin[1]) * KY];
-  const index = new Map<string, number>();
+  const index = new Map<string, number>(); // node at "lon,lat"
   const pos: LL[] = [];
   const adj: Edge[][] = [];
   const node = (p: LL) => {
@@ -79,7 +133,23 @@ export function buildGraph(roads: RoadIn[], street: StreetData): Graph {
     }
     return i;
   };
-  for (const r of roads) {
+  const near: Graph["near"] = new Map();
+  const file = (from: number, e: Edge) => {
+    const a = pos[from] as LL;
+    const b = pos[e.to] as LL;
+    const steps = Math.ceil(e.len / (SQUARE_M / 2));
+    let last = -1;
+    for (let k = 0; k <= steps; k++) {
+      const f = k / steps;
+      const square = squareAt(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f);
+      if (square === last) continue;
+      last = square;
+      const there = near.get(square);
+      if (there) there.push([from, e]);
+      else near.set(square, [[from, e]]);
+    }
+  };
+  for (const r of net.roads) {
     if (r.cls > 2) continue; // footpaths carry no traffic
     for (let k = 1; k < r.line.length; k++) {
       const a = node(r.line[k - 1] as LL);
@@ -89,29 +159,30 @@ export function buildGraph(roads: RoadIn[], street: StreetData): Graph {
       const pb = pos[b] as LL;
       const len = Math.hypot(pb[0] - pa[0], pb[1] - pa[1]);
       if (len < 0.01) continue;
-      (adj[a] as Edge[]).push({ to: b, len, cls: r.cls });
-      (adj[b] as Edge[]).push({ to: a, len, cls: r.cls, ...(r.oneWay ? { wrongWay: true } : {}) });
+      const out: Edge = { to: b, len, cls: r.cls };
+      const back: Edge = { to: a, len, cls: r.cls, ...(r.oneWay ? { wrongWay: true } : {}) };
+      (adj[a] as Edge[]).push(out);
+      (adj[b] as Edge[]).push(back);
+      file(a, out);
+      file(b, back);
     }
   }
-  const nearest = (p: LL, max: number) => {
+  const nearest = (p: LL): number[] => {
     const m = toM(p);
     let best = -1;
-    let bestD = max;
-    for (let i = 0; i < pos.length; i++) {
+    let bestD = SIGNAL_SNAP_M;
+    for (const [i] of roadsNear({ near }, m, SIGNAL_SNAP_M)) {
       const q = pos[i] as LL;
       const d = Math.hypot(q[0] - m[0], q[1] - m[1]);
-      if (d <= bestD) {
-        bestD = d;
-        best = i;
-      }
+      if (d > bestD) continue;
+      bestD = d;
+      best = i;
     }
-    return best;
+    return best < 0 ? [] : [best];
   };
-  const signals = buildSignals(
-    { pos, adj },
-    street.signals.map((s) => nearest(s, SIGNAL_SNAP_M)).filter((n) => n >= 0),
-  );
-  return { pos, origin, adj, signals, index };
+  const signals = buildSignals({ pos, adj, near }, (net.signals ?? []).flatMap(nearest));
+  const exits = (net.exits ?? []).flatMap((p) => index.get(`${p[0]},${p[1]}`) ?? []);
+  return { pos, origin, adj, signals, exits, near };
 }
 
 /** One stretch of road between two nodes, in the direction it is driven. */
@@ -155,11 +226,23 @@ export function newVehicle(kind: Vehicle["kind"], from: number, e: Edge): Vehicl
 
 export interface Traffic {
   graph: Graph;
+  drives: Record<string, RawDrive[]>;
   vehicles: Vehicle[];
-  buses: Bus[]; // every bus in service, including those off the map
-  depot: Bus[]; // every bus the routes could have, in service or not
+  buses: Bus[]; // every bus in service, including those away from open land
+  depot: Map<string, Bus[]>; // every bus of the routes that have been worked out so far
+  /** Whether buses may be seen at a node. Beyond open land they are taken off the road. */
+  isOpen: (node: number) => boolean;
+  tileOf: (node: number) => TileId | null;
+  cars: CarArea | null; // null: cars drive the whole network
   t: number;
   rand: () => number;
+}
+
+/** The land cars are kept on, so that all of them are where the player can see them. */
+interface CarArea {
+  tiles: ReadonlySet<TileId>;
+  short: number; // cars still to be sent in
+  ways: [from: number, edge: Edge][]; // roads that lead onto it
 }
 
 export function mulberry(seed: number) {
@@ -213,48 +296,120 @@ function nextEdge(
 }
 
 export function createTraffic(
-  roads: RoadIn[],
-  street: StreetData,
+  net: Network,
   opts: { cars: number; buses: boolean; seed?: number },
 ): Traffic {
-  const graph = buildGraph(roads, street);
+  const graph = buildGraph(net);
   const rand = mulberry(opts.seed ?? 1840);
-  const mainNodes: number[] = [];
-  const anyNodes: number[] = [];
-  graph.adj.forEach((edges, i) => {
-    if (edges.length) anyNodes.push(i);
-    if (edges.some((e) => e.cls <= 1)) mainNodes.push(i);
-  });
-  const vehicles: Vehicle[] = [];
-  const spawn = (pool: number[]) => {
-    const from = pool[Math.floor(rand() * pool.length)];
-    if (from === undefined) return;
-    const edges = (graph.adj[from] ?? []).filter((e) => !e.wrongWay);
-    const e = edges[Math.floor(rand() * edges.length)] ?? graph.adj[from]?.[0];
-    if (!e) return;
-    vehicles.push({
-      ...newVehicle("car", from, e),
-      s: rand() * e.len * 0.5,
-      pace: 0.85 + rand() * 0.3,
-      tint: Math.floor(rand() * 1000),
-    });
+  const { origin } = graph;
+  const tiles = graph.pos.map((m) => tileIdAt([origin[0] + m[0] / KX, origin[1] + m[1] / KY]));
+  const sim: Traffic = {
+    graph,
+    drives: net.drives ?? {},
+    vehicles: [],
+    buses: [],
+    depot: new Map(),
+    isOpen: () => true,
+    tileOf: (node) => tiles[node] ?? null,
+    cars: null,
+    t: 0,
+    rand,
   };
-  // Most cars start on the bigger roads, where real traffic is.
-  for (let i = 0; i < opts.cars; i++)
-    spawn(i % 4 === 0 || !mainNodes.length ? anyNodes : mainNodes);
-  const buses = opts.buses ? startBuses(graph, planBuses(graph)) : [];
-  for (const b of buses) if (b.vehicle) vehicles.push(b.vehicle);
-  return { graph, vehicles, buses, depot: buses, t: 0, rand };
+  addCars(
+    sim,
+    graph.pos.map((_, i) => i),
+    opts.cars,
+  );
+  if (opts.buses) setBusFleet(sim, Object.fromEntries(BUS_ROUTES.map((r) => [r.no, r.buses])));
+  return sim;
 }
 
-/** Puts only this many buses of each route into service; the others leave the road. */
-export function setBusFleet(sim: Traffic, fleet: Record<string, number>): void {
-  const out: Record<string, number> = {};
-  const buses = sim.depot.filter(({ plan }) => {
-    const no = plan.route.no;
-    out[no] = (out[no] ?? 0) + 1;
-    return (out[no] ?? 0) <= (fleet[no] ?? 0);
+function sendCar(sim: Traffic, from: number, e: Edge, s: number): void {
+  sim.vehicles.push({
+    ...newVehicle("car", from, e),
+    s,
+    pace: 0.85 + sim.rand() * 0.3,
+    tint: Math.floor(sim.rand() * 1000),
   });
+}
+
+/** Scatters cars over some nodes. Most start on the bigger roads, where real traffic is. */
+function addCars(sim: Traffic, nodes: number[], count: number): void {
+  const { graph: g, rand } = sim;
+  const any = nodes.filter((i) => g.adj[i]?.length);
+  const main = any.filter((i) => g.adj[i]?.some((e) => e.cls <= 1));
+  for (let i = 0; i < count; i++) {
+    const pool = i % 4 === 0 || !main.length ? any : main;
+    const from = pool[Math.floor(rand() * pool.length)];
+    if (from === undefined) return;
+    const edges = (g.adj[from] ?? []).filter((e) => !e.wrongWay);
+    const e = edges[Math.floor(rand() * edges.length)] ?? g.adj[from]?.[0];
+    if (e) sendCar(sim, from, e, rand() * e.len * 0.5);
+  }
+}
+
+const CARS_PER_KM = [5, 1.7, 0.4]; // by road class
+
+/**
+ * Keeps the cars on these tiles, as many as their roads call for but never more than max. Cars
+ * already there drive on; tiles that are new to them are filled at once.
+ */
+export function setCarArea(sim: Traffic, tiles: ReadonlySet<TileId>, max: number): void {
+  const { graph: g, tileOf } = sim;
+  const inside = (i: number) => {
+    const t = tileOf(i);
+    return t !== null && tiles.has(t);
+  };
+  const before = sim.cars?.tiles ?? new Set<TileId>();
+  const fresh: number[] = [];
+  const ways: CarArea["ways"] = [];
+  let wanted = 0;
+  let wantedFresh = 0;
+  g.adj.forEach((edges, i) => {
+    if (!inside(i)) {
+      for (const e of edges) if (!e.wrongWay && e.cls < 2 && inside(e.to)) ways.push([i, e]);
+      return;
+    }
+    let here = 0;
+    for (const e of edges) here += (e.len / 2000) * (CARS_PER_KM[e.cls] ?? 0);
+    wanted += here;
+    if (before.has(tileOf(i) as TileId)) return;
+    fresh.push(i);
+    wantedFresh += here;
+  });
+  const thin = Math.min(1, max / (wanted || 1));
+  const target = Math.round(wanted * thin);
+  const buses = sim.vehicles.filter((v) => v.kind === "bus");
+  const cars = sim.vehicles.filter((v) => v.kind === "car" && (inside(v.from) || inside(v.to)));
+  sim.vehicles = cars.slice(0, Math.max(0, target));
+  addCars(sim, fresh, Math.min(target - sim.vehicles.length, Math.round(wantedFresh * thin)));
+  sim.cars = { tiles, ways, short: target - sim.vehicles.length };
+  sim.vehicles.push(...buses);
+}
+
+/** Takes away cars that have left their land, and sends as many in along the roads onto it. */
+function recycleCars(sim: Traffic): void {
+  const area = sim.cars;
+  if (!area) return;
+  const inside = (i: number) => {
+    const t = sim.tileOf(i);
+    return t !== null && area.tiles.has(t);
+  };
+  const all = sim.vehicles.length;
+  sim.vehicles = sim.vehicles.filter((v) => v.kind === "bus" || inside(v.from) || inside(v.to));
+  area.short += all - sim.vehicles.length;
+  if (area.short <= 0 || !area.ways.length) return;
+  // Bigger roads bring more of them; a road with a car still at its start is busy.
+  const pick = () => area.ways[Math.floor(sim.rand() * area.ways.length)] as [number, Edge];
+  let way = pick();
+  for (let i = 0; i < 3 && way[1].cls > 0; i++) way = pick();
+  const [from, e] = way;
+  if (sim.vehicles.some((v) => v.from === from && v.to === e.to && v.s < 12)) return;
+  sendCar(sim, from, e, 0);
+  area.short--;
+}
+
+function setBuses(sim: Traffic, buses: Bus[]): void {
   // Ranks run from 0 without gaps, because activeVehicles() takes the lowest share of them.
   buses.forEach((b, i) => {
     b.rank = i;
@@ -263,6 +418,35 @@ export function setBusFleet(sim: Traffic, fleet: Record<string, number>): void {
   sim.buses = buses;
   const onRoad = buses.flatMap((b) => (b.vehicle ? [b.vehicle] : []));
   sim.vehicles = [...sim.vehicles.filter((v) => v.kind === "car"), ...onRoad];
+}
+
+/** Puts only this many buses of each route into service; the others leave the road. */
+export function setBusFleet(sim: Traffic, fleet: Record<string, number>): void {
+  const wanted = BUS_ROUTES.filter((r) => (fleet[r.no] ?? 0) > 0);
+  for (const plan of busPlans(
+    sim.graph,
+    sim.drives,
+    wanted.filter((r) => !sim.depot.has(r.no)),
+  ))
+    sim.depot.set(plan.route.no, startBuses(sim.graph, plan, sim.isOpen));
+  const all = wanted.map((r) => (sim.depot.get(r.no) ?? []).slice(0, fleet[r.no]));
+  // The first bus of every route comes before the second of any, so quiet hours thin them evenly.
+  const most = Math.max(0, ...all.map((b) => b.length));
+  setBuses(sim, Array.from({ length: most }, (_, k) => all.flatMap((b) => b[k] ?? [])).flat());
+}
+
+/** Shows buses on this land only. Those already on it drive on undisturbed. */
+export function setBusLand(sim: Traffic, isOpen: (tile: TileId) => boolean): void {
+  const known = new Map<TileId, boolean>();
+  sim.isOpen = (node) => {
+    const t = sim.tileOf(node);
+    if (t === null) return false;
+    if (!known.has(t)) known.set(t, isOpen(t));
+    return known.get(t) === true;
+  };
+  for (const buses of sim.depot.values())
+    for (const bus of buses) openRoads(sim.graph, bus, sim.isOpen);
+  setBuses(sim, sim.buses);
 }
 
 /** Chooses the road ahead, one junction at a time, until enough of it is known. */
@@ -359,6 +543,7 @@ function drive(sim: Traffic, v: Vehicle, ds: number): void {
 /** Moves everything on by dt seconds. Only the share of vehicles that is out takes part. */
 export function stepTraffic(sim: Traffic, dt: number, share = 1): void {
   sim.t += dt;
+  recycleCars(sim);
   stepBuses(sim, dt);
   const out = activeVehicles(sim, share);
   const onLeg = new Map<string, Vehicle[]>();

@@ -2,7 +2,7 @@
 // that adds them up. Pure TypeScript: no React, no map imports.
 // Prices and thresholds are in TUNING here, COUNCIL and SERVICES in council.ts, and FOOTBALL in
 // football.ts, so the game can be rebalanced without touching the rules.
-import { BUS_ROUTES, BUS_STOPS, type BusRoute } from "./buses";
+import { BUS_ROUTES, tilesOfStops, type BusRoute } from "./buses";
 import {
   COUNCIL,
   SERVICES,
@@ -51,6 +51,7 @@ export const TUNING = {
     doubleDeckerPrice: 60_000,
     minStops: 2, // stops of the route on land you own
     faresPerStop: 1500, // pounds a day for each such stop
+    mostStops: 26, // a bus is full by then: more stops earn nothing extra
     doubleDeckerFares: 1.4,
     running: 2000, // pounds a day
   },
@@ -255,14 +256,18 @@ const owns = (tiles: ReadonlySet<TileId>, c: [number, number]) => {
 
 /** How many of a route's stops are on the player's land. */
 export function openStops(route: BusRoute, tiles: ReadonlySet<TileId>): number {
-  const names = new Set(route.trips.flat().filter((p) => p in BUS_STOPS));
-  return [...names].filter((p) => owns(tiles, BUS_STOPS[p as keyof typeof BUS_STOPS].c)).length;
+  return tilesOfStops(route).filter((t) => tiles.has(t)).length;
 }
+/** The bus lines with enough stops on this land to be bought. */
+export const linesOn = (tiles: ReadonlySet<TileId>): BusRoute[] =>
+  BUS_ROUTES.filter((r) => openStops(r, tiles) >= TUNING.bus.minStops);
 export const busPrice = (r: BusRoute) =>
   r.doubleDecker ? TUNING.bus.doubleDeckerPrice : TUNING.bus.price;
 export const busProfit = (r: BusRoute, stops: number) =>
   Math.round(
-    stops * TUNING.bus.faresPerStop * (r.doubleDecker ? TUNING.bus.doubleDeckerFares : 1),
+    Math.min(stops, TUNING.bus.mostStops) *
+      TUNING.bus.faresPerStop *
+      (r.doubleDecker ? TUNING.bus.doubleDeckerFares : 1),
   ) - TUNING.bus.running;
 export const trainProfit = (people: number) =>
   TUNING.train.fares + people * TUNING.train.faresPerPerson - TUNING.train.running;
