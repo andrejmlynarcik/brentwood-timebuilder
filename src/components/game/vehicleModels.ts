@@ -47,7 +47,7 @@ function valueAt(line: Line, x: number): number {
   return line[line.length - 1]?.[1] ?? 0;
 }
 
-function coloured(g: THREE.BufferGeometry, colour: string): THREE.BufferGeometry {
+export function coloured(g: THREE.BufferGeometry, colour: string): THREE.BufferGeometry {
   const out = g.index ? g.toNonIndexed() : g;
   out.deleteAttribute("uv");
   const c = new THREE.Color(colour);
@@ -58,13 +58,13 @@ function coloured(g: THREE.BufferGeometry, colour: string): THREE.BufferGeometry
   return out;
 }
 
-const plain = (g: THREE.BufferGeometry) => {
+export const plain = (g: THREE.BufferGeometry) => {
   const out = g.index ? g.toNonIndexed() : g;
   out.deleteAttribute("uv");
   return out;
 };
 
-function block(at: V3, size: V3, yaw = 0, pitch = 0): THREE.BufferGeometry {
+export function block(at: V3, size: V3, yaw = 0, pitch = 0): THREE.BufferGeometry {
   return new THREE.BoxGeometry(...size)
     .rotateZ(pitch)
     .rotateY(yaw)

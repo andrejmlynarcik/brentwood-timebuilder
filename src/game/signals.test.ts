@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { withOneWay } from "./buses";
 import { aspectAt, cycleOf, headAspect, type SignalSite } from "./signals";
 import {
   EMPTY_STREET,
@@ -49,7 +50,7 @@ describe("Brentwood's lights", () => {
     line,
   }));
   const signals: LL[] = load("brentwood-street").signals;
-  const sim = createTraffic(roads, { ...EMPTY_STREET, signals }, { cars: 160, buses: 8 });
+  const sim = createTraffic(withOneWay(roads), { ...EMPTY_STREET, signals }, { cars: 160, buses: true });
   const lights = sim.graph.signals;
   const siteNear = (lon: number, lat: number) => {
     const m = [(lon - sim.graph.origin[0]) * KX, (lat - sim.graph.origin[1]) * KY] as const;
@@ -96,7 +97,7 @@ describe("Brentwood's lights", () => {
       if (i > 3000) idle += sim.vehicles.filter((v) => v.speed < 0.1).length / sim.vehicles.length;
     }
     expect(ranRed).toBe(0);
-    expect(Math.min(...moved.values())).toBeGreaterThan(300); // nobody stuck in ten minutes
+    expect(Math.min(...[...moved].flatMap(([v, m]) => (v.kind === "car" ? [m] : [])))).toBeGreaterThan(300); // nobody stuck in ten minutes
     expect(idle / 3000).toBeLessThan(0.5);
   }, 60000);
 });

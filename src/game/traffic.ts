@@ -1,4 +1,5 @@
 // Street life: traffic lights, cars, buses and trains. Pure TypeScript: no React, no map imports.
+import { planBuses, startBuses, stepBuses, type Bus, type BusRun } from "./buses";
 import { buildSignals, headAspect, legKey, type Signals } from "./signals";
 
 export type LL = [number, number];
@@ -27,13 +28,11 @@ export const KY = 110540;
 
 /** Gap left between a stopped vehicle's nose and the stop line. */
 export const STOP_GAP_M = 1;
-export const BUS_STOP_WAIT_S = 4;
 export const TRAIN_STOP_WAIT_S = 8;
 const CAR_SPEED = [11, 9, 6]; // m/s by road class
 const CLASS_PULL = [16, 4, 1]; // how strongly a turn prefers bigger roads
 const LANE_OFFSET = [1.75, 1.25, 0.8]; // metres left of the centre line (UK: drive on the left)
 const SIGNAL_SNAP_M = 20;
-const STOP_SNAP_M = 30;
 const ACCEL = 2.2; // m/s²
 const BRAKE = 3; // comfortable braking, m/s²
 const HARD_BRAKE = 4.5; // drivers who would need more than this carry on through amber
@@ -55,7 +54,7 @@ export interface Graph {
   origin: LL;
   adj: Edge[][];
   signals: Signals;
-  stop: boolean[]; // a bus stop is beside this node
+  index: Map<string, number>; // node at "lon,lat"
 }
 
 export interface RoadIn {
@@ -113,12 +112,7 @@ export function buildGraph(roads: RoadIn[], street: StreetData): Graph {
     { pos, adj },
     street.signals.map((s) => nearest(s, SIGNAL_SNAP_M)).filter((n) => n >= 0),
   );
-  const stop = pos.map(() => false);
-  for (const s of street.stops) {
-    const n = nearest(s.c, STOP_SNAP_M);
-    if (n >= 0) stop[n] = true;
-  }
-  return { pos, origin, adj, signals, stop };
+  return { pos, origin, adj, signals, index };
 }
 
 /** One stretch of road between two nodes, in the direction it is driven. */
@@ -140,6 +134,7 @@ export interface Vehicle {
   wait: number; // seconds left standing at a bus stop
   haltIn?: number; // metres to the next place it has to pull up, if it has one
   tint: number;
+  run?: BusRun; // buses only: the route being driven
 }
 
 export function newVehicle(kind: Vehicle["kind"], from: number, e: Edge): Vehicle {
@@ -182,6 +177,7 @@ const TRAIN_SPEED = 24;
 export interface Traffic {
   graph: Graph;
   vehicles: Vehicle[];
+  buses: Bus[]; // every bus in service, including those off the map
   tracks: Track[];
   trains: Train[];
   t: number;
@@ -198,14 +194,26 @@ function mulberry(seed: number) {
   };
 }
 
-/** Picks the next stretch of road at a junction: mostly straight on, mostly along bigger roads. */
-function nextEdge(g: Graph, from: number, at: number, bus: boolean, rand: () => number): Edge | null {
+/**
+ * Picks the next stretch of road at a junction. Buses follow their route, and get null where it
+ * leaves the map; everyone else goes mostly straight on, mostly along bigger roads.
+ */
+function nextEdge(
+  g: Graph,
+  from: number,
+  at: number,
+  run: BusRun | undefined,
+  rand: () => number,
+): Edge | null {
   const all = g.adj[at] ?? [];
-  let options = all.filter((e) => e.to !== from);
-  if (bus) {
-    const main = options.filter((e) => e.cls <= 1);
-    if (main.length) options = main;
+  if (run) {
+    const to = run.trip.nodes[run.planned + 1];
+    const e = all.find((x) => x.to === to);
+    if (!e) return null;
+    run.planned++;
+    return e;
   }
+  let options = all.filter((e) => e.to !== from);
   const allowed = options.filter((e) => !e.wrongWay);
   if (allowed.length) options = allowed;
   if (options.length === 0) options = all; // dead end: turn round
@@ -259,7 +267,7 @@ function makeTrack(line: LL[], origin: LL, station: LL | null): Track {
 export function createTraffic(
   roads: RoadIn[],
   street: StreetData,
-  opts: { cars: number; buses: number; seed?: number },
+  opts: { cars: number; buses: boolean; seed?: number },
 ): Traffic {
   const graph = buildGraph(roads, street);
   const rand = mulberry(opts.seed ?? 1840);
@@ -270,22 +278,24 @@ export function createTraffic(
     if (edges.some((e) => e.cls <= 1)) mainNodes.push(i);
   });
   const vehicles: Vehicle[] = [];
-  const spawn = (kind: Vehicle["kind"], pool: number[]) => {
+  const spawn = (pool: number[]) => {
     const from = pool[Math.floor(rand() * pool.length)];
     if (from === undefined) return;
-    const edges = (graph.adj[from] ?? []).filter((e) => !e.wrongWay && (kind === "car" || e.cls <= 1));
+    const edges = (graph.adj[from] ?? []).filter((e) => !e.wrongWay);
     const e = edges[Math.floor(rand() * edges.length)] ?? graph.adj[from]?.[0];
     if (!e) return;
     vehicles.push({
-      ...newVehicle(kind, from, e),
+      ...newVehicle("car", from, e),
       s: rand() * e.len * 0.5,
-      pace: (kind === "bus" ? 0.75 : 0.85) + rand() * 0.3,
+      pace: 0.85 + rand() * 0.3,
       tint: Math.floor(rand() * 1000),
     });
   };
   // Most cars start on the bigger roads, where real traffic is.
-  for (let i = 0; i < opts.cars; i++) spawn("car", i % 4 === 0 || !mainNodes.length ? anyNodes : mainNodes);
-  for (let i = 0; i < opts.buses; i++) spawn("bus", mainNodes.length ? mainNodes : anyNodes);
+  for (let i = 0; i < opts.cars; i++)
+    spawn(i % 4 === 0 || !mainNodes.length ? anyNodes : mainNodes);
+  const buses = opts.buses ? startBuses(graph, planBuses(graph)) : [];
+  for (const b of buses) if (b.vehicle) vehicles.push(b.vehicle);
 
   // Trains stop level with the middle of the platforms; the station point itself marks the entrance.
   const platformPts = street.platforms.flatMap((p) => p.g);
@@ -299,7 +309,8 @@ export function createTraffic(
   const trains: Train[] = [];
   const first = tracks[0];
   const last = tracks[tracks.length - 1];
-  if (first) trains.push({ track: 0, dir: 1, s: Math.max(0, first.stopAt - 500), wait: 0, called: false });
+  if (first)
+    trains.push({ track: 0, dir: 1, s: Math.max(0, first.stopAt - 500), wait: 0, called: false });
   if (last && tracks.length > 1)
     trains.push({
       track: tracks.length - 1,
@@ -308,7 +319,7 @@ export function createTraffic(
       wait: 0,
       called: false,
     });
-  return { graph, vehicles, tracks, trains, t: 0, rand };
+  return { graph, vehicles, buses, tracks, trains, t: 0, rand };
 }
 
 /** Chooses the road ahead, one junction at a time, until enough of it is known. */
@@ -316,7 +327,7 @@ function planAhead(sim: Traffic, v: Vehicle): void {
   let known = v.len - v.s + v.ahead.reduce((m, l) => m + l.len, 0);
   while (known < PLAN_M) {
     const last = v.ahead[v.ahead.length - 1] ?? v;
-    const e = nextEdge(sim.graph, last.from, last.to, v.kind === "bus", sim.rand);
+    const e = nextEdge(sim.graph, last.from, last.to, v.run, sim.rand);
     if (!e) return;
     v.ahead.push({ ...e, from: last.to });
     known += e.len;
@@ -368,7 +379,6 @@ function limits(sim: Traffic, v: Vehicle, onLeg: Map<string, Vehicle[]>) {
       }
     }
     if (i === legs.length - 1) speed = Math.min(speed, brakeTo(end)); // the way ends here
-    if (v.kind === "bus" && g.stop[leg.to]) speed = Math.min(speed, brakeTo(end, 1));
     const next = legs[i + 1];
     if (next) {
       const a = g.pos[leg.from] as LL;
@@ -395,23 +405,18 @@ function drive(sim: Traffic, v: Vehicle, ds: number): void {
     v.trail.unshift({ from: v.from, to: v.to, len: v.len, cls: v.cls });
     let kept = 0;
     v.trail = v.trail.filter((l) => (kept += l.len) - l.len < TRAIL_M);
-    const calls = v.kind === "bus" && sim.graph.stop[v.to];
-    v.s = calls ? 0 : v.s - v.len;
+    v.s -= v.len;
     v.from = next.from;
     v.to = next.to;
     v.len = next.len;
     v.cls = next.cls;
-    if (calls) {
-      v.wait = BUS_STOP_WAIT_S;
-      v.speed = 0;
-      return;
-    }
   }
 }
 
 /** Moves everything on by dt seconds. Only the share of vehicles that is out takes part. */
 export function stepTraffic(sim: Traffic, dt: number, share = 1): void {
   sim.t += dt;
+  stepBuses(sim, dt);
   const out = activeVehicles(sim, share);
   const onLeg = new Map<string, Vehicle[]>();
   for (const v of out) {
@@ -474,7 +479,8 @@ function lanePoint(g: Graph, v: Vehicle, d: number): LL {
   let leg: Leg = v;
   let s = v.s + d;
   let i = 0; // 0 is the current leg, above it the plan, below it the trail
-  const at = (k: number): Leg | undefined => (k === 0 ? v : k > 0 ? v.ahead[k - 1] : v.trail[-k - 1]);
+  const at = (k: number): Leg | undefined =>
+    k === 0 ? v : k > 0 ? v.ahead[k - 1] : v.trail[-k - 1];
   for (let next = at(1); s > leg.len && next; next = at(i + 1)) {
     s -= leg.len;
     leg = next;
@@ -527,7 +533,7 @@ export function vehiclePose(sim: Traffic, v: Vehicle): Pose {
 /** Where each carriage of a train is; carriages beyond the ends of the track are left out. */
 export function trainPoses(sim: Traffic, tr: Train): Pose[] {
   const track = sim.tracks[tr.track];
-  if (!track || tr.wait > 0 && !tr.called) return [];
+  if (!track || (tr.wait > 0 && !tr.called)) return [];
   const out: Pose[] = [];
   for (let i = 0; i < TRAIN_CARS; i++) {
     const s = tr.s - tr.dir * (i + 0.5) * TRAIN_CAR_M;
@@ -554,11 +560,12 @@ export function trainPoses(sim: Traffic, tr: Train): Pose[] {
 
 /** The vehicles out on the road when only this share of them is driving (0 to 1). */
 export function activeVehicles(sim: Traffic, share: number): Vehicle[] {
-  const total = { car: 0, bus: 0 };
-  for (const v of sim.vehicles) total[v.kind]++;
-  const seen = { car: 0, bus: 0 };
   const k = Math.min(1, Math.max(0, share));
-  return sim.vehicles.filter((v) => seen[v.kind]++ < Math.ceil(total[v.kind] * k));
+  const cars = Math.ceil(sim.vehicles.filter((v) => v.kind === "car").length * k);
+  const buses = Math.ceil(sim.buses.length * k);
+  let seen = 0;
+  // Buses go by rank, not order, so none vanishes mid-road when another leaves the map.
+  return sim.vehicles.filter((v) => (v.run ? v.tint < buses : v.kind === "bus" || seen++ < cars));
 }
 
 const LAMP_GAP_M = [38, 48, 75]; // by road class
@@ -592,7 +599,8 @@ export function scatterLamps(roads: RoadIn[], real: LL[], seed = 1840): LL[] {
           a[0] + (b[0] - a[0]) * f + ((-dy / len) * side * flip) / KX,
           a[1] + (b[1] - a[1]) * f + ((dx / len) * side * flip) / KY,
         ];
-        if (!real.some((q) => Math.hypot((q[0] - p[0]) * KX, (q[1] - p[1]) * KY) < LAMP_CLEAR_M)) out.push(p);
+        if (!real.some((q) => Math.hypot((q[0] - p[0]) * KX, (q[1] - p[1]) * KY) < LAMP_CLEAR_M))
+          out.push(p);
         next += gap * (0.7 + rand() * 0.6);
       }
       next -= len;
