@@ -1,0 +1,262 @@
+[
+ {
+  "key": "school",
+  "name": "Brentwood School",
+  "file": "br_school.glb",
+  "at": [
+   0.3075035,
+   51.619966
+  ],
+  "rotation": 0,
+  "triangles": 4978,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "station",
+  "name": "Brentwood station",
+  "file": "br_station.glb",
+  "at": [
+   0.299465,
+   51.61381
+  ],
+  "rotation": 0,
+  "triangles": 1754,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "stthomas",
+  "name": "St Thomas of Canterbury church",
+  "file": "br_stthomas.glb",
+  "at": [
+   0.304627,
+   51.61967
+  ],
+  "rotation": 0,
+  "triangles": 1752,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "hospital",
+  "name": "Brentwood Community Hospital",
+  "file": "br_hospital.glb",
+  "at": [
+   0.316522,
+   51.623308
+  ],
+  "rotation": 0,
+  "triangles": 4728,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "gardenersarms",
+  "name": "The Gardeners Arms",
+  "file": "br_gardenersarms.glb",
+  "at": [
+   0.299203,
+   51.61917
+  ],
+  "rotation": 0,
+  "triangles": 1634,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "square",
+  "name": "The Square",
+  "file": "br_square.glb",
+  "at": [
+   0.298303,
+   51.618929
+  ],
+  "rotation": 0,
+  "triangles": 2609,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "library",
+  "name": "Brentwood Library",
+  "file": "br_library.glb",
+  "at": [
+   0.303172,
+   51.618945
+  ],
+  "rotation": 0,
+  "triangles": 1530,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "baptistchurch",
+  "name": "Brentwood Baptist Church",
+  "file": "br_baptistchurch.glb",
+  "at": [
+   0.302987,
+   51.618152
+  ],
+  "rotation": 0,
+  "triangles": 3166,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "sawyerschurch",
+  "name": "Sawyers Church",
+  "file": "br_sawyerschurch.glb",
+  "at": [
+   0.307015,
+   51.622504
+  ],
+  "rotation": 0,
+  "triangles": 1370,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1692466561388139\">Photos</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "key": "prepschool",
+  "name": "Brentwood Preparatory School",
+  "file": "br_prepschool.glb",
+  "at": [
+   0.311942,
+   51.62283
+  ],
+  "rotation": 0,
+  "triangles": 4056,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "coptfoldcarpark",
+  "name": "Coptfold Road Multi-Storey Car Park",
+  "file": "br_coptfoldcarpark.glb",
+  "at": [
+   0.301666,
+   51.618528
+  ],
+  "rotation": 0,
+  "triangles": 1769,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "sthelensjuniorschool",
+  "name": "St Helen's Catholic Junior School",
+  "file": "br_sthelensjuniorschool.glb",
+  "at": [
+   0.303309,
+   51.628612
+  ],
+  "rotation": 0,
+  "triangles": 4332,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "anytimefitness",
+  "name": "Anytime Fitness",
+  "file": "br_anytimefitness.glb",
+  "at": [
+   0.297763,
+   51.619707
+  ],
+  "rotation": 0,
+  "triangles": 3806,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "terissbar",
+  "name": "Teriss Bar",
+  "file": "br_terissbar.glb",
+  "at": [
+   0.300073,
+   51.619404
+  ],
+  "rotation": 0,
+  "triangles": 608,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "coral",
+  "name": "Coral",
+  "file": "br_coral.glb",
+  "at": [
+   0.300171,
+   51.619556
+  ],
+  "rotation": 0,
+  "triangles": 2006,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "hqbarbers",
+  "name": "HQ Barbers Station",
+  "file": "br_hqbarbers.glb",
+  "at": [
+   0.300196,
+   51.61941
+  ],
+  "rotation": 0,
+  "triangles": 695,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "heyjoe",
+  "name": "Hey Joe",
+  "file": "br_heyjoe.glb",
+  "at": [
+   0.300386,
+   51.619422
+  ],
+  "rotation": 0,
+  "triangles": 1224,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "willianhbrown",
+  "name": "William H Brown",
+  "file": "br_willianhbrown.glb",
+  "at": [
+   0.300479,
+   51.619462
+  ],
+  "rotation": 0,
+  "triangles": 1283,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "hubhairdressing",
+  "name": "HUB Hairdressing",
+  "file": "br_hubhairdressing.glb",
+  "at": [
+   0.300722,
+   51.619535
+  ],
+  "rotation": 0,
+  "triangles": 840,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "key": "imperialpeking",
+  "name": "Imperial Peking",
+  "file": "br_imperialpeking.glb",
+  "at": [
+   0.301673,
+   51.620726
+  ],
+  "rotation": 0,
+  "triangles": 2542,
+  "source": "streetview",
+  "credit": null
+ }
+]

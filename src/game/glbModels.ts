@@ -86,15 +86,12 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'The Swan model based on <a href="https://commons.wikimedia.org/wiki/File:High_Street,_Brentwood_-_geograph.org.uk_-_957099.jpg" target="_blank" rel="noreferrer">a photo by Martin Addison</a>, CC BY-SA 2.0',
   },
-  // Brentwood School. Large OSM plot on the Ingrave Road side of town; the red-brick
-  // Victorian school, clock tower, cupola, railings and "OPEN MORNING" banner follow
-  // John Winfield's Geograph photo (see tools/blender/).
+  // Brentwood School. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   school: {
-    url: "/models/school.glb",
+    url: "/models/br_school.glb",
     at: [0.3075035, 51.619966],
     rotation: 0,
-    credit:
-      'Brentwood School model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_School_(Essex).jpg" target="_blank" rel="noreferrer">a photo by John Winfield</a>, CC BY-SA 2.0',
   },
   // Brentwood Theatre, 15 Shenfield Road, set behind the Hermitage. OSM way 551333853
   // outline; the yellow walls, curved grey canopy roof, blue column, upper windows,
@@ -118,27 +115,19 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Brentwood Town Hall model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_Town_Hall_2023.jpg" target="_blank" rel="noreferrer">a 2023 photo by Richard Kelly</a>, CC BY-SA 4.0',
   },
-  // Brentwood Railway Station, Queens Road. OSM way 121250133 outline; the red-brick
-  // Victorian station building, gabled bays, tile roofs, purple Elizabeth line fascia
-  // and teal entrance doors follow Sunil060902's 2022 photo, with the platform canopy
-  // from Smiley.toerist's 2016 interior photo (see tools/blender/).
+  // Brentwood station. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   station: {
-    url: "/models/station.glb",
+    url: "/models/br_station.glb",
     at: [0.299465, 51.61381],
     rotation: 0,
-    credit:
-      'Brentwood station model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_station_3rd_June_2022_01.jpg" target="_blank" rel="noreferrer">a 2022 photo by Sunil060902</a>, CC BY-SA 4.0',
   },
-  // St Thomas of Canterbury Church, Saint Thomas Road. OSM way 148525687 outline;
-  // the knapped-flint cruciform church, west tower with clock and louvred belfry,
-  // and tall slate broach spire with lucarnes follow John Salmon's Geograph photos
-  // and ECetc Church Photos' tower view (see tools/blender/).
+  // St Thomas of Canterbury church. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   stthomas: {
-    url: "/models/stthomas.glb",
+    url: "/models/br_stthomas.glb",
     at: [0.304627, 51.61967],
     rotation: 0,
-    credit:
-      'St Thomas model based on <a href="https://commons.wikimedia.org/wiki/File:St_Thomas_of_Canterbury,_Brentwood_-_geograph.org.uk_-_2657566.jpg" target="_blank" rel="noreferrer">photos by John Salmon</a>, CC BY-SA 2.0, and <a href="https://commons.wikimedia.org/wiki/File:St_Thomas_of_Canterbury_Church_Tower,_Brentwood,_Essex.jpg" target="_blank" rel="noreferrer">ECetc Church Photos</a>, CC BY 4.0',
   },
   // The Baytree Centre, off the High Street by Becket's Chapel. OSM way 156883797
   // outline; the Y-shaped covered mall, brick and rendered elevations, shopfronts,
@@ -151,15 +140,12 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'Baytree Centre model based on <a href="https://commons.wikimedia.org/wiki/File:Baytree_and_Becket%27s_Chapel_-_geograph.org.uk_-_3359817.jpg" target="_blank" rel="noreferrer">a photo by Glyn Baker</a>, CC BY-SA 2.0',
   },
-  // Brentwood Community Hospital, Crescent Drive. OSM way 122850043 outline; the
-  // brown-brick ranges with hipped tile roofs, dormers and pedimented entrance bay
-  // follow John Winfield's Geograph photo of the north-east range (see tools/blender/).
+  // Brentwood Community Hospital. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "Brentwood Community Hospital": {
-    url: "/models/hospital.glb",
+    url: "/models/br_hospital.glb",
     at: [0.316522, 51.623308],
     rotation: 0,
-    credit:
-      'Hospital model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_Community_Hospital,_Brentwood,_Essex_-_geograph.org.uk_-_22892.jpg" target="_blank" rel="noreferrer">a photo by John Winfield</a>, CC BY-SA 2.0',
   },
   // Brentwood Fire Station, North Road. OSM plot outline; the grey concrete station,
   // three red appliance doors, window-strip tower, and projecting admin block with
@@ -246,12 +232,10 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       '<a target="_blank" rel="noreferrer" href="https://www.geograph.org.uk/photo/5527863">High Street, Brentwood</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
   },
-  // The Gardeners Arms, 27 Hart Street. OSM way 1059887754 outline; the red-brick
-  // corner pub with white ground-floor bay, black fascia lettering, dentil cornice
-  // and chamfered corner follows a 2017 pub-blog photograph used as reference
-  // (not redistributed; no photo credit is registered — see tools/blender/).
+  // The Gardeners Arms. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "The Gardeners Arms": {
-    url: "/models/gardenersarms.glb",
+    url: "/models/br_gardenersarms.glb",
     at: [0.299203, 51.61917],
     rotation: 0,
   },
@@ -278,42 +262,35 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.312881, 51.623282],
     rotation: 0,
   },
-  // The Square, High Street / Hart Street. OSM plot outline; the grey-brown brick
-  // apartment block with red-surround sash windows, cornice and dark shopfront
-  // follows a current Rightmove listing photograph used as reference (not
-  // redistributed; tenant fascia signage at street level is left blank — see
-  // tools/blender/).
+  // The Square. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "The Square": {
-    url: "/models/square.glb",
+    url: "/models/br_square.glb",
     at: [0.298303, 51.618929],
     rotation: 0,
   },
-  // Brentwood Library, Library Hill. OSM plot outline; the yellow stock-brick
-  // library block with strip windows, dark slate roof and recessed entrance follows
-  // the council's current directory photograph used as reference (not
-  // redistributed; no photo credit is registered — see tools/blender/).
+  // Brentwood Library. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "Brentwood Library": {
-    url: "/models/library.glb",
+    url: "/models/br_library.glb",
     at: [0.303172, 51.618945],
     rotation: 0,
   },
-  // Brentwood Baptist Church, Library Hill. OSM plot outline; the red-brick church
-  // hall with white sash windows, arched brick porch, slate roof and boundary wall
-  // follows current Google Street View imagery used as reference (not
-  // redistributed; no photo credit is registered — see tools/blender/).
+  // Brentwood Baptist Church. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "Brentwood Baptist Church": {
-    url: "/models/baptistchurch.glb",
+    url: "/models/br_baptistchurch.glb",
     at: [0.302987, 51.618152],
     rotation: 0,
   },
-  // Sawyers Church, Sawyers Hall Lane. OSM building outline (way 243825554); the
-  // modern red-brick church with glazed entrance gable, tall brick pier, flat foyer
-  // roof and barrel-vault hall follows current Google Street View imagery used as
-  // reference (not redistributed; no photo credit is registered — see tools/blender/).
+  // Sawyers Church. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "Sawyers Church": {
-    url: "/models/sawyerschurch.glb",
+    url: "/models/br_sawyerschurch.glb",
     at: [0.307015, 51.622504],
     rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1692466561388139">Photos</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
   },
   // Brentwood Ambulance Station, Merrymeade Chase. OSM way 891302809 outline; the
   // single-storey brick station with white fascia and roller-shutter vehicle bays
@@ -324,21 +301,17 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.306623, 51.624247],
     rotation: 0,
   },
-  // Brentwood Preparatory School, Middleton Hall Lane. OSM way 199011569 outline;
-  // the red-brick school with stone quoins, cream bay, gabled northern range and
-  // chimneys follows current Google Street View imagery used as reference (not
-  // redistributed; no photo credit is registered — see tools/blender/).
+  // Brentwood Preparatory School. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "Brentwood Preparatory School": {
-    url: "/models/prepschool.glb",
+    url: "/models/br_prepschool.glb",
     at: [0.311942, 51.62283],
     rotation: 0,
   },
-  // Coptfold Road Multi-Storey Car Park. OSM way 149534355 outline; the four-deck
-  // red-brick car park with dark open-deck slots, concrete slab edges and top-deck
-  // railing follows current Google Street View imagery used as reference (not
-  // redistributed; no photo credit is registered — see tools/blender/).
+  // Coptfold Road Multi-Storey Car Park. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "Coptfold Road Multi-Storey Car Park": {
-    url: "/models/coptfoldcarpark.glb",
+    url: "/models/br_coptfoldcarpark.glb",
     at: [0.301666, 51.618528],
     rotation: 0,
   },
@@ -487,22 +460,17 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.296566, 51.627395],
     rotation: 0,
   },
-  // St Helen's Catholic Junior School, Sawyers Hall Lane. OSM way 169276108 outline
-  // (added to the game data as a new civic plot — it was missing from the original
-  // plan); the low red-brick school blocks with dark pitched roofs, white windows
-  // and entrance sign panel follow current Google Street View imagery used as
-  // reference (not redistributed; no photo credit is registered — see tools/blender/).
+  // St Helen's Catholic Junior School. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "St Helen's Catholic Junior School": {
-    url: "/models/sthelensjuniorschool.glb",
+    url: "/models/br_sthelensjuniorschool.glb",
     at: [0.303309, 51.628612],
     rotation: 0,
   },
-  // Anytime Fitness, High Street (west end). OSM plot outline; the ground-floor
-  // gym with grey fascia and glazed frontage in a three-storey red-brick block
-  // with steep pitched roofs follows current Google Street View imagery used as
-  // reference (not redistributed; no photo credit is registered — see tools/blender/).
+  // Anytime Fitness. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "Anytime Fitness": {
-    url: "/models/anytimefitness.glb",
+    url: "/models/br_anytimefitness.glb",
     at: [0.297763, 51.619707],
     rotation: 0,
   },
@@ -573,12 +541,10 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.299976, 51.619649],
     rotation: 0,
   },
-  // Teriss Bar, High Street. OSM plot outline; the bar unit with black fascia
-  // and glazed frontage in a rendered block follows current Google Street View
-  // imagery used as reference (not redistributed; no photo credit is registered
-  // — see tools/blender/).
+  // Teriss Bar. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "Teriss Bar": {
-    url: "/models/terissbar.glb",
+    url: "/models/br_terissbar.glb",
     at: [0.300073, 51.619404],
     rotation: 0,
   },
@@ -589,39 +555,31 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.300158, 51.619958],
     rotation: 0,
   },
-  // Coral, High Street. OSM plot outline; the betting shop with blue fascia in
-  // a modern pale-rendered block follows current Google Street View imagery
-  // used as reference (not redistributed; no photo credit is registered — see
-  // tools/blender/).
+  // Coral. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   Coral: {
-    url: "/models/coral.glb",
+    url: "/models/br_coral.glb",
     at: [0.300171, 51.619556],
     rotation: 0,
   },
-  // HQ Barbers Station, High Street. OSM plot outline; the barber's unit with
-  // black fascia and glazed frontage in a rendered block follows current Google
-  // Street View imagery used as reference (not redistributed; no photo credit is
-  // registered — see tools/blender/).
+  // HQ Barbers Station. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "HQ Barbers Station": {
-    url: "/models/hqbarbers.glb",
+    url: "/models/br_hqbarbers.glb",
     at: [0.300196, 51.61941],
     rotation: 0,
   },
-  // Hey Joe, High Street. OSM plot outline; the bar unit with dark fascia and
-  // glazed frontage in a rendered block follows current Google Street View
-  // imagery used as reference (not redistributed; no photo credit is registered
-  // — see tools/blender/).
+  // Hey Joe. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "Hey Joe": {
-    url: "/models/heyjoe.glb",
+    url: "/models/br_heyjoe.glb",
     at: [0.300386, 51.619422],
     rotation: 0,
   },
-  // Willian H Brown, High Street. OSM plot outline; the estate agency with
-  // white fascia and glazed frontage in a rendered block follows current Google
-  // Street View imagery used as reference (not redistributed; no photo credit is
-  // registered — see tools/blender/).
+  // William H Brown. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "Willian H Brown": {
-    url: "/models/willianhbrown.glb",
+    url: "/models/br_willianhbrown.glb",
     at: [0.300479, 51.619462],
     rotation: 0,
   },
@@ -646,12 +604,10 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.300698, 51.620104],
     rotation: 0,
   },
-  // HUB Hairdressing, High Street. OSM plot outline; the salon unit with pale
-  // fascia and glazed frontage in a rendered block follows current Google Street
-  // View imagery used as reference (not redistributed; no photo credit is
-  // registered — see tools/blender/).
+  // HUB Hairdressing. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "HUB Hairdressing": {
-    url: "/models/hubhairdressing.glb",
+    url: "/models/br_hubhairdressing.glb",
     at: [0.300722, 51.619535],
     rotation: 0,
   },
@@ -699,12 +655,10 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.301561, 51.619897],
     rotation: 0,
   },
-  // Imperial Peking, High Street. OSM plot outline; the restaurant unit with
-  // dark fascia and glazed frontage in a grey-brick block follows current Google
-  // Street View imagery used as reference (not redistributed; no photo credit is
-  // registered — see tools/blender/).
+  // Imperial Peking. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // not redistributed); see tools/blender/brentwood-rest/.
   "Imperial Peking": {
-    url: "/models/imperialpeking.glb",
+    url: "/models/br_imperialpeking.glb",
     at: [0.301673, 51.620726],
     rotation: 0,
   },
@@ -986,6 +940,187 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     url: "/models/hs2_760.glb",
     at: [0.304882, 51.621267],
     rotation: 0,
+  },
+  // Romford town centre (25 plots, files rf_<plot id>). Plot outlines; fronts follow 2015+
+  // Mapillary and Wikimedia Commons photos and current Street View used as reference only
+  // (not redistributed); see tools/blender/romford/.
+  // High Street terrace (Aurae London)
+  "#64002": {
+    url: "/models/rf_64002.glb",
+    at: [0.178393, 51.577196],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=897181645916502">Photos</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Former pub, High Street
+  "#64232": {
+    url: "/models/rf_64232.glb",
+    at: [0.178312, 51.57755],
+    rotation: 0,
+  },
+  // Former Romford Brewery buildings (Havering Museum)
+  "#64255": {
+    url: "/models/rf_64255.glb",
+    at: [0.179606, 51.577783],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Former_Romford_Brewery_building_-_geograph.org.uk_-_5462424.jpg">Photo</a> by Richard Winch, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Former_Romford_Brewery_buildings,_High_Street,_Romford_-_geograph.org.uk_-_6648356.jpg">Photo</a> by Trevor Harris, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // High Street and South Street corner (Martine UK, Heritage Gold)
+  "#67882": {
+    url: "/models/rf_67882.glb",
+    at: [0.180266, 51.57808],
+    rotation: 0,
+  },
+  // High Street and North Street block with the Golden Lion (Bridal Shop)
+  "#64247": {
+    url: "/models/rf_64247.glb",
+    at: [0.179277, 51.578285],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Golden_Lion_Hotel,_Romford_-_geograph.org.uk_-_7274848.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Lloyds Bank, The Lamb and Market Place (Home Bargains)
+  "#67884": {
+    url: "/models/rf_67884.glb",
+    at: [0.180314, 51.578784],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Lamb,_Romford_-_geograph.org.uk_-_7274850.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Café Chateau
+  "#64261": {
+    url: "/models/rf_64261.glb",
+    at: [0.179699, 51.57886],
+    rotation: 0,
+  },
+  // Angel Way flats
+  "#64248": {
+    url: "/models/rf_64248.glb",
+    at: [0.179278, 51.57921],
+    rotation: 0,
+  },
+  // Cafe Shuttle row
+  "#64264": {
+    url: "/models/rf_64264.glb",
+    at: [0.179751, 51.579272],
+    rotation: 0,
+  },
+  // Orange tower, North Street
+  "#64243": {
+    url: "/models/rf_64243.glb",
+    at: [0.178903, 51.579593],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1912084209390306">Photos</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1467213834690479">Photos</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // North House (Eyelash Bar)
+  "#64259": {
+    url: "/models/rf_64259.glb",
+    at: [0.179642, 51.579943],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1032255665816083">Photos</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=24075572058747862">Photos</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Abacus and Romford Food & Wine
+  "#64233": {
+    url: "/models/rf_64233.glb",
+    at: [0.17833, 51.58075],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1722326785609302">Photos</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1394181645037745">Photos</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Fortune House row
+  "#64218": {
+    url: "/models/rf_64218.glb",
+    at: [0.177372, 51.580853],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1678589299905947">Photos</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Local Chinese Take Away row
+  "#64226": {
+    url: "/models/rf_64226.glb",
+    at: [0.177951, 51.581003],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1099334282778209">Photos</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // White house and shop, North Street
+  "#64214": {
+    url: "/models/rf_64214.glb",
+    at: [0.177216, 51.581125],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=4486471201596251">Photos</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Brown-brick terrace, North Street
+  "#64223": {
+    url: "/models/rf_64223.glb",
+    at: [0.177584, 51.581268],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=872068505496981">Photos</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=139685961506171">Photos</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Romford Bus Garage
+  "#64351": {
+    url: "/models/rf_64351.glb",
+    at: [0.175166, 51.583964],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Entrance_to_Romford_Bus_Garage_-_geograph.org.uk_-_7469658.jpg">Photo</a> by David Hillas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:External_view_of_Romford_Bus_Garage_(1)_(geograph_7469073).jpg">Photo</a> by David Hillas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:External_view_of_Romford_Bus_Garage_(2)_(geograph_7480504).jpg">Photo</a> by David Hillas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_bus_garage_-_North_Street_frontage_(geograph_7462368).jpg">Photo</a> by David Kemp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_bus_garage_-_Seymer_Road_frontage_(geograph_7462383).jpg">Photo</a> by David Kemp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1730163374925411">Photos</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=373764980566588">Photos</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Retro Giant, Quadrant Arcade
+  "#67904": {
+    url: "/models/rf_67904.glb",
+    at: [0.181362, 51.577897],
+    rotation: 0,
+  },
+  // Station-side shops, South Street and Atlanta Boulevard
+  "#67668": {
+    url: "/models/rf_67668.glb",
+    at: [0.183191, 51.574281],
+    rotation: 0,
+  },
+  // Bairstow Eves
+  "#67671": {
+    url: "/models/rf_67671.glb",
+    at: [0.183259, 51.574575],
+    rotation: 0,
+  },
+  // Romford Railway Station
+  "#67670": {
+    url: "/models/rf_67670.glb",
+    at: [0.183208, 51.574893],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Railway_bridge_over_South_Street,_Romford_-_geograph.org.uk_-_7274825.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_Railway_Station_-_geograph.org.uk_-_7271286.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_Station_2015-06-06.jpg">Photo</a> by TheJRB, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // South Street row with McDonald's
+  "#67669": {
+    url: "/models/rf_67669.glb",
+    at: [0.183191, 51.57591],
+    rotation: 0,
+  },
+  // Marks & Spencer
+  "#67655": {
+    url: "/models/rf_67655.glb",
+    at: [0.182201, 51.577447],
+    rotation: 0,
+  },
+  // Halifax and Sushi Handroll
+  "#67893": {
+    url: "/models/rf_67893.glb",
+    at: [0.180708, 51.577701],
+    rotation: 0,
+  },
+  // The Liberty
+  "#67928": {
+    url: "/models/rf_67928.glb",
+    at: [0.18287, 51.578107],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_outdoor_market_at_Market_Place_Romford_London_01.jpg">Photo</a> by Acabashi, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_outdoor_market_at_Market_Place_Romford_London_03.jpg">Photo</a> by Acabashi, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_outdoor_market_at_Market_Place_Romford_London_04.jpg">Photo</a> by Acabashi, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:South_Street,_Romford_-_geograph.org.uk_-_6392188.jpg">Photo</a> by Stephen McKay, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Travelodge_London_Romford_The_Quadrant_-_geograph.org.uk_-_7271673.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1881769585989962">Photos</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
   },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
   // Regent Way and Ongar Road, second pass (81 plots, files rw2_<plot id>). Plot outlines;
