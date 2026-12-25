@@ -2,11 +2,9 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { loadCity, withTiles, type CityData } from "./data";
 import type { TileId } from "./grid";
 import { savedTiles } from "./save";
-import { packTile } from "./packTile";
-import { fetchTile, fetchTiles } from "./tileLoader";
+import { fetchPacked, fetchTiles } from "./tileLoader";
 
 const RETRY_MS = 5000;
-const fetchPacked = async (id: TileId) => packTile(await fetchTile(id));
 
 /** The map: the old town and the player's saved land at first, then each tile as it is opened. */
 export function useCity() {

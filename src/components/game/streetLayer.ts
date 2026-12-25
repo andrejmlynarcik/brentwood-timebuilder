@@ -211,8 +211,10 @@ export function addStreet(
   data: CityData,
   before: string,
   getClock: () => number,
-  /** Only things on open land are drawn. */
+  /** Only things on open land are drawn, which includes land the player is only looking at. */
   isOpen: (c: LL) => boolean,
+  /** The player's own land, where buses run and garbage piles up. */
+  isMine: (c: LL) => boolean,
   /** The tiles near the view, whose street furniture is drawn with the old town's. */
   nearTiles: () => TileData[],
   /** The open tiles near the view, which cars are kept on. */
@@ -428,10 +430,9 @@ export function addStreet(
   let litter = 0;
   const showLitter = () => {
     const lamps = litter
-      ? [
-          ...points.filter((f) => isOpen(firstPoint(f))),
-          ...nearTiles().flatMap((t) => furnishTile(t).points),
-        ]
+      ? [...points, ...nearTiles().flatMap((t) => furnishTile(t).points)].filter((f) =>
+          isMine(firstPoint(f)),
+        )
       : [];
     const heaps = lamps
       .filter(
@@ -519,7 +520,7 @@ export function addStreet(
   let known = -1;
   const showTraffic = () => {
     if (!sim) return;
-    if (known !== landSize()) setBusLand(sim, (tile) => isOpen(tileCentre(tile)));
+    if (known !== landSize()) setBusLand(sim, (tile) => isMine(tileCentre(tile)));
     known = landSize();
     setCabs(sim, taxis);
     setCarArea(sim, carTiles(), CARS);
