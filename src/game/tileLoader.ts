@@ -6,6 +6,8 @@ import type { DrawnPlot } from "./rules";
 import { KX, KY, type LL } from "./traffic";
 
 export interface TileData {
+  /** Where the street lamps stand, once the tile is drawn. */
+  lamps?: LL[];
   area: string;
   roads: [cls: number, line: LL[], name?: string][];
   rail: LL[][];
@@ -14,7 +16,7 @@ export interface TileData {
   street?: {
     stops?: [number, number, string][];
     signals?: LL[];
-    lamps?: LL[];
+    lamps?: LL[]; // the few that the map data records, for lampPlanner.ts
     platforms?: { ref: string; roof: number; g: LL[] }[];
     station?: { c: LL; name: string; line: string };
   };

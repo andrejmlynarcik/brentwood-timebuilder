@@ -9,7 +9,6 @@ import {
   KY,
   activeVehicles,
   createTraffic,
-  scatterLamps,
   networkFrom,
   setBusFleet,
   setBusLand,
@@ -19,7 +18,6 @@ import {
   type LL,
   type Pose,
   type RawNetwork,
-  type RoadIn,
   type StreetData,
   type Traffic,
 } from "@/game/traffic";
@@ -139,11 +137,10 @@ function shrink(g: LL[], f: number): LL[] {
 }
 
 /** Lamps, bus stops, platforms and station signs, as solid shapes and as points for the labels. */
-function furnish(roads: RoadIn[], street: StreetData, stops: StreetData["stops"]) {
+function furnish(street: StreetData, lamps: LL[]) {
   const fixed: Feature[] = [];
   const points: Feature[] = [];
-  // OpenStreetMap records very few lamps here, so the rest are scattered along the roads.
-  for (const c of [...street.lamps, ...scatterLamps(roads, street.lamps)]) {
+  for (const c of lamps) {
     fixed.push(box(c, 0.14, 0, 5.2, POLE), glowing(box(c, 0.45, 5.2, 5.6, LAMP_HEAD)));
     points.push({
       type: "Feature",
@@ -151,7 +148,7 @@ function furnish(roads: RoadIn[], street: StreetData, stops: StreetData["stops"]
       geometry: { type: "Point", coordinates: c },
     });
   }
-  for (const s of stops) {
+  for (const s of street.stops) {
     fixed.push(box(s.c, 0.12, 0, 2.6, POLE), box(s.c, 0.4, 2.6, 3.2, BUS));
     points.push({
       type: "Feature",
@@ -184,7 +181,7 @@ function furnish(roads: RoadIn[], street: StreetData, stops: StreetData["stops"]
   return { fixed, points };
 }
 
-/** The same for a tile beyond the old town. */
+/** The same for a tile. The lamps of the old town come with its tiles too. */
 const furnished = new WeakMap<TileData, ReturnType<typeof furnish>>();
 function furnishTile(t: TileData) {
   let done = furnished.get(t);
@@ -192,13 +189,11 @@ function furnishTile(t: TileData) {
     const s = t.street ?? {};
     const street: StreetData = {
       ...EMPTY_STREET,
-      lamps: s.lamps ?? [],
       stops: (s.stops ?? []).map(([lon, lat, name]) => ({ c: [lon, lat], name })),
       platforms: (s.platforms ?? []).map((p) => ({ ...p, roof: p.roof === 1 })),
       station: s.station ?? null,
     };
-    const roads = t.roads.map(([cls, line]) => ({ cls, line }));
-    done = furnish(roads, street, street.stops);
+    done = furnish(street, t.lamps ?? []);
     furnished.set(t, done);
   }
   return done;
@@ -221,7 +216,7 @@ export function addStreet(
   landSize: () => number,
 ): StreetLife {
   const { street } = data;
-  const { fixed, points } = furnish(data.roads, street, street.stops);
+  const { fixed, points } = furnish(street, []);
 
   let sim: Traffic | null = null;
   // Stop lines on the approach side, and studs either side of where people cross.
@@ -427,12 +422,7 @@ export function addStreet(
   };
   let litter = 0;
   const showLitter = () => {
-    const lamps = litter
-      ? [
-          ...points.filter((f) => isOpen(firstPoint(f))),
-          ...nearTiles().flatMap((t) => furnishTile(t).points),
-        ]
-      : [];
+    const lamps = litter ? nearTiles().flatMap((t) => furnishTile(t).points) : [];
     const heaps = lamps
       .filter(
         (f) => f.properties["k"] === "lamp" && chance(firstPoint(f)) < litter * HEAPS_AT_WORST,

@@ -7,6 +7,7 @@ import { RANK_AT, RANK_TILE, type Taxis } from "@/game/taxis";
 import { tileBounds, tileIdAt, type TileId } from "@/game/grid";
 import { WIDER_LANDMARKS } from "@/game/widerLandmarks";
 import type { DrawnPlot } from "@/game/rules";
+import { lampsIn } from "@/game/lamps";
 import { unpackTile } from "@/game/packTile";
 import { pickGround, pickTiles, tilesAtZoom, type TileData } from "@/game/tileLoader";
 import { LAST_TOWN_ID, glbModelFor } from "@/game/glbModels";
@@ -275,7 +276,10 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           [...ids].flatMap((id) => {
             const packed = dataRef.current.land.get(id);
             if (!packed) return [];
-            const tile = unpacked.get(id) ?? unpackTile(packed);
+            const tile = unpacked.get(id) ?? {
+              ...unpackTile(packed),
+              lamps: lampsIn(data.lamps, id),
+            };
             unpacked.set(id, tile);
             return tile;
           });

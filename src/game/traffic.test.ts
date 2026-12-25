@@ -3,7 +3,6 @@ import {
   STOP_GAP_M,
   VEHICLE_LEN_M,
   activeVehicles,
-  scatterLamps,
   createTraffic,
   newVehicle,
   stepTraffic,
@@ -118,15 +117,5 @@ describe("traffic density", () => {
     const sim = createTraffic({ roads }, { cars: 20, buses: false });
     expect(activeVehicles(sim, 1)).toHaveLength(20);
     expect(activeVehicles(sim, 0.1)).toHaveLength(2);
-  });
-});
-
-describe("scattered street lamps", () => {
-  it("stand beside the road, the same every time, and leave room for real lamps", () => {
-    const lamps = scatterLamps(roads, []);
-    expect(lamps.length).toBeGreaterThanOrEqual(2);
-    expect(scatterLamps(roads, [])).toEqual(lamps);
-    for (const p of lamps) expect(Math.abs(p[1] - 51.62) * 110540).toBeCloseTo(7.5, 3);
-    expect(scatterLamps(roads, lamps)).toHaveLength(0);
   });
 });
