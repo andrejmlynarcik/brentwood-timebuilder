@@ -6,6 +6,8 @@ import {
   Vote,
   CircleHelp,
   Coins,
+  Eye,
+  EyeOff,
   Hammer,
   Home,
   Landmark as LandmarkIcon,
@@ -150,6 +152,8 @@ function Play({ data, openLand }: PlayProps) {
   const [seenNews, setSeenNews] = useState(latest?.id ?? 0);
   const popUp = game.news.filter((n) => n.id > seenNews && n.kind !== "town").at(-1);
   const [tileId, setTileId] = useState<TileId | null>(null);
+  // Only a way of looking at the map: it is not saved, and the game never hears of it.
+  const [showAll, setShowAll] = useState(false);
   const [rankOpen, setRankOpen] = useState(false);
   const [shopId, setShopId] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -190,8 +194,10 @@ function Play({ data, openLand }: PlayProps) {
   };
 
   const onTileTap = (id: TileId) => {
-    if (!game.offers.some((o) => o.info.id === id))
-      return say("You can only buy land next to your own");
+    if (!game.offers.some((o) => o.info.id === id)) {
+      const name = showAll && data.tiles.get(id)?.name;
+      return say(`${name ? `${name}: you` : "You"} can only buy land next to your own`);
+    }
     closeSheets();
     setTileId(id);
   };
@@ -309,6 +315,7 @@ function Play({ data, openLand }: PlayProps) {
         data={data}
         built={game.built}
         tiles={game.tiles}
+        showAll={showAll}
         forSale={forSale}
         buses={game.holdings.buses}
         trains={game.holdings.trains}
@@ -400,13 +407,27 @@ function Play({ data, openLand }: PlayProps) {
       {toast && (
         <p
           role="status"
-          className="absolute inset-x-0 bottom-28 z-40 mx-auto w-fit max-w-[90%] rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background"
+          className="absolute inset-x-0 bottom-36 z-40 mx-auto w-fit max-w-[90%] rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background"
         >
           {toast}
         </p>
       )}
 
       <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-3 pb-10">
+        {!insidePlot && (
+          <div className="mx-auto mb-2 flex max-w-xl justify-end">
+            <button
+              onClick={() => setShowAll(!showAll)}
+              aria-pressed={showAll}
+              className={`game-btn pointer-events-auto px-3 ${
+                showAll ? "bg-foreground text-background" : "bg-card text-card-foreground"
+              }`}
+            >
+              {showAll ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+              {showAll ? "Show only my land" : "Show all land"}
+            </button>
+          </div>
+        )}
         <div className="pointer-events-auto mx-auto flex max-w-xl gap-2">
           <button
             onClick={() => setBookOpen(true)}
@@ -806,7 +827,8 @@ function Play({ data, openLand }: PlayProps) {
               </Rule>
               <Rule title="5. Buy land to open up the map">
                 The rest of the map is hidden. Tiles next to your land show their price: buy one to
-                see its streets and build there. Each tile you buy makes the next one dearer.
+                see its streets and build there. Each tile you buy makes the next one dearer. Tap
+                Show all land to look round the whole map without buying it.
               </Rule>
               <Rule title="6. Buses, trains and taxis">
                 When your portfolio is worth {money(TUNING.bus.unlockWorth)} you can buy buses for
