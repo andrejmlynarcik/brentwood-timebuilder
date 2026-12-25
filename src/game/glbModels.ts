@@ -3919,6 +3919,516 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.306546, 51.622834],
     rotation: 0,
   },
+  // Outbuilding behind the shops, The Mews, Romford
+  "#67887": {
+    url: "/models/ta_67887.glb",
+    at: [0.180477, 51.578979],
+    rotation: 0,
+  },
+  // The Better End building, High Street, Romford
+  "#64267": {
+    url: "/models/ta_64267.glb",
+    at: [0.17998, 51.577911],
+    rotation: 0,
+  },
+  // New flats, Angel Way, Romford
+  "#64242": {
+    url: "/models/ta_64242.glb",
+    at: [0.178862, 51.578828],
+    rotation: 0,
+  },
+  // Angel Way car park, Angel Way, Romford
+  "#64234": {
+    url: "/models/ta_64234.glb",
+    at: [0.178346, 51.578267],
+    rotation: 0,
+  },
+  // Church House, Market Place, Romford
+  "#67900": {
+    url: "/models/ta_67900.glb",
+    at: [0.181164, 51.579262],
+    rotation: 0,
+  },
+  // Red-framed kiosk, Angel Way, Romford
+  "#64228": {
+    url: "/models/ta_64228.glb",
+    at: [0.178186, 51.578633],
+    rotation: 0,
+  },
+  // Wykeham Centre, Market Link, Romford
+  "#67897": {
+    url: "/models/ta_67897.glb",
+    at: [0.180948, 51.579405],
+    rotation: 0,
+  },
+  // Shops and flats, Brewery Walk, Brewery Walk, Romford
+  "#67630": {
+    url: "/models/ta_67630.glb",
+    at: [0.180073, 51.577427],
+    rotation: 0,
+  },
+  // New flats and tower, St Edwards Way, Romford
+  "#64231": {
+    url: "/models/ta_64231.glb",
+    at: [0.178308, 51.579213],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1939525063516242">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Brewery flats, The Brewery, Romford
+  "#64006": {
+    url: "/models/ta_64006.glb",
+    at: [0.179402, 51.577416],
+    rotation: 0,
+  },
+  // B&M and Premier Inn, Market Place, Romford
+  "#67902": {
+    url: "/models/ta_67902.glb",
+    at: [0.181302, 51.579566],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Premier_Inn_London_Romford_Town_Centre_Hotel_-_geograph.org.uk_-_7266233.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Walled brick building, Appleton Way, Hornchurch
+  "#91239": {
+    url: "/models/ta_91239.glb",
+    at: [0.2199, 51.561644],
+    rotation: 0,
+  },
+  // Brick shed, car park off Appleton Way, Hornchurch
+  "#91223": {
+    url: "/models/ta_91223.glb",
+    at: [0.219301, 51.562168],
+    rotation: 0,
+  },
+  // Single-storey clinic, Appleton Way, Hornchurch
+  "#91240": {
+    url: "/models/ta_91240.glb",
+    at: [0.219917, 51.561346],
+    rotation: 0,
+  },
+  // 2 Victor Gardens, Victor Gardens, Hornchurch
+  "#91206": {
+    url: "/models/ta_91206.glb",
+    at: [0.218996, 51.561749],
+    rotation: 0,
+  },
+  // School shelter, Langtons School, Hornchurch
+  "#91272": {
+    url: "/models/ta_91272.glb",
+    at: [0.221013, 51.562881],
+    rotation: 0,
+  },
+  // Low L-shaped building, car park off Appleton Way, Hornchurch
+  "#91193": {
+    url: "/models/ta_91193.glb",
+    at: [0.218817, 51.562265],
+    rotation: 0,
+  },
+  // 4 Victor Gardens, Victor Gardens, Hornchurch
+  "#91200": {
+    url: "/models/ta_91200.glb",
+    at: [0.2189, 51.561754],
+    rotation: 0,
+  },
+  // 10 Woodfield Way, Woodfield Way, Hornchurch
+  "#91219": {
+    url: "/models/ta_91219.glb",
+    at: [0.219266, 51.561403],
+    rotation: 0,
+  },
+  // 6 Victor Gardens, Victor Gardens, Hornchurch
+  "#91188": {
+    url: "/models/ta_91188.glb",
+    at: [0.218735, 51.56177],
+    rotation: 0,
+  },
+  // 8 Victor Gardens, Victor Gardens, Hornchurch
+  "#91181": {
+    url: "/models/ta_91181.glb",
+    at: [0.218639, 51.561774],
+    rotation: 0,
+  },
+  // 4 Woodfield Way, Woodfield Way, Hornchurch
+  "#91226": {
+    url: "/models/ta_91226.glb",
+    at: [0.21935, 51.561185],
+    rotation: 0,
+  },
+  // 11 Woodfield Way, Woodfield Way, Hornchurch
+  "#91187": {
+    url: "/models/ta_91187.glb",
+    at: [0.218726, 51.56152],
+    rotation: 0,
+  },
+  // 2 Woodfield Way, Woodfield Way, Hornchurch
+  "#91228": {
+    url: "/models/ta_91228.glb",
+    at: [0.21937, 51.561109],
+    rotation: 0,
+  },
+  // 10 Victor Gardens, Victor Gardens, Hornchurch
+  "#91173": {
+    url: "/models/ta_91173.glb",
+    at: [0.218481, 51.56178],
+    rotation: 0,
+  },
+  // 9 Woodfield Way, Woodfield Way, Hornchurch
+  "#91185": {
+    url: "/models/ta_91185.glb",
+    at: [0.21872, 51.561443],
+    rotation: 0,
+  },
+  // Garden pavilion, Leather Lane, Hornchurch
+  "#91202": {
+    url: "/models/ta_91202.glb",
+    at: [0.218966, 51.563012],
+    rotation: 0,
+  },
+  // 7 Woodfield Way, Woodfield Way, Hornchurch
+  "#91190": {
+    url: "/models/ta_91190.glb",
+    at: [0.218773, 51.561346],
+    rotation: 0,
+  },
+  // School hall, Langtons School, Hornchurch
+  "#91291": {
+    url: "/models/ta_91291.glb",
+    at: [0.221907, 51.562784],
+    rotation: 0,
+  },
+  // 12 Victor Gardens, Victor Gardens, Hornchurch
+  "#91163": {
+    url: "/models/ta_91163.glb",
+    at: [0.218385, 51.561785],
+    rotation: 0,
+  },
+  // Appleton Way flats, Appleton Way, Hornchurch
+  "#91242": {
+    url: "/models/ta_91242.glb",
+    at: [0.219954, 51.560917],
+    rotation: 0,
+  },
+  // Outbuilding, Victor Gardens, Hornchurch
+  "#91176": {
+    url: "/models/ta_91176.glb",
+    at: [0.218549, 51.561482],
+    rotation: 0,
+  },
+  // 5 Woodfield Way, Woodfield Way, Hornchurch
+  "#91189": {
+    url: "/models/ta_91189.glb",
+    at: [0.218767, 51.561269],
+    rotation: 0,
+  },
+  // 1 Victor Gardens, Victor Gardens, Hornchurch
+  "#91169": {
+    url: "/models/ta_91169.glb",
+    at: [0.218436, 51.561523],
+    rotation: 0,
+  },
+  // 3 Woodfield Way, Woodfield Way, Hornchurch
+  "#91197": {
+    url: "/models/ta_91197.glb",
+    at: [0.218839, 51.561177],
+    rotation: 0,
+  },
+  // North Street Halls, North Street, Hornchurch
+  "#91265": {
+    url: "/models/ta_91265.glb",
+    at: [0.220526, 51.563416],
+    rotation: 0,
+  },
+  // 14 Victor Gardens, Victor Gardens, Hornchurch
+  "#91151": {
+    url: "/models/ta_91151.glb",
+    at: [0.218236, 51.561792],
+    rotation: 0,
+  },
+  // Langtons Schools, Westland Avenue, Hornchurch
+  "#91282": {
+    url: "/models/ta_91282.glb",
+    at: [0.221473, 51.563206],
+    rotation: 0,
+  },
+  // Grey-fronted offices and shops, Station Lane, Hornchurch
+  "#91277": {
+    url: "/models/ta_91277.glb",
+    at: [0.221129, 51.560896],
+    rotation: 0,
+  },
+  // Goldsmere Court, Fentiman Way, Hornchurch
+  "#91311": {
+    url: "/models/ta_91311.glb",
+    at: [0.222406, 51.562334],
+    rotation: 0,
+  },
+  // Canopy and shed, off St Mary's Lane, Upminster
+  "#102222": {
+    url: "/models/ta_102222.glb",
+    at: [0.249639, 51.555669],
+    rotation: 0,
+  },
+  // Aldi, St Mary's Lane, Upminster
+  "#102182": {
+    url: "/models/ta_102182.glb",
+    at: [0.248548, 51.556439],
+    rotation: 0,
+  },
+  // Byron Mansions, behind Corbets Tey Road, Upminster
+  "#102217": {
+    url: "/models/ta_102217.glb",
+    at: [0.249481, 51.555397],
+    rotation: 0,
+  },
+  // Brown-brick hall, Corbets Tey Road, Upminster
+  "#102178": {
+    url: "/models/ta_102178.glb",
+    at: [0.248339, 51.55535],
+    rotation: 0,
+  },
+  // Shop beside Aldi, St Mary's Lane, Upminster
+  "#102171": {
+    url: "/models/ta_102171.glb",
+    at: [0.248178, 51.55648],
+    rotation: 0,
+  },
+  // Taxi office and workshop, Wilson Close, Upminster
+  "#102195": {
+    url: "/models/ta_102195.glb",
+    at: [0.248981, 51.556724],
+    rotation: 0,
+  },
+  // Small hut, off Corbets Tey Road, Upminster
+  "#102165": {
+    url: "/models/ta_102165.glb",
+    at: [0.248053, 51.555456],
+    rotation: 0,
+  },
+  // Upminster Junior School, St Mary's Lane, Upminster
+  "#102255": {
+    url: "/models/ta_102255.glb",
+    at: [0.250214, 51.555684],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1240662326686430">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Old school block, Upminster Junior School
+  "#102234": {
+    url: "/models/ta_102234.glb",
+    at: [0.249809, 51.555263],
+    rotation: 0,
+  },
+  // Rear building, behind St Mary's Lane, Upminster
+  "#102250": {
+    url: "/models/ta_102250.glb",
+    at: [0.25012, 51.556461],
+    rotation: 0,
+  },
+  // Co-op Funeralcare, St Mary's Lane, Upminster
+  "#102254": {
+    url: "/models/ta_102254.glb",
+    at: [0.250223, 51.55637],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=468922381740631">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // 151 St Mary's Lane, jewellery shop, St Mary's Lane, Upminster
+  "#102266": {
+    url: "/models/ta_102266.glb",
+    at: [0.250389, 51.556399],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=468922381740631">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Low school building, Upminster Junior School
+  "#102274": {
+    url: "/models/ta_102274.glb",
+    at: [0.250569, 51.555984],
+    rotation: 0,
+  },
+  // Low hall, east, churchyard, Corbets Tey Road, Upminster
+  "#102158": {
+    url: "/models/ta_102158.glb",
+    at: [0.247741, 51.55535],
+    rotation: 0,
+  },
+  // Yin Court, St Mary's Lane, Upminster
+  "#102270": {
+    url: "/models/ta_102270.glb",
+    at: [0.250464, 51.556431],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1724234941277949">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Garages, Wilson Close car park, Upminster
+  "#102169": {
+    url: "/models/ta_102169.glb",
+    at: [0.248161, 51.556831],
+    rotation: 0,
+  },
+  // Coffee Bloom, St Mary's Lane, Upminster
+  "#102272": {
+    url: "/models/ta_102272.glb",
+    at: [0.250542, 51.556406],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=378441167554076">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Panchem Pharmacy, St Mary's Lane, Upminster
+  "#102287": {
+    url: "/models/ta_102287.glb",
+    at: [0.250735, 51.556029],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=619279496087455">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Flats behind the parade, behind Corbets Tey Road, Upminster
+  "#101913": {
+    url: "/models/ta_101913.glb",
+    at: [0.249223, 51.55489],
+    rotation: 0,
+  },
+  // 157 St Mary's Lane, ColourHut, St Mary's Lane, Upminster
+  "#102281": {
+    url: "/models/ta_102281.glb",
+    at: [0.250619, 51.55642],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=619279496087455">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Low hall, west, churchyard, Corbets Tey Road, Upminster
+  "#102151": {
+    url: "/models/ta_102151.glb",
+    at: [0.247535, 51.555377],
+    rotation: 0,
+  },
+  // St Laurence House, off Corbets Tey Road, Upminster
+  "#102142": {
+    url: "/models/ta_102142.glb",
+    at: [0.247299, 51.555736],
+    rotation: 0,
+  },
+  // White three-storey cafe building, St Mary's Lane, Upminster
+  "#102291": {
+    url: "/models/ta_102291.glb",
+    at: [0.250822, 51.556025],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=619279496087455">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // St Joseph's Catholic Primary School, St Mary's Lane, Upminster
+  "#102154": {
+    url: "/models/ta_102154.glb",
+    at: [0.24761, 51.556657],
+    rotation: 0,
+  },
+  // Masala Grill, St Mary's Lane, Upminster
+  "#102283": {
+    url: "/models/ta_102283.glb",
+    at: [0.250689, 51.556434],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=619279496087455">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Public toilets, Corbets Tey Road, Upminster
+  "#101843": {
+    url: "/models/ta_101843.glb",
+    at: [0.248176, 51.554953],
+    rotation: 0,
+  },
+  // Istanbul Barbers, St Mary's Lane, Upminster
+  "#102297": {
+    url: "/models/ta_102297.glb",
+    at: [0.250893, 51.556035],
+    rotation: 0,
+  },
+  // Suprema Bathroom & Tiles, St Mary's Lane, Upminster
+  "#102289": {
+    url: "/models/ta_102289.glb",
+    at: [0.250768, 51.55645],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=451919999846030">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // House with solar panels, off Corbets Tey Road, Upminster
+  "#102140": {
+    url: "/models/ta_102140.glb",
+    at: [0.247225, 51.555449],
+    rotation: 0,
+  },
+  // St Mary's Dental Care, St Mary's Lane, Upminster
+  "#102294": {
+    url: "/models/ta_102294.glb",
+    at: [0.250849, 51.556444],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=451919999846030">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Hi Hao, St Mary's Lane, Upminster
+  "#102301": {
+    url: "/models/ta_102301.glb",
+    at: [0.251, 51.556076],
+    rotation: 0,
+  },
+  // Rear shed, behind Corbets Tey Road, Upminster
+  "#101906": {
+    url: "/models/ta_101906.glb",
+    at: [0.249061, 51.554719],
+    rotation: 0,
+  },
+  // Garden shed, off Wilson Close, Upminster
+  "#102186": {
+    url: "/models/ta_102186.glb",
+    at: [0.24867, 51.557201],
+    rotation: 0,
+  },
+  // Rear shed, off Wilson Close, Upminster
+  "#102196": {
+    url: "/models/ta_102196.glb",
+    at: [0.248985, 51.557231],
+    rotation: 0,
+  },
+  // Natural Balance, St Mary's Lane, Upminster
+  "#102298": {
+    url: "/models/ta_102298.glb",
+    at: [0.250923, 51.556456],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=451919999846030">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shell shop, St Mary's Lane, Upminster
+  "#102312": {
+    url: "/models/ta_102312.glb",
+    at: [0.251134, 51.555881],
+    rotation: 0,
+  },
+  // 167 St Mary's Lane, A Latte of Fun, St Mary's Lane, Upminster
+  "#102302": {
+    url: "/models/ta_102302.glb",
+    at: [0.251002, 51.556446],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=522031919672145">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shell shop store, St Mary's Lane, Upminster
+  "#102314": {
+    url: "/models/ta_102314.glb",
+    at: [0.251152, 51.55581],
+    rotation: 0,
+  },
+  // Modern classroom, Upminster Junior School
+  "#101984": {
+    url: "/models/ta_101984.glb",
+    at: [0.250383, 51.554914],
+    rotation: 0,
+  },
+  // Pair of houses, Sunnyside Gardens, Upminster
+  "#102313": {
+    url: "/models/ta_102313.glb",
+    at: [0.25115, 51.555688],
+    rotation: 0,
+  },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
   // Regent Way and Ongar Road, second pass (81 plots, files rw2_<plot id>). Plot outlines;
   // houses, shops, the Hawthorn nursing home, the surgeries and St George's follow essexboy's
