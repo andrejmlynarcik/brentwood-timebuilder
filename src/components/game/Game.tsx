@@ -313,6 +313,7 @@ function Play({ data, openLand }: PlayProps) {
         buses={game.holdings.buses}
         trains={game.holdings.trains}
         taxis={game.holdings.taxis}
+        litter={game.council.open ? Math.round(game.council.litter * 20) / 20 : 0}
         onTap={onTap}
         onTileTap={onTileTap}
         onRankTap={openRank}
@@ -598,7 +599,8 @@ function Play({ data, openLand }: PlayProps) {
               openTown(
                 popUp.kind === "football"
                   ? "Football"
-                  : popUp.kind === "election" || game.council.electionDay !== null
+                  : popUp.kind === "election" ||
+                      (popUp.kind !== "garbage" && game.council.electionDay !== null)
                     ? "Election"
                     : "Services",
               );
@@ -816,9 +818,10 @@ function Play({ data, openLand }: PlayProps) {
               </Rule>
               <Rule title="7. Look after your people">
                 At {COUNCIL.opensAt} people your town gets a council. Collect council tax and hire
-                schools, police, ambulances and firefighters on the Town screen. A town with a good
-                score fills its homes, which brings more rent, tax, shoppers and football fans. In a
-                badly run town people move away.
+                schools, police, ambulances, firefighters and garbage collectors on the Town screen.
+                Garbage that nobody is paid to collect piles up and stinks. A town with a good score
+                fills its homes, which brings more rent, tax, shoppers and football fans. In a badly
+                run town people move away.
               </Rule>
               <Rule title="8. Vote">
                 At {COUNCIL.electionsAt.toLocaleString("en-GB")} people the town holds an election

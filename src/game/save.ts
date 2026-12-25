@@ -87,6 +87,8 @@ function readCouncil(c: Partial<CouncilState> | undefined): CouncilState {
       typeof c.trust === "number"
         ? Math.min(COUNCIL.maxTrust, Math.max(-COUNCIL.maxTrust, c.trust))
         : 0,
+    litter:
+      typeof c.litter === "number" && c.litter >= 0 && c.litter <= 1 ? c.litter : fresh.litter,
   };
 }
 

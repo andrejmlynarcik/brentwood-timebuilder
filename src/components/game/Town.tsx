@@ -1,15 +1,17 @@
 // The town as a place to live: how attractive it is, council tax, public services, football clubs
 // and elections.
-import { Flame, GraduationCap, Shield, Siren, Trophy, X } from "lucide-react";
+import { Flame, GraduationCap, Shield, Siren, Trash2, Trophy, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import {
   COUNCIL,
   PARTIES,
   SERVICES,
   SERVICE_IDS,
+  canPay,
   fullness,
   polls,
   programme,
+  smellOf,
   type Effects,
   type Policy,
   type ServiceId,
@@ -38,6 +40,7 @@ const SERVICE_ICON: Record<ServiceId, typeof Shield> = {
   police: Shield,
   ambulance: Siren,
   fire: Flame,
+  garbage: Trash2,
 };
 const whole = (n: number) => Math.round(n).toLocaleString("en-GB");
 const percent = (n: number) => `${Math.floor(n * 100 + 1e-6)}%`;
@@ -108,7 +111,8 @@ function Note({ children }: { children: ReactNode }) {
 const Closed = () => (
   <Note>
     Your town gets a council when {COUNCIL.opensAt} people live in it. You can then collect council
-    tax and pay for schools, police, ambulances and firefighters. Build homes to bring people in.
+    tax and pay for schools, police, ambulances, firefighters and garbage collectors. Build homes to
+    bring people in.
   </Note>
 );
 
@@ -215,6 +219,7 @@ function Services({ game }: { game: GameState }) {
                 Each {s.team} looks after {whole(s.serves)} people for {money(s.cost)} a day.
                 {r.free > 0 && ` ${r.free} free from buildings you built.`}
               </p>
+              {id === "garbage" && <Streets game={game} />}
               {r.served < 1 && (
                 <button
                   onClick={() =>
@@ -230,10 +235,28 @@ function Services({ game }: { game: GameState }) {
         })}
       </ul>
       <p className="mt-3 text-xs text-muted-foreground">
-        Schools, surgeries, hospitals, fire, police and ambulance stations you build on the map each
-        give one free team.
+        Schools, surgeries, hospitals, council depots, fire, police and ambulance stations you build
+        on the map each give one free team.
       </p>
     </>
+  );
+}
+
+/** How clean the streets are, and what the smell costs. */
+function Streets({ game }: { game: GameState }) {
+  const { council, books, money: cash } = game;
+  const smell = smellOf(council);
+  const { smellPoints, smellShoppers } = COUNCIL.garbage;
+  const unpaid = books.services.garbage.cost > 0 && !canPay(cash, books.incomeDay);
+  return (
+    <p className={`mt-2 text-sm ${smell > 0 || unpaid ? "font-semibold text-primary" : ""}`}>
+      {unpaid && "You have no money left, so the collectors have stopped work. "}
+      {smell > 0
+        ? `Garbage lies in ${percent(council.litter)} of the streets and it stinks: ${signed(-smellPoints * smell)} town score, ${signed(-smellShoppers * smell * 100)}% shoppers.`
+        : council.litter >= 0.01
+          ? `Garbage lies in ${percent(council.litter)} of the streets, but it does not smell.`
+          : "The streets are clean."}
+    </p>
   );
 }
 

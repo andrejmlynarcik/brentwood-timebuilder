@@ -11,6 +11,7 @@ import {
   polls,
   programme,
   serviceOf,
+  smellOf,
   type CouncilState,
   type Standing,
 } from "./council";
@@ -38,7 +39,7 @@ const council = (c: Partial<CouncilState> = {}): CouncilState => ({
 });
 const town = (h: Partial<Holdings> = {}) =>
   report(city, { ...emptyHoldings(), built: all, population: full, council: council(), ...h });
-const everyone = { school: 99, police: 99, ambulance: 99, fire: 99 };
+const everyone = { school: 99, police: 99, ambulance: 99, fire: 99, garbage: 99 };
 
 /** Plays on for some days, ten steps a day. */
 function play(s: Save, days: number): Save {
@@ -96,6 +97,47 @@ describe("services and people", () => {
   });
 });
 
+describe("garbage", () => {
+  const day = (s: Save) => play(s, 1);
+
+  it("piles up and stinks when nobody collects it, and is cleared again", () => {
+    const start = { ...built({ teams: { ...everyone, garbage: 0 } }), money: 1e9 };
+    const dirty = play(start, 6);
+    expect(dirty.council.litter).toBeGreaterThan(0.8);
+    expect(dirty.news.filter((n) => n.kind === "garbage")).toHaveLength(1);
+    const clean = town({ council: start.council });
+    const smelly = town({ council: { ...start.council, litter: 1 } });
+    expect(clean.appeal.total - smelly.appeal.total).toBeCloseTo(COUNCIL.garbage.smellPoints);
+    expect(smelly.shoppers).toBeLessThan(clean.shoppers);
+    const cleared = play({ ...dirty, council: { ...dirty.council, teams: everyone } }, 3);
+    expect(smellOf(cleared.council)).toBe(0);
+  });
+
+  it("stays away while there are enough collectors", () => {
+    const s = play({ ...built({ teams: everyone }), money: 1e9 }, 5);
+    expect(s.council.litter).toBeCloseTo(0);
+    expect(s.news.some((n) => n.kind === "garbage")).toBe(false);
+  });
+
+  it("is left lying when the money runs out", () => {
+    const poor: Save = {
+      ...freshSave(),
+      money: 0,
+      population: 600,
+      council: council({ tax: 0, teams: everyone }),
+    };
+    expect(day(poor).council.litter).toBeGreaterThan(0.25);
+    expect(day({ ...poor, money: 1e7 }).council.litter).toBeCloseTo(0);
+  });
+
+  it("starts at none in saves from before there were collectors", () => {
+    const { litter: _, ...old } = council();
+    const s = readSave({ ...built(), council: old as CouncilState }, city);
+    expect(s.council.litter).toBe(0);
+    expect(s.council.teams.garbage).toBe(0);
+  });
+});
+
 describe("elections", () => {
   const standing: Standing = town().standing;
 
@@ -138,8 +180,14 @@ describe("elections", () => {
 
   it("rewards a kept pledge and punishes a broken one", () => {
     const ruling = { election: 1, party: 2 };
-    const good = { ...standing, coverage: { school: 1, police: 1, ambulance: 1, fire: 1 } };
-    const poor = { ...standing, coverage: { school: 0, police: 0, ambulance: 0, fire: 0 } };
+    const good = {
+      ...standing,
+      coverage: { school: 1, police: 1, ambulance: 1, fire: 1, garbage: 1 },
+    };
+    const poor = {
+      ...standing,
+      coverage: { school: 0, police: 0, ambulance: 0, fire: 0, garbage: 1 },
+    };
     expect(holdElection(council({ ruling }), good, 1).council.trust).toBe(COUNCIL.pledgeTrust);
     expect(holdElection(council({ ruling }), poor, 1).council.trust).toBe(-COUNCIL.pledgeTrust);
   });

@@ -1,5 +1,5 @@
 // Small 3D models built in code: four cars shaped after ones common on Essex roads, two cabs, and
-// a UK traffic light. Metres, Y up, +X forward, +Z to the right, standing on Y = 0.
+// a UK traffic light, and a heap of garbage bags. Metres, Y up, +X forward, +Z to the right, standing on Y = 0.
 import * as THREE from "three";
 import { mergeGeometries, toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
@@ -727,4 +727,32 @@ export function buildHalo(which: number): Model {
     .rotateY(-Math.PI / 2)
     .translate(FACE_X - 0.21, y, 0);
   return grown({ glow: fade(halo, 0.6, 0.6, 0.6), tintAll: true }, SIGNAL_SCALE);
+}
+
+/** A heap of tied bin bags and a split box, about two metres across. */
+export function buildGarbage(): Model {
+  const bags: [V3, number, string][] = [
+    [[0, 0.36, 0], 0.5, "#23262b"],
+    [[0.62, 0.3, 0.28], 0.42, "#2d3138"],
+    [[-0.5, 0.32, 0.42], 0.44, "#1b1e22"],
+    [[-0.3, 0.28, -0.6], 0.4, "#3d5a3a"],
+    [[0.4, 0.3, -0.48], 0.42, "#23262b"],
+    [[0.05, 0.86, 0.05], 0.4, "#2d3138"],
+  ];
+  const parts = bags.flatMap(([at, r, colour], i) => [
+    coloured(
+      new THREE.IcosahedronGeometry(r, 1)
+        .scale(1, 0.82, 1)
+        .rotateY(i)
+        .translate(...at),
+      colour,
+    ),
+    coloured(new THREE.ConeGeometry(0.1, 0.2, 5).translate(at[0], at[1] + r * 0.88, at[2]), colour),
+  ]);
+  parts.push(
+    coloured(block([0.95, 0.2, -0.35], [0.55, 0.4, 0.45], 0.5), "#b08a55"),
+    coloured(block([-1, 0.03, -0.1], [0.4, 0.05, 0.3], 0.9), "#e6e0cf"),
+    coloured(block([0.5, 0.03, 0.95], [0.3, 0.05, 0.22], 0.3), "#c8452f"),
+  );
+  return grown({ trim: mergeGeometries(parts) }, 1.3);
 }

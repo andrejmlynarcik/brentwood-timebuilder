@@ -23,6 +23,7 @@ import {
   type StreetData,
   type Traffic,
 } from "@/game/traffic";
+import { smellOf } from "@/game/council";
 import { hourOf, trafficShare } from "@/game/daylight";
 import { BUS_ROUTES, type BusRoute } from "@/game/buses";
 import { tileCentre, type TileId } from "@/game/grid";
@@ -56,6 +57,9 @@ const LIT: Record<Aspect, boolean[]> = {
   amber: [false, true, false],
 };
 const CARS = 160;
+const HEAPS = 400; // of garbage bags
+const HEAPS_AT_WORST = 0.7; // share of the lamps with a heap beside them
+const SMELL = "#8fa62a";
 const MARKING = "#6f6552"; // the daytime road is cream, so its paint has to be dark
 const MARKING_NIGHT = "#c9cede";
 
@@ -109,7 +113,15 @@ export interface StreetLife {
   setFleet: (buses: Record<string, number>) => void;
   /** The player's taxis. Until they buy the rank, other people's cabs work it. */
   setTaxis: (taxis: Taxis) => void;
+  /** Garbage left in the streets, 0 to 1: heaps of bags beside the lamps, and their smell. */
+  setLitter: (share: number) => void;
 }
+
+/** A fixed number from 0 to 1 for a place, so a heap stays where it is while others come and go. */
+const chance = ([lon, lat]: LL) => {
+  const x = Math.sin(lon * 1e5 * 12.9898 + lat * 1e5 * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
 
 const firstPoint = ({ geometry: g }: Feature): LL =>
   g.type === "Point" ? g.coordinates : (g.coordinates[0]?.[0] ?? [0, 0]);
@@ -267,6 +279,7 @@ export function addStreet(
     });
   };
   for (const [id, all] of furniture()) map.addSource(id, { type: "geojson", data: fc(all) });
+  map.addSource("street-garbage", { type: "geojson", data: fc([]) });
   map.addSource("street-bus-numbers", { type: "geojson", data: fc([]) });
 
   const extrusion = (id: string, source: string, color: unknown) =>
@@ -295,6 +308,21 @@ export function addStreet(
         "circle-opacity": 0,
         "circle-blur": 0.8,
         "circle-pitch-alignment": "map",
+      },
+    },
+    before,
+  );
+  map.addLayer(
+    {
+      id: "street-smell",
+      type: "circle",
+      source: "street-garbage",
+      minzoom: 14.5,
+      paint: {
+        "circle-radius": ["interpolate", ["exponential", 2], ["zoom"], 14.5, 4, 19, 70],
+        "circle-color": SMELL,
+        "circle-opacity": 0,
+        "circle-blur": 0.9,
       },
     },
     before,
@@ -397,6 +425,43 @@ export function addStreet(
       );
     }
   };
+  let litter = 0;
+  const showLitter = () => {
+    const lamps = litter
+      ? [
+          ...points.filter((f) => isOpen(firstPoint(f))),
+          ...nearTiles().flatMap((t) => furnishTile(t).points),
+        ]
+      : [];
+    const heaps = lamps
+      .filter(
+        (f) => f.properties["k"] === "lamp" && chance(firstPoint(f)) < litter * HEAPS_AT_WORST,
+      )
+      .slice(0, HEAPS)
+      .map((f): Placed => {
+        const c = firstPoint(f);
+        const a = chance([c[1], c[0]]) * 2 * Math.PI;
+        const [ux, uy] = [Math.cos(a), Math.sin(a)];
+        return { c: [c[0] + (ux * 0.9) / KX, c[1] + (uy * 0.9) / KY], ux, uy };
+      });
+    models?.place("garbage", heaps);
+    (map.getSource("street-garbage") as GeoJSONSource | undefined)?.setData(
+      fc(
+        heaps.map(({ c }) => ({
+          type: "Feature",
+          properties: {},
+          geometry: { type: "Point", coordinates: c },
+        })),
+      ),
+    );
+    const smell = smellOf({ open: true, litter });
+    map.setPaintProperty("street-smell", "circle-opacity", smell ? 0.15 + 0.4 * smell : 0);
+  };
+  const setLitter = (share: number) => {
+    if (share === litter) return;
+    litter = share;
+    showLitter();
+  };
   const showPosts = () => {
     posts = allPosts.filter((p) => isOpen(p.c));
     models?.place("signal", posts);
@@ -422,6 +487,7 @@ export function addStreet(
         );
       }
       for (const t of m.CAB_MODELS) layer.addModel(t.id, t.build(), TAXI.spaces);
+      layer.addModel("garbage", m.buildGarbage(), HEAPS);
       layer.addModel("signal", m.buildSignalPost(), allPosts.length);
       for (const lens of [0, 1, 2]) {
         layer.addModel(`lens-${lens}`, m.buildLens(lens), allPosts.length);
@@ -431,6 +497,7 @@ export function addStreet(
       cabTypes = m.CAB_MODELS;
       models = layer;
       showPosts();
+      showLitter();
       layer.setDarkness(dark);
     });
 
@@ -471,6 +538,7 @@ export function addStreet(
     for (const [id, all] of furniture())
       (map.getSource(id) as GeoJSONSource | undefined)?.setData(fc(all));
     showPosts();
+    if (litter) showLitter();
     showTraffic();
   };
 
@@ -548,5 +616,5 @@ export function addStreet(
     for (const [id, copies] of buses) models?.place(id, copies);
     (map.getSource("street-bus-numbers") as GeoJSONSource | undefined)?.setData(fc(numbers));
   };
-  return { start, stop, setDarkness, refresh, setFleet, setTaxis };
+  return { start, stop, setDarkness, refresh, setFleet, setTaxis, setLitter };
 }

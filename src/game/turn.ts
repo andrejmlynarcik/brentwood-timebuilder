@@ -1,11 +1,21 @@
 // What time does to the town: money comes in, residents move, and at midnight there are matches
 // and elections. Pure TypeScript: no React, no map imports.
-import { COUNCIL, PARTIES, fullness, holdElection, programme } from "./council";
+import {
+  COUNCIL,
+  PARTIES,
+  SERVICES,
+  canPay,
+  fullness,
+  holdElection,
+  litterAfter,
+  programme,
+  smellOf,
+} from "./council";
 import type { Report } from "./economy";
 import { playMatch } from "./football";
 import type { Save } from "./save";
 
-export type NewsKind = "council" | "election" | "football" | "town";
+export type NewsKind = "council" | "election" | "football" | "garbage" | "town";
 export interface News {
   id: number;
   day: number;
@@ -38,6 +48,23 @@ export function advance(s: Save, days: number, clock: number, books: Report): Sa
       title: "Your town has a council",
       text: "Residents now pay council tax and expect schools, police, ambulances and firefighters. Look after them and more people will move in.",
     });
+  }
+  if (council.open) {
+    const { served, free } = books.services.garbage;
+    const paid = canPay(next.money, books.incomeDay);
+    // Without pay only the crews of a depot the player has built turn up.
+    const reach = Math.min(1, (free * SERVICES.garbage.serves) / Math.max(1, books.people));
+    const before = smellOf(council);
+    const litter = litterAfter(council.litter, paid ? served : reach, days);
+    if (litter !== council.litter) council = { ...council, litter };
+    if (before === 0 && smellOf(council) > 0)
+      news.push({
+        kind: "garbage",
+        title: "The streets stink",
+        text: paid
+          ? "Garbage is piling up because nobody collects enough of it. The smell drives residents and shoppers away. Hire garbage collectors to clear it."
+          : "You have no money left to pay the garbage collectors, so they have stopped work. The smell drives residents and shoppers away.",
+      });
   }
   if (council.electionDay === null && next.population >= COUNCIL.electionsAt) {
     council = { ...council, electionDay: today + COUNCIL.firstElectionDays };
