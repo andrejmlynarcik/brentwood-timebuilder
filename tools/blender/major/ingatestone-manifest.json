@@ -1,0 +1,784 @@
+[
+ {
+  "osm_way": 82135100,
+  "name": "Ingatestone Hall, Hall Lane",
+  "file": "mj_82135100.glb",
+  "at": [
+   0.390293,
+   51.661443
+  ],
+  "outline": [
+   [
+    0.3900903,
+    51.6616565
+   ],
+   [
+    0.3900739,
+    51.6616067
+   ],
+   [
+    0.3899849,
+    51.6616179
+   ],
+   [
+    0.3899689,
+    51.6615695
+   ],
+   [
+    0.3900508,
+    51.6615591
+   ],
+   [
+    0.390039,
+    51.6615234
+   ],
+   [
+    0.390219,
+    51.6615005
+   ],
+   [
+    0.3902326,
+    51.6615416
+   ],
+   [
+    0.3904642,
+    51.6615203
+   ],
+   [
+    0.3903977,
+    51.6613056
+   ],
+   [
+    0.3900095,
+    51.6613467
+   ],
+   [
+    0.3899897,
+    51.6612798
+   ],
+   [
+    0.3899374,
+    51.6612864
+   ],
+   [
+    0.3899034,
+    51.6611691
+   ],
+   [
+    0.3899545,
+    51.6611632
+   ],
+   [
+    0.389965,
+    51.6612113
+   ],
+   [
+    0.3901289,
+    51.6611905
+   ],
+   [
+    0.3901488,
+    51.6612508
+   ],
+   [
+    0.3901766,
+    51.6612472
+   ],
+   [
+    0.3901663,
+    51.6612128
+   ],
+   [
+    0.3902491,
+    51.6612032
+   ],
+   [
+    0.3902639,
+    51.661238
+   ],
+   [
+    0.3903678,
+    51.6612246
+   ],
+   [
+    0.3903617,
+    51.661205
+   ],
+   [
+    0.3904545,
+    51.6611915
+   ],
+   [
+    0.3904724,
+    51.6612258
+   ],
+   [
+    0.3905153,
+    51.6612242
+   ],
+   [
+    0.3905351,
+    51.6612709
+   ],
+   [
+    0.3904921,
+    51.6612774
+   ],
+   [
+    0.3905251,
+    51.6613799
+   ],
+   [
+    0.3905892,
+    51.6613739
+   ],
+   [
+    0.3906147,
+    51.6614511
+   ],
+   [
+    0.3905507,
+    51.6614592
+   ],
+   [
+    0.390575,
+    51.6615718
+   ],
+   [
+    0.3904986,
+    51.6615828
+   ],
+   [
+    0.3905152,
+    51.6616201
+   ],
+   [
+    0.3904428,
+    51.6616338
+   ],
+   [
+    0.3904311,
+    51.6615925
+   ],
+   [
+    0.3903427,
+    51.6616016
+   ],
+   [
+    0.3903566,
+    51.6616466
+   ],
+   [
+    0.390381,
+    51.6616435
+   ],
+   [
+    0.3903906,
+    51.6616708
+   ],
+   [
+    0.3903677,
+    51.6616746
+   ],
+   [
+    0.3903846,
+    51.6617196
+   ],
+   [
+    0.3906069,
+    51.6616898
+   ],
+   [
+    0.3906161,
+    51.661723
+   ],
+   [
+    0.3903112,
+    51.6617627
+   ],
+   [
+    0.3902682,
+    51.6616338
+   ],
+   [
+    0.3900903,
+    51.6616565
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 3277,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Ingatestone_Hall_(geograph_4577825).jpg\">Photo</a> by Michael Garlick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Ingatestone_Hall_(geograph_4577861).jpg\">Photo</a> by Michael Garlick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Ingatestone_Hall_-_geograph.org.uk_-_4578042.jpg\">Photo</a> by Michael Garlick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Ingatestone_Hall;_south_aspect_(geograph_4578050).jpg\">Photo</a> by Michael Garlick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Ingatestone_Hall-_Detail_of_brickwork_and_windows_(geograph_4577844).jpg\">Photo</a> by Michael Garlick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 82135104,
+  "name": "Ingatestone Hall gatehouse and cottages, Hall Lane",
+  "file": "mj_82135104.glb",
+  "at": [
+   0.389223,
+   51.661573
+  ],
+  "outline": [
+   [
+    0.3891131,
+    51.6617246
+   ],
+   [
+    0.3890245,
+    51.6613515
+   ],
+   [
+    0.3891609,
+    51.661339
+   ],
+   [
+    0.3892331,
+    51.6616433
+   ],
+   [
+    0.3895706,
+    51.6616124
+   ],
+   [
+    0.3895869,
+    51.6616813
+   ],
+   [
+    0.3891131,
+    51.6617246
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2378,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:In_the_Outer_Court_at_Ingatestone_Hall_-_geograph.org.uk_-_8174711.jpg\">Photo</a> by Marathon, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:The_Tudor_gatehouse_at_Ingatestone_Hall_-_geograph.org.uk_-_8174633.jpg\">Photo</a> by Marathon, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Ingatestone_Hall_clock_tower_-_geograph.org.uk_-_4577803.jpg\">Photo</a> by Michael Garlick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Ingatestone_Hall_clock_tower_-_geograph.org.uk_-_4577837.jpg\">Photo</a> by Michael Garlick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 144047266,
+  "name": "St Mary the Virgin, Fryerning",
+  "file": "mj_144047266.glb",
+  "at": [
+   0.368345,
+   51.675899
+  ],
+  "outline": [
+   [
+    0.3682355,
+    51.6758838
+   ],
+   [
+    0.3681663,
+    51.6758638
+   ],
+   [
+    0.3681976,
+    51.6758222
+   ],
+   [
+    0.3682767,
+    51.6758451
+   ],
+   [
+    0.3682912,
+    51.675826
+   ],
+   [
+    0.3683155,
+    51.675833
+   ],
+   [
+    0.368333,
+    51.6758098
+   ],
+   [
+    0.3683871,
+    51.6758256
+   ],
+   [
+    0.3683716,
+    51.6758462
+   ],
+   [
+    0.3684721,
+    51.6758754
+   ],
+   [
+    0.3684631,
+    51.6758874
+   ],
+   [
+    0.3685544,
+    51.6759139
+   ],
+   [
+    0.3685105,
+    51.675972
+   ],
+   [
+    0.3684233,
+    51.6759467
+   ],
+   [
+    0.3684128,
+    51.6759605
+   ],
+   [
+    0.3683074,
+    51.6759299
+   ],
+   [
+    0.3682707,
+    51.6759785
+   ],
+   [
+    0.3681832,
+    51.6759531
+   ],
+   [
+    0.3682243,
+    51.6758987
+   ],
+   [
+    0.3682355,
+    51.6758838
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2227,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Fryerning,_St._Mary%27s_Church_-_geograph.org.uk_-_6260205.jpg\">Photo</a> by Michael Garlick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Fryerning,_St._Mary%27s_Church,_Brick_tower_1_-_geograph.org.uk_-_6260208.jpg\">Photo</a> by Michael Garlick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Fryerning,_St._Mary%27s_Church,_Brick_tower_2_-_geograph.org.uk_-_6260237.jpg\">Photo</a> by Michael Garlick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Fryerning,_St._Mary%27s_Church,_South_western_aspect_-_geograph.org.uk_-_6260223.jpg\">Photo</a> by Michael Garlick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Essex_-_Church_of_St_Mary_the_Virgin,_Fryerning_-_2025-09-12_16-50-36_001.jpg\">Photo</a> by Alfterfoto, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "osm_way": 145466842,
+  "name": "St Mary, Buttsbury",
+  "file": "mj_145466842.glb",
+  "at": [
+   0.404319,
+   51.661735
+  ],
+  "outline": [
+   [
+    0.404247,
+    51.6618057
+   ],
+   [
+    0.4043584,
+    51.6617903
+   ],
+   [
+    0.4043518,
+    51.6617721
+   ],
+   [
+    0.4044852,
+    51.6617536
+   ],
+   [
+    0.4044603,
+    51.6616845
+   ],
+   [
+    0.4043364,
+    51.6617016
+   ],
+   [
+    0.4043274,
+    51.6616766
+   ],
+   [
+    0.4042504,
+    51.6616873
+   ],
+   [
+    0.404243,
+    51.6616667
+   ],
+   [
+    0.4042139,
+    51.6616707
+   ],
+   [
+    0.4041971,
+    51.661673
+   ],
+   [
+    0.4042045,
+    51.6616937
+   ],
+   [
+    0.404195,
+    51.661695
+   ],
+   [
+    0.4042129,
+    51.6617447
+   ],
+   [
+    0.4041737,
+    51.6617502
+   ],
+   [
+    0.4041857,
+    51.6617834
+   ],
+   [
+    0.4042365,
+    51.6617764
+   ],
+   [
+    0.404247,
+    51.6618057
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1274,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church,_Buttsbury_-_geograph.org.uk_-_5393045.jpg\">Photo</a> by Marathon, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church,_Buttsbury_-_geograph.org.uk_-_5393048.jpg\">Photo</a> by Marathon, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church,_Buttsbury_seen_across_the_River_Wid_-_geograph.org.uk_-_5393064.jpg\">Photo</a> by Marathon, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:St_Mary%27s,_Buttsbury_-_geograph.org.uk_-_4518238.jpg\">Photo</a> by Chris Morgan, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 139785952,
+  "name": "Ingatestone Railway Station",
+  "file": "mj_139785952.glb",
+  "at": [
+   0.384175,
+   51.667056
+  ],
+  "outline": [
+   [
+    0.3841203,
+    51.667079
+   ],
+   [
+    0.3842143,
+    51.6671333
+   ],
+   [
+    0.3842938,
+    51.6670791
+   ],
+   [
+    0.3841955,
+    51.6670241
+   ],
+   [
+    0.3841789,
+    51.6670146
+   ],
+   [
+    0.3841097,
+    51.6669751
+   ],
+   [
+    0.3840666,
+    51.6670041
+   ],
+   [
+    0.3840609,
+    51.6670079
+   ],
+   [
+    0.3841132,
+    51.6670382
+   ],
+   [
+    0.3840919,
+    51.6670524
+   ],
+   [
+    0.3841103,
+    51.6670631
+   ],
+   [
+    0.3841284,
+    51.6670736
+   ],
+   [
+    0.3841203,
+    51.667079
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 808,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:2023_at_Ingatestone_station_-_chimneys.JPG\">Photo</a> by Geof Sheppard, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:2023_at_Ingatestone_station_-_platform_2.JPG\">Photo</a> by Geof Sheppard, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "osm_way": 141009299,
+  "name": "Ingatestone Elim Church, High Street",
+  "file": "mj_141009299.glb",
+  "at": [
+   0.381075,
+   51.668835
+  ],
+  "outline": [
+   [
+    0.3809542,
+    51.6689377
+   ],
+   [
+    0.380917,
+    51.6689139
+   ],
+   [
+    0.380905,
+    51.6689056
+   ],
+   [
+    0.3809649,
+    51.6688702
+   ],
+   [
+    0.3809499,
+    51.6688604
+   ],
+   [
+    0.3811641,
+    51.668734
+   ],
+   [
+    0.3812417,
+    51.6687845
+   ],
+   [
+    0.381032,
+    51.6689083
+   ],
+   [
+    0.3810186,
+    51.6688996
+   ],
+   [
+    0.3809542,
+    51.6689377
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 659,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 141009301,
+  "name": "Ingatestone Fire Station, High Street",
+  "file": "mj_141009301.glb",
+  "at": [
+   0.380995,
+   51.668706
+  ],
+  "outline": [
+   [
+    0.380875,
+    51.6686868
+   ],
+   [
+    0.3809311,
+    51.6687226
+   ],
+   [
+    0.3809045,
+    51.6687387
+   ],
+   [
+    0.3809702,
+    51.6687806
+   ],
+   [
+    0.3809957,
+    51.6687652
+   ],
+   [
+    0.3810185,
+    51.6687797
+   ],
+   [
+    0.3811256,
+    51.6687151
+   ],
+   [
+    0.3810971,
+    51.668697
+   ],
+   [
+    0.3810685,
+    51.6686787
+   ],
+   [
+    0.3810363,
+    51.6686582
+   ],
+   [
+    0.3809809,
+    51.6686229
+   ],
+   [
+    0.380875,
+    51.6686868
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 739,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 82135020,
+  "name": "St John and St Erconwald, Roman Road",
+  "file": "mj_82135020.glb",
+  "at": [
+   0.374958,
+   51.664591
+  ],
+  "outline": [
+   [
+    0.3748073,
+    51.664669
+   ],
+   [
+    0.3749207,
+    51.6645718
+   ],
+   [
+    0.3748973,
+    51.6645613
+   ],
+   [
+    0.3749201,
+    51.6645419
+   ],
+   [
+    0.3748912,
+    51.6645289
+   ],
+   [
+    0.3749445,
+    51.6644832
+   ],
+   [
+    0.3750013,
+    51.6645087
+   ],
+   [
+    0.3750206,
+    51.6644921
+   ],
+   [
+    0.375115,
+    51.6645345
+   ],
+   [
+    0.3749063,
+    51.6647134
+   ],
+   [
+    0.3748073,
+    51.664669
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1226,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 275310723,
+  "name": "Fryerning Hall, Blackmore Road",
+  "file": "mj_275310723.glb",
+  "at": [
+   0.369492,
+   51.676521
+  ],
+  "outline": [
+   [
+    0.3694324,
+    51.6766565
+   ],
+   [
+    0.3693908,
+    51.6766062
+   ],
+   [
+    0.3695086,
+    51.6765687
+   ],
+   [
+    0.3694663,
+    51.6765176
+   ],
+   [
+    0.3693947,
+    51.6765404
+   ],
+   [
+    0.3693322,
+    51.6764648
+   ],
+   [
+    0.3695395,
+    51.6763988
+   ],
+   [
+    0.3696089,
+    51.6764826
+   ],
+   [
+    0.3695562,
+    51.6764994
+   ],
+   [
+    0.3696333,
+    51.6765926
+   ],
+   [
+    0.3694324,
+    51.6766565
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1630,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 193402162,
+  "name": "Fryerning Parish Rooms, Mill Green Road",
+  "file": "mj_193402162.glb",
+  "at": [
+   0.371093,
+   51.677566
+  ],
+  "outline": [
+   [
+    0.3710593,
+    51.6776532
+   ],
+   [
+    0.3709721,
+    51.6775087
+   ],
+   [
+    0.3710753,
+    51.6774848
+   ],
+   [
+    0.3710844,
+    51.6774999
+   ],
+   [
+    0.3711364,
+    51.6774878
+   ],
+   [
+    0.3712144,
+    51.6776172
+   ],
+   [
+    0.3710593,
+    51.6776532
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 658,
+  "source": "streetview",
+  "credit": null
+ }
+]

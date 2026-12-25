@@ -2715,6 +2715,646 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=464172614838830">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
   },
+  // Church of St Edward the Confessor, Market Place
+  "#67890": {
+    url: "/models/mj_132636515.glb",
+    at: [0.180623, 51.579198],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Church_of_St_Edward_the_Confessor,_Romford_-_geograph.org.uk_-_7275261.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Edward_the_Confessor_church,_Romford,_Essex,_England.jpg">Photo</a> by Acabashi, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // St Edward the Confessor RC Church, Park End Road
+  "#67924": {
+    url: "/models/mj_626744874.glb",
+    at: [0.182332, 51.581006],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1213040703928300">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // St Andrew's Church, St Andrews Road
+  "#63945": {
+    url: "/models/mj_546944580.glb",
+    at: [0.175557, 51.574314],
+    rotation: 0,
+  },
+  // Havering Town Hall, Main Road
+  "#67933": {
+    url: "/models/mj_132390491.glb",
+    at: [0.183584, 51.581346],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_Town_Hall_-_geograph.org.uk_-_4455142.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_Town_Hall_-_geograph.org.uk_-_7266248.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_Town_Hall_-_geograph.org.uk_-_7266251.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Havering_Town_Hall_-_geograph.org.uk_-_6392254.jpg">Photo</a> by Stephen McKay, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Romford Central Library, St Edwards Way
+  "#67932": {
+    url: "/models/mj_93267456.glb",
+    at: [0.183532, 51.580761],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_Central_Library_-_geograph.org.uk_-_7266234.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1489265805852943">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2117270328739758">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Queen's Hospital, Rom Valley Way
+  "#63735": {
+    url: "/models/mj_129582443.glb",
+    at: [0.178988, 51.568701],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Queen%27s_Hospital,_Romford_(Geograph_4939896).jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Rear_of_Queen%E2%80%99s_Hospital,_20_January_2021.jpg">Photo</a> by Arem Seven, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Queen%E2%80%99s_Hospital,_20_January_2021.jpg">Photo</a> by Arem Seven, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Brewery shopping centre, Waterloo Road
+  "#67635": {
+    url: "/models/mj_205819911.glb",
+    at: [0.180315, 51.575429],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_Railway_Station_view_of_The_Brewery.jpg">Photo</a> by Acabashi, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=345295800543472">Photo</a> by andymills on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Mercury Mall, Mercury Gardens
+  "#67949": {
+    url: "/models/mj_132638365.glb",
+    at: [0.185965, 51.579132],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Mercury_Mall_6.jpg">Photo</a> by Mx. Granger, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Mercury_shopping_centre,_Romford_(geograph_5302881).jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Mercury_Gardens_-_Western_Road_Roundabout,_Romford_-_geograph.org.uk_-_5343440.jpg">Photo</a> by Richard Winch, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2149922165452698">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1607942056567791">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Romford Shopping Hall and flats, Market Place
+  "#67919": {
+    url: "/models/mj_132637872.glb",
+    at: [0.182132, 51.579921],
+    rotation: 0,
+  },
+  // Sapphire Ice & Leisure Centre, Western Road
+  "#67769": {
+    url: "/models/mj_619276431.glb",
+    at: [0.185287, 51.577134],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Roundabout_on_Mercury_Gardens_(A1251),_Romford_-_geograph.org.uk_-_7269435.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Romford Magistrates' Court, Main Road
+  "#67948": {
+    url: "/models/mj_134237108.glb",
+    at: [0.185739, 51.581756],
+    rotation: 0,
+  },
+  // Romford Police Station, Main Road
+  "#68297": {
+    url: "/models/mj_134237109.glb",
+    at: [0.186192, 51.58202],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1392556486021540">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Harrow Lodge Leisure Centre, Hornchurch Road
+  "#82095": {
+    url: "/models/mj_962654977.glb",
+    at: [0.206287, 51.562129],
+    rotation: 0,
+  },
+  // Langtons House, Billet Lane
+  "#91400": {
+    url: "/models/mj_206608389.glb",
+    at: [0.217316, 51.565827],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Langtons_House_from_Langtons_Gardens.jpg">Photo</a> by Ben Ryan, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Hornchurch Library, North Street
+  "#91533": {
+    url: "/models/mj_93267460.glb",
+    at: [0.220578, 51.564907],
+    rotation: 0,
+  },
+  // Hornchurch Fire Station, North Street
+  "#91531": {
+    url: "/models/mj_201092725.glb",
+    at: [0.22057, 51.564579],
+    rotation: 0,
+  },
+  // Hornchurch Police Station, Station Lane
+  "#90763": {
+    url: "/models/mj_790188359.glb",
+    at: [0.220026, 51.559142],
+    rotation: 0,
+  },
+  // St George's Health and Wellbeing Hub, Suttons Lane
+  "#89406": {
+    url: "/models/mj_1197161489.glb",
+    at: [0.218806, 51.54875],
+    rotation: 0,
+  },
+  // St Alban RC Church, Langdale Gardens
+  "#75003": {
+    url: "/models/mj_558026831.glb",
+    at: [0.195374, 51.546502],
+    rotation: 0,
+  },
+  // St Mary Mother of God RC Church, Hornchurch Road
+  "#77185": {
+    url: "/models/mj_688937560.glb",
+    at: [0.196953, 51.56479],
+    rotation: 0,
+  },
+  // Holy Cross Church, Hornchurch Road
+  "#77119": {
+    url: "/models/mj_688932323.glb",
+    at: [0.195577, 51.56545],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=781157899554300">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Railway Hotel, Station Lane
+  "#89976": {
+    url: "/models/mj_559572243.glb",
+    at: [0.219153, 51.554714],
+    rotation: 0,
+  },
+  // Harrow Lodge House, Harrow Lodge Park
+  "#82116": {
+    url: "/models/mj_733558834.glb",
+    at: [0.207023, 51.561464],
+    rotation: 0,
+  },
+  // Fairkytes Arts Centre, Billet Lane
+  "#91437": {
+    url: "/models/mj_1136006003.glb",
+    at: [0.218229, 51.565019],
+    rotation: 0,
+  },
+  // Hornchurch Station, Station Lane
+  "#89965": {
+    url: "/models/mj_679074249.glb",
+    at: [0.219038, 51.554073],
+    rotation: 0,
+  },
+  // Upminster Tithe Barn, Hall Lane
+  "#105061": {
+    url: "/models/mj_206348902.glb",
+    at: [0.256968, 51.566826],
+    rotation: 0,
+  },
+  // Waitrose, St Mary's Lane
+  "#104370": {
+    url: "/models/mj_292740529.glb",
+    at: [0.253091, 51.556235],
+    rotation: 0,
+  },
+  // Upminster Methodist Church, Hall Lane
+  "#102532": {
+    url: "/models/mj_855193688.glb",
+    at: [0.251506, 51.559793],
+    rotation: 0,
+  },
+  // Upminster Baptist Church, Springfield Gardens
+  "#101908": {
+    url: "/models/mj_855186954.glb",
+    at: [0.249179, 51.553304],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_Baptist_Church_-_geograph.org.uk_-_7540815.jpg">Photo</a> by Jim Osley, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Catholic Church of St Joseph, Champion Road
+  "#102139": {
+    url: "/models/mj_406039505.glb",
+    at: [0.247219, 51.556878],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_,_St_Joseph_Roman_Catholic_Church_-_geograph.org.uk_-_7540725.jpg">Photo</a> by Jim Osley, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Upminster Library, Corbets Tey Road
+  "#102168": {
+    url: "/models/mj_93267453.glb",
+    at: [0.248144, 51.555141],
+    rotation: 0,
+  },
+  // All Saints' Church, Cranham
+  "#105751": {
+    url: "/models/mj_562549475.glb",
+    at: [0.266156, 51.552278],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:All_Saints_Church,_Cranham_-_geograph.org.uk_-_5402669.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Upminster Bridge Station, Upminster Road
+  "#96537": {
+    url: "/models/mj_679072544.glb",
+    at: [0.235784, 51.558827],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_Bridge_station_building_2021_1.jpg">Photo</a> by TheFrog001, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_Bridge_station_building_2021_2.jpg">Photo</a> by TheFrog001, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_Bridge_station_building_2021_3.jpg">Photo</a> by TheFrog001, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_Bridge_station_building_2021_4.jpg">Photo</a> by TheFrog001, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_Bridge_Station_-_geograph.org.uk_-_7349600.jpg">Photo</a> by N Chadwick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_Bridge_Station_-_geograph.org.uk_-_7349603.jpg">Photo</a> by N Chadwick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // New Windmill Hall, St Mary's Lane
+  "#102083": {
+    url: "/models/mj_321648605.glb",
+    at: [0.245332, 51.556254],
+    rotation: 0,
+  },
+  // St Luke's Church, Front Lane, Cranham
+  "#108378": {
+    url: "/models/mj_321514552.glb",
+    at: [0.267688, 51.567474],
+    rotation: 0,
+  },
+  // St Mary the Virgin, Shenfield
+  "#32736": {
+    url: "/models/mj_147863007.glb",
+    at: [0.318568, 51.632065],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Mary_the_Virgin_Church,_Shenfield_-_geograph.org.uk_-_5395412.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Mary_the_Virgin_Church,_Shenfield_-_geograph.org.uk_-_5396742.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church,_Shenfield_-_geograph.org.uk_-_7808469.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Mary,_Shenfield,_May_2021_01.jpg">Photo</a> by Poliphilo, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Mary,_Shenfield,_May_2021_02.jpg">Photo</a> by Poliphilo, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>',
+  },
+  // Hutton and Shenfield Union Church, Roundwood Avenue
+  "#33947": {
+    url: "/models/mj_914443185.glb",
+    at: [0.32969, 51.625669],
+    rotation: 0,
+  },
+  // Nuffield Health Brentwood Hospital, Shenfield Road
+  "#242": {
+    url: "/models/mj_170991726.glb",
+    at: [0.312881, 51.623283],
+    rotation: 0,
+  },
+  // Hutton Poplars Hall, Poplar Drive
+  "#38027": {
+    url: "/models/mj_241223849.glb",
+    at: [0.339926, 51.633845],
+    rotation: 0,
+  },
+  // Mount Avenue Banqueting Suite, Mount Avenue
+  "#36026": {
+    url: "/models/mj_201769495.glb",
+    at: [0.332456, 51.631014],
+    rotation: 0,
+  },
+  // The Burrows Building, Rayleigh Road
+  "#36019": {
+    url: "/models/mj_201769472.glb",
+    at: [0.332238, 51.631364],
+    rotation: 0,
+  },
+  // The Hutton Junction, Rayleigh Road
+  "#36350": {
+    url: "/models/mj_180489665.glb",
+    at: [0.333105, 51.631755],
+    rotation: 0,
+  },
+  // Herrington House School, Mount Avenue
+  "#36017": {
+    url: "/models/mj_201769537.glb",
+    at: [0.332185, 51.631119],
+    rotation: 0,
+  },
+  // Booths Court, Hutton
+  "#38021": {
+    url: "/models/mj_241223844.glb",
+    at: [0.339318, 51.633334],
+    rotation: 0,
+  },
+  // Ingatestone Hall, Hall Lane
+  "#124833": {
+    url: "/models/mj_82135100.glb",
+    at: [0.390293, 51.661443],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingatestone_Hall_(geograph_4577825).jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingatestone_Hall_(geograph_4577861).jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingatestone_Hall_-_geograph.org.uk_-_4578042.jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingatestone_Hall;_south_aspect_(geograph_4578050).jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingatestone_Hall-_Detail_of_brickwork_and_windows_(geograph_4577844).jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Ingatestone Hall gatehouse and cottages, Hall Lane
+  "#124826": {
+    url: "/models/mj_82135104.glb",
+    at: [0.389223, 51.661573],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:In_the_Outer_Court_at_Ingatestone_Hall_-_geograph.org.uk_-_8174711.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Tudor_gatehouse_at_Ingatestone_Hall_-_geograph.org.uk_-_8174633.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingatestone_Hall_clock_tower_-_geograph.org.uk_-_4577803.jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingatestone_Hall_clock_tower_-_geograph.org.uk_-_4577837.jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // St Mary the Virgin, Fryerning
+  "#122264": {
+    url: "/models/mj_144047266.glb",
+    at: [0.368345, 51.675899],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Fryerning,_St._Mary%27s_Church_-_geograph.org.uk_-_6260205.jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Fryerning,_St._Mary%27s_Church,_Brick_tower_1_-_geograph.org.uk_-_6260208.jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Fryerning,_St._Mary%27s_Church,_Brick_tower_2_-_geograph.org.uk_-_6260237.jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Fryerning,_St._Mary%27s_Church,_South_western_aspect_-_geograph.org.uk_-_6260223.jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Essex_-_Church_of_St_Mary_the_Virgin,_Fryerning_-_2025-09-12_16-50-36_001.jpg">Photo</a> by Alfterfoto, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // St Mary, Buttsbury
+  "#127680": {
+    url: "/models/mj_145466842.glb",
+    at: [0.404319, 51.661735],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church,_Buttsbury_-_geograph.org.uk_-_5393045.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church,_Buttsbury_-_geograph.org.uk_-_5393048.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Mary%27s_Church,_Buttsbury_seen_across_the_River_Wid_-_geograph.org.uk_-_5393064.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Mary%27s,_Buttsbury_-_geograph.org.uk_-_4518238.jpg">Photo</a> by Chris Morgan, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Ingatestone Railway Station
+  "#123764": {
+    url: "/models/mj_139785952.glb",
+    at: [0.384175, 51.667056],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:2023_at_Ingatestone_station_-_chimneys.JPG">Photo</a> by Geof Sheppard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:2023_at_Ingatestone_station_-_platform_2.JPG">Photo</a> by Geof Sheppard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Ingatestone Elim Church, High Street
+  "#123223": {
+    url: "/models/mj_141009299.glb",
+    at: [0.381075, 51.668835],
+    rotation: 0,
+  },
+  // Ingatestone Fire Station, High Street
+  "#123213": {
+    url: "/models/mj_141009301.glb",
+    at: [0.380995, 51.668706],
+    rotation: 0,
+  },
+  // St John and St Erconwald, Roman Road
+  "#122723": {
+    url: "/models/mj_82135020.glb",
+    at: [0.374958, 51.664591],
+    rotation: 0,
+  },
+  // Fryerning Hall, Blackmore Road
+  "#122292": {
+    url: "/models/mj_275310723.glb",
+    at: [0.369492, 51.676521],
+    rotation: 0,
+  },
+  // Fryerning Parish Rooms, Mill Green Road
+  "#122302": {
+    url: "/models/mj_193402162.glb",
+    at: [0.371093, 51.677566],
+    rotation: 0,
+  },
+  // Ongar Leisure Centre, Fyfield Road
+  "#143196": {
+    url: "/models/mj_1053139349.glb",
+    at: [0.248319, 51.715866],
+    rotation: 0,
+  },
+  // Ongar Business Centre, The Gables
+  "#143183": {
+    url: "/models/mj_1053139346.glb",
+    at: [0.247726, 51.715566],
+    rotation: 0,
+  },
+  // Ongar War Memorial Medical Centre, Fyfield Road
+  "#143119": {
+    url: "/models/mj_1090601708.glb",
+    at: [0.245714, 51.716302],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ongar_War_Memorial_Medical_Centre_-_geograph.org.uk_-_5505492.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ongar_War_Memorial_Medical_Centre_-_geograph.org.uk_-_7005838.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ongar_War_Memorial_Medical_Centre_-_geograph.org.uk_-_7005839.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ongar_War_memorial_Medical_Centre_-_geograph.org.uk_-_6475390.jpg">Photo</a> by Glyn Baker, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Mulberry House, High Ongar
+  "#107296": {
+    url: "/models/mj_222580046.glb",
+    at: [0.259311, 51.712066],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Mulberry_House_Hotel_-_geograph.org.uk_-_5932597.jpg">Photo</a> by Chris Heaton, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Warley HQ, Eagle Way
+  "#27870": {
+    url: "/models/mj_166492603.glb",
+    at: [0.299997, 51.599184],
+    rotation: 0,
+  },
+  // St Peter's Church, South Weald
+  "#22931": {
+    url: "/models/mj_147077329.glb",
+    at: [0.268445, 51.621705],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St._Peter%27s_Church,_South_Weald_-_geograph.org.uk_-_4677633.jpg">Photo</a> by Geographer, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St._Peter%27s_Church,_South_Weald_-_geograph.org.uk_-_4677681.jpg">Photo</a> by Geographer, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St._Peter%27s_Church,_South_Weald_-_geograph.org.uk_-_4677929.jpg">Photo</a> by Geographer, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:South_Weald_Church_-_geograph.org.uk_-_5539407.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Christ Church, Warley
+  "#27963": {
+    url: "/models/mj_148522808.glb",
+    at: [0.295428, 51.603608],
+    rotation: 0,
+  },
+  // Essex Regiment Chapel, Warley
+  "#27864": {
+    url: "/models/mj_156974580.glb",
+    at: [0.297733, 51.599074],
+    rotation: 0,
+  },
+  // All Saints Church, Hutton
+  "#41599": {
+    url: "/models/mj_122723622.glb",
+    at: [0.360861, 51.624119],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:All_Saints_Church,_Hutton_-_geograph.org.uk_-_4685919.jpg">Photo</a> by Geographer, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:All_Saints_Church,_Hutton_-_geograph.org.uk_-_4685921.jpg">Photo</a> by Geographer, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:All_Saints%27_church,_Hutton_-_geograph.org.uk_-_4518606.jpg">Photo</a> by Chris Morgan, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // St Peter's Church, Hutton
+  "#39798": {
+    url: "/models/mj_148527915.glb",
+    at: [0.350087, 51.633385],
+    rotation: 0,
+  },
+  // Central Park Leisure Centre, Harold Hill
+  "#17022": {
+    url: "/models/mj_262524154.glb",
+    at: [0.22421, 51.607883],
+    rotation: 0,
+  },
+  // Harold Hill Library
+  "#14358": {
+    url: "/models/mj_1540857502.glb",
+    at: [0.219598, 51.606437],
+    rotation: 0,
+  },
+  // Harold Wood Station
+  "#18443": {
+    url: "/models/mj_132535061.glb",
+    at: [0.232854, 51.592833],
+    rotation: 0,
+  },
+  // St Peter's Church, Harold Wood
+  "#18279": {
+    url: "/models/mj_881280435.glb",
+    at: [0.233978, 51.590359],
+    rotation: 0,
+  },
+  // St George's Church, Harold Hill
+  "#14362": {
+    url: "/models/mj_772430679.glb",
+    at: [0.219701, 51.605625],
+    rotation: 0,
+  },
+  // Tesco Extra, Harold Wood
+  "#13755": {
+    url: "/models/mj_160272330.glb",
+    at: [0.218589, 51.593694],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Tesco_Extra_superstore,_Harold_Wood_-_geograph.org.uk_-_5443080.jpg">Photo</a> by David Smith, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Tesco_superstore_car_park,_Harold_Wood_-_geograph.org.uk_-_5443083.jpg">Photo</a> by David Smith, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shop and white houses by St Helen's, High Street
+  "#100695": {
+    url: "/models/og2_100695.glb",
+    at: [0.244591, 51.702886],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=367461114683846">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // best-one convenience store, High Street
+  "#100699": {
+    url: "/models/og2_100699.glb",
+    at: [0.244673, 51.703266],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=316812406466133">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Cock Tavern and shops, High Street
+  "#100700": {
+    url: "/models/og2_100700.glb",
+    at: [0.244712, 51.703092],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=505631677519244">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Bansons Way flats, Bansons Way
+  "#100751": {
+    url: "/models/og2_100751.glb",
+    at: [0.243436, 51.707516],
+    rotation: 0,
+  },
+  // Brick yard offices, Bansons Yard
+  "#100762": {
+    url: "/models/og2_100762.glb",
+    at: [0.244038, 51.706072],
+    rotation: 0,
+  },
+  // Low building behind the yard wall, Bansons Yard
+  "#100767": {
+    url: "/models/og2_100767.glb",
+    at: [0.244218, 51.706657],
+    rotation: 0,
+  },
+  // Trolley shelter at Sainsbury's, Bansons Lane
+  "#100769": {
+    url: "/models/og2_100769.glb",
+    at: [0.244329, 51.705231],
+    rotation: 0,
+  },
+  // Ongar Telephone Exchange, Bansons Lane
+  "#100771": {
+    url: "/models/og2_100771.glb",
+    at: [0.244372, 51.705717],
+    rotation: 0,
+  },
+  // Low brown-brick yard building, Bansons Yard
+  "#100772": {
+    url: "/models/og2_100772.glb",
+    at: [0.244386, 51.706509],
+    rotation: 0,
+  },
+  // Car-park building, Bansons Way car park
+  "#100773": {
+    url: "/models/og2_100773.glb",
+    at: [0.244408, 51.707115],
+    rotation: 0,
+  },
+  // Timber-clad yard building, Bansons Yard
+  "#100775": {
+    url: "/models/og2_100775.glb",
+    at: [0.244538, 51.706071],
+    rotation: 0,
+  },
+  // White Georgian house and red-brick corner building, High Street
+  "#102995": {
+    url: "/models/og2_102995.glb",
+    at: [0.245489, 51.70323],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Chipping_Ongar_-_geograph.org.uk_-_5379510.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=468158434255714">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Cream three-storey block with blue doors, High Street
+  "#103108": {
+    url: "/models/og2_103108.glb",
+    at: [0.244804, 51.706503],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1724647514404197">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1690494541159835">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // White building with green cafe front, High Street
+  "#103109": {
+    url: "/models/og2_103109.glb",
+    at: [0.244837, 51.70676],
+    rotation: 0,
+  },
+  // Pair of brown-brick villas, High Street
+  "#103111": {
+    url: "/models/og2_103111.glb",
+    at: [0.24492, 51.706299],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=179467947400319">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Cream building behind the King's Head, High Street
+  "#103112": {
+    url: "/models/og2_103112.glb",
+    at: [0.244949, 51.704769],
+    rotation: 0,
+  },
+  // Old brick hall and yard offices, High Street
+  "#103113": {
+    url: "/models/og2_103113.glb",
+    at: [0.244963, 51.706125],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=957671604974296">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Public toilets, High Street
+  "#103116": {
+    url: "/models/og2_103116.glb",
+    at: [0.245105, 51.705861],
+    rotation: 0,
+  },
+  // Brown-brick gabled building, High Street
+  "#103124": {
+    url: "/models/og2_103124.glb",
+    at: [0.245324, 51.704848],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=131402972315516">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Three timbered gables, High Street
+  "#103125": {
+    url: "/models/og2_103125.glb",
+    at: [0.245341, 51.703986],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ongar_High_Street_-_geograph.org.uk_-_6244151.jpg">Photo</a> by Malc McDonald, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=308264990922317">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Brick and stucco house, white shop and gabled shop, High Street
+  "#103128": {
+    url: "/models/og2_103128.glb",
+    at: [0.245378, 51.704263],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ongar_High_Street_-_geograph.org.uk_-_6244151.jpg">Photo</a> by Malc McDonald, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=496723574797474">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=467086434371044">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Cream timber-framed row, High Street
+  "#103129": {
+    url: "/models/og2_103129.glb",
+    at: [0.245413, 51.705084],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=900600054119319">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=875198856541627">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Well Pharmacy and shops, High Street
+  "#103137": {
+    url: "/models/og2_103137.glb",
+    at: [0.245778, 51.705143],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=900600054119319">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=317347269965104">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Small white building behind the pharmacy, High Street
+  "#103145": {
+    url: "/models/og2_103145.glb",
+    at: [0.245985, 51.705222],
+    rotation: 0,
+  },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
   // Regent Way and Ongar Road, second pass (81 plots, files rw2_<plot id>). Plot outlines;
   // houses, shops, the Hawthorn nursing home, the surgeries and St George's follow essexboy's
