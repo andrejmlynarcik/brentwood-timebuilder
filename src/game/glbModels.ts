@@ -57,15 +57,14 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'White Hart model based on <a href="https://commons.wikimedia.org/wiki/File:The_White_Hart,_Brentwood_High_Street_-_geograph.org.uk_-_54568.jpg" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
   },
-  // Ruins of the Chapel of St Thomas a Becket, High Street. OSM plot outline; the flint
-  // and brick walls, railing, plaque and parking sign follow John Salmon's Geograph
-  // photo (see tools/blender/).
+  // Ruins of the Chapel of St Thomas a Becket, High Street: tower stub, arches, broken walls,
+  // lawn and altar, on its true outline (LIDAR and aerial view). See tools/blender/brentwood-priority/.
   chapel: {
-    url: "/models/chapel.glb",
-    at: [0.30216, 51.62007],
+    url: "/models/bp_chapel.glb",
+    at: [0.302177, 51.62009],
     rotation: 0,
     credit:
-      'Chapel ruin model based on <a href="https://commons.wikimedia.org/wiki/File:St_Thomas_Chapel,_Brentwood_-_Ruin_-_geograph.org.uk_-_2657554.jpg" target="_blank" rel="noreferrer">a photo by John Salmon</a>, CC BY-SA 2.0',
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Chapel_of_St_Thomas_a_Becket,_Brentwood_-_geograph.org.uk_-_4730062.jpg">Photo</a> by PAUL FARMER, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Thomas_%C3%A0_Becket_Chapel,_Brentwood_-_geograph.org.uk_-_7382447.jpg">Photo</a> by Stephen McKay, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
   },
   // William Hunter Memorial, Shenfield Road. OSM plot outline; proportions and the
   // pink granite obelisk follow John Winfield's 2005 Geograph photo (see tools/blender/).
@@ -4428,6 +4427,142 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     url: "/models/ta_102313.glb",
     at: [0.25115, 51.555688],
     rotation: 0,
+  },
+  // Rising Sun pub, Ongar Road
+  "#612": {
+    url: "/models/bp_612.glb",
+    at: [0.300748, 51.625184],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1307339267788000">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=738099332514325">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=723326434020314">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1156581742936497">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1435747981073974">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2767844156750356">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Health Heart and Miracles Café block, High Street
+  "#144976": {
+    url: "/models/bp_new_1.glb",
+    at: [0.304056, 51.621054],
+    rotation: 0,
+  },
+  // Re:loved and Leila brasserie, High Street
+  "#144977": {
+    url: "/models/bp_new_2.glb",
+    at: [0.304328, 51.621165],
+    rotation: 0,
+  },
+  // Home Fix Store, High Street
+  "#144978": {
+    url: "/models/bp_new_3.glb",
+    at: [0.304578, 51.621225],
+    rotation: 0,
+  },
+  // Timpson, former bike shop and Claire's Nails, High Street
+  "#144979": {
+    url: "/models/bp_new_4.glb",
+    at: [0.302206, 51.620472],
+    rotation: 0,
+  },
+  // Heart of Gold and Yorkshire Building Society, High Street
+  "#144980": {
+    url: "/models/bp_new_5.glb",
+    at: [0.302381, 51.620533],
+    rotation: 0,
+  },
+  // Former Edinburgh Woollen Mill, High Street
+  "#144981": {
+    url: "/models/bp_new_6.glb",
+    at: [0.302506, 51.6205],
+    rotation: 0,
+  },
+  // Garden of Eden, Mr Shish and Midpoint Café Bistro, High Street
+  "#144982": {
+    url: "/models/bp_new_7.glb",
+    at: [0.29897, 51.619702],
+    rotation: 0,
+  },
+  // Pair of houses behind the trees, High Street
+  "#144983": {
+    url: "/models/bp_new_8.glb",
+    at: [0.295035, 51.618871],
+    rotation: 0,
+  },
+  // 143-149 High Street
+  "#144984": {
+    url: "/models/bp_new_9.glb",
+    at: [0.297148, 51.619293],
+    rotation: 0,
+  },
+  // Taste of India and Balti House, High Street and Hart Street
+  "#144985": {
+    url: "/models/bp_new_10.glb",
+    at: [0.298252, 51.619277],
+    rotation: 0,
+  },
+  // New Lemongrass and Roosters Piri Piri, High Street
+  "#144986": {
+    url: "/models/bp_new_11.glb",
+    at: [0.298434, 51.619294],
+    rotation: 0,
+  },
+  // Saint Francis Hospice shop, High Street
+  "#144987": {
+    url: "/models/bp_new_12.glb",
+    at: [0.300916, 51.619867],
+    rotation: 0,
+  },
+  // Las Tapas and Gadget Guru, High Street
+  "#144988": {
+    url: "/models/bp_new_13.glb",
+    at: [0.301045, 51.619898],
+    rotation: 0,
+  },
+  // Whittakers and Creatures Great & Small, High Street
+  "#144989": {
+    url: "/models/bp_new_14.glb",
+    at: [0.301208, 51.619924],
+    rotation: 0,
+  },
+  // Playroom building, High Street
+  "#144990": {
+    url: "/models/bp_new_15.glb",
+    at: [0.302564, 51.620179],
+    rotation: 0,
+  },
+  // Holland & Barrett and Bonds, High Street
+  "#144991": {
+    url: "/models/bp_new_16.glb",
+    at: [0.302787, 51.620226],
+    rotation: 0,
+  },
+  // Starbucks, Boots Hearingcare and British Heart Foundation, High Street
+  "#144992": {
+    url: "/models/bp_new_17.glb",
+    at: [0.302931, 51.620247],
+    rotation: 0,
+  },
+  // The Dairyman, High Street
+  "#144993": {
+    url: "/models/bp_new_18.glb",
+    at: [0.304573, 51.620617],
+    rotation: 0,
+  },
+  // Khoya and dental practice, High Street
+  "#144994": {
+    url: "/models/bp_new_19.glb",
+    at: [0.304177, 51.620619],
+    rotation: 0,
+  },
+  // Toni & Guy, Vision Express and The Bowl, High Street and Moores Place
+  "#144995": {
+    url: "/models/bp_new_20.glb",
+    at: [0.304086, 51.620439],
+    rotation: 0,
+  },
+  // Wilsons Corner: The Brentwood Kitchen and clock tower
+  "#144996": {
+    url: "/models/bp_new_tbk.glb",
+    at: [0.306156, 51.621075],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Brentwood_High_Street_at_the_junction_of_Ingrave_Road_-_geograph.org.uk_-_5525526.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingrave_Road,_Brentwood_-_geograph.org.uk_-_7827026.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1887147308522441">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
   },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
   // Regent Way and Ongar Road, second pass (81 plots, files rw2_<plot id>). Plot outlines;

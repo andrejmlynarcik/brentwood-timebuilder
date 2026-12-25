@@ -18,7 +18,7 @@ const TOWN_LANDMARKS: Landmark[] = [
     id: "chapel",
     name: "Chapel of St Thomas à Becket",
     place: "Brentwood",
-    at: [0.30216, 51.62007],
+    at: [0.302177, 51.62009],
     era: "c. 1221",
     cost: 300,
     height: 5,
