@@ -1,0 +1,436 @@
+[
+ {
+  "plot": 633,
+  "key": "Royal Mail",
+  "name": "Royal Mail, High Street / St Thomas Road",
+  "file": "hs2_633.glb",
+  "at": [
+   0.303583,
+   51.6204
+  ],
+  "rotation": 0,
+  "triangles": 3973,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 624,
+  "key": "Marks & Spencer",
+  "name": "Marks & Spencer",
+  "file": "hs2_624.glb",
+  "at": [
+   0.30336,
+   51.620972
+  ],
+  "rotation": 0,
+  "triangles": 1447,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 625,
+  "key": "Boots",
+  "name": "Boots",
+  "file": "hs2_625.glb",
+  "at": [
+   0.302581,
+   51.620713
+  ],
+  "rotation": 0,
+  "triangles": 1629,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 626,
+  "key": "Superdrug",
+  "name": "Superdrug",
+  "file": "hs2_626.glb",
+  "at": [
+   0.302799,
+   51.620773
+  ],
+  "rotation": 0,
+  "triangles": 1533,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 627,
+  "key": "Lloyds Bank",
+  "name": "Lloyds Bank",
+  "file": "hs2_627.glb",
+  "at": [
+   0.303121,
+   51.620839
+  ],
+  "rotation": 0,
+  "triangles": 2008,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1006,
+  "key": "Waterstones",
+  "name": "Schmidt and GAIL's (listed as Waterstones)",
+  "file": "hs2_1006.glb",
+  "at": [
+   0.301733,
+   51.620381
+  ],
+  "rotation": 0,
+  "triangles": 2475,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1005,
+  "key": "Tesco Express",
+  "name": "Tesco Express",
+  "file": "hs2_1005.glb",
+  "at": [
+   0.30197,
+   51.620448
+  ],
+  "rotation": 0,
+  "triangles": 1332,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 854,
+  "key": "PureGym",
+  "name": "PureGym",
+  "file": "hs2_854.glb",
+  "at": [
+   0.300921,
+   51.620158
+  ],
+  "rotation": 0,
+  "triangles": 1503,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 629,
+  "key": "Iceland",
+  "name": "Iceland",
+  "file": "hs2_629.glb",
+  "at": [
+   0.303323,
+   51.620255
+  ],
+  "rotation": 0,
+  "triangles": 919,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.geograph.org.uk/photo/5527863\">High Street, Brentwood</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 615,
+  "key": "The Merchant",
+  "name": "The Merchant",
+  "file": "hs2_615.glb",
+  "at": [
+   0.298599,
+   51.619644
+  ],
+  "rotation": 0,
+  "triangles": 1982,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 766,
+  "key": "Co-op Funeralcare",
+  "name": "Co-op Funeralcare",
+  "file": "hs2_766.glb",
+  "at": [
+   0.299251,
+   51.619548
+  ],
+  "rotation": 0,
+  "triangles": 571,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 764,
+  "key": "YAYA",
+  "name": "YAYA",
+  "file": "hs2_764.glb",
+  "at": [
+   0.299514,
+   51.619602
+  ],
+  "rotation": 0,
+  "triangles": 598,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 850,
+  "key": "Nando's",
+  "name": "Nando's",
+  "file": "hs2_850.glb",
+  "at": [
+   0.299883,
+   51.619971
+  ],
+  "rotation": 0,
+  "triangles": 1068,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 767,
+  "key": "Robert Dyas",
+  "name": "Robert Dyas",
+  "file": "hs2_767.glb",
+  "at": [
+   0.300158,
+   51.619958
+  ],
+  "rotation": 0,
+  "triangles": 516,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 855,
+  "key": "HSBC",
+  "name": "HSBC",
+  "file": "hs2_855.glb",
+  "at": [
+   0.300577,
+   51.62015
+  ],
+  "rotation": 0,
+  "triangles": 2004,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 844,
+  "key": "Santander",
+  "name": "Santander and neighbour",
+  "file": "hs2_844.glb",
+  "at": [
+   0.300592,
+   51.619758
+  ],
+  "rotation": 0,
+  "triangles": 1285,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 856,
+  "key": "EightTea9",
+  "name": "EightTea9",
+  "file": "hs2_856.glb",
+  "at": [
+   0.300698,
+   51.620104
+  ],
+  "rotation": 0,
+  "triangles": 521,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 864,
+  "key": "Zizzi",
+  "name": "Zizzi",
+  "file": "hs2_864.glb",
+  "at": [
+   0.300766,
+   51.619749
+  ],
+  "rotation": 0,
+  "triangles": 519,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 852,
+  "key": "Greggs (west)",
+  "name": "Greggs, west branch",
+  "file": "hs2_852.glb",
+  "at": [
+   0.300844,
+   51.619814
+  ],
+  "rotation": 0,
+  "triangles": 522,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 853,
+  "key": "Beresfords",
+  "name": "Beresfords",
+  "file": "hs2_853.glb",
+  "at": [
+   0.301097,
+   51.620212
+  ],
+  "rotation": 0,
+  "triangles": 1257,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 758,
+  "key": "Sue Ryder",
+  "name": "Sue Ryder",
+  "file": "hs2_758.glb",
+  "at": [
+   0.301433,
+   51.619869
+  ],
+  "rotation": 0,
+  "triangles": 842,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 759,
+  "key": "Stellisons",
+  "name": "Stellisons",
+  "file": "hs2_759.glb",
+  "at": [
+   0.301561,
+   51.619897
+  ],
+  "rotation": 0,
+  "triangles": 889,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1028,
+  "key": "NatWest",
+  "name": "NatWest",
+  "file": "hs2_1028.glb",
+  "at": [
+   0.301797,
+   51.620066
+  ],
+  "rotation": 0,
+  "triangles": 2069,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 867,
+  "key": "Percy Ingle",
+  "name": "Two shops, formerly Percy Ingle and British Heart Foundation",
+  "file": "hs2_867.glb",
+  "at": [
+   0.303101,
+   51.620329
+  ],
+  "rotation": 0,
+  "triangles": 794,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.geograph.org.uk/photo/5527863\">High Street, Brentwood</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 1031,
+  "key": "Specsavers",
+  "name": "Specsavers",
+  "file": "hs2_1031.glb",
+  "at": [
+   0.304235,
+   51.620671
+  ],
+  "rotation": 0,
+  "triangles": 846,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1030,
+  "key": "Vodafone",
+  "name": "Vodafone",
+  "file": "hs2_1030.glb",
+  "at": [
+   0.304309,
+   51.62069
+  ],
+  "rotation": 0,
+  "triangles": 807,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 631,
+  "key": "Halifax",
+  "name": "Halifax",
+  "file": "hs2_631.glb",
+  "at": [
+   0.30479,
+   51.620791
+  ],
+  "rotation": 0,
+  "triangles": 1824,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 632,
+  "key": "KFC",
+  "name": "KFC",
+  "file": "hs2_632.glb",
+  "at": [
+   0.305013,
+   51.620854
+  ],
+  "rotation": 0,
+  "triangles": 729,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1029,
+  "key": "Caffe Nero",
+  "name": "Caffe Nero",
+  "file": "hs2_1029.glb",
+  "at": [
+   0.303891,
+   51.620578
+  ],
+  "rotation": 0,
+  "triangles": 802,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 546,
+  "key": "The Beeches",
+  "name": "The Beeches care home (Signature at The Beeches), London Road",
+  "file": "hs2_546.glb",
+  "at": [
+   0.292767,
+   51.61755
+  ],
+  "rotation": 0,
+  "triangles": 4489,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 760,
+  "key": "Greggs (east)",
+  "name": "Greggs, east branch",
+  "file": "hs2_760.glb",
+  "at": [
+   0.304882,
+   51.621267
+  ],
+  "rotation": 0,
+  "triangles": 851,
+  "source": "streetview",
+  "credit": null
+ }
+]
