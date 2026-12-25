@@ -1122,6 +1122,1015 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_outdoor_market_at_Market_Place_Romford_London_01.jpg">Photo</a> by Acabashi, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_outdoor_market_at_Market_Place_Romford_London_03.jpg">Photo</a> by Acabashi, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Romford_outdoor_market_at_Market_Place_Romford_London_04.jpg">Photo</a> by Acabashi, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:South_Street,_Romford_-_geograph.org.uk_-_6392188.jpg">Photo</a> by Stephen McKay, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Travelodge_London_Romford_The_Quadrant_-_geograph.org.uk_-_7271673.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1881769585989962">Photos</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
   },
+  // Hornchurch High Street and North Street (59 buildings, files hc_<OSM way>). OSM
+  // outlines; fronts follow 2015+ Wikimedia Commons photos where there are any and current
+  // Street View used as reference only (not redistributed); see tools/blender/hornchurch/.
+  // Three gabled shops, High Street
+  "#91268": {
+    url: "/models/hc_1135777176.glb",
+    at: [0.220875, 51.562045],
+    rotation: 0,
+  },
+  // Frenchos and neighbours, High Street
+  "#91274": {
+    url: "/models/hc_1135777177.glb",
+    at: [0.221085, 51.561884],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_8177296.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shopping parade, High Street
+  "#91285": {
+    url: "/models/hc_1135777178.glb",
+    at: [0.221552, 51.561745],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_8177296.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_in_the_centre_of_Hornchurch_-_geograph.org.uk_-_6128155.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_High_Street,_Hornchurch_-_geograph.org.uk_-_5575608.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_centre_of_Hornchurch_-_geograph.org.uk_-_6128156.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // PureGym building, High Street
+  "#91297": {
+    url: "/models/hc_1135777179.glb",
+    at: [0.222045, 51.561673],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_in_the_centre_of_Hornchurch_-_geograph.org.uk_-_6128155.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_High_Street,_Hornchurch_-_geograph.org.uk_-_5575608.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // King's Head (Prezzo), High Street
+  "#91313": {
+    url: "/models/hc_1135779760.glb",
+    at: [0.222453, 51.561583],
+    rotation: 0,
+  },
+  // Umberto's and white tiled range, High Street
+  "#91335": {
+    url: "/models/hc_1135779761.glb",
+    at: [0.222833, 51.56162],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Businesses_on_High_Street,_Hornchurch_-_geograph.org.uk_-_6153575.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Royal British Legion
+  "#94347": {
+    url: "/models/hc_1135778173.glb",
+    at: [0.223598, 51.561554],
+    rotation: 0,
+  },
+  // Island block with Tea Island and Turkcuisine
+  "#91278": {
+    url: "/models/hc_791161691.glb",
+    at: [0.221138, 51.561431],
+    rotation: 0,
+  },
+  // Station Lane corner and Sutton Arms
+  "#91263": {
+    url: "/models/hc_791161714.glb",
+    at: [0.220483, 51.561289],
+    rotation: 0,
+  },
+  // Subway and Nationwide, High Street
+  "#91261": {
+    url: "/models/hc_791161713.glb",
+    at: [0.220453, 51.561634],
+    rotation: 0,
+  },
+  // Black timbered shops and flats, High Street and Station Lane
+  "#91283": {
+    url: "/models/hc_793014719.glb",
+    at: [0.221495, 51.56107],
+    rotation: 0,
+  },
+  // Cribb & Sons parade, High Street
+  "#91293": {
+    url: "/models/hc_793014720.glb",
+    at: [0.22196, 51.561272],
+    rotation: 0,
+  },
+  // Lodge Court flats, west
+  "#94349": {
+    url: "/models/hc_794831445.glb",
+    at: [0.223613, 51.561059],
+    rotation: 0,
+  },
+  // Lodge Court flats, east
+  "#94369": {
+    url: "/models/hc_794831446.glb",
+    at: [0.224074, 51.561014],
+    rotation: 0,
+  },
+  // 216 High Street
+  "#94387": {
+    url: "/models/hc_794831447.glb",
+    at: [0.224391, 51.561053],
+    rotation: 0,
+  },
+  // 218 High Street
+  "#94398": {
+    url: "/models/hc_794831448.glb",
+    at: [0.22466, 51.561037],
+    rotation: 0,
+  },
+  // Robert Beard Youth Centre
+  "#94429": {
+    url: "/models/hc_862463960.glb",
+    at: [0.225833, 51.56142],
+    rotation: 0,
+  },
+  // St Andrew's Church
+  "#94435": {
+    url: "/models/hc_56449146.glb",
+    at: [0.226063, 51.560361],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Queen's Theatre
+  "#91477": {
+    url: "/models/hc_207895261.glb",
+    at: [0.219474, 51.565218],
+    rotation: 0,
+  },
+  // Pepe's, 182-184 High Street
+  "#91306": {
+    url: "/models/hc_1540885929.glb",
+    at: [0.222277, 51.561294],
+    rotation: 0,
+  },
+  // Hornchurch Fine Art end, High Street
+  "#87486": {
+    url: "/models/hc_1127339479.glb",
+    at: [0.21365, 51.563222],
+    rotation: 0,
+  },
+  // Pair of shops, High Street
+  "#87496": {
+    url: "/models/hc_1127339478.glb",
+    at: [0.213807, 51.563229],
+    rotation: 0,
+  },
+  // KFC and neighbours, High Street
+  "#87518": {
+    url: "/models/hc_1127339477.glb",
+    at: [0.214066, 51.563277],
+    rotation: 0,
+  },
+  // Hornchurch Methodist Church
+  "#87541": {
+    url: "/models/hc_1127339476.glb",
+    at: [0.214458, 51.563328],
+    rotation: 0,
+  },
+  // Building behind 23-27 High Street
+  "#87585": {
+    url: "/models/hc_1127339475.glb",
+    at: [0.21489, 51.563419],
+    rotation: 0,
+  },
+  // Harrow Dental Practice, 23-27 High Street
+  "#87582": {
+    url: "/models/hc_208163232.glb",
+    at: [0.214871, 51.563207],
+    rotation: 0,
+  },
+  // Kiosk beside 27 High Street
+  "#87591": {
+    url: "/models/hc_1127339474.glb",
+    at: [0.215021, 51.563208],
+    rotation: 0,
+  },
+  // Lidl, High Street
+  "#87613": {
+    url: "/models/hc_208163230.glb",
+    at: [0.215368, 51.563466],
+    rotation: 0,
+  },
+  // Twin-gabled shops, High Street
+  "#90996": {
+    url: "/models/hc_208163234.glb",
+    at: [0.216024, 51.563244],
+    rotation: 0,
+  },
+  // Oncu Food Centre, High Street
+  "#91015": {
+    url: "/models/hc_208163231.glb",
+    at: [0.216347, 51.563242],
+    rotation: 0,
+  },
+  // High Street and Billet Lane corner
+  "#91072": {
+    url: "/models/hc_208163229.glb",
+    at: [0.21706, 51.563269],
+    rotation: 0,
+  },
+  // Concept showroom, 23 Billet Lane
+  "#91098": {
+    url: "/models/hc_1126996061.glb",
+    at: [0.217535, 51.563596],
+    rotation: 0,
+  },
+  // 25 Billet Lane
+  "#91113": {
+    url: "/models/hc_1126996062.glb",
+    at: [0.217691, 51.56369],
+    rotation: 0,
+  },
+  // Sainsbury's, 101-105 High Street
+  "#91152": {
+    url: "/models/hc_208161619.glb",
+    at: [0.21824, 51.563135],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Sainsbury%27s,_Hornchurch_-_geograph.org.uk_-_6128157.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // The Fatling, 109 High Street
+  "#91194": {
+    url: "/models/hc_1128940663.glb",
+    at: [0.218823, 51.562831],
+    rotation: 0,
+  },
+  // Fumiko, 44 High Street
+  "#87653": {
+    url: "/models/hc_791161702.glb",
+    at: [0.215935, 51.562809],
+    rotation: 0,
+  },
+  // J.J. Moon's to Halifax, 46-94 High Street
+  "#91050": {
+    url: "/models/hc_791161703.glb",
+    at: [0.216879, 51.562683],
+    rotation: 0,
+  },
+  // Shops with Santander, 96-118 High Street
+  "#91164": {
+    url: "/models/hc_791161704.glb",
+    at: [0.218394, 51.562482],
+    rotation: 0,
+  },
+  // Pelham House, High Street
+  "#91211": {
+    url: "/models/hc_791161709.glb",
+    at: [0.219081, 51.562411],
+    rotation: 0,
+  },
+  // 132 High Street
+  "#91229": {
+    url: "/models/hc_791161710.glb",
+    at: [0.219413, 51.562309],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_High_Street,_Hornchurch_-_geograph.org.uk_-_6153556.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Nando's to Boots, North Street corner
+  "#91235": {
+    url: "/models/hc_1128954632.glb",
+    at: [0.219665, 51.562676],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_High_Street,_Hornchurch_-_geograph.org.uk_-_5575618.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Post_Office_on_High_Street,_Hornchurch_-_geograph.org.uk_-_6153565.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153562.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:North_Street,_Hornchurch_-_geograph.org.uk_-_8290013.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Barclays corner and parade, High Street
+  "#91244": {
+    url: "/models/hc_791161712.glb",
+    at: [0.220024, 51.562053],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153562.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6151750.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shops at the south end of North Street, east side
+  "#91262": {
+    url: "/models/hc_1135777174.glb",
+    at: [0.220474, 51.56268],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:North_Street,_Hornchurch_-_geograph.org.uk_-_8290013.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Green-panelled corner and Utopia, High Street
+  "#91266": {
+    url: "/models/hc_1135777175.glb",
+    at: [0.22058, 51.562305],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6151750.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shops on North Street, west side
+  "#91241": {
+    url: "/models/hc_1128966178.glb",
+    at: [0.219938, 51.56307],
+    rotation: 0,
+  },
+  // 11 North Street and neighbours
+  "#91264": {
+    url: "/models/hc_1135898073.glb",
+    at: [0.220504, 51.563028],
+    rotation: 0,
+  },
+  // Shop in the terrace, High Street (2 of 14 from the west)
+  "#91310": {
+    url: "/models/hc_1540885930.glb",
+    at: [0.22239, 51.561284],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shop in the terrace, High Street (3 of 14 from the west)
+  "#91314": {
+    url: "/models/hc_1540885931.glb",
+    at: [0.222464, 51.561276],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shop in the terrace, High Street (4 of 14 from the west)
+  "#91320": {
+    url: "/models/hc_1540885932.glb",
+    at: [0.222539, 51.561268],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shop in the terrace, High Street (5 of 14 from the west)
+  "#91327": {
+    url: "/models/hc_1540885933.glb",
+    at: [0.222615, 51.56126],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shop in the terrace, High Street (6 of 14 from the west)
+  "#91330": {
+    url: "/models/hc_1540885934.glb",
+    at: [0.222694, 51.561251],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shop in the terrace, High Street (7 of 14 from the west)
+  "#91332": {
+    url: "/models/hc_1540885935.glb",
+    at: [0.222783, 51.561257],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shop in the terrace, High Street (8 of 14 from the west)
+  "#91336": {
+    url: "/models/hc_1540885936.glb",
+    at: [0.222865, 51.561246],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shop in the terrace, High Street (9 of 14 from the west)
+  "#91338": {
+    url: "/models/hc_1540885937.glb",
+    at: [0.222942, 51.561237],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shop in the terrace, High Street (10 of 14 from the west)
+  "#91340": {
+    url: "/models/hc_1540885938.glb",
+    at: [0.223016, 51.561229],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shop in the terrace, High Street (11 of 14 from the west)
+  "#91344": {
+    url: "/models/hc_1540885939.glb",
+    at: [0.223089, 51.561221],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shop in the terrace, High Street (12 of 14 from the west)
+  "#91346": {
+    url: "/models/hc_1540885940.glb",
+    at: [0.223163, 51.561213],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shop in the terrace, High Street (13 of 14 from the west)
+  "#94322": {
+    url: "/models/hc_1540885941.glb",
+    at: [0.223238, 51.561206],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shop in the terrace, High Street (14 of 14 from the west)
+  "#94327": {
+    url: "/models/hc_1540885942.glb",
+    at: [0.223315, 51.561198],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Hornchurch_-_geograph.org.uk_-_6153576.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Upminster Station Road and Corbets Tey Road (90 buildings, files up_<OSM way>). OSM
+  // outlines; fronts follow 2015+ Wikimedia Commons and Mapillary photos where there are
+  // any and current Street View used as reference only (not redistributed); backs and roofs
+  // are mostly estimated. See tools/blender/upminster/.
+  // Upminster Station, Station Road
+  "#102278": {
+    url: "/models/up_119760014.glb",
+    at: [0.250592, 51.558972],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Greggs,_Upminster,_RM14.jpg">Photo</a> by Ewan-M, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Halo, Station Road
+  "#102243": {
+    url: "/models/up_315141637.glb",
+    at: [0.250048, 51.558732],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_opposite_Upminster_Station_-_geograph.org.uk_-_6400032.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Balgores, Station Road
+  "#102240": {
+    url: "/models/up_315141622.glb",
+    at: [0.249984, 51.55869],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_opposite_Upminster_Station_-_geograph.org.uk_-_6400032.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // White cottages, Station Road
+  "#102237": {
+    url: "/models/up_315141661.glb",
+    at: [0.249944, 51.558632],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_opposite_Upminster_Station_-_geograph.org.uk_-_6400032.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=423638270095532">Photo</a> by dankarran on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Flats over shops, Station Road
+  "#102236": {
+    url: "/models/up_315141628.glb",
+    at: [0.249893, 51.558528],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_Station_Road,_Upminster_-_geograph.org.uk_-_7963624.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_opposite_Upminster_Station_-_geograph.org.uk_-_6400032.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=423638270095532">Photo</a> by dankarran on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Corner flats and supermarket, Station Road / Branfill Road
+  "#102221": {
+    url: "/models/up_315141643.glb",
+    at: [0.249621, 51.55838],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_Station_Road,_Upminster_-_geograph.org.uk_-_7963624.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Roomes, Station Road
+  "#102218": {
+    url: "/models/up_315141634.glb",
+    at: [0.249515, 51.557982],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Roomes_furniture_shop_on_Station_Road,_Upminster_-_geograph.org.uk_-_7963625.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1838669793222156">Photo</a> by dankarran on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Trinity United Reformed Church, Station Road
+  "#102216": {
+    url: "/models/up_315141640.glb",
+    at: [0.249474, 51.55763],
+    rotation: 0,
+  },
+  // Shop, Station Road
+  "#102213": {
+    url: "/models/up_315141623.glb",
+    at: [0.249356, 51.557306],
+    rotation: 0,
+  },
+  // Alishan, Station Road
+  "#102212": {
+    url: "/models/up_315141621.glb",
+    at: [0.249288, 51.55725],
+    rotation: 0,
+  },
+  // Othello Tavern, Station Road
+  "#102210": {
+    url: "/models/up_315141633.glb",
+    at: [0.249269, 51.557202],
+    rotation: 0,
+  },
+  // Shop, Station Road
+  "#102209": {
+    url: "/models/up_315141652.glb",
+    at: [0.249255, 51.557156],
+    rotation: 0,
+  },
+  // Shop, Station Road
+  "#102207": {
+    url: "/models/up_315141627.glb",
+    at: [0.249227, 51.55711],
+    rotation: 0,
+  },
+  // Ribbed office block and shops, Station Road
+  "#102206": {
+    url: "/models/up_315141629.glb",
+    at: [0.249202, 51.55696],
+    rotation: 0,
+  },
+  // Costa, Station Road
+  "#102211": {
+    url: "/models/up_315141659.glb",
+    at: [0.249272, 51.556782],
+    rotation: 0,
+  },
+  // Aura, Station Road
+  "#102205": {
+    url: "/models/up_315187890.glb",
+    at: [0.249182, 51.556556],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Gadgets_Outlet_%26_Aura,_Havering,_RM14.jpg">Photo</a> by Ewan-M, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Prestige Bedrooms, Station Road
+  "#102202": {
+    url: "/models/up_315187895.glb",
+    at: [0.249068, 51.556532],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Gadgets_Outlet_%26_Aura,_Havering,_RM14.jpg">Photo</a> by Ewan-M, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, Station Road
+  "#102203": {
+    url: "/models/up_315187897.glb",
+    at: [0.249086, 51.556479],
+    rotation: 0,
+  },
+  // Joel's Hair Designers, Station Road
+  "#102201": {
+    url: "/models/up_315187893.glb",
+    at: [0.249061, 51.556436],
+    rotation: 0,
+  },
+  // Fleur Gifts & Homeware, Station Road
+  "#102199": {
+    url: "/models/up_315187892.glb",
+    at: [0.249022, 51.556406],
+    rotation: 0,
+  },
+  // PizzaExpress, Station Road
+  "#102193": {
+    url: "/models/up_315187894.glb",
+    at: [0.248925, 51.556366],
+    rotation: 0,
+  },
+  // The Junction, Station Road / Howard Road
+  "#102276": {
+    url: "/models/up_318064018.glb",
+    at: [0.25058, 51.558594],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Junction,_Upminster,_RM14.jpg">Photo</a> by Ewan-M, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Wine Shop Ltd, Station Road
+  "#102267": {
+    url: "/models/up_318064025.glb",
+    at: [0.250446, 51.558506],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1125082051819189">Photo</a> by dankarran on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, Station Road
+  "#102271": {
+    url: "/models/up_318064027.glb",
+    at: [0.250477, 51.558365],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=6457894470979494">Photo</a> by dankarran on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Classic Cards, Station Road
+  "#102268": {
+    url: "/models/up_318064017.glb",
+    at: [0.250449, 51.558314],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=6457894470979494">Photo</a> by dankarran on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, Station Road
+  "#102262": {
+    url: "/models/up_318064020.glb",
+    at: [0.250351, 51.558244],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=6457894470979494">Photo</a> by dankarran on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // White corner building, Station Road
+  "#102261": {
+    url: "/models/up_318061182.glb",
+    at: [0.250314, 51.558044],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=910369227051996">Photo</a> by dankarran on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Barracuda Seafood & Grill, Station Road
+  "#102263": {
+    url: "/models/up_318061169.glb",
+    at: [0.250354, 51.557965],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=910369227051996">Photo</a> by dankarran on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Wimpy, Station Road
+  "#102265": {
+    url: "/models/up_318061181.glb",
+    at: [0.250384, 51.557902],
+    rotation: 0,
+  },
+  // Victoria Lodge, Station Road
+  "#102256": {
+    url: "/models/up_318061180.glb",
+    at: [0.250234, 51.557876],
+    rotation: 0,
+  },
+  // Clarks, Station Road
+  "#102260": {
+    url: "/models/up_318061172.glb",
+    at: [0.250306, 51.557791],
+    rotation: 0,
+  },
+  // Shop, Station Road
+  "#102253": {
+    url: "/models/up_318061183.glb",
+    at: [0.250202, 51.557738],
+    rotation: 0,
+  },
+  // Smokers Paradise, Station Road
+  "#102257": {
+    url: "/models/up_318061179.glb",
+    at: [0.250284, 51.557674],
+    rotation: 0,
+  },
+  // Kube Kitchen Studio, Station Road
+  "#102251": {
+    url: "/models/up_318061176.glb",
+    at: [0.250121, 51.557646],
+    rotation: 0,
+  },
+  // Poetic Design Interiors, Station Road
+  "#102244": {
+    url: "/models/up_318061178.glb",
+    at: [0.250059, 51.557587],
+    rotation: 0,
+  },
+  // Costa, Station Road
+  "#102249": {
+    url: "/models/up_318061173.glb",
+    at: [0.250096, 51.557515],
+    rotation: 0,
+  },
+  // Gates, Parish & Co., Station Road
+  "#102248": {
+    url: "/models/up_318061174.glb",
+    at: [0.250084, 51.557454],
+    rotation: 0,
+  },
+  // The Tanning Lodge, Station Road
+  "#102245": {
+    url: "/models/up_315141638.glb",
+    at: [0.250062, 51.557402],
+    rotation: 0,
+  },
+  // Costcutter, Station Road
+  "#102246": {
+    url: "/models/up_318026132.glb",
+    at: [0.250081, 51.55721],
+    rotation: 0,
+  },
+  // Caffè Nero, Station Road
+  "#102239": {
+    url: "/models/up_318026131.glb",
+    at: [0.249984, 51.557141],
+    rotation: 0,
+  },
+  // Roomes Furniture & Interiors, Station Road
+  "#102258": {
+    url: "/models/up_318026137.glb",
+    at: [0.250287, 51.556882],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Roomes_furniture_shop_on_Station_Road,_Upminster_-_geograph.org.uk_-_7947869.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // BrewDog, Station Road
+  "#102232": {
+    url: "/models/up_318026136.glb",
+    at: [0.249803, 51.55682],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:BrewDog,_Upminster,_RM14.jpg">Photo</a> by Ewan-M, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Beresfords, Station Road
+  "#102230": {
+    url: "/models/up_318026129.glb",
+    at: [0.249772, 51.55673],
+    rotation: 0,
+  },
+  // Bloomingdoyles, Station Road
+  "#102229": {
+    url: "/models/up_318026130.glb",
+    at: [0.249759, 51.556679],
+    rotation: 0,
+  },
+  // Bairstow Eves, Station Road
+  "#102233": {
+    url: "/models/up_294299153.glb",
+    at: [0.249806, 51.556626],
+    rotation: 0,
+  },
+  // Lilac Cherry, Station Road
+  "#102231": {
+    url: "/models/up_318026135.glb",
+    at: [0.249788, 51.556584],
+    rotation: 0,
+  },
+  // Halifax, Station Road
+  "#102228": {
+    url: "/models/up_318026134.glb",
+    at: [0.249752, 51.556537],
+    rotation: 0,
+  },
+  // Ek Indian, Station Road
+  "#102223": {
+    url: "/models/up_318026133.glb",
+    at: [0.249717, 51.556488],
+    rotation: 0,
+  },
+  // Holland & Barrett, Station Road
+  "#102226": {
+    url: "/models/up_317010423.glb",
+    at: [0.249735, 51.556434],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=377051357850064">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // RSPCA Essex, Havering & Harold Hill Branch, Station Road
+  "#102227": {
+    url: "/models/up_317010427.glb",
+    at: [0.24975, 51.556377],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=377051357850064">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Goodfellas, Station Road
+  "#102235": {
+    url: "/models/up_317010421.glb",
+    at: [0.249829, 51.556378],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=377051357850064">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Two-storey parade, Station Road
+  "#102242": {
+    url: "/models/up_317010433.glb",
+    at: [0.25001, 51.55637],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1232157387587007">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shops below the roof car park, Corbets Tey Road
+  "#102215": {
+    url: "/models/up_317007131.glb",
+    at: [0.249431, 51.555888],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_Corbets_Tey_Road,_Upminster_-_geograph.org.uk_-_7947582.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=586966483081346">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Art Deco parade, north block, Corbets Tey Road
+  "#102204": {
+    url: "/models/up_317007133.glb",
+    at: [0.249146, 51.55545],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Art_deco_shops_on_Corbets_Tey_Road,_Upminster_-_geograph.org.uk_-_7947575.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Art_deco_shops_on_Corbets_Tey_Road,_Upminster_-_geograph.org.uk_-_7948838.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_Corbets_Tey_Road,_Upminster_-_geograph.org.uk_-_8177294.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=371789388425881">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Art Deco parade, south block, Corbets Tey Road
+  "#101902": {
+    url: "/models/up_317007132.glb",
+    at: [0.2489, 51.554954],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Art_deco_shops_on_Corbets_Tey_Road,_Upminster_-_geograph.org.uk_-_7947575.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Art_deco_shops_on_Corbets_Tey_Road,_Upminster_-_geograph.org.uk_-_7948838.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_Corbets_Tey_Road,_Upminster_-_geograph.org.uk_-_8177294.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=112125458148976">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Crumpled Horn, Corbets Tey Road
+  "#101889": {
+    url: "/models/up_316038850.glb",
+    at: [0.248741, 51.554611],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Crumpled_Horn,_Upminster,_RM14.jpg">Photo</a> by Ewan-M, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=445178850596186">Photo</a> by rskedgell on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Osteria Due Amici, Corbets Tey Road
+  "#101880": {
+    url: "/models/up_316038854.glb",
+    at: [0.248684, 51.554501],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:ODA_(Osteria_Due_Amici),_Upminster,_RM14.jpg">Photo</a> by Ewan-M, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Uppercut Hair Group, Corbets Tey Road
+  "#101874": {
+    url: "/models/up_316038851.glb",
+    at: [0.248606, 51.554452],
+    rotation: 0,
+  },
+  // Barnardo's, Corbets Tey Road
+  "#101871": {
+    url: "/models/up_316038841.glb",
+    at: [0.248581, 51.554407],
+    rotation: 0,
+  },
+  // Shop, Corbets Tey Road
+  "#101867": {
+    url: "/models/up_316038852.glb",
+    at: [0.24852, 51.554379],
+    rotation: 0,
+  },
+  // Iceland, Corbets Tey Road
+  "#101877": {
+    url: "/models/up_316038844.glb",
+    at: [0.248641, 51.554275],
+    rotation: 0,
+  },
+  // Rainbow Trust, Corbets Tey Road
+  "#101862": {
+    url: "/models/up_316038847.glb",
+    at: [0.248452, 51.554224],
+    rotation: 0,
+  },
+  // Prezzo, Corbets Tey Road
+  "#101865": {
+    url: "/models/up_316038846.glb",
+    at: [0.248483, 51.554155],
+    rotation: 0,
+  },
+  // Richard House, Corbets Tey Road
+  "#101863": {
+    url: "/models/up_316038848.glb",
+    at: [0.248455, 51.554105],
+    rotation: 0,
+  },
+  // Boots, Corbets Tey Road
+  "#101866": {
+    url: "/models/up_316038842.glb",
+    at: [0.248498, 51.554019],
+    rotation: 0,
+  },
+  // Deluxe, Corbets Tey Road
+  "#101861": {
+    url: "/models/up_316038843.glb",
+    at: [0.248347, 51.553975],
+    rotation: 0,
+  },
+  // Papa John's, Corbets Tey Road
+  "#101858": {
+    url: "/models/up_316038845.glb",
+    at: [0.248305, 51.553941],
+    rotation: 0,
+  },
+  // Manhattan Nails & Beauty, Corbets Tey Road
+  "#101855": {
+    url: "/models/up_316313879.glb",
+    at: [0.248275, 51.553869],
+    rotation: 0,
+  },
+  // Domino's, Corbets Tey Road
+  "#101857": {
+    url: "/models/up_316313871.glb",
+    at: [0.248289, 51.553824],
+    rotation: 0,
+  },
+  // Shop, Corbets Tey Road
+  "#101852": {
+    url: "/models/up_316313878.glb",
+    at: [0.248248, 51.553788],
+    rotation: 0,
+  },
+  // Spear Travels, Corbets Tey Road
+  "#101845": {
+    url: "/models/up_316313881.glb",
+    at: [0.248179, 51.553752],
+    rotation: 0,
+  },
+  // S & S Charcoal Grill, Corbets Tey Road
+  "#101850": {
+    url: "/models/up_316313880.glb",
+    at: [0.248215, 51.553707],
+    rotation: 0,
+  },
+  // Stanton & Doran, Corbets Tey Road
+  "#101841": {
+    url: "/models/up_316313882.glb",
+    at: [0.248149, 51.553666],
+    rotation: 0,
+  },
+  // The Original Tour, Corbets Tey Road
+  "#101839": {
+    url: "/models/up_316313885.glb",
+    at: [0.248134, 51.553621],
+    rotation: 0,
+  },
+  // Long curved parade, Corbets Tey Road
+  "#101833": {
+    url: "/models/up_316313876.glb",
+    at: [0.247942, 51.553237],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_Corbets_Tey_Road,_Upminster_-_geograph.org.uk_-_8177293.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Bateman News Plus, Corbets Tey Road
+  "#101813": {
+    url: "/models/up_316450915.glb",
+    at: [0.247464, 51.553551],
+    rotation: 0,
+  },
+  // Bar 3 Zero, Corbets Tey Road
+  "#101811": {
+    url: "/models/up_316450913.glb",
+    at: [0.247344, 51.553512],
+    rotation: 0,
+  },
+  // Kalijeera, Corbets Tey Road
+  "#101810": {
+    url: "/models/up_316450918.glb",
+    at: [0.247326, 51.553471],
+    rotation: 0,
+  },
+  // Shop, Corbets Tey Road
+  "#101812": {
+    url: "/models/up_316450925.glb",
+    at: [0.247352, 51.553417],
+    rotation: 0,
+  },
+  // Britannia Pharmacy, Corbets Tey Road
+  "#101809": {
+    url: "/models/up_316450916.glb",
+    at: [0.247322, 51.553374],
+    rotation: 0,
+  },
+  // Shop, Corbets Tey Road
+  "#101808": {
+    url: "/models/up_316450923.glb",
+    at: [0.247268, 51.553316],
+    rotation: 0,
+  },
+  // The Little Pink Co., Corbets Tey Road
+  "#101807": {
+    url: "/models/up_316444396.glb",
+    at: [0.247189, 51.553072],
+    rotation: 0,
+  },
+  // Shop, Corbets Tey Road
+  "#101806": {
+    url: "/models/up_316444390.glb",
+    at: [0.247172, 51.553032],
+    rotation: 0,
+  },
+  // Mandarin Garden, Corbets Tey Road
+  "#101803": {
+    url: "/models/up_316444393.glb",
+    at: [0.247094, 51.552998],
+    rotation: 0,
+  },
+  // New Beijing, Corbets Tey Road
+  "#101800": {
+    url: "/models/up_316444394.glb",
+    at: [0.247078, 51.552949],
+    rotation: 0,
+  },
+  // The Cod Father, Corbets Tey Road
+  "#101802": {
+    url: "/models/up_316444391.glb",
+    at: [0.247085, 51.552906],
+    rotation: 0,
+  },
+  // Tasty Bites, Corbets Tey Road
+  "#101799": {
+    url: "/models/up_316444392.glb",
+    at: [0.24707, 51.552855],
+    rotation: 0,
+  },
+  // Steven Charles, Corbets Tey Road
+  "#101804": {
+    url: "/models/up_316444395.glb",
+    at: [0.2471, 51.552805],
+    rotation: 0,
+  },
+  // St Laurence Church, Corbets Tey Road / St Mary's Lane
+  "#102163": {
+    url: "/models/up_206649665.glb",
+    at: [0.247961, 51.555775],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Laurence,_Upminster_2025-01-28.jpg">Photo</a> by Matt Brown, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Laurence,_Upminster_from_the_road_2025-01-28.jpg">Photo</a> by Matt Brown, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>',
+  },
+  // Upminster Windmill, St Mary's Lane
+  "#102079": {
+    url: "/models/up_856992438.glb",
+    at: [0.245132, 51.557919],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_Windmill_-_2025-01-28.jpg">Photo</a> by Matt Brown, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_Windmill_2025-01-28.jpg">Photo</a> by Matt Brown, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:London_Borough_of_Havering_-_Upminster_Windmill_-_20220416103250.jpg">Photo</a> by JRennocks, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_smock_windmill_after_restoration.jpg">Photo</a> by Sludge G, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
   // Regent Way and Ongar Road, second pass (81 plots, files rw2_<plot id>). Plot outlines;
   // houses, shops, the Hawthorn nursing home, the surgeries and St George's follow essexboy's
