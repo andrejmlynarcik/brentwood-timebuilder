@@ -10,7 +10,8 @@ import type { DrawnPlot } from "@/game/rules";
 import { unpackTile } from "@/game/packTile";
 import { pickGround, pickTiles, tilesAtZoom, type TileData } from "@/game/tileLoader";
 import { LAST_TOWN_ID, glbModelFor } from "@/game/glbModels";
-import { buildModel } from "./models";
+import { tapParts } from "./houses/build";
+import type { HouseLayer } from "./houses/houseLayer";
 import type { GlbLayer } from "./glbLayer";
 import { addStreet, type StreetLife } from "./streetLayer";
 import type { TrainLife } from "./trainLayer";
@@ -197,6 +198,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     let street: StreetLife | null = null;
     let trains: TrainLife | null = null;
     let day: Daylight | null = null;
+    let houses: HouseLayer | null = null;
+    let lit = 0;
     const data = dataRef.current; // the old town, which never changes
     void loadMapLibrary().then(
       (ml) => {
@@ -228,8 +231,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           col: "#cfc6b0",
           body: 1 as const,
         });
-        // Each plot is one feature per model part; parts share the plot id, so one
-        // feature-state write raises the whole model.
+        // houseLayer.ts draws every other building. This layer holds plain solids hidden inside
+        // them: they catch taps, and one feature-state write per plot raises them.
         const isOpen = (c: [number, number]) => {
           const id = tileIdAt(c);
           return id !== null && landRef.current.tiles.has(id);
@@ -248,7 +251,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                   geometry: poly(p.g),
                 },
               ]
-            : (hasGlb(p) ? [plinth(p)] : buildModel(p)).map((m) => ({
+            : (hasGlb(p) ? [plinth(p)] : tapParts(p)).map((m) => ({
                 type: "Feature" as const,
                 id: p.id,
                 properties: {
@@ -322,6 +325,33 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           buildingsOf.set(id, { size: plots.length, features });
           return features;
         };
+        /** Hands the drawn tiles to the layer that draws ordinary buildings. */
+        const showHouses = () =>
+          houses?.show(
+            [...near].map((id) => {
+              const size = plotsOf(id).length;
+              return {
+                id,
+                size,
+                load: () => {
+                  const b = tileBounds(id);
+                  const by = ([x, y]: [number, number]) =>
+                    x > b.w - 0.001 && x < b.e + 0.001 && y > b.s - 0.0007 && y < b.n + 0.0007;
+                  return {
+                    plots: plotsOf(id),
+                    roads: [
+                      ...data.roads
+                        .filter((r) => r.cls < 3 && r.line.some(by))
+                        .map((r) => ({ line: r.line, named: !!r.name })),
+                      ...landOf([id]).flatMap((t) =>
+                        t.roads.flatMap(([c, line, n]) => (c < 3 ? [{ line, named: !!n }] : [])),
+                      ),
+                    ],
+                  };
+                },
+              };
+            }),
+          );
         const plotFeatures = () => {
           for (const id of buildingsOf.keys()) if (!near.has(id)) buildingsOf.delete(id);
           const parks = [...ground]
@@ -638,7 +668,12 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 street?.setDarkness(d);
                 trains?.setDarkness(d);
                 glbRef.current?.setDarkness(d);
+                houses?.setDarkness(d);
                 darkRef.current = d;
+              },
+              onLit: (share) => {
+                lit = share;
+                houses?.setLit(share);
               },
             });
           });
@@ -668,6 +703,23 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 life?.setDarkness(darkRef.current);
               })
               .catch(() => undefined); // the town works without trains if three.js fails to load
+          });
+        }
+
+        {
+          const m = map;
+          m.once("load", () => {
+            void import("./houses/houseLayer")
+              .then(({ createHouseLayer }) => {
+                if (cancelled) return;
+                houses = createHouseLayer(m, ml.MercatorCoordinate, hasGlb);
+                m.addLayer(houses, "plot-lines");
+                houses.setDarkness(darkRef.current);
+                houses.setLit(lit);
+                houses.setBuilt(new Set(applied.current));
+                showHouses();
+              })
+              .catch(() => undefined); // the plain solids stand in if three.js fails to load
           });
         }
 
@@ -705,11 +757,13 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           for (const id of had)
             if (!want.has(id)) map.removeFeatureState({ source: "plots", id }, "built");
           applied.current = want;
+          houses?.setBuilt(want);
           for (const { plotId } of glbModels) glbRef.current?.setVisible(plotId, built.has(plotId));
         };
         const drawNear = () => {
           set("plots", fc(plotFeatures()));
           syncBuilt.current();
+          showHouses();
           set("road-names", roadNames());
           street?.refresh();
           day?.refresh();

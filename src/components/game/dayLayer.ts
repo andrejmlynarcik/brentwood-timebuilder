@@ -57,6 +57,8 @@ interface Options {
   sky: HTMLElement | null;
   /** Called when the darkness changes, for the layers this file does not own. */
   onDarkness: (d: number) => void;
+  /** Called with the share of buildings whose lights are on. */
+  onLit: (share: number) => void;
 }
 
 export interface Daylight {
@@ -193,6 +195,7 @@ export function startDaylight(map: MlMap, o: Options): Daylight {
     if (lk !== litKey) {
       litKey = lk;
       switchLights(share);
+      o.onLit(share);
     }
   };
   apply();
