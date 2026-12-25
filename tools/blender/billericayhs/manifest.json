@@ -1,0 +1,769 @@
+[
+ {
+  "plot": 46714,
+  "name": "Billericay Police Station",
+  "file": "bhs_46714.glb",
+  "at": [
+   0.415524,
+   51.622373
+  ],
+  "rotation": 0,
+  "triangles": 768,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 46724,
+  "name": "Creatures Great And Small",
+  "file": "bhs_46724.glb",
+  "at": [
+   0.416395,
+   51.622361
+  ],
+  "rotation": 0,
+  "triangles": 559,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 46725,
+  "name": "Billericay Antiques",
+  "file": "bhs_46725.glb",
+  "at": [
+   0.416411,
+   51.622184
+  ],
+  "rotation": 0,
+  "triangles": 481,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47137,
+  "name": "Billericay Library",
+  "file": "bhs_47137.glb",
+  "at": [
+   0.415682,
+   51.622902
+  ],
+  "rotation": 0,
+  "triangles": 689,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47141,
+  "name": "Poundland",
+  "file": "bhs_47141.glb",
+  "at": [
+   0.415875,
+   51.624322
+  ],
+  "rotation": 0,
+  "triangles": 481,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47144,
+  "name": "Schools Ministry Billericay",
+  "file": "bhs_47144.glb",
+  "at": [
+   0.415917,
+   51.622666
+  ],
+  "rotation": 0,
+  "triangles": 917,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47146,
+  "name": "Bairstow Eves, Lloyds Pharmacy and Greggs",
+  "file": "bhs_47146.glb",
+  "at": [
+   0.41593,
+   51.624068
+  ],
+  "rotation": 0,
+  "triangles": 2023,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47147,
+  "name": "Property Specialists",
+  "file": "bhs_47147.glb",
+  "at": [
+   0.415944,
+   51.623633
+  ],
+  "rotation": 0,
+  "triangles": 770,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47148,
+  "name": "Abbotts Countrywide",
+  "file": "bhs_47148.glb",
+  "at": [
+   0.415944,
+   51.62369
+  ],
+  "rotation": 0,
+  "triangles": 859,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47151,
+  "name": "Georgian red-brick house, High Street",
+  "file": "bhs_47151.glb",
+  "at": [
+   0.416011,
+   51.623154
+  ],
+  "rotation": 0,
+  "triangles": 573,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47152,
+  "name": "MM Clinic",
+  "file": "bhs_47152.glb",
+  "at": [
+   0.416014,
+   51.623328
+  ],
+  "rotation": 0,
+  "triangles": 262,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47164,
+  "name": "The Red Lion",
+  "file": "bhs_47164.glb",
+  "at": [
+   0.416247,
+   51.624424
+  ],
+  "rotation": 0,
+  "triangles": 984,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47167,
+  "name": "A&T Nail Lounge",
+  "file": "bhs_47167.glb",
+  "at": [
+   0.41638,
+   51.622505
+  ],
+  "rotation": 0,
+  "triangles": 393,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47168,
+  "name": "The Tooth Club and Sayers",
+  "file": "bhs_47168.glb",
+  "at": [
+   0.416382,
+   51.624641
+  ],
+  "rotation": 0,
+  "triangles": 781,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47169,
+  "name": "Bairstow Eves",
+  "file": "bhs_47169.glb",
+  "at": [
+   0.416385,
+   51.623839
+  ],
+  "rotation": 0,
+  "triangles": 414,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47171,
+  "name": "O'Connells",
+  "file": "bhs_47171.glb",
+  "at": [
+   0.416407,
+   51.62378
+  ],
+  "rotation": 0,
+  "triangles": 552,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47173,
+  "name": "Esquires Barbers",
+  "file": "bhs_47173.glb",
+  "at": [
+   0.41643,
+   51.624839
+  ],
+  "rotation": 0,
+  "triangles": 454,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47174,
+  "name": "Fantasy Weddings",
+  "file": "bhs_47174.glb",
+  "at": [
+   0.416436,
+   51.622629
+  ],
+  "rotation": 0,
+  "triangles": 1348,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47178,
+  "name": "Iceland",
+  "file": "bhs_47178.glb",
+  "at": [
+   0.416484,
+   51.624953
+  ],
+  "rotation": 0,
+  "triangles": 500,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47180,
+  "name": "Gimme Shooz",
+  "file": "bhs_47180.glb",
+  "at": [
+   0.416533,
+   51.623986
+  ],
+  "rotation": 0,
+  "triangles": 1341,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47182,
+  "name": "The Billericay, clothes shop and KFC",
+  "file": "bhs_47182.glb",
+  "at": [
+   0.416547,
+   51.623143
+  ],
+  "rotation": 0,
+  "triangles": 1655,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47186,
+  "name": "Billericay Delivery Office",
+  "file": "bhs_47186.glb",
+  "at": [
+   0.416649,
+   51.622859
+  ],
+  "rotation": 0,
+  "triangles": 618,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47192,
+  "name": "O'Connells",
+  "file": "bhs_47192.glb",
+  "at": [
+   0.416754,
+   51.624138
+  ],
+  "rotation": 0,
+  "triangles": 393,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47195,
+  "name": "New Look",
+  "file": "bhs_47195.glb",
+  "at": [
+   0.416772,
+   51.624964
+  ],
+  "rotation": 0,
+  "triangles": 472,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47196,
+  "name": "Waitrose",
+  "file": "bhs_47196.glb",
+  "at": [
+   0.416844,
+   51.623628
+  ],
+  "rotation": 0,
+  "triangles": 1746,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47197,
+  "name": "Hattons, Quirks and The Beauty Retreat",
+  "file": "bhs_47197.glb",
+  "at": [
+   0.416884,
+   51.62434
+  ],
+  "rotation": 0,
+  "triangles": 2069,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47198,
+  "name": "One Stop",
+  "file": "bhs_47198.glb",
+  "at": [
+   0.416888,
+   51.625134
+  ],
+  "rotation": 0,
+  "triangles": 332,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47201,
+  "name": "ASK Italian",
+  "file": "bhs_47201.glb",
+  "at": [
+   0.417012,
+   51.625244
+  ],
+  "rotation": 0,
+  "triangles": 586,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47204,
+  "name": "Colchester Travel, Windows & Doors, Jenningsbet and The Bay Tree",
+  "file": "bhs_47204.glb",
+  "at": [
+   0.417118,
+   51.624665
+  ],
+  "rotation": 0,
+  "triangles": 2156,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47207,
+  "name": "Santander, Post Office and Caffè Nero",
+  "file": "bhs_47207.glb",
+  "at": [
+   0.417268,
+   51.625534
+  ],
+  "rotation": 0,
+  "triangles": 1382,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47211,
+  "name": "The Fragrance Shop",
+  "file": "bhs_47211.glb",
+  "at": [
+   0.417454,
+   51.624918
+  ],
+  "rotation": 0,
+  "triangles": 650,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47213,
+  "name": "Superdrug",
+  "file": "bhs_47213.glb",
+  "at": [
+   0.417465,
+   51.624825
+  ],
+  "rotation": 0,
+  "triangles": 505,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47214,
+  "name": "Lewis Yates",
+  "file": "bhs_47214.glb",
+  "at": [
+   0.417475,
+   51.625001
+  ],
+  "rotation": 0,
+  "triangles": 648,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47215,
+  "name": "Costa Coffee",
+  "file": "bhs_47215.glb",
+  "at": [
+   0.417518,
+   51.625083
+  ],
+  "rotation": 0,
+  "triangles": 689,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47216,
+  "name": "N Shelley, Kodak Express and Toni&Guy",
+  "file": "bhs_47216.glb",
+  "at": [
+   0.417535,
+   51.625778
+  ],
+  "rotation": 0,
+  "triangles": 1604,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 47217,
+  "name": "The Cater Museum",
+  "file": "bhs_47217.glb",
+  "at": [
+   0.417541,
+   51.625175
+  ],
+  "rotation": 0,
+  "triangles": 902,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 48779,
+  "name": "Gallery",
+  "file": "bhs_48779.glb",
+  "at": [
+   0.417693,
+   51.62522
+  ],
+  "rotation": 0,
+  "triangles": 343,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 48784,
+  "name": "WHSmith, Cafe Roma and Specsavers",
+  "file": "bhs_48784.glb",
+  "at": [
+   0.417857,
+   51.625377
+  ],
+  "rotation": 0,
+  "triangles": 1668,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 48788,
+  "name": "NU ROSE, Anthony Formal Wear, The Bridal Room, Amico Italian, Holly & Co, The Boutique",
+  "file": "bhs_48788.glb",
+  "at": [
+   0.41802,
+   51.626347
+  ],
+  "rotation": 0,
+  "triangles": 2962,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 48790,
+  "name": "Maggio Lounge, M&Co and Bellac Nails",
+  "file": "bhs_48790.glb",
+  "at": [
+   0.418113,
+   51.625656
+  ],
+  "rotation": 0,
+  "triangles": 1827,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 48797,
+  "name": "St Mary Magdalen, Billericay",
+  "file": "bhs_48797.glb",
+  "at": [
+   0.41822,
+   51.625933
+  ],
+  "rotation": 0,
+  "triangles": 2409,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 48803,
+  "name": "The Blue Boar",
+  "file": "bhs_48803.glb",
+  "at": [
+   0.418372,
+   51.626987
+  ],
+  "rotation": 0,
+  "triangles": 1498,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 48805,
+  "name": "The Chequers Inn",
+  "file": "bhs_48805.glb",
+  "at": [
+   0.418488,
+   51.62623
+  ],
+  "rotation": 0,
+  "triangles": 1676,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 48806,
+  "name": "R G & P R Goodspeed",
+  "file": "bhs_48806.glb",
+  "at": [
+   0.418564,
+   51.626051
+  ],
+  "rotation": 0,
+  "triangles": 3062,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 48815,
+  "name": "Harry's Bar",
+  "file": "bhs_48815.glb",
+  "at": [
+   0.418721,
+   51.626354
+  ],
+  "rotation": 0,
+  "triangles": 422,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 48822,
+  "name": "Hackers",
+  "file": "bhs_48822.glb",
+  "at": [
+   0.418807,
+   51.626479
+  ],
+  "rotation": 0,
+  "triangles": 1521,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 48828,
+  "name": "Aaron Domestics",
+  "file": "bhs_48828.glb",
+  "at": [
+   0.418901,
+   51.626586
+  ],
+  "rotation": 0,
+  "triangles": 508,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 48830,
+  "name": "Go Vape, The Barber Shop and The Gift Room",
+  "file": "bhs_48830.glb",
+  "at": [
+   0.419008,
+   51.626806
+  ],
+  "rotation": 0,
+  "triangles": 1395,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 49205,
+  "name": "Flamingo",
+  "file": "bhs_49205.glb",
+  "at": [
+   0.418485,
+   51.627166
+  ],
+  "rotation": 0,
+  "triangles": 464,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 49216,
+  "name": "Caffè Deli, F.E. Farrer and Cloud 9",
+  "file": "bhs_49216.glb",
+  "at": [
+   0.41885,
+   51.627344
+  ],
+  "rotation": 0,
+  "triangles": 1583,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 49217,
+  "name": "JEM Studios",
+  "file": "bhs_49217.glb",
+  "at": [
+   0.418852,
+   51.627805
+  ],
+  "rotation": 0,
+  "triangles": 1238,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 49228,
+  "name": "The Railway",
+  "file": "bhs_49228.glb",
+  "at": [
+   0.419181,
+   51.62813
+  ],
+  "rotation": 0,
+  "triangles": 741,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 49232,
+  "name": "Natures Table, Bellfontaines, Bellac Nails, dental practice and The Olde Pantry",
+  "file": "bhs_49232.glb",
+  "at": [
+   0.419299,
+   51.627068
+  ],
+  "rotation": 0,
+  "triangles": 2942,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 49235,
+  "name": "Billericay News",
+  "file": "bhs_49235.glb",
+  "at": [
+   0.419454,
+   51.627994
+  ],
+  "rotation": 0,
+  "triangles": 374,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 49238,
+  "name": "House with bay, High Street",
+  "file": "bhs_49238.glb",
+  "at": [
+   0.419538,
+   51.627747
+  ],
+  "rotation": 0,
+  "triangles": 759,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 49242,
+  "name": "The Crown",
+  "file": "bhs_49242.glb",
+  "at": [
+   0.41959,
+   51.62807
+  ],
+  "rotation": 0,
+  "triangles": 1096,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 49243,
+  "name": "Olive & Co",
+  "file": "bhs_49243.glb",
+  "at": [
+   0.419622,
+   51.62744
+  ],
+  "rotation": 0,
+  "triangles": 426,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 49251,
+  "name": "House, High Street",
+  "file": "bhs_49251.glb",
+  "at": [
+   0.419785,
+   51.627793
+  ],
+  "rotation": 0,
+  "triangles": 552,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 49253,
+  "name": "House, High Street (set back)",
+  "file": "bhs_49253.glb",
+  "at": [
+   0.419829,
+   51.627653
+  ],
+  "rotation": 0,
+  "triangles": 476,
+  "source": "streetview",
+  "credit": null
+ }
+]

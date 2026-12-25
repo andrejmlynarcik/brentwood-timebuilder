@@ -1414,6 +1414,127 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   "#285": { url: "/models/rw2_285.glb", at: [0.29496, 51.6267], rotation: 0 },
   // The Brambles Surgery, Greenwich Avenue
   "#434": { url: "/models/rw2_434.glb", at: [0.29486, 51.62658], rotation: 0 },
+  // Billericay High Street (tiles 29_9, 29_10, 30_10, 30_11): 59 plots, files bhs_<plot id>.
+  // Plot outlines from OpenStreetMap; fronts follow Google Street View of High Street and satellite
+  // view, used as reference only (not redistributed; see tools/blender/billericayhs/).
+  // Billericay Police Station
+  "#46714": { url: "/models/bhs_46714.glb", at: [0.415524, 51.622373], rotation: 0 },
+  // Creatures Great And Small
+  "#46724": { url: "/models/bhs_46724.glb", at: [0.416395, 51.622361], rotation: 0 },
+  // Billericay Antiques
+  "#46725": { url: "/models/bhs_46725.glb", at: [0.416411, 51.622184], rotation: 0 },
+  // Billericay Library
+  "#47137": { url: "/models/bhs_47137.glb", at: [0.415682, 51.622902], rotation: 0 },
+  // Poundland
+  "#47141": { url: "/models/bhs_47141.glb", at: [0.415875, 51.624322], rotation: 0 },
+  // Schools Ministry Billericay
+  "#47144": { url: "/models/bhs_47144.glb", at: [0.415917, 51.622666], rotation: 0 },
+  // Bairstow Eves, Lloyds Pharmacy and Greggs
+  "#47146": { url: "/models/bhs_47146.glb", at: [0.41593, 51.624068], rotation: 0 },
+  // Property Specialists
+  "#47147": { url: "/models/bhs_47147.glb", at: [0.415944, 51.623633], rotation: 0 },
+  // Abbotts Countrywide
+  "#47148": { url: "/models/bhs_47148.glb", at: [0.415944, 51.62369], rotation: 0 },
+  // Georgian red-brick house, High Street
+  "#47151": { url: "/models/bhs_47151.glb", at: [0.416011, 51.623154], rotation: 0 },
+  // MM Clinic
+  "#47152": { url: "/models/bhs_47152.glb", at: [0.416014, 51.623328], rotation: 0 },
+  // The Red Lion
+  "#47164": { url: "/models/bhs_47164.glb", at: [0.416247, 51.624424], rotation: 0 },
+  // A&T Nail Lounge
+  "#47167": { url: "/models/bhs_47167.glb", at: [0.41638, 51.622505], rotation: 0 },
+  // The Tooth Club and Sayers
+  "#47168": { url: "/models/bhs_47168.glb", at: [0.416382, 51.624641], rotation: 0 },
+  // Bairstow Eves
+  "#47169": { url: "/models/bhs_47169.glb", at: [0.416385, 51.623839], rotation: 0 },
+  // O'Connells
+  "#47171": { url: "/models/bhs_47171.glb", at: [0.416407, 51.62378], rotation: 0 },
+  // Esquires Barbers
+  "#47173": { url: "/models/bhs_47173.glb", at: [0.41643, 51.624839], rotation: 0 },
+  // Fantasy Weddings
+  "#47174": { url: "/models/bhs_47174.glb", at: [0.416436, 51.622629], rotation: 0 },
+  // Iceland
+  "#47178": { url: "/models/bhs_47178.glb", at: [0.416484, 51.624953], rotation: 0 },
+  // Gimme Shooz
+  "#47180": { url: "/models/bhs_47180.glb", at: [0.416533, 51.623986], rotation: 0 },
+  // The Billericay, clothes shop and KFC
+  "#47182": { url: "/models/bhs_47182.glb", at: [0.416547, 51.623143], rotation: 0 },
+  // Billericay Delivery Office
+  "#47186": { url: "/models/bhs_47186.glb", at: [0.416649, 51.622859], rotation: 0 },
+  // O'Connells
+  "#47192": { url: "/models/bhs_47192.glb", at: [0.416754, 51.624138], rotation: 0 },
+  // New Look
+  "#47195": { url: "/models/bhs_47195.glb", at: [0.416772, 51.624964], rotation: 0 },
+  // Waitrose
+  "#47196": { url: "/models/bhs_47196.glb", at: [0.416844, 51.623628], rotation: 0 },
+  // Hattons, Quirks and The Beauty Retreat
+  "#47197": { url: "/models/bhs_47197.glb", at: [0.416884, 51.62434], rotation: 0 },
+  // One Stop
+  "#47198": { url: "/models/bhs_47198.glb", at: [0.416888, 51.625134], rotation: 0 },
+  // ASK Italian
+  "#47201": { url: "/models/bhs_47201.glb", at: [0.417012, 51.625244], rotation: 0 },
+  // Colchester Travel, Windows & Doors, Jenningsbet and The Bay Tree
+  "#47204": { url: "/models/bhs_47204.glb", at: [0.417118, 51.624665], rotation: 0 },
+  // Santander, Post Office and Caffè Nero
+  "#47207": { url: "/models/bhs_47207.glb", at: [0.417268, 51.625534], rotation: 0 },
+  // The Fragrance Shop
+  "#47211": { url: "/models/bhs_47211.glb", at: [0.417454, 51.624918], rotation: 0 },
+  // Superdrug
+  "#47213": { url: "/models/bhs_47213.glb", at: [0.417465, 51.624825], rotation: 0 },
+  // Lewis Yates
+  "#47214": { url: "/models/bhs_47214.glb", at: [0.417475, 51.625001], rotation: 0 },
+  // Costa Coffee
+  "#47215": { url: "/models/bhs_47215.glb", at: [0.417518, 51.625083], rotation: 0 },
+  // N Shelley, Kodak Express and Toni&Guy
+  "#47216": { url: "/models/bhs_47216.glb", at: [0.417535, 51.625778], rotation: 0 },
+  // The Cater Museum
+  cater: { url: "/models/bhs_47217.glb", at: [0.417541, 51.625175], rotation: 0 },
+  // Gallery
+  "#48779": { url: "/models/bhs_48779.glb", at: [0.417693, 51.62522], rotation: 0 },
+  // WHSmith, Cafe Roma and Specsavers
+  "#48784": { url: "/models/bhs_48784.glb", at: [0.417857, 51.625377], rotation: 0 },
+  // NU ROSE, Anthony Formal Wear, The Bridal Room, Amico Italian, Holly & Co, The Boutique
+  "#48788": { url: "/models/bhs_48788.glb", at: [0.41802, 51.626347], rotation: 0 },
+  // Maggio Lounge, M&Co and Bellac Nails
+  "#48790": { url: "/models/bhs_48790.glb", at: [0.418113, 51.625656], rotation: 0 },
+  // St Mary Magdalen, Billericay
+  billericaychurch: { url: "/models/bhs_48797.glb", at: [0.41822, 51.625933], rotation: 0 },
+  // The Blue Boar
+  "#48803": { url: "/models/bhs_48803.glb", at: [0.418372, 51.626987], rotation: 0 },
+  // The Chequers Inn
+  "#48805": { url: "/models/bhs_48805.glb", at: [0.418488, 51.62623], rotation: 0 },
+  // R G & P R Goodspeed
+  "#48806": { url: "/models/bhs_48806.glb", at: [0.418564, 51.626051], rotation: 0 },
+  // Harry's Bar
+  "#48815": { url: "/models/bhs_48815.glb", at: [0.418721, 51.626354], rotation: 0 },
+  // Hackers
+  "#48822": { url: "/models/bhs_48822.glb", at: [0.418807, 51.626479], rotation: 0 },
+  // Aaron Domestics
+  "#48828": { url: "/models/bhs_48828.glb", at: [0.418901, 51.626586], rotation: 0 },
+  // Go Vape, The Barber Shop and The Gift Room
+  "#48830": { url: "/models/bhs_48830.glb", at: [0.419008, 51.626806], rotation: 0 },
+  // Flamingo
+  "#49205": { url: "/models/bhs_49205.glb", at: [0.418485, 51.627166], rotation: 0 },
+  // Caffè Deli, F.E. Farrer and Cloud 9
+  "#49216": { url: "/models/bhs_49216.glb", at: [0.41885, 51.627344], rotation: 0 },
+  // JEM Studios
+  "#49217": { url: "/models/bhs_49217.glb", at: [0.418852, 51.627805], rotation: 0 },
+  // The Railway
+  "#49228": { url: "/models/bhs_49228.glb", at: [0.419181, 51.62813], rotation: 0 },
+  // Natures Table, Bellfontaines, Bellac Nails, dental practice and The Olde Pantry
+  "#49232": { url: "/models/bhs_49232.glb", at: [0.419299, 51.627068], rotation: 0 },
+  // Billericay News
+  "#49235": { url: "/models/bhs_49235.glb", at: [0.419454, 51.627994], rotation: 0 },
+  // House with bay, High Street
+  "#49238": { url: "/models/bhs_49238.glb", at: [0.419538, 51.627747], rotation: 0 },
+  // The Crown
+  "#49242": { url: "/models/bhs_49242.glb", at: [0.41959, 51.62807], rotation: 0 },
+  // Olive & Co
+  "#49243": { url: "/models/bhs_49243.glb", at: [0.419622, 51.62744], rotation: 0 },
+  // House, High Street
+  "#49251": { url: "/models/bhs_49251.glb", at: [0.419785, 51.627793], rotation: 0 },
+  // House, High Street (set back)
+  "#49253": { url: "/models/bhs_49253.glb", at: [0.419829, 51.627653], rotation: 0 },
 };
 
 /** The last plot id in brentwood.json. The models are of buildings in that file. */
