@@ -1,0 +1,3624 @@
+[
+ {
+  "plot": 281,
+  "name": "Ingrave House, Ingrave Road",
+  "file": "bc_281.glb",
+  "at": [
+   0.305743,
+   51.620485
+  ],
+  "outline": [
+   [
+    0.305326,
+    51.620566
+   ],
+   [
+    0.305808,
+    51.620742
+   ],
+   [
+    0.305918,
+    51.620625
+   ],
+   [
+    0.305987,
+    51.62065
+   ],
+   [
+    0.306092,
+    51.62054
+   ],
+   [
+    0.306023,
+    51.620514
+   ],
+   [
+    0.306135,
+    51.620395
+   ],
+   [
+    0.305654,
+    51.62022
+   ],
+   [
+    0.305326,
+    51.620566
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1212,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=492907558807976\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 630,
+  "name": "Culvers Yard flats, William Hunter Way",
+  "file": "bc_630.glb",
+  "at": [
+   0.303884,
+   51.621256
+  ],
+  "outline": [
+   [
+    0.303692,
+    51.621313
+   ],
+   [
+    0.30396,
+    51.621392
+   ],
+   [
+    0.304044,
+    51.621283
+   ],
+   [
+    0.304034,
+    51.62128
+   ],
+   [
+    0.304085,
+    51.621213
+   ],
+   [
+    0.303931,
+    51.621167
+   ],
+   [
+    0.303938,
+    51.621157
+   ],
+   [
+    0.303803,
+    51.621117
+   ],
+   [
+    0.303723,
+    51.621222
+   ],
+   [
+    0.303755,
+    51.621231
+   ],
+   [
+    0.303692,
+    51.621313
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 686,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 642,
+  "name": "Flat-roofed shops, Ingrave Road",
+  "file": "bc_642.glb",
+  "at": [
+   0.305771,
+   51.620818
+  ],
+  "outline": [
+   [
+    0.305665,
+    51.620871
+   ],
+   [
+    0.305797,
+    51.620919
+   ],
+   [
+    0.305917,
+    51.620794
+   ],
+   [
+    0.30572,
+    51.620722
+   ],
+   [
+    0.305639,
+    51.620808
+   ],
+   [
+    0.305703,
+    51.620831
+   ],
+   [
+    0.305665,
+    51.620871
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 796,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=476214526921879\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 1746,
+  "name": "Corner flats with The Nails Story, William Hunter Way",
+  "file": "bc_1746.glb",
+  "at": [
+   0.304131,
+   51.621364
+  ],
+  "outline": [
+   [
+    0.30402,
+    51.621407
+   ],
+   [
+    0.304207,
+    51.621457
+   ],
+   [
+    0.304167,
+    51.621228
+   ],
+   [
+    0.30402,
+    51.621407
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 838,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1683,
+  "name": "North Ashton house, Alfred Road",
+  "file": "bc_1683.glb",
+  "at": [
+   0.303672,
+   51.61968
+  ],
+  "outline": [
+   [
+    0.303602,
+    51.619643
+   ],
+   [
+    0.30358,
+    51.61967
+   ],
+   [
+    0.303741,
+    51.619718
+   ],
+   [
+    0.303762,
+    51.61969
+   ],
+   [
+    0.303602,
+    51.619643
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 260,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 284,
+  "name": "White and grey pair, Alfred Road",
+  "file": "bc_284.glb",
+  "at": [
+   0.303708,
+   51.619633
+  ],
+  "outline": [
+   [
+    0.303602,
+    51.619643
+   ],
+   [
+    0.303762,
+    51.61969
+   ],
+   [
+    0.303814,
+    51.619623
+   ],
+   [
+    0.303654,
+    51.619575
+   ],
+   [
+    0.303602,
+    51.619643
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 586,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 211,
+  "name": "Brentwood Cathedral Hall, Ingrave Road",
+  "file": "bc_211.glb",
+  "at": [
+   0.306133,
+   51.619946
+  ],
+  "outline": [
+   [
+    0.305924,
+    51.619927
+   ],
+   [
+    0.306018,
+    51.619957
+   ],
+   [
+    0.306032,
+    51.619985
+   ],
+   [
+    0.306257,
+    51.620053
+   ],
+   [
+    0.306343,
+    51.619953
+   ],
+   [
+    0.305995,
+    51.619836
+   ],
+   [
+    0.305924,
+    51.619927
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1243,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Brentwood_Cathedral_Hall_-_geograph.org.uk_-_7827013.jpg\">Photo</a> by Des Blenkinsopp, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=958443694907223\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 213,
+  "name": "Clergy House, Ingrave Road",
+  "file": "bc_213.glb",
+  "at": [
+   0.30603,
+   51.61972
+  ],
+  "outline": [
+   [
+    0.305843,
+    51.619726
+   ],
+   [
+    0.3059,
+    51.619662
+   ],
+   [
+    0.306035,
+    51.619708
+   ],
+   [
+    0.306098,
+    51.619636
+   ],
+   [
+    0.306199,
+    51.61967
+   ],
+   [
+    0.306078,
+    51.619807
+   ],
+   [
+    0.305843,
+    51.619726
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2732,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Brentwood_Cathedral_Hall_-_geograph.org.uk_-_7827013.jpg\">Photo</a> by Des Blenkinsopp, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 198,
+  "name": "West terrace, Alfred Road",
+  "file": "bc_198.glb",
+  "at": [
+   0.303518,
+   51.619355
+  ],
+  "outline": [
+   [
+    0.303401,
+    51.619622
+   ],
+   [
+    0.303777,
+    51.619128
+   ],
+   [
+    0.303636,
+    51.619087
+   ],
+   [
+    0.30326,
+    51.619581
+   ],
+   [
+    0.303401,
+    51.619622
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1130,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 208,
+  "name": "East terrace, Alfred Road",
+  "file": "bc_208.glb",
+  "at": [
+   0.304029,
+   51.619164
+  ],
+  "outline": [
+   [
+    0.303763,
+    51.619596
+   ],
+   [
+    0.303663,
+    51.619566
+   ],
+   [
+    0.304297,
+    51.61873
+   ],
+   [
+    0.304396,
+    51.618759
+   ],
+   [
+    0.303763,
+    51.619596
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2006,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 210,
+  "name": "Cathedral House, Ingrave Road",
+  "file": "bc_210.glb",
+  "at": [
+   0.30614,
+   51.619411
+  ],
+  "outline": [
+   [
+    0.306339,
+    51.619341
+   ],
+   [
+    0.306442,
+    51.61922
+   ],
+   [
+    0.306326,
+    51.619182
+   ],
+   [
+    0.306271,
+    51.619245
+   ],
+   [
+    0.306231,
+    51.619232
+   ],
+   [
+    0.306194,
+    51.619276
+   ],
+   [
+    0.306246,
+    51.619293
+   ],
+   [
+    0.306211,
+    51.619335
+   ],
+   [
+    0.306179,
+    51.619324
+   ],
+   [
+    0.306088,
+    51.619431
+   ],
+   [
+    0.305934,
+    51.61938
+   ],
+   [
+    0.305819,
+    51.619514
+   ],
+   [
+    0.306036,
+    51.619586
+   ],
+   [
+    0.306098,
+    51.619514
+   ],
+   [
+    0.306193,
+    51.619545
+   ],
+   [
+    0.306328,
+    51.619388
+   ],
+   [
+    0.306291,
+    51.619376
+   ],
+   [
+    0.306324,
+    51.619336
+   ],
+   [
+    0.306339,
+    51.619341
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 666,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 206,
+  "name": "4-6 Alfred Road, Alfred Road",
+  "file": "bc_206.glb",
+  "at": [
+   0.303833,
+   51.61904
+  ],
+  "outline": [
+   [
+    0.303756,
+    51.619057
+   ],
+   [
+    0.303806,
+    51.618993
+   ],
+   [
+    0.303911,
+    51.619024
+   ],
+   [
+    0.30386,
+    51.619088
+   ],
+   [
+    0.303756,
+    51.619057
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 520,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 245,
+  "name": "Brentwood School chapel, Ingrave Road",
+  "file": "bc_245.glb",
+  "at": [
+   0.306865,
+   51.620177
+  ],
+  "outline": [
+   [
+    0.306828,
+    51.620084
+   ],
+   [
+    0.30702,
+    51.620169
+   ],
+   [
+    0.306902,
+    51.620271
+   ],
+   [
+    0.30671,
+    51.620186
+   ],
+   [
+    0.306828,
+    51.620084
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 998,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1900522843429216\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 389,
+  "name": "100 William Hunter Way, William Hunter Way",
+  "file": "bc_389.glb",
+  "at": [
+   0.302075,
+   51.620768
+  ],
+  "outline": [
+   [
+    0.30193,
+    51.620855
+   ],
+   [
+    0.302159,
+    51.620903
+   ],
+   [
+    0.302204,
+    51.62082
+   ],
+   [
+    0.302099,
+    51.620798
+   ],
+   [
+    0.302188,
+    51.620633
+   ],
+   [
+    0.302065,
+    51.620607
+   ],
+   [
+    0.30193,
+    51.620855
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 777,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 583,
+  "name": "Academy House, Ongar Road",
+  "file": "bc_583.glb",
+  "at": [
+   0.305475,
+   51.621918
+  ],
+  "outline": [
+   [
+    0.305305,
+    51.621965
+   ],
+   [
+    0.30547,
+    51.622033
+   ],
+   [
+    0.305643,
+    51.621869
+   ],
+   [
+    0.305486,
+    51.621803
+   ],
+   [
+    0.305305,
+    51.621965
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 370,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 241,
+  "name": "Roden House, Shenfield Road",
+  "file": "bc_241.glb",
+  "at": [
+   0.306647,
+   51.621381
+  ],
+  "outline": [
+   [
+    0.306491,
+    51.621389
+   ],
+   [
+    0.306723,
+    51.621466
+   ],
+   [
+    0.306802,
+    51.621373
+   ],
+   [
+    0.306571,
+    51.621296
+   ],
+   [
+    0.306491,
+    51.621389
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 561,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Ingrave_Road,_Brentwood_-_geograph.org.uk_-_7827026.jpg\">Photo</a> by Des Blenkinsopp, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=2455470658168162\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 847,
+  "name": "H2O Aquatics, Ongar Road",
+  "file": "bc_847.glb",
+  "at": [
+   0.305357,
+   51.622028
+  ],
+  "outline": [
+   [
+    0.305305,
+    51.621965
+   ],
+   [
+    0.305244,
+    51.622022
+   ],
+   [
+    0.305409,
+    51.62209
+   ],
+   [
+    0.30547,
+    51.622033
+   ],
+   [
+    0.305305,
+    51.621965
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 444,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 849,
+  "name": "Corner shop, the pink parachute, Ongar Road",
+  "file": "bc_849.glb",
+  "at": [
+   0.304631,
+   51.622129
+  ],
+  "outline": [
+   [
+    0.304685,
+    51.622203
+   ],
+   [
+    0.30475,
+    51.622153
+   ],
+   [
+    0.304626,
+    51.622087
+   ],
+   [
+    0.304645,
+    51.622073
+   ],
+   [
+    0.3046,
+    51.62205
+   ],
+   [
+    0.304513,
+    51.622113
+   ],
+   [
+    0.304685,
+    51.622203
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 184,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Ongar_Road_at_the_junction_of_William_Hunter_Way_-_geograph.org.uk_-_6162849.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1282456590223941\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 1027,
+  "name": "98 Queen's Road, Queen's Road",
+  "file": "bc_1027.glb",
+  "at": [
+   0.305862,
+   51.619079
+  ],
+  "outline": [
+   [
+    0.305804,
+    51.61902
+   ],
+   [
+    0.305755,
+    51.619099
+   ],
+   [
+    0.305919,
+    51.619139
+   ],
+   [
+    0.305969,
+    51.61906
+   ],
+   [
+    0.305804,
+    51.61902
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1382,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 848,
+  "name": "Ongar Road Dental Surgery, Ongar Road",
+  "file": "bc_848.glb",
+  "at": [
+   0.304562,
+   51.622185
+  ],
+  "outline": [
+   [
+    0.304612,
+    51.622256
+   ],
+   [
+    0.30444,
+    51.622167
+   ],
+   [
+    0.304513,
+    51.622113
+   ],
+   [
+    0.304685,
+    51.622203
+   ],
+   [
+    0.304612,
+    51.622256
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 694,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=3931197190466546\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 243,
+  "name": "Ashton, Brentwood School",
+  "file": "bc_243.glb",
+  "at": [
+   0.307198,
+   51.620277
+  ],
+  "outline": [
+   [
+    0.307084,
+    51.620175
+   ],
+   [
+    0.30723,
+    51.62023
+   ],
+   [
+    0.307303,
+    51.620155
+   ],
+   [
+    0.307437,
+    51.620206
+   ],
+   [
+    0.307237,
+    51.620411
+   ],
+   [
+    0.306957,
+    51.620305
+   ],
+   [
+    0.307084,
+    51.620175
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 277,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 207,
+  "name": "Old outbuilding, off Alfred Road",
+  "file": "bc_207.glb",
+  "at": [
+   0.303747,
+   51.618833
+  ],
+  "outline": [
+   [
+    0.303685,
+    51.618872
+   ],
+   [
+    0.303738,
+    51.618778
+   ],
+   [
+    0.303809,
+    51.618793
+   ],
+   [
+    0.303756,
+    51.618887
+   ],
+   [
+    0.303685,
+    51.618872
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 108,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 214,
+  "name": "Old school building, Queen's Road",
+  "file": "bc_214.glb",
+  "at": [
+   0.306327,
+   51.619137
+  ],
+  "outline": [
+   [
+    0.306147,
+    51.61916
+   ],
+   [
+    0.306214,
+    51.619065
+   ],
+   [
+    0.30637,
+    51.619103
+   ],
+   [
+    0.306536,
+    51.61916
+   ],
+   [
+    0.30649,
+    51.619207
+   ],
+   [
+    0.306337,
+    51.619157
+   ],
+   [
+    0.30627,
+    51.61914
+   ],
+   [
+    0.306238,
+    51.619185
+   ],
+   [
+    0.306147,
+    51.61916
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1955,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1117,
+  "name": "Terraced house 15 of 15, North Road Avenue",
+  "file": "bc_1117.glb",
+  "at": [
+   0.301908,
+   51.621293
+  ],
+  "outline": [
+   [
+    0.30184,
+    51.621266
+   ],
+   [
+    0.301829,
+    51.621302
+   ],
+   [
+    0.301977,
+    51.621319
+   ],
+   [
+    0.301987,
+    51.621284
+   ],
+   [
+    0.30184,
+    51.621266
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 398,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 240,
+  "name": "Mitre House, Shenfield Road",
+  "file": "bc_240.glb",
+  "at": [
+   0.307057,
+   51.621378
+  ],
+  "outline": [
+   [
+    0.306888,
+    51.621426
+   ],
+   [
+    0.307114,
+    51.621497
+   ],
+   [
+    0.307229,
+    51.621357
+   ],
+   [
+    0.307146,
+    51.621331
+   ],
+   [
+    0.307071,
+    51.621422
+   ],
+   [
+    0.307019,
+    51.621405
+   ],
+   [
+    0.307136,
+    51.621264
+   ],
+   [
+    0.307045,
+    51.621235
+   ],
+   [
+    0.306888,
+    51.621426
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 658,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 617,
+  "name": "The Spread Eagle, Queen Street",
+  "file": "bc_617.glb",
+  "at": [
+   0.304602,
+   51.61868
+  ],
+  "outline": [
+   [
+    0.304394,
+    51.618691
+   ],
+   [
+    0.304752,
+    51.618742
+   ],
+   [
+    0.304767,
+    51.618722
+   ],
+   [
+    0.304784,
+    51.618698
+   ],
+   [
+    0.304598,
+    51.618599
+   ],
+   [
+    0.304561,
+    51.61866
+   ],
+   [
+    0.304419,
+    51.61864
+   ],
+   [
+    0.304394,
+    51.618691
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1203,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Spread_Eagle,_Queen_St,_Brentwood_-_geograph.org.uk_-_5534553.jpg\">Photo</a> by Robert Eva, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Wall_art_and_flowers_at_the_Spread_Eagle,_Brentwood_-_geograph.org.uk_-_5534549.jpg\">Photo</a> by Robert Eva, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 204,
+  "name": "Old shops, 7 Coptfold Road, Coptfold Road",
+  "file": "bc_204.glb",
+  "at": [
+   0.303964,
+   51.618705
+  ],
+  "outline": [
+   [
+    0.30384,
+    51.618716
+   ],
+   [
+    0.304099,
+    51.618783
+   ],
+   [
+    0.304151,
+    51.618704
+   ],
+   [
+    0.303847,
+    51.618626
+   ],
+   [
+    0.303847,
+    51.618627
+   ],
+   [
+    0.303845,
+    51.618626
+   ],
+   [
+    0.303776,
+    51.618734
+   ],
+   [
+    0.303821,
+    51.618745
+   ],
+   [
+    0.30384,
+    51.618716
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1502,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Old_Shops,_Coptfold_Road_-_geograph.org.uk_-_7826962.jpg\">Photo</a> by Des Blenkinsopp, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 1116,
+  "name": "Terraced house 14 of 15, North Road Avenue",
+  "file": "bc_1116.glb",
+  "at": [
+   0.301898,
+   51.621328
+  ],
+  "outline": [
+   [
+    0.301829,
+    51.621302
+   ],
+   [
+    0.301818,
+    51.621337
+   ],
+   [
+    0.301966,
+    51.621355
+   ],
+   [
+    0.301977,
+    51.621319
+   ],
+   [
+    0.301829,
+    51.621302
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 388,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1115,
+  "name": "Terraced house 13 of 15, North Road Avenue",
+  "file": "bc_1115.glb",
+  "at": [
+   0.301886,
+   51.621364
+  ],
+  "outline": [
+   [
+    0.301818,
+    51.621337
+   ],
+   [
+    0.301808,
+    51.621373
+   ],
+   [
+    0.301955,
+    51.62139
+   ],
+   [
+    0.301966,
+    51.621355
+   ],
+   [
+    0.301818,
+    51.621337
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 368,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 249,
+  "name": "Sixth-form block, Brentwood School",
+  "file": "bc_249.glb",
+  "at": [
+   0.30735,
+   51.621075
+  ],
+  "outline": [
+   [
+    0.307142,
+    51.621147
+   ],
+   [
+    0.307398,
+    51.621232
+   ],
+   [
+    0.307462,
+    51.621157
+   ],
+   [
+    0.307316,
+    51.621109
+   ],
+   [
+    0.307372,
+    51.621044
+   ],
+   [
+    0.307506,
+    51.621088
+   ],
+   [
+    0.307576,
+    51.621006
+   ],
+   [
+    0.307331,
+    51.620925
+   ],
+   [
+    0.307142,
+    51.621147
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 282,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1114,
+  "name": "Terraced house 12 of 15, North Road Avenue",
+  "file": "bc_1114.glb",
+  "at": [
+   0.301876,
+   51.621399
+  ],
+  "outline": [
+   [
+    0.301808,
+    51.621373
+   ],
+   [
+    0.301797,
+    51.621408
+   ],
+   [
+    0.301944,
+    51.621425
+   ],
+   [
+    0.301955,
+    51.62139
+   ],
+   [
+    0.301808,
+    51.621373
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 388,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1113,
+  "name": "Terraced house 11 of 15, North Road Avenue",
+  "file": "bc_1113.glb",
+  "at": [
+   0.301866,
+   51.621434
+  ],
+  "outline": [
+   [
+    0.301797,
+    51.621408
+   ],
+   [
+    0.301786,
+    51.621443
+   ],
+   [
+    0.301934,
+    51.621461
+   ],
+   [
+    0.301944,
+    51.621425
+   ],
+   [
+    0.301797,
+    51.621408
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 358,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1112,
+  "name": "Terraced house 10 of 15, North Road Avenue",
+  "file": "bc_1112.glb",
+  "at": [
+   0.301854,
+   51.62147
+  ],
+  "outline": [
+   [
+    0.301786,
+    51.621443
+   ],
+   [
+    0.301775,
+    51.621479
+   ],
+   [
+    0.301923,
+    51.621496
+   ],
+   [
+    0.301934,
+    51.621461
+   ],
+   [
+    0.301786,
+    51.621443
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 398,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 785,
+  "name": "Memorial Hall, Brentwood School",
+  "file": "bc_785.glb",
+  "at": [
+   0.307502,
+   51.619997
+  ],
+  "outline": [
+   [
+    0.307342,
+    51.619985
+   ],
+   [
+    0.307575,
+    51.620086
+   ],
+   [
+    0.307661,
+    51.620009
+   ],
+   [
+    0.307429,
+    51.619908
+   ],
+   [
+    0.307342,
+    51.619985
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 442,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1111,
+  "name": "Terraced house 9 of 15, North Road Avenue",
+  "file": "bc_1111.glb",
+  "at": [
+   0.301844,
+   51.621505
+  ],
+  "outline": [
+   [
+    0.301775,
+    51.621479
+   ],
+   [
+    0.301765,
+    51.621514
+   ],
+   [
+    0.301912,
+    51.621532
+   ],
+   [
+    0.301923,
+    51.621496
+   ],
+   [
+    0.301775,
+    51.621479
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 358,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1110,
+  "name": "Terraced house 8 of 15, North Road Avenue",
+  "file": "bc_1110.glb",
+  "at": [
+   0.301833,
+   51.621541
+  ],
+  "outline": [
+   [
+    0.301765,
+    51.621514
+   ],
+   [
+    0.301754,
+    51.62155
+   ],
+   [
+    0.301901,
+    51.621567
+   ],
+   [
+    0.301912,
+    51.621532
+   ],
+   [
+    0.301765,
+    51.621514
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 388,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 577,
+  "name": "Courage building, Brentwood School",
+  "file": "bc_577.glb",
+  "at": [
+   0.307648,
+   51.620344
+  ],
+  "outline": [
+   [
+    0.307371,
+    51.620422
+   ],
+   [
+    0.307689,
+    51.620521
+   ],
+   [
+    0.307796,
+    51.620394
+   ],
+   [
+    0.307748,
+    51.620378
+   ],
+   [
+    0.307899,
+    51.620224
+   ],
+   [
+    0.307719,
+    51.620153
+   ],
+   [
+    0.30765,
+    51.62022
+   ],
+   [
+    0.307497,
+    51.620301
+   ],
+   [
+    0.307371,
+    51.620422
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 554,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1109,
+  "name": "Terraced house 7 of 15, North Road Avenue",
+  "file": "bc_1109.glb",
+  "at": [
+   0.301822,
+   51.621576
+  ],
+  "outline": [
+   [
+    0.301754,
+    51.62155
+   ],
+   [
+    0.301743,
+    51.621585
+   ],
+   [
+    0.301891,
+    51.621602
+   ],
+   [
+    0.301901,
+    51.621567
+   ],
+   [
+    0.301754,
+    51.62155
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 368,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 200,
+  "name": "Becket House, New Road",
+  "file": "bc_200.glb",
+  "at": [
+   0.302363,
+   51.618993
+  ],
+  "outline": [
+   [
+    0.302339,
+    51.619162
+   ],
+   [
+    0.302417,
+    51.619014
+   ],
+   [
+    0.302356,
+    51.618999
+   ],
+   [
+    0.302348,
+    51.619016
+   ],
+   [
+    0.301855,
+    51.618907
+   ],
+   [
+    0.30174,
+    51.618907
+   ],
+   [
+    0.301816,
+    51.618778
+   ],
+   [
+    0.302398,
+    51.618909
+   ],
+   [
+    0.302418,
+    51.618875
+   ],
+   [
+    0.302563,
+    51.618909
+   ],
+   [
+    0.302757,
+    51.618952
+   ],
+   [
+    0.302748,
+    51.6191
+   ],
+   [
+    0.302667,
+    51.619242
+   ],
+   [
+    0.302339,
+    51.619162
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 3707,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1119,
+  "name": "Terraced house 1 of 10, Coptfold Road",
+  "file": "bc_1119.glb",
+  "at": [
+   0.303936,
+   51.618525
+  ],
+  "outline": [
+   [
+    0.303878,
+    51.618554
+   ],
+   [
+    0.303935,
+    51.618571
+   ],
+   [
+    0.303994,
+    51.618497
+   ],
+   [
+    0.303936,
+    51.618479
+   ],
+   [
+    0.303878,
+    51.618554
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 487,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1108,
+  "name": "Terraced house 6 of 15, North Road Avenue",
+  "file": "bc_1108.glb",
+  "at": [
+   0.301812,
+   51.621612
+  ],
+  "outline": [
+   [
+    0.301743,
+    51.621585
+   ],
+   [
+    0.301732,
+    51.621621
+   ],
+   [
+    0.30188,
+    51.621638
+   ],
+   [
+    0.301891,
+    51.621602
+   ],
+   [
+    0.301743,
+    51.621585
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 388,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1120,
+  "name": "Terraced house 2 of 10, Coptfold Road",
+  "file": "bc_1120.glb",
+  "at": [
+   0.303878,
+   51.618508
+  ],
+  "outline": [
+   [
+    0.30382,
+    51.618537
+   ],
+   [
+    0.303878,
+    51.618554
+   ],
+   [
+    0.303936,
+    51.618479
+   ],
+   [
+    0.303879,
+    51.618462
+   ],
+   [
+    0.30382,
+    51.618537
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 517,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1107,
+  "name": "Terraced house 5 of 15, North Road Avenue",
+  "file": "bc_1107.glb",
+  "at": [
+   0.301801,
+   51.621647
+  ],
+  "outline": [
+   [
+    0.301732,
+    51.621621
+   ],
+   [
+    0.301722,
+    51.621656
+   ],
+   [
+    0.301869,
+    51.621673
+   ],
+   [
+    0.30188,
+    51.621638
+   ],
+   [
+    0.301732,
+    51.621621
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 358,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1766,
+  "name": "Coptfold House, Coptfold Road",
+  "file": "bc_1766.glb",
+  "at": [
+   0.303215,
+   51.618631
+  ],
+  "outline": [
+   [
+    0.303001,
+    51.618708
+   ],
+   [
+    0.303142,
+    51.618485
+   ],
+   [
+    0.303428,
+    51.618554
+   ],
+   [
+    0.303288,
+    51.618778
+   ],
+   [
+    0.303001,
+    51.618708
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 696,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1121,
+  "name": "Terraced house 3 of 10, Coptfold Road",
+  "file": "bc_1121.glb",
+  "at": [
+   0.303821,
+   51.618491
+  ],
+  "outline": [
+   [
+    0.303763,
+    51.618519
+   ],
+   [
+    0.30382,
+    51.618537
+   ],
+   [
+    0.303879,
+    51.618462
+   ],
+   [
+    0.303822,
+    51.618445
+   ],
+   [
+    0.303763,
+    51.618519
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 487,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1106,
+  "name": "Terraced house 4 of 15, North Road Avenue",
+  "file": "bc_1106.glb",
+  "at": [
+   0.301791,
+   51.621682
+  ],
+  "outline": [
+   [
+    0.301722,
+    51.621656
+   ],
+   [
+    0.301711,
+    51.621691
+   ],
+   [
+    0.301859,
+    51.621709
+   ],
+   [
+    0.301869,
+    51.621673
+   ],
+   [
+    0.301722,
+    51.621656
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 398,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1122,
+  "name": "Terraced house 4 of 10, Coptfold Road",
+  "file": "bc_1122.glb",
+  "at": [
+   0.303764,
+   51.618473
+  ],
+  "outline": [
+   [
+    0.303706,
+    51.618502
+   ],
+   [
+    0.303763,
+    51.618519
+   ],
+   [
+    0.303822,
+    51.618445
+   ],
+   [
+    0.303765,
+    51.618427
+   ],
+   [
+    0.303706,
+    51.618502
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 517,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 272,
+  "name": "Telephone Exchange, Shenfield Road",
+  "file": "bc_272.glb",
+  "at": [
+   0.306115,
+   51.622324
+  ],
+  "outline": [
+   [
+    0.305776,
+    51.622143
+   ],
+   [
+    0.306185,
+    51.622308
+   ],
+   [
+    0.305887,
+    51.622592
+   ],
+   [
+    0.30603,
+    51.62265
+   ],
+   [
+    0.306441,
+    51.622258
+   ],
+   [
+    0.306021,
+    51.622088
+   ],
+   [
+    0.305987,
+    51.62212
+   ],
+   [
+    0.305855,
+    51.622067
+   ],
+   [
+    0.305776,
+    51.622143
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 384,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Group_of_public_buildings_on_Shenfield_Road_-_geograph.org.uk_-_8109616.jpg\">Photo</a> by Roger Cornfoot, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 1105,
+  "name": "Terraced house 3 of 15, North Road Avenue",
+  "file": "bc_1105.glb",
+  "at": [
+   0.301779,
+   51.621718
+  ],
+  "outline": [
+   [
+    0.301711,
+    51.621691
+   ],
+   [
+    0.3017,
+    51.621727
+   ],
+   [
+    0.301848,
+    51.621744
+   ],
+   [
+    0.301859,
+    51.621709
+   ],
+   [
+    0.301711,
+    51.621691
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 358,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 248,
+  "name": "Orange-brick teaching block, Brentwood School",
+  "file": "bc_248.glb",
+  "at": [
+   0.307826,
+   51.620783
+  ],
+  "outline": [
+   [
+    0.307539,
+    51.620936
+   ],
+   [
+    0.307776,
+    51.621018
+   ],
+   [
+    0.30812,
+    51.620634
+   ],
+   [
+    0.307904,
+    51.620559
+   ],
+   [
+    0.307832,
+    51.62064
+   ],
+   [
+    0.307752,
+    51.620613
+   ],
+   [
+    0.307692,
+    51.620678
+   ],
+   [
+    0.307752,
+    51.620699
+   ],
+   [
+    0.307539,
+    51.620936
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 392,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1123,
+  "name": "Terraced house 5 of 10, Coptfold Road",
+  "file": "bc_1123.glb",
+  "at": [
+   0.303707,
+   51.618456
+  ],
+  "outline": [
+   [
+    0.303649,
+    51.618485
+   ],
+   [
+    0.303706,
+    51.618502
+   ],
+   [
+    0.303765,
+    51.618427
+   ],
+   [
+    0.303708,
+    51.61841
+   ],
+   [
+    0.303649,
+    51.618485
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 487,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1104,
+  "name": "Terraced house 2 of 15, North Road Avenue",
+  "file": "bc_1104.glb",
+  "at": [
+   0.301769,
+   51.621753
+  ],
+  "outline": [
+   [
+    0.3017,
+    51.621727
+   ],
+   [
+    0.301689,
+    51.621762
+   ],
+   [
+    0.301837,
+    51.62178
+   ],
+   [
+    0.301848,
+    51.621744
+   ],
+   [
+    0.3017,
+    51.621727
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 388,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1124,
+  "name": "Terraced house 6 of 10, Coptfold Road",
+  "file": "bc_1124.glb",
+  "at": [
+   0.30365,
+   51.618439
+  ],
+  "outline": [
+   [
+    0.303591,
+    51.618467
+   ],
+   [
+    0.303649,
+    51.618485
+   ],
+   [
+    0.303708,
+    51.61841
+   ],
+   [
+    0.30365,
+    51.618392
+   ],
+   [
+    0.303591,
+    51.618467
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 517,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 209,
+  "name": "The Court House, New Road",
+  "file": "bc_209.glb",
+  "at": [
+   0.302593,
+   51.618727
+  ],
+  "outline": [
+   [
+    0.302441,
+    51.618735
+   ],
+   [
+    0.302484,
+    51.618662
+   ],
+   [
+    0.302661,
+    51.618702
+   ],
+   [
+    0.302674,
+    51.61868
+   ],
+   [
+    0.302735,
+    51.618693
+   ],
+   [
+    0.302669,
+    51.618806
+   ],
+   [
+    0.302608,
+    51.618792
+   ],
+   [
+    0.302618,
+    51.618775
+   ],
+   [
+    0.302441,
+    51.618735
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1553,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 279,
+  "name": "The New Surgery, Shenfield Road",
+  "file": "bc_279.glb",
+  "at": [
+   0.30726,
+   51.621767
+  ],
+  "outline": [
+   [
+    0.307322,
+    51.621876
+   ],
+   [
+    0.307396,
+    51.621793
+   ],
+   [
+    0.307304,
+    51.621761
+   ],
+   [
+    0.307362,
+    51.62169
+   ],
+   [
+    0.307235,
+    51.62165
+   ],
+   [
+    0.307129,
+    51.621775
+   ],
+   [
+    0.307143,
+    51.621813
+   ],
+   [
+    0.307322,
+    51.621876
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 375,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=741780622008070\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1102757771950295\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 1118,
+  "name": "Yellow-brick pair, Queen's Road",
+  "file": "bc_1118.glb",
+  "at": [
+   0.304022,
+   51.618383
+  ],
+  "outline": [
+   [
+    0.303934,
+    51.618389
+   ],
+   [
+    0.304054,
+    51.618434
+   ],
+   [
+    0.30411,
+    51.618377
+   ],
+   [
+    0.30399,
+    51.618332
+   ],
+   [
+    0.303934,
+    51.618389
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 798,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1103,
+  "name": "Terraced house 1 of 15, North Road Avenue",
+  "file": "bc_1103.glb",
+  "at": [
+   0.301757,
+   51.621789
+  ],
+  "outline": [
+   [
+    0.301689,
+    51.621762
+   ],
+   [
+    0.301679,
+    51.621798
+   ],
+   [
+    0.301826,
+    51.621815
+   ],
+   [
+    0.301837,
+    51.62178
+   ],
+   [
+    0.301689,
+    51.621762
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 408,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1026,
+  "name": "Pair of houses behind a hedge, Queen's Road",
+  "file": "bc_1026.glb",
+  "at": [
+   0.30605,
+   51.618572
+  ],
+  "outline": [
+   [
+    0.306001,
+    51.618511
+   ],
+   [
+    0.305943,
+    51.618587
+   ],
+   [
+    0.306098,
+    51.618633
+   ],
+   [
+    0.306157,
+    51.618558
+   ],
+   [
+    0.306001,
+    51.618511
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 808,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1125,
+  "name": "Terraced house 7 of 10, Coptfold Road",
+  "file": "bc_1125.glb",
+  "at": [
+   0.303592,
+   51.618421
+  ],
+  "outline": [
+   [
+    0.303534,
+    51.61845
+   ],
+   [
+    0.303591,
+    51.618467
+   ],
+   [
+    0.30365,
+    51.618392
+   ],
+   [
+    0.303593,
+    51.618375
+   ],
+   [
+    0.303534,
+    51.61845
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 487,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 407,
+  "name": "Brick and grey pair, Queen's Road",
+  "file": "bc_407.glb",
+  "at": [
+   0.303902,
+   51.618349
+  ],
+  "outline": [
+   [
+    0.303823,
+    51.618367
+   ],
+   [
+    0.303912,
+    51.6184
+   ],
+   [
+    0.303977,
+    51.61833
+   ],
+   [
+    0.3039,
+    51.618298
+   ],
+   [
+    0.303823,
+    51.618367
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 576,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1126,
+  "name": "Terraced house 8 of 10, Coptfold Road",
+  "file": "bc_1126.glb",
+  "at": [
+   0.303535,
+   51.618404
+  ],
+  "outline": [
+   [
+    0.303477,
+    51.618432
+   ],
+   [
+    0.303534,
+    51.61845
+   ],
+   [
+    0.303593,
+    51.618375
+   ],
+   [
+    0.303536,
+    51.618358
+   ],
+   [
+    0.303477,
+    51.618432
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 517,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 613,
+  "name": "Victoria Arms, Ongar Road",
+  "file": "bc_613.glb",
+  "at": [
+   0.303897,
+   51.622654
+  ],
+  "outline": [
+   [
+    0.303907,
+    51.622744
+   ],
+   [
+    0.303751,
+    51.622642
+   ],
+   [
+    0.303883,
+    51.622562
+   ],
+   [
+    0.304044,
+    51.622667
+   ],
+   [
+    0.303955,
+    51.622717
+   ],
+   [
+    0.303907,
+    51.622744
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 792,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=524923490678815\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 251,
+  "name": "Main school building, Ingrave Road",
+  "file": "bc_251.glb",
+  "at": [
+   0.307793,
+   51.619712
+  ],
+  "outline": [
+   [
+    0.307503,
+    51.619669
+   ],
+   [
+    0.307904,
+    51.619839
+   ],
+   [
+    0.308056,
+    51.619701
+   ],
+   [
+    0.307899,
+    51.619635
+   ],
+   [
+    0.307833,
+    51.619696
+   ],
+   [
+    0.307587,
+    51.619592
+   ],
+   [
+    0.307503,
+    51.619669
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 851,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 244,
+  "name": "Cunliffe, Brentwood School",
+  "file": "bc_244.glb",
+  "at": [
+   0.308023,
+   51.620374
+  ],
+  "outline": [
+   [
+    0.30781,
+    51.620378
+   ],
+   [
+    0.308096,
+    51.620498
+   ],
+   [
+    0.308235,
+    51.62037
+   ],
+   [
+    0.30795,
+    51.62025
+   ],
+   [
+    0.30781,
+    51.620378
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 548,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1127,
+  "name": "Terraced house 9 of 10, Coptfold Road",
+  "file": "bc_1127.glb",
+  "at": [
+   0.303477,
+   51.618386
+  ],
+  "outline": [
+   [
+    0.30342,
+    51.618415
+   ],
+   [
+    0.303477,
+    51.618432
+   ],
+   [
+    0.303536,
+    51.618358
+   ],
+   [
+    0.303475,
+    51.618339
+   ],
+   [
+    0.30342,
+    51.618415
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 487,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1128,
+  "name": "Terraced house 10 of 10, Coptfold Road",
+  "file": "bc_1128.glb",
+  "at": [
+   0.303415,
+   51.618367
+  ],
+  "outline": [
+   [
+    0.303357,
+    51.618397
+   ],
+   [
+    0.30342,
+    51.618415
+   ],
+   [
+    0.303475,
+    51.618339
+   ],
+   [
+    0.303408,
+    51.618319
+   ],
+   [
+    0.303357,
+    51.618397
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 517,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 278,
+  "name": "Timbered-gable house, Shenfield Road",
+  "file": "bc_278.glb",
+  "at": [
+   0.307419,
+   51.62183
+  ],
+  "outline": [
+   [
+    0.307337,
+    51.621874
+   ],
+   [
+    0.307395,
+    51.621895
+   ],
+   [
+    0.307473,
+    51.621815
+   ],
+   [
+    0.307503,
+    51.621778
+   ],
+   [
+    0.307457,
+    51.621763
+   ],
+   [
+    0.30742,
+    51.621805
+   ],
+   [
+    0.307402,
+    51.621799
+   ],
+   [
+    0.307337,
+    51.621874
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 877,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=777159668206700\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1734520810503368\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 218,
+  "name": "Brick and weatherboarded pair, Queen's Road",
+  "file": "bc_218.glb",
+  "at": [
+   0.303778,
+   51.618277
+  ],
+  "outline": [
+   [
+    0.303658,
+    51.618265
+   ],
+   [
+    0.30371,
+    51.618212
+   ],
+   [
+    0.303893,
+    51.61828
+   ],
+   [
+    0.303841,
+    51.618334
+   ],
+   [
+    0.303833,
+    51.618329
+   ],
+   [
+    0.303805,
+    51.61835
+   ],
+   [
+    0.303772,
+    51.618339
+   ],
+   [
+    0.303791,
+    51.618315
+   ],
+   [
+    0.303658,
+    51.618265
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 736,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 247,
+  "name": "Sports hall, Brentwood School",
+  "file": "bc_247.glb",
+  "at": [
+   0.307735,
+   51.621537
+  ],
+  "outline": [
+   [
+    0.307314,
+    51.621581
+   ],
+   [
+    0.307912,
+    51.621778
+   ],
+   [
+    0.307942,
+    51.621743
+   ],
+   [
+    0.308156,
+    51.621493
+   ],
+   [
+    0.307559,
+    51.621296
+   ],
+   [
+    0.307314,
+    51.621581
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 445,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=735160495823586\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 195,
+  "name": "East terrace, South Street",
+  "file": "bc_195.glb",
+  "at": [
+   0.30143,
+   51.619263
+  ],
+  "outline": [
+   [
+    0.301222,
+    51.61945
+   ],
+   [
+    0.301546,
+    51.619047
+   ],
+   [
+    0.301638,
+    51.619075
+   ],
+   [
+    0.301314,
+    51.619479
+   ],
+   [
+    0.301222,
+    51.61945
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 828,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 252,
+  "name": "Otway House, Ingrave Road",
+  "file": "bc_252.glb",
+  "at": [
+   0.307853,
+   51.619508
+  ],
+  "outline": [
+   [
+    0.307712,
+    51.619552
+   ],
+   [
+    0.307849,
+    51.619606
+   ],
+   [
+    0.307995,
+    51.619464
+   ],
+   [
+    0.307857,
+    51.61941
+   ],
+   [
+    0.307712,
+    51.619552
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 382,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:New_development_opposite_Brentwood_cathedral_-_geograph.org.uk_-_5534584.jpg\">Photo</a> by Robert Eva, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 201,
+  "name": "Majenta House, Library Hill",
+  "file": "bc_201.glb",
+  "at": [
+   0.302748,
+   51.618415
+  ],
+  "outline": [
+   [
+    0.302535,
+    51.618437
+   ],
+   [
+    0.302591,
+    51.618328
+   ],
+   [
+    0.302948,
+    51.618398
+   ],
+   [
+    0.302892,
+    51.618509
+   ],
+   [
+    0.302748,
+    51.618481
+   ],
+   [
+    0.302762,
+    51.618453
+   ],
+   [
+    0.302626,
+    51.618426
+   ],
+   [
+    0.302613,
+    51.618453
+   ],
+   [
+    0.302535,
+    51.618437
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 633,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 277,
+  "name": "White weatherboarded house, Shenfield Road",
+  "file": "bc_277.glb",
+  "at": [
+   0.307537,
+   51.621891
+  ],
+  "outline": [
+   [
+    0.30742,
+    51.621891
+   ],
+   [
+    0.307621,
+    51.621966
+   ],
+   [
+    0.307664,
+    51.621922
+   ],
+   [
+    0.307546,
+    51.621878
+   ],
+   [
+    0.30758,
+    51.621843
+   ],
+   [
+    0.307497,
+    51.621812
+   ],
+   [
+    0.30742,
+    51.621891
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1262,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1734520810503368\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1701131567222420\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 220,
+  "name": "52-54 Queen's Road, Queen's Road",
+  "file": "bc_220.glb",
+  "at": [
+   0.30359,
+   51.618201
+  ],
+  "outline": [
+   [
+    0.303649,
+    51.618261
+   ],
+   [
+    0.303703,
+    51.618205
+   ],
+   [
+    0.303532,
+    51.618141
+   ],
+   [
+    0.303477,
+    51.618197
+   ],
+   [
+    0.303649,
+    51.618261
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 854,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Queens_Road_terrace,_Brentwood_-_geograph.org.uk_-_5534545.jpg\">Photo</a> by Robert Eva, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 219,
+  "name": "26 Coptfold Road and 48 Queen's Road, Coptfold Road",
+  "file": "bc_219.glb",
+  "at": [
+   0.303283,
+   51.618204
+  ],
+  "outline": [
+   [
+    0.303161,
+    51.618309
+   ],
+   [
+    0.303215,
+    51.618041
+   ],
+   [
+    0.303471,
+    51.618133
+   ],
+   [
+    0.303365,
+    51.618233
+   ],
+   [
+    0.303251,
+    51.618189
+   ],
+   [
+    0.303229,
+    51.618207
+   ],
+   [
+    0.303212,
+    51.618266
+   ],
+   [
+    0.303284,
+    51.618286
+   ],
+   [
+    0.303311,
+    51.618291
+   ],
+   [
+    0.303345,
+    51.618301
+   ],
+   [
+    0.303364,
+    51.618305
+   ],
+   [
+    0.303305,
+    51.61838
+   ],
+   [
+    0.303148,
+    51.618345
+   ],
+   [
+    0.303161,
+    51.618309
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 411,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Queens_Road_terrace,_Brentwood_-_geograph.org.uk_-_5534545.jpg\">Photo</a> by Robert Eva, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 1723,
+  "name": "The Kitchen Express and Serenity Spa, Ongar Road",
+  "file": "bc_1723.glb",
+  "at": [
+   0.304091,
+   51.622909
+  ],
+  "outline": [
+   [
+    0.303971,
+    51.622902
+   ],
+   [
+    0.304114,
+    51.622982
+   ],
+   [
+    0.304211,
+    51.622915
+   ],
+   [
+    0.304068,
+    51.622835
+   ],
+   [
+    0.303971,
+    51.622902
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 738,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1159017636281354\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 196,
+  "name": "West terrace, South Street",
+  "file": "bc_196.glb",
+  "at": [
+   0.301342,
+   51.61903
+  ],
+  "outline": [
+   [
+    0.301224,
+    51.619129
+   ],
+   [
+    0.301358,
+    51.618907
+   ],
+   [
+    0.30146,
+    51.618931
+   ],
+   [
+    0.301326,
+    51.619153
+   ],
+   [
+    0.301224,
+    51.619129
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 438,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 236,
+  "name": "Three-storey block, Eastfield Road",
+  "file": "bc_236.glb",
+  "at": [
+   0.305171,
+   51.618036
+  ],
+  "outline": [
+   [
+    0.305038,
+    51.618042
+   ],
+   [
+    0.305126,
+    51.617958
+   ],
+   [
+    0.305304,
+    51.61803
+   ],
+   [
+    0.305216,
+    51.618114
+   ],
+   [
+    0.305038,
+    51.618042
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1156,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 250,
+  "name": "Queen's building, Brentwood School",
+  "file": "bc_250.glb",
+  "at": [
+   0.308349,
+   51.619845
+  ],
+  "outline": [
+   [
+    0.307941,
+    51.619889
+   ],
+   [
+    0.308015,
+    51.619912
+   ],
+   [
+    0.308032,
+    51.619891
+   ],
+   [
+    0.308337,
+    51.619988
+   ],
+   [
+    0.3083,
+    51.620033
+   ],
+   [
+    0.308433,
+    51.620075
+   ],
+   [
+    0.308694,
+    51.619757
+   ],
+   [
+    0.308328,
+    51.619641
+   ],
+   [
+    0.3082,
+    51.619797
+   ],
+   [
+    0.308054,
+    51.619751
+   ],
+   [
+    0.307941,
+    51.619889
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 732,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 274,
+  "name": "Yellow-brick pair, Shenfield Road",
+  "file": "bc_274.glb",
+  "at": [
+   0.30772,
+   51.621996
+  ],
+  "outline": [
+   [
+    0.307621,
+    51.621998
+   ],
+   [
+    0.30776,
+    51.622052
+   ],
+   [
+    0.307819,
+    51.621994
+   ],
+   [
+    0.30768,
+    51.62194
+   ],
+   [
+    0.307621,
+    51.621998
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 872,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=778069361572291\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 846,
+  "name": "The Salon Box and Peter Alexander Carpets, Ongar Road",
+  "file": "bc_846.glb",
+  "at": [
+   0.303965,
+   51.623023
+  ],
+  "outline": [
+   [
+    0.304,
+    51.623121
+   ],
+   [
+    0.304125,
+    51.623037
+   ],
+   [
+    0.303931,
+    51.622925
+   ],
+   [
+    0.303806,
+    51.623009
+   ],
+   [
+    0.304,
+    51.623121
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 966,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=733037146375510\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 276,
+  "name": "Yellow-brick pair, Shenfield Road",
+  "file": "bc_276.glb",
+  "at": [
+   0.307895,
+   51.622056
+  ],
+  "outline": [
+   [
+    0.307798,
+    51.622063
+   ],
+   [
+    0.307934,
+    51.622111
+   ],
+   [
+    0.307991,
+    51.622049
+   ],
+   [
+    0.307855,
+    51.622001
+   ],
+   [
+    0.307798,
+    51.622063
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 872,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=778069361572291\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 408,
+  "name": "Brentwood Ursuline school, Queen's Road and Eastfield Road",
+  "file": "bc_408.glb",
+  "at": [
+   0.304554,
+   51.617869
+  ],
+  "outline": [
+   [
+    0.303864,
+    51.618114
+   ],
+   [
+    0.304035,
+    51.618181
+   ],
+   [
+    0.304285,
+    51.617963
+   ],
+   [
+    0.30425,
+    51.617954
+   ],
+   [
+    0.304346,
+    51.617865
+   ],
+   [
+    0.304531,
+    51.617942
+   ],
+   [
+    0.304489,
+    51.61797
+   ],
+   [
+    0.304594,
+    51.618009
+   ],
+   [
+    0.30451,
+    51.618075
+   ],
+   [
+    0.304461,
+    51.618059
+   ],
+   [
+    0.304405,
+    51.618099
+   ],
+   [
+    0.304447,
+    51.618117
+   ],
+   [
+    0.304335,
+    51.61821
+   ],
+   [
+    0.304461,
+    51.618259
+   ],
+   [
+    0.304555,
+    51.618169
+   ],
+   [
+    0.30462,
+    51.618188
+   ],
+   [
+    0.304484,
+    51.61832
+   ],
+   [
+    0.30469,
+    51.618403
+   ],
+   [
+    0.304739,
+    51.61837
+   ],
+   [
+    0.304711,
+    51.618356
+   ],
+   [
+    0.305002,
+    51.618088
+   ],
+   [
+    0.304847,
+    51.618014
+   ],
+   [
+    0.304955,
+    51.617928
+   ],
+   [
+    0.30469,
+    51.617815
+   ],
+   [
+    0.305142,
+    51.617403
+   ],
+   [
+    0.304899,
+    51.617305
+   ],
+   [
+    0.30487,
+    51.617342
+   ],
+   [
+    0.304663,
+    51.617524
+   ],
+   [
+    0.304637,
+    51.617517
+   ],
+   [
+    0.30449,
+    51.617647
+   ],
+   [
+    0.304522,
+    51.617661
+   ],
+   [
+    0.304407,
+    51.617774
+   ],
+   [
+    0.30397,
+    51.617588
+   ],
+   [
+    0.303775,
+    51.617765
+   ],
+   [
+    0.303878,
+    51.617809
+   ],
+   [
+    0.304021,
+    51.617691
+   ],
+   [
+    0.304274,
+    51.617793
+   ],
+   [
+    0.304152,
+    51.617906
+   ],
+   [
+    0.304108,
+    51.617891
+   ],
+   [
+    0.303864,
+    51.618114
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2745,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 845,
+  "name": "Convenience store and estate agent, Ongar Road",
+  "file": "bc_845.glb",
+  "at": [
+   0.303841,
+   51.623107
+  ],
+  "outline": [
+   [
+    0.303878,
+    51.623205
+   ],
+   [
+    0.304,
+    51.623121
+   ],
+   [
+    0.303806,
+    51.623009
+   ],
+   [
+    0.30368,
+    51.623092
+   ],
+   [
+    0.303878,
+    51.623205
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1066,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1159017636281354\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 223,
+  "name": "42 Coptfold Road pair, Coptfold Road",
+  "file": "bc_223.glb",
+  "at": [
+   0.302512,
+   51.618153
+  ],
+  "outline": [
+   [
+    0.302343,
+    51.618156
+   ],
+   [
+    0.302372,
+    51.618094
+   ],
+   [
+    0.302681,
+    51.618149
+   ],
+   [
+    0.302652,
+    51.618212
+   ],
+   [
+    0.302343,
+    51.618156
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1000,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 283,
+  "name": "Homehurst House, Shenfield Road",
+  "file": "bc_283.glb",
+  "at": [
+   0.306546,
+   51.622834
+  ],
+  "outline": [
+   [
+    0.306187,
+    51.622597
+   ],
+   [
+    0.306394,
+    51.622593
+   ],
+   [
+    0.306401,
+    51.622772
+   ],
+   [
+    0.306891,
+    51.622764
+   ],
+   [
+    0.306903,
+    51.623058
+   ],
+   [
+    0.306663,
+    51.623062
+   ],
+   [
+    0.306656,
+    51.622894
+   ],
+   [
+    0.306199,
+    51.622901
+   ],
+   [
+    0.306187,
+    51.622597
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1128,
+  "source": "streetview",
+  "credit": null
+ }
+]
