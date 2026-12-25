@@ -216,7 +216,19 @@ SAYS = [
 # Names the map data has not caught up with.
 # McColl's shops became Morrisons Daily from 2022. The Towers Cinema in Hornchurch was
 # demolished; the outline tagged with its name is Hornchurch Methodist Church (19 High St).
-RENAMED = {"McColl's": "Morrisons Daily", "Towers Cinema": "Hornchurch Methodist Church"}
+# Chipping Ongar, checked against 2016 Mapillary photos and Street View in Dec 2026: the
+# "Ongar Bakery" outline is the Cock Tavern, "The Cheesemonger" holds Top Nails and a bed
+# shop, the main shop at "Carly Kent" is a hospice charity shop, and "Ongar Jazz Club" and
+# "Everyday" show no business at all (an empty name drops it).
+RENAMED = {
+    "McColl's": "Morrisons Daily",
+    "Towers Cinema": "Hornchurch Methodist Church",
+    "Ongar Bakery": "The Cock Tavern",
+    "The Cheesemonger": "Top Nails",
+    "Carly Kent": "Charity shop",
+    "Ongar Jazz Club": "",
+    "Everyday": "",
+}
 
 
 def says(name):

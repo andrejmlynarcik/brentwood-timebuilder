@@ -1,0 +1,273 @@
+[
+ {
+  "osm_way": 1053139349,
+  "name": "Ongar Leisure Centre, Fyfield Road",
+  "file": "mj_1053139349.glb",
+  "at": [
+   0.248319,
+   51.715866
+  ],
+  "outline": [
+   [
+    0.2480781,
+    51.7161499
+   ],
+   [
+    0.2484342,
+    51.7160997
+   ],
+   [
+    0.2484081,
+    51.7160286
+   ],
+   [
+    0.2487516,
+    51.7159801
+   ],
+   [
+    0.2486384,
+    51.7156724
+   ],
+   [
+    0.2484009,
+    51.7157059
+   ],
+   [
+    0.2483549,
+    51.7155808
+   ],
+   [
+    0.2480191,
+    51.7156282
+   ],
+   [
+    0.2480823,
+    51.7158002
+   ],
+   [
+    0.2479288,
+    51.7158219
+   ],
+   [
+    0.2479683,
+    51.7159294
+   ],
+   [
+    0.2479957,
+    51.7159255
+   ],
+   [
+    0.2480781,
+    51.7161499
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 903,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 1053139351,
+  "name": "The Ongar Academy, Fyfield Road",
+  "file": "mj_1053139351.glb",
+  "at": [
+   0.248922,
+   51.717026
+  ],
+  "outline": [
+   [
+    0.2483641,
+    51.7170531
+   ],
+   [
+    0.2490178,
+    51.7174199
+   ],
+   [
+    0.2495942,
+    51.7170255
+   ],
+   [
+    0.2493863,
+    51.7169089
+   ],
+   [
+    0.249088,
+    51.7171129
+   ],
+   [
+    0.2488683,
+    51.7169896
+   ],
+   [
+    0.2491518,
+    51.7167957
+   ],
+   [
+    0.248916,
+    51.7166633
+   ],
+   [
+    0.2488719,
+    51.7166935
+   ],
+   [
+    0.2486981,
+    51.716596
+   ],
+   [
+    0.2485125,
+    51.716723
+   ],
+   [
+    0.2486961,
+    51.716826
+   ],
+   [
+    0.2483641,
+    51.7170531
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2386,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 1053139346,
+  "name": "Ongar Business Centre, The Gables",
+  "file": "mj_1053139346.glb",
+  "at": [
+   0.247726,
+   51.715566
+  ],
+  "outline": [
+   [
+    0.2476148,
+    51.7158133
+   ],
+   [
+    0.2479711,
+    51.7157627
+   ],
+   [
+    0.2478099,
+    51.7153267
+   ],
+   [
+    0.2474443,
+    51.7153786
+   ],
+   [
+    0.2474915,
+    51.7155064
+   ],
+   [
+    0.2475863,
+    51.715493
+   ],
+   [
+    0.2476589,
+    51.7156892
+   ],
+   [
+    0.2475734,
+    51.7157013
+   ],
+   [
+    0.2476148,
+    51.7158133
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2002,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 1090601708,
+  "name": "Ongar War Memorial Medical Centre, Fyfield Road",
+  "file": "mj_1090601708.glb",
+  "at": [
+   0.245714,
+   51.716302
+  ],
+  "outline": [
+   [
+    0.2455168,
+    51.7164703
+   ],
+   [
+    0.245997,
+    51.7164096
+   ],
+   [
+    0.2459019,
+    51.7161206
+   ],
+   [
+    0.2458015,
+    51.7161333
+   ],
+   [
+    0.2458072,
+    51.7161506
+   ],
+   [
+    0.2454274,
+    51.7161986
+   ],
+   [
+    0.2455168,
+    51.7164703
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1648,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Ongar_War_Memorial_Medical_Centre_-_geograph.org.uk_-_5505492.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Ongar_War_Memorial_Medical_Centre_-_geograph.org.uk_-_7005838.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Ongar_War_Memorial_Medical_Centre_-_geograph.org.uk_-_7005839.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Ongar_War_memorial_Medical_Centre_-_geograph.org.uk_-_6475390.jpg\">Photo</a> by Glyn Baker, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 222580046,
+  "name": "Mulberry House, High Ongar",
+  "file": "mj_222580046.glb",
+  "at": [
+   0.259311,
+   51.712066
+  ],
+  "outline": [
+   [
+    0.2594404,
+    51.7120323
+   ],
+   [
+    0.2593519,
+    51.7121519
+   ],
+   [
+    0.2592134,
+    51.7121077
+   ],
+   [
+    0.2591803,
+    51.7120971
+   ],
+   [
+    0.2592044,
+    51.7120663
+   ],
+   [
+    0.2592715,
+    51.7119808
+   ],
+   [
+    0.2594404,
+    51.7120323
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 3724,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Mulberry_House_Hotel_-_geograph.org.uk_-_5932597.jpg\">Photo</a> by Chris Heaton, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ }
+]

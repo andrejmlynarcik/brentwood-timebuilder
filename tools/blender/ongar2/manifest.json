@@ -1,0 +1,1424 @@
+[
+ {
+  "plot": 100695,
+  "name": "Shop and white houses by St Helen's, High Street",
+  "file": "og2_100695.glb",
+  "at": [
+   0.244591,
+   51.702886
+  ],
+  "outline": [
+   [
+    0.244461,
+    51.702792
+   ],
+   [
+    0.244577,
+    51.702753
+   ],
+   [
+    0.244749,
+    51.702949
+   ],
+   [
+    0.244606,
+    51.702997
+   ],
+   [
+    0.244566,
+    51.702951
+   ],
+   [
+    0.244473,
+    51.702982
+   ],
+   [
+    0.24444,
+    51.702945
+   ],
+   [
+    0.24456,
+    51.702905
+   ],
+   [
+    0.244461,
+    51.702792
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1476,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=367461114683846\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 100699,
+  "name": "best-one convenience store, High Street",
+  "file": "og2_100699.glb",
+  "at": [
+   0.244673,
+   51.703266
+  ],
+  "outline": [
+   [
+    0.244423,
+    51.703341
+   ],
+   [
+    0.2443,
+    51.70337
+   ],
+   [
+    0.244244,
+    51.703277
+   ],
+   [
+    0.244463,
+    51.703225
+   ],
+   [
+    0.244494,
+    51.703276
+   ],
+   [
+    0.244692,
+    51.703229
+   ],
+   [
+    0.244702,
+    51.703246
+   ],
+   [
+    0.244743,
+    51.703237
+   ],
+   [
+    0.244731,
+    51.703217
+   ],
+   [
+    0.244772,
+    51.703207
+   ],
+   [
+    0.244797,
+    51.703248
+   ],
+   [
+    0.24486,
+    51.703233
+   ],
+   [
+    0.24482,
+    51.703167
+   ],
+   [
+    0.245021,
+    51.70312
+   ],
+   [
+    0.245091,
+    51.703235
+   ],
+   [
+    0.244451,
+    51.703386
+   ],
+   [
+    0.244423,
+    51.703341
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 668,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=316812406466133\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 100700,
+  "name": "The Cock Tavern and shops, High Street",
+  "file": "og2_100700.glb",
+  "at": [
+   0.244712,
+   51.703092
+  ],
+  "outline": [
+   [
+    0.244639,
+    51.703045
+   ],
+   [
+    0.244625,
+    51.703019
+   ],
+   [
+    0.244812,
+    51.702979
+   ],
+   [
+    0.244853,
+    51.703052
+   ],
+   [
+    0.244913,
+    51.70304
+   ],
+   [
+    0.244953,
+    51.703113
+   ],
+   [
+    0.24472,
+    51.703162
+   ],
+   [
+    0.244729,
+    51.703178
+   ],
+   [
+    0.244643,
+    51.703197
+   ],
+   [
+    0.244612,
+    51.703142
+   ],
+   [
+    0.244451,
+    51.703176
+   ],
+   [
+    0.244431,
+    51.703139
+   ],
+   [
+    0.244549,
+    51.703114
+   ],
+   [
+    0.244524,
+    51.703069
+   ],
+   [
+    0.244639,
+    51.703045
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 922,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=505631677519244\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 100751,
+  "name": "Bansons Way flats, Bansons Way",
+  "file": "og2_100751.glb",
+  "at": [
+   0.243436,
+   51.707516
+  ],
+  "outline": [
+   [
+    0.243458,
+    51.707635
+   ],
+   [
+    0.243402,
+    51.707887
+   ],
+   [
+    0.243205,
+    51.707871
+   ],
+   [
+    0.24326,
+    51.707621
+   ],
+   [
+    0.243232,
+    51.707619
+   ],
+   [
+    0.243258,
+    51.707502
+   ],
+   [
+    0.243292,
+    51.707505
+   ],
+   [
+    0.243358,
+    51.707208
+   ],
+   [
+    0.24379,
+    51.707245
+   ],
+   [
+    0.243764,
+    51.707363
+   ],
+   [
+    0.243452,
+    51.707336
+   ],
+   [
+    0.243446,
+    51.707366
+   ],
+   [
+    0.243504,
+    51.707371
+   ],
+   [
+    0.243471,
+    51.707518
+   ],
+   [
+    0.24364,
+    51.707532
+   ],
+   [
+    0.243614,
+    51.707649
+   ],
+   [
+    0.243458,
+    51.707635
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2648,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100758,
+  "name": "M P Architects LLP (outline only), Bansons Lane",
+  "file": "og2_100758.glb",
+  "at": [
+   0.2439,
+   51.705808
+  ],
+  "outline": [
+   [
+    0.243963,
+    51.705902
+   ],
+   [
+    0.243771,
+    51.70587
+   ],
+   [
+    0.243838,
+    51.705714
+   ],
+   [
+    0.244029,
+    51.705745
+   ],
+   [
+    0.243963,
+    51.705902
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1462,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100762,
+  "name": "Brick yard offices, Bansons Yard",
+  "file": "og2_100762.glb",
+  "at": [
+   0.244038,
+   51.706072
+  ],
+  "outline": [
+   [
+    0.24376,
+    51.705972
+   ],
+   [
+    0.244358,
+    51.706053
+   ],
+   [
+    0.244315,
+    51.706173
+   ],
+   [
+    0.243718,
+    51.706092
+   ],
+   [
+    0.24376,
+    51.705972
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1380,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100767,
+  "name": "Low building behind the yard wall, Bansons Yard",
+  "file": "og2_100767.glb",
+  "at": [
+   0.244218,
+   51.706657
+  ],
+  "outline": [
+   [
+    0.244213,
+    51.706564
+   ],
+   [
+    0.244324,
+    51.706592
+   ],
+   [
+    0.244224,
+    51.706749
+   ],
+   [
+    0.244112,
+    51.706722
+   ],
+   [
+    0.244213,
+    51.706564
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 232,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100769,
+  "name": "Trolley shelter at Sainsbury's, Bansons Lane",
+  "file": "og2_100769.glb",
+  "at": [
+   0.244329,
+   51.705231
+  ],
+  "outline": [
+   [
+    0.24429,
+    51.705264
+   ],
+   [
+    0.244311,
+    51.705191
+   ],
+   [
+    0.244368,
+    51.705198
+   ],
+   [
+    0.244347,
+    51.70527
+   ],
+   [
+    0.24429,
+    51.705264
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 132,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100771,
+  "name": "Ongar Telephone Exchange, Bansons Lane",
+  "file": "og2_100771.glb",
+  "at": [
+   0.244372,
+   51.705717
+  ],
+  "outline": [
+   [
+    0.244401,
+    51.705889
+   ],
+   [
+    0.244184,
+    51.705854
+   ],
+   [
+    0.244259,
+    51.705675
+   ],
+   [
+    0.244278,
+    51.705678
+   ],
+   [
+    0.244331,
+    51.705551
+   ],
+   [
+    0.24457,
+    51.705589
+   ],
+   [
+    0.244514,
+    51.705722
+   ],
+   [
+    0.244473,
+    51.705715
+   ],
+   [
+    0.244401,
+    51.705889
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1500,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100772,
+  "name": "Low brown-brick yard building, Bansons Yard",
+  "file": "og2_100772.glb",
+  "at": [
+   0.244386,
+   51.706509
+  ],
+  "outline": [
+   [
+    0.244248,
+    51.706508
+   ],
+   [
+    0.244252,
+    51.706477
+   ],
+   [
+    0.244499,
+    51.706492
+   ],
+   [
+    0.244492,
+    51.706544
+   ],
+   [
+    0.244331,
+    51.706535
+   ],
+   [
+    0.244334,
+    51.706513
+   ],
+   [
+    0.244248,
+    51.706508
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 166,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100773,
+  "name": "Car-park building, Bansons Way car park",
+  "file": "og2_100773.glb",
+  "at": [
+   0.244408,
+   51.707115
+  ],
+  "outline": [
+   [
+    0.244336,
+    51.707152
+   ],
+   [
+    0.244319,
+    51.707096
+   ],
+   [
+    0.244479,
+    51.707078
+   ],
+   [
+    0.244496,
+    51.707135
+   ],
+   [
+    0.244336,
+    51.707152
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 128,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100775,
+  "name": "Timber-clad yard building, Bansons Yard",
+  "file": "og2_100775.glb",
+  "at": [
+   0.244538,
+   51.706071
+  ],
+  "outline": [
+   [
+    0.244392,
+    51.706118
+   ],
+   [
+    0.24442,
+    51.706021
+   ],
+   [
+    0.244714,
+    51.706054
+   ],
+   [
+    0.244698,
+    51.706108
+   ],
+   [
+    0.244482,
+    51.706084
+   ],
+   [
+    0.24447,
+    51.706127
+   ],
+   [
+    0.244392,
+    51.706118
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 979,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100778,
+  "name": "Building off Carters Yard, Carters Yard",
+  "file": "og2_100778.glb",
+  "at": [
+   0.244619,
+   51.704063
+  ],
+  "outline": [
+   [
+    0.244634,
+    51.704001
+   ],
+   [
+    0.244635,
+    51.703981
+   ],
+   [
+    0.244873,
+    51.703987
+   ],
+   [
+    0.244871,
+    51.704036
+   ],
+   [
+    0.244916,
+    51.704037
+   ],
+   [
+    0.244913,
+    51.704101
+   ],
+   [
+    0.244863,
+    51.7041
+   ],
+   [
+    0.24486,
+    51.704159
+   ],
+   [
+    0.244687,
+    51.704155
+   ],
+   [
+    0.24469,
+    51.704101
+   ],
+   [
+    0.244607,
+    51.704099
+   ],
+   [
+    0.244604,
+    51.704145
+   ],
+   [
+    0.244431,
+    51.704141
+   ],
+   [
+    0.244433,
+    51.704121
+   ],
+   [
+    0.244322,
+    51.704118
+   ],
+   [
+    0.244326,
+    51.704036
+   ],
+   [
+    0.244345,
+    51.704037
+   ],
+   [
+    0.244348,
+    51.703979
+   ],
+   [
+    0.24454,
+    51.703983
+   ],
+   [
+    0.244539,
+    51.703999
+   ],
+   [
+    0.244634,
+    51.704001
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2134,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 102995,
+  "name": "White Georgian house and red-brick corner building, High Street",
+  "file": "og2_102995.glb",
+  "at": [
+   0.245489,
+   51.70323
+  ],
+  "outline": [
+   [
+    0.245475,
+    51.703359
+   ],
+   [
+    0.245325,
+    51.703146
+   ],
+   [
+    0.245519,
+    51.703093
+   ],
+   [
+    0.245553,
+    51.703141
+   ],
+   [
+    0.245501,
+    51.703155
+   ],
+   [
+    0.245555,
+    51.703231
+   ],
+   [
+    0.245599,
+    51.703219
+   ],
+   [
+    0.245662,
+    51.703308
+   ],
+   [
+    0.245475,
+    51.703359
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1716,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:High_Street,_Chipping_Ongar_-_geograph.org.uk_-_5379510.jpg\">Photo</a> by Marathon, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=468158434255714\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 103108,
+  "name": "Cream three-storey block with blue doors, High Street",
+  "file": "og2_103108.glb",
+  "at": [
+   0.244804,
+   51.706503
+  ],
+  "outline": [
+   [
+    0.244784,
+    51.706566
+   ],
+   [
+    0.244523,
+    51.706545
+   ],
+   [
+    0.244558,
+    51.706369
+   ],
+   [
+    0.245049,
+    51.706407
+   ],
+   [
+    0.244994,
+    51.706682
+   ],
+   [
+    0.244749,
+    51.706663
+   ],
+   [
+    0.24476,
+    51.706605
+   ],
+   [
+    0.244871,
+    51.706614
+   ],
+   [
+    0.244892,
+    51.706512
+   ],
+   [
+    0.244796,
+    51.706505
+   ],
+   [
+    0.244784,
+    51.706566
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2122,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1724647514404197\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1690494541159835\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 103109,
+  "name": "White building with green cafe front, High Street",
+  "file": "og2_103109.glb",
+  "at": [
+   0.244837,
+   51.70676
+  ],
+  "outline": [
+   [
+    0.244958,
+    51.706821
+   ],
+   [
+    0.244695,
+    51.706798
+   ],
+   [
+    0.244717,
+    51.7067
+   ],
+   [
+    0.24498,
+    51.706723
+   ],
+   [
+    0.244958,
+    51.706821
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 940,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 103111,
+  "name": "Pair of brown-brick villas, High Street",
+  "file": "og2_103111.glb",
+  "at": [
+   0.24492,
+   51.706299
+  ],
+  "outline": [
+   [
+    0.245108,
+    51.70624
+   ],
+   [
+    0.245061,
+    51.706371
+   ],
+   [
+    0.244637,
+    51.706312
+   ],
+   [
+    0.244652,
+    51.706269
+   ],
+   [
+    0.244941,
+    51.706309
+   ],
+   [
+    0.244951,
+    51.70628
+   ],
+   [
+    0.244864,
+    51.706268
+   ],
+   [
+    0.244879,
+    51.706226
+   ],
+   [
+    0.245019,
+    51.706246
+   ],
+   [
+    0.245025,
+    51.706229
+   ],
+   [
+    0.245108,
+    51.70624
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1143,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=179467947400319\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 103112,
+  "name": "Cream building behind the King's Head, High Street",
+  "file": "og2_103112.glb",
+  "at": [
+   0.244949,
+   51.704769
+  ],
+  "outline": [
+   [
+    0.244869,
+    51.704709
+   ],
+   [
+    0.245037,
+    51.704713
+   ],
+   [
+    0.245029,
+    51.704828
+   ],
+   [
+    0.244861,
+    51.704824
+   ],
+   [
+    0.244869,
+    51.704709
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1222,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 103113,
+  "name": "Old brick hall and yard offices, High Street",
+  "file": "og2_103113.glb",
+  "at": [
+   0.244963,
+   51.706125
+  ],
+  "outline": [
+   [
+    0.245033,
+    51.706158
+   ],
+   [
+    0.244726,
+    51.706114
+   ],
+   [
+    0.244744,
+    51.706065
+   ],
+   [
+    0.244991,
+    51.7061
+   ],
+   [
+    0.245003,
+    51.706069
+   ],
+   [
+    0.245057,
+    51.706076
+   ],
+   [
+    0.245043,
+    51.706114
+   ],
+   [
+    0.245158,
+    51.70613
+   ],
+   [
+    0.24513,
+    51.706204
+   ],
+   [
+    0.245022,
+    51.706189
+   ],
+   [
+    0.245033,
+    51.706158
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1094,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=957671604974296\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 103116,
+  "name": "Public toilets, High Street",
+  "file": "og2_103116.glb",
+  "at": [
+   0.245105,
+   51.705861
+  ],
+  "outline": [
+   [
+    0.245134,
+    51.705911
+   ],
+   [
+    0.245039,
+    51.705895
+   ],
+   [
+    0.245075,
+    51.705812
+   ],
+   [
+    0.24517,
+    51.705828
+   ],
+   [
+    0.245134,
+    51.705911
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 324,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 103124,
+  "name": "Brown-brick gabled building, High Street",
+  "file": "og2_103124.glb",
+  "at": [
+   0.245324,
+   51.704848
+  ],
+  "outline": [
+   [
+    0.245131,
+    51.704816
+   ],
+   [
+    0.245518,
+    51.704819
+   ],
+   [
+    0.245517,
+    51.704879
+   ],
+   [
+    0.245129,
+    51.704876
+   ],
+   [
+    0.245131,
+    51.704816
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 618,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=131402972315516\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 103125,
+  "name": "Three timbered gables, High Street",
+  "file": "og2_103125.glb",
+  "at": [
+   0.245341,
+   51.703986
+  ],
+  "outline": [
+   [
+    0.245279,
+    51.703947
+   ],
+   [
+    0.245268,
+    51.7039
+   ],
+   [
+    0.245404,
+    51.703887
+   ],
+   [
+    0.245447,
+    51.704065
+   ],
+   [
+    0.245305,
+    51.704078
+   ],
+   [
+    0.245298,
+    51.70405
+   ],
+   [
+    0.245254,
+    51.704054
+   ],
+   [
+    0.245229,
+    51.703951
+   ],
+   [
+    0.245279,
+    51.703947
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1364,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Ongar_High_Street_-_geograph.org.uk_-_6244151.jpg\">Photo</a> by Malc McDonald, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=308264990922317\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 103128,
+  "name": "Brick and stucco house, white shop and gabled shop, High Street",
+  "file": "og2_103128.glb",
+  "at": [
+   0.245378,
+   51.704263
+  ],
+  "outline": [
+   [
+    0.245255,
+    51.704214
+   ],
+   [
+    0.245313,
+    51.704209
+   ],
+   [
+    0.245294,
+    51.704102
+   ],
+   [
+    0.245447,
+    51.704091
+   ],
+   [
+    0.245473,
+    51.704232
+   ],
+   [
+    0.245431,
+    51.704235
+   ],
+   [
+    0.245447,
+    51.704326
+   ],
+   [
+    0.245501,
+    51.704322
+   ],
+   [
+    0.245517,
+    51.704411
+   ],
+   [
+    0.245344,
+    51.704423
+   ],
+   [
+    0.245332,
+    51.704357
+   ],
+   [
+    0.245287,
+    51.70436
+   ],
+   [
+    0.245277,
+    51.704303
+   ],
+   [
+    0.245234,
+    51.704305
+   ],
+   [
+    0.245226,
+    51.704263
+   ],
+   [
+    0.245263,
+    51.70426
+   ],
+   [
+    0.245255,
+    51.704214
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1528,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Ongar_High_Street_-_geograph.org.uk_-_6244151.jpg\">Photo</a> by Malc McDonald, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=496723574797474\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=467086434371044\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 103129,
+  "name": "Cream timber-framed row, High Street",
+  "file": "og2_103129.glb",
+  "at": [
+   0.245413,
+   51.705084
+  ],
+  "outline": [
+   [
+    0.245389,
+    51.704941
+   ],
+   [
+    0.2454,
+    51.704889
+   ],
+   [
+    0.245529,
+    51.704899
+   ],
+   [
+    0.245442,
+    51.705284
+   ],
+   [
+    0.245292,
+    51.705272
+   ],
+   [
+    0.245305,
+    51.705212
+   ],
+   [
+    0.245315,
+    51.705213
+   ],
+   [
+    0.24533,
+    51.705141
+   ],
+   [
+    0.245361,
+    51.705143
+   ],
+   [
+    0.24539,
+    51.705009
+   ],
+   [
+    0.245285,
+    51.705001
+   ],
+   [
+    0.245293,
+    51.704965
+   ],
+   [
+    0.245348,
+    51.704969
+   ],
+   [
+    0.245355,
+    51.704938
+   ],
+   [
+    0.245389,
+    51.704941
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1328,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=900600054119319\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=875198856541627\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 103137,
+  "name": "Well Pharmacy and shops, High Street",
+  "file": "og2_103137.glb",
+  "at": [
+   0.245778,
+   51.705143
+  ],
+  "outline": [
+   [
+    0.245719,
+    51.705248
+   ],
+   [
+    0.245659,
+    51.705246
+   ],
+   [
+    0.245686,
+    51.704987
+   ],
+   [
+    0.245846,
+    51.704993
+   ],
+   [
+    0.245843,
+    51.705028
+   ],
+   [
+    0.245911,
+    51.705031
+   ],
+   [
+    0.245903,
+    51.70511
+   ],
+   [
+    0.245858,
+    51.705108
+   ],
+   [
+    0.245855,
+    51.705146
+   ],
+   [
+    0.24582,
+    51.705145
+   ],
+   [
+    0.245812,
+    51.705216
+   ],
+   [
+    0.245839,
+    51.705217
+   ],
+   [
+    0.245835,
+    51.705254
+   ],
+   [
+    0.245942,
+    51.705258
+   ],
+   [
+    0.245938,
+    51.705303
+   ],
+   [
+    0.245715,
+    51.705294
+   ],
+   [
+    0.245719,
+    51.705248
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1376,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=900600054119319\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=317347269965104\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 103145,
+  "name": "Small white building behind the pharmacy, High Street",
+  "file": "og2_103145.glb",
+  "at": [
+   0.245985,
+   51.705222
+  ],
+  "outline": [
+   [
+    0.245983,
+    51.705171
+   ],
+   [
+    0.245982,
+    51.705205
+   ],
+   [
+    0.24608,
+    51.705207
+   ],
+   [
+    0.246078,
+    51.705251
+   ],
+   [
+    0.246023,
+    51.70525
+   ],
+   [
+    0.246022,
+    51.705269
+   ],
+   [
+    0.245947,
+    51.705268
+   ],
+   [
+    0.245948,
+    51.705239
+   ],
+   [
+    0.24591,
+    51.705238
+   ],
+   [
+    0.245913,
+    51.70517
+   ],
+   [
+    0.245983,
+    51.705171
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 202,
+  "source": "streetview",
+  "credit": null
+ }
+]

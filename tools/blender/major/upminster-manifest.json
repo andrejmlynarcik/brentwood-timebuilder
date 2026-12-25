@@ -1,0 +1,763 @@
+[
+ {
+  "osm_way": 206348902,
+  "name": "Upminster Tithe Barn, Hall Lane",
+  "file": "mj_206348902.glb",
+  "at": [
+   0.256968,
+   51.566826
+  ],
+  "outline": [
+   [
+    0.2566516,
+    51.5668038
+   ],
+   [
+    0.2572477,
+    51.5667328
+   ],
+   [
+    0.2572835,
+    51.5668491
+   ],
+   [
+    0.2566874,
+    51.5669201
+   ],
+   [
+    0.2566516,
+    51.5668038
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 288,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 856992438,
+  "name": "Upminster Windmill, St Mary's Lane",
+  "file": "mj_856992438.glb",
+  "at": [
+   0.245132,
+   51.557919
+  ],
+  "outline": [
+   [
+    0.2450512,
+    51.5579599
+   ],
+   [
+    0.2450825,
+    51.5579761
+   ],
+   [
+    0.2451214,
+    51.5579837
+   ],
+   [
+    0.245162,
+    51.5579814
+   ],
+   [
+    0.2451981,
+    51.5579696
+   ],
+   [
+    0.2452242,
+    51.5579501
+   ],
+   [
+    0.2452363,
+    51.5579259
+   ],
+   [
+    0.2452326,
+    51.5579007
+   ],
+   [
+    0.2452137,
+    51.5578783
+   ],
+   [
+    0.2451824,
+    51.557862
+   ],
+   [
+    0.2451435,
+    51.5578545
+   ],
+   [
+    0.2451029,
+    51.5578568
+   ],
+   [
+    0.2450668,
+    51.5578685
+   ],
+   [
+    0.2450407,
+    51.557888
+   ],
+   [
+    0.2450285,
+    51.5579122
+   ],
+   [
+    0.2450322,
+    51.5579375
+   ],
+   [
+    0.2450512,
+    51.5579599
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2140,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Upminster_Windmill_-_2025-01-28.jpg\">Photo</a> by Matt Brown, <a href=\"https://creativecommons.org/licenses/by/2.0/\">CC BY 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Upminster_Windmill_-_geograph.org.uk_-_6393133.jpg\">Photo</a> by Stephen McKay, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Upminster_Windmill_-_geograph.org.uk_-_7540694.jpg\">Photo</a> by Jim Osley, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Upminster_Windmill_-_geograph.org.uk_-_7773748.jpg\">Photo</a> by Chris Allen, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 292740529,
+  "name": "Waitrose, St Mary's Lane",
+  "file": "mj_292740529.glb",
+  "at": [
+   0.253091,
+   51.556235
+  ],
+  "outline": [
+   [
+    0.2526273,
+    51.5563508
+   ],
+   [
+    0.2530034,
+    51.5564156
+   ],
+   [
+    0.2530155,
+    51.5563908
+   ],
+   [
+    0.2534055,
+    51.5564576
+   ],
+   [
+    0.253491,
+    51.5562623
+   ],
+   [
+    0.2535386,
+    51.5562691
+   ],
+   [
+    0.2535552,
+    51.5562286
+   ],
+   [
+    0.2535519,
+    51.5562121
+   ],
+   [
+    0.2535253,
+    51.5561969
+   ],
+   [
+    0.2535578,
+    51.5561296
+   ],
+   [
+    0.252815,
+    51.5560007
+   ],
+   [
+    0.2527357,
+    51.5561873
+   ],
+   [
+    0.252665,
+    51.5561763
+   ],
+   [
+    0.2526207,
+    51.5562698
+   ],
+   [
+    0.2526605,
+    51.5562774
+   ],
+   [
+    0.2526273,
+    51.5563508
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 403,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 855193688,
+  "name": "Upminster Methodist Church, Hall Lane",
+  "file": "mj_855193688.glb",
+  "at": [
+   0.251506,
+   51.559793
+  ],
+  "outline": [
+   [
+    0.2511471,
+    51.5599064
+   ],
+   [
+    0.2511144,
+    51.5597857
+   ],
+   [
+    0.2513552,
+    51.5597605
+   ],
+   [
+    0.2513372,
+    51.5596942
+   ],
+   [
+    0.2517592,
+    51.5596501
+   ],
+   [
+    0.2518215,
+    51.5598806
+   ],
+   [
+    0.2515307,
+    51.559911
+   ],
+   [
+    0.2515189,
+    51.5598675
+   ],
+   [
+    0.2511471,
+    51.5599064
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2030,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 855186954,
+  "name": "Upminster Baptist Church, Springfield Gardens",
+  "file": "mj_855186954.glb",
+  "at": [
+   0.249179,
+   51.553304
+  ],
+  "outline": [
+   [
+    0.2490669,
+    51.5534423
+   ],
+   [
+    0.2490519,
+    51.553305
+   ],
+   [
+    0.2490896,
+    51.5533034
+   ],
+   [
+    0.2490712,
+    51.5531347
+   ],
+   [
+    0.2492673,
+    51.5531265
+   ],
+   [
+    0.2493024,
+    51.5534499
+   ],
+   [
+    0.2492348,
+    51.5534527
+   ],
+   [
+    0.2492375,
+    51.5534779
+   ],
+   [
+    0.2491266,
+    51.5534826
+   ],
+   [
+    0.2491219,
+    51.55344
+   ],
+   [
+    0.2490669,
+    51.5534423
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1220,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Upminster_Baptist_Church_-_geograph.org.uk_-_7540815.jpg\">Photo</a> by Jim Osley, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 406039505,
+  "name": "Catholic Church of St Joseph, Champion Road",
+  "file": "mj_406039505.glb",
+  "at": [
+   0.247219,
+   51.556878
+  ],
+  "outline": [
+   [
+    0.2470575,
+    51.5570245
+   ],
+   [
+    0.2470215,
+    51.5569523
+   ],
+   [
+    0.2470754,
+    51.5569419
+   ],
+   [
+    0.2470135,
+    51.5568178
+   ],
+   [
+    0.2473707,
+    51.5567489
+   ],
+   [
+    0.2474178,
+    51.5568433
+   ],
+   [
+    0.2474435,
+    51.5568384
+   ],
+   [
+    0.2474647,
+    51.5568809
+   ],
+   [
+    0.2474395,
+    51.5568857
+   ],
+   [
+    0.247455,
+    51.5569168
+   ],
+   [
+    0.2473631,
+    51.5569345
+   ],
+   [
+    0.2473416,
+    51.5568914
+   ],
+   [
+    0.2472244,
+    51.556914
+   ],
+   [
+    0.2472601,
+    51.5569854
+   ],
+   [
+    0.2470575,
+    51.5570245
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1260,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Upminster_,_St_Joseph_Roman_Catholic_Church_-_geograph.org.uk_-_7540725.jpg\">Photo</a> by Jim Osley, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 93267453,
+  "name": "Upminster Library, Corbets Tey Road",
+  "file": "mj_93267453.glb",
+  "at": [
+   0.248144,
+   51.555141
+  ],
+  "outline": [
+   [
+    0.2479428,
+    51.5552543
+   ],
+   [
+    0.2484146,
+    51.555151
+   ],
+   [
+    0.2483442,
+    51.5550267
+   ],
+   [
+    0.2478724,
+    51.5551301
+   ],
+   [
+    0.2479428,
+    51.5552543
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 744,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 562549475,
+  "name": "All Saints' Church, Cranham",
+  "file": "mj_562549475.glb",
+  "at": [
+   0.266156,
+   51.552278
+  ],
+  "outline": [
+   [
+    0.2659736,
+    51.55231
+   ],
+   [
+    0.2659916,
+    51.5522174
+   ],
+   [
+    0.2660514,
+    51.5522219
+   ],
+   [
+    0.2660544,
+    51.5522066
+   ],
+   [
+    0.266128,
+    51.5522121
+   ],
+   [
+    0.2661251,
+    51.5522269
+   ],
+   [
+    0.2662223,
+    51.5522342
+   ],
+   [
+    0.2662197,
+    51.5522474
+   ],
+   [
+    0.266364,
+    51.5522582
+   ],
+   [
+    0.2663528,
+    51.5523163
+   ],
+   [
+    0.2662687,
+    51.55231
+   ],
+   [
+    0.2662608,
+    51.5523508
+   ],
+   [
+    0.2661715,
+    51.5523441
+   ],
+   [
+    0.2661752,
+    51.5523251
+   ],
+   [
+    0.2659736,
+    51.55231
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1220,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:All_Saints_Church,_Cranham_-_geograph.org.uk_-_5402669.jpg\">Photo</a> by Marathon, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 679072544,
+  "name": "Upminster Bridge Station, Upminster Road",
+  "file": "mj_679072544.glb",
+  "at": [
+   0.235784,
+   51.558827
+  ],
+  "outline": [
+   [
+    0.2356822,
+    51.5587673
+   ],
+   [
+    0.2356739,
+    51.5587392
+   ],
+   [
+    0.235612,
+    51.5587516
+   ],
+   [
+    0.2357013,
+    51.5589242
+   ],
+   [
+    0.2357692,
+    51.5589107
+   ],
+   [
+    0.2358119,
+    51.5589021
+   ],
+   [
+    0.235849,
+    51.5588947
+   ],
+   [
+    0.2359632,
+    51.5588718
+   ],
+   [
+    0.235914,
+    51.5587767
+   ],
+   [
+    0.2358746,
+    51.5587846
+   ],
+   [
+    0.2358494,
+    51.558736
+   ],
+   [
+    0.2357884,
+    51.558748
+   ],
+   [
+    0.2356822,
+    51.5587673
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 786,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Upminster_Bridge_station_building_2021_1.jpg\">Photo</a> by TheFrog001, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Upminster_Bridge_station_building_2021_2.jpg\">Photo</a> by TheFrog001, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Upminster_Bridge_station_building_2021_3.jpg\">Photo</a> by TheFrog001, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Upminster_Bridge_station_building_2021_4.jpg\">Photo</a> by TheFrog001, <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Upminster_Bridge_Station_-_geograph.org.uk_-_7349600.jpg\">Photo</a> by N Chadwick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Upminster_Bridge_Station_-_geograph.org.uk_-_7349603.jpg\">Photo</a> by N Chadwick, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 321648605,
+  "name": "New Windmill Hall, St Mary's Lane",
+  "file": "mj_321648605.glb",
+  "at": [
+   0.245332,
+   51.556254
+  ],
+  "outline": [
+   [
+    0.24519,
+    51.5563412
+   ],
+   [
+    0.2452347,
+    51.5563051
+   ],
+   [
+    0.2452226,
+    51.5562999
+   ],
+   [
+    0.2451759,
+    51.5562576
+   ],
+   [
+    0.2451779,
+    51.5562276
+   ],
+   [
+    0.2451639,
+    51.556226
+   ],
+   [
+    0.2451145,
+    51.556133
+   ],
+   [
+    0.2451406,
+    51.5561111
+   ],
+   [
+    0.2451884,
+    51.5561189
+   ],
+   [
+    0.2452081,
+    51.5561165
+   ],
+   [
+    0.2452006,
+    51.5560935
+   ],
+   [
+    0.2453501,
+    51.5560952
+   ],
+   [
+    0.2453655,
+    51.5561297
+   ],
+   [
+    0.2454119,
+    51.5561381
+   ],
+   [
+    0.245459,
+    51.5561668
+   ],
+   [
+    0.2454754,
+    51.556204
+   ],
+   [
+    0.2454805,
+    51.5562446
+   ],
+   [
+    0.2454546,
+    51.5562789
+   ],
+   [
+    0.2454824,
+    51.5563346
+   ],
+   [
+    0.2454438,
+    51.556356
+   ],
+   [
+    0.2454496,
+    51.5563707
+   ],
+   [
+    0.2455347,
+    51.5563808
+   ],
+   [
+    0.2455503,
+    51.5564168
+   ],
+   [
+    0.2455082,
+    51.5564451
+   ],
+   [
+    0.2453735,
+    51.5564272
+   ],
+   [
+    0.2453778,
+    51.5564171
+   ],
+   [
+    0.2453638,
+    51.5563982
+   ],
+   [
+    0.2453137,
+    51.5563917
+   ],
+   [
+    0.2453224,
+    51.556361
+   ],
+   [
+    0.24519,
+    51.5563412
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1055,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 321514552,
+  "name": "St Luke's Church, Front Lane, Cranham",
+  "file": "mj_321514552.glb",
+  "at": [
+   0.267688,
+   51.567474
+  ],
+  "outline": [
+   [
+    0.2675304,
+    51.5676942
+   ],
+   [
+    0.267461,
+    51.5675214
+   ],
+   [
+    0.2675775,
+    51.5675034
+   ],
+   [
+    0.2675093,
+    51.5673335
+   ],
+   [
+    0.2677845,
+    51.5672908
+   ],
+   [
+    0.2678079,
+    51.5673491
+   ],
+   [
+    0.2679249,
+    51.5673309
+   ],
+   [
+    0.267965,
+    51.5674308
+   ],
+   [
+    0.2678823,
+    51.5674436
+   ],
+   [
+    0.2679071,
+    51.5675054
+   ],
+   [
+    0.2676927,
+    51.5675386
+   ],
+   [
+    0.267742,
+    51.5676614
+   ],
+   [
+    0.2675304,
+    51.5676942
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1248,
+  "source": "streetview",
+  "credit": null
+ }
+]
