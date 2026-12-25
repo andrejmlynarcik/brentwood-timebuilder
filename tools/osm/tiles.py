@@ -214,7 +214,9 @@ SAYS = [
 
 
 # Names the map data has not caught up with.
-RENAMED = {"McColl's": "Morrisons Daily"}  # McColl's shops became Morrisons Daily from 2022
+# McColl's shops became Morrisons Daily from 2022. The Towers Cinema in Hornchurch was
+# demolished; the outline tagged with its name is Hornchurch Methodist Church (19 High St).
+RENAMED = {"McColl's": "Morrisons Daily", "Towers Cinema": "Hornchurch Methodist Church"}
 
 
 def says(name):
