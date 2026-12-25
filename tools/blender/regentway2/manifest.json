@@ -1,0 +1,1055 @@
+[
+ {
+  "plot": 411,
+  "name": "Brentwood Resource Centre, Greenwich Avenue",
+  "file": "rw2_411.glb",
+  "at": [
+   0.294357,
+   51.626843
+  ],
+  "rotation": 0,
+  "triangles": 2407,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1593,
+  "name": "191 Ongar Road",
+  "file": "rw2_1593.glb",
+  "at": [
+   0.29831,
+   51.627028
+  ],
+  "rotation": 0,
+  "triangles": 602,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1594,
+  "name": "199 Ongar Road",
+  "file": "rw2_1594.glb",
+  "at": [
+   0.298062,
+   51.627151
+  ],
+  "rotation": 0,
+  "triangles": 600,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1595,
+  "name": "Ongar Road, about 203-205",
+  "file": "rw2_1595.glb",
+  "at": [
+   0.297844,
+   51.627218
+  ],
+  "rotation": 0,
+  "triangles": 416,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1596,
+  "name": "Ongar Road, about 207-209",
+  "file": "rw2_1596.glb",
+  "at": [
+   0.297701,
+   51.627281
+  ],
+  "rotation": 0,
+  "triangles": 486,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1597,
+  "name": "Ongar Road, about 207-209",
+  "file": "rw2_1597.glb",
+  "at": [
+   0.297765,
+   51.627255
+  ],
+  "rotation": 0,
+  "triangles": 456,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1598,
+  "name": "Ongar Road, about 203-205",
+  "file": "rw2_1598.glb",
+  "at": [
+   0.297909,
+   51.627192
+  ],
+  "rotation": 0,
+  "triangles": 416,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1602,
+  "name": "294 Ongar Road area, left half",
+  "file": "rw2_1602.glb",
+  "at": [
+   0.294467,
+   51.628036
+  ],
+  "rotation": 0,
+  "triangles": 476,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=204195448199516\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=181413027070385\">2</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 1604,
+  "name": "Ongar Road, about 278",
+  "file": "rw2_1604.glb",
+  "at": [
+   0.295033,
+   51.62791
+  ],
+  "rotation": 0,
+  "triangles": 693,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1605,
+  "name": "282 Ongar Road",
+  "file": "rw2_1605.glb",
+  "at": [
+   0.294885,
+   51.627953
+  ],
+  "rotation": 0,
+  "triangles": 711,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1606,
+  "name": "280 Ongar Road",
+  "file": "rw2_1606.glb",
+  "at": [
+   0.294958,
+   51.627935
+  ],
+  "rotation": 0,
+  "triangles": 653,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1611,
+  "name": "Ongar Road, red terrace (about 284-290)",
+  "file": "rw2_1611.glb",
+  "at": [
+   0.294793,
+   51.627969
+  ],
+  "rotation": 0,
+  "triangles": 496,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1612,
+  "name": "Ongar Road, red terrace (about 284-290)",
+  "file": "rw2_1612.glb",
+  "at": [
+   0.294737,
+   51.627982
+  ],
+  "rotation": 0,
+  "triangles": 456,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1613,
+  "name": "Ongar Road, red terrace (about 284-290)",
+  "file": "rw2_1613.glb",
+  "at": [
+   0.294683,
+   51.627998
+  ],
+  "rotation": 0,
+  "triangles": 456,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1614,
+  "name": "Ongar Road, red terrace (about 284-290)",
+  "file": "rw2_1614.glb",
+  "at": [
+   0.294629,
+   51.62802
+  ],
+  "rotation": 0,
+  "triangles": 496,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1624,
+  "name": "Ongar Road, red Victorian pair (about 217-221)",
+  "file": "rw2_1624.glb",
+  "at": [
+   0.297254,
+   51.62746
+  ],
+  "rotation": 0,
+  "triangles": 603,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1625,
+  "name": "Ongar Road, about 217",
+  "file": "rw2_1625.glb",
+  "at": [
+   0.297396,
+   51.627391
+  ],
+  "rotation": 0,
+  "triangles": 624,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1626,
+  "name": "Ongar Road, about 211-213",
+  "file": "rw2_1626.glb",
+  "at": [
+   0.297549,
+   51.627344
+  ],
+  "rotation": 0,
+  "triangles": 416,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1627,
+  "name": "Ongar Road, red Victorian pair (about 217-221)",
+  "file": "rw2_1627.glb",
+  "at": [
+   0.297319,
+   51.627437
+  ],
+  "rotation": 0,
+  "triangles": 603,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1628,
+  "name": "215 Ongar Road",
+  "file": "rw2_1628.glb",
+  "at": [
+   0.29746,
+   51.627363
+  ],
+  "rotation": 0,
+  "triangles": 624,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1629,
+  "name": "Ongar Road, about 211-213",
+  "file": "rw2_1629.glb",
+  "at": [
+   0.297616,
+   51.627314
+  ],
+  "rotation": 0,
+  "triangles": 386,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1630,
+  "name": "195 Ongar Road",
+  "file": "rw2_1630.glb",
+  "at": [
+   0.298173,
+   51.627092
+  ],
+  "rotation": 0,
+  "triangles": 656,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1631,
+  "name": "Ongar Road, about 206-208",
+  "file": "rw2_1631.glb",
+  "at": [
+   0.297761,
+   51.626945
+  ],
+  "rotation": 0,
+  "triangles": 496,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1632,
+  "name": "Ongar Road, about 206-208",
+  "file": "rw2_1632.glb",
+  "at": [
+   0.297826,
+   51.626914
+  ],
+  "rotation": 0,
+  "triangles": 496,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1645,
+  "name": "Ongar Road, about 222",
+  "file": "rw2_1645.glb",
+  "at": [
+   0.297224,
+   51.627141
+  ],
+  "rotation": 0,
+  "triangles": 456,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1646,
+  "name": "Ongar Road, about 220",
+  "file": "rw2_1646.glb",
+  "at": [
+   0.297287,
+   51.627112
+  ],
+  "rotation": 0,
+  "triangles": 486,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1647,
+  "name": "Ongar Road, about 216",
+  "file": "rw2_1647.glb",
+  "at": [
+   0.297351,
+   51.627087
+  ],
+  "rotation": 0,
+  "triangles": 456,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1648,
+  "name": "Flats, about 210 Ongar Road",
+  "file": "rw2_1648.glb",
+  "at": [
+   0.297559,
+   51.626985
+  ],
+  "rotation": 0,
+  "triangles": 834,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1649,
+  "name": "214 Ongar Road",
+  "file": "rw2_1649.glb",
+  "at": [
+   0.297414,
+   51.627066
+  ],
+  "rotation": 0,
+  "triangles": 526,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 28955,
+  "name": "Terrace by the green, off Greenwich Avenue (includes number 4)",
+  "file": "rw2_28955.glb",
+  "at": [
+   0.295258,
+   51.626538
+  ],
+  "rotation": 0,
+  "triangles": 1760,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 28975,
+  "name": "16-26 Regent Way",
+  "file": "rw2_28975.glb",
+  "at": [
+   0.296002,
+   51.626695
+  ],
+  "rotation": 0,
+  "triangles": 4970,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 28989,
+  "name": "Former hospital pavilions, Kensington Way and Burntwood Square",
+  "file": "rw2_28989.glb",
+  "at": [
+   0.296419,
+   51.62603
+  ],
+  "rotation": 0,
+  "triangles": 2650,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 28994,
+  "name": "28 Regent Way and neighbours",
+  "file": "rw2_28994.glb",
+  "at": [
+   0.296585,
+   51.626896
+  ],
+  "rotation": 0,
+  "triangles": 1202,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29000,
+  "name": "Converted hospital block with tower, Regent Way and Richmond Avenue",
+  "file": "rw2_29000.glb",
+  "at": [
+   0.296834,
+   51.626519
+  ],
+  "rotation": 0,
+  "triangles": 2691,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29006,
+  "name": "26-32 Chelsea Way",
+  "file": "rw2_29006.glb",
+  "at": [
+   0.297038,
+   51.626762
+  ],
+  "rotation": 0,
+  "triangles": 1206,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29028,
+  "name": "204 Ongar Road",
+  "file": "rw2_29028.glb",
+  "at": [
+   0.297894,
+   51.626814
+  ],
+  "rotation": 0,
+  "triangles": 724,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29035,
+  "name": "200 Ongar Road",
+  "file": "rw2_29035.glb",
+  "at": [
+   0.298043,
+   51.626755
+  ],
+  "rotation": 0,
+  "triangles": 744,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29039,
+  "name": "196 Ongar Road",
+  "file": "rw2_29039.glb",
+  "at": [
+   0.298205,
+   51.626695
+  ],
+  "rotation": 0,
+  "triangles": 962,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29045,
+  "name": "194 Ongar Road",
+  "file": "rw2_29045.glb",
+  "at": [
+   0.298386,
+   51.626618
+  ],
+  "rotation": 0,
+  "triangles": 740,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29048,
+  "name": "187 Ongar Road",
+  "file": "rw2_29048.glb",
+  "at": [
+   0.298505,
+   51.62698
+  ],
+  "rotation": 0,
+  "triangles": 880,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29052,
+  "name": "Ongar Road, about 190-192",
+  "file": "rw2_29052.glb",
+  "at": [
+   0.298563,
+   51.626531
+  ],
+  "rotation": 0,
+  "triangles": 666,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29053,
+  "name": "Ongar Road, about 183",
+  "file": "rw2_29053.glb",
+  "at": [
+   0.298653,
+   51.626905
+  ],
+  "rotation": 0,
+  "triangles": 700,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29054,
+  "name": "181 Ongar Road",
+  "file": "rw2_29054.glb",
+  "at": [
+   0.298761,
+   51.626816
+  ],
+  "rotation": 0,
+  "triangles": 568,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29056,
+  "name": "179 Ongar Road",
+  "file": "rw2_29056.glb",
+  "at": [
+   0.298901,
+   51.626749
+  ],
+  "rotation": 0,
+  "triangles": 784,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29060,
+  "name": "Flats at Geary Court, by Ongar Road",
+  "file": "rw2_29060.glb",
+  "at": [
+   0.299007,
+   51.626136
+  ],
+  "rotation": 0,
+  "triangles": 1224,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29061,
+  "name": "Ongar Road, about 177",
+  "file": "rw2_29061.glb",
+  "at": [
+   0.299042,
+   51.626677
+  ],
+  "rotation": 0,
+  "triangles": 804,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29150,
+  "name": "Pair of houses, Regent Way (north end)",
+  "file": "rw2_29150.glb",
+  "at": [
+   0.295467,
+   51.627404
+  ],
+  "rotation": 0,
+  "triangles": 746,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29165,
+  "name": "Sandwich bakery and Wong's, Ongar Road",
+  "file": "rw2_29165.glb",
+  "at": [
+   0.295791,
+   51.628124
+  ],
+  "rotation": 0,
+  "triangles": 975,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29174,
+  "name": "Morrisons Daily, Post Office and Ongar Kebab, 255-261 Ongar Road",
+  "file": "rw2_29174.glb",
+  "at": [
+   0.29602,
+   51.628003
+  ],
+  "rotation": 0,
+  "triangles": 1618,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29181,
+  "name": "Outbuilding behind the Ongar Road shops",
+  "file": "rw2_29181.glb",
+  "at": [
+   0.296142,
+   51.628188
+  ],
+  "rotation": 0,
+  "triangles": 194,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29190,
+  "name": "Ongar Road Pharmacy (Medicspot Clinic) and neighbours, 243-249 Ongar Road",
+  "file": "rw2_29190.glb",
+  "at": [
+   0.296328,
+   51.627884
+  ],
+  "rotation": 0,
+  "triangles": 1087,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 29193,
+  "name": "Store behind the pharmacy, Ongar Road",
+  "file": "rw2_29193.glb",
+  "at": [
+   0.296403,
+   51.628041
+  ],
+  "rotation": 0,
+  "triangles": 130,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 26627,
+  "name": "St George's Church, Ongar Road",
+  "file": "rw2_26627.glb",
+  "at": [
+   0.292559,
+   51.628412
+  ],
+  "rotation": 0,
+  "triangles": 1326,
+  "source": "geograph",
+  "credit": "<a href=\"https://www.geograph.org.uk/photo/6162843\">St George's Church</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 26653,
+  "name": "Ongar Road, row north of the mini-roundabout (about 287-303)",
+  "file": "rw2_26653.glb",
+  "at": [
+   0.293078,
+   51.628874
+  ],
+  "rotation": 0,
+  "triangles": 641,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=3490734144484990\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=748367015850921\">2</a>, <a href=\"https://www.mapillary.com/app/?pKey=1138292186682229\">3</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 26654,
+  "name": "Ongar Road, row north of the mini-roundabout (about 287-303)",
+  "file": "rw2_26654.glb",
+  "at": [
+   0.293114,
+   51.628836
+  ],
+  "rotation": 0,
+  "triangles": 621,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=3490734144484990\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=748367015850921\">2</a>, <a href=\"https://www.mapillary.com/app/?pKey=1138292186682229\">3</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 26659,
+  "name": "Ongar Road, row north of the mini-roundabout (about 287-303)",
+  "file": "rw2_26659.glb",
+  "at": [
+   0.293177,
+   51.628785
+  ],
+  "rotation": 0,
+  "triangles": 641,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=3490734144484990\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=748367015850921\">2</a>, <a href=\"https://www.mapillary.com/app/?pKey=1138292186682229\">3</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 26662,
+  "name": "Ongar Road, row north of the mini-roundabout (about 287-303)",
+  "file": "rw2_26662.glb",
+  "at": [
+   0.293214,
+   51.628745
+  ],
+  "rotation": 0,
+  "triangles": 621,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=3490734144484990\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=748367015850921\">2</a>, <a href=\"https://www.mapillary.com/app/?pKey=1138292186682229\">3</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 26665,
+  "name": "Ongar Road, row north of the mini-roundabout (about 287-303)",
+  "file": "rw2_26665.glb",
+  "at": [
+   0.293272,
+   51.62869
+  ],
+  "rotation": 0,
+  "triangles": 641,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=3490734144484990\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=748367015850921\">2</a>, <a href=\"https://www.mapillary.com/app/?pKey=1138292186682229\">3</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 26666,
+  "name": "Ongar Road, row north of the mini-roundabout (about 287-303)",
+  "file": "rw2_26666.glb",
+  "at": [
+   0.293308,
+   51.62865
+  ],
+  "rotation": 0,
+  "triangles": 621,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=3490734144484990\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=748367015850921\">2</a>, <a href=\"https://www.mapillary.com/app/?pKey=1138292186682229\">3</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 26672,
+  "name": "Ongar Road, row north of the mini-roundabout (about 287-303)",
+  "file": "rw2_26672.glb",
+  "at": [
+   0.293378,
+   51.628591
+  ],
+  "rotation": 0,
+  "triangles": 621,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=3490734144484990\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=748367015850921\">2</a>, <a href=\"https://www.mapillary.com/app/?pKey=1138292186682229\">3</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 26673,
+  "name": "Ongar Road, row north of the mini-roundabout (about 287-303)",
+  "file": "rw2_26673.glb",
+  "at": [
+   0.293408,
+   51.628557
+  ],
+  "rotation": 0,
+  "triangles": 621,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=3490734144484990\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=748367015850921\">2</a>, <a href=\"https://www.mapillary.com/app/?pKey=1138292186682229\">3</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 26677,
+  "name": "283-285 Ongar Road",
+  "file": "rw2_26677.glb",
+  "at": [
+   0.29354,
+   51.628471
+  ],
+  "rotation": 0,
+  "triangles": 666,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 26696,
+  "name": "298 Ongar Road",
+  "file": "rw2_26696.glb",
+  "at": [
+   0.293978,
+   51.628097
+  ],
+  "rotation": 0,
+  "triangles": 456,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=1099957537161270\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=3871078299677021\">2</a>, <a href=\"https://www.mapillary.com/app/?pKey=204195448199516\">3</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 26699,
+  "name": "296 Ongar Road",
+  "file": "rw2_26699.glb",
+  "at": [
+   0.294074,
+   51.628088
+  ],
+  "rotation": 0,
+  "triangles": 486,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=1099957537161270\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=3871078299677021\">2</a>, <a href=\"https://www.mapillary.com/app/?pKey=204195448199516\">3</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 26705,
+  "name": "Flats at The Courtyard, Ongar Road",
+  "file": "rw2_26705.glb",
+  "at": [
+   0.294269,
+   51.628358
+  ],
+  "rotation": 0,
+  "triangles": 1704,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=204195448199516\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=181413027070385\">2</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 26708,
+  "name": "294 Ongar Road area, right half",
+  "file": "rw2_26708.glb",
+  "at": [
+   0.294318,
+   51.628057
+  ],
+  "rotation": 0,
+  "triangles": 476,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=204195448199516\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=181413027070385\">2</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 26728,
+  "name": "The Robin (Robin Hood), Ongar Road",
+  "file": "rw2_26728.glb",
+  "at": [
+   0.294787,
+   51.628314
+  ],
+  "rotation": 0,
+  "triangles": 890,
+  "source": "mapillary",
+  "credit": "Photos by essexboy on Mapillary: <a href=\"https://www.mapillary.com/app/?pKey=181413027070385\">1</a>, <a href=\"https://www.mapillary.com/app/?pKey=204067541331670\">2</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 26730,
+  "name": "59-63 Little Highwood Way",
+  "file": "rw2_26730.glb",
+  "at": [
+   0.294838,
+   51.627596
+  ],
+  "rotation": 0,
+  "triangles": 890,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 26737,
+  "name": "65 Little Highwood Way and carport",
+  "file": "rw2_26737.glb",
+  "at": [
+   0.295115,
+   51.627488
+  ],
+  "rotation": 0,
+  "triangles": 538,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 877,
+  "name": "Hawthorn nursing home, main block, Regent Way",
+  "file": "rw2_877.glb",
+  "at": [
+   0.295827,
+   51.627117
+  ],
+  "rotation": 0,
+  "triangles": 1743,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 876,
+  "name": "Hawthorn nursing home, 38 Regent Way",
+  "file": "rw2_876.glb",
+  "at": [
+   0.29617,
+   51.62708
+  ],
+  "rotation": 0,
+  "triangles": 996,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 875,
+  "name": "Hawthorn nursing home, east block, Regent Way",
+  "file": "rw2_875.glb",
+  "at": [
+   0.296303,
+   51.626948
+  ],
+  "rotation": 0,
+  "triangles": 984,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1599,
+  "name": "225 Ongar Road",
+  "file": "rw2_1599.glb",
+  "at": [
+   0.297109,
+   51.627528
+  ],
+  "rotation": 0,
+  "triangles": 386,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1600,
+  "name": "223 Ongar Road",
+  "file": "rw2_1600.glb",
+  "at": [
+   0.297167,
+   51.62751
+  ],
+  "rotation": 0,
+  "triangles": 416,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1601,
+  "name": "229-231 Ongar Road",
+  "file": "rw2_1601.glb",
+  "at": [
+   0.296981,
+   51.627587
+  ],
+  "rotation": 0,
+  "triangles": 534,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1620,
+  "name": "241 Ongar Road",
+  "file": "rw2_1620.glb",
+  "at": [
+   0.296475,
+   51.627797
+  ],
+  "rotation": 0,
+  "triangles": 348,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1621,
+  "name": "239 Ongar Road",
+  "file": "rw2_1621.glb",
+  "at": [
+   0.296581,
+   51.627767
+  ],
+  "rotation": 0,
+  "triangles": 488,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1622,
+  "name": "235-237 Ongar Road",
+  "file": "rw2_1622.glb",
+  "at": [
+   0.296744,
+   51.627709
+  ],
+  "rotation": 0,
+  "triangles": 412,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 1623,
+  "name": "233 Ongar Road",
+  "file": "rw2_1623.glb",
+  "at": [
+   0.296865,
+   51.627629
+  ],
+  "rotation": 0,
+  "triangles": 578,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 285,
+  "name": "Highwood Surgery, Greenwich Avenue",
+  "file": "rw2_285.glb",
+  "at": [
+   0.29496,
+   51.6267
+  ],
+  "rotation": 0,
+  "triangles": 765,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 434,
+  "name": "The Brambles Surgery, Greenwich Avenue",
+  "file": "rw2_434.glb",
+  "at": [
+   0.29486,
+   51.62658
+  ],
+  "rotation": 0,
+  "triangles": 1152,
+  "source": "streetview",
+  "credit": null
+ }
+]

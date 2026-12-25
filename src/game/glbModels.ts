@@ -8,6 +8,32 @@ export interface GlbModel {
   credit?: string; // reference photos the model was made from, listed on the Credits screen
 }
 
+const ONGAR_ROAD_CREDIT = `Ongar Road models based on Mapillary photos by essexboy (${[
+  "204195448199516",
+  "181413027070385",
+  "3490734144484990",
+  "748367015850921",
+  "1138292186682229",
+  "1099957537161270",
+  "3871078299677021",
+  "204067541331670",
+  "768857153793860",
+  "197373218745671",
+  "508966687146824",
+  "1212552745929772",
+  "159106709548390",
+  "948096352626681",
+  "1021772518359216",
+  "968853600577169",
+]
+  .map(
+    (k, i) =>
+      `<a href="https://www.mapillary.com/app/?pKey=${k}" target="_blank" rel="noreferrer">${i + 1}</a>`,
+  )
+  .join(", ")}), CC BY-SA 4.0`;
+const ST_GEORGES_CREDIT =
+  'St George\'s Church model based on <a href="https://www.geograph.org.uk/photo/6162843" target="_blank" rel="noreferrer">a photo by David Howard</a>, CC BY-SA 2.0';
+
 // Keyed by landmark id, by plot name for other named buildings, or by "#<plot id>" for
 // unnamed plots in brentwood.json.
 export const GLB_MODELS: Record<string, GlbModel> = {
@@ -340,51 +366,11 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   // Regent Way / Ongar Road buildings (40 plots). OSM plot outlines; the
   // red-brick semis, flats blocks, bungalows and surgeries follow current
   // Google Street View imagery used as reference (not redistributed; no
-  // photo credit is registered ? see tools/blender/regentway-sources.md).
+  // photo credit is registered; see tools/blender/regentway-sources.md).
   // Plot names were completed from OSM addresses in public/data/brentwood.json.
-  "Highwood Surgery": {
-    url: "/models/regentway_285.glb",
-    at: [0.29496, 51.6267],
-    rotation: 0,
-  },
-  "The Brambles Surgery": {
-    url: "/models/regentway_434.glb",
-    at: [0.29486, 51.62658],
-    rotation: 0,
-  },
   "266 Ongar Road": {
     url: "/models/regentway_435.glb",
     at: [0.295461, 51.627779],
-    rotation: 0,
-  },
-  "Regent Way flats 3": {
-    url: "/models/regentway_875.glb",
-    at: [0.296303, 51.626948],
-    rotation: 0,
-  },
-  "Regent Way flats 2": {
-    url: "/models/regentway_876.glb",
-    at: [0.29617, 51.62708],
-    rotation: 0,
-  },
-  "Regent Way flats 1": {
-    url: "/models/regentway_877.glb",
-    at: [0.295827, 51.627117],
-    rotation: 0,
-  },
-  "Regent Way bungalow A": {
-    url: "/models/regentway_1599.glb",
-    at: [0.297109, 51.627528],
-    rotation: 0,
-  },
-  "Regent Way bungalow B": {
-    url: "/models/regentway_1600.glb",
-    at: [0.297167, 51.62751],
-    rotation: 0,
-  },
-  "Regent Way bungalow C": {
-    url: "/models/regentway_1601.glb",
-    at: [0.296981, 51.627587],
     rotation: 0,
   },
   "274 Ongar Road": {
@@ -435,26 +421,6 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   "264 Ongar Road": {
     url: "/models/regentway_1619.glb",
     at: [0.295531, 51.627767],
-    rotation: 0,
-  },
-  "Regent Way bungalow D": {
-    url: "/models/regentway_1620.glb",
-    at: [0.296475, 51.627797],
-    rotation: 0,
-  },
-  "Regent Way bungalow E": {
-    url: "/models/regentway_1621.glb",
-    at: [0.296581, 51.627767],
-    rotation: 0,
-  },
-  "Regent Way bungalow F": {
-    url: "/models/regentway_1622.glb",
-    at: [0.296744, 51.627709],
-    rotation: 0,
-  },
-  "Regent Way bungalow G": {
-    url: "/models/regentway_1623.glb",
-    at: [0.296865, 51.627629],
     rotation: 0,
   },
   "244 Ongar Road": {
@@ -1061,6 +1027,297 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   // by hand in tools/osm/extra_plots.json. Street View was the reference; nothing to credit.
   "#29142": { url: "/models/rw_29142.glb", at: [0.2952165, 51.627264], rotation: 0 },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
+  // Regent Way and Ongar Road, second pass (81 plots, files rw2_<plot id>). Plot outlines;
+  // houses, shops, the Hawthorn nursing home, the surgeries and St George's follow essexboy's
+  // 2015+ Mapillary photos, David Howard's Geograph photo and current Google Street View
+  // imagery used as reference only (not redistributed; see tools/blender/regentway2/).
+  // Brentwood Resource Centre, Greenwich Avenue
+  "#411": { url: "/models/rw2_411.glb", at: [0.294357, 51.626843], rotation: 0 },
+  // 191 Ongar Road
+  "#1593": { url: "/models/rw2_1593.glb", at: [0.29831, 51.627028], rotation: 0 },
+  // 199 Ongar Road
+  "#1594": { url: "/models/rw2_1594.glb", at: [0.298062, 51.627151], rotation: 0 },
+  // Ongar Road, about 203-205
+  "#1595": { url: "/models/rw2_1595.glb", at: [0.297844, 51.627218], rotation: 0 },
+  // Ongar Road, about 207-209
+  "#1596": { url: "/models/rw2_1596.glb", at: [0.297701, 51.627281], rotation: 0 },
+  // Ongar Road, about 207-209
+  "#1597": { url: "/models/rw2_1597.glb", at: [0.297765, 51.627255], rotation: 0 },
+  // Ongar Road, about 203-205
+  "#1598": { url: "/models/rw2_1598.glb", at: [0.297909, 51.627192], rotation: 0 },
+  // 294 Ongar Road area, left half
+  "#1602": {
+    url: "/models/rw2_1602.glb",
+    at: [0.294467, 51.628036],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Ongar Road, about 278
+  "#1604": {
+    url: "/models/rw2_1604.glb",
+    at: [0.295033, 51.62791],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // 282 Ongar Road
+  "#1605": {
+    url: "/models/rw2_1605.glb",
+    at: [0.294885, 51.627953],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // 280 Ongar Road
+  "#1606": {
+    url: "/models/rw2_1606.glb",
+    at: [0.294958, 51.627935],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Ongar Road, red terrace (about 284-290)
+  "#1611": {
+    url: "/models/rw2_1611.glb",
+    at: [0.294793, 51.627969],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Ongar Road, red terrace (about 284-290)
+  "#1612": {
+    url: "/models/rw2_1612.glb",
+    at: [0.294737, 51.627982],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Ongar Road, red terrace (about 284-290)
+  "#1613": {
+    url: "/models/rw2_1613.glb",
+    at: [0.294683, 51.627998],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Ongar Road, red terrace (about 284-290)
+  "#1614": {
+    url: "/models/rw2_1614.glb",
+    at: [0.294629, 51.62802],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Ongar Road, red Victorian pair (about 217-221)
+  "#1624": { url: "/models/rw2_1624.glb", at: [0.297254, 51.62746], rotation: 0 },
+  // Ongar Road, about 217
+  "#1625": { url: "/models/rw2_1625.glb", at: [0.297396, 51.627391], rotation: 0 },
+  // Ongar Road, about 211-213
+  "#1626": { url: "/models/rw2_1626.glb", at: [0.297549, 51.627344], rotation: 0 },
+  // Ongar Road, red Victorian pair (about 217-221)
+  "#1627": { url: "/models/rw2_1627.glb", at: [0.297319, 51.627437], rotation: 0 },
+  // 215 Ongar Road
+  "#1628": { url: "/models/rw2_1628.glb", at: [0.29746, 51.627363], rotation: 0 },
+  // Ongar Road, about 211-213
+  "#1629": { url: "/models/rw2_1629.glb", at: [0.297616, 51.627314], rotation: 0 },
+  // 195 Ongar Road
+  "#1630": { url: "/models/rw2_1630.glb", at: [0.298173, 51.627092], rotation: 0 },
+  // Ongar Road, about 206-208
+  "#1631": { url: "/models/rw2_1631.glb", at: [0.297761, 51.626945], rotation: 0 },
+  // Ongar Road, about 206-208
+  "#1632": { url: "/models/rw2_1632.glb", at: [0.297826, 51.626914], rotation: 0 },
+  // Ongar Road, about 222
+  "#1645": { url: "/models/rw2_1645.glb", at: [0.297224, 51.627141], rotation: 0 },
+  // Ongar Road, about 220
+  "#1646": { url: "/models/rw2_1646.glb", at: [0.297287, 51.627112], rotation: 0 },
+  // Ongar Road, about 216
+  "#1647": { url: "/models/rw2_1647.glb", at: [0.297351, 51.627087], rotation: 0 },
+  // Flats, about 210 Ongar Road
+  "#1648": { url: "/models/rw2_1648.glb", at: [0.297559, 51.626985], rotation: 0 },
+  // 214 Ongar Road
+  "#1649": { url: "/models/rw2_1649.glb", at: [0.297414, 51.627066], rotation: 0 },
+  // Terrace by the green, off Greenwich Avenue (includes number 4)
+  "#28955": { url: "/models/rw2_28955.glb", at: [0.295258, 51.626538], rotation: 0 },
+  // 16-26 Regent Way
+  "#28975": { url: "/models/rw2_28975.glb", at: [0.296002, 51.626695], rotation: 0 },
+  // Former hospital pavilions, Kensington Way and Burntwood Square
+  "#28989": { url: "/models/rw2_28989.glb", at: [0.296419, 51.62603], rotation: 0 },
+  // 28 Regent Way and neighbours
+  "#28994": { url: "/models/rw2_28994.glb", at: [0.296585, 51.626896], rotation: 0 },
+  // Converted hospital block with tower, Regent Way and Richmond Avenue
+  "#29000": { url: "/models/rw2_29000.glb", at: [0.296834, 51.626519], rotation: 0 },
+  // 26-32 Chelsea Way
+  "#29006": { url: "/models/rw2_29006.glb", at: [0.297038, 51.626762], rotation: 0 },
+  // 204 Ongar Road
+  "#29028": { url: "/models/rw2_29028.glb", at: [0.297894, 51.626814], rotation: 0 },
+  // 200 Ongar Road
+  "#29035": { url: "/models/rw2_29035.glb", at: [0.298043, 51.626755], rotation: 0 },
+  // 196 Ongar Road
+  "#29039": { url: "/models/rw2_29039.glb", at: [0.298205, 51.626695], rotation: 0 },
+  // 194 Ongar Road
+  "#29045": { url: "/models/rw2_29045.glb", at: [0.298386, 51.626618], rotation: 0 },
+  // 187 Ongar Road
+  "#29048": { url: "/models/rw2_29048.glb", at: [0.298505, 51.62698], rotation: 0 },
+  // Ongar Road, about 190-192
+  "#29052": { url: "/models/rw2_29052.glb", at: [0.298563, 51.626531], rotation: 0 },
+  // Ongar Road, about 183
+  "#29053": { url: "/models/rw2_29053.glb", at: [0.298653, 51.626905], rotation: 0 },
+  // 181 Ongar Road
+  "#29054": { url: "/models/rw2_29054.glb", at: [0.298761, 51.626816], rotation: 0 },
+  // 179 Ongar Road
+  "#29056": { url: "/models/rw2_29056.glb", at: [0.298901, 51.626749], rotation: 0 },
+  // Flats at Geary Court, by Ongar Road
+  "#29060": { url: "/models/rw2_29060.glb", at: [0.299007, 51.626136], rotation: 0 },
+  // Ongar Road, about 177
+  "#29061": { url: "/models/rw2_29061.glb", at: [0.299042, 51.626677], rotation: 0 },
+  // Pair of houses, Regent Way (north end)
+  "#29150": { url: "/models/rw2_29150.glb", at: [0.295467, 51.627404], rotation: 0 },
+  // Sandwich bakery and Wong's, Ongar Road
+  "#29165": {
+    url: "/models/rw2_29165.glb",
+    at: [0.295791, 51.628124],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Morrisons Daily, Post Office and Ongar Kebab, 255-261 Ongar Road
+  "#29174": {
+    url: "/models/rw2_29174.glb",
+    at: [0.29602, 51.628003],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Outbuilding behind the Ongar Road shops
+  "#29181": { url: "/models/rw2_29181.glb", at: [0.296142, 51.628188], rotation: 0 },
+  // Ongar Road Pharmacy (Medicspot Clinic) and neighbours, 243-249 Ongar Road
+  "#29190": {
+    url: "/models/rw2_29190.glb",
+    at: [0.296328, 51.627884],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Store behind the pharmacy, Ongar Road
+  "#29193": { url: "/models/rw2_29193.glb", at: [0.296403, 51.628041], rotation: 0 },
+  // St George's Church, Ongar Road
+  "#26627": {
+    url: "/models/rw2_26627.glb",
+    at: [0.292559, 51.628412],
+    rotation: 0,
+    credit: ST_GEORGES_CREDIT,
+  },
+  // Ongar Road, row north of the mini-roundabout (about 287-303)
+  "#26653": {
+    url: "/models/rw2_26653.glb",
+    at: [0.293078, 51.628874],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Ongar Road, row north of the mini-roundabout (about 287-303)
+  "#26654": {
+    url: "/models/rw2_26654.glb",
+    at: [0.293114, 51.628836],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Ongar Road, row north of the mini-roundabout (about 287-303)
+  "#26659": {
+    url: "/models/rw2_26659.glb",
+    at: [0.293177, 51.628785],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Ongar Road, row north of the mini-roundabout (about 287-303)
+  "#26662": {
+    url: "/models/rw2_26662.glb",
+    at: [0.293214, 51.628745],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Ongar Road, row north of the mini-roundabout (about 287-303)
+  "#26665": {
+    url: "/models/rw2_26665.glb",
+    at: [0.293272, 51.62869],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Ongar Road, row north of the mini-roundabout (about 287-303)
+  "#26666": {
+    url: "/models/rw2_26666.glb",
+    at: [0.293308, 51.62865],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Ongar Road, row north of the mini-roundabout (about 287-303)
+  "#26672": {
+    url: "/models/rw2_26672.glb",
+    at: [0.293378, 51.628591],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Ongar Road, row north of the mini-roundabout (about 287-303)
+  "#26673": {
+    url: "/models/rw2_26673.glb",
+    at: [0.293408, 51.628557],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // 283-285 Ongar Road
+  "#26677": { url: "/models/rw2_26677.glb", at: [0.29354, 51.628471], rotation: 0 },
+  // 298 Ongar Road
+  "#26696": {
+    url: "/models/rw2_26696.glb",
+    at: [0.293978, 51.628097],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // 296 Ongar Road
+  "#26699": {
+    url: "/models/rw2_26699.glb",
+    at: [0.294074, 51.628088],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // Flats at The Courtyard, Ongar Road
+  "#26705": {
+    url: "/models/rw2_26705.glb",
+    at: [0.294269, 51.628358],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // 294 Ongar Road area, right half
+  "#26708": {
+    url: "/models/rw2_26708.glb",
+    at: [0.294318, 51.628057],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // The Robin (Robin Hood), Ongar Road
+  "#26728": {
+    url: "/models/rw2_26728.glb",
+    at: [0.294787, 51.628314],
+    rotation: 0,
+    credit: ONGAR_ROAD_CREDIT,
+  },
+  // 59-63 Little Highwood Way
+  "#26730": { url: "/models/rw2_26730.glb", at: [0.294838, 51.627596], rotation: 0 },
+  // 65 Little Highwood Way and carport
+  "#26737": { url: "/models/rw2_26737.glb", at: [0.295115, 51.627488], rotation: 0 },
+  // Hawthorn nursing home, main block, Regent Way
+  "#877": { url: "/models/rw2_877.glb", at: [0.295827, 51.627117], rotation: 0 },
+  // Hawthorn nursing home, 38 Regent Way
+  "#876": { url: "/models/rw2_876.glb", at: [0.29617, 51.62708], rotation: 0 },
+  // Hawthorn nursing home, east block, Regent Way
+  "#875": { url: "/models/rw2_875.glb", at: [0.296303, 51.626948], rotation: 0 },
+  // 225 Ongar Road
+  "#1599": { url: "/models/rw2_1599.glb", at: [0.297109, 51.627528], rotation: 0 },
+  // 223 Ongar Road
+  "#1600": { url: "/models/rw2_1600.glb", at: [0.297167, 51.62751], rotation: 0 },
+  // 229-231 Ongar Road
+  "#1601": { url: "/models/rw2_1601.glb", at: [0.296981, 51.627587], rotation: 0 },
+  // 241 Ongar Road
+  "#1620": { url: "/models/rw2_1620.glb", at: [0.296475, 51.627797], rotation: 0 },
+  // 239 Ongar Road
+  "#1621": { url: "/models/rw2_1621.glb", at: [0.296581, 51.627767], rotation: 0 },
+  // 235-237 Ongar Road
+  "#1622": { url: "/models/rw2_1622.glb", at: [0.296744, 51.627709], rotation: 0 },
+  // 233 Ongar Road
+  "#1623": { url: "/models/rw2_1623.glb", at: [0.296865, 51.627629], rotation: 0 },
+  // Highwood Surgery, Greenwich Avenue
+  "#285": { url: "/models/rw2_285.glb", at: [0.29496, 51.6267], rotation: 0 },
+  // The Brambles Surgery, Greenwich Avenue
+  "#434": { url: "/models/rw2_434.glb", at: [0.29486, 51.62658], rotation: 0 },
 };
 
 /** The last plot id in brentwood.json. The models are of buildings in that file. */
@@ -1068,14 +1325,25 @@ export const LAST_TOWN_ID = 1772;
 
 /**
  * Landmark ids and "#<plot id>" keys work anywhere on the map. Names only match in the old
- * town, so a branch of the same chain in another town does not get that town's model.
+ * town, and only for the plot the model stands on: two shops of the same chain (there are two
+ * Greggs) would otherwise both show the one model, drawn at the other shop.
  */
-export function glbModelFor(p: { id?: number; lm?: string; n?: string }): GlbModel | undefined {
+export function glbModelFor(p: {
+  id?: number;
+  lm?: string;
+  n?: string;
+  c?: [number, number];
+}): GlbModel | undefined {
   const inTown = p.id === undefined || p.id <= LAST_TOWN_ID;
+  const named = inTown && p.n ? GLB_MODELS[p.n] : undefined;
   return (
     (p.lm && GLB_MODELS[p.lm]) ||
     (p.id !== undefined && GLB_MODELS[`#${p.id}`]) ||
-    (inTown && p.n && GLB_MODELS[p.n]) ||
-    undefined
+    (named && (!p.c || metresApart(p.c, named.at) < 40) ? named : undefined)
   );
+}
+
+function metresApart(a: [number, number], b: [number, number]): number {
+  const dx = (a[0] - b[0]) * 111320 * Math.cos((a[1] * Math.PI) / 180);
+  return Math.hypot(dx, (a[1] - b[1]) * 110540);
 }

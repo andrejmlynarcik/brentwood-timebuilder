@@ -213,6 +213,10 @@ SAYS = [
 ]
 
 
+# Names the map data has not caught up with.
+RENAMED = {"McColl's": "Morrisons Daily"}  # McColl's shops became Morrisons Daily from 2022
+
+
 def says(name):
     return next((k for k, r in SAYS if re.search(r, name, re.I)), None)
 
@@ -297,6 +301,7 @@ for b in layer("building"):
         if shop and kind != "small":
             kind = shop[1] if kind in ("home", "generic") else kind
             name = name or shop[2]
+        name = RENAMED.get(name, name)
         if name and kind in ("home", "generic"):
             kind = says(name) or kind
         h = max(HEIGHT[kind], min(40, b["height"] or 0))
