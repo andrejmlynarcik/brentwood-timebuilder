@@ -11,6 +11,7 @@ import {
 } from "./buses";
 import { tileIdAt, type TileId } from "./grid";
 import { buildSignals, headAspect, legKey, type Signals } from "./signals";
+import { findRank, stepCabs, type CabRun, type Rank } from "./taxis";
 
 export type LL = [number, number];
 
@@ -49,7 +50,7 @@ const FOLLOW_GAP_M = 1.8; // bumper to bumper in a queue
 const PLAN_M = 60; // how far ahead each driver has decided the way
 const TRAIL_M = 10; // how much road behind is remembered, for the rear axle
 const TURN_SPEED = 4.5; // m/s round a sharp corner
-export const VEHICLE_LEN_M = { car: 5.6, bus: 10.8 };
+export const VEHICLE_LEN_M = { car: 5.6, cab: 5.8, bus: 11.2 };
 
 export interface Edge {
   to: number;
@@ -200,7 +201,7 @@ export interface Leg extends Edge {
 }
 
 export interface Vehicle {
-  kind: "car" | "bus";
+  kind: "car" | "cab" | "bus";
   from: number;
   to: number;
   s: number; // metres travelled along the current stretch
@@ -214,6 +215,8 @@ export interface Vehicle {
   haltIn?: number; // metres to the next place it has to pull up, if it has one
   tint: number;
   run?: BusRun; // buses only: the route being driven
+  cab?: CabRun; // cabs only, while they are out: the way to a customer's address and back
+  side?: number; // metres to the left of its lane, for a cab pulling in or out
 }
 
 export function newVehicle(kind: Vehicle["kind"], from: number, e: Edge): Vehicle {
@@ -242,6 +245,7 @@ export interface Traffic {
   /** Whether buses may be seen at a node. Beyond open land they are taken off the road. */
   isOpen: (node: number) => boolean;
   tileOf: (node: number) => TileId | null;
+  rank: Rank | null; // the taxi rank, on networks that have it
   cars: CarArea | null; // null: cars drive the whole network
   t: number;
   rand: () => number;
@@ -265,14 +269,14 @@ export function mulberry(seed: number) {
 }
 
 /**
- * Picks the next stretch of road at a junction. Buses follow their route, and get null where it
- * leaves the map; everyone else goes mostly straight on, mostly along bigger roads.
+ * Picks the next stretch of road at a junction. Buses and cabs follow their route, and get null
+ * where it ends; everyone else goes mostly straight on, mostly along bigger roads.
  */
 function nextEdge(
   g: Graph,
   from: number,
   at: number,
-  run: BusRun | undefined,
+  run: BusRun | CabRun | undefined,
   rand: () => number,
 ): Edge | null {
   const all = g.adj[at] ?? [];
@@ -321,6 +325,7 @@ export function createTraffic(
     depot: new Map(),
     isOpen: () => true,
     tileOf: (node) => tiles[node] ?? null,
+    rank: findRank(graph),
     cars: null,
     t: 0,
     rand,
@@ -391,12 +396,12 @@ export function setCarArea(sim: Traffic, tiles: ReadonlySet<TileId>, max: number
   });
   const thin = Math.min(1, max / (wanted || 1));
   const target = Math.round(wanted * thin);
-  const buses = sim.vehicles.filter((v) => v.kind === "bus");
+  const others = sim.vehicles.filter((v) => v.kind !== "car");
   const cars = sim.vehicles.filter((v) => v.kind === "car" && (inside(v.from) || inside(v.to)));
   sim.vehicles = cars.slice(0, Math.max(0, target));
   addCars(sim, fresh, Math.min(target - sim.vehicles.length, Math.round(wantedFresh * thin)));
   sim.cars = { tiles, ways, short: target - sim.vehicles.length };
-  sim.vehicles.push(...buses);
+  sim.vehicles.push(...others);
 }
 
 /** Takes away cars that have left their land, and sends as many in along the roads onto it. */
@@ -408,7 +413,7 @@ function recycleCars(sim: Traffic): void {
     return t !== null && area.tiles.has(t);
   };
   const all = sim.vehicles.length;
-  sim.vehicles = sim.vehicles.filter((v) => v.kind === "bus" || inside(v.from) || inside(v.to));
+  sim.vehicles = sim.vehicles.filter((v) => v.kind !== "car" || inside(v.from) || inside(v.to));
   area.short += all - sim.vehicles.length;
   if (area.short <= 0 || !area.ways.length) return;
   // Bigger roads bring more of them; a road with a car still at its start is busy.
@@ -429,7 +434,7 @@ function setBuses(sim: Traffic, buses: Bus[]): void {
   });
   sim.buses = buses;
   const onRoad = buses.flatMap((b) => (b.vehicle ? [b.vehicle] : []));
-  sim.vehicles = [...sim.vehicles.filter((v) => v.kind === "car"), ...onRoad];
+  sim.vehicles = [...sim.vehicles.filter((v) => v.kind !== "bus"), ...onRoad];
 }
 
 /** Puts only this many buses of each route into service; the others leave the road. */
@@ -466,7 +471,7 @@ function planAhead(sim: Traffic, v: Vehicle): void {
   let known = v.len - v.s + v.ahead.reduce((m, l) => m + l.len, 0);
   while (known < PLAN_M) {
     const last = v.ahead[v.ahead.length - 1] ?? v;
-    const e = nextEdge(sim.graph, last.from, last.to, v.run, sim.rand);
+    const e = nextEdge(sim.graph, last.from, last.to, v.run ?? v.cab, sim.rand);
     if (!e) return;
     v.ahead.push({ ...e, from: last.to });
     known += e.len;
@@ -557,6 +562,7 @@ export function stepTraffic(sim: Traffic, dt: number, share = 1): void {
   sim.t += dt;
   recycleCars(sim);
   stepBuses(sim, dt);
+  stepCabs(sim, dt);
   const out = activeVehicles(sim, share);
   const onLeg = new Map<string, Vehicle[]>();
   for (const v of out) {
@@ -640,7 +646,8 @@ export function vehiclePose(sim: Traffic, v: Vehicle): Pose {
     ux = (front[0] - rear[0]) / span;
     uy = (front[1] - rear[1]) / span;
   }
-  const c: LL = [(front[0] + rear[0]) / 2, (front[1] + rear[1]) / 2];
+  const side = v.side ?? 0;
+  const c: LL = [(front[0] + rear[0]) / 2 - uy * side, (front[1] + rear[1]) / 2 + ux * side];
   return { c: [g.origin[0] + c[0] / KX, g.origin[1] + c[1] / KY], ux, uy };
 }
 
@@ -650,8 +657,9 @@ export function activeVehicles(sim: Traffic, share: number): Vehicle[] {
   const cars = Math.ceil(sim.vehicles.filter((v) => v.kind === "car").length * k);
   const buses = Math.ceil(sim.buses.length * k);
   let seen = 0;
-  // Buses go by rank, not order, so none vanishes mid-road when another leaves the map.
-  return sim.vehicles.filter((v) => (v.run ? v.tint < buses : v.kind === "bus" || seen++ < cars));
+  // Buses go by rank, not order, so none vanishes mid-road when another leaves the map. Cabs work
+  // day and night.
+  return sim.vehicles.filter((v) => (v.run ? v.tint < buses : v.kind !== "car" || seen++ < cars));
 }
 
 const LAMP_GAP_M = [38, 48, 75]; // by road class

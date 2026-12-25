@@ -1,7 +1,7 @@
 // The business side of the game: land, shops you run yourself, buses, trains and the portfolio
 // that adds them up. Pure TypeScript: no React, no map imports.
-// Prices and thresholds are in TUNING here, COUNCIL and SERVICES in council.ts, and FOOTBALL in
-// football.ts, so the game can be rebalanced without touching the rules.
+// Prices and thresholds are in TUNING here, COUNCIL and SERVICES in council.ts, FOOTBALL in
+// football.ts and TAXI in taxis.ts, so the game can be rebalanced without touching the rules.
 import { BUS_ROUTES, tilesOfStops, type BusRoute } from "./buses";
 import {
   COUNCIL,
@@ -21,6 +21,16 @@ import type { CityData } from "./data";
 import { clubInvested, footballPoints, runClub, type Club, type ClubReport } from "./football";
 import { neighbours, tileIdAt, type TileId } from "./grid";
 import { plotCost, plotIncomePerDay, plotPeople, type Plot } from "./rules";
+import {
+  RANK_TILE,
+  TAXI,
+  carsOf,
+  noTaxis,
+  runTaxis,
+  taxisInvested,
+  type TaxiReport,
+  type Taxis,
+} from "./taxis";
 import type { TileInfo } from "./tiles";
 
 export const TUNING = {
@@ -168,6 +178,7 @@ export interface Holdings {
   shops: RunShop[];
   buses: Record<string, number>; // by route number
   trains: number;
+  taxis: Taxis;
   landSpent: number;
   population: number;
   council: CouncilState;
@@ -181,6 +192,7 @@ export const emptyHoldings = (): Holdings => ({
   shops: [],
   buses: {},
   trains: 0,
+  taxis: noTaxis(),
   landSpent: 0,
   population: 0,
   council: freshCouncil(1),
@@ -323,6 +335,7 @@ export interface Report {
   shopProfit: number;
   busProfit: number;
   trainProfit: number;
+  taxis: TaxiReport;
   clubProfit: number;
   tax: number;
   serviceCost: number;
@@ -393,7 +406,7 @@ export function report(
 
   let busCount = 0;
   let buses = 0;
-  let transport = h.trains * TUNING.train.price;
+  let transport = h.trains * TUNING.train.price + taxisInvested(h.taxis);
   for (const r of BUS_ROUTES) {
     const n = h.buses[r.no] ?? 0;
     if (!n) continue;
@@ -403,6 +416,8 @@ export function report(
   }
   buses *= 1 + effects.fares;
   const trains = h.trains * trainProfit(people) * (1 + effects.fares);
+
+  const taxis = runTaxis(h.taxis, people, h.trains);
 
   const s = TUNING.shoppers;
   const shoppers =
@@ -432,10 +447,11 @@ export function report(
     shopProfit,
     busProfit: buses,
     trainProfit: trains,
+    taxis,
     clubProfit,
     tax,
     serviceCost,
-    incomeDay: rent + shopProfit + buses + trains + clubProfit + tax - serviceCost,
+    incomeDay: rent + shopProfit + buses + trains + taxis.profit + clubProfit + tax - serviceCost,
     people,
     homes: t.homes,
     appeal,
@@ -500,4 +516,13 @@ export function trainBlocked(station: Plot | undefined, h: Holdings, worth: numb
   if (!station || !h.built.has(station.id))
     return "Buy the station's tile and build the station first";
   return null;
+}
+
+/** Why the taxi rank cannot be bought yet, or null when only the money matters. */
+export const rankBlocked = (h: Holdings): string | null =>
+  h.tiles.has(RANK_TILE) ? null : "Buy the station's tile first";
+/** Why another cab cannot be bought, or null when only the money matters. */
+export function cabBlocked(h: Holdings): string | null {
+  if (!h.taxis.rank) return "Buy the rank first";
+  return carsOf(h.taxis) >= TAXI.spaces ? "The rank is full" : null;
 }

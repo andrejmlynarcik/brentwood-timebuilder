@@ -16,6 +16,8 @@ export interface BusRoute {
   ends: string; // "Romford to Brentwood"
   operator:
     | "Stagecoach London"
+    | "Arriva London"
+    | "Blue Triangle"
     | "First Essex"
     | "NIBSbuses"
     | "Central Connect"

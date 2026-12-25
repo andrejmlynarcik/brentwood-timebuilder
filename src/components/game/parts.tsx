@@ -1,5 +1,5 @@
 // Small pieces shared by the game's sheets and screens.
-import { X } from "lucide-react";
+import { Minus, Plus, X } from "lucide-react";
 import type { ReactNode } from "react";
 
 /** Whole pounds, with the minus sign in front of the pound sign. */
@@ -49,6 +49,37 @@ export function Line({
     >
       <dt className={strong ? "" : "text-muted-foreground"}>{label}</dt>
       <dd className="shrink-0">{value}</dd>
+    </div>
+  );
+}
+
+/** A figure with a button either side to change it. */
+export function Stepper(props: {
+  value: string;
+  less: string;
+  more: string;
+  onLess: (() => void) | null;
+  onMore: (() => void) | null;
+}) {
+  return (
+    <div className="flex shrink-0 items-center gap-2">
+      <button
+        onClick={() => props.onLess?.()}
+        disabled={!props.onLess}
+        aria-label={props.less}
+        className="game-btn bg-card px-3 disabled:opacity-50"
+      >
+        <Minus className="size-4" />
+      </button>
+      <span className="min-w-10 text-center text-lg font-semibold tabular-nums">{props.value}</span>
+      <button
+        onClick={() => props.onMore?.()}
+        disabled={!props.onMore}
+        aria-label={props.more}
+        className="game-btn bg-card px-3 disabled:opacity-50"
+      >
+        <Plus className="size-4" />
+      </button>
     </div>
   );
 }

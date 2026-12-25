@@ -5,9 +5,11 @@ import { START_CLOCK, clampDayMin } from "./daylight";
 import {
   busBlocked,
   busPrice,
+  cabBlocked,
   canRun,
   maxStaff,
   refitCost,
+  rankBlocked,
   report,
   tally,
   shopSaleValue,
@@ -23,6 +25,7 @@ import {
 } from "./economy";
 import { COUNCIL, type ServiceId } from "./council";
 import { FOOTBALL, clubOf, groundUpgrade, newClub, squadUpgrade, type Club } from "./football";
+import { TAXI, carsOf, type CabKind } from "./taxis";
 import { advance } from "./turn";
 import { tileIdAt, type TileId } from "./grid";
 import { freshSave, loadSave, storeSave, type Save } from "./save";
@@ -55,10 +58,10 @@ export function useGame(data: CityData) {
       }),
     [data.plots, tiles],
   );
-  const { shops, buses, trains, landSpent, population, council, clubs } = save;
+  const { shops, buses, trains, taxis, landSpent, population, council, clubs } = save;
   const holdings: Holdings = useMemo(
-    () => ({ built, tiles, shops, buses, trains, landSpent, population, council, clubs }),
-    [built, tiles, shops, buses, trains, landSpent, population, council, clubs],
+    () => ({ built, tiles, shops, buses, trains, taxis, landSpent, population, council, clubs }),
+    [built, tiles, shops, buses, trains, taxis, landSpent, population, council, clubs],
   );
   // The slow sum over every building, apart from the figures that move with the population.
   const totals = useMemo(
@@ -204,6 +207,19 @@ export function useGame(data: CityData) {
     trainBlocked(station, holdings, worth) === null &&
     pay(TUNING.train.price, (s) => ({ trains: s.trains + 1 }));
 
+  const buyRank = (): boolean =>
+    !taxis.rank &&
+    rankBlocked(holdings) === null &&
+    pay(TAXI.rank, (s) => ({ taxis: { ...s.taxis, rank: true } }));
+  const buyCab = (kind: CabKind): boolean =>
+    cabBlocked(holdings) === null &&
+    pay(TAXI.cars[kind].price, (s) => ({ taxis: { ...s.taxis, [kind]: s.taxis[kind] + 1 } }));
+  /** One driver for each car at most. */
+  const setDrivers = (n: number) =>
+    pay(0, (s) => ({
+      taxis: { ...s.taxis, drivers: Math.min(carsOf(s.taxis), Math.max(0, n)) },
+    }));
+
   const setCouncil = (change: Partial<Save["council"]>) =>
     pay(0, (s) => ({ council: { ...s.council, ...change } }));
   const setTax = (tax: number) => {
@@ -263,6 +279,9 @@ export function useGame(data: CityData) {
     letShopOut,
     buyBus,
     buyTrain,
+    buyRank,
+    buyCab,
+    setDrivers,
     news: save.news,
     council,
     setTax,

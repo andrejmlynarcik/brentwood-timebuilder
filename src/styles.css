@@ -241,6 +241,22 @@
   box-shadow: none;
 }
 
+/* The sign over the taxi rank, which opens its screen. */
+.taxi-pin {
+  display: block;
+  padding: 0.3rem 0.55rem;
+  border-radius: 0.4rem;
+  border: 2px solid var(--foreground);
+  background: #ffb52e;
+  color: #16181a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 0 var(--foreground);
+}
+
 /* Sunrise and sunset: a warm wash over the map, faded in and out by the game clock. */
 .sky-glow {
   background: linear-gradient(to bottom, #ff7f50, #ffb35c 55%, #ffd89a);
