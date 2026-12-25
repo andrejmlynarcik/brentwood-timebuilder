@@ -3355,6 +3355,570 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.245985, 51.705222],
     rotation: 0,
   },
+  // Ingrave House, Ingrave Road
+  "#281": {
+    url: "/models/bc_281.glb",
+    at: [0.305743, 51.620485],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=492907558807976">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Culvers Yard flats, William Hunter Way
+  "#630": {
+    url: "/models/bc_630.glb",
+    at: [0.303884, 51.621256],
+    rotation: 0,
+  },
+  // Flat-roofed shops, Ingrave Road
+  "#642": {
+    url: "/models/bc_642.glb",
+    at: [0.305771, 51.620818],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=476214526921879">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Corner flats with The Nails Story, William Hunter Way
+  "#1746": {
+    url: "/models/bc_1746.glb",
+    at: [0.304131, 51.621364],
+    rotation: 0,
+  },
+  // North Ashton house, Alfred Road
+  "#1683": {
+    url: "/models/bc_1683.glb",
+    at: [0.303672, 51.61968],
+    rotation: 0,
+  },
+  // White and grey pair, Alfred Road
+  "#284": {
+    url: "/models/bc_284.glb",
+    at: [0.303708, 51.619633],
+    rotation: 0,
+  },
+  // Brentwood Cathedral Hall, Ingrave Road
+  "#211": {
+    url: "/models/bc_211.glb",
+    at: [0.306133, 51.619946],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Brentwood_Cathedral_Hall_-_geograph.org.uk_-_7827013.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=958443694907223">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Clergy House, Ingrave Road
+  "#213": {
+    url: "/models/bc_213.glb",
+    at: [0.30603, 51.61972],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Brentwood_Cathedral_Hall_-_geograph.org.uk_-_7827013.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // West terrace, Alfred Road
+  "#198": {
+    url: "/models/bc_198.glb",
+    at: [0.303518, 51.619355],
+    rotation: 0,
+  },
+  // East terrace, Alfred Road
+  "#208": {
+    url: "/models/bc_208.glb",
+    at: [0.304029, 51.619164],
+    rotation: 0,
+  },
+  // Cathedral House, Ingrave Road
+  "#210": {
+    url: "/models/bc_210.glb",
+    at: [0.30614, 51.619411],
+    rotation: 0,
+  },
+  // 4-6 Alfred Road, Alfred Road
+  "#206": {
+    url: "/models/bc_206.glb",
+    at: [0.303833, 51.61904],
+    rotation: 0,
+  },
+  // Brentwood School chapel, Ingrave Road
+  "#245": {
+    url: "/models/bc_245.glb",
+    at: [0.306865, 51.620177],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1900522843429216">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // 100 William Hunter Way, William Hunter Way
+  "#389": {
+    url: "/models/bc_389.glb",
+    at: [0.302075, 51.620768],
+    rotation: 0,
+  },
+  // Academy House, Ongar Road
+  "#583": {
+    url: "/models/bc_583.glb",
+    at: [0.305475, 51.621918],
+    rotation: 0,
+  },
+  // Roden House, Shenfield Road
+  "#241": {
+    url: "/models/bc_241.glb",
+    at: [0.306647, 51.621381],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingrave_Road,_Brentwood_-_geograph.org.uk_-_7827026.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2455470658168162">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // H2O Aquatics, Ongar Road
+  "#847": {
+    url: "/models/bc_847.glb",
+    at: [0.305357, 51.622028],
+    rotation: 0,
+  },
+  // Corner shop, the pink parachute, Ongar Road
+  "#849": {
+    url: "/models/bc_849.glb",
+    at: [0.304631, 51.622129],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ongar_Road_at_the_junction_of_William_Hunter_Way_-_geograph.org.uk_-_6162849.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1282456590223941">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // 98 Queen's Road, Queen's Road
+  "#1027": {
+    url: "/models/bc_1027.glb",
+    at: [0.305862, 51.619079],
+    rotation: 0,
+  },
+  // Ongar Road Dental Surgery, Ongar Road
+  "#848": {
+    url: "/models/bc_848.glb",
+    at: [0.304562, 51.622185],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3931197190466546">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Ashton, Brentwood School
+  "#243": {
+    url: "/models/bc_243.glb",
+    at: [0.307198, 51.620277],
+    rotation: 0,
+  },
+  // Old outbuilding, off Alfred Road
+  "#207": {
+    url: "/models/bc_207.glb",
+    at: [0.303747, 51.618833],
+    rotation: 0,
+  },
+  // Old school building, Queen's Road
+  "#214": {
+    url: "/models/bc_214.glb",
+    at: [0.306327, 51.619137],
+    rotation: 0,
+  },
+  // Terraced house 15 of 15, North Road Avenue
+  "#1117": {
+    url: "/models/bc_1117.glb",
+    at: [0.301908, 51.621293],
+    rotation: 0,
+  },
+  // Mitre House, Shenfield Road
+  "#240": {
+    url: "/models/bc_240.glb",
+    at: [0.307057, 51.621378],
+    rotation: 0,
+  },
+  // The Spread Eagle, Queen Street
+  "#617": {
+    url: "/models/bc_617.glb",
+    at: [0.304602, 51.61868],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Spread_Eagle,_Queen_St,_Brentwood_-_geograph.org.uk_-_5534553.jpg">Photo</a> by Robert Eva, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Wall_art_and_flowers_at_the_Spread_Eagle,_Brentwood_-_geograph.org.uk_-_5534549.jpg">Photo</a> by Robert Eva, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Old shops, 7 Coptfold Road, Coptfold Road
+  "#204": {
+    url: "/models/bc_204.glb",
+    at: [0.303964, 51.618705],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Old_Shops,_Coptfold_Road_-_geograph.org.uk_-_7826962.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Terraced house 14 of 15, North Road Avenue
+  "#1116": {
+    url: "/models/bc_1116.glb",
+    at: [0.301898, 51.621328],
+    rotation: 0,
+  },
+  // Terraced house 13 of 15, North Road Avenue
+  "#1115": {
+    url: "/models/bc_1115.glb",
+    at: [0.301886, 51.621364],
+    rotation: 0,
+  },
+  // Sixth-form block, Brentwood School
+  "#249": {
+    url: "/models/bc_249.glb",
+    at: [0.30735, 51.621075],
+    rotation: 0,
+  },
+  // Terraced house 12 of 15, North Road Avenue
+  "#1114": {
+    url: "/models/bc_1114.glb",
+    at: [0.301876, 51.621399],
+    rotation: 0,
+  },
+  // Terraced house 11 of 15, North Road Avenue
+  "#1113": {
+    url: "/models/bc_1113.glb",
+    at: [0.301866, 51.621434],
+    rotation: 0,
+  },
+  // Terraced house 10 of 15, North Road Avenue
+  "#1112": {
+    url: "/models/bc_1112.glb",
+    at: [0.301854, 51.62147],
+    rotation: 0,
+  },
+  // Memorial Hall, Brentwood School
+  "#785": {
+    url: "/models/bc_785.glb",
+    at: [0.307502, 51.619997],
+    rotation: 0,
+  },
+  // Terraced house 9 of 15, North Road Avenue
+  "#1111": {
+    url: "/models/bc_1111.glb",
+    at: [0.301844, 51.621505],
+    rotation: 0,
+  },
+  // Terraced house 8 of 15, North Road Avenue
+  "#1110": {
+    url: "/models/bc_1110.glb",
+    at: [0.301833, 51.621541],
+    rotation: 0,
+  },
+  // Courage building, Brentwood School
+  "#577": {
+    url: "/models/bc_577.glb",
+    at: [0.307648, 51.620344],
+    rotation: 0,
+  },
+  // Terraced house 7 of 15, North Road Avenue
+  "#1109": {
+    url: "/models/bc_1109.glb",
+    at: [0.301822, 51.621576],
+    rotation: 0,
+  },
+  // Becket House, New Road
+  "#200": {
+    url: "/models/bc_200.glb",
+    at: [0.302363, 51.618993],
+    rotation: 0,
+  },
+  // Terraced house 1 of 10, Coptfold Road
+  "#1119": {
+    url: "/models/bc_1119.glb",
+    at: [0.303936, 51.618525],
+    rotation: 0,
+  },
+  // Terraced house 6 of 15, North Road Avenue
+  "#1108": {
+    url: "/models/bc_1108.glb",
+    at: [0.301812, 51.621612],
+    rotation: 0,
+  },
+  // Terraced house 2 of 10, Coptfold Road
+  "#1120": {
+    url: "/models/bc_1120.glb",
+    at: [0.303878, 51.618508],
+    rotation: 0,
+  },
+  // Terraced house 5 of 15, North Road Avenue
+  "#1107": {
+    url: "/models/bc_1107.glb",
+    at: [0.301801, 51.621647],
+    rotation: 0,
+  },
+  // Coptfold House, Coptfold Road
+  "#1766": {
+    url: "/models/bc_1766.glb",
+    at: [0.303215, 51.618631],
+    rotation: 0,
+  },
+  // Terraced house 3 of 10, Coptfold Road
+  "#1121": {
+    url: "/models/bc_1121.glb",
+    at: [0.303821, 51.618491],
+    rotation: 0,
+  },
+  // Terraced house 4 of 15, North Road Avenue
+  "#1106": {
+    url: "/models/bc_1106.glb",
+    at: [0.301791, 51.621682],
+    rotation: 0,
+  },
+  // Terraced house 4 of 10, Coptfold Road
+  "#1122": {
+    url: "/models/bc_1122.glb",
+    at: [0.303764, 51.618473],
+    rotation: 0,
+  },
+  // Telephone Exchange, Shenfield Road
+  "#272": {
+    url: "/models/bc_272.glb",
+    at: [0.306115, 51.622324],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Group_of_public_buildings_on_Shenfield_Road_-_geograph.org.uk_-_8109616.jpg">Photo</a> by Roger Cornfoot, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Terraced house 3 of 15, North Road Avenue
+  "#1105": {
+    url: "/models/bc_1105.glb",
+    at: [0.301779, 51.621718],
+    rotation: 0,
+  },
+  // Orange-brick teaching block, Brentwood School
+  "#248": {
+    url: "/models/bc_248.glb",
+    at: [0.307826, 51.620783],
+    rotation: 0,
+  },
+  // Terraced house 5 of 10, Coptfold Road
+  "#1123": {
+    url: "/models/bc_1123.glb",
+    at: [0.303707, 51.618456],
+    rotation: 0,
+  },
+  // Terraced house 2 of 15, North Road Avenue
+  "#1104": {
+    url: "/models/bc_1104.glb",
+    at: [0.301769, 51.621753],
+    rotation: 0,
+  },
+  // Terraced house 6 of 10, Coptfold Road
+  "#1124": {
+    url: "/models/bc_1124.glb",
+    at: [0.30365, 51.618439],
+    rotation: 0,
+  },
+  // The Court House, New Road
+  "#209": {
+    url: "/models/bc_209.glb",
+    at: [0.302593, 51.618727],
+    rotation: 0,
+  },
+  // The New Surgery, Shenfield Road
+  "#279": {
+    url: "/models/bc_279.glb",
+    at: [0.30726, 51.621767],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=741780622008070">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1102757771950295">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Yellow-brick pair, Queen's Road
+  "#1118": {
+    url: "/models/bc_1118.glb",
+    at: [0.304022, 51.618383],
+    rotation: 0,
+  },
+  // Terraced house 1 of 15, North Road Avenue
+  "#1103": {
+    url: "/models/bc_1103.glb",
+    at: [0.301757, 51.621789],
+    rotation: 0,
+  },
+  // Pair of houses behind a hedge, Queen's Road
+  "#1026": {
+    url: "/models/bc_1026.glb",
+    at: [0.30605, 51.618572],
+    rotation: 0,
+  },
+  // Terraced house 7 of 10, Coptfold Road
+  "#1125": {
+    url: "/models/bc_1125.glb",
+    at: [0.303592, 51.618421],
+    rotation: 0,
+  },
+  // Brick and grey pair, Queen's Road
+  "#407": {
+    url: "/models/bc_407.glb",
+    at: [0.303902, 51.618349],
+    rotation: 0,
+  },
+  // Terraced house 8 of 10, Coptfold Road
+  "#1126": {
+    url: "/models/bc_1126.glb",
+    at: [0.303535, 51.618404],
+    rotation: 0,
+  },
+  // Victoria Arms, Ongar Road
+  "#613": {
+    url: "/models/bc_613.glb",
+    at: [0.303897, 51.622654],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=524923490678815">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Main school building, Ingrave Road
+  "#251": {
+    url: "/models/bc_251.glb",
+    at: [0.307793, 51.619712],
+    rotation: 0,
+  },
+  // Cunliffe, Brentwood School
+  "#244": {
+    url: "/models/bc_244.glb",
+    at: [0.308023, 51.620374],
+    rotation: 0,
+  },
+  // Terraced house 9 of 10, Coptfold Road
+  "#1127": {
+    url: "/models/bc_1127.glb",
+    at: [0.303477, 51.618386],
+    rotation: 0,
+  },
+  // Terraced house 10 of 10, Coptfold Road
+  "#1128": {
+    url: "/models/bc_1128.glb",
+    at: [0.303415, 51.618367],
+    rotation: 0,
+  },
+  // Timbered-gable house, Shenfield Road
+  "#278": {
+    url: "/models/bc_278.glb",
+    at: [0.307419, 51.62183],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=777159668206700">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1734520810503368">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Brick and weatherboarded pair, Queen's Road
+  "#218": {
+    url: "/models/bc_218.glb",
+    at: [0.303778, 51.618277],
+    rotation: 0,
+  },
+  // Sports hall, Brentwood School
+  "#247": {
+    url: "/models/bc_247.glb",
+    at: [0.307735, 51.621537],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=735160495823586">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // East terrace, South Street
+  "#195": {
+    url: "/models/bc_195.glb",
+    at: [0.30143, 51.619263],
+    rotation: 0,
+  },
+  // Otway House, Ingrave Road
+  "#252": {
+    url: "/models/bc_252.glb",
+    at: [0.307853, 51.619508],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:New_development_opposite_Brentwood_cathedral_-_geograph.org.uk_-_5534584.jpg">Photo</a> by Robert Eva, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Majenta House, Library Hill
+  "#201": {
+    url: "/models/bc_201.glb",
+    at: [0.302748, 51.618415],
+    rotation: 0,
+  },
+  // White weatherboarded house, Shenfield Road
+  "#277": {
+    url: "/models/bc_277.glb",
+    at: [0.307537, 51.621891],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1734520810503368">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1701131567222420">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // 52-54 Queen's Road, Queen's Road
+  "#220": {
+    url: "/models/bc_220.glb",
+    at: [0.30359, 51.618201],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Queens_Road_terrace,_Brentwood_-_geograph.org.uk_-_5534545.jpg">Photo</a> by Robert Eva, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // 26 Coptfold Road and 48 Queen's Road, Coptfold Road
+  "#219": {
+    url: "/models/bc_219.glb",
+    at: [0.303283, 51.618204],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Queens_Road_terrace,_Brentwood_-_geograph.org.uk_-_5534545.jpg">Photo</a> by Robert Eva, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // The Kitchen Express and Serenity Spa, Ongar Road
+  "#1723": {
+    url: "/models/bc_1723.glb",
+    at: [0.304091, 51.622909],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1159017636281354">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // West terrace, South Street
+  "#196": {
+    url: "/models/bc_196.glb",
+    at: [0.301342, 51.61903],
+    rotation: 0,
+  },
+  // Three-storey block, Eastfield Road
+  "#236": {
+    url: "/models/bc_236.glb",
+    at: [0.305171, 51.618036],
+    rotation: 0,
+  },
+  // Queen's building, Brentwood School
+  "#250": {
+    url: "/models/bc_250.glb",
+    at: [0.308349, 51.619845],
+    rotation: 0,
+  },
+  // Yellow-brick pair, Shenfield Road
+  "#274": {
+    url: "/models/bc_274.glb",
+    at: [0.30772, 51.621996],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=778069361572291">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Salon Box and Peter Alexander Carpets, Ongar Road
+  "#846": {
+    url: "/models/bc_846.glb",
+    at: [0.303965, 51.623023],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=733037146375510">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Yellow-brick pair, Shenfield Road
+  "#276": {
+    url: "/models/bc_276.glb",
+    at: [0.307895, 51.622056],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=778069361572291">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Brentwood Ursuline school, Queen's Road and Eastfield Road
+  "#408": {
+    url: "/models/bc_408.glb",
+    at: [0.304554, 51.617869],
+    rotation: 0,
+  },
+  // Convenience store and estate agent, Ongar Road
+  "#845": {
+    url: "/models/bc_845.glb",
+    at: [0.303841, 51.623107],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1159017636281354">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // 42 Coptfold Road pair, Coptfold Road
+  "#223": {
+    url: "/models/bc_223.glb",
+    at: [0.302512, 51.618153],
+    rotation: 0,
+  },
+  // Homehurst House, Shenfield Road
+  "#283": {
+    url: "/models/bc_283.glb",
+    at: [0.306546, 51.622834],
+    rotation: 0,
+  },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
   // Regent Way and Ongar Road, second pass (81 plots, files rw2_<plot id>). Plot outlines;
   // houses, shops, the Hawthorn nursing home, the surgeries and St George's follow essexboy's
@@ -3769,6 +4333,10 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   // House, High Street (set back)
   "#49253": { url: "/models/bhs_49253.glb", at: [0.419829, 51.627653], rotation: 0 },
 };
+
+/** Heights of the central Brentwood models (bc_*) were measured from Environment Agency LIDAR. */
+export const EA_LIDAR_CREDIT =
+  'Building heights: contains Environment Agency information &copy; Environment Agency and database right, <a target="_blank" rel="noreferrer" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>';
 
 /** The last plot id in brentwood.json. The models are of buildings in that file. */
 export const LAST_TOWN_ID = 1772;
