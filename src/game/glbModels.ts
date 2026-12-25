@@ -181,84 +181,70 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'URC model based on <a href="https://commons.wikimedia.org/wiki/File:Brentwood_United_Reformed_Church_-_geograph.org.uk_-_7381477.jpg" target="_blank" rel="noreferrer">a photo by Stephen McKay</a>, CC BY-SA 2.0',
   },
-  // Royal Mail Brentwood Delivery Office (sorting office), High Street / Saint Thomas
-  // Road corner. OSM plot outline; the red-brick main block with stone cornice, tall
-  // windows and chimney, red sign (checked unchanged in current Street View imagery),
-  // mono-pitch wing with roller shutters, and fenced yard with red signs and gate
-  // follow John Winfield's 2005 Geograph photo (see tools/blender/).
+  // Royal Mail, High Street / St Thomas Road. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "Royal Mail Brentwood HQ": {
-    url: "/models/royalmail.glb",
+    url: "/models/hs2_633.glb",
     at: [0.303583, 51.6204],
     rotation: 0,
-    credit:
-      'Royal Mail sorting office model based on <a href="https://www.geograph.org.uk/photo/50647" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
   },
-  // Marks & Spencer, 43-45 High Street. OSM way 1144034766 outline; no freely licensed
-  // photo of the store was found, so the brick department store, glazed frontage,
-  // green "MARKS & SPENCER" fascia, entrance canopy and slate roof are estimated
-  // (see tools/blender/).
+  // Marks & Spencer. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "Marks & Spencer": {
-    url: "/models/marksandspencer.glb",
+    url: "/models/hs2_624.glb",
     at: [0.30336, 51.620972],
     rotation: 0,
   },
-  // Boots, 51 High Street. OSM way 1144035494 outline; no freely licensed photo of
-  // the store was found, so the brick unit, flat roof, glazed shopfront and blue
-  // "Boots" fascia are estimated (see tools/blender/).
+  // Boots. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   Boots: {
-    url: "/models/boots.glb",
+    url: "/models/hs2_625.glb",
     at: [0.302581, 51.620713],
     rotation: 0,
   },
-  // Superdrug, 49 High Street. OSM way 1144035960 outline; no freely licensed photo
-  // of the store was found, so the brick unit, flat roof, glazed shopfront and pink
-  // "Superdrug" fascia are estimated (see tools/blender/).
+  // Superdrug. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   Superdrug: {
-    url: "/models/superdrug.glb",
+    url: "/models/hs2_626.glb",
     at: [0.302799, 51.620773],
     rotation: 0,
   },
-  // Lloyds Bank, High Street (Wilsons Corner). OSM plot outline; the red-brick bank
-  // with stone quoins, dentil cornice, mullioned windows, projecting white canopy
-  // fascia and clock turret follows John Winfield's 2005 Geograph photo (see tools/blender/).
+  // Lloyds Bank. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "Lloyds Bank": {
-    url: "/models/lloyds.glb",
+    url: "/models/hs2_627.glb",
     at: [0.303121, 51.620839],
     rotation: 0,
-    credit:
-      'Lloyds Bank model based on <a href="https://www.geograph.org.uk/photo/50657" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
   },
-  // Waterstones, High Street. OSM plot outline; no freely licensed photo of the
-  // store was found, so the brick unit, flat roof, glazed shopfront and dark green
-  // "Waterstones" fascia are estimated (see tools/blender/).
-  Waterstones: {
-    url: "/models/waterstones.glb",
+  // Schmidt and GAIL's (listed as Waterstones). Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
+  "GAIL's Bakery": {
+    url: "/models/hs2_1006.glb",
     at: [0.301733, 51.620381],
     rotation: 0,
   },
-  // Tesco Express, High Street. OSM plot outline; no freely licensed photo of the
-  // store was found, so the brick unit, flat roof, glazed shopfront and blue
-  // "TESCO express" fascia are estimated (see tools/blender/).
+  // Tesco Express. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "Tesco Express": {
-    url: "/models/tesco.glb",
+    url: "/models/hs2_1005.glb",
     at: [0.30197, 51.620448],
     rotation: 0,
   },
-  // PureGym, High Street. OSM plot outline; no freely licensed photo of the gym was
-  // found, so the brick unit, flat roof, glazed shopfront and purple "PureGym"
-  // fascia are estimated (see tools/blender/).
+  // PureGym. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   PureGym: {
-    url: "/models/puregym.glb",
+    url: "/models/hs2_854.glb",
     at: [0.300921, 51.620158],
     rotation: 0,
   },
-  // Iceland, High Street. OSM plot outline; no freely licensed photo of the store
-  // was found, so the brick unit, flat roof, glazed shopfront and blue "ICELAND"
-  // fascia are estimated (see tools/blender/).
+  // Iceland. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   Iceland: {
-    url: "/models/iceland.glb",
+    url: "/models/hs2_629.glb",
     at: [0.303323, 51.620255],
     rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.geograph.org.uk/photo/5527863">High Street, Brentwood</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
   },
   // The Gardeners Arms, 27 Hart Street. OSM way 1059887754 outline; the red-brick
   // corner pub with white ground-floor bay, black fascia lettering, dentil cornice
@@ -269,24 +255,17 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.299203, 51.61917],
     rotation: 0,
   },
-  // The Merchant, 125-127 High Street. OSM way 1059891477 outline; the stone-clad
-  // three-storey block with large windows, red panels and timber shopfront follows
-  // Martin Addison's Geograph photo of the High Street (the same photograph used
-  // for The Swan, showing this building at its left edge — see tools/blender/).
+  // The Merchant. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "The Merchant": {
-    url: "/models/merchant.glb",
+    url: "/models/hs2_615.glb",
     at: [0.298599, 51.619644],
     rotation: 0,
-    credit:
-      'The Merchant model based on <a href="https://commons.wikimedia.org/wiki/File:High_Street,_Brentwood_-_geograph.org.uk_-_957099.jpg" target="_blank" rel="noreferrer">a photo by Martin Addison</a>, CC BY-SA 2.0',
   },
-  // The Beeches (Signature at The Beeches extra-care home), off Middleton Road.
-  // OSM way 871678062 outline; the red-brick garden range with cross-gabled bays,
-  // cream wing with tall arched windows, and stock-brick entrance pavilion with
-  // glazed arch and loggia follow the developer's project photographs used as
-  // reference (not redistributed; no photo credit is registered — see tools/blender/).
+  // The Beeches care home (Signature at The Beeches), London Road. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "The Beeches": {
-    url: "/models/beeches.glb",
+    url: "/models/hs2_546.glb",
     at: [0.292767, 51.61755],
     rotation: 0,
   },
@@ -555,21 +534,17 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.299381, 51.619568],
     rotation: 0,
   },
-  // The Co-operative Funeralcare, High Street. OSM plot outline; the narrow
-  // shop unit with black fascia and glazed frontage in a white-painted building
-  // follows current Google Street View imagery used as reference (not
-  // redistributed; no photo credit is registered — see tools/blender/).
+  // Co-op Funeralcare. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "The Co-operative Funeralcare": {
-    url: "/models/coopfuneralcare.glb",
+    url: "/models/hs2_766.glb",
     at: [0.299251, 51.619548],
     rotation: 0,
   },
-  // YAYA, High Street. OSM plot outline; the shop unit with coloured fascia and
-  // glazed frontage in a red-brick building follows current Google Street View
-  // imagery used as reference (not redistributed; no photo credit is registered
-  // — see tools/blender/).
+  // YAYA. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   YAYA: {
-    url: "/models/yaya.glb",
+    url: "/models/hs2_764.glb",
     at: [0.299514, 51.619602],
     rotation: 0,
   },
@@ -582,12 +557,10 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.299666, 51.619891],
     rotation: 0,
   },
-  // Nando's, High Street. OSM plot outline; the restaurant with black shopfront,
-  // striped awning and colourful patterned gable cladding follows current Google
-  // Street View imagery used as reference (not redistributed; no photo credit is
-  // registered — see tools/blender/).
+  // Nando's. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "Nando's": {
-    url: "/models/nandos.glb",
+    url: "/models/hs2_850.glb",
     at: [0.299883, 51.619971],
     rotation: 0,
   },
@@ -609,12 +582,10 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.300073, 51.619404],
     rotation: 0,
   },
-  // Robert Dyas, High Street. OSM plot outline; the shop unit with yellow
-  // fascia and glazed frontage in a brick building follows current Google
-  // Street View imagery used as reference (not redistributed; no photo credit
-  // is registered — see tools/blender/).
+  // Robert Dyas. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "Robert Dyas": {
-    url: "/models/robertdyas.glb",
+    url: "/models/hs2_767.glb",
     at: [0.300158, 51.619958],
     rotation: 0,
   },
@@ -654,30 +625,24 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.300479, 51.619462],
     rotation: 0,
   },
-  // HSBC UK, High Street. OSM plot outline; the bank with stone portico
-  // frontage and red sign panel in a brick block follows current Google Street
-  // View imagery used as reference (not redistributed; no photo credit is
-  // registered — see tools/blender/).
+  // HSBC. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "HSBC UK": {
-    url: "/models/hsbcuk.glb",
+    url: "/models/hs2_855.glb",
     at: [0.300577, 51.62015],
     rotation: 0,
   },
-  // Santander, High Street. OSM plot outline; the bank with white fascia,
-  // glazed frontage and red ATMs in a brick block with oriel bays follows
-  // current Google Street View imagery used as reference (not redistributed;
-  // no photo credit is registered — see tools/blender/).
+  // Santander and neighbour. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   Santander: {
-    url: "/models/santander.glb",
+    url: "/models/hs2_844.glb",
     at: [0.300592, 51.619758],
     rotation: 0,
   },
-  // EightTea9, High Street. OSM plot outline; the small bubble-tea unit with
-  // pale fascia and glazed frontage in a brick building follows current Google
-  // Street View imagery used as reference (not redistributed; no photo credit is
-  // registered — see tools/blender/).
+  // EightTea9. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   EightTea9: {
-    url: "/models/eighttea9.glb",
+    url: "/models/hs2_856.glb",
     at: [0.300698, 51.620104],
     rotation: 0,
   },
@@ -690,12 +655,10 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.300722, 51.619535],
     rotation: 0,
   },
-  // Zizzi, High Street. OSM plot outline; the restaurant with dark-green
-  // fascia, awning and glazed corner shopfront in a rendered block follows
-  // current Google Street View imagery used as reference (not redistributed;
-  // no photo credit is registered — see tools/blender/).
+  // Zizzi. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   Zizzi: {
-    url: "/models/zizzi.glb",
+    url: "/models/hs2_864.glb",
     at: [0.300766, 51.619749],
     rotation: 0,
   },
@@ -708,39 +671,31 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.300784, 51.620124],
     rotation: 0,
   },
-  // Greggs, High Street. OSM plot outline; the bakery with yellow fascia and
-  // glazed frontage in a brick building follows current Google Street View
-  // imagery used as reference (not redistributed; no photo credit is registered
-  // — see tools/blender/).
+  // Greggs, west branch. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   Greggs: {
-    url: "/models/greggs.glb",
+    url: "/models/hs2_852.glb",
     at: [0.300844, 51.619814],
     rotation: 0,
   },
-  // Beresfords Letting Agents, High Street. OSM plot outline; the estate
-  // agency with green fascia and glazed frontage in a tall brick building
-  // follows current Google Street View imagery used as reference (not
-  // redistributed; no photo credit is registered — see tools/blender/).
+  // Beresfords. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "Beresfords Letting Agents": {
-    url: "/models/beresfords.glb",
+    url: "/models/hs2_853.glb",
     at: [0.301097, 51.620212],
     rotation: 0,
   },
-  // Sue Ryder, High Street. OSM plot outline; the charity shop with blue and
-  // white fascia, glazed frontage and roller-shutter door in a brick building
-  // follows current Google Street View imagery used as reference (not
-  // redistributed; no photo credit is registered — see tools/blender/).
+  // Sue Ryder. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "Sue Ryder": {
-    url: "/models/sueryder.glb",
+    url: "/models/hs2_758.glb",
     at: [0.301433, 51.619869],
     rotation: 0,
   },
-  // Stellisons Euronics, High Street. OSM plot outline; the electronics shop
-  // with blue fascia and roller-shutter frontage in a brick building follows
-  // current Google Street View imagery used as reference (not redistributed;
-  // no photo credit is registered — see tools/blender/).
+  // Stellisons. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "Stellisons Euronics": {
-    url: "/models/stellisons.glb",
+    url: "/models/hs2_759.glb",
     at: [0.301561, 51.619897],
     rotation: 0,
   },
@@ -753,12 +708,10 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.301673, 51.620726],
     rotation: 0,
   },
-  // NatWest, High Street. OSM plot outline; the bank with purple fascia, stone
-  // surround and glazed frontage in a brick building is estimated from current
-  // Google Street View imagery used as reference (not redistributed; no photo
-  // credit is registered — see tools/blender/).
+  // NatWest. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   NatWest: {
-    url: "/models/natwest.glb",
+    url: "/models/hs2_1028.glb",
     at: [0.301797, 51.620066],
     rotation: 0,
   },
@@ -771,59 +724,47 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.303, 51.620795],
     rotation: 0,
   },
-  // Percy Ingle, High Street. OSM plot outline; the bakery with pink fascia and
-  // glazed frontage in a brick building follows current Google Street View
-  // imagery used as reference (not redistributed; no photo credit is registered
-  // — see tools/blender/).
+  // Two shops, formerly Percy Ingle and British Heart Foundation. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "Percy Ingle": {
-    url: "/models/percyingle.glb",
+    url: "/models/hs2_867.glb",
     at: [0.303101, 51.620329],
     rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.geograph.org.uk/photo/5527863">High Street, Brentwood</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
   },
-  // Specsavers, High Street. OSM plot outline; the optician with green fascia
-  // and glazed corner shopfront in a brick building follows current Google
-  // Street View imagery used as reference (not redistributed; no photo credit is
-  // registered — see tools/blender/).
+  // Specsavers. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   Specsavers: {
-    url: "/models/specsavers.glb",
+    url: "/models/hs2_1031.glb",
     at: [0.304235, 51.620671],
     rotation: 0,
   },
-  // Vodafone, High Street. OSM plot outline; the phone shop with red fascia in a
-  // two-storey red-brick block with tall white sash upper windows follows current
-  // Google Street View imagery used as reference (not redistributed; no photo
-  // credit is registered — see tools/blender/).
+  // Vodafone. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   Vodafone: {
-    url: "/models/vodafone.glb",
+    url: "/models/hs2_1030.glb",
     at: [0.304309, 51.62069],
     rotation: 0,
   },
-  // Halifax, High Street. OSM plot outline; the bank with blue fascia and glazed
-  // frontage in a three-storey red-brick block with tall white sash upper windows
-  // follows current Google Street View imagery used as reference (not
-  // redistributed; no photo credit is registered — see tools/blender/).
+  // Halifax. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   Halifax: {
-    url: "/models/halifax.glb",
+    url: "/models/hs2_631.glb",
     at: [0.30479, 51.620791],
     rotation: 0,
   },
-  // KFC, High Street. OSM plot outline; the restaurant with red fascia, glazed
-  // frontage and projecting entrance bay in a three-storey red-brick block with
-  // tall white sash upper windows follows current Google Street View imagery used
-  // as reference (not redistributed; no photo credit is registered — see
-  // tools/blender/).
+  // KFC. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   KFC: {
-    url: "/models/kfc.glb",
+    url: "/models/hs2_632.glb",
     at: [0.305013, 51.620854],
     rotation: 0,
   },
-  // Caffè Nero, High Street. OSM plot outline; the corner cafe with a white
-  // painted ground floor, navy fascia and dark-framed glazing wrapping the street
-  // corner, under two red-brick storeys of white sash windows, follows current
-  // Google Street View imagery used as reference (not redistributed; no photo
-  // credit is registered — see tools/blender/).
+  // Caffe Nero. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
   "Caffè Nero": {
-    url: "/models/caffenro.glb",
+    url: "/models/hs2_1029.glb",
     at: [0.303891, 51.620578],
     rotation: 0,
   },
@@ -1026,6 +967,13 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   // Regent Way, Brentwood: 1-11 (the old hospital block) and the bungalows 12-14, a plot added
   // by hand in tools/osm/extra_plots.json. Street View was the reference; nothing to credit.
   "#29142": { url: "/models/rw_29142.glb", at: [0.2952165, 51.627264], rotation: 0 },
+  // Greggs, east branch. Redrawn Dec 2026 from current Street View (reference only, not
+  // redistributed); see tools/blender/highstreet2/.
+  "#760": {
+    url: "/models/hs2_760.glb",
+    at: [0.304882, 51.621267],
+    rotation: 0,
+  },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
   // Regent Way and Ongar Road, second pass (81 plots, files rw2_<plot id>). Plot outlines;
   // houses, shops, the Hawthorn nursing home, the surgeries and St George's follow essexboy's
