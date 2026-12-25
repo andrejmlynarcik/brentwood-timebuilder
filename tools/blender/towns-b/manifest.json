@@ -1,0 +1,6690 @@
+[
+ {
+  "plot": 34020,
+  "name": "Garages behind Clune Court, Shorter Avenue, Shenfield",
+  "file": "tb_34020.glb",
+  "at": [
+   0.324692,
+   51.630045
+  ],
+  "outline": [
+   [
+    0.324606,
+    51.630111
+   ],
+   [
+    0.32469,
+    51.629961
+   ],
+   [
+    0.324778,
+    51.629979
+   ],
+   [
+    0.324695,
+    51.63013
+   ],
+   [
+    0.324606,
+    51.630111
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 318,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34007,
+  "name": "Garages behind Clune Court, Shorter Avenue, Shenfield",
+  "file": "tb_34007.glb",
+  "at": [
+   0.324458,
+   51.629989
+  ],
+  "outline": [
+   [
+    0.32455,
+    51.62992
+   ],
+   [
+    0.324458,
+    51.630079
+   ],
+   [
+    0.324366,
+    51.630058
+   ],
+   [
+    0.324458,
+    51.629899
+   ],
+   [
+    0.32455,
+    51.62992
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 318,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34023,
+  "name": "Clune Court, 126 Hutton Road, Hutton Road, Shenfield",
+  "file": "tb_34023.glb",
+  "at": [
+   0.324824,
+   51.629796
+  ],
+  "outline": [
+   [
+    0.324692,
+    51.629827
+   ],
+   [
+    0.324553,
+    51.629794
+   ],
+   [
+    0.32463,
+    51.62967
+   ],
+   [
+    0.324667,
+    51.629679
+   ],
+   [
+    0.324692,
+    51.629638
+   ],
+   [
+    0.324831,
+    51.629671
+   ],
+   [
+    0.324821,
+    51.629686
+   ],
+   [
+    0.324989,
+    51.629726
+   ],
+   [
+    0.324972,
+    51.629753
+   ],
+   [
+    0.325113,
+    51.629786
+   ],
+   [
+    0.32504,
+    51.629903
+   ],
+   [
+    0.324984,
+    51.62989
+   ],
+   [
+    0.324957,
+    51.629934
+   ],
+   [
+    0.324832,
+    51.629904
+   ],
+   [
+    0.324815,
+    51.629933
+   ],
+   [
+    0.324651,
+    51.629894
+   ],
+   [
+    0.324692,
+    51.629827
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 836,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34011,
+  "name": "Bungalow, Shorter Avenue, Shenfield",
+  "file": "tb_34011.glb",
+  "at": [
+   0.324519,
+   51.630156
+  ],
+  "outline": [
+   [
+    0.324666,
+    51.630144
+   ],
+   [
+    0.324615,
+    51.630226
+   ],
+   [
+    0.324373,
+    51.630169
+   ],
+   [
+    0.324425,
+    51.630086
+   ],
+   [
+    0.324666,
+    51.630144
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 306,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34035,
+  "name": "House, Hutton Road, Shenfield",
+  "file": "tb_34035.glb",
+  "at": [
+   0.325178,
+   51.629887
+  ],
+  "outline": [
+   [
+    0.325115,
+    51.629857
+   ],
+   [
+    0.325134,
+    51.629825
+   ],
+   [
+    0.325322,
+    51.629869
+   ],
+   [
+    0.32528,
+    51.629938
+   ],
+   [
+    0.325145,
+    51.629906
+   ],
+   [
+    0.325121,
+    51.629946
+   ],
+   [
+    0.32504,
+    51.629927
+   ],
+   [
+    0.325085,
+    51.629851
+   ],
+   [
+    0.325115,
+    51.629857
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1006,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34006,
+  "name": "House, Shorter Avenue, Shenfield",
+  "file": "tb_34006.glb",
+  "at": [
+   0.324455,
+   51.63026
+  ],
+  "outline": [
+   [
+    0.324587,
+    51.630282
+   ],
+   [
+    0.32456,
+    51.630327
+   ],
+   [
+    0.324297,
+    51.630267
+   ],
+   [
+    0.324323,
+    51.630223
+   ],
+   [
+    0.324379,
+    51.630235
+   ],
+   [
+    0.324402,
+    51.630196
+   ],
+   [
+    0.324574,
+    51.630235
+   ],
+   [
+    0.324552,
+    51.630274
+   ],
+   [
+    0.324587,
+    51.630282
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 464,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 33999,
+  "name": "Mistleigh Court, Shorter Avenue, Shenfield",
+  "file": "tb_33999.glb",
+  "at": [
+   0.324196,
+   51.629801
+  ],
+  "outline": [
+   [
+    0.324048,
+    51.62983
+   ],
+   [
+    0.324095,
+    51.629759
+   ],
+   [
+    0.324158,
+    51.629775
+   ],
+   [
+    0.324194,
+    51.629721
+   ],
+   [
+    0.32433,
+    51.629756
+   ],
+   [
+    0.324246,
+    51.629881
+   ],
+   [
+    0.324048,
+    51.62983
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1093,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34041,
+  "name": "House, Hutton Road, Shenfield",
+  "file": "tb_34041.glb",
+  "at": [
+   0.3254,
+   51.629936
+  ],
+  "outline": [
+   [
+    0.325327,
+    51.63
+   ],
+   [
+    0.325276,
+    51.629989
+   ],
+   [
+    0.325345,
+    51.629874
+   ],
+   [
+    0.325528,
+    51.629917
+   ],
+   [
+    0.325488,
+    51.629983
+   ],
+   [
+    0.325356,
+    51.629953
+   ],
+   [
+    0.325327,
+    51.63
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 971,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34004,
+  "name": "House, Shorter Avenue, Shenfield",
+  "file": "tb_34004.glb",
+  "at": [
+   0.324348,
+   51.630353
+  ],
+  "outline": [
+   [
+    0.3244,
+    51.6304
+   ],
+   [
+    0.324262,
+    51.630374
+   ],
+   [
+    0.324295,
+    51.630307
+   ],
+   [
+    0.324433,
+    51.630333
+   ],
+   [
+    0.3244,
+    51.6304
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 398,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 33991,
+  "name": "Pair of houses, Shorter Avenue, Shenfield",
+  "file": "tb_33991.glb",
+  "at": [
+   0.324,
+   51.629966
+  ],
+  "outline": [
+   [
+    0.323879,
+    51.629992
+   ],
+   [
+    0.323914,
+    51.63
+   ],
+   [
+    0.323989,
+    51.629865
+   ],
+   [
+    0.324118,
+    51.629893
+   ],
+   [
+    0.324024,
+    51.630061
+   ],
+   [
+    0.32386,
+    51.630026
+   ],
+   [
+    0.323879,
+    51.629992
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1174,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34048,
+  "name": "House, Hutton Road, Shenfield",
+  "file": "tb_34048.glb",
+  "at": [
+   0.325601,
+   51.629973
+  ],
+  "outline": [
+   [
+    0.325534,
+    51.630021
+   ],
+   [
+    0.325483,
+    51.630009
+   ],
+   [
+    0.325539,
+    51.629917
+   ],
+   [
+    0.325731,
+    51.629962
+   ],
+   [
+    0.325703,
+    51.630007
+   ],
+   [
+    0.325662,
+    51.629998
+   ],
+   [
+    0.325648,
+    51.63002
+   ],
+   [
+    0.325549,
+    51.629996
+   ],
+   [
+    0.325534,
+    51.630021
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1014,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34018,
+  "name": "House, Margaret Avenue, Shenfield",
+  "file": "tb_34018.glb",
+  "at": [
+   0.324635,
+   51.630514
+  ],
+  "outline": [
+   [
+    0.324541,
+    51.630525
+   ],
+   [
+    0.324491,
+    51.630517
+   ],
+   [
+    0.324504,
+    51.630487
+   ],
+   [
+    0.324561,
+    51.630497
+   ],
+   [
+    0.324578,
+    51.63046
+   ],
+   [
+    0.324755,
+    51.630489
+   ],
+   [
+    0.32472,
+    51.63057
+   ],
+   [
+    0.324535,
+    51.630539
+   ],
+   [
+    0.324541,
+    51.630525
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 459,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34024,
+  "name": "House, Margaret Avenue, Shenfield",
+  "file": "tb_34024.glb",
+  "at": [
+   0.324842,
+   51.630541
+  ],
+  "outline": [
+   [
+    0.32485,
+    51.630496
+   ],
+   [
+    0.324858,
+    51.63048
+   ],
+   [
+    0.324945,
+    51.630497
+   ],
+   [
+    0.324889,
+    51.630612
+   ],
+   [
+    0.324812,
+    51.630598
+   ],
+   [
+    0.324818,
+    51.630587
+   ],
+   [
+    0.324734,
+    51.630571
+   ],
+   [
+    0.324778,
+    51.630482
+   ],
+   [
+    0.32485,
+    51.630496
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 696,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34001,
+  "name": "House, Shorter Avenue, Shenfield",
+  "file": "tb_34001.glb",
+  "at": [
+   0.324266,
+   51.630457
+  ],
+  "outline": [
+   [
+    0.324366,
+    51.630434
+   ],
+   [
+    0.324307,
+    51.630518
+   ],
+   [
+    0.324166,
+    51.63048
+   ],
+   [
+    0.324225,
+    51.630396
+   ],
+   [
+    0.324366,
+    51.630434
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 512,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34030,
+  "name": "House, Shenfield Green, Shenfield",
+  "file": "tb_34030.glb",
+  "at": [
+   0.325035,
+   51.629402
+  ],
+  "outline": [
+   [
+    0.324999,
+    51.629434
+   ],
+   [
+    0.324931,
+    51.629416
+   ],
+   [
+    0.324989,
+    51.629332
+   ],
+   [
+    0.325139,
+    51.629371
+   ],
+   [
+    0.325065,
+    51.62948
+   ],
+   [
+    0.324983,
+    51.629458
+   ],
+   [
+    0.324999,
+    51.629434
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 494,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34056,
+  "name": "134 Hutton Road, Hutton Road, Shenfield",
+  "file": "tb_34056.glb",
+  "at": [
+   0.325789,
+   51.630033
+  ],
+  "outline": [
+   [
+    0.325733,
+    51.630085
+   ],
+   [
+    0.325672,
+    51.63007
+   ],
+   [
+    0.325736,
+    51.629972
+   ],
+   [
+    0.325914,
+    51.630017
+   ],
+   [
+    0.32588,
+    51.630068
+   ],
+   [
+    0.32585,
+    51.630061
+   ],
+   [
+    0.325832,
+    51.630088
+   ],
+   [
+    0.325771,
+    51.630072
+   ],
+   [
+    0.325782,
+    51.630056
+   ],
+   [
+    0.325757,
+    51.63005
+   ],
+   [
+    0.325733,
+    51.630085
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1011,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34031,
+  "name": "Pair of houses, Margaret Avenue, Shenfield",
+  "file": "tb_34031.glb",
+  "at": [
+   0.325101,
+   51.630605
+  ],
+  "outline": [
+   [
+    0.325231,
+    51.63069
+   ],
+   [
+    0.324906,
+    51.630621
+   ],
+   [
+    0.324961,
+    51.630522
+   ],
+   [
+    0.325244,
+    51.630582
+   ],
+   [
+    0.325257,
+    51.630558
+   ],
+   [
+    0.325298,
+    51.630567
+   ],
+   [
+    0.325231,
+    51.63069
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1050,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34064,
+  "name": "House, Hutton Road, Shenfield",
+  "file": "tb_34064.glb",
+  "at": [
+   0.325975,
+   51.630075
+  ],
+  "outline": [
+   [
+    0.326031,
+    51.630126
+   ],
+   [
+    0.325885,
+    51.630091
+   ],
+   [
+    0.325928,
+    51.630022
+   ],
+   [
+    0.326029,
+    51.630046
+   ],
+   [
+    0.326021,
+    51.630059
+   ],
+   [
+    0.326066,
+    51.63007
+   ],
+   [
+    0.326031,
+    51.630126
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 704,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34034,
+  "name": "House, Shenfield Green, Shenfield",
+  "file": "tb_34034.glb",
+  "at": [
+   0.325169,
+   51.629253
+  ],
+  "outline": [
+   [
+    0.325174,
+    51.629335
+   ],
+   [
+    0.325078,
+    51.629312
+   ],
+   [
+    0.325165,
+    51.629172
+   ],
+   [
+    0.325261,
+    51.629195
+   ],
+   [
+    0.325174,
+    51.629335
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 626,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_5397877.jpg\">Photo</a> by Marathon, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017772.jpg\">Photo</a> by Malc McDonald, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 34039,
+  "name": "Pair of houses, Margaret Avenue, Shenfield",
+  "file": "tb_34039.glb",
+  "at": [
+   0.325368,
+   51.630654
+  ],
+  "outline": [
+   [
+    0.325391,
+    51.630621
+   ],
+   [
+    0.325411,
+    51.63059
+   ],
+   [
+    0.325473,
+    51.630606
+   ],
+   [
+    0.3254,
+    51.630719
+   ],
+   [
+    0.325261,
+    51.630684
+   ],
+   [
+    0.325315,
+    51.630602
+   ],
+   [
+    0.325391,
+    51.630621
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1024,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 33997,
+  "name": "House, Shorter Avenue, Shenfield",
+  "file": "tb_33997.glb",
+  "at": [
+   0.324141,
+   51.630705
+  ],
+  "outline": [
+   [
+    0.32406,
+    51.630658
+   ],
+   [
+    0.32425,
+    51.630692
+   ],
+   [
+    0.324222,
+    51.630752
+   ],
+   [
+    0.324032,
+    51.630718
+   ],
+   [
+    0.32406,
+    51.630658
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 614,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34045,
+  "name": "House, Margaret Avenue, Shenfield",
+  "file": "tb_34045.glb",
+  "at": [
+   0.32553,
+   51.630672
+  ],
+  "outline": [
+   [
+    0.325624,
+    51.630631
+   ],
+   [
+    0.325539,
+    51.630744
+   ],
+   [
+    0.325435,
+    51.630714
+   ],
+   [
+    0.32552,
+    51.630601
+   ],
+   [
+    0.325624,
+    51.630631
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 660,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34065,
+  "name": "House, Shenfield Green, Shenfield",
+  "file": "tb_34065.glb",
+  "at": [
+   0.326014,
+   51.629665
+  ],
+  "outline": [
+   [
+    0.326033,
+    51.629733
+   ],
+   [
+    0.325918,
+    51.6297
+   ],
+   [
+    0.325995,
+    51.629596
+   ],
+   [
+    0.32611,
+    51.629629
+   ],
+   [
+    0.326033,
+    51.629733
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 740,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_4465019.jpg\">Photo</a> by Glyn Baker, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017791.jpg\">Photo</a> by Malc McDonald, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 33996,
+  "name": "House, Shorter Avenue, Shenfield",
+  "file": "tb_33996.glb",
+  "at": [
+   0.32411,
+   51.630786
+  ],
+  "outline": [
+   [
+    0.324213,
+    51.630845
+   ],
+   [
+    0.323971,
+    51.630791
+   ],
+   [
+    0.324007,
+    51.630728
+   ],
+   [
+    0.324249,
+    51.630781
+   ],
+   [
+    0.324213,
+    51.630845
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 502,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34000,
+  "name": "House, Hutton Road, Shenfield",
+  "file": "tb_34000.glb",
+  "at": [
+   0.324261,
+   51.629137
+  ],
+  "outline": [
+   [
+    0.324326,
+    51.629198
+   ],
+   [
+    0.324152,
+    51.629164
+   ],
+   [
+    0.324196,
+    51.629077
+   ],
+   [
+    0.32437,
+    51.629111
+   ],
+   [
+    0.324326,
+    51.629198
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 828,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34051,
+  "name": "Pair of houses, Margaret Avenue, Shenfield",
+  "file": "tb_34051.glb",
+  "at": [
+   0.325669,
+   51.630705
+  ],
+  "outline": [
+   [
+    0.325761,
+    51.630664
+   ],
+   [
+    0.325699,
+    51.630773
+   ],
+   [
+    0.325577,
+    51.630747
+   ],
+   [
+    0.325639,
+    51.630637
+   ],
+   [
+    0.325761,
+    51.630664
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 536,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34016,
+  "name": "Chalet bungalow, Margaret Avenue, Shenfield",
+  "file": "tb_34016.glb",
+  "at": [
+   0.324618,
+   51.630904
+  ],
+  "outline": [
+   [
+    0.324726,
+    51.630847
+   ],
+   [
+    0.32463,
+    51.630992
+   ],
+   [
+    0.32451,
+    51.630962
+   ],
+   [
+    0.324606,
+    51.630816
+   ],
+   [
+    0.324726,
+    51.630847
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 390,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34036,
+  "name": "Rebuilt house, Shenfield Green, Shenfield",
+  "file": "tb_34036.glb",
+  "at": [
+   0.325267,
+   51.629112
+  ],
+  "outline": [
+   [
+    0.325251,
+    51.629165
+   ],
+   [
+    0.32518,
+    51.629115
+   ],
+   [
+    0.325283,
+    51.629059
+   ],
+   [
+    0.325354,
+    51.629109
+   ],
+   [
+    0.325251,
+    51.629165
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 610,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017772.jpg\">Photo</a> by Malc McDonald, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 34022,
+  "name": "Bungalow, Margaret Avenue, Shenfield",
+  "file": "tb_34022.glb",
+  "at": [
+   0.324794,
+   51.630923
+  ],
+  "outline": [
+   [
+    0.324695,
+    51.630976
+   ],
+   [
+    0.324778,
+    51.630843
+   ],
+   [
+    0.324892,
+    51.63087
+   ],
+   [
+    0.32481,
+    51.631003
+   ],
+   [
+    0.324695,
+    51.630976
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 294,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34028,
+  "name": "House, Margaret Avenue, Shenfield",
+  "file": "tb_34028.glb",
+  "at": [
+   0.324951,
+   51.630944
+  ],
+  "outline": [
+   [
+    0.324996,
+    51.631009
+   ],
+   [
+    0.32486,
+    51.630987
+   ],
+   [
+    0.324905,
+    51.63088
+   ],
+   [
+    0.325041,
+    51.630902
+   ],
+   [
+    0.324996,
+    51.631009
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 336,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34071,
+  "name": "Pair of houses, Shenfield Green, Shenfield",
+  "file": "tb_34071.glb",
+  "at": [
+   0.326122,
+   51.629523
+  ],
+  "outline": [
+   [
+    0.326137,
+    51.629603
+   ],
+   [
+    0.32601,
+    51.629564
+   ],
+   [
+    0.326106,
+    51.629443
+   ],
+   [
+    0.326233,
+    51.629481
+   ],
+   [
+    0.326137,
+    51.629603
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 848,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_4465019.jpg\">Photo</a> by Glyn Baker, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017791.jpg\">Photo</a> by Malc McDonald, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 33992,
+  "name": "House, Shorter Avenue, Shenfield",
+  "file": "tb_33992.glb",
+  "at": [
+   0.324027,
+   51.630861
+  ],
+  "outline": [
+   [
+    0.323917,
+    51.630873
+   ],
+   [
+    0.323957,
+    51.630807
+   ],
+   [
+    0.324137,
+    51.630849
+   ],
+   [
+    0.324097,
+    51.630915
+   ],
+   [
+    0.323917,
+    51.630873
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 512,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 33995,
+  "name": "Bungalow, Hutton Road, Shenfield",
+  "file": "tb_33995.glb",
+  "at": [
+   0.32408,
+   51.629072
+  ],
+  "outline": [
+   [
+    0.324076,
+    51.62913
+   ],
+   [
+    0.323966,
+    51.629108
+   ],
+   [
+    0.324031,
+    51.62898
+   ],
+   [
+    0.324095,
+    51.628992
+   ],
+   [
+    0.324089,
+    51.629005
+   ],
+   [
+    0.324144,
+    51.629015
+   ],
+   [
+    0.324136,
+    51.62903
+   ],
+   [
+    0.324191,
+    51.629041
+   ],
+   [
+    0.324125,
+    51.62917
+   ],
+   [
+    0.324062,
+    51.629157
+   ],
+   [
+    0.324076,
+    51.62913
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 342,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34042,
+  "name": "House, Shenfield Green, Shenfield",
+  "file": "tb_34042.glb",
+  "at": [
+   0.325449,
+   51.629069
+  ],
+  "outline": [
+   [
+    0.325527,
+    51.629102
+   ],
+   [
+    0.325425,
+    51.629125
+   ],
+   [
+    0.325372,
+    51.629036
+   ],
+   [
+    0.325473,
+    51.629012
+   ],
+   [
+    0.325527,
+    51.629102
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 481,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_5397877.jpg\">Photo</a> by Marathon, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017772.jpg\">Photo</a> by Malc McDonald, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 34060,
+  "name": "Pair of houses, Margaret Avenue, Shenfield",
+  "file": "tb_34060.glb",
+  "at": [
+   0.325834,
+   51.630754
+  ],
+  "outline": [
+   [
+    0.325719,
+    51.630786
+   ],
+   [
+    0.325799,
+    51.630667
+   ],
+   [
+    0.325907,
+    51.630694
+   ],
+   [
+    0.325886,
+    51.630726
+   ],
+   [
+    0.325945,
+    51.630741
+   ],
+   [
+    0.32588,
+    51.630839
+   ],
+   [
+    0.325795,
+    51.630817
+   ],
+   [
+    0.325802,
+    51.630807
+   ],
+   [
+    0.325719,
+    51.630786
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 655,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34081,
+  "name": "Rockleigh Court, Hutton Road, Shenfield",
+  "file": "tb_34081.glb",
+  "at": [
+   0.326367,
+   51.630332
+  ],
+  "outline": [
+   [
+    0.326578,
+    51.630549
+   ],
+   [
+    0.325957,
+    51.630384
+   ],
+   [
+    0.326007,
+    51.630311
+   ],
+   [
+    0.326123,
+    51.630342
+   ],
+   [
+    0.326244,
+    51.630165
+   ],
+   [
+    0.326141,
+    51.630138
+   ],
+   [
+    0.326185,
+    51.630073
+   ],
+   [
+    0.326485,
+    51.630152
+   ],
+   [
+    0.326443,
+    51.630213
+   ],
+   [
+    0.32634,
+    51.630186
+   ],
+   [
+    0.32621,
+    51.630376
+   ],
+   [
+    0.326513,
+    51.630456
+   ],
+   [
+    0.326669,
+    51.630228
+   ],
+   [
+    0.326778,
+    51.630257
+   ],
+   [
+    0.326578,
+    51.630549
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2548,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34083,
+  "name": "Outbuilding, Hutton Road, Shenfield",
+  "file": "tb_34083.glb",
+  "at": [
+   0.326452,
+   51.629736
+  ],
+  "outline": [
+   [
+    0.326512,
+    51.629721
+   ],
+   [
+    0.326476,
+    51.629773
+   ],
+   [
+    0.326392,
+    51.629751
+   ],
+   [
+    0.326428,
+    51.629699
+   ],
+   [
+    0.326512,
+    51.629721
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 68,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34047,
+  "name": "House, Shenfield Green, Shenfield",
+  "file": "tb_34047.glb",
+  "at": [
+   0.325592,
+   51.629024
+  ],
+  "outline": [
+   [
+    0.325644,
+    51.629086
+   ],
+   [
+    0.325541,
+    51.629093
+   ],
+   [
+    0.325519,
+    51.62897
+   ],
+   [
+    0.325654,
+    51.628961
+   ],
+   [
+    0.325669,
+    51.629041
+   ],
+   [
+    0.325637,
+    51.629043
+   ],
+   [
+    0.325644,
+    51.629086
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 447,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_5397877.jpg\">Photo</a> by Marathon, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017772.jpg\">Photo</a> by Malc McDonald, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 34078,
+  "name": "House, Shenfield Green, Shenfield",
+  "file": "tb_34078.glb",
+  "at": [
+   0.326242,
+   51.629376
+  ],
+  "outline": [
+   [
+    0.326315,
+    51.629419
+   ],
+   [
+    0.326189,
+    51.629429
+   ],
+   [
+    0.32617,
+    51.629333
+   ],
+   [
+    0.326296,
+    51.629323
+   ],
+   [
+    0.326315,
+    51.629419
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 502,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_4465019.jpg\">Photo</a> by Glyn Baker, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017791.jpg\">Photo</a> by Malc McDonald, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 34038,
+  "name": "Row of bungalows, Margaret Avenue, Shenfield",
+  "file": "tb_34038.glb",
+  "at": [
+   0.325308,
+   51.631044
+  ],
+  "outline": [
+   [
+    0.325189,
+    51.63105
+   ],
+   [
+    0.325022,
+    51.631014
+   ],
+   [
+    0.325076,
+    51.630917
+   ],
+   [
+    0.325242,
+    51.630952
+   ],
+   [
+    0.325224,
+    51.630984
+   ],
+   [
+    0.325619,
+    51.631069
+   ],
+   [
+    0.325566,
+    51.631164
+   ],
+   [
+    0.325523,
+    51.631155
+   ],
+   [
+    0.325533,
+    51.631137
+   ],
+   [
+    0.325386,
+    51.631105
+   ],
+   [
+    0.325373,
+    51.631129
+   ],
+   [
+    0.325169,
+    51.631085
+   ],
+   [
+    0.325189,
+    51.63105
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1151,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34075,
+  "name": "House, Shenfield Green, Shenfield",
+  "file": "tb_34075.glb",
+  "at": [
+   0.326194,
+   51.629261
+  ],
+  "outline": [
+   [
+    0.326104,
+    51.629322
+   ],
+   [
+    0.32607,
+    51.629263
+   ],
+   [
+    0.326149,
+    51.629246
+   ],
+   [
+    0.326134,
+    51.629221
+   ],
+   [
+    0.326241,
+    51.629198
+   ],
+   [
+    0.326257,
+    51.629226
+   ],
+   [
+    0.326288,
+    51.629219
+   ],
+   [
+    0.32632,
+    51.629273
+   ],
+   [
+    0.326104,
+    51.629322
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 788,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_4465019.jpg\">Photo</a> by Glyn Baker, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017791.jpg\">Photo</a> by Malc McDonald, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 34061,
+  "name": "Pair of houses, Shenfield Green, Shenfield",
+  "file": "tb_34061.glb",
+  "at": [
+   0.325892,
+   51.62906
+  ],
+  "outline": [
+   [
+    0.325989,
+    51.629123
+   ],
+   [
+    0.325752,
+    51.629058
+   ],
+   [
+    0.325795,
+    51.628997
+   ],
+   [
+    0.326032,
+    51.629062
+   ],
+   [
+    0.325989,
+    51.629123
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 906,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_5397877.jpg\">Photo</a> by Marathon, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017772.jpg\">Photo</a> by Malc McDonald, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 34067,
+  "name": "Pair of houses, Margaret Avenue, Shenfield",
+  "file": "tb_34067.glb",
+  "at": [
+   0.326079,
+   51.630812
+  ],
+  "outline": [
+   [
+    0.325942,
+    51.630846
+   ],
+   [
+    0.326031,
+    51.630719
+   ],
+   [
+    0.326138,
+    51.630748
+   ],
+   [
+    0.326124,
+    51.630768
+   ],
+   [
+    0.326215,
+    51.630793
+   ],
+   [
+    0.326141,
+    51.630899
+   ],
+   [
+    0.325942,
+    51.630846
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 854,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34070,
+  "name": "House, Shenfield Green, Shenfield",
+  "file": "tb_34070.glb",
+  "at": [
+   0.326102,
+   51.629167
+  ],
+  "outline": [
+   [
+    0.326052,
+    51.629241
+   ],
+   [
+    0.325994,
+    51.62919
+   ],
+   [
+    0.326014,
+    51.629181
+   ],
+   [
+    0.325991,
+    51.62916
+   ],
+   [
+    0.326145,
+    51.629093
+   ],
+   [
+    0.326226,
+    51.629165
+   ],
+   [
+    0.326052,
+    51.629241
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 398,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_5397877.jpg\">Photo</a> by Marathon, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017772.jpg\">Photo</a> by Malc McDonald, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 34090,
+  "name": "House, Hutton Road, Shenfield",
+  "file": "tb_34090.glb",
+  "at": [
+   0.326622,
+   51.629754
+  ],
+  "outline": [
+   [
+    0.326666,
+    51.629814
+   ],
+   [
+    0.32652,
+    51.629772
+   ],
+   [
+    0.326577,
+    51.629694
+   ],
+   [
+    0.326724,
+    51.629736
+   ],
+   [
+    0.326666,
+    51.629814
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 494,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34055,
+  "name": "Garage, Shenfield Green, Shenfield",
+  "file": "tb_34055.glb",
+  "at": [
+   0.325787,
+   51.628899
+  ],
+  "outline": [
+   [
+    0.325833,
+    51.628851
+   ],
+   [
+    0.32583,
+    51.628948
+   ],
+   [
+    0.325741,
+    51.628947
+   ],
+   [
+    0.325744,
+    51.62885
+   ],
+   [
+    0.325833,
+    51.628851
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 208,
+  "source": "open photos + streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_5397877.jpg\">Photo</a> by Marathon, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 34017,
+  "name": "Garage, Shenfield Green, Shenfield",
+  "file": "tb_34017.glb",
+  "at": [
+   0.324625,
+   51.628711
+  ],
+  "outline": [
+   [
+    0.324695,
+    51.628689
+   ],
+   [
+    0.324629,
+    51.62876
+   ],
+   [
+    0.324555,
+    51.628734
+   ],
+   [
+    0.324621,
+    51.628662
+   ],
+   [
+    0.324695,
+    51.628689
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 118,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34099,
+  "name": "House, Hutton Road, Shenfield",
+  "file": "tb_34099.glb",
+  "at": [
+   0.326822,
+   51.629805
+  ],
+  "outline": [
+   [
+    0.32686,
+    51.629869
+   ],
+   [
+    0.326719,
+    51.62983
+   ],
+   [
+    0.326784,
+    51.629741
+   ],
+   [
+    0.326925,
+    51.629781
+   ],
+   [
+    0.32686,
+    51.629869
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 372,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34079,
+  "name": "Pair of houses, Margaret Avenue, Shenfield",
+  "file": "tb_34079.glb",
+  "at": [
+   0.326318,
+   51.630876
+  ],
+  "outline": [
+   [
+    0.326258,
+    51.630935
+   ],
+   [
+    0.326182,
+    51.630914
+   ],
+   [
+    0.326269,
+    51.630793
+   ],
+   [
+    0.326452,
+    51.630844
+   ],
+   [
+    0.326366,
+    51.630963
+   ],
+   [
+    0.326299,
+    51.630945
+   ],
+   [
+    0.326314,
+    51.630924
+   ],
+   [
+    0.326274,
+    51.630913
+   ],
+   [
+    0.326258,
+    51.630935
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 812,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 34027,
+  "name": "House, Friar's Close, Shenfield Green, Shenfield",
+  "file": "tb_34027.glb",
+  "at": [
+   0.324902,
+   51.628645
+  ],
+  "outline": [
+   [
+    0.325018,
+    51.628624
+   ],
+   [
+    0.324996,
+    51.628625
+   ],
+   [
+    0.32501,
+    51.628711
+   ],
+   [
+    0.3248,
+    51.628724
+   ],
+   [
+    0.324782,
+    51.628611
+   ],
+   [
+    0.324822,
+    51.628608
+   ],
+   [
+    0.324817,
+    51.628577
+   ],
+   [
+    0.325008,
+    51.628565
+   ],
+   [
+    0.325018,
+    51.628624
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 697,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32696,
+  "name": "Pair of houses, Shorter Avenue, Shenfield",
+  "file": "tb_32696.glb",
+  "at": [
+   0.323879,
+   51.630143
+  ],
+  "outline": [
+   [
+    0.323775,
+    51.630111
+   ],
+   [
+    0.323813,
+    51.63012
+   ],
+   [
+    0.323856,
+    51.630042
+   ],
+   [
+    0.324019,
+    51.630077
+   ],
+   [
+    0.323927,
+    51.63024
+   ],
+   [
+    0.323728,
+    51.630196
+   ],
+   [
+    0.323775,
+    51.630111
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1106,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32693,
+  "name": "Bungalow, Shorter Avenue, Shenfield",
+  "file": "tb_32693.glb",
+  "at": [
+   0.323815,
+   51.630283
+  ],
+  "outline": [
+   [
+    0.323914,
+    51.630257
+   ],
+   [
+    0.323858,
+    51.630353
+   ],
+   [
+    0.323777,
+    51.630335
+   ],
+   [
+    0.323791,
+    51.630312
+   ],
+   [
+    0.323713,
+    51.630294
+   ],
+   [
+    0.323755,
+    51.630221
+   ],
+   [
+    0.323914,
+    51.630257
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 404,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32688,
+  "name": "Pair of houses, Shorter Avenue, Shenfield",
+  "file": "tb_32688.glb",
+  "at": [
+   0.323721,
+   51.63041
+  ],
+  "outline": [
+   [
+    0.323741,
+    51.630335
+   ],
+   [
+    0.323836,
+    51.630359
+   ],
+   [
+    0.323751,
+    51.630491
+   ],
+   [
+    0.323604,
+    51.630454
+   ],
+   [
+    0.323676,
+    51.630342
+   ],
+   [
+    0.323728,
+    51.630355
+   ],
+   [
+    0.323741,
+    51.630335
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 948,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32682,
+  "name": "Garages, Ardleigh Court, Shenfield",
+  "file": "tb_32682.glb",
+  "at": [
+   0.32352,
+   51.62982
+  ],
+  "outline": [
+   [
+    0.32362,
+    51.629899
+   ],
+   [
+    0.323509,
+    51.629877
+   ],
+   [
+    0.32353,
+    51.629837
+   ],
+   [
+    0.32334,
+    51.629799
+   ],
+   [
+    0.323364,
+    51.629752
+   ],
+   [
+    0.323665,
+    51.629812
+   ],
+   [
+    0.32362,
+    51.629899
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 338,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32685,
+  "name": "House, Shorter Avenue, Shenfield",
+  "file": "tb_32685.glb",
+  "at": [
+   0.323634,
+   51.630573
+  ],
+  "outline": [
+   [
+    0.323721,
+    51.630553
+   ],
+   [
+    0.323667,
+    51.630626
+   ],
+   [
+    0.323547,
+    51.630593
+   ],
+   [
+    0.3236,
+    51.630519
+   ],
+   [
+    0.323721,
+    51.630553
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 412,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32683,
+  "name": "House, Shorter Avenue, Shenfield",
+  "file": "tb_32683.glb",
+  "at": [
+   0.323544,
+   51.630647
+  ],
+  "outline": [
+   [
+    0.323432,
+    51.630663
+   ],
+   [
+    0.323474,
+    51.630592
+   ],
+   [
+    0.323662,
+    51.630636
+   ],
+   [
+    0.323628,
+    51.630693
+   ],
+   [
+    0.323569,
+    51.630679
+   ],
+   [
+    0.323561,
+    51.630693
+   ],
+   [
+    0.323432,
+    51.630663
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 544,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32674,
+  "name": "Garages, Ardleigh Court, Shenfield",
+  "file": "tb_32674.glb",
+  "at": [
+   0.323322,
+   51.630508
+  ],
+  "outline": [
+   [
+    0.323395,
+    51.630552
+   ],
+   [
+    0.323221,
+    51.630516
+   ],
+   [
+    0.323249,
+    51.630463
+   ],
+   [
+    0.323423,
+    51.630499
+   ],
+   [
+    0.323395,
+    51.630552
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 242,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32668,
+  "name": "Ardleigh Lodge, Ardleigh Court, Shenfield",
+  "file": "tb_32668.glb",
+  "at": [
+   0.323181,
+   51.629549
+  ],
+  "outline": [
+   [
+    0.323245,
+    51.629637
+   ],
+   [
+    0.323097,
+    51.629606
+   ],
+   [
+    0.323125,
+    51.629555
+   ],
+   [
+    0.323057,
+    51.629541
+   ],
+   [
+    0.323098,
+    51.629466
+   ],
+   [
+    0.323298,
+    51.629508
+   ],
+   [
+    0.323269,
+    51.629561
+   ],
+   [
+    0.323283,
+    51.629568
+   ],
+   [
+    0.323245,
+    51.629637
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1576,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32679,
+  "name": "House, Shorter Avenue, Shenfield",
+  "file": "tb_32679.glb",
+  "at": [
+   0.323494,
+   51.630729
+  ],
+  "outline": [
+   [
+    0.32361,
+    51.630717
+   ],
+   [
+    0.323571,
+    51.630784
+   ],
+   [
+    0.323379,
+    51.630742
+   ],
+   [
+    0.323417,
+    51.630674
+   ],
+   [
+    0.32361,
+    51.630717
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 538,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32700,
+  "name": "House, Shorter Avenue, Shenfield",
+  "file": "tb_32700.glb",
+  "at": [
+   0.323978,
+   51.630944
+  ],
+  "outline": [
+   [
+    0.324079,
+    51.630981
+   ],
+   [
+    0.324074,
+    51.630994
+   ],
+   [
+    0.323873,
+    51.630966
+   ],
+   [
+    0.323898,
+    51.630895
+   ],
+   [
+    0.32408,
+    51.630921
+   ],
+   [
+    0.32406,
+    51.630978
+   ],
+   [
+    0.324079,
+    51.630981
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 506,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32659,
+  "name": "Ardleigh Court flats, Ardleigh Court, Shenfield",
+  "file": "tb_32659.glb",
+  "at": [
+   0.32301,
+   51.62983
+  ],
+  "outline": [
+   [
+    0.322945,
+    51.630016
+   ],
+   [
+    0.322889,
+    51.630004
+   ],
+   [
+    0.322952,
+    51.62989
+   ],
+   [
+    0.322802,
+    51.629858
+   ],
+   [
+    0.322842,
+    51.629786
+   ],
+   [
+    0.322959,
+    51.629811
+   ],
+   [
+    0.323037,
+    51.629671
+   ],
+   [
+    0.322952,
+    51.629653
+   ],
+   [
+    0.322987,
+    51.62959
+   ],
+   [
+    0.323159,
+    51.629627
+   ],
+   [
+    0.323107,
+    51.62972
+   ],
+   [
+    0.32315,
+    51.62973
+   ],
+   [
+    0.32306,
+    51.62989
+   ],
+   [
+    0.323102,
+    51.6299
+   ],
+   [
+    0.32305,
+    51.630063
+   ],
+   [
+    0.322968,
+    51.630046
+   ],
+   [
+    0.322945,
+    51.630016
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 944,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32697,
+  "name": "Bungalow, Hutton Road, Shenfield",
+  "file": "tb_32697.glb",
+  "at": [
+   0.323886,
+   51.62903
+  ],
+  "outline": [
+   [
+    0.323835,
+    51.629107
+   ],
+   [
+    0.323765,
+    51.629093
+   ],
+   [
+    0.323839,
+    51.628953
+   ],
+   [
+    0.324009,
+    51.628987
+   ],
+   [
+    0.323953,
+    51.629094
+   ],
+   [
+    0.323853,
+    51.629074
+   ],
+   [
+    0.323835,
+    51.629107
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 284,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32699,
+  "name": "House, Shorter Avenue, Shenfield",
+  "file": "tb_32699.glb",
+  "at": [
+   0.323964,
+   51.631019
+  ],
+  "outline": [
+   [
+    0.323915,
+    51.631047
+   ],
+   [
+    0.323937,
+    51.631012
+   ],
+   [
+    0.323865,
+    51.630994
+   ],
+   [
+    0.323882,
+    51.630968
+   ],
+   [
+    0.324049,
+    51.63101
+   ],
+   [
+    0.32401,
+    51.63107
+   ],
+   [
+    0.323915,
+    51.631047
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 518,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32677,
+  "name": "House, Shorter Avenue, Shenfield",
+  "file": "tb_32677.glb",
+  "at": [
+   0.323447,
+   51.630818
+  ],
+  "outline": [
+   [
+    0.323548,
+    51.630796
+   ],
+   [
+    0.323508,
+    51.630873
+   ],
+   [
+    0.323345,
+    51.63084
+   ],
+   [
+    0.323386,
+    51.630763
+   ],
+   [
+    0.323548,
+    51.630796
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 700,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32687,
+  "name": "House, Hutton Road, Shenfield",
+  "file": "tb_32687.glb",
+  "at": [
+   0.323702,
+   51.629003
+  ],
+  "outline": [
+   [
+    0.323752,
+    51.62908
+   ],
+   [
+    0.323586,
+    51.629045
+   ],
+   [
+    0.323651,
+    51.628926
+   ],
+   [
+    0.323817,
+    51.628961
+   ],
+   [
+    0.323752,
+    51.62908
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 718,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32651,
+  "name": "Ardleigh Court flats, Ardleigh Court, Shenfield",
+  "file": "tb_32651.glb",
+  "at": [
+   0.322773,
+   51.630185
+  ],
+  "outline": [
+   [
+    0.3229,
+    51.630385
+   ],
+   [
+    0.322758,
+    51.630354
+   ],
+   [
+    0.322823,
+    51.630238
+   ],
+   [
+    0.32257,
+    51.630184
+   ],
+   [
+    0.32254,
+    51.630238
+   ],
+   [
+    0.322417,
+    51.630212
+   ],
+   [
+    0.322521,
+    51.630026
+   ],
+   [
+    0.322646,
+    51.630053
+   ],
+   [
+    0.322611,
+    51.630115
+   ],
+   [
+    0.322889,
+    51.630174
+   ],
+   [
+    0.322961,
+    51.630044
+   ],
+   [
+    0.323093,
+    51.630072
+   ],
+   [
+    0.32302,
+    51.630203
+   ],
+   [
+    0.323003,
+    51.6302
+   ],
+   [
+    0.3229,
+    51.630385
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1048,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32681,
+  "name": "House, Hutton Road, Shenfield",
+  "file": "tb_32681.glb",
+  "at": [
+   0.323512,
+   51.628963
+  ],
+  "outline": [
+   [
+    0.323562,
+    51.629032
+   ],
+   [
+    0.323407,
+    51.629002
+   ],
+   [
+    0.323461,
+    51.628893
+   ],
+   [
+    0.323617,
+    51.628924
+   ],
+   [
+    0.323562,
+    51.629032
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 632,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32654,
+  "name": "Ardleigh Court flats, Ardleigh Court, Shenfield",
+  "file": "tb_32654.glb",
+  "at": [
+   0.322811,
+   51.630459
+  ],
+  "outline": [
+   [
+    0.32282,
+    51.630505
+   ],
+   [
+    0.322576,
+    51.630452
+   ],
+   [
+    0.322624,
+    51.630368
+   ],
+   [
+    0.323043,
+    51.630459
+   ],
+   [
+    0.322997,
+    51.630542
+   ],
+   [
+    0.32288,
+    51.630516
+   ],
+   [
+    0.322861,
+    51.630551
+   ],
+   [
+    0.322801,
+    51.630538
+   ],
+   [
+    0.32282,
+    51.630505
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 526,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 32646,
+  "name": "Two-storey block, Ardleigh Court, Shenfield",
+  "file": "tb_32646.glb",
+  "at": [
+   0.32265,
+   51.629851
+  ],
+  "outline": [
+   [
+    0.322669,
+    51.629946
+   ],
+   [
+    0.322542,
+    51.62992
+   ],
+   [
+    0.322631,
+    51.629755
+   ],
+   [
+    0.322757,
+    51.629781
+   ],
+   [
+    0.322669,
+    51.629946
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1162,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123951,
+  "name": "3 Market Place, Market Place, Ingatestone",
+  "file": "tb_123951.glb",
+  "at": [
+   0.384382,
+   51.67068
+  ],
+  "outline": [
+   [
+    0.384505,
+    51.67069
+   ],
+   [
+    0.384365,
+    51.670757
+   ],
+   [
+    0.384258,
+    51.67067
+   ],
+   [
+    0.384399,
+    51.670603
+   ],
+   [
+    0.384505,
+    51.67069
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 640,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123967,
+  "name": "Rear building, High Street, Ingatestone",
+  "file": "tb_123967.glb",
+  "at": [
+   0.384618,
+   51.670265
+  ],
+  "outline": [
+   [
+    0.384601,
+    51.670335
+   ],
+   [
+    0.384542,
+    51.670283
+   ],
+   [
+    0.384573,
+    51.670268
+   ],
+   [
+    0.384562,
+    51.670209
+   ],
+   [
+    0.384616,
+    51.670192
+   ],
+   [
+    0.384696,
+    51.67027
+   ],
+   [
+    0.384684,
+    51.670298
+   ],
+   [
+    0.384601,
+    51.670335
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 815,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123981,
+  "name": "Rear building, High Street, Ingatestone",
+  "file": "tb_123981.glb",
+  "at": [
+   0.384841,
+   51.670211
+  ],
+  "outline": [
+   [
+    0.384616,
+    51.670192
+   ],
+   [
+    0.384559,
+    51.670145
+   ],
+   [
+    0.384641,
+    51.670071
+   ],
+   [
+    0.384961,
+    51.670212
+   ],
+   [
+    0.38502,
+    51.670186
+   ],
+   [
+    0.385114,
+    51.670267
+   ],
+   [
+    0.384912,
+    51.670365
+   ],
+   [
+    0.384871,
+    51.670332
+   ],
+   [
+    0.38492,
+    51.670308
+   ],
+   [
+    0.384862,
+    51.670264
+   ],
+   [
+    0.384879,
+    51.670252
+   ],
+   [
+    0.384723,
+    51.670181
+   ],
+   [
+    0.384675,
+    51.670226
+   ],
+   [
+    0.384616,
+    51.670192
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 763,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123936,
+  "name": "7 Market Place, Market Place, Ingatestone",
+  "file": "tb_123936.glb",
+  "at": [
+   0.384116,
+   51.670721
+  ],
+  "outline": [
+   [
+    0.384029,
+    51.670799
+   ],
+   [
+    0.383964,
+    51.670721
+   ],
+   [
+    0.384204,
+    51.670644
+   ],
+   [
+    0.384269,
+    51.670722
+   ],
+   [
+    0.384029,
+    51.670799
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 832,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124005,
+  "name": "17-23 The Limes, The Limes, Ingatestone",
+  "file": "tb_124005.glb",
+  "at": [
+   0.385416,
+   51.670568
+  ],
+  "outline": [
+   [
+    0.385469,
+    51.670499
+   ],
+   [
+    0.385512,
+    51.670616
+   ],
+   [
+    0.385362,
+    51.670636
+   ],
+   [
+    0.38532,
+    51.67052
+   ],
+   [
+    0.385469,
+    51.670499
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 662,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123966,
+  "name": "Garages, Market Place, Ingatestone",
+  "file": "tb_123966.glb",
+  "at": [
+   0.38459,
+   51.67104
+  ],
+  "outline": [
+   [
+    0.384661,
+    51.671026
+   ],
+   [
+    0.384573,
+    51.671085
+   ],
+   [
+    0.384518,
+    51.671054
+   ],
+   [
+    0.384606,
+    51.670995
+   ],
+   [
+    0.384661,
+    51.671026
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 192,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123920,
+  "name": "Chapel House, 13 Market Place, Market Place, Ingatestone",
+  "file": "tb_123920.glb",
+  "at": [
+   0.383782,
+   51.67081
+  ],
+  "outline": [
+   [
+    0.383694,
+    51.670859
+   ],
+   [
+    0.383615,
+    51.670793
+   ],
+   [
+    0.38366,
+    51.670772
+   ],
+   [
+    0.383691,
+    51.670798
+   ],
+   [
+    0.383789,
+    51.670752
+   ],
+   [
+    0.3838,
+    51.670761
+   ],
+   [
+    0.383854,
+    51.670736
+   ],
+   [
+    0.383926,
+    51.670796
+   ],
+   [
+    0.38389,
+    51.670813
+   ],
+   [
+    0.383904,
+    51.670824
+   ],
+   [
+    0.383771,
+    51.670886
+   ],
+   [
+    0.383722,
+    51.670846
+   ],
+   [
+    0.383694,
+    51.670859
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 797,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123997,
+  "name": "Garage, The Limes, Ingatestone",
+  "file": "tb_123997.glb",
+  "at": [
+   0.385165,
+   51.670034
+  ],
+  "outline": [
+   [
+    0.385163,
+    51.670083
+   ],
+   [
+    0.385088,
+    51.670018
+   ],
+   [
+    0.385169,
+    51.669984
+   ],
+   [
+    0.385241,
+    51.670052
+   ],
+   [
+    0.385163,
+    51.670083
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 152,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124011,
+  "name": "Flats, The Limes, Ingatestone",
+  "file": "tb_124011.glb",
+  "at": [
+   0.385554,
+   51.670531
+  ],
+  "outline": [
+   [
+    0.385503,
+    51.670595
+   ],
+   [
+    0.385464,
+    51.670487
+   ],
+   [
+    0.385605,
+    51.670468
+   ],
+   [
+    0.385644,
+    51.670576
+   ],
+   [
+    0.385503,
+    51.670595
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 662,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123940,
+  "name": "Laburnum Cottage, 16 Market Place, Market Place, Ingatestone",
+  "file": "tb_123940.glb",
+  "at": [
+   0.384188,
+   51.671095
+  ],
+  "outline": [
+   [
+    0.384231,
+    51.671142
+   ],
+   [
+    0.384109,
+    51.671071
+   ],
+   [
+    0.384144,
+    51.671048
+   ],
+   [
+    0.384266,
+    51.671119
+   ],
+   [
+    0.384231,
+    51.671142
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 328,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123986,
+  "name": "Rear building, High Street, Ingatestone",
+  "file": "tb_123986.glb",
+  "at": [
+   0.384929,
+   51.671141
+  ],
+  "outline": [
+   [
+    0.384846,
+    51.671166
+   ],
+   [
+    0.38497,
+    51.671087
+   ],
+   [
+    0.385011,
+    51.671115
+   ],
+   [
+    0.38489,
+    51.671194
+   ],
+   [
+    0.384846,
+    51.671166
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 152,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123897,
+  "name": "Pair of houses, Chapel Croft, Ingatestone",
+  "file": "tb_123897.glb",
+  "at": [
+   0.383526,
+   51.670605
+  ],
+  "outline": [
+   [
+    0.383423,
+    51.670556
+   ],
+   [
+    0.383507,
+    51.670525
+   ],
+   [
+    0.383629,
+    51.670654
+   ],
+   [
+    0.383545,
+    51.670684
+   ],
+   [
+    0.383423,
+    51.670556
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 548,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124016,
+  "name": "Flats, The Limes, Ingatestone",
+  "file": "tb_124016.glb",
+  "at": [
+   0.385694,
+   51.670497
+  ],
+  "outline": [
+   [
+    0.385638,
+    51.670559
+   ],
+   [
+    0.385601,
+    51.670454
+   ],
+   [
+    0.38575,
+    51.670434
+   ],
+   [
+    0.385788,
+    51.670539
+   ],
+   [
+    0.385638,
+    51.670559
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 662,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123993,
+  "name": "Summerfields flats, Summerfields, Ingatestone",
+  "file": "tb_123993.glb",
+  "at": [
+   0.385036,
+   51.669867
+  ],
+  "outline": [
+   [
+    0.385003,
+    51.669818
+   ],
+   [
+    0.384909,
+    51.669743
+   ],
+   [
+    0.385011,
+    51.669694
+   ],
+   [
+    0.385183,
+    51.66983
+   ],
+   [
+    0.385061,
+    51.66989
+   ],
+   [
+    0.385169,
+    51.669976
+   ],
+   [
+    0.385018,
+    51.670049
+   ],
+   [
+    0.384965,
+    51.670006
+   ],
+   [
+    0.385023,
+    51.669978
+   ],
+   [
+    0.38489,
+    51.669873
+   ],
+   [
+    0.385003,
+    51.669818
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2438,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124008,
+  "name": "4 The Limes, The Limes, Ingatestone",
+  "file": "tb_124008.glb",
+  "at": [
+   0.385461,
+   51.670005
+  ],
+  "outline": [
+   [
+    0.385418,
+    51.670049
+   ],
+   [
+    0.385304,
+    51.669953
+   ],
+   [
+    0.385374,
+    51.669921
+   ],
+   [
+    0.385351,
+    51.669901
+   ],
+   [
+    0.385406,
+    51.669875
+   ],
+   [
+    0.385542,
+    51.669991
+   ],
+   [
+    0.385574,
+    51.669976
+   ],
+   [
+    0.385641,
+    51.670034
+   ],
+   [
+    0.385443,
+    51.670124
+   ],
+   [
+    0.385377,
+    51.670068
+   ],
+   [
+    0.385418,
+    51.670049
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2676,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123895,
+  "name": "House, Chapel Croft, Ingatestone",
+  "file": "tb_123895.glb",
+  "at": [
+   0.383472,
+   51.670828
+  ],
+  "outline": [
+   [
+    0.383439,
+    51.670798
+   ],
+   [
+    0.383358,
+    51.670829
+   ],
+   [
+    0.383311,
+    51.67078
+   ],
+   [
+    0.383477,
+    51.670718
+   ],
+   [
+    0.38356,
+    51.670805
+   ],
+   [
+    0.383517,
+    51.670821
+   ],
+   [
+    0.383578,
+    51.670884
+   ],
+   [
+    0.383613,
+    51.67087
+   ],
+   [
+    0.383638,
+    51.670895
+   ],
+   [
+    0.383561,
+    51.670924
+   ],
+   [
+    0.383541,
+    51.670904
+   ],
+   [
+    0.383462,
+    51.670933
+   ],
+   [
+    0.383398,
+    51.670867
+   ],
+   [
+    0.383477,
+    51.670837
+   ],
+   [
+    0.383439,
+    51.670798
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 783,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123928,
+  "name": "Stones bar, 1-3 Bell Mead, Bell Mead, Ingatestone",
+  "file": "tb_123928.glb",
+  "at": [
+   0.38394,
+   51.669868
+  ],
+  "outline": [
+   [
+    0.38404,
+    51.669867
+   ],
+   [
+    0.384017,
+    51.669921
+   ],
+   [
+    0.383914,
+    51.669915
+   ],
+   [
+    0.383868,
+    51.669954
+   ],
+   [
+    0.38384,
+    51.669939
+   ],
+   [
+    0.383918,
+    51.669781
+   ],
+   [
+    0.384008,
+    51.669797
+   ],
+   [
+    0.383978,
+    51.669855
+   ],
+   [
+    0.38404,
+    51.669867
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 298,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124021,
+  "name": "41-47 The Limes, The Limes, Ingatestone",
+  "file": "tb_124021.glb",
+  "at": [
+   0.385835,
+   51.67046
+  ],
+  "outline": [
+   [
+    0.385781,
+    51.670519
+   ],
+   [
+    0.385745,
+    51.67042
+   ],
+   [
+    0.38589,
+    51.6704
+   ],
+   [
+    0.385925,
+    51.6705
+   ],
+   [
+    0.385781,
+    51.670519
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 662,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123932,
+  "name": "Bakers House, 33-35 Bakers Lane, Bakers Lane, Ingatestone",
+  "file": "tb_123932.glb",
+  "at": [
+   0.384035,
+   51.671216
+  ],
+  "outline": [
+   [
+    0.384104,
+    51.671234
+   ],
+   [
+    0.384019,
+    51.671261
+   ],
+   [
+    0.383965,
+    51.671197
+   ],
+   [
+    0.38405,
+    51.67117
+   ],
+   [
+    0.384104,
+    51.671234
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 465,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123899,
+  "name": "House, Chapel Croft, Ingatestone",
+  "file": "tb_123899.glb",
+  "at": [
+   0.383553,
+   51.670972
+  ],
+  "outline": [
+   [
+    0.383628,
+    51.670988
+   ],
+   [
+    0.383549,
+    51.671021
+   ],
+   [
+    0.383479,
+    51.670956
+   ],
+   [
+    0.383557,
+    51.670923
+   ],
+   [
+    0.383628,
+    51.670988
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 468,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123962,
+  "name": "9 Bakers Mews, Bakers Mews, Ingatestone",
+  "file": "tb_123962.glb",
+  "at": [
+   0.384491,
+   51.671299
+  ],
+  "outline": [
+   [
+    0.384509,
+    51.67125
+   ],
+   [
+    0.384563,
+    51.671327
+   ],
+   [
+    0.384494,
+    51.671345
+   ],
+   [
+    0.384482,
+    51.671329
+   ],
+   [
+    0.38446,
+    51.671335
+   ],
+   [
+    0.384417,
+    51.671275
+   ],
+   [
+    0.384509,
+    51.67125
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 427,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123954,
+  "name": "10 Bakers Mews, Bakers Mews, Ingatestone",
+  "file": "tb_123954.glb",
+  "at": [
+   0.384399,
+   51.671324
+  ],
+  "outline": [
+   [
+    0.384417,
+    51.671275
+   ],
+   [
+    0.384471,
+    51.671351
+   ],
+   [
+    0.384394,
+    51.671371
+   ],
+   [
+    0.384383,
+    51.671355
+   ],
+   [
+    0.384368,
+    51.67136
+   ],
+   [
+    0.384326,
+    51.6713
+   ],
+   [
+    0.384417,
+    51.671275
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 430,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123990,
+  "name": "Garages, Bakers Lane, Ingatestone",
+  "file": "tb_123990.glb",
+  "at": [
+   0.385003,
+   51.671292
+  ],
+  "outline": [
+   [
+    0.385029,
+    51.671349
+   ],
+   [
+    0.384915,
+    51.67127
+   ],
+   [
+    0.384978,
+    51.671235
+   ],
+   [
+    0.385092,
+    51.671314
+   ],
+   [
+    0.385029,
+    51.671349
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 242,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124020,
+  "name": "Garages, The Limes, Ingatestone",
+  "file": "tb_124020.glb",
+  "at": [
+   0.385832,
+   51.670244
+  ],
+  "outline": [
+   [
+    0.385839,
+    51.670298
+   ],
+   [
+    0.385714,
+    51.670205
+   ],
+   [
+    0.385786,
+    51.67016
+   ],
+   [
+    0.385852,
+    51.670218
+   ],
+   [
+    0.385834,
+    51.670233
+   ],
+   [
+    0.385904,
+    51.670261
+   ],
+   [
+    0.385946,
+    51.670261
+   ],
+   [
+    0.38596,
+    51.670306
+   ],
+   [
+    0.385901,
+    51.670306
+   ],
+   [
+    0.385839,
+    51.670298
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 317,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124019,
+  "name": "Outbuilding, Star Lane, Ingatestone",
+  "file": "tb_124019.glb",
+  "at": [
+   0.385793,
+   51.670879
+  ],
+  "outline": [
+   [
+    0.38569,
+    51.670948
+   ],
+   [
+    0.38565,
+    51.67091
+   ],
+   [
+    0.385814,
+    51.67084
+   ],
+   [
+    0.385826,
+    51.670853
+   ],
+   [
+    0.385941,
+    51.67081
+   ],
+   [
+    0.385962,
+    51.670832
+   ],
+   [
+    0.38569,
+    51.670948
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 269,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123919,
+  "name": "Choughs, 32 Bakers Lane, Bakers Lane, Ingatestone",
+  "file": "tb_123919.glb",
+  "at": [
+   0.383782,
+   51.671194
+  ],
+  "outline": [
+   [
+    0.383719,
+    51.67122
+   ],
+   [
+    0.383682,
+    51.671179
+   ],
+   [
+    0.383715,
+    51.671167
+   ],
+   [
+    0.383705,
+    51.671156
+   ],
+   [
+    0.383761,
+    51.671136
+   ],
+   [
+    0.383773,
+    51.67115
+   ],
+   [
+    0.383799,
+    51.67114
+   ],
+   [
+    0.38388,
+    51.671228
+   ],
+   [
+    0.383794,
+    51.671259
+   ],
+   [
+    0.38377,
+    51.671233
+   ],
+   [
+    0.383796,
+    51.671223
+   ],
+   [
+    0.383775,
+    51.6712
+   ],
+   [
+    0.383719,
+    51.67122
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 590,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123948,
+  "name": "11 Bakers Mews, Bakers Mews, Ingatestone",
+  "file": "tb_123948.glb",
+  "at": [
+   0.384305,
+   51.671349
+  ],
+  "outline": [
+   [
+    0.384326,
+    51.6713
+   ],
+   [
+    0.384368,
+    51.67136
+   ],
+   [
+    0.384351,
+    51.671364
+   ],
+   [
+    0.384364,
+    51.671382
+   ],
+   [
+    0.3843,
+    51.671399
+   ],
+   [
+    0.384288,
+    51.671381
+   ],
+   [
+    0.384276,
+    51.671384
+   ],
+   [
+    0.384234,
+    51.671324
+   ],
+   [
+    0.384326,
+    51.6713
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 440,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123879,
+  "name": "Boarded house, Elston Court, Ingatestone",
+  "file": "tb_123879.glb",
+  "at": [
+   0.383226,
+   51.670279
+  ],
+  "outline": [
+   [
+    0.383346,
+    51.670254
+   ],
+   [
+    0.383178,
+    51.670351
+   ],
+   [
+    0.383106,
+    51.670303
+   ],
+   [
+    0.383275,
+    51.670206
+   ],
+   [
+    0.383346,
+    51.670254
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 897,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124014,
+  "name": "Summerfields building, Summerfields, Ingatestone",
+  "file": "tb_124014.glb",
+  "at": [
+   0.385657,
+   51.669922
+  ],
+  "outline": [
+   [
+    0.385668,
+    51.669985
+   ],
+   [
+    0.385576,
+    51.66996
+   ],
+   [
+    0.385647,
+    51.669858
+   ],
+   [
+    0.385739,
+    51.669883
+   ],
+   [
+    0.385668,
+    51.669985
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 432,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123943,
+  "name": "12 Bakers Mews, Bakers Mews, Ingatestone",
+  "file": "tb_123943.glb",
+  "at": [
+   0.384213,
+   51.671375
+  ],
+  "outline": [
+   [
+    0.384234,
+    51.671324
+   ],
+   [
+    0.384276,
+    51.671384
+   ],
+   [
+    0.384257,
+    51.67139
+   ],
+   [
+    0.384269,
+    51.671408
+   ],
+   [
+    0.384198,
+    51.671427
+   ],
+   [
+    0.384143,
+    51.671349
+   ],
+   [
+    0.384234,
+    51.671324
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 427,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123976,
+  "name": "The New Folly surgery, Bell Mead, Ingatestone",
+  "file": "tb_123976.glb",
+  "at": [
+   0.384777,
+   51.669624
+  ],
+  "outline": [
+   [
+    0.38461,
+    51.669632
+   ],
+   [
+    0.3848,
+    51.669535
+   ],
+   [
+    0.384823,
+    51.669553
+   ],
+   [
+    0.38485,
+    51.669539
+   ],
+   [
+    0.384946,
+    51.669611
+   ],
+   [
+    0.384729,
+    51.669722
+   ],
+   [
+    0.38461,
+    51.669632
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 714,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124025,
+  "name": "St Erconwald's, Star Lane, Ingatestone",
+  "file": "tb_124025.glb",
+  "at": [
+   0.385991,
+   51.670725
+  ],
+  "outline": [
+   [
+    0.386089,
+    51.670746
+   ],
+   [
+    0.385914,
+    51.67077
+   ],
+   [
+    0.385897,
+    51.670722
+   ],
+   [
+    0.385963,
+    51.670713
+   ],
+   [
+    0.385952,
+    51.670679
+   ],
+   [
+    0.386024,
+    51.67067
+   ],
+   [
+    0.386038,
+    51.670711
+   ],
+   [
+    0.386075,
+    51.670707
+   ],
+   [
+    0.386089,
+    51.670746
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 481,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123984,
+  "name": "7 Bakers Mews, Bakers Mews, Ingatestone",
+  "file": "tb_123984.glb",
+  "at": [
+   0.384864,
+   51.671403
+  ],
+  "outline": [
+   [
+    0.384796,
+    51.671379
+   ],
+   [
+    0.384855,
+    51.671354
+   ],
+   [
+    0.384931,
+    51.671428
+   ],
+   [
+    0.384874,
+    51.671452
+   ],
+   [
+    0.384796,
+    51.671379
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 336,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123886,
+  "name": "120 High Street, rear building, Elston Court, Ingatestone",
+  "file": "tb_123886.glb",
+  "at": [
+   0.383356,
+   51.670005
+  ],
+  "outline": [
+   [
+    0.383333,
+    51.670077
+   ],
+   [
+    0.383281,
+    51.67005
+   ],
+   [
+    0.38333,
+    51.670014
+   ],
+   [
+    0.383281,
+    51.669988
+   ],
+   [
+    0.383347,
+    51.669939
+   ],
+   [
+    0.383449,
+    51.669991
+   ],
+   [
+    0.383333,
+    51.670077
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 296,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123987,
+  "name": "8 Bakers Mews, Bakers Mews, Ingatestone",
+  "file": "tb_123987.glb",
+  "at": [
+   0.384945,
+   51.671398
+  ],
+  "outline": [
+   [
+    0.384973,
+    51.671467
+   ],
+   [
+    0.384855,
+    51.671354
+   ],
+   [
+    0.384916,
+    51.671329
+   ],
+   [
+    0.385035,
+    51.671441
+   ],
+   [
+    0.384973,
+    51.671467
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 416,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123888,
+  "name": "House, Chapel Croft, Ingatestone",
+  "file": "tb_123888.glb",
+  "at": [
+   0.383383,
+   51.671051
+  ],
+  "outline": [
+   [
+    0.383497,
+    51.671069
+   ],
+   [
+    0.383366,
+    51.671118
+   ],
+   [
+    0.383263,
+    51.671012
+   ],
+   [
+    0.38331,
+    51.670995
+   ],
+   [
+    0.38334,
+    51.671026
+   ],
+   [
+    0.383424,
+    51.670994
+   ],
+   [
+    0.383497,
+    51.671069
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 492,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123978,
+  "name": "6 Bakers Mews, Bakers Mews, Ingatestone",
+  "file": "tb_123978.glb",
+  "at": [
+   0.384803,
+   51.671429
+  ],
+  "outline": [
+   [
+    0.384732,
+    51.671406
+   ],
+   [
+    0.384796,
+    51.671379
+   ],
+   [
+    0.384874,
+    51.671452
+   ],
+   [
+    0.384811,
+    51.671478
+   ],
+   [
+    0.384732,
+    51.671406
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 336,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124029,
+  "name": "The Old Folly, off High Street, Ingatestone",
+  "file": "tb_124029.glb",
+  "at": [
+   0.386087,
+   51.67049
+  ],
+  "outline": [
+   [
+    0.386084,
+    51.670563
+   ],
+   [
+    0.386003,
+    51.670568
+   ],
+   [
+    0.385993,
+    51.670509
+   ],
+   [
+    0.386003,
+    51.670507
+   ],
+   [
+    0.385989,
+    51.670402
+   ],
+   [
+    0.38611,
+    51.670394
+   ],
+   [
+    0.386121,
+    51.670463
+   ],
+   [
+    0.386192,
+    51.670459
+   ],
+   [
+    0.386205,
+    51.670527
+   ],
+   [
+    0.386188,
+    51.670528
+   ],
+   [
+    0.386197,
+    51.670568
+   ],
+   [
+    0.386111,
+    51.670572
+   ],
+   [
+    0.386109,
+    51.670543
+   ],
+   [
+    0.386079,
+    51.670544
+   ],
+   [
+    0.386084,
+    51.670563
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1210,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123880,
+  "name": "House, Chapel Croft, Ingatestone",
+  "file": "tb_123880.glb",
+  "at": [
+   0.383247,
+   51.670921
+  ],
+  "outline": [
+   [
+    0.383138,
+    51.670857
+   ],
+   [
+    0.383223,
+    51.670825
+   ],
+   [
+    0.383363,
+    51.670967
+   ],
+   [
+    0.383247,
+    51.671011
+   ],
+   [
+    0.38318,
+    51.670944
+   ],
+   [
+    0.383212,
+    51.670932
+   ],
+   [
+    0.383138,
+    51.670857
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 718,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124024,
+  "name": "49-59 The Limes, The Limes, Ingatestone",
+  "file": "tb_124024.glb",
+  "at": [
+   0.385945,
+   51.670084
+  ],
+  "outline": [
+   [
+    0.385946,
+    51.670166
+   ],
+   [
+    0.385826,
+    51.67005
+   ],
+   [
+    0.385945,
+    51.670002
+   ],
+   [
+    0.386065,
+    51.670118
+   ],
+   [
+    0.385946,
+    51.670166
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1256,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123864,
+  "name": "Garages and sheds, Elston Court, Ingatestone",
+  "file": "tb_123864.glb",
+  "at": [
+   0.383024,
+   51.670406
+  ],
+  "outline": [
+   [
+    0.383134,
+    51.670409
+   ],
+   [
+    0.382943,
+    51.670453
+   ],
+   [
+    0.382914,
+    51.670403
+   ],
+   [
+    0.383105,
+    51.67036
+   ],
+   [
+    0.383134,
+    51.670409
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 248,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123924,
+  "name": "House, Bakers Lane, Ingatestone",
+  "file": "tb_123924.glb",
+  "at": [
+   0.383897,
+   51.671392
+  ],
+  "outline": [
+   [
+    0.383749,
+    51.67141
+   ],
+   [
+    0.383802,
+    51.671393
+   ],
+   [
+    0.383783,
+    51.671369
+   ],
+   [
+    0.383994,
+    51.671302
+   ],
+   [
+    0.384042,
+    51.67136
+   ],
+   [
+    0.383989,
+    51.671377
+   ],
+   [
+    0.384019,
+    51.671413
+   ],
+   [
+    0.383807,
+    51.67148
+   ],
+   [
+    0.383749,
+    51.67141
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 539,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124013,
+  "name": "Summerfields flats, Summerfields, Ingatestone",
+  "file": "tb_124013.glb",
+  "at": [
+   0.385566,
+   51.669744
+  ],
+  "outline": [
+   [
+    0.385532,
+    51.669744
+   ],
+   [
+    0.385338,
+    51.669782
+   ],
+   [
+    0.385308,
+    51.669723
+   ],
+   [
+    0.38543,
+    51.669699
+   ],
+   [
+    0.385425,
+    51.669689
+   ],
+   [
+    0.38556,
+    51.669662
+   ],
+   [
+    0.385573,
+    51.669687
+   ],
+   [
+    0.385686,
+    51.669665
+   ],
+   [
+    0.385738,
+    51.669767
+   ],
+   [
+    0.385717,
+    51.669772
+   ],
+   [
+    0.385749,
+    51.669833
+   ],
+   [
+    0.385635,
+    51.669856
+   ],
+   [
+    0.385598,
+    51.669784
+   ],
+   [
+    0.385557,
+    51.669793
+   ],
+   [
+    0.385532,
+    51.669744
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2014,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123910,
+  "name": "Outbuilding, Market Place, Ingatestone",
+  "file": "tb_123910.glb",
+  "at": [
+   0.383671,
+   51.671326
+  ],
+  "outline": [
+   [
+    0.383599,
+    51.67129
+   ],
+   [
+    0.383672,
+    51.671268
+   ],
+   [
+    0.383734,
+    51.671345
+   ],
+   [
+    0.383713,
+    51.671352
+   ],
+   [
+    0.38373,
+    51.671372
+   ],
+   [
+    0.383678,
+    51.671388
+   ],
+   [
+    0.383599,
+    51.67129
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 122,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123871,
+  "name": "Outbuilding, Norton Road, Ingatestone",
+  "file": "tb_123871.glb",
+  "at": [
+   0.38312,
+   51.67001
+  ],
+  "outline": [
+   [
+    0.383116,
+    51.670027
+   ],
+   [
+    0.38308,
+    51.67005
+   ],
+   [
+    0.383043,
+    51.670028
+   ],
+   [
+    0.383137,
+    51.669968
+   ],
+   [
+    0.383193,
+    51.670001
+   ],
+   [
+    0.383135,
+    51.670038
+   ],
+   [
+    0.383116,
+    51.670027
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 114,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123999,
+  "name": "Summerfields, low block, Summerfields, Ingatestone",
+  "file": "tb_123999.glb",
+  "at": [
+   0.385197,
+   51.669529
+  ],
+  "outline": [
+   [
+    0.385275,
+    51.669621
+   ],
+   [
+    0.385171,
+    51.669602
+   ],
+   [
+    0.385201,
+    51.669538
+   ],
+   [
+    0.38505,
+    51.669511
+   ],
+   [
+    0.385075,
+    51.669456
+   ],
+   [
+    0.38522,
+    51.669482
+   ],
+   [
+    0.385225,
+    51.66947
+   ],
+   [
+    0.385285,
+    51.669481
+   ],
+   [
+    0.38526,
+    51.669535
+   ],
+   [
+    0.385311,
+    51.669544
+   ],
+   [
+    0.385275,
+    51.669621
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 962,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123903,
+  "name": "Garages, Crown Mews, Ingatestone",
+  "file": "tb_123903.glb",
+  "at": [
+   0.383585,
+   51.669634
+  ],
+  "outline": [
+   [
+    0.383531,
+    51.669685
+   ],
+   [
+    0.383491,
+    51.669649
+   ],
+   [
+    0.383639,
+    51.669584
+   ],
+   [
+    0.383679,
+    51.669619
+   ],
+   [
+    0.383531,
+    51.669685
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 228,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123894,
+  "name": "67 High Street, garages, Crown Mews, Ingatestone",
+  "file": "tb_123894.glb",
+  "at": [
+   0.383445,
+   51.669696
+  ],
+  "outline": [
+   [
+    0.383531,
+    51.669685
+   ],
+   [
+    0.383398,
+    51.669742
+   ],
+   [
+    0.383358,
+    51.669706
+   ],
+   [
+    0.383491,
+    51.669649
+   ],
+   [
+    0.383531,
+    51.669685
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 228,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123956,
+  "name": "Bakers Lane flats, Bakers Lane, Ingatestone",
+  "file": "tb_123956.glb",
+  "at": [
+   0.38442,
+   51.6716
+  ],
+  "outline": [
+   [
+    0.384541,
+    51.671693
+   ],
+   [
+    0.384418,
+    51.671727
+   ],
+   [
+    0.384329,
+    51.671604
+   ],
+   [
+    0.384362,
+    51.671595
+   ],
+   [
+    0.384309,
+    51.671521
+   ],
+   [
+    0.384368,
+    51.671505
+   ],
+   [
+    0.384352,
+    51.671482
+   ],
+   [
+    0.384427,
+    51.671461
+   ],
+   [
+    0.384444,
+    51.671484
+   ],
+   [
+    0.384431,
+    51.671487
+   ],
+   [
+    0.384488,
+    51.671566
+   ],
+   [
+    0.384456,
+    51.671575
+   ],
+   [
+    0.384541,
+    51.671693
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1381,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124004,
+  "name": "Rear building, High Street, Ingatestone",
+  "file": "tb_124004.glb",
+  "at": [
+   0.385415,
+   51.671484
+  ],
+  "outline": [
+   [
+    0.385386,
+    51.671421
+   ],
+   [
+    0.385446,
+    51.671394
+   ],
+   [
+    0.385549,
+    51.671486
+   ],
+   [
+    0.385368,
+    51.671565
+   ],
+   [
+    0.385271,
+    51.671479
+   ],
+   [
+    0.38533,
+    51.671453
+   ],
+   [
+    0.385364,
+    51.671483
+   ],
+   [
+    0.385426,
+    51.671456
+   ],
+   [
+    0.385386,
+    51.671421
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 600,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123941,
+  "name": "Garages, Crown Mews, Ingatestone",
+  "file": "tb_123941.glb",
+  "at": [
+   0.384203,
+   51.669416
+  ],
+  "outline": [
+   [
+    0.384081,
+    51.669519
+   ],
+   [
+    0.384018,
+    51.669472
+   ],
+   [
+    0.384325,
+    51.669313
+   ],
+   [
+    0.384388,
+    51.66936
+   ],
+   [
+    0.384081,
+    51.669519
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 478,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123846,
+  "name": "House, Chapel Croft, Ingatestone",
+  "file": "tb_123846.glb",
+  "at": [
+   0.382746,
+   51.670611
+  ],
+  "outline": [
+   [
+    0.382598,
+    51.670612
+   ],
+   [
+    0.3828,
+    51.670525
+   ],
+   [
+    0.382895,
+    51.670609
+   ],
+   [
+    0.382693,
+    51.670697
+   ],
+   [
+    0.382598,
+    51.670612
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 572,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123866,
+  "name": "Old Market Place, Chapel Croft, Ingatestone",
+  "file": "tb_123866.glb",
+  "at": [
+   0.383031,
+   51.671201
+  ],
+  "outline": [
+   [
+    0.383277,
+    51.67122
+   ],
+   [
+    0.383161,
+    51.671269
+   ],
+   [
+    0.383079,
+    51.671195
+   ],
+   [
+    0.382869,
+    51.671284
+   ],
+   [
+    0.382859,
+    51.671274
+   ],
+   [
+    0.382835,
+    51.671284
+   ],
+   [
+    0.38277,
+    51.671225
+   ],
+   [
+    0.38286,
+    51.671186
+   ],
+   [
+    0.382869,
+    51.671195
+   ],
+   [
+    0.38308,
+    51.671105
+   ],
+   [
+    0.383103,
+    51.671126
+   ],
+   [
+    0.383034,
+    51.671155
+   ],
+   [
+    0.383051,
+    51.671171
+   ],
+   [
+    0.383168,
+    51.671121
+   ],
+   [
+    0.383277,
+    51.67122
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1000,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123911,
+  "name": "Terraced house, Crown Mews, Ingatestone",
+  "file": "tb_123911.glb",
+  "at": [
+   0.383674,
+   51.669448
+  ],
+  "outline": [
+   [
+    0.383743,
+    51.669443
+   ],
+   [
+    0.383661,
+    51.66949
+   ],
+   [
+    0.383605,
+    51.669452
+   ],
+   [
+    0.383687,
+    51.669406
+   ],
+   [
+    0.383743,
+    51.669443
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 328,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123959,
+  "name": "New house, Crown Mews, Ingatestone",
+  "file": "tb_123959.glb",
+  "at": [
+   0.384464,
+   51.669309
+  ],
+  "outline": [
+   [
+    0.384574,
+    51.669313
+   ],
+   [
+    0.384473,
+    51.669361
+   ],
+   [
+    0.384433,
+    51.669329
+   ],
+   [
+    0.384403,
+    51.669343
+   ],
+   [
+    0.384361,
+    51.669309
+   ],
+   [
+    0.384385,
+    51.669298
+   ],
+   [
+    0.384376,
+    51.669291
+   ],
+   [
+    0.384448,
+    51.669256
+   ],
+   [
+    0.384495,
+    51.669294
+   ],
+   [
+    0.384529,
+    51.669277
+   ],
+   [
+    0.384574,
+    51.669313
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 322,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123927,
+  "name": "New house, Crown Mews, Ingatestone",
+  "file": "tb_123927.glb",
+  "at": [
+   0.383935,
+   51.669365
+  ],
+  "outline": [
+   [
+    0.384008,
+    51.669385
+   ],
+   [
+    0.383951,
+    51.669413
+   ],
+   [
+    0.383862,
+    51.669344
+   ],
+   [
+    0.383918,
+    51.669316
+   ],
+   [
+    0.384008,
+    51.669385
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 308,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123892,
+  "name": "Outbuilding, Crown Mews, Ingatestone",
+  "file": "tb_123892.glb",
+  "at": [
+   0.383427,
+   51.669511
+  ],
+  "outline": [
+   [
+    0.383518,
+    51.669539
+   ],
+   [
+    0.383457,
+    51.669571
+   ],
+   [
+    0.383337,
+    51.669482
+   ],
+   [
+    0.383397,
+    51.669451
+   ],
+   [
+    0.383518,
+    51.669539
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 198,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123930,
+  "name": "New house, Crown Mews, Ingatestone",
+  "file": "tb_123930.glb",
+  "at": [
+   0.383992,
+   51.669336
+  ],
+  "outline": [
+   [
+    0.384065,
+    51.669357
+   ],
+   [
+    0.384008,
+    51.669385
+   ],
+   [
+    0.383918,
+    51.669316
+   ],
+   [
+    0.383976,
+    51.669288
+   ],
+   [
+    0.384065,
+    51.669357
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 308,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123933,
+  "name": "Pair of houses, Bakers Lane, Ingatestone",
+  "file": "tb_123933.glb",
+  "at": [
+   0.384058,
+   51.671712
+  ],
+  "outline": [
+   [
+    0.384219,
+    51.671718
+   ],
+   [
+    0.383975,
+    51.671785
+   ],
+   [
+    0.383958,
+    51.671761
+   ],
+   [
+    0.383927,
+    51.67177
+   ],
+   [
+    0.383893,
+    51.671723
+   ],
+   [
+    0.383928,
+    51.671713
+   ],
+   [
+    0.383919,
+    51.671701
+   ],
+   [
+    0.38416,
+    51.671635
+   ],
+   [
+    0.384219,
+    51.671718
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 750,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123906,
+  "name": "Terraced house, Crown Mews, Ingatestone",
+  "file": "tb_123906.glb",
+  "at": [
+   0.383618,
+   51.66941
+  ],
+  "outline": [
+   [
+    0.383687,
+    51.669406
+   ],
+   [
+    0.383605,
+    51.669452
+   ],
+   [
+    0.383549,
+    51.669414
+   ],
+   [
+    0.38363,
+    51.669368
+   ],
+   [
+    0.383687,
+    51.669406
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 298,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123935,
+  "name": "New house, Crown Mews, Ingatestone",
+  "file": "tb_123935.glb",
+  "at": [
+   0.384086,
+   51.669296
+  ],
+  "outline": [
+   [
+    0.384164,
+    51.669307
+   ],
+   [
+    0.384065,
+    51.669357
+   ],
+   [
+    0.383988,
+    51.669297
+   ],
+   [
+    0.384085,
+    51.669246
+   ],
+   [
+    0.38409,
+    51.669251
+   ],
+   [
+    0.384115,
+    51.669238
+   ],
+   [
+    0.384182,
+    51.669289
+   ],
+   [
+    0.384159,
+    51.669302
+   ],
+   [
+    0.384164,
+    51.669307
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 512,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124003,
+  "name": "Summerfields flats, Summerfields, Ingatestone",
+  "file": "tb_124003.glb",
+  "at": [
+   0.385383,
+   51.669355
+  ],
+  "outline": [
+   [
+    0.385456,
+    51.669484
+   ],
+   [
+    0.385301,
+    51.669513
+   ],
+   [
+    0.385215,
+    51.669342
+   ],
+   [
+    0.385232,
+    51.669337
+   ],
+   [
+    0.385194,
+    51.669264
+   ],
+   [
+    0.385211,
+    51.669259
+   ],
+   [
+    0.385206,
+    51.669246
+   ],
+   [
+    0.385268,
+    51.669232
+   ],
+   [
+    0.385275,
+    51.669244
+   ],
+   [
+    0.385289,
+    51.669243
+   ],
+   [
+    0.385268,
+    51.669201
+   ],
+   [
+    0.385295,
+    51.669194
+   ],
+   [
+    0.385285,
+    51.669173
+   ],
+   [
+    0.385311,
+    51.66907
+   ],
+   [
+    0.385411,
+    51.669082
+   ],
+   [
+    0.385385,
+    51.669171
+   ],
+   [
+    0.385407,
+    51.669166
+   ],
+   [
+    0.385454,
+    51.669249
+   ],
+   [
+    0.385308,
+    51.669279
+   ],
+   [
+    0.385383,
+    51.669418
+   ],
+   [
+    0.385539,
+    51.669387
+   ],
+   [
+    0.385607,
+    51.669526
+   ],
+   [
+    0.385582,
+    51.669534
+   ],
+   [
+    0.385604,
+    51.669582
+   ],
+   [
+    0.385513,
+    51.669599
+   ],
+   [
+    0.385456,
+    51.669484
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1241,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124000,
+  "name": "Millers Mews, Fryerning Lane, Ingatestone",
+  "file": "tb_124000.glb",
+  "at": [
+   0.385257,
+   51.671719
+  ],
+  "outline": [
+   [
+    0.385349,
+    51.67188
+   ],
+   [
+    0.385297,
+    51.671804
+   ],
+   [
+    0.38535,
+    51.671789
+   ],
+   [
+    0.385262,
+    51.67169
+   ],
+   [
+    0.385055,
+    51.671764
+   ],
+   [
+    0.384978,
+    51.671685
+   ],
+   [
+    0.385278,
+    51.671582
+   ],
+   [
+    0.385427,
+    51.671746
+   ],
+   [
+    0.385414,
+    51.671749
+   ],
+   [
+    0.385429,
+    51.671768
+   ],
+   [
+    0.385442,
+    51.671765
+   ],
+   [
+    0.385493,
+    51.671844
+   ],
+   [
+    0.385349,
+    51.67188
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 3059,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123992,
+  "name": "Bell Mead flats, Bell Mead, Ingatestone",
+  "file": "tb_123992.glb",
+  "at": [
+   0.385007,
+   51.669255
+  ],
+  "outline": [
+   [
+    0.385098,
+    51.669263
+   ],
+   [
+    0.385156,
+    51.669273
+   ],
+   [
+    0.385125,
+    51.669344
+   ],
+   [
+    0.385012,
+    51.669325
+   ],
+   [
+    0.384991,
+    51.669375
+   ],
+   [
+    0.384923,
+    51.669364
+   ],
+   [
+    0.38493,
+    51.669348
+   ],
+   [
+    0.384885,
+    51.669341
+   ],
+   [
+    0.384936,
+    51.669223
+   ],
+   [
+    0.384869,
+    51.669212
+   ],
+   [
+    0.3849,
+    51.669142
+   ],
+   [
+    0.385134,
+    51.669181
+   ],
+   [
+    0.385098,
+    51.669263
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 674,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123942,
+  "name": "New house, Crown Mews, Ingatestone",
+  "file": "tb_123942.glb",
+  "at": [
+   0.384204,
+   51.669235
+  ],
+  "outline": [
+   [
+    0.384182,
+    51.669289
+   ],
+   [
+    0.384115,
+    51.669238
+   ],
+   [
+    0.384225,
+    51.669182
+   ],
+   [
+    0.384293,
+    51.669233
+   ],
+   [
+    0.384182,
+    51.669289
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 418,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123901,
+  "name": "Terraced house, Crown Mews, Ingatestone",
+  "file": "tb_123901.glb",
+  "at": [
+   0.383561,
+   51.669372
+  ],
+  "outline": [
+   [
+    0.38363,
+    51.669368
+   ],
+   [
+    0.383549,
+    51.669414
+   ],
+   [
+    0.383491,
+    51.669376
+   ],
+   [
+    0.383573,
+    51.669329
+   ],
+   [
+    0.38363,
+    51.669368
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 298,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 124022,
+  "name": "Long outbuilding, Fryerning Lane, Ingatestone",
+  "file": "tb_124022.glb",
+  "at": [
+   0.385855,
+   51.671556
+  ],
+  "outline": [
+   [
+    0.385695,
+    51.671657
+   ],
+   [
+    0.385702,
+    51.671665
+   ],
+   [
+    0.385696,
+    51.671669
+   ],
+   [
+    0.385662,
+    51.671646
+   ],
+   [
+    0.385854,
+    51.671524
+   ],
+   [
+    0.385983,
+    51.671454
+   ],
+   [
+    0.38604,
+    51.671492
+   ],
+   [
+    0.386006,
+    51.671513
+   ],
+   [
+    0.385987,
+    51.671503
+   ],
+   [
+    0.385773,
+    51.671634
+   ],
+   [
+    0.385769,
+    51.67163
+   ],
+   [
+    0.385695,
+    51.671657
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 407,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123963,
+  "name": "New house, Crown Mews, Ingatestone",
+  "file": "tb_123963.glb",
+  "at": [
+   0.384504,
+   51.6692
+  ],
+  "outline": [
+   [
+    0.384608,
+    51.66921
+   ],
+   [
+    0.384434,
+    51.669249
+   ],
+   [
+    0.384401,
+    51.66919
+   ],
+   [
+    0.384574,
+    51.669151
+   ],
+   [
+    0.384608,
+    51.66921
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 478,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 123915,
+  "name": "16 Fryerning Lane, Fryerning Lane, Ingatestone",
+  "file": "tb_123915.glb",
+  "at": [
+   0.383737,
+   51.67174
+  ],
+  "outline": [
+   [
+    0.383726,
+    51.671788
+   ],
+   [
+    0.383642,
+    51.671801
+   ],
+   [
+    0.383615,
+    51.671732
+   ],
+   [
+    0.383715,
+    51.671717
+   ],
+   [
+    0.383694,
+    51.671666
+   ],
+   [
+    0.383768,
+    51.671655
+   ],
+   [
+    0.383788,
+    51.671706
+   ],
+   [
+    0.383825,
+    51.6717
+   ],
+   [
+    0.383852,
+    51.671767
+   ],
+   [
+    0.383806,
+    51.671774
+   ],
+   [
+    0.383812,
+    51.67179
+   ],
+   [
+    0.383731,
+    51.671802
+   ],
+   [
+    0.383726,
+    51.671788
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 495,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 103115,
+  "name": "Brick lodge, Banson's Lane, Ongar",
+  "file": "tb_103115.glb",
+  "at": [
+   0.24509,
+   51.705196
+  ],
+  "outline": [
+   [
+    0.245141,
+    51.705226
+   ],
+   [
+    0.245023,
+    51.705209
+   ],
+   [
+    0.245039,
+    51.705165
+   ],
+   [
+    0.245157,
+    51.705182
+   ],
+   [
+    0.245141,
+    51.705226
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 562,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 103142,
+  "name": "Rear building behind 197 High Street, High Street, Ongar",
+  "file": "tb_103142.glb",
+  "at": [
+   0.245958,
+   51.705113
+  ],
+  "outline": [
+   [
+    0.245912,
+    51.705144
+   ],
+   [
+    0.245925,
+    51.705075
+   ],
+   [
+    0.246003,
+    51.70508
+   ],
+   [
+    0.24599,
+    51.705153
+   ],
+   [
+    0.245912,
+    51.705144
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 168,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 103127,
+  "name": "261 High Street, High Street, Ongar",
+  "file": "tb_103127.glb",
+  "at": [
+   0.245353,
+   51.706496
+  ],
+  "outline": [
+   [
+    0.245458,
+    51.706526
+   ],
+   [
+    0.245449,
+    51.706567
+   ],
+   [
+    0.245262,
+    51.70655
+   ],
+   [
+    0.245291,
+    51.706422
+   ],
+   [
+    0.245462,
+    51.706436
+   ],
+   [
+    0.245457,
+    51.706459
+   ],
+   [
+    0.245399,
+    51.706454
+   ],
+   [
+    0.245385,
+    51.706519
+   ],
+   [
+    0.245458,
+    51.706526
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 750,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 103117,
+  "name": "Building, Carters Yard, Ongar",
+  "file": "tb_103117.glb",
+  "at": [
+   0.245121,
+   51.704309
+  ],
+  "outline": [
+   [
+    0.24512,
+    51.704252
+   ],
+   [
+    0.245119,
+    51.704237
+   ],
+   [
+    0.245195,
+    51.704235
+   ],
+   [
+    0.245207,
+    51.70437
+   ],
+   [
+    0.245041,
+    51.704375
+   ],
+   [
+    0.245031,
+    51.704255
+   ],
+   [
+    0.24512,
+    51.704252
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 434,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100758,
+  "name": "M P Architects, Bansons Yard, Ongar",
+  "file": "tb_100758.glb",
+  "at": [
+   0.2439,
+   51.705808
+  ],
+  "outline": [
+   [
+    0.243963,
+    51.705902
+   ],
+   [
+    0.243771,
+    51.70587
+   ],
+   [
+    0.243838,
+    51.705714
+   ],
+   [
+    0.244029,
+    51.705745
+   ],
+   [
+    0.243963,
+    51.705902
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1244,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100753,
+  "name": "Small brick building, Bansons Yard, Ongar",
+  "file": "tb_100753.glb",
+  "at": [
+   0.243649,
+   51.706279
+  ],
+  "outline": [
+   [
+    0.243715,
+    51.706252
+   ],
+   [
+    0.243681,
+    51.706324
+   ],
+   [
+    0.243582,
+    51.706306
+   ],
+   [
+    0.243616,
+    51.706234
+   ],
+   [
+    0.243715,
+    51.706252
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 182,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100765,
+  "name": "Low brick building, Bansons Yard, Ongar",
+  "file": "tb_100765.glb",
+  "at": [
+   0.244166,
+   51.706508
+  ],
+  "outline": [
+   [
+    0.244194,
+    51.706554
+   ],
+   [
+    0.244095,
+    51.706529
+   ],
+   [
+    0.244139,
+    51.706462
+   ],
+   [
+    0.244238,
+    51.706487
+   ],
+   [
+    0.244194,
+    51.706554
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 172,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100776,
+  "name": "Building, Carters Yard, Ongar",
+  "file": "tb_100776.glb",
+  "at": [
+   0.244545,
+   51.704304
+  ],
+  "outline": [
+   [
+    0.244584,
+    51.704427
+   ],
+   [
+    0.244466,
+    51.704429
+   ],
+   [
+    0.24446,
+    51.704301
+   ],
+   [
+    0.244508,
+    51.7043
+   ],
+   [
+    0.244503,
+    51.704189
+   ],
+   [
+    0.244648,
+    51.704186
+   ],
+   [
+    0.244651,
+    51.704261
+   ],
+   [
+    0.244576,
+    51.704262
+   ],
+   [
+    0.244584,
+    51.704427
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 422,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100757,
+  "name": "Terrace, Bansons Mews, Bansons Mews, Ongar",
+  "file": "tb_100757.glb",
+  "at": [
+   0.243819,
+   51.706496
+  ],
+  "outline": [
+   [
+    0.243773,
+    51.706679
+   ],
+   [
+    0.243754,
+    51.706719
+   ],
+   [
+    0.243566,
+    51.706685
+   ],
+   [
+    0.243634,
+    51.706539
+   ],
+   [
+    0.243676,
+    51.706547
+   ],
+   [
+    0.243731,
+    51.706431
+   ],
+   [
+    0.243845,
+    51.706451
+   ],
+   [
+    0.24393,
+    51.706271
+   ],
+   [
+    0.244086,
+    51.706299
+   ],
+   [
+    0.244017,
+    51.706444
+   ],
+   [
+    0.243948,
+    51.706432
+   ],
+   [
+    0.243908,
+    51.706517
+   ],
+   [
+    0.243859,
+    51.706509
+   ],
+   [
+    0.243836,
+    51.706558
+   ],
+   [
+    0.243736,
+    51.70654
+   ],
+   [
+    0.243725,
+    51.706564
+   ],
+   [
+    0.243794,
+    51.706577
+   ],
+   [
+    0.24378,
+    51.706607
+   ],
+   [
+    0.243817,
+    51.706613
+   ],
+   [
+    0.24381,
+    51.706629
+   ],
+   [
+    0.243766,
+    51.706621
+   ],
+   [
+    0.243741,
+    51.706673
+   ],
+   [
+    0.243773,
+    51.706679
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1877,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 100766,
+  "name": "Building, Carters Yard, Ongar",
+  "file": "tb_100766.glb",
+  "at": [
+   0.244212,
+   51.704216
+  ],
+  "outline": [
+   [
+    0.24415,
+    51.704246
+   ],
+   [
+    0.244153,
+    51.704183
+   ],
+   [
+    0.244274,
+    51.704186
+   ],
+   [
+    0.24427,
+    51.704249
+   ],
+   [
+    0.24415,
+    51.704246
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 168,
+  "source": "streetview",
+  "credit": null
+ }
+]

@@ -57,15 +57,14 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       'White Hart model based on <a href="https://commons.wikimedia.org/wiki/File:The_White_Hart,_Brentwood_High_Street_-_geograph.org.uk_-_54568.jpg" target="_blank" rel="noreferrer">a 2005 photo by John Winfield</a>, CC BY-SA 2.0',
   },
-  // Ruins of the Chapel of St Thomas a Becket, High Street. OSM plot outline; the flint
-  // and brick walls, railing, plaque and parking sign follow John Salmon's Geograph
-  // photo (see tools/blender/).
+  // Ruins of the Chapel of St Thomas a Becket, High Street: tower stub, arches, broken walls,
+  // lawn and altar, on its true outline (LIDAR and aerial view). See tools/blender/brentwood-priority/.
   chapel: {
-    url: "/models/chapel.glb",
-    at: [0.30216, 51.62007],
+    url: "/models/bp_chapel.glb",
+    at: [0.302177, 51.62009],
     rotation: 0,
     credit:
-      'Chapel ruin model based on <a href="https://commons.wikimedia.org/wiki/File:St_Thomas_Chapel,_Brentwood_-_Ruin_-_geograph.org.uk_-_2657554.jpg" target="_blank" rel="noreferrer">a photo by John Salmon</a>, CC BY-SA 2.0',
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Chapel_of_St_Thomas_a_Becket,_Brentwood_-_geograph.org.uk_-_4730062.jpg">Photo</a> by PAUL FARMER, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Thomas_%C3%A0_Becket_Chapel,_Brentwood_-_geograph.org.uk_-_7382447.jpg">Photo</a> by Stephen McKay, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
   },
   // William Hunter Memorial, Shenfield Road. OSM plot outline; proportions and the
   // pink granite obelisk follow John Winfield's 2005 Geograph photo (see tools/blender/).
@@ -4427,6 +4426,1052 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   "#102313": {
     url: "/models/ta_102313.glb",
     at: [0.25115, 51.555688],
+    rotation: 0,
+  },
+  // Rising Sun pub, Ongar Road
+  "#612": {
+    url: "/models/bp_612.glb",
+    at: [0.300748, 51.625184],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1307339267788000">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=738099332514325">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=723326434020314">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1156581742936497">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1435747981073974">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2767844156750356">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Health Heart and Miracles Café block, High Street
+  "#144976": {
+    url: "/models/bp_new_1.glb",
+    at: [0.304056, 51.621054],
+    rotation: 0,
+  },
+  // Re:loved and Leila brasserie, High Street
+  "#144977": {
+    url: "/models/bp_new_2.glb",
+    at: [0.304328, 51.621165],
+    rotation: 0,
+  },
+  // Home Fix Store, High Street
+  "#144978": {
+    url: "/models/bp_new_3.glb",
+    at: [0.304578, 51.621225],
+    rotation: 0,
+  },
+  // Timpson, former bike shop and Claire's Nails, High Street
+  "#144979": {
+    url: "/models/bp_new_4.glb",
+    at: [0.302206, 51.620472],
+    rotation: 0,
+  },
+  // Heart of Gold and Yorkshire Building Society, High Street
+  "#144980": {
+    url: "/models/bp_new_5.glb",
+    at: [0.302381, 51.620533],
+    rotation: 0,
+  },
+  // Former Edinburgh Woollen Mill, High Street
+  "#144981": {
+    url: "/models/bp_new_6.glb",
+    at: [0.302506, 51.6205],
+    rotation: 0,
+  },
+  // Garden of Eden, Mr Shish and Midpoint Café Bistro, High Street
+  "#144982": {
+    url: "/models/bp_new_7.glb",
+    at: [0.29897, 51.619702],
+    rotation: 0,
+  },
+  // Pair of houses behind the trees, High Street
+  "#144983": {
+    url: "/models/bp_new_8.glb",
+    at: [0.295035, 51.618871],
+    rotation: 0,
+  },
+  // 143-149 High Street
+  "#144984": {
+    url: "/models/bp_new_9.glb",
+    at: [0.297148, 51.619293],
+    rotation: 0,
+  },
+  // Taste of India and Balti House, High Street and Hart Street
+  "#144985": {
+    url: "/models/bp_new_10.glb",
+    at: [0.298252, 51.619277],
+    rotation: 0,
+  },
+  // New Lemongrass and Roosters Piri Piri, High Street
+  "#144986": {
+    url: "/models/bp_new_11.glb",
+    at: [0.298434, 51.619294],
+    rotation: 0,
+  },
+  // Saint Francis Hospice shop, High Street
+  "#144987": {
+    url: "/models/bp_new_12.glb",
+    at: [0.300916, 51.619867],
+    rotation: 0,
+  },
+  // Las Tapas and Gadget Guru, High Street
+  "#144988": {
+    url: "/models/bp_new_13.glb",
+    at: [0.301045, 51.619898],
+    rotation: 0,
+  },
+  // Whittakers and Creatures Great & Small, High Street
+  "#144989": {
+    url: "/models/bp_new_14.glb",
+    at: [0.301208, 51.619924],
+    rotation: 0,
+  },
+  // Playroom building, High Street
+  "#144990": {
+    url: "/models/bp_new_15.glb",
+    at: [0.302564, 51.620179],
+    rotation: 0,
+  },
+  // Holland & Barrett and Bonds, High Street
+  "#144991": {
+    url: "/models/bp_new_16.glb",
+    at: [0.302787, 51.620226],
+    rotation: 0,
+  },
+  // Starbucks, Boots Hearingcare and British Heart Foundation, High Street
+  "#144992": {
+    url: "/models/bp_new_17.glb",
+    at: [0.302931, 51.620247],
+    rotation: 0,
+  },
+  // The Dairyman, High Street
+  "#144993": {
+    url: "/models/bp_new_18.glb",
+    at: [0.304573, 51.620617],
+    rotation: 0,
+  },
+  // Khoya and dental practice, High Street
+  "#144994": {
+    url: "/models/bp_new_19.glb",
+    at: [0.304177, 51.620619],
+    rotation: 0,
+  },
+  // Toni & Guy, Vision Express and The Bowl, High Street and Moores Place
+  "#144995": {
+    url: "/models/bp_new_20.glb",
+    at: [0.304086, 51.620439],
+    rotation: 0,
+  },
+  // Wilsons Corner: The Brentwood Kitchen and clock tower
+  "#144996": {
+    url: "/models/bp_new_tbk.glb",
+    at: [0.306156, 51.621075],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Brentwood_High_Street_at_the_junction_of_Ingrave_Road_-_geograph.org.uk_-_5525526.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingrave_Road,_Brentwood_-_geograph.org.uk_-_7827026.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1887147308522441">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Garages behind Clune Court, Shorter Avenue, Shenfield
+  "#34020": {
+    url: "/models/tb_34020.glb",
+    at: [0.324692, 51.630045],
+    rotation: 0,
+  },
+  // Garages behind Clune Court, Shorter Avenue, Shenfield
+  "#34007": {
+    url: "/models/tb_34007.glb",
+    at: [0.324458, 51.629989],
+    rotation: 0,
+  },
+  // Clune Court, 126 Hutton Road, Hutton Road, Shenfield
+  "#34023": {
+    url: "/models/tb_34023.glb",
+    at: [0.324824, 51.629796],
+    rotation: 0,
+  },
+  // Bungalow, Shorter Avenue, Shenfield
+  "#34011": {
+    url: "/models/tb_34011.glb",
+    at: [0.324519, 51.630156],
+    rotation: 0,
+  },
+  // House, Hutton Road, Shenfield
+  "#34035": {
+    url: "/models/tb_34035.glb",
+    at: [0.325178, 51.629887],
+    rotation: 0,
+  },
+  // House, Shorter Avenue, Shenfield
+  "#34006": {
+    url: "/models/tb_34006.glb",
+    at: [0.324455, 51.63026],
+    rotation: 0,
+  },
+  // Mistleigh Court, Shorter Avenue, Shenfield
+  "#33999": {
+    url: "/models/tb_33999.glb",
+    at: [0.324196, 51.629801],
+    rotation: 0,
+  },
+  // House, Hutton Road, Shenfield
+  "#34041": {
+    url: "/models/tb_34041.glb",
+    at: [0.3254, 51.629936],
+    rotation: 0,
+  },
+  // House, Shorter Avenue, Shenfield
+  "#34004": {
+    url: "/models/tb_34004.glb",
+    at: [0.324348, 51.630353],
+    rotation: 0,
+  },
+  // Pair of houses, Shorter Avenue, Shenfield
+  "#33991": {
+    url: "/models/tb_33991.glb",
+    at: [0.324, 51.629966],
+    rotation: 0,
+  },
+  // House, Hutton Road, Shenfield
+  "#34048": {
+    url: "/models/tb_34048.glb",
+    at: [0.325601, 51.629973],
+    rotation: 0,
+  },
+  // House, Margaret Avenue, Shenfield
+  "#34018": {
+    url: "/models/tb_34018.glb",
+    at: [0.324635, 51.630514],
+    rotation: 0,
+  },
+  // House, Margaret Avenue, Shenfield
+  "#34024": {
+    url: "/models/tb_34024.glb",
+    at: [0.324842, 51.630541],
+    rotation: 0,
+  },
+  // House, Shorter Avenue, Shenfield
+  "#34001": {
+    url: "/models/tb_34001.glb",
+    at: [0.324266, 51.630457],
+    rotation: 0,
+  },
+  // House, Shenfield Green, Shenfield
+  "#34030": {
+    url: "/models/tb_34030.glb",
+    at: [0.325035, 51.629402],
+    rotation: 0,
+  },
+  // 134 Hutton Road, Hutton Road, Shenfield
+  "#34056": {
+    url: "/models/tb_34056.glb",
+    at: [0.325789, 51.630033],
+    rotation: 0,
+  },
+  // Pair of houses, Margaret Avenue, Shenfield
+  "#34031": {
+    url: "/models/tb_34031.glb",
+    at: [0.325101, 51.630605],
+    rotation: 0,
+  },
+  // House, Hutton Road, Shenfield
+  "#34064": {
+    url: "/models/tb_34064.glb",
+    at: [0.325975, 51.630075],
+    rotation: 0,
+  },
+  // House, Shenfield Green, Shenfield
+  "#34034": {
+    url: "/models/tb_34034.glb",
+    at: [0.325169, 51.629253],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_5397877.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017772.jpg">Photo</a> by Malc McDonald, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Pair of houses, Margaret Avenue, Shenfield
+  "#34039": {
+    url: "/models/tb_34039.glb",
+    at: [0.325368, 51.630654],
+    rotation: 0,
+  },
+  // House, Shorter Avenue, Shenfield
+  "#33997": {
+    url: "/models/tb_33997.glb",
+    at: [0.324141, 51.630705],
+    rotation: 0,
+  },
+  // House, Margaret Avenue, Shenfield
+  "#34045": {
+    url: "/models/tb_34045.glb",
+    at: [0.32553, 51.630672],
+    rotation: 0,
+  },
+  // House, Shenfield Green, Shenfield
+  "#34065": {
+    url: "/models/tb_34065.glb",
+    at: [0.326014, 51.629665],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_4465019.jpg">Photo</a> by Glyn Baker, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017791.jpg">Photo</a> by Malc McDonald, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // House, Shorter Avenue, Shenfield
+  "#33996": {
+    url: "/models/tb_33996.glb",
+    at: [0.32411, 51.630786],
+    rotation: 0,
+  },
+  // House, Hutton Road, Shenfield
+  "#34000": {
+    url: "/models/tb_34000.glb",
+    at: [0.324261, 51.629137],
+    rotation: 0,
+  },
+  // Pair of houses, Margaret Avenue, Shenfield
+  "#34051": {
+    url: "/models/tb_34051.glb",
+    at: [0.325669, 51.630705],
+    rotation: 0,
+  },
+  // Chalet bungalow, Margaret Avenue, Shenfield
+  "#34016": {
+    url: "/models/tb_34016.glb",
+    at: [0.324618, 51.630904],
+    rotation: 0,
+  },
+  // Rebuilt house, Shenfield Green, Shenfield
+  "#34036": {
+    url: "/models/tb_34036.glb",
+    at: [0.325267, 51.629112],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017772.jpg">Photo</a> by Malc McDonald, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Bungalow, Margaret Avenue, Shenfield
+  "#34022": {
+    url: "/models/tb_34022.glb",
+    at: [0.324794, 51.630923],
+    rotation: 0,
+  },
+  // House, Margaret Avenue, Shenfield
+  "#34028": {
+    url: "/models/tb_34028.glb",
+    at: [0.324951, 51.630944],
+    rotation: 0,
+  },
+  // Pair of houses, Shenfield Green, Shenfield
+  "#34071": {
+    url: "/models/tb_34071.glb",
+    at: [0.326122, 51.629523],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_4465019.jpg">Photo</a> by Glyn Baker, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017791.jpg">Photo</a> by Malc McDonald, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // House, Shorter Avenue, Shenfield
+  "#33992": {
+    url: "/models/tb_33992.glb",
+    at: [0.324027, 51.630861],
+    rotation: 0,
+  },
+  // Bungalow, Hutton Road, Shenfield
+  "#33995": {
+    url: "/models/tb_33995.glb",
+    at: [0.32408, 51.629072],
+    rotation: 0,
+  },
+  // House, Shenfield Green, Shenfield
+  "#34042": {
+    url: "/models/tb_34042.glb",
+    at: [0.325449, 51.629069],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_5397877.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017772.jpg">Photo</a> by Malc McDonald, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Pair of houses, Margaret Avenue, Shenfield
+  "#34060": {
+    url: "/models/tb_34060.glb",
+    at: [0.325834, 51.630754],
+    rotation: 0,
+  },
+  // Rockleigh Court, Hutton Road, Shenfield
+  "#34081": {
+    url: "/models/tb_34081.glb",
+    at: [0.326367, 51.630332],
+    rotation: 0,
+  },
+  // Outbuilding, Hutton Road, Shenfield
+  "#34083": {
+    url: "/models/tb_34083.glb",
+    at: [0.326452, 51.629736],
+    rotation: 0,
+  },
+  // House, Shenfield Green, Shenfield
+  "#34047": {
+    url: "/models/tb_34047.glb",
+    at: [0.325592, 51.629024],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_5397877.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017772.jpg">Photo</a> by Malc McDonald, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // House, Shenfield Green, Shenfield
+  "#34078": {
+    url: "/models/tb_34078.glb",
+    at: [0.326242, 51.629376],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_4465019.jpg">Photo</a> by Glyn Baker, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017791.jpg">Photo</a> by Malc McDonald, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Row of bungalows, Margaret Avenue, Shenfield
+  "#34038": {
+    url: "/models/tb_34038.glb",
+    at: [0.325308, 51.631044],
+    rotation: 0,
+  },
+  // House, Shenfield Green, Shenfield
+  "#34075": {
+    url: "/models/tb_34075.glb",
+    at: [0.326194, 51.629261],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_4465019.jpg">Photo</a> by Glyn Baker, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017791.jpg">Photo</a> by Malc McDonald, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Pair of houses, Shenfield Green, Shenfield
+  "#34061": {
+    url: "/models/tb_34061.glb",
+    at: [0.325892, 51.62906],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_5397877.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017772.jpg">Photo</a> by Malc McDonald, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Pair of houses, Margaret Avenue, Shenfield
+  "#34067": {
+    url: "/models/tb_34067.glb",
+    at: [0.326079, 51.630812],
+    rotation: 0,
+  },
+  // House, Shenfield Green, Shenfield
+  "#34070": {
+    url: "/models/tb_34070.glb",
+    at: [0.326102, 51.629167],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_5397877.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green,_Brentwood_-_geograph.org.uk_-_8017772.jpg">Photo</a> by Malc McDonald, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // House, Hutton Road, Shenfield
+  "#34090": {
+    url: "/models/tb_34090.glb",
+    at: [0.326622, 51.629754],
+    rotation: 0,
+  },
+  // Garage, Shenfield Green, Shenfield
+  "#34055": {
+    url: "/models/tb_34055.glb",
+    at: [0.325787, 51.628899],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Green_-_geograph.org.uk_-_5397877.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Garage, Shenfield Green, Shenfield
+  "#34017": {
+    url: "/models/tb_34017.glb",
+    at: [0.324625, 51.628711],
+    rotation: 0,
+  },
+  // House, Hutton Road, Shenfield
+  "#34099": {
+    url: "/models/tb_34099.glb",
+    at: [0.326822, 51.629805],
+    rotation: 0,
+  },
+  // Pair of houses, Margaret Avenue, Shenfield
+  "#34079": {
+    url: "/models/tb_34079.glb",
+    at: [0.326318, 51.630876],
+    rotation: 0,
+  },
+  // House, Friar's Close, Shenfield Green, Shenfield
+  "#34027": {
+    url: "/models/tb_34027.glb",
+    at: [0.324902, 51.628645],
+    rotation: 0,
+  },
+  // Pair of houses, Shorter Avenue, Shenfield
+  "#32696": {
+    url: "/models/tb_32696.glb",
+    at: [0.323879, 51.630143],
+    rotation: 0,
+  },
+  // Bungalow, Shorter Avenue, Shenfield
+  "#32693": {
+    url: "/models/tb_32693.glb",
+    at: [0.323815, 51.630283],
+    rotation: 0,
+  },
+  // Pair of houses, Shorter Avenue, Shenfield
+  "#32688": {
+    url: "/models/tb_32688.glb",
+    at: [0.323721, 51.63041],
+    rotation: 0,
+  },
+  // Garages, Ardleigh Court, Shenfield
+  "#32682": {
+    url: "/models/tb_32682.glb",
+    at: [0.32352, 51.62982],
+    rotation: 0,
+  },
+  // House, Shorter Avenue, Shenfield
+  "#32685": {
+    url: "/models/tb_32685.glb",
+    at: [0.323634, 51.630573],
+    rotation: 0,
+  },
+  // House, Shorter Avenue, Shenfield
+  "#32683": {
+    url: "/models/tb_32683.glb",
+    at: [0.323544, 51.630647],
+    rotation: 0,
+  },
+  // Garages, Ardleigh Court, Shenfield
+  "#32674": {
+    url: "/models/tb_32674.glb",
+    at: [0.323322, 51.630508],
+    rotation: 0,
+  },
+  // Ardleigh Lodge, Ardleigh Court, Shenfield
+  "#32668": {
+    url: "/models/tb_32668.glb",
+    at: [0.323181, 51.629549],
+    rotation: 0,
+  },
+  // House, Shorter Avenue, Shenfield
+  "#32679": {
+    url: "/models/tb_32679.glb",
+    at: [0.323494, 51.630729],
+    rotation: 0,
+  },
+  // House, Shorter Avenue, Shenfield
+  "#32700": {
+    url: "/models/tb_32700.glb",
+    at: [0.323978, 51.630944],
+    rotation: 0,
+  },
+  // Ardleigh Court flats, Ardleigh Court, Shenfield
+  "#32659": {
+    url: "/models/tb_32659.glb",
+    at: [0.32301, 51.62983],
+    rotation: 0,
+  },
+  // Bungalow, Hutton Road, Shenfield
+  "#32697": {
+    url: "/models/tb_32697.glb",
+    at: [0.323886, 51.62903],
+    rotation: 0,
+  },
+  // House, Shorter Avenue, Shenfield
+  "#32699": {
+    url: "/models/tb_32699.glb",
+    at: [0.323964, 51.631019],
+    rotation: 0,
+  },
+  // House, Shorter Avenue, Shenfield
+  "#32677": {
+    url: "/models/tb_32677.glb",
+    at: [0.323447, 51.630818],
+    rotation: 0,
+  },
+  // House, Hutton Road, Shenfield
+  "#32687": {
+    url: "/models/tb_32687.glb",
+    at: [0.323702, 51.629003],
+    rotation: 0,
+  },
+  // Ardleigh Court flats, Ardleigh Court, Shenfield
+  "#32651": {
+    url: "/models/tb_32651.glb",
+    at: [0.322773, 51.630185],
+    rotation: 0,
+  },
+  // House, Hutton Road, Shenfield
+  "#32681": {
+    url: "/models/tb_32681.glb",
+    at: [0.323512, 51.628963],
+    rotation: 0,
+  },
+  // Ardleigh Court flats, Ardleigh Court, Shenfield
+  "#32654": {
+    url: "/models/tb_32654.glb",
+    at: [0.322811, 51.630459],
+    rotation: 0,
+  },
+  // Two-storey block, Ardleigh Court, Shenfield
+  "#32646": {
+    url: "/models/tb_32646.glb",
+    at: [0.32265, 51.629851],
+    rotation: 0,
+  },
+  // 3 Market Place, Market Place, Ingatestone
+  "#123951": {
+    url: "/models/tb_123951.glb",
+    at: [0.384382, 51.67068],
+    rotation: 0,
+  },
+  // Rear building, High Street, Ingatestone
+  "#123967": {
+    url: "/models/tb_123967.glb",
+    at: [0.384618, 51.670265],
+    rotation: 0,
+  },
+  // Rear building, High Street, Ingatestone
+  "#123981": {
+    url: "/models/tb_123981.glb",
+    at: [0.384841, 51.670211],
+    rotation: 0,
+  },
+  // 7 Market Place, Market Place, Ingatestone
+  "#123936": {
+    url: "/models/tb_123936.glb",
+    at: [0.384116, 51.670721],
+    rotation: 0,
+  },
+  // 17-23 The Limes, The Limes, Ingatestone
+  "#124005": {
+    url: "/models/tb_124005.glb",
+    at: [0.385416, 51.670568],
+    rotation: 0,
+  },
+  // Garages, Market Place, Ingatestone
+  "#123966": {
+    url: "/models/tb_123966.glb",
+    at: [0.38459, 51.67104],
+    rotation: 0,
+  },
+  // Chapel House, 13 Market Place, Market Place, Ingatestone
+  "#123920": {
+    url: "/models/tb_123920.glb",
+    at: [0.383782, 51.67081],
+    rotation: 0,
+  },
+  // Garage, The Limes, Ingatestone
+  "#123997": {
+    url: "/models/tb_123997.glb",
+    at: [0.385165, 51.670034],
+    rotation: 0,
+  },
+  // Flats, The Limes, Ingatestone
+  "#124011": {
+    url: "/models/tb_124011.glb",
+    at: [0.385554, 51.670531],
+    rotation: 0,
+  },
+  // Laburnum Cottage, 16 Market Place, Market Place, Ingatestone
+  "#123940": {
+    url: "/models/tb_123940.glb",
+    at: [0.384188, 51.671095],
+    rotation: 0,
+  },
+  // Rear building, High Street, Ingatestone
+  "#123986": {
+    url: "/models/tb_123986.glb",
+    at: [0.384929, 51.671141],
+    rotation: 0,
+  },
+  // Pair of houses, Chapel Croft, Ingatestone
+  "#123897": {
+    url: "/models/tb_123897.glb",
+    at: [0.383526, 51.670605],
+    rotation: 0,
+  },
+  // Flats, The Limes, Ingatestone
+  "#124016": {
+    url: "/models/tb_124016.glb",
+    at: [0.385694, 51.670497],
+    rotation: 0,
+  },
+  // Summerfields flats, Summerfields, Ingatestone
+  "#123993": {
+    url: "/models/tb_123993.glb",
+    at: [0.385036, 51.669867],
+    rotation: 0,
+  },
+  // 4 The Limes, The Limes, Ingatestone
+  "#124008": {
+    url: "/models/tb_124008.glb",
+    at: [0.385461, 51.670005],
+    rotation: 0,
+  },
+  // House, Chapel Croft, Ingatestone
+  "#123895": {
+    url: "/models/tb_123895.glb",
+    at: [0.383472, 51.670828],
+    rotation: 0,
+  },
+  // Stones bar, 1-3 Bell Mead, Bell Mead, Ingatestone
+  "#123928": {
+    url: "/models/tb_123928.glb",
+    at: [0.38394, 51.669868],
+    rotation: 0,
+  },
+  // 41-47 The Limes, The Limes, Ingatestone
+  "#124021": {
+    url: "/models/tb_124021.glb",
+    at: [0.385835, 51.67046],
+    rotation: 0,
+  },
+  // Bakers House, 33-35 Bakers Lane, Bakers Lane, Ingatestone
+  "#123932": {
+    url: "/models/tb_123932.glb",
+    at: [0.384035, 51.671216],
+    rotation: 0,
+  },
+  // House, Chapel Croft, Ingatestone
+  "#123899": {
+    url: "/models/tb_123899.glb",
+    at: [0.383553, 51.670972],
+    rotation: 0,
+  },
+  // 9 Bakers Mews, Bakers Mews, Ingatestone
+  "#123962": {
+    url: "/models/tb_123962.glb",
+    at: [0.384491, 51.671299],
+    rotation: 0,
+  },
+  // 10 Bakers Mews, Bakers Mews, Ingatestone
+  "#123954": {
+    url: "/models/tb_123954.glb",
+    at: [0.384399, 51.671324],
+    rotation: 0,
+  },
+  // Garages, Bakers Lane, Ingatestone
+  "#123990": {
+    url: "/models/tb_123990.glb",
+    at: [0.385003, 51.671292],
+    rotation: 0,
+  },
+  // Garages, The Limes, Ingatestone
+  "#124020": {
+    url: "/models/tb_124020.glb",
+    at: [0.385832, 51.670244],
+    rotation: 0,
+  },
+  // Outbuilding, Star Lane, Ingatestone
+  "#124019": {
+    url: "/models/tb_124019.glb",
+    at: [0.385793, 51.670879],
+    rotation: 0,
+  },
+  // Choughs, 32 Bakers Lane, Bakers Lane, Ingatestone
+  "#123919": {
+    url: "/models/tb_123919.glb",
+    at: [0.383782, 51.671194],
+    rotation: 0,
+  },
+  // 11 Bakers Mews, Bakers Mews, Ingatestone
+  "#123948": {
+    url: "/models/tb_123948.glb",
+    at: [0.384305, 51.671349],
+    rotation: 0,
+  },
+  // Boarded house, Elston Court, Ingatestone
+  "#123879": {
+    url: "/models/tb_123879.glb",
+    at: [0.383226, 51.670279],
+    rotation: 0,
+  },
+  // Summerfields building, Summerfields, Ingatestone
+  "#124014": {
+    url: "/models/tb_124014.glb",
+    at: [0.385657, 51.669922],
+    rotation: 0,
+  },
+  // 12 Bakers Mews, Bakers Mews, Ingatestone
+  "#123943": {
+    url: "/models/tb_123943.glb",
+    at: [0.384213, 51.671375],
+    rotation: 0,
+  },
+  // The New Folly surgery, Bell Mead, Ingatestone
+  "#123976": {
+    url: "/models/tb_123976.glb",
+    at: [0.384777, 51.669624],
+    rotation: 0,
+  },
+  // St Erconwald's, Star Lane, Ingatestone
+  "#124025": {
+    url: "/models/tb_124025.glb",
+    at: [0.385991, 51.670725],
+    rotation: 0,
+  },
+  // 7 Bakers Mews, Bakers Mews, Ingatestone
+  "#123984": {
+    url: "/models/tb_123984.glb",
+    at: [0.384864, 51.671403],
+    rotation: 0,
+  },
+  // 120 High Street, rear building, Elston Court, Ingatestone
+  "#123886": {
+    url: "/models/tb_123886.glb",
+    at: [0.383356, 51.670005],
+    rotation: 0,
+  },
+  // 8 Bakers Mews, Bakers Mews, Ingatestone
+  "#123987": {
+    url: "/models/tb_123987.glb",
+    at: [0.384945, 51.671398],
+    rotation: 0,
+  },
+  // House, Chapel Croft, Ingatestone
+  "#123888": {
+    url: "/models/tb_123888.glb",
+    at: [0.383383, 51.671051],
+    rotation: 0,
+  },
+  // 6 Bakers Mews, Bakers Mews, Ingatestone
+  "#123978": {
+    url: "/models/tb_123978.glb",
+    at: [0.384803, 51.671429],
+    rotation: 0,
+  },
+  // The Old Folly, off High Street, Ingatestone
+  "#124029": {
+    url: "/models/tb_124029.glb",
+    at: [0.386087, 51.67049],
+    rotation: 0,
+  },
+  // House, Chapel Croft, Ingatestone
+  "#123880": {
+    url: "/models/tb_123880.glb",
+    at: [0.383247, 51.670921],
+    rotation: 0,
+  },
+  // 49-59 The Limes, The Limes, Ingatestone
+  "#124024": {
+    url: "/models/tb_124024.glb",
+    at: [0.385945, 51.670084],
+    rotation: 0,
+  },
+  // Garages and sheds, Elston Court, Ingatestone
+  "#123864": {
+    url: "/models/tb_123864.glb",
+    at: [0.383024, 51.670406],
+    rotation: 0,
+  },
+  // House, Bakers Lane, Ingatestone
+  "#123924": {
+    url: "/models/tb_123924.glb",
+    at: [0.383897, 51.671392],
+    rotation: 0,
+  },
+  // Summerfields flats, Summerfields, Ingatestone
+  "#124013": {
+    url: "/models/tb_124013.glb",
+    at: [0.385566, 51.669744],
+    rotation: 0,
+  },
+  // Outbuilding, Market Place, Ingatestone
+  "#123910": {
+    url: "/models/tb_123910.glb",
+    at: [0.383671, 51.671326],
+    rotation: 0,
+  },
+  // Outbuilding, Norton Road, Ingatestone
+  "#123871": {
+    url: "/models/tb_123871.glb",
+    at: [0.38312, 51.67001],
+    rotation: 0,
+  },
+  // Summerfields, low block, Summerfields, Ingatestone
+  "#123999": {
+    url: "/models/tb_123999.glb",
+    at: [0.385197, 51.669529],
+    rotation: 0,
+  },
+  // Garages, Crown Mews, Ingatestone
+  "#123903": {
+    url: "/models/tb_123903.glb",
+    at: [0.383585, 51.669634],
+    rotation: 0,
+  },
+  // 67 High Street, garages, Crown Mews, Ingatestone
+  "#123894": {
+    url: "/models/tb_123894.glb",
+    at: [0.383445, 51.669696],
+    rotation: 0,
+  },
+  // Bakers Lane flats, Bakers Lane, Ingatestone
+  "#123956": {
+    url: "/models/tb_123956.glb",
+    at: [0.38442, 51.6716],
+    rotation: 0,
+  },
+  // Rear building, High Street, Ingatestone
+  "#124004": {
+    url: "/models/tb_124004.glb",
+    at: [0.385415, 51.671484],
+    rotation: 0,
+  },
+  // Garages, Crown Mews, Ingatestone
+  "#123941": {
+    url: "/models/tb_123941.glb",
+    at: [0.384203, 51.669416],
+    rotation: 0,
+  },
+  // House, Chapel Croft, Ingatestone
+  "#123846": {
+    url: "/models/tb_123846.glb",
+    at: [0.382746, 51.670611],
+    rotation: 0,
+  },
+  // Old Market Place, Chapel Croft, Ingatestone
+  "#123866": {
+    url: "/models/tb_123866.glb",
+    at: [0.383031, 51.671201],
+    rotation: 0,
+  },
+  // Terraced house, Crown Mews, Ingatestone
+  "#123911": {
+    url: "/models/tb_123911.glb",
+    at: [0.383674, 51.669448],
+    rotation: 0,
+  },
+  // New house, Crown Mews, Ingatestone
+  "#123959": {
+    url: "/models/tb_123959.glb",
+    at: [0.384464, 51.669309],
+    rotation: 0,
+  },
+  // New house, Crown Mews, Ingatestone
+  "#123927": {
+    url: "/models/tb_123927.glb",
+    at: [0.383935, 51.669365],
+    rotation: 0,
+  },
+  // Outbuilding, Crown Mews, Ingatestone
+  "#123892": {
+    url: "/models/tb_123892.glb",
+    at: [0.383427, 51.669511],
+    rotation: 0,
+  },
+  // New house, Crown Mews, Ingatestone
+  "#123930": {
+    url: "/models/tb_123930.glb",
+    at: [0.383992, 51.669336],
+    rotation: 0,
+  },
+  // Pair of houses, Bakers Lane, Ingatestone
+  "#123933": {
+    url: "/models/tb_123933.glb",
+    at: [0.384058, 51.671712],
+    rotation: 0,
+  },
+  // Terraced house, Crown Mews, Ingatestone
+  "#123906": {
+    url: "/models/tb_123906.glb",
+    at: [0.383618, 51.66941],
+    rotation: 0,
+  },
+  // New house, Crown Mews, Ingatestone
+  "#123935": {
+    url: "/models/tb_123935.glb",
+    at: [0.384086, 51.669296],
+    rotation: 0,
+  },
+  // Summerfields flats, Summerfields, Ingatestone
+  "#124003": {
+    url: "/models/tb_124003.glb",
+    at: [0.385383, 51.669355],
+    rotation: 0,
+  },
+  // Millers Mews, Fryerning Lane, Ingatestone
+  "#124000": {
+    url: "/models/tb_124000.glb",
+    at: [0.385257, 51.671719],
+    rotation: 0,
+  },
+  // Bell Mead flats, Bell Mead, Ingatestone
+  "#123992": {
+    url: "/models/tb_123992.glb",
+    at: [0.385007, 51.669255],
+    rotation: 0,
+  },
+  // New house, Crown Mews, Ingatestone
+  "#123942": {
+    url: "/models/tb_123942.glb",
+    at: [0.384204, 51.669235],
+    rotation: 0,
+  },
+  // Terraced house, Crown Mews, Ingatestone
+  "#123901": {
+    url: "/models/tb_123901.glb",
+    at: [0.383561, 51.669372],
+    rotation: 0,
+  },
+  // Long outbuilding, Fryerning Lane, Ingatestone
+  "#124022": {
+    url: "/models/tb_124022.glb",
+    at: [0.385855, 51.671556],
+    rotation: 0,
+  },
+  // New house, Crown Mews, Ingatestone
+  "#123963": {
+    url: "/models/tb_123963.glb",
+    at: [0.384504, 51.6692],
+    rotation: 0,
+  },
+  // 16 Fryerning Lane, Fryerning Lane, Ingatestone
+  "#123915": {
+    url: "/models/tb_123915.glb",
+    at: [0.383737, 51.67174],
+    rotation: 0,
+  },
+  // Brick lodge, Banson's Lane, Ongar
+  "#103115": {
+    url: "/models/tb_103115.glb",
+    at: [0.24509, 51.705196],
+    rotation: 0,
+  },
+  // Rear building behind 197 High Street, High Street, Ongar
+  "#103142": {
+    url: "/models/tb_103142.glb",
+    at: [0.245958, 51.705113],
+    rotation: 0,
+  },
+  // 261 High Street, High Street, Ongar
+  "#103127": {
+    url: "/models/tb_103127.glb",
+    at: [0.245353, 51.706496],
+    rotation: 0,
+  },
+  // Building, Carters Yard, Ongar
+  "#103117": {
+    url: "/models/tb_103117.glb",
+    at: [0.245121, 51.704309],
+    rotation: 0,
+  },
+  // M P Architects, Bansons Yard, Ongar
+  "#100758": {
+    url: "/models/tb_100758.glb",
+    at: [0.2439, 51.705808],
+    rotation: 0,
+  },
+  // Small brick building, Bansons Yard, Ongar
+  "#100753": {
+    url: "/models/tb_100753.glb",
+    at: [0.243649, 51.706279],
+    rotation: 0,
+  },
+  // Low brick building, Bansons Yard, Ongar
+  "#100765": {
+    url: "/models/tb_100765.glb",
+    at: [0.244166, 51.706508],
+    rotation: 0,
+  },
+  // Building, Carters Yard, Ongar
+  "#100776": {
+    url: "/models/tb_100776.glb",
+    at: [0.244545, 51.704304],
+    rotation: 0,
+  },
+  // Terrace, Bansons Mews, Bansons Mews, Ongar
+  "#100757": {
+    url: "/models/tb_100757.glb",
+    at: [0.243819, 51.706496],
+    rotation: 0,
+  },
+  // Building, Carters Yard, Ongar
+  "#100766": {
+    url: "/models/tb_100766.glb",
+    at: [0.244212, 51.704216],
     rotation: 0,
   },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },

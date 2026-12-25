@@ -31,5 +31,1153 @@
   ],
   "n": "12-14 Regent Way",
   "why": "Pair of bungalows missing from Overture buildings. Outline estimated from Street View and address points, Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 11.8,
+  "a": 471,
+  "c": [
+   0.304056,
+   51.621054
+  ],
+  "g": [
+   [
+    0.303909,
+    51.620921
+   ],
+   [
+    0.304283,
+    51.62104
+   ],
+   [
+    0.304158,
+    51.621192
+   ],
+   [
+    0.303976,
+    51.621135
+   ],
+   [
+    0.304016,
+    51.621087
+   ],
+   [
+    0.303993,
+    51.621079
+   ],
+   [
+    0.30401,
+    51.621058
+   ],
+   [
+    0.303962,
+    51.621043
+   ],
+   [
+    0.303916,
+    51.6211
+   ],
+   [
+    0.30384,
+    51.621076
+   ],
+   [
+    0.303886,
+    51.621019
+   ],
+   [
+    0.30384,
+    51.621004
+   ],
+   [
+    0.303909,
+    51.620921
+   ]
+  ],
+  "n": "Health Heart and Miracles Café",
+  "why": "Health Heart and Miracles Café block, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 7.9,
+  "a": 385,
+  "c": [
+   0.304328,
+   51.621165
+  ],
+  "g": [
+   [
+    0.304283,
+    51.62104
+   ],
+   [
+    0.304501,
+    51.62111
+   ],
+   [
+    0.304464,
+    51.621159
+   ],
+   [
+    0.304478,
+    51.621162
+   ],
+   [
+    0.304375,
+    51.621288
+   ],
+   [
+    0.304348,
+    51.621282
+   ],
+   [
+    0.304197,
+    51.621234
+   ],
+   [
+    0.304158,
+    51.621192
+   ],
+   [
+    0.304283,
+    51.62104
+   ]
+  ],
+  "n": "Re:loved and Leila brasserie",
+  "why": "Re:loved and Leila brasserie, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 9.6,
+  "a": 187,
+  "c": [
+   0.304578,
+   51.621224
+  ],
+  "g": [
+   [
+    0.304575,
+    51.621133
+   ],
+   [
+    0.304714,
+    51.621172
+   ],
+   [
+    0.304675,
+    51.621232
+   ],
+   [
+    0.304641,
+    51.621226
+   ],
+   [
+    0.304625,
+    51.621246
+   ],
+   [
+    0.304563,
+    51.621321
+   ],
+   [
+    0.304446,
+    51.621285
+   ],
+   [
+    0.304575,
+    51.621133
+   ]
+  ],
+  "n": "Home Fix Store",
+  "why": "Home Fix Store, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 7.9,
+  "a": 311,
+  "c": [
+   0.302206,
+   51.620472
+  ],
+  "g": [
+   [
+    0.30213,
+    51.620333
+   ],
+   [
+    0.302303,
+    51.620372
+   ],
+   [
+    0.302248,
+    51.620465
+   ],
+   [
+    0.302312,
+    51.620479
+   ],
+   [
+    0.302301,
+    51.620536
+   ],
+   [
+    0.30227,
+    51.620615
+   ],
+   [
+    0.302137,
+    51.620586
+   ],
+   [
+    0.302136,
+    51.620489
+   ],
+   [
+    0.302117,
+    51.620487
+   ],
+   [
+    0.30213,
+    51.620408
+   ],
+   [
+    0.302095,
+    51.6204
+   ],
+   [
+    0.30213,
+    51.620333
+   ]
+  ],
+  "n": "Timpson, former bike shop and Claire's Nails",
+  "why": "Timpson, former bike shop and Claire's Nails, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 14.4,
+  "a": 368,
+  "c": [
+   0.30238,
+   51.620533
+  ],
+  "g": [
+   [
+    0.302303,
+    51.620371
+   ],
+   [
+    0.302475,
+    51.62042
+   ],
+   [
+    0.302418,
+    51.620502
+   ],
+   [
+    0.302459,
+    51.620513
+   ],
+   [
+    0.302436,
+    51.620555
+   ],
+   [
+    0.30253,
+    51.620579
+   ],
+   [
+    0.302462,
+    51.620678
+   ],
+   [
+    0.302302,
+    51.620644
+   ],
+   [
+    0.302273,
+    51.620616
+   ],
+   [
+    0.302303,
+    51.620536
+   ],
+   [
+    0.302315,
+    51.620472
+   ],
+   [
+    0.302256,
+    51.620453
+   ],
+   [
+    0.302303,
+    51.620371
+   ]
+  ],
+  "n": "Heart of Gold and Yorkshire Building Society",
+  "why": "Heart of Gold and Yorkshire Building Society, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 7.5,
+  "a": 127,
+  "c": [
+   0.302506,
+   51.6205
+  ],
+  "g": [
+   [
+    0.302475,
+    51.62042
+   ],
+   [
+    0.3026,
+    51.620472
+   ],
+   [
+    0.302532,
+    51.620578
+   ],
+   [
+    0.302438,
+    51.620555
+   ],
+   [
+    0.302461,
+    51.620513
+   ],
+   [
+    0.302418,
+    51.620502
+   ],
+   [
+    0.302475,
+    51.62042
+   ]
+  ],
+  "n": "Former Edinburgh Woollen Mill",
+  "why": "Former Edinburgh Woollen Mill, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 10.1,
+  "a": 177,
+  "c": [
+   0.298969,
+   51.619702
+  ],
+  "g": [
+   [
+    0.2989,
+    51.619624
+   ],
+   [
+    0.299107,
+    51.619675
+   ],
+   [
+    0.299072,
+    51.619773
+   ],
+   [
+    0.299004,
+    51.619769
+   ],
+   [
+    0.299019,
+    51.619721
+   ],
+   [
+    0.298934,
+    51.619699
+   ],
+   [
+    0.2989,
+    51.619771
+   ],
+   [
+    0.298825,
+    51.619769
+   ],
+   [
+    0.2989,
+    51.619624
+   ]
+  ],
+  "n": "Garden of Eden, Mr Shish and Midpoint Café Bistro",
+  "why": "Garden of Eden, Mr Shish and Midpoint Café Bistro, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "home",
+  "h": 10.6,
+  "a": 177,
+  "c": [
+   0.295034,
+   51.618871
+  ],
+  "g": [
+   [
+    0.294896,
+    51.618869
+   ],
+   [
+    0.295029,
+    51.618774
+   ],
+   [
+    0.295065,
+    51.618794
+   ],
+   [
+    0.295031,
+    51.618818
+   ],
+   [
+    0.29512,
+    51.618865
+   ],
+   [
+    0.295153,
+    51.618842
+   ],
+   [
+    0.295189,
+    51.618861
+   ],
+   [
+    0.295056,
+    51.618956
+   ],
+   [
+    0.294896,
+    51.618869
+   ]
+  ],
+  "why": "Pair of houses behind the trees, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 9.1,
+  "a": 240,
+  "c": [
+   0.297148,
+   51.619293
+  ],
+  "g": [
+   [
+    0.297103,
+    51.619204
+   ],
+   [
+    0.297306,
+    51.619251
+   ],
+   [
+    0.297264,
+    51.619323
+   ],
+   [
+    0.29722,
+    51.619331
+   ],
+   [
+    0.297202,
+    51.619361
+   ],
+   [
+    0.296986,
+    51.619359
+   ],
+   [
+    0.29701,
+    51.619305
+   ],
+   [
+    0.297048,
+    51.619296
+   ],
+   [
+    0.297103,
+    51.619204
+   ]
+  ],
+  "n": "143-149 High Street",
+  "why": "143-149 High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 10.1,
+  "a": 240,
+  "c": [
+   0.298253,
+   51.619277
+  ],
+  "g": [
+   [
+    0.298099,
+    51.61932
+   ],
+   [
+    0.298131,
+    51.619247
+   ],
+   [
+    0.298197,
+    51.619258
+   ],
+   [
+    0.298203,
+    51.619193
+   ],
+   [
+    0.298353,
+    51.619195
+   ],
+   [
+    0.298358,
+    51.619272
+   ],
+   [
+    0.298346,
+    51.619366
+   ],
+   [
+    0.298099,
+    51.61932
+   ]
+  ],
+  "n": "Taste of India and Balti House",
+  "why": "Taste of India and Balti House, High Street and Hart Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 9.6,
+  "a": 183,
+  "c": [
+   0.298434,
+   51.619295
+  ],
+  "g": [
+   [
+    0.298346,
+    51.619366
+   ],
+   [
+    0.298358,
+    51.619272
+   ],
+   [
+    0.298372,
+    51.619203
+   ],
+   [
+    0.298451,
+    51.619216
+   ],
+   [
+    0.298451,
+    51.619274
+   ],
+   [
+    0.298475,
+    51.619276
+   ],
+   [
+    0.298483,
+    51.619229
+   ],
+   [
+    0.298555,
+    51.619236
+   ],
+   [
+    0.298525,
+    51.619307
+   ],
+   [
+    0.298505,
+    51.619313
+   ],
+   [
+    0.298463,
+    51.619378
+   ],
+   [
+    0.298459,
+    51.619386
+   ],
+   [
+    0.298346,
+    51.619366
+   ]
+  ],
+  "n": "New Lemongrass and Roosters Piri Piri",
+  "why": "New Lemongrass and Roosters Piri Piri, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 6.5,
+  "a": 122,
+  "c": [
+   0.300916,
+   51.619868
+  ],
+  "g": [
+   [
+    0.300825,
+    51.61992
+   ],
+   [
+    0.300911,
+    51.619782
+   ],
+   [
+    0.30094,
+    51.61979
+   ],
+   [
+    0.300996,
+    51.619809
+   ],
+   [
+    0.300941,
+    51.619948
+   ],
+   [
+    0.300825,
+    51.61992
+   ]
+  ],
+  "n": "Saint Francis Hospice shop",
+  "why": "Saint Francis Hospice shop, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 8.4,
+  "a": 175,
+  "c": [
+   0.301045,
+   51.619898
+  ],
+  "g": [
+   [
+    0.300941,
+    51.619948
+   ],
+   [
+    0.300996,
+    51.619809
+   ],
+   [
+    0.301005,
+    51.619803
+   ],
+   [
+    0.301073,
+    51.619809
+   ],
+   [
+    0.301048,
+    51.619877
+   ],
+   [
+    0.301096,
+    51.619879
+   ],
+   [
+    0.301109,
+    51.619845
+   ],
+   [
+    0.301164,
+    51.61985
+   ],
+   [
+    0.301136,
+    51.619904
+   ],
+   [
+    0.301099,
+    51.619983
+   ],
+   [
+    0.300941,
+    51.619948
+   ]
+  ],
+  "n": "Las Tapas and Gadget Guru",
+  "why": "Las Tapas and Gadget Guru, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 6.7,
+  "a": 179,
+  "c": [
+   0.301208,
+   51.619924
+  ],
+  "g": [
+   [
+    0.301099,
+    51.619983
+   ],
+   [
+    0.301136,
+    51.619904
+   ],
+   [
+    0.301164,
+    51.61985
+   ],
+   [
+    0.301317,
+    51.619848
+   ],
+   [
+    0.301305,
+    51.619877
+   ],
+   [
+    0.301276,
+    51.619935
+   ],
+   [
+    0.301252,
+    51.620012
+   ],
+   [
+    0.301099,
+    51.619983
+   ]
+  ],
+  "n": "Whittakers and Creatures Great & Small",
+  "why": "Whittakers and Creatures Great & Small, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 11.8,
+  "a": 392,
+  "c": [
+   0.302564,
+   51.620179
+  ],
+  "g": [
+   [
+    0.302385,
+    51.620215
+   ],
+   [
+    0.302435,
+    51.620114
+   ],
+   [
+    0.302461,
+    51.620074
+   ],
+   [
+    0.302557,
+    51.620067
+   ],
+   [
+    0.302558,
+    51.620094
+   ],
+   [
+    0.302695,
+    51.620095
+   ],
+   [
+    0.302685,
+    51.620164
+   ],
+   [
+    0.302707,
+    51.620187
+   ],
+   [
+    0.30272,
+    51.620211
+   ],
+   [
+    0.302677,
+    51.620302
+   ],
+   [
+    0.302385,
+    51.620215
+   ]
+  ],
+  "n": "Playroom",
+  "why": "Playroom building, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 7.2,
+  "a": 165,
+  "c": [
+   0.302787,
+   51.620226
+  ],
+  "g": [
+   [
+    0.302677,
+    51.620302
+   ],
+   [
+    0.30272,
+    51.620211
+   ],
+   [
+    0.30272,
+    51.620203
+   ],
+   [
+    0.302778,
+    51.620206
+   ],
+   [
+    0.30282,
+    51.620102
+   ],
+   [
+    0.302892,
+    51.620123
+   ],
+   [
+    0.302851,
+    51.620204
+   ],
+   [
+    0.302798,
+    51.620328
+   ],
+   [
+    0.302677,
+    51.620302
+   ]
+  ],
+  "n": "Holland & Barrett and Bonds",
+  "why": "Holland & Barrett and Bonds, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 7.3,
+  "a": 306,
+  "c": [
+   0.302931,
+   51.620247
+  ],
+  "g": [
+   [
+    0.302798,
+    51.620328
+   ],
+   [
+    0.302851,
+    51.620204
+   ],
+   [
+    0.302892,
+    51.620123
+   ],
+   [
+    0.30299,
+    51.620126
+   ],
+   [
+    0.303013,
+    51.620189
+   ],
+   [
+    0.303055,
+    51.620252
+   ],
+   [
+    0.30298,
+    51.620361
+   ],
+   [
+    0.302798,
+    51.620328
+   ]
+  ],
+  "n": "Starbucks, Boots Hearingcare and British Heart Foundation",
+  "why": "Starbucks, Boots Hearingcare and British Heart Foundation, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 11.3,
+  "a": 908,
+  "c": [
+   0.304573,
+   51.620616
+  ],
+  "g": [
+   [
+    0.304299,
+    51.620748
+   ],
+   [
+    0.304383,
+    51.620644
+   ],
+   [
+    0.304457,
+    51.620544
+   ],
+   [
+    0.304528,
+    51.620453
+   ],
+   [
+    0.304554,
+    51.620443
+   ],
+   [
+    0.304586,
+    51.620398
+   ],
+   [
+    0.304714,
+    51.620446
+   ],
+   [
+    0.304753,
+    51.620453
+   ],
+   [
+    0.304768,
+    51.620477
+   ],
+   [
+    0.30485,
+    51.620496
+   ],
+   [
+    0.304743,
+    51.620621
+   ],
+   [
+    0.304649,
+    51.620743
+   ],
+   [
+    0.304626,
+    51.620755
+   ],
+   [
+    0.30458,
+    51.620826
+   ],
+   [
+    0.304299,
+    51.620753
+   ],
+   [
+    0.304299,
+    51.620748
+   ]
+  ],
+  "n": "The Dairyman",
+  "why": "The Dairyman, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 11.9,
+  "a": 133,
+  "c": [
+   0.304177,
+   51.620619
+  ],
+  "g": [
+   [
+    0.304069,
+    51.620686
+   ],
+   [
+    0.304174,
+    51.620556
+   ],
+   [
+    0.304196,
+    51.620548
+   ],
+   [
+    0.304219,
+    51.62052
+   ],
+   [
+    0.304274,
+    51.620535
+   ],
+   [
+    0.304261,
+    51.620571
+   ],
+   [
+    0.304244,
+    51.620598
+   ],
+   [
+    0.304163,
+    51.620709
+   ],
+   [
+    0.304158,
+    51.620713
+   ],
+   [
+    0.304069,
+    51.620686
+   ]
+  ],
+  "n": "Khoya and dental practice",
+  "why": "Khoya and dental practice, High Street: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 11.0,
+  "a": 688,
+  "c": [
+   0.304086,
+   51.620439
+  ],
+  "g": [
+   [
+    0.303903,
+    51.62063
+   ],
+   [
+    0.303967,
+    51.62055
+   ],
+   [
+    0.303877,
+    51.620523
+   ],
+   [
+    0.304117,
+    51.620231
+   ],
+   [
+    0.30432,
+    51.620288
+   ],
+   [
+    0.304087,
+    51.620598
+   ],
+   [
+    0.304031,
+    51.620671
+   ],
+   [
+    0.303903,
+    51.62063
+   ]
+  ],
+  "n": "Toni & Guy, Vision Express and The Bowl",
+  "why": "Toni & Guy, Vision Express and The Bowl, High Street and Moores Place: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 24.0,
+  "a": 906,
+  "c": [
+   0.306157,
+   51.621076
+  ],
+  "g": [
+   [
+    0.305924,
+    51.621177
+   ],
+   [
+    0.305922,
+    51.621179
+   ],
+   [
+    0.305891,
+    51.621168
+   ],
+   [
+    0.305881,
+    51.621147
+   ],
+   [
+    0.3059,
+    51.621127
+   ],
+   [
+    0.305903,
+    51.621129
+   ],
+   [
+    0.306208,
+    51.620804
+   ],
+   [
+    0.30639,
+    51.620869
+   ],
+   [
+    0.306326,
+    51.620937
+   ],
+   [
+    0.306263,
+    51.620915
+   ],
+   [
+    0.306223,
+    51.620957
+   ],
+   [
+    0.306264,
+    51.620972
+   ],
+   [
+    0.306213,
+    51.621027
+   ],
+   [
+    0.306174,
+    51.621013
+   ],
+   [
+    0.306149,
+    51.62104
+   ],
+   [
+    0.30621,
+    51.621062
+   ],
+   [
+    0.306177,
+    51.621097
+   ],
+   [
+    0.306251,
+    51.621123
+   ],
+   [
+    0.306262,
+    51.621112
+   ],
+   [
+    0.3064,
+    51.621161
+   ],
+   [
+    0.306269,
+    51.621301
+   ],
+   [
+    0.305924,
+    51.621177
+   ]
+  ],
+  "n": "The Brentwood Kitchen",
+  "why": "Wilsons Corner: The Brentwood Kitchen and clock tower: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
  }
 ]
