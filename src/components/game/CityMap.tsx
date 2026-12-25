@@ -1,5 +1,5 @@
-import { forwardRef, memo, useEffect, useImperativeHandle, useRef, useState } from "react";
-import type { GeoJSONSource, Map as MlMap, Marker } from "maplibre-gl";
+import { forwardRef, memo, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
+import type { CameraOptions, GeoJSONSource, Map as MlMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { loadTransport, type CityData } from "@/game/data";
@@ -7,10 +7,13 @@ import { RANK_AT, RANK_TILE, type Taxis } from "@/game/taxis";
 import { tileBounds, tileIdAt, type TileId } from "@/game/grid";
 import { WIDER_LANDMARKS } from "@/game/widerLandmarks";
 import type { DrawnPlot } from "@/game/rules";
+import { lampsIn } from "@/game/lamps";
 import { unpackTile } from "@/game/packTile";
+import { previewLand } from "@/game/previewLand";
 import { pickGround, pickTiles, tilesAtZoom, type TileData } from "@/game/tileLoader";
 import { LAST_TOWN_ID, glbModelFor } from "@/game/glbModels";
-import { buildModel } from "./models";
+import { tapParts } from "./houses/build";
+import type { HouseLayer } from "./houses/houseLayer";
 import type { GlbLayer } from "./glbLayer";
 import { addStreet, type StreetLife } from "./streetLayer";
 import type { TrainLife } from "./trainLayer";
@@ -37,8 +40,10 @@ export interface CityMapHandle {
 interface Props {
   data: CityData;
   built: ReadonlySet<number>;
-  /** The player's land. Nothing outside it is drawn. */
+  /** The player's land. Nothing outside it is drawn, unless all land is shown. */
   tiles: ReadonlySet<TileId>;
+  /** Shows the land that isn't the player's too, to look at only. */
+  showAll: boolean;
   /** Tiles next door that can be bought. */
   forSale: TileForSale[];
   /** How many buses run on each route, and how many trains. */
@@ -85,6 +90,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     data,
     built,
     tiles,
+    showAll,
     forSale,
     buses,
     trains,
@@ -117,8 +123,13 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   rankTapRef.current = onRankTap;
   const tileTapRef = useRef(onTileTap);
   tileTapRef.current = onTileTap;
-  const landRef = useRef({ tiles, forSale });
-  landRef.current = { tiles, forSale };
+  /** The tiles to draw: the player's, or every one there is. */
+  const allTiles = useMemo(() => new Set(data.tiles.keys()), [data.tiles]);
+  const shown: ReadonlySet<TileId> = showAll ? allTiles : tiles;
+  const landRef = useRef({ tiles, shown, forSale });
+  landRef.current = { tiles, shown, forSale };
+  /** Where the player was looking when all land was shown, to go back to. */
+  const viewBefore = useRef<CameraOptions | null>(null);
   const fleetRef = useRef({ buses, trains, taxis, litter });
   fleetRef.current = { buses, trains, taxis, litter };
   const lifeRef = useRef<{ street: StreetLife | null; trains: TrainLife | null }>({
@@ -197,6 +208,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     let street: StreetLife | null = null;
     let trains: TrainLife | null = null;
     let day: Daylight | null = null;
+    let houses: HouseLayer | null = null;
+    let lit = 0;
     const data = dataRef.current; // the old town, which never changes
     void loadMapLibrary().then(
       (ml) => {
@@ -215,6 +228,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           if (glbPlots.has(p.id)) return true;
           const model = p.id > LAST_TOWN_ID ? glbModelFor(p) : undefined;
           if (!model) return false;
+          if (!isOpen(p.c)) return true; // nothing is built there yet, so don't download it
           glbPlots.add(p.id);
           glbModels.push({ plotId: p.id, model });
           glbRef.current?.add([{ plotId: p.id, model }]);
@@ -228,11 +242,15 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           col: "#cfc6b0",
           body: 1 as const,
         });
-        // Each plot is one feature per model part; parts share the plot id, so one
-        // feature-state write raises the whole model.
+        // houseLayer.ts draws every other building. This layer holds plain solids hidden inside
+        // them: they catch taps, and one feature-state write per plot raises them.
         const isOpen = (c: [number, number]) => {
           const id = tileIdAt(c);
           return id !== null && landRef.current.tiles.has(id);
+        };
+        const isShown = (c: [number, number]) => {
+          const id = tileIdAt(c);
+          return id !== null && landRef.current.shown.has(id);
         };
         const isForSale = (c: [number, number]) => {
           const id = tileIdAt(c);
@@ -248,7 +266,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                   geometry: poly(p.g),
                 },
               ]
-            : (hasGlb(p) ? [plinth(p)] : buildModel(p)).map((m) => ({
+            : (hasGlb(p) ? [plinth(p)] : tapParts(p)).map((m) => ({
                 type: "Feature" as const,
                 id: p.id,
                 properties: {
@@ -269,13 +287,27 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           const id = tileIdAt(p.c);
           if (id) oldPlots.set(id, [...(oldPlots.get(id) ?? []), p]);
         }
-        /** Loaded tiles that are the player's. A tile can be bought before it has arrived. */
+        /** Tiles that are only being looked at. */
+        const preview = previewLand(() => {
+          if (cancelled) return;
+          drawGround();
+          drawNear();
+        });
+        const loadPreview = () => {
+          const { shown, tiles } = landRef.current;
+          const looking = shown === tiles ? [] : [...ground, ...near];
+          preview.want(looking.filter((id) => !dataRef.current.land.has(id)));
+        };
+        /** Those of these tiles that have loaded. A tile can be bought before it has arrived. */
         const unpacked = new Map<TileId, TileData>(); // the drawn ones only
         const landOf = (ids: Iterable<TileId>): TileData[] =>
           [...ids].flatMap((id) => {
-            const packed = dataRef.current.land.get(id);
+            const packed = dataRef.current.land.get(id) ?? preview.get(id);
             if (!packed) return [];
-            const tile = unpacked.get(id) ?? unpackTile(packed);
+            const tile = unpacked.get(id) ?? {
+              ...unpackTile(packed),
+              lamps: lampsIn(data.lamps, id),
+            };
             unpacked.set(id, tile);
             return tile;
           });
@@ -293,7 +325,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           const c = map?.getCenter();
           const at: [number, number] = c ? [c.lng, c.lat] : START;
           const max = tilesAtZoom(map?.getZoom() ?? START_ZOOM);
-          const now = pickTiles(landRef.current.tiles, at, near, max);
+          const now = pickTiles(landRef.current.shown, at, near, max);
           const same = now.length === near.size && now.every((id) => near.has(id));
           near = new Set(now);
           return !same;
@@ -305,7 +337,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           const view = v
             ? { w: v.getWest(), s: v.getSouth(), e: v.getEast(), n: v.getNorth() }
             : tileBounds(tileIdAt(START) ?? "13_9");
-          const now = pickGround(landRef.current.tiles, view, afresh ? new Set() : ground);
+          const now = pickGround(landRef.current.shown, view, afresh ? new Set() : ground);
           if (now) ground = now;
           for (const id of unpacked.keys())
             if (!ground.has(id) && !near.has(id)) unpacked.delete(id);
@@ -313,15 +345,46 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         };
         lookNear();
         lookGround();
-        const buildingsOf = new Map<TileId, { size: number; features: unknown[] }>();
+        const buildingsOf = new Map<TileId, { size: number; mine: boolean; features: unknown[] }>();
         const tileBuildings = (id: TileId): unknown[] => {
           const plots = plotsOf(id);
           const held = buildingsOf.get(id);
-          if (held?.size === plots.length) return held.features;
+          const mine = landRef.current.tiles.has(id);
+          if (held?.size === plots.length && held.mine === mine) return held.features;
           const features = plots.filter((p) => p.k !== "park").flatMap(featuresOf);
-          buildingsOf.set(id, { size: plots.length, features });
+          buildingsOf.set(id, { size: plots.length, mine, features });
           return features;
         };
+        /** Hands the drawn tiles to the layer that draws ordinary buildings. */
+        const showHouses = () =>
+          houses?.show(
+            // Nothing is built yet on land that is only being looked at.
+            [...near]
+              .filter((id) => landRef.current.tiles.has(id))
+              .map((id) => {
+                const size = plotsOf(id).length;
+                return {
+                  id,
+                  size,
+                  load: () => {
+                    const b = tileBounds(id);
+                    const by = ([x, y]: [number, number]) =>
+                      x > b.w - 0.001 && x < b.e + 0.001 && y > b.s - 0.0007 && y < b.n + 0.0007;
+                    return {
+                      plots: plotsOf(id),
+                      roads: [
+                        ...data.roads
+                          .filter((r) => r.cls < 3 && r.line.some(by))
+                          .map((r) => ({ line: r.line, named: !!r.name })),
+                        ...landOf([id]).flatMap((t) =>
+                          t.roads.flatMap(([c, line, n]) => (c < 3 ? [{ line, named: !!n }] : [])),
+                        ),
+                      ],
+                    };
+                  },
+                };
+              }),
+          );
         const plotFeatures = () => {
           for (const id of buildingsOf.keys()) if (!near.has(id)) buildingsOf.delete(id);
           const parks = [...ground]
@@ -337,7 +400,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         });
         const roadNames = () =>
           fc([
-            ...openRoadNames(data.roads, isOpen),
+            ...openRoadNames(data.roads, isShown),
             ...landOf(near).flatMap((t) =>
               t.roads.flatMap(([, l, n]) => (n ? [line(l, { n })] : [])),
             ),
@@ -523,7 +586,12 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           const { x, y } = e.point;
           const exact = map.queryRenderedFeatures(e.point, { layers: ["buildings"] });
           const ground: [number, number] = [e.lngLat.lng, e.lngLat.lat];
-          if (!exact.length && !isOpen(ground)) {
+          // Land that is only being looked at answers as land, not as plots to build on.
+          const mine = (id: unknown) => {
+            const p = typeof id === "number" ? dataRef.current.plotById.get(id) : undefined;
+            return p && isOpen(p.c) ? p : undefined;
+          };
+          if (!isOpen(ground) && !exact.some((f) => mine(f.id))) {
             const tile = tileIdAt(ground);
             if (tile) tileTapRef.current(tile);
             return;
@@ -540,7 +608,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           let best: number | null = null;
           let bestD = Infinity;
           for (const f of hits) {
-            const p = typeof f.id === "number" ? dataRef.current.plotById.get(f.id) : undefined;
+            const p = mine(f.id);
             if (!p) continue;
             const d = Math.hypot((p.c[0] - e.lngLat.lng) * 0.62, p.c[1] - e.lngLat.lat);
             if (d < bestD) {
@@ -550,7 +618,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           }
           if (best === null) {
             const park = map.queryRenderedFeatures(e.point, { layers: ["parks"] })[0];
-            if (park && typeof park.id === "number") best = park.id;
+            best = mine(park?.id)?.id ?? null;
           }
           if (best !== null) tapRef.current(best);
         });
@@ -619,6 +687,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
               data,
               "plot-lines",
               getClock,
+              isShown,
               isOpen,
               () => landOf(near),
               () => near,
@@ -638,7 +707,12 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 street?.setDarkness(d);
                 trains?.setDarkness(d);
                 glbRef.current?.setDarkness(d);
+                houses?.setDarkness(d);
                 darkRef.current = d;
+              },
+              onLit: (share) => {
+                lit = share;
+                houses?.setLit(share);
               },
             });
           });
@@ -668,6 +742,23 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 life?.setDarkness(darkRef.current);
               })
               .catch(() => undefined); // the town works without trains if three.js fails to load
+          });
+        }
+
+        {
+          const m = map;
+          m.once("load", () => {
+            void import("./houses/houseLayer")
+              .then(({ createHouseLayer }) => {
+                if (cancelled) return;
+                houses = createHouseLayer(m, ml.MercatorCoordinate, hasGlb);
+                m.addLayer(houses, "plot-lines");
+                houses.setDarkness(darkRef.current);
+                houses.setLit(lit);
+                houses.setBuilt(new Set(applied.current));
+                showHouses();
+              })
+              .catch(() => undefined); // the plain solids stand in if three.js fails to load
           });
         }
 
@@ -705,11 +796,13 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           for (const id of had)
             if (!want.has(id)) map.removeFeatureState({ source: "plots", id }, "built");
           applied.current = want;
+          houses?.setBuilt(want);
           for (const { plotId } of glbModels) glbRef.current?.setVisible(plotId, built.has(plotId));
         };
         const drawNear = () => {
           set("plots", fc(plotFeatures()));
           syncBuilt.current();
+          showHouses();
           set("road-names", roadNames());
           street?.refresh();
           day?.refresh();
@@ -724,19 +817,21 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           const newGround = lookGround();
           if (newGround) drawGround();
           if (newNear || newGround) drawNear();
+          loadPreview();
         });
         redrawLand.current = () => {
           if (!map) return;
           lookNear();
           lookGround(true);
+          loadPreview();
           drawNear();
           drawGround();
           trains?.refresh();
           for (const [id, mk] of markers.current) {
             const { lng, lat } = mk.getLngLat();
             const mine = isOpen([lng, lat]);
-            // On land for sale the star shows what is there to buy.
-            const next = !mine && isForSale([lng, lat]);
+            // On land for sale, or only being looked at, the star shows what is there to buy.
+            const next = !mine && (isShown([lng, lat]) || isForSale([lng, lat]));
             const pin = mk.getElement();
             pin.hidden = next ? false : !mine || !dataRef.current.plotById.has(id);
             pin.dataset["next"] = next ? "true" : "false";
@@ -778,14 +873,30 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   useEffect(() => {
     const map = mapRef.current;
     if (ready && map) redrawLand.current();
-  }, [tiles, data, ready]);
+  }, [tiles, data, ready, shown]);
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map) return;
     const { forSale: sale } = landRef.current;
-    showLand(map, tiles, sale);
-    map.setMaxBounds(landBounds([...tiles, ...sale.map((t) => t.id)]));
-  }, [tiles, ready]);
+    const buyable = new Set([...tiles, ...sale.map((t) => t.id)]);
+    showLand(map, tiles, sale, showAll ? allTiles : new Set());
+    if (showAll) {
+      const { lng, lat } = map.getCenter();
+      viewBefore.current ??= {
+        center: [lng, lat],
+        zoom: map.getZoom(),
+        pitch: map.getPitch(),
+        bearing: map.getBearing(),
+      };
+    } else if (viewBefore.current) {
+      // Back to where the player was, if they have wandered off their land.
+      const { lng, lat } = map.getCenter();
+      const at = tileIdAt([lng, lat]);
+      if (!at || !buyable.has(at)) map.jumpTo(viewBefore.current);
+      viewBefore.current = null;
+    }
+    map.setMaxBounds(landBounds(showAll ? allTiles : buyable));
+  }, [tiles, ready, showAll, allTiles]);
   useEffect(() => {
     if (ready && mapRef.current) showPrices(mapRef.current, forSale);
   }, [forSale, ready]);

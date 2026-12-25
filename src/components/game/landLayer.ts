@@ -34,24 +34,34 @@ const grid: Bounds = {
   n: tileBounds(`0_${GRID.north}`).n,
 };
 
-/** Fog everywhere but on the given tiles, as one strip per run of closed tiles in a row. */
-function fogAround(clear: ReadonlySet<TileId>) {
+const VEIL = 0.3; // over land that is shown but not the player's
+
+/**
+ * Fog everywhere but on the given tiles, as one strip per run of closed tiles in a row. Tiles in
+ * `veiled` get only a thin veil.
+ */
+function fogAround(clear: ReadonlySet<TileId>, veiled: ReadonlySet<TileId> = new Set()) {
   const { w, s, e, n } = grid;
   const out = [
-    area({ w: w - FAR, e: e + FAR, s: s - FAR, n: s }),
-    area({ w: w - FAR, e: e + FAR, s: n, n: n + FAR }),
-    area({ w: w - FAR, e: w, s, n }),
-    area({ w: e, e: e + FAR, s, n }),
+    area({ w: w - FAR, e: e + FAR, s: s - FAR, n: s }, { o: 1 }),
+    area({ w: w - FAR, e: e + FAR, s: n, n: n + FAR }, { o: 1 }),
+    area({ w: w - FAR, e: w, s, n }, { o: 1 }),
+    area({ w: e, e: e + FAR, s, n }, { o: 1 }),
   ];
   for (let row = GRID.south; row <= GRID.north; row++) {
+    const fogOn = (col: number) => {
+      const id = `${col}_${row}`;
+      return col > GRID.east || clear.has(id) ? 0 : veiled.has(id) ? VEIL : 1;
+    };
     let from = GRID.west;
-    for (let col = GRID.west; col <= GRID.east + 1; col++) {
-      if (col <= GRID.east && !clear.has(`${col}_${row}`)) continue;
-      if (col > from) {
+    for (let col = GRID.west + 1; col <= GRID.east + 1; col++) {
+      const o = fogOn(from);
+      if (col <= GRID.east && fogOn(col) === o) continue;
+      if (o) {
         const first = tileBounds(`${from}_${row}`);
-        out.push(area({ ...first, e: tileBounds(`${col - 1}_${row}`).e }));
+        out.push(area({ ...first, e: tileBounds(`${col - 1}_${row}`).e }, { o }));
       }
-      from = col + 1;
+      from = col;
     }
   }
   return fc(out);
@@ -116,13 +126,13 @@ export const fogLayers = [
     id: "fog",
     type: "fill",
     source: "fog",
-    paint: { "fill-color": DAY.fog, "fill-antialias": false },
+    paint: { "fill-color": DAY.fog, "fill-opacity": ["get", "o"], "fill-antialias": false },
   },
   {
     id: "tiles-for-sale",
     type: "fill",
     source: "tiles-for-sale",
-    paint: { "fill-color": DAY.fog, "fill-opacity": 0.86, "fill-antialias": false },
+    paint: { "fill-color": DAY.fog, "fill-opacity": ["get", "o"], "fill-antialias": false },
   },
   {
     id: "tiles-for-sale-line",
@@ -151,11 +161,20 @@ export const priceLayer = {
   },
 };
 
-export function showLand(map: MlMap, tiles: ReadonlySet<TileId>, sale: TileForSale[]): void {
+/** `shown` holds the tiles to show although they are not the player's. */
+export function showLand(
+  map: MlMap,
+  tiles: ReadonlySet<TileId>,
+  sale: TileForSale[],
+  shown: ReadonlySet<TileId>,
+): void {
   const set = (id: string, data: never) =>
     (map.getSource(id) as GeoJSONSource | undefined)?.setData(data);
-  set("fog", fogAround(new Set([...tiles, ...sale.map((t) => t.id)])));
-  set("tiles-for-sale", fc(sale.map((t) => area(tileBounds(t.id)))));
+  set("fog", fogAround(new Set([...tiles, ...sale.map((t) => t.id)]), shown));
+  set(
+    "tiles-for-sale",
+    fc(sale.map((t) => area(tileBounds(t.id), { o: shown.has(t.id) ? VEIL : 0.86 }))),
+  );
   showPrices(map, sale);
 }
 

@@ -220,6 +220,8 @@ SAYS = [
 # "Ongar Bakery" outline is the Cock Tavern, "The Cheesemonger" holds Top Nails and a bed
 # shop, the main shop at "Carly Kent" is a hospice charity shop, and "Ongar Jazz Club" and
 # "Everyday" show no business at all (an empty name drops it).
+# Upminster, St Mary's Lane, checked against Street View in Dec 2026: Hairs & Graces is now
+# ColourHut, Elektra is Istanbul Barbers and Cafe Le Raj is A Latte of Fun.
 RENAMED = {
     "McColl's": "Morrisons Daily",
     "Towers Cinema": "Hornchurch Methodist Church",
@@ -228,6 +230,9 @@ RENAMED = {
     "Carly Kent": "Charity shop",
     "Ongar Jazz Club": "",
     "Everyday": "",
+    "Hairs & Graces": "ColourHut",
+    "Elektra": "Istanbul Barbers",
+    "Cafe Le Raj": "A Latte of Fun",
 }
 
 

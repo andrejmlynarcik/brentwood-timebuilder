@@ -1,6 +1,7 @@
 import type { DrawnPlot, Plot } from "./rules";
 import { landmarkById } from "./landmarks";
 import type { TileId } from "./grid";
+import type { PackedLamps } from "./lamps";
 import type { PackedTile } from "./packTile";
 import type { TileInfo } from "./tiles";
 import { EMPTY_STREET, type LL, type RawNetwork, type StreetData } from "./traffic";
@@ -15,6 +16,8 @@ export interface CityData {
   oldPlots: DrawnPlot[];
   plotById: ReadonlyMap<number, Plot>;
   street: StreetData;
+  /** The street lamps of every tile, loaded or not. */
+  lamps: PackedLamps;
   /** Every tile there is, loaded or not. */
   tiles: ReadonlyMap<TileId, TileInfo>;
   /** The tiles loaded so far. Their plots are also in `plots`. */
@@ -23,6 +26,7 @@ export interface CityData {
 
 export interface RawStreet {
   signals: LL[];
+  /** The few lamps the map data records. Only lampPlanner.ts uses them. */
   lamps: LL[];
   stops: [number, number, string][];
   platforms: { ref: string; roof: number; g: LL[] }[];
@@ -32,7 +36,6 @@ export interface RawStreet {
 
 export const streetFrom = (raw: RawStreet): StreetData => ({
   signals: raw.signals,
-  lamps: raw.lamps,
   stops: raw.stops.map(([lon, lat, name]) => ({ c: [lon, lat], name })),
   platforms: raw.platforms.map((p) => ({ ref: p.ref, roof: p.roof === 1, g: p.g })),
   station: raw.station,
@@ -47,6 +50,15 @@ async function loadStreet(): Promise<StreetData> {
     return streetFrom((await res.json()) as RawStreet);
   } catch {
     return EMPTY_STREET;
+  }
+}
+
+async function loadLamps(): Promise<PackedLamps> {
+  try {
+    const res = await fetch("/data/lamps.json");
+    return res.ok ? ((await res.json()) as PackedLamps) : {};
+  } catch {
+    return {};
   }
 }
 
@@ -74,13 +86,19 @@ export interface Raw {
 }
 
 /** Turns the map file of the old town, and the list of tiles, into the game's data. */
-export function cityFrom(raw: Raw, street: StreetData, infos: TileInfo[]): CityData {
+export function cityFrom(
+  raw: Raw,
+  street: StreetData,
+  infos: TileInfo[],
+  lamps: PackedLamps = {},
+): CityData {
   const plots = raw.plots.map((p, id) => ({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h }));
   return {
     roads: raw.roads.map(([cls, line, name]) => (name ? { cls, line, name } : { cls, line })),
     rail: raw.rail,
     water: raw.water,
     street,
+    lamps,
     plots,
     oldPlots: plots,
     plotById: new Map(plots.map((p) => [p.id, p])),
@@ -103,12 +121,13 @@ export function withTiles(city: CityData, loaded: [TileId, PackedTile][]): CityD
 }
 
 export async function loadCity(): Promise<CityData> {
-  const [res, list, street] = await Promise.all([
+  const [res, list, street, lamps] = await Promise.all([
     fetch("/data/brentwood.json"),
     fetch("/data/tiles/index.json"),
     loadStreet(),
+    loadLamps(),
   ]);
   if (!res.ok || !list.ok) throw new Error("Could not load the map of Brentwood");
   const { tiles } = (await list.json()) as { tiles: TileInfo[] };
-  return cityFrom((await res.json()) as Raw, street, tiles);
+  return cityFrom((await res.json()) as Raw, street, tiles, lamps);
 }

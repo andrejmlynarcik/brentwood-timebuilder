@@ -2,10 +2,13 @@
 // No React, no map imports.
 import { tileCentre, tilesIn, type Bounds, type TileId } from "./grid";
 import { withLandmark } from "./landmarks";
+import { packTile } from "./packTile";
 import type { DrawnPlot } from "./rules";
 import { KX, KY, type LL } from "./traffic";
 
 export interface TileData {
+  /** Where the street lamps stand, once the tile is drawn. */
+  lamps?: LL[];
   area: string;
   roads: [cls: number, line: LL[], name?: string][];
   rail: LL[][];
@@ -14,7 +17,7 @@ export interface TileData {
   street?: {
     stops?: [number, number, string][];
     signals?: LL[];
-    lamps?: LL[];
+    lamps?: LL[]; // the few that the map data records, for lampPlanner.ts
     platforms?: { ref: string; roof: number; g: LL[] }[];
     station?: { c: LL; name: string; line: string };
   };
@@ -67,6 +70,8 @@ export async function fetchTile(id: TileId): Promise<TileData> {
   const tile = (await res.json()) as TileData;
   return { ...tile, plots: tile.plots.map(withLandmark) };
 }
+
+export const fetchPacked = async (id: TileId) => packTile(await fetchTile(id));
 
 const AT_ONCE = 24; // more would pile up in memory before they are packed
 
