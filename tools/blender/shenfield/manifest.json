@@ -1,0 +1,1092 @@
+[
+ {
+  "osm_way": 121263334,
+  "name": "Shenfield Station, Hutton Road",
+  "file": "sh_121263334.glb",
+  "at": [
+   0.329744,
+   51.630787
+  ],
+  "outline": [
+   [
+    0.3295454,
+    51.6306881
+   ],
+   [
+    0.3296557,
+    51.6307988
+   ],
+   [
+    0.3297574,
+    51.6309008
+   ],
+   [
+    0.3297829,
+    51.6309264
+   ],
+   [
+    0.3298209,
+    51.6309118
+   ],
+   [
+    0.3298481,
+    51.6309391
+   ],
+   [
+    0.3298954,
+    51.6309209
+   ],
+   [
+    0.3299234,
+    51.630949
+   ],
+   [
+    0.3299733,
+    51.6309299
+   ],
+   [
+    0.329748,
+    51.6307039
+   ],
+   [
+    0.3296467,
+    51.6306022
+   ],
+   [
+    0.3295849,
+    51.6306259
+   ],
+   [
+    0.3296188,
+    51.6306599
+   ],
+   [
+    0.3295454,
+    51.6306881
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1087,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Main_entrance,_Shenfield_Railway_Station_-_geograph.org.uk_-_8109567.jpg\">Photo</a> by Roger Cornfoot, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Station_-_geograph.org.uk_-_5524142.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Station,_exterior_view_-_geograph.org.uk_-_4815261.jpg\">Photo</a> by Dr Neil Clifton, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 135718377,
+  "name": "Pharmacy, white pair and long brick terrace, Hutton Road",
+  "file": "sh_135718377.glb",
+  "at": [
+   0.329654,
+   51.631169
+  ],
+  "outline": [
+   [
+    0.3292492,
+    51.6309446
+   ],
+   [
+    0.329332,
+    51.63097
+   ],
+   [
+    0.3294362,
+    51.6310097
+   ],
+   [
+    0.3301753,
+    51.6312729
+   ],
+   [
+    0.3300428,
+    51.6313833
+   ],
+   [
+    0.3294092,
+    51.6311683
+   ],
+   [
+    0.3294504,
+    51.631122
+   ],
+   [
+    0.3292701,
+    51.6310598
+   ],
+   [
+    0.3291958,
+    51.6311574
+   ],
+   [
+    0.3291148,
+    51.6311285
+   ],
+   [
+    0.3292492,
+    51.6309446
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 3639,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shops_on_Hutton_Road,_Shenfield_-_geograph.org.uk_-_7277729.jpg\">Photo</a> by JThomas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 135718380,
+  "name": "Costa corner to Rubl, Hutton Road",
+  "file": "sh_135718380.glb",
+  "at": [
+   0.328568,
+   51.630832
+  ],
+  "outline": [
+   [
+    0.3291533,
+    51.6308956
+   ],
+   [
+    0.3290128,
+    51.6310602
+   ],
+   [
+    0.3289556,
+    51.6310414
+   ],
+   [
+    0.3289896,
+    51.6310016
+   ],
+   [
+    0.3289112,
+    51.6309757
+   ],
+   [
+    0.3288152,
+    51.6310881
+   ],
+   [
+    0.3284959,
+    51.630983
+   ],
+   [
+    0.3285962,
+    51.6308656
+   ],
+   [
+    0.3284684,
+    51.6308235
+   ],
+   [
+    0.3284397,
+    51.6308571
+   ],
+   [
+    0.3283943,
+    51.6308421
+   ],
+   [
+    0.3283624,
+    51.6308795
+   ],
+   [
+    0.3279679,
+    51.6307461
+   ],
+   [
+    0.3280836,
+    51.6305848
+   ],
+   [
+    0.3282826,
+    51.6306503
+   ],
+   [
+    0.32831,
+    51.6306182
+   ],
+   [
+    0.3291023,
+    51.6308788
+   ],
+   [
+    0.3291533,
+    51.6308956
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 3582,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Hutton_Road,_Shenfield_-_geograph.org.uk_-_7383941.jpg\">Photo</a> by Stephen McKay, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 135718403,
+  "name": "Turret shops, turquoise parade and brick flats, Hutton Road",
+  "file": "sh_135718403.glb",
+  "at": [
+   0.327278,
+   51.630473
+  ],
+  "outline": [
+   [
+    0.3268135,
+    51.6302158
+   ],
+   [
+    0.3276749,
+    51.6304506
+   ],
+   [
+    0.3278554,
+    51.6305299
+   ],
+   [
+    0.3276934,
+    51.6307585
+   ],
+   [
+    0.3274776,
+    51.6307004
+   ],
+   [
+    0.3275441,
+    51.6306086
+   ],
+   [
+    0.3270726,
+    51.6304806
+   ],
+   [
+    0.3269959,
+    51.6305895
+   ],
+   [
+    0.3267622,
+    51.630526
+   ],
+   [
+    0.326864,
+    51.6303816
+   ],
+   [
+    0.3267236,
+    51.6303434
+   ],
+   [
+    0.3268135,
+    51.6302158
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 3123,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shopping_parade_on_Hutton_Road_-_geograph.org.uk_-_8109586.jpg\">Photo</a> by Roger Cornfoot, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Hutton_Road,_Shenfield_-_geograph.org.uk_-_7383941.jpg\">Photo</a> by Stephen McKay, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Springtime_in_Hutton_Road_-_geograph.org.uk_-_4465003.jpg\">Photo</a> by Glyn Baker, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 135718378,
+  "name": "Viceroy Parade, Hutton Road",
+  "file": "sh_135718378.glb",
+  "at": [
+   0.328312,
+   51.63026
+  ],
+  "outline": [
+   [
+    0.3277155,
+    51.6301022
+   ],
+   [
+    0.3279643,
+    51.6301676
+   ],
+   [
+    0.3279425,
+    51.6301996
+   ],
+   [
+    0.3281053,
+    51.6302425
+   ],
+   [
+    0.3280867,
+    51.6302696
+   ],
+   [
+    0.3283028,
+    51.630327
+   ],
+   [
+    0.3282842,
+    51.6303538
+   ],
+   [
+    0.3284536,
+    51.630399
+   ],
+   [
+    0.3284368,
+    51.6304231
+   ],
+   [
+    0.3286366,
+    51.6304768
+   ],
+   [
+    0.3286937,
+    51.6304917
+   ],
+   [
+    0.3287776,
+    51.6303811
+   ],
+   [
+    0.3287241,
+    51.6303671
+   ],
+   [
+    0.3287834,
+    51.630279
+   ],
+   [
+    0.328604,
+    51.6302293
+   ],
+   [
+    0.3285819,
+    51.630259
+   ],
+   [
+    0.3285533,
+    51.6302964
+   ],
+   [
+    0.328395,
+    51.6302553
+   ],
+   [
+    0.3284167,
+    51.630223
+   ],
+   [
+    0.3282042,
+    51.6301677
+   ],
+   [
+    0.3282177,
+    51.6301477
+   ],
+   [
+    0.3280419,
+    51.6301019
+   ],
+   [
+    0.3280528,
+    51.6300858
+   ],
+   [
+    0.3277761,
+    51.6300133
+   ],
+   [
+    0.3277155,
+    51.6301022
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1532,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shops_on_Hutton_Road,_Shenfield_-_geograph.org.uk_-_7663396.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shops_on_Hutton_Road,_Shenfield_-_geograph.org.uk_-_8429459.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shops_on_Hutton_Road,_Shenfield_-_geograph.org.uk_-_5526680.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Liquorice,_Shenfield_-_geograph.org.uk_-_7383894.jpg\">Photo</a> by Stephen McKay, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 135718379,
+  "name": "Single-storey shops and former bank, Hutton Road",
+  "file": "sh_135718379.glb",
+  "at": [
+   0.329015,
+   51.630477
+  ],
+  "outline": [
+   [
+    0.3291274,
+    51.6306221
+   ],
+   [
+    0.3287317,
+    51.6304924
+   ],
+   [
+    0.3288749,
+    51.6303221
+   ],
+   [
+    0.3289082,
+    51.6303293
+   ],
+   [
+    0.3289775,
+    51.6302549
+   ],
+   [
+    0.3290605,
+    51.630275
+   ],
+   [
+    0.3289861,
+    51.6303696
+   ],
+   [
+    0.3291198,
+    51.6304153
+   ],
+   [
+    0.3291048,
+    51.6304329
+   ],
+   [
+    0.3291811,
+    51.6304606
+   ],
+   [
+    0.3291274,
+    51.6305288
+   ],
+   [
+    0.3291945,
+    51.6305555
+   ],
+   [
+    0.3292589,
+    51.6305605
+   ],
+   [
+    0.3293071,
+    51.6305438
+   ],
+   [
+    0.3293608,
+    51.6306254
+   ],
+   [
+    0.3293125,
+    51.6306337
+   ],
+   [
+    0.3292514,
+    51.6306379
+   ],
+   [
+    0.3292159,
+    51.6306404
+   ],
+   [
+    0.3291274,
+    51.6306221
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1096,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 93403953,
+  "name": "Shenfield Library, Friars Avenue",
+  "file": "sh_93403953.glb",
+  "at": [
+   0.32732,
+   51.629883
+  ],
+  "outline": [
+   [
+    0.3271,
+    51.6299738
+   ],
+   [
+    0.3271874,
+    51.6298536
+   ],
+   [
+    0.32715,
+    51.6298431
+   ],
+   [
+    0.3272179,
+    51.6297499
+   ],
+   [
+    0.3275945,
+    51.6298554
+   ],
+   [
+    0.3275248,
+    51.6299512
+   ],
+   [
+    0.327359,
+    51.6299047
+   ],
+   [
+    0.3272734,
+    51.6300224
+   ],
+   [
+    0.3271,
+    51.6299738
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2692,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Library_-_geograph.org.uk_-_8109597.jpg\">Photo</a> by Roger Cornfoot, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 224782550,
+  "name": "Two-storey shopping parade, Hutton Road",
+  "file": "sh_224782550.glb",
+  "at": [
+   0.323874,
+   51.629539
+  ],
+  "outline": [
+   [
+    0.3234474,
+    51.6293489
+   ],
+   [
+    0.3244312,
+    51.629581
+   ],
+   [
+    0.3243755,
+    51.629672
+   ],
+   [
+    0.3241175,
+    51.6296111
+   ],
+   [
+    0.3241005,
+    51.6296388
+   ],
+   [
+    0.3240471,
+    51.6296262
+   ],
+   [
+    0.32396,
+    51.6297684
+   ],
+   [
+    0.3238388,
+    51.6297398
+   ],
+   [
+    0.3239165,
+    51.6296129
+   ],
+   [
+    0.3233654,
+    51.6294828
+   ],
+   [
+    0.3234474,
+    51.6293489
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2678,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 224782579,
+  "name": "No. 66, Hutton Road",
+  "file": "sh_224782579.glb",
+  "at": [
+   0.32324,
+   51.629364
+  ],
+  "outline": [
+   [
+    0.3230983,
+    51.6293772
+   ],
+   [
+    0.32333,
+    51.6294329
+   ],
+   [
+    0.3233809,
+    51.6293513
+   ],
+   [
+    0.3231492,
+    51.6292956
+   ],
+   [
+    0.3230983,
+    51.6293772
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1126,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 226803870,
+  "name": "Nos. 40-62, Hutton Road",
+  "file": "sh_226803870.glb",
+  "at": [
+   0.322421,
+   51.629433
+  ],
+  "outline": [
+   [
+    0.3225708,
+    51.6292617
+   ],
+   [
+    0.32266,
+    51.6292428
+   ],
+   [
+    0.3226795,
+    51.6292552
+   ],
+   [
+    0.322673,
+    51.629277
+   ],
+   [
+    0.3226435,
+    51.6293004
+   ],
+   [
+    0.3224143,
+    51.6294567
+   ],
+   [
+    0.3225489,
+    51.6295111
+   ],
+   [
+    0.3225209,
+    51.6295433
+   ],
+   [
+    0.3223802,
+    51.6295092
+   ],
+   [
+    0.3222702,
+    51.6295958
+   ],
+   [
+    0.3221746,
+    51.6295635
+   ],
+   [
+    0.322359,
+    51.6293871
+   ],
+   [
+    0.3223829,
+    51.6293927
+   ],
+   [
+    0.3225708,
+    51.6292617
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1946,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "osm_way": 224818793,
+  "name": "Terrace with dormers, Hutton Road",
+  "file": "sh_224818793.glb",
+  "at": [
+   0.322325,
+   51.629057
+  ],
+  "outline": [
+   [
+    0.3221884,
+    51.6291856
+   ],
+   [
+    0.3223175,
+    51.6292262
+   ],
+   [
+    0.3225398,
+    51.6289537
+   ],
+   [
+    0.3223319,
+    51.6288883
+   ],
+   [
+    0.3221096,
+    51.6291609
+   ],
+   [
+    0.3221477,
+    51.6291729
+   ],
+   [
+    0.3221884,
+    51.6291856
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2336,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shops_on_Hutton_Road,_Shenfield_-_geograph.org.uk_-_5526222.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shops_on_Hutton_Road,_Shenfield_-_geograph.org.uk_-_7663388.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 224818813,
+  "name": "Shenfield Motors, Hutton Road",
+  "file": "sh_224818813.glb",
+  "at": [
+   0.321985,
+   51.629221
+  ],
+  "outline": [
+   [
+    0.3219479,
+    51.6293532
+   ],
+   [
+    0.3217505,
+    51.6292829
+   ],
+   [
+    0.321833,
+    51.6291909
+   ],
+   [
+    0.3217457,
+    51.6291601
+   ],
+   [
+    0.3218318,
+    51.6290662
+   ],
+   [
+    0.3223005,
+    51.6292319
+   ],
+   [
+    0.322213,
+    51.6293273
+   ],
+   [
+    0.3220492,
+    51.6292694
+   ],
+   [
+    0.3219676,
+    51.6293585
+   ],
+   [
+    0.3219479,
+    51.6293532
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 462,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_Shenfield_Motor_Company_-_geograph.org.uk_-_7663389.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Motors_on_Hutton_Road_-_geograph.org.uk_-_5526221.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 250271730,
+  "name": "Glanthams, Hutton Road",
+  "file": "sh_250271730.glb",
+  "at": [
+   0.321828,
+   51.62937
+  ],
+  "outline": [
+   [
+    0.3219479,
+    51.6293532
+   ],
+   [
+    0.3218519,
+    51.6294571
+   ],
+   [
+    0.3217371,
+    51.6294162
+   ],
+   [
+    0.3217976,
+    51.6293507
+   ],
+   [
+    0.321715,
+    51.6293213
+   ],
+   [
+    0.3217505,
+    51.6292829
+   ],
+   [
+    0.3219479,
+    51.6293532
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 666,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Motors_on_Hutton_Road_-_geograph.org.uk_-_5526221.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 182100646,
+  "name": "Shenfield Parish Hall, Hutton Road",
+  "file": "sh_182100646.glb",
+  "at": [
+   0.322723,
+   51.629417
+  ],
+  "outline": [
+   [
+    0.3227853,
+    51.6294202
+   ],
+   [
+    0.322874,
+    51.6292599
+   ],
+   [
+    0.3227423,
+    51.6292318
+   ],
+   [
+    0.3225619,
+    51.6295577
+   ],
+   [
+    0.3226962,
+    51.6295863
+   ],
+   [
+    0.3227164,
+    51.6295499
+   ],
+   [
+    0.3227516,
+    51.6295574
+   ],
+   [
+    0.3228231,
+    51.6294283
+   ],
+   [
+    0.3227853,
+    51.6294202
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 2017,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Shenfield_Parish_Hall_-_geograph.org.uk_-_8109605.jpg\">Photo</a> by Roger Cornfoot, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 182101291,
+  "name": "Friends Meeting House, Hutton Road",
+  "file": "sh_182101291.glb",
+  "at": [
+   0.324516,
+   51.629143
+  ],
+  "outline": [
+   [
+    0.3245192,
+    51.6292429
+   ],
+   [
+    0.3245572,
+    51.6291798
+   ],
+   [
+    0.3245509,
+    51.6291671
+   ],
+   [
+    0.3245598,
+    51.6291523
+   ],
+   [
+    0.3245824,
+    51.6291575
+   ],
+   [
+    0.3246315,
+    51.6290759
+   ],
+   [
+    0.3245064,
+    51.6290469
+   ],
+   [
+    0.3244045,
+    51.6292164
+   ],
+   [
+    0.3245192,
+    51.6292429
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 532,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Friends_Meeting_House,_Shenfield_-_geograph.org.uk_-_5090686.jpg\">Photo</a> by Jim Osley, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "osm_way": 227100166,
+  "name": "Shenfield Cycles, Chelmsford Road",
+  "file": "sh_227100166.glb",
+  "at": [
+   0.321475,
+   51.630486
+  ],
+  "outline": [
+   [
+    0.3212971,
+    51.6305314
+   ],
+   [
+    0.3214003,
+    51.630421
+   ],
+   [
+    0.321438,
+    51.6304345
+   ],
+   [
+    0.3214567,
+    51.6304145
+   ],
+   [
+    0.3215174,
+    51.6304363
+   ],
+   [
+    0.3215779,
+    51.6303716
+   ],
+   [
+    0.321658,
+    51.6304005
+   ],
+   [
+    0.3215759,
+    51.6304931
+   ],
+   [
+    0.3215098,
+    51.6305621
+   ],
+   [
+    0.3214755,
+    51.6305957
+   ],
+   [
+    0.3212971,
+    51.6305314
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 781,
+  "source": "mapillary",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1494826405017086\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1286188919726172\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "osm_way": 121263594,
+  "name": "The Green Dragon, Shenfield Road",
+  "file": "sh_121263594.glb",
+  "at": [
+   0.321155,
+   51.630322
+  ],
+  "outline": [
+   [
+    0.3209685,
+    51.63035
+   ],
+   [
+    0.321217,
+    51.6304238
+   ],
+   [
+    0.3213381,
+    51.6302669
+   ],
+   [
+    0.3212352,
+    51.6302363
+   ],
+   [
+    0.3212032,
+    51.6302778
+   ],
+   [
+    0.3210575,
+    51.6302345
+   ],
+   [
+    0.3209685,
+    51.63035
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1356,
+  "source": "mapillary",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=690959593979599\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1451079602610533\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "osm_way": 224781726,
+  "name": "Choice Homes and Tasty House parade, Shenfield Road",
+  "file": "sh_224781726.glb",
+  "at": [
+   0.320201,
+   51.630504
+  ],
+  "outline": [
+   [
+    0.3200641,
+    51.6303886
+   ],
+   [
+    0.3199692,
+    51.6304944
+   ],
+   [
+    0.320323,
+    51.6306167
+   ],
+   [
+    0.3203609,
+    51.6305744
+   ],
+   [
+    0.3203843,
+    51.6305825
+   ],
+   [
+    0.3204412,
+    51.6305189
+   ],
+   [
+    0.3200641,
+    51.6303886
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1436,
+  "source": "geograph",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Parade_of_shops_on_Shenfield_Road_-_geograph.org.uk_-_8109608.jpg\">Photo</a> by Roger Cornfoot, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ }
+]
