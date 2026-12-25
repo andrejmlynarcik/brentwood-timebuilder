@@ -228,11 +228,10 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           if (glbPlots.has(p.id)) return true;
           const model = p.id > LAST_TOWN_ID ? glbModelFor(p) : undefined;
           if (!model) return false;
-          if (!isOpen(p.c)) return true; // nothing is built there yet, so don't download it
           glbPlots.add(p.id);
           glbModels.push({ plotId: p.id, model });
           glbRef.current?.add([{ plotId: p.id, model }]);
-          glbRef.current?.setVisible(p.id, builtRef.current.has(p.id));
+          glbRef.current?.setVisible(p.id, isStanding(p));
           return true;
         };
         const plinth = (p: DrawnPlot) => ({
@@ -252,6 +251,9 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           const id = tileIdAt(c);
           return id !== null && landRef.current.shown.has(id);
         };
+        /** Finished by the player, or on land they are only looking at, which is shown finished. */
+        const isStanding = (p: DrawnPlot) =>
+          builtRef.current.has(p.id) || (!isOpen(p.c) && isShown(p.c));
         const isForSale = (c: [number, number]) => {
           const id = tileIdAt(c);
           return landRef.current.forSale.some((t) => t.id === id);
@@ -345,45 +347,41 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         };
         lookNear();
         lookGround();
-        const buildingsOf = new Map<TileId, { size: number; mine: boolean; features: unknown[] }>();
+        const buildingsOf = new Map<TileId, { size: number; features: unknown[] }>();
         const tileBuildings = (id: TileId): unknown[] => {
           const plots = plotsOf(id);
           const held = buildingsOf.get(id);
-          const mine = landRef.current.tiles.has(id);
-          if (held?.size === plots.length && held.mine === mine) return held.features;
+          if (held?.size === plots.length) return held.features;
           const features = plots.filter((p) => p.k !== "park").flatMap(featuresOf);
-          buildingsOf.set(id, { size: plots.length, mine, features });
+          buildingsOf.set(id, { size: plots.length, features });
           return features;
         };
         /** Hands the drawn tiles to the layer that draws ordinary buildings. */
         const showHouses = () =>
           houses?.show(
-            // Nothing is built yet on land that is only being looked at.
-            [...near]
-              .filter((id) => landRef.current.tiles.has(id))
-              .map((id) => {
-                const size = plotsOf(id).length;
-                return {
-                  id,
-                  size,
-                  load: () => {
-                    const b = tileBounds(id);
-                    const by = ([x, y]: [number, number]) =>
-                      x > b.w - 0.001 && x < b.e + 0.001 && y > b.s - 0.0007 && y < b.n + 0.0007;
-                    return {
-                      plots: plotsOf(id),
-                      roads: [
-                        ...data.roads
-                          .filter((r) => r.cls < 3 && r.line.some(by))
-                          .map((r) => ({ line: r.line, named: !!r.name })),
-                        ...landOf([id]).flatMap((t) =>
-                          t.roads.flatMap(([c, line, n]) => (c < 3 ? [{ line, named: !!n }] : [])),
-                        ),
-                      ],
-                    };
-                  },
-                };
-              }),
+            [...near].map((id) => {
+              const size = plotsOf(id).length;
+              return {
+                id,
+                size,
+                load: () => {
+                  const b = tileBounds(id);
+                  const by = ([x, y]: [number, number]) =>
+                    x > b.w - 0.001 && x < b.e + 0.001 && y > b.s - 0.0007 && y < b.n + 0.0007;
+                  return {
+                    plots: plotsOf(id),
+                    roads: [
+                      ...data.roads
+                        .filter((r) => r.cls < 3 && r.line.some(by))
+                        .map((r) => ({ line: r.line, named: !!r.name })),
+                      ...landOf([id]).flatMap((t) =>
+                        t.roads.flatMap(([c, line, n]) => (c < 3 ? [{ line, named: !!n }] : [])),
+                      ),
+                    ],
+                  };
+                },
+              };
+            }),
           );
         const plotFeatures = () => {
           for (const id of buildingsOf.keys()) if (!near.has(id)) buildingsOf.delete(id);
@@ -591,8 +589,16 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
             const p = typeof id === "number" ? dataRef.current.plotById.get(id) : undefined;
             return p && isOpen(p.c) ? p : undefined;
           };
-          if (!isOpen(ground) && !exact.some((f) => mine(f.id))) {
-            const tile = tileIdAt(ground);
+          const front = exact[0]?.id;
+          // A tall building hides ground that may belong to another tile, so ask the building.
+          const its =
+            front !== undefined && !mine(front)
+              ? [...near].find(
+                  (id) => !landRef.current.tiles.has(id) && plotsOf(id).some((p) => p.id === front),
+                )
+              : undefined;
+          if (its || (!isOpen(ground) && !exact.some((f) => mine(f.id)))) {
+            const tile = its ?? tileIdAt(ground);
             if (tile) tileTapRef.current(tile);
             return;
           }
@@ -774,7 +780,10 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 glbRef.current = layer;
                 layer.setDarkness(darkRef.current);
                 for (const { plotId } of glbModels)
-                  layer.setVisible(plotId, builtRef.current.has(plotId));
+                  layer.setVisible(
+                    plotId,
+                    builtRef.current.has(plotId) || applied.current.has(plotId),
+                  );
               })
               .catch(() => undefined); // keep the plinth if three.js fails to load
           });
@@ -782,12 +791,12 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
 
         const set = (id: string, d: never) =>
           (map?.getSource(id) as GeoJSONSource | undefined)?.setData(d);
-        /** Raises the finished buildings among the plots drawn now, and forgets the others. */
+        /** Raises the standing buildings among the plots drawn now, and forgets the others. */
         syncBuilt.current = () => {
           if (!map) return;
           const built = builtRef.current;
           const want = new Set<number>();
-          const add = (p: DrawnPlot) => built.has(p.id) && want.add(p.id);
+          const add = (p: DrawnPlot) => isStanding(p) && want.add(p.id);
           for (const id of ground) for (const p of plotsOf(id)) if (p.k === "park") add(p);
           for (const id of near) for (const p of plotsOf(id)) add(p);
           const had = applied.current;
@@ -797,7 +806,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
             if (!want.has(id)) map.removeFeatureState({ source: "plots", id }, "built");
           applied.current = want;
           houses?.setBuilt(want);
-          for (const { plotId } of glbModels) glbRef.current?.setVisible(plotId, built.has(plotId));
+          for (const { plotId } of glbModels)
+            glbRef.current?.setVisible(plotId, built.has(plotId) || want.has(plotId));
         };
         const drawNear = () => {
           set("plots", fc(plotFeatures()));
