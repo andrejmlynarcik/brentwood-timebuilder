@@ -2131,6 +2131,571 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_Windmill_-_2025-01-28.jpg">Photo</a> by Matt Brown, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_Windmill_2025-01-28.jpg">Photo</a> by Matt Brown, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:London_Borough_of_Havering_-_Upminster_Windmill_-_20220416103250.jpg">Photo</a> by JRennocks, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Upminster_smock_windmill_after_restoration.jpg">Photo</a> by Sludge G, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
   },
+  // Shenfield, Hutton Road and Shenfield Road (18 buildings, files sh_<OSM way>). OSM
+  // outlines; fronts follow 2015+ open photos where there are any and current Street View
+  // used as reference only (not redistributed); see tools/blender/shenfield/.
+  // Shenfield Station, Hutton Road
+  "#34166": {
+    url: "/models/sh_121263334.glb",
+    at: [0.329744, 51.630787],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Main_entrance,_Shenfield_Railway_Station_-_geograph.org.uk_-_8109567.jpg">Photo</a> by Roger Cornfoot, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Station_-_geograph.org.uk_-_5524142.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Station,_exterior_view_-_geograph.org.uk_-_4815261.jpg">Photo</a> by Dr Neil Clifton, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Pharmacy, white pair and long brick terrace, Hutton Road
+  "#34163": {
+    url: "/models/sh_135718377.glb",
+    at: [0.329654, 51.631169],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_Hutton_Road,_Shenfield_-_geograph.org.uk_-_7277729.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Costa corner to Rubl, Hutton Road
+  "#34140": {
+    url: "/models/sh_135718380.glb",
+    at: [0.328568, 51.630832],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Hutton_Road,_Shenfield_-_geograph.org.uk_-_7383941.jpg">Photo</a> by Stephen McKay, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Turret shops, turquoise parade and brick flats, Hutton Road
+  "#34115": {
+    url: "/models/sh_135718403.glb",
+    at: [0.327278, 51.630473],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shopping_parade_on_Hutton_Road_-_geograph.org.uk_-_8109586.jpg">Photo</a> by Roger Cornfoot, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Hutton_Road,_Shenfield_-_geograph.org.uk_-_7383941.jpg">Photo</a> by Stephen McKay, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Springtime_in_Hutton_Road_-_geograph.org.uk_-_4465003.jpg">Photo</a> by Glyn Baker, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Viceroy Parade, Hutton Road
+  "#34136": {
+    url: "/models/sh_135718378.glb",
+    at: [0.328312, 51.63026],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_Hutton_Road,_Shenfield_-_geograph.org.uk_-_7663396.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_Hutton_Road,_Shenfield_-_geograph.org.uk_-_8429459.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_Hutton_Road,_Shenfield_-_geograph.org.uk_-_5526680.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Liquorice,_Shenfield_-_geograph.org.uk_-_7383894.jpg">Photo</a> by Stephen McKay, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Single-storey shops and former bank, Hutton Road
+  "#34150": {
+    url: "/models/sh_135718379.glb",
+    at: [0.329015, 51.630477],
+    rotation: 0,
+  },
+  // Shenfield Library, Friars Avenue
+  "#34118": {
+    url: "/models/sh_93403953.glb",
+    at: [0.32732, 51.629883],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Library_-_geograph.org.uk_-_8109597.jpg">Photo</a> by Roger Cornfoot, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Two-storey shopping parade, Hutton Road
+  "#32695": {
+    url: "/models/sh_224782550.glb",
+    at: [0.323874, 51.629539],
+    rotation: 0,
+  },
+  // No. 66, Hutton Road
+  "#32671": {
+    url: "/models/sh_224782579.glb",
+    at: [0.32324, 51.629364],
+    rotation: 0,
+  },
+  // Nos. 40-62, Hutton Road
+  "#32636": {
+    url: "/models/sh_226803870.glb",
+    at: [0.322421, 51.629433],
+    rotation: 0,
+  },
+  // Terrace with dormers, Hutton Road
+  "#32634": {
+    url: "/models/sh_224818793.glb",
+    at: [0.322325, 51.629057],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_Hutton_Road,_Shenfield_-_geograph.org.uk_-_5526222.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_Hutton_Road,_Shenfield_-_geograph.org.uk_-_7663388.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shenfield Motors, Hutton Road
+  "#32618": {
+    url: "/models/sh_224818813.glb",
+    at: [0.321985, 51.629221],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Shenfield_Motor_Company_-_geograph.org.uk_-_7663389.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Motors_on_Hutton_Road_-_geograph.org.uk_-_5526221.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Glanthams, Hutton Road
+  "#32610": {
+    url: "/models/sh_250271730.glb",
+    at: [0.321828, 51.62937],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Motors_on_Hutton_Road_-_geograph.org.uk_-_5526221.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shenfield Parish Hall, Hutton Road
+  "#32649": {
+    url: "/models/sh_182100646.glb",
+    at: [0.322723, 51.629417],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shenfield_Parish_Hall_-_geograph.org.uk_-_8109605.jpg">Photo</a> by Roger Cornfoot, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Friends Meeting House, Hutton Road
+  "#34010": {
+    url: "/models/sh_182101291.glb",
+    at: [0.324516, 51.629143],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Friends_Meeting_House,_Shenfield_-_geograph.org.uk_-_5090686.jpg">Photo</a> by Jim Osley, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Shenfield Cycles, Chelmsford Road
+  "#32590": {
+    url: "/models/sh_227100166.glb",
+    at: [0.321475, 51.630486],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1494826405017086">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1286188919726172">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Green Dragon, Shenfield Road
+  "#32583": {
+    url: "/models/sh_121263594.glb",
+    at: [0.321155, 51.630322],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=690959593979599">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1451079602610533">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Choice Homes and Tasty House parade, Shenfield Road
+  "#32554": {
+    url: "/models/sh_224781726.glb",
+    at: [0.320201, 51.630504],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Parade_of_shops_on_Shenfield_Road_-_geograph.org.uk_-_8109608.jpg">Photo</a> by Roger Cornfoot, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Ingatestone High Street (44 buildings, files ig_<OSM way>). OSM outlines; fronts follow
+  // 2015+ open photos where there are any and current Street View used as reference only
+  // (not redistributed); backs are estimated. See tools/blender/ingatestone/.
+  // No. 120, High Street
+  "#123890": {
+    url: "/models/ig_139781441.glb",
+    at: [0.383419, 51.669954],
+    rotation: 0,
+  },
+  // No. 114, High Street
+  "#123909": {
+    url: "/models/ig_158681161.glb",
+    at: [0.383661, 51.670091],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street_(B1002),_Ingatestone_-_geograph.org.uk_-_7277407.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Market Place shelter, Market Place
+  "#123975": {
+    url: "/models/ig_139794739.glb",
+    at: [0.384755, 51.670775],
+    rotation: 0,
+  },
+  // Ingatestone Library, High Street
+  "#123823": {
+    url: "/models/ig_82134938.glb",
+    at: [0.38244, 51.669043],
+    rotation: 0,
+  },
+  // Library House, High Street
+  "#123829": {
+    url: "/models/ig_139781431.glb",
+    at: [0.382508, 51.669157],
+    rotation: 0,
+  },
+  // Ingatestone Post Office, High Street
+  "#123837": {
+    url: "/models/ig_82134957.glb",
+    at: [0.382615, 51.669262],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:George_VI_postbox_on_High_Street_(B1002)_-_geograph.org.uk_-_7277420.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Nicholson's Highland Supplies, High Street
+  "#123801": {
+    url: "/models/ig_139781478.glb",
+    at: [0.38216, 51.66927],
+    rotation: 0,
+  },
+  // United Reformed Church, High Street
+  "#123834": {
+    url: "/models/ig_139781454.glb",
+    at: [0.382576, 51.669707],
+    rotation: 0,
+  },
+  // Meadows Cottages, High Street
+  "#123855": {
+    url: "/models/ig_139781482.glb",
+    at: [0.382886, 51.669443],
+    rotation: 0,
+  },
+  // The Crown, High Street
+  "#123875": {
+    url: "/models/ig_141008191.glb",
+    at: [0.383176, 51.669603],
+    rotation: 0,
+  },
+  // The Manse, High Street
+  "#123848": {
+    url: "/models/ig_139781464.glb",
+    at: [0.38276, 51.669816],
+    rotation: 0,
+  },
+  // Beresfords, High Street
+  "#123877": {
+    url: "/models/ig_158681159.glb",
+    at: [0.383191, 51.669835],
+    rotation: 0,
+  },
+  // Teddys Kitchens and Beresfords annexe, High Street
+  "#123882": {
+    url: "/models/ig_139781448.glb",
+    at: [0.383286, 51.669889],
+    rotation: 0,
+  },
+  // Brick terrace, High Street
+  "#123904": {
+    url: "/models/ig_139781465.glb",
+    at: [0.383593, 51.669861],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street_(B1002),_Ingatestone_-_geograph.org.uk_-_7277407.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Quay Business, High Street
+  "#123925": {
+    url: "/models/ig_139794751.glb",
+    at: [0.383904, 51.669973],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street_(B1002),_Ingatestone_-_geograph.org.uk_-_7277407.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // No. 118, High Street
+  "#123898": {
+    url: "/models/ig_25886713.glb",
+    at: [0.383542, 51.670043],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street_(B1002),_Ingatestone_-_geograph.org.uk_-_7277407.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // No. 116, High Street
+  "#123905": {
+    url: "/models/ig_158681143.glb",
+    at: [0.383616, 51.670067],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street_(B1002),_Ingatestone_-_geograph.org.uk_-_7277407.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // No. 112, High Street
+  "#123914": {
+    url: "/models/ig_158681160.glb",
+    at: [0.383723, 51.670108],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street_(B1002),_Ingatestone_-_geograph.org.uk_-_7277407.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Red-brick building with carriageway, High Street
+  "#123917": {
+    url: "/models/ig_158681148.glb",
+    at: [0.383779, 51.670175],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street_(B1002),_Ingatestone_-_geograph.org.uk_-_7277407.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // White house next to the carriageway, High Street
+  "#123921": {
+    url: "/models/ig_158681149.glb",
+    at: [0.383841, 51.670257],
+    rotation: 0,
+  },
+  // The Bell, High Street
+  "#123955": {
+    url: "/models/ig_139781455.glb",
+    at: [0.384419, 51.670227],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Sign_for_the_Bell,_Ingatestone_-_geograph.org.uk_-_7277406.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Avrohurst, High Street
+  "#123964": {
+    url: "/models/ig_139781429.glb",
+    at: [0.384537, 51.670343],
+    rotation: 0,
+  },
+  // White shops with great tiled roof, High Street
+  "#123974": {
+    url: "/models/ig_141009803.glb",
+    at: [0.384697, 51.670391],
+    rotation: 0,
+  },
+  // Patrick Green, High Street
+  "#123994": {
+    url: "/models/ig_158681146.glb",
+    at: [0.385053, 51.670367],
+    rotation: 0,
+  },
+  // Bridal shop, High Street
+  "#123958": {
+    url: "/models/ig_158681145.glb",
+    at: [0.384459, 51.670566],
+    rotation: 0,
+  },
+  // The Chequers, High Street
+  "#123971": {
+    url: "/models/ig_139794752.glb",
+    at: [0.384666, 51.670866],
+    rotation: 0,
+  },
+  // Pale pink gabled shop, High Street
+  "#123989": {
+    url: "/models/ig_193342828.glb",
+    at: [0.384975, 51.670905],
+    rotation: 0,
+  },
+  // The Warehouse, Market Place
+  "#123980": {
+    url: "/models/ig_158681152.glb",
+    at: [0.384839, 51.671035],
+    rotation: 0,
+  },
+  // Convenience store block, High Street
+  "#123995": {
+    url: "/models/ig_139781435.glb",
+    at: [0.385114, 51.670696],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Convenience_Store_on_High_Street,_Ingatestone_-_geograph.org.uk_-_7674328.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Ingatestone_-_geograph.org.uk_-_7674330.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // The Star, High Street
+  "#124002": {
+    url: "/models/ig_141009800.glb",
+    at: [0.385359, 51.670843],
+    rotation: 0,
+  },
+  // Hair salon by the churchyard, High Street
+  "#124010": {
+    url: "/models/ig_193342912.glb",
+    at: [0.385545, 51.670974],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingatestone_War_Memorial_and_High_Street_-_geograph.org.uk_-_5400076.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Timbered house, High Street
+  "#124007": {
+    url: "/models/ig_191925338.glb",
+    at: [0.385455, 51.671177],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingatestone_War_Memorial_and_High_Street_-_geograph.org.uk_-_5400076.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Timbered gable house, High Street
+  "#124012": {
+    url: "/models/ig_191925380.glb",
+    at: [0.385562, 51.671205],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingatestone_War_Memorial_and_High_Street_-_geograph.org.uk_-_5400076.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Georgian house and shop, High Street
+  "#124027": {
+    url: "/models/ig_139794748.glb",
+    at: [0.386061, 51.671269],
+    rotation: 0,
+  },
+  // Cream Georgian house, High Street
+  "#124032": {
+    url: "/models/ig_158592235.glb",
+    at: [0.38634, 51.671356],
+    rotation: 0,
+  },
+  // Upsticks, High Street
+  "#124028": {
+    url: "/models/ig_250492592.glb",
+    at: [0.386068, 51.671491],
+    rotation: 0,
+  },
+  // White three-storey shop, High Street
+  "#124026": {
+    url: "/models/ig_250492593.glb",
+    at: [0.386049, 51.671574],
+    rotation: 0,
+  },
+  // No. 66, High Street
+  "#124030": {
+    url: "/models/ig_158592222.glb",
+    at: [0.386187, 51.671578],
+    rotation: 0,
+  },
+  // Stocks, High Street
+  "#124035": {
+    url: "/models/ig_141009802.glb",
+    at: [0.386584, 51.67147],
+    rotation: 0,
+  },
+  // Brick shops next to Stocks, High Street
+  "#124036": {
+    url: "/models/ig_141009801.glb",
+    at: [0.386711, 51.671519],
+    rotation: 0,
+  },
+  // The Co-operative Food, Spread Eagle Place, High Street
+  "#124040": {
+    url: "/models/ig_191901731.glb",
+    at: [0.386969, 51.671629],
+    rotation: 0,
+  },
+  // Budgens, High Street
+  "#124038": {
+    url: "/models/ig_139794753.glb",
+    at: [0.386777, 51.671886],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:High_Street,_Ingatestone_-_geograph.org.uk_-_8206070.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Ingatestone and Fryerning Community Association, High Street
+  "#124060": {
+    url: "/models/ig_139794750.glb",
+    at: [0.387765, 51.671932],
+    rotation: 0,
+  },
+  // St Edmund and St Mary, High Street
+  "#124034": {
+    url: "/models/ig_146688147.glb",
+    at: [0.38644, 51.670883],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingatestone,_The_church_of_St_Edmund_and_St._Mary_-_geograph.org.uk_-_4576509.jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingatestone,_The_church_of_St_Edmund_and_St._Mary_-_geograph.org.uk_-_4576518.jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ingatestone,_The_church_of_St_Edmund_and_St._Mary_-_geograph.org.uk_-_4576529.jpg">Photo</a> by Michael Garlick, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Chipping Ongar High Street (16 buildings, files og_<OSM way>; OSM has few outlines here).
+  // Fronts follow 2015+ open photos where there are any and current Street View used as
+  // reference only (not redistributed); see tools/blender/ongar/.
+  // The Two Brewers, The Borough
+  "#100624": {
+    url: "/models/og_219294871.glb",
+    at: [0.242223, 51.700431],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Two_Brewers,_Ongar_-_geograph.org.uk_-_7276917.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=365387174911877">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Two Brewers outbuildings, The Borough
+  "#100629": {
+    url: "/models/og_1047442151.glb",
+    at: [0.242518, 51.700379],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=365387174911877">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Deli'Mores, High Street
+  "#100646": {
+    url: "/models/og_1559247684.glb",
+    at: [0.24329, 51.701662],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3072829099669533">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Ongar Food and Wine (Londis), High Street
+  "#100647": {
+    url: "/models/og_1559247683.glb",
+    at: [0.243342, 51.701718],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3072829099669533">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // St Martin of Tours, Castle Street
+  "#103158": {
+    url: "/models/og_144668560.glb",
+    at: [0.246422, 51.703809],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Martin%27s_Church,_Chipping_Ongar_-_geograph.org.uk_-_4968799.jpg">Photo</a> by Richard Hoare, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // The King's Head, High Street
+  "#103123": {
+    url: "/models/og_366012305.glb",
+    at: [0.245324, 51.704594],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=949326045894774">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=212871360350922">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Former bank opposite the King's Head, High Street
+  "#103138": {
+    url: "/models/og_366012304.glb",
+    at: [0.245791, 51.704751],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=280598813758996">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Sainsbury's, Bansons Lane
+  "#100779": {
+    url: "/models/og_23390511.glb",
+    at: [0.244704, 51.705137],
+    rotation: 0,
+  },
+  // Budworth Hall, High Street
+  "#103119": {
+    url: "/models/og_990980600.glb",
+    at: [0.245166, 51.705361],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Budworth_Hall,_Ongar_-_geograph.org.uk_-_7373732.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Budworth_Hall,_Ongar_-_geograph.org.uk_-_7373756.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1084175502080823">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Chipping Ongar Library, High Street
+  "#103136": {
+    url: "/models/og_93525290.glb",
+    at: [0.245736, 51.705658],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=295341445396072">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Buff-brick office, High Street
+  "#103110": {
+    url: "/models/og_1584513795.glb",
+    at: [0.244862, 51.705955],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1579717772224428">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Retirement apartments at the station corner, High Street
+  "#100884": {
+    url: "/models/og_1584513791.glb",
+    at: [0.24418, 51.708199],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=415118006401957">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Ongar Station, Station Road
+  "#100859": {
+    url: "/models/og_139733329.glb",
+    at: [0.243602, 51.708663],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ongar_Railway_Station_-_geograph.org.uk_-_7276948.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Ongar_Railway_Station_-_geograph.org.uk_-_8110034.jpg">Photo</a> by Roger Cornfoot, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Flats north of the station, High Street
+  "#103204": {
+    url: "/models/og_1584513796.glb",
+    at: [0.24497, 51.709488],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2894158170855312">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // White gabled house, High Street
+  "#103212": {
+    url: "/models/og_1584513799.glb",
+    at: [0.245405, 51.710415],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=464172614838830">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Large brick building north of the station, High Street
+  "#103223": {
+    url: "/models/og_1584513797.glb",
+    at: [0.245596, 51.71075],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=464172614838830">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
   // Regent Way and Ongar Road, second pass (81 plots, files rw2_<plot id>). Plot outlines;
   // houses, shops, the Hawthorn nursing home, the surgeries and St George's follow essexboy's
