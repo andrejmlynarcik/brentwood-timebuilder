@@ -817,6 +817,19 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.302556, 51.622266],
     rotation: 0,
   },
+  // Sainsbury's Customer Parking, the surface car park on plot 386 (OSM way
+  // 1107018762, name "Sainsbury's Customer Parking") east and south of the
+  // superstore. Bays, hatch bands, aisle arrows, zebra crossings, glass-roofed
+  // trolley shelters, the long glazed walkway on the east edge, lamp columns,
+  // blank orange/blue totems, railings, hedges, trees and parked cars. Built in
+  // the same 30-degree rotated site frame as the store so the rows line up with
+  // it; satellite imagery used as modelling reference only (not redistributed;
+  // no photo credit is registered - see tools/blender/).
+  "Sainsbury's Customer Parking": {
+    url: "/models/sainsburyscarpark.glb",
+    at: [0.303666, 51.622127],
+    rotation: 0,
+  },
   // 99 High Street. OSM way 1387851672 outline; Mapillary has no photos of this stretch,
   // so the shopfront, windows, heights and signs are estimated (see tools/blender/).
   "McDonald's": {
