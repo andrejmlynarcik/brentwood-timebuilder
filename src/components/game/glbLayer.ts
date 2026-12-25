@@ -38,6 +38,7 @@ export const INTERIOR_VIEWS: Record<
   { eye: [number, number, number]; target: [number, number, number]; yaw: number }
 > = {
   192: { eye: [36, -101, 58], target: [6, -9, 0], yaw: 30 },
+  597: { eye: [0.5, -31.5, 15.2], target: [0, 0.8, 1.1], yaw: 22.34 },
 };
 
 const INTERIOR_BG = 0x232a30;

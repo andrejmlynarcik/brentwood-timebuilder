@@ -771,6 +771,25 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.302556, 51.622266],
     rotation: 0,
   },
+  // Toby Carvery Brentwood ("The Artichoke"), Ingrave Road / Shenfield Common
+  // (OSM way 199417991, plot 597). Long single-storey cream dining wing with a
+  // grey hipped slate roof, grey plinth and olive-taupe front bays; taller dark
+  // hipped rear range with a pale roof light; white flat-roofed kitchen and
+  // plant blocks; two-storey mock-Tudor east block (cream roughcast, timber
+  // studs, brown hipped roof, cream chimney) with projecting gabled porch, red
+  // box signs, picket-fenced terrace with picnic tables and parasols, corner
+  // totem sign, and the fenced rear yard with bin store, wheelie bins and lamp
+  // pole. The GLB also carries an interior cutaway node and clickable entrance
+  // and exit portals for walking into the restaurant (bar, carvery servery,
+  // brick fireplace with stove, dining rooms and entrance lobby). Street View,
+  // satellite and interior photographs were used as modelling reference only
+  // (not redistributed; no photo credit is registered - see
+  // tools/blender/tobycarvery-sources.md).
+  "Toby Carvery Brentwood": {
+    url: "/models/tobycarvery.glb",
+    at: [0.308739, 51.618882],
+    rotation: 0,
+  },
   // Sainsbury's Customer Parking, the surface car park on plot 386 (OSM way
   // 1107018762, name "Sainsbury's Customer Parking") east and south of the
   // superstore. Bays, hatch bands, aisle arrows, zebra crossings, glass-roofed
