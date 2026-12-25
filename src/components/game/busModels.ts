@@ -1,10 +1,10 @@
-// Two buses built in code: a London double-decker and a single-decker for the local routes.
-// Same conventions as vehicleModels.ts: metres, Y up, +X forward, +Z to the right.
+// Two buses built in code: a New Routemaster for the London double-deckers and a single-decker for
+// the local routes. Same conventions as vehicleModels.ts: metres, Y up, +X forward, +Z to the right.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { mergeGeometries, toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { VEHICLE_LEN_M } from "@/game/traffic";
-import { beam, block, coloured, plain, type Model } from "./vehicleModels";
+import { beam, block, coloured, plain, valueAt, type Line, type Model } from "./vehicleModels";
 
 const LENGTH = VEHICLE_LEN_M.bus;
 const HALF = LENGTH / 2;
@@ -20,9 +20,23 @@ const ROOF = "#e9e9e4";
 const HEADLIGHT = "#f4f8ff";
 const TAIL = "#d3121b";
 const BLIND = "#ffb52e";
+const BUS_RED = "#c8102e";
 
-export function buildBus(doubleDecker: boolean): Model {
-  const height = doubleDecker ? 4.55 : 3.1;
+function wheel(x: number, side: number, wide: number): THREE.BufferGeometry[] {
+  const disc = (r: number, depth: number, out: number) =>
+    new THREE.CylinderGeometry(r, r, depth, 20)
+      .rotateX(Math.PI / 2)
+      .translate(x, WHEEL, side * (wide + out - depth / 2));
+  return [
+    coloured(disc(WHEEL * 1.2, 0.3, 0.012), BLACK),
+    coloured(disc(WHEEL, 0.3, 0.03), TYRE),
+    coloured(disc(WHEEL * 0.55, 0.3, 0.045), HUB),
+  ];
+}
+
+/** The single-decker of the local routes. */
+export function buildSingleDecker(): Model {
+  const height = 3.1;
   const paint: THREE.BufferGeometry[] = [];
   const glass: THREE.BufferGeometry[] = [];
   const trim: THREE.BufferGeometry[] = [];
@@ -39,32 +53,21 @@ export function buildBus(doubleDecker: boolean): Model {
   );
   trim.push(coloured(block([0, height, 0], [LENGTH - 0.9, 0.06, WIDE * 1.6]), ROOF));
 
-  // Windows: the lower edge of each row, its height, and where it starts behind the nose.
-  const rows = doubleDecker
-    ? [
-        { y: 1.35, h: 0.95, from: 1.75 },
-        { y: 3.0, h: 0.85, from: 0.35 },
-      ]
-    : [{ y: 1.35, h: 1.05, from: 1.75 }];
+  // Windows down both sides, starting behind the door, and one at each end.
+  const y = 1.35;
+  const h = 1.05;
+  const from = 1.75;
   const PANES = 6;
-  for (const { y, h, from } of rows) {
-    const pitch = (LENGTH - from - 0.4) / PANES;
-    for (let i = 0; i < PANES; i++) {
-      const x = HALF - from - pitch * (i + 0.5);
-      for (const side of [-1, 1])
-        glass.push(plain(block([x, y + h / 2, side * WIDE], [pitch - 0.1, h, 0.04])));
-    }
-    // Front and back windows of the same deck.
-    glass.push(
-      plain(
-        block(
-          [HALF, y + h / 2 - (y < 2 ? 0.12 : 0), 0],
-          [0.04, h + (y < 2 ? 0.25 : 0), WIDE * 1.72],
-        ),
-      ),
-      plain(block([-HALF, y + h / 2, 0], [0.04, h * 0.8, WIDE * 1.5])),
-    );
+  const pitch = (LENGTH - from - 0.4) / PANES;
+  for (let i = 0; i < PANES; i++) {
+    const x = HALF - from - pitch * (i + 0.5);
+    for (const side of [-1, 1])
+      glass.push(plain(block([x, y + h / 2, side * WIDE], [pitch - 0.1, h, 0.04])));
   }
+  glass.push(
+    plain(block([HALF, y + h / 2 - 0.12, 0], [0.04, h + 0.25, WIDE * 1.72])),
+    plain(block([-HALF, y + h / 2, 0], [0.04, h * 0.8, WIDE * 1.5])),
+  );
   // Passenger door by the front on the kerb side, and the driver's window opposite.
   glass.push(
     plain(block([HALF - 0.95, 1.4, -WIDE], [1.15, 1.85, 0.04])),
@@ -73,22 +76,11 @@ export function buildBus(doubleDecker: boolean): Model {
   trim.push(coloured(block([HALF - 0.95, 1.4, -WIDE - 0.022], [0.06, 1.85, 0.02]), BLACK));
 
   // Destination blind above the windscreen, dark with a lit panel.
-  const blindY = doubleDecker ? 2.68 : 2.72;
+  const blindY = 2.72;
   trim.push(coloured(block([HALF, blindY, 0], [0.05, 0.42, WIDE * 1.6]), BLACK));
   lamps.push(coloured(block([HALF + 0.02, blindY, 0], [0.03, 0.22, WIDE * 1.25]), BLIND));
 
-  for (const x of AXLES)
-    for (const side of [-1, 1]) {
-      const disc = (r: number, depth: number, out: number) =>
-        new THREE.CylinderGeometry(r, r, depth, 20)
-          .rotateX(Math.PI / 2)
-          .translate(x, WHEEL, side * (WIDE + out - depth / 2));
-      trim.push(
-        coloured(disc(WHEEL * 1.2, 0.3, 0.012), BLACK),
-        coloured(disc(WHEEL, 0.3, 0.03), TYRE),
-        coloured(disc(WHEEL * 0.55, 0.3, 0.045), HUB),
-      );
-    }
+  for (const x of AXLES) for (const side of [-1, 1]) trim.push(...wheel(x, side, WIDE));
   trim.push(coloured(block([0, FLOOR, 0], [LENGTH - 0.7, 0.16, WIDE * 1.8]), BLACK));
 
   for (const side of [-1, 1]) {
@@ -104,5 +96,325 @@ export function buildBus(doubleDecker: boolean): Model {
     trim: mergeGeometries(trim),
     lamps: mergeGeometries(lamps),
     beams: beam(HALF),
+  };
+}
+
+// The New Routemaster. Its glass runs round the corners and slants up with the two staircases, so
+// the body is a skin over a rounded outline, and glass and trim are patches laid on that skin.
+// Shapes and proportions follow photos of LT-class buses on Wikimedia Commons.
+const RM = { length: 11.2, half: 5.6, wide: 1.3, top: 4.39, axles: [2.6, 8.3] };
+const CORNER = { front: 0.55, back: 0.7 };
+
+/** The outline seen from above, from the middle of the front round by the driver's side. */
+const outline = (() => {
+  const points: { x: number; z: number; nx: number; nz: number; u: number }[] = [];
+  const add = (x: number, z: number, nx: number, nz: number) => {
+    const last = points[points.length - 1];
+    // The front and back are cut into short stretches, so that patches bend where the shell does.
+    const gap = last ? Math.abs(z - last.z) : 0;
+    if (last && Math.abs(nx) > 0.99 && gap > 0.2) {
+      const step = (z - last.z) / Math.ceil(gap / 0.15);
+      add(last.x, last.z + step, nx, nz);
+      if (gap - Math.abs(step) > 1e-6) add(x, z, nx, nz);
+      return;
+    }
+    const u = last ? last.u + Math.hypot(x - last.x, z - last.z) : 0;
+    if (!last || u - last.u > 1e-6) points.push({ x, z, nx, nz, u });
+  };
+  const arc = (x: number, z: number, r: number, from: number) => {
+    for (let k = 0; k <= 8; k++) {
+      const a = from + (k / 8) * (Math.PI / 2);
+      add(x + Math.cos(a) * r, z + Math.sin(a) * r, Math.cos(a), Math.sin(a));
+    }
+  };
+  const { half, wide } = RM;
+  const { front, back } = CORNER;
+  add(half, 0, 1, 0);
+  arc(half - front, wide - front, front, 0);
+  arc(-half + back, wide - back, back, Math.PI / 2);
+  arc(-half + back, -wide + back, back, Math.PI);
+  arc(half - front, -wide + front, front, Math.PI * 1.5);
+  add(half, 0, 1, 0);
+  return points;
+})();
+const ROUND = outline[outline.length - 1]?.u ?? 0;
+/** Where on the outline a point is, d metres behind the nose on the driver's side... */
+const offside = (d: number) => {
+  const flat = RM.wide - CORNER.front + (CORNER.front * Math.PI) / 2;
+  return flat + d - CORNER.front;
+};
+/** ...and on the kerb side, counted on past the back. */
+const nearside = (d: number) => ROUND - offside(d);
+/** Across the back, from +1 at the driver's side to -1 at the kerb. */
+const across = (side: number) => ROUND / 2 - side * (RM.wide - CORNER.back);
+
+/** How far the skin draws in at each height, all round and further at the front and the back. */
+const INSET: Line = [
+  [0.28, 0.05],
+  [0.5, 0],
+  [2.9, 0],
+  [3.95, 0.05],
+  [4.14, 0.14],
+  [4.28, 0.36],
+  [4.36, 0.7],
+  [RM.top, 1.1],
+];
+const FRONT_RAKE: Line = [
+  [0.28, 0.04],
+  [0.8, 0],
+  [2.4, 0.08],
+  [2.95, 0.1],
+  [3.95, 0.38],
+  [RM.top, 0.75],
+];
+const BACK_RAKE: Line = [
+  [0.28, 0],
+  [2.4, 0.04],
+  [3.2, 0.22],
+  [3.95, 0.62],
+  [RM.top, 1],
+];
+
+function skin(u: number, y: number, out: number): [number, number, number] {
+  const at = Math.min(ROUND, Math.max(0, u));
+  let i = 1;
+  while (i < outline.length - 1 && (outline[i]?.u ?? 0) < at) i++;
+  const a = outline[i - 1] as (typeof outline)[number];
+  const b = outline[i] as (typeof outline)[number];
+  const f = (at - a.u) / (b.u - a.u);
+  const mix = (p: number, q: number) => p + (q - p) * f;
+  const draw = out - valueAt(INSET, y);
+  let x = mix(a.x, b.x);
+  const near = (d: number) => Math.min(1, Math.max(0, 1 - d / 1.6));
+  x -= valueAt(FRONT_RAKE, y) * near(RM.half - x) - valueAt(BACK_RAKE, y) * near(RM.half + x);
+  return [x + mix(a.nx, b.nx) * draw, y, mix(a.z, b.z) + mix(a.nz, b.nz) * draw];
+}
+
+/** A patch of the skin between two lines, each giving a height for every place on the outline. */
+function patch(low: Line, high: Line, out = 0.015): THREE.BufferGeometry {
+  const ends = [low[0], low[low.length - 1]].map((p) => p?.[0] ?? 0) as [number, number];
+  const stops = new Set(ends);
+  for (const [u] of [...low, ...high]) stops.add(u);
+  for (const { u } of outline) stops.add(u);
+  const us = [...stops].filter((u) => u >= ends[0] && u <= ends[1]).sort((a, b) => a - b);
+  const levels = (u: number) => {
+    const [lo, hi] = [valueAt(low, u), valueAt(high, u)];
+    return Array.from({ length: 13 }, (_, k) => skin(u, lo + ((hi - lo) * k) / 12, out));
+  };
+  const list: number[] = [];
+  for (let i = 1; i < us.length; i++) {
+    const a = levels(us[i - 1] as number);
+    const b = levels(us[i] as number);
+    for (let k = 1; k < a.length; k++) {
+      const [p, q, r, s] = [a[k - 1], b[k - 1], b[k], a[k]] as [
+        number[],
+        number[],
+        number[],
+        number[],
+      ];
+      list.push(...p, ...r, ...q, ...p, ...s, ...r);
+    }
+  }
+  return faces(list);
+}
+function faces(list: number[]): THREE.BufferGeometry {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(list), 3));
+  return toCreasedNormals(g, 0.7);
+}
+const level = (from: number, to: number, y: number): Line => [
+  [from, y],
+  [to, y],
+];
+const strip = (from: number, to: number, lo: number, hi: number, out?: number) =>
+  patch(level(from, to, lo), level(from, to, hi), out);
+
+export function buildRoutemaster(): Model {
+  const glass: THREE.BufferGeometry[] = [];
+  const trim: THREE.BufferGeometry[] = [];
+  const lamps: THREE.BufferGeometry[] = [];
+
+  // The red shell, closed by a flat cap on top.
+  const heights = [
+    0.28,
+    0.5,
+    0.8,
+    1.6,
+    2.4,
+    2.65,
+    2.95,
+    3.2,
+    3.45,
+    3.7,
+    3.95,
+    4.05,
+    4.14,
+    4.21,
+    4.28,
+    4.33,
+    4.36,
+    RM.top,
+  ];
+  const shell: number[] = [];
+  for (let i = 1; i < outline.length; i++) {
+    const [u, v] = [outline[i - 1]?.u ?? 0, outline[i]?.u ?? 0];
+    for (let k = 1; k < heights.length; k++) {
+      const [lo, hi] = [heights[k - 1] as number, heights[k] as number];
+      const [p, q, r, s] = [skin(u, lo, 0), skin(v, lo, 0), skin(v, hi, 0), skin(u, hi, 0)];
+      shell.push(...p, ...r, ...q, ...p, ...s, ...r);
+    }
+    shell.push(0, RM.top, 0, ...skin(v, RM.top, 0), ...skin(u, RM.top, 0));
+  }
+  const paint = [faces(shell)];
+
+  // Driver's side: upper front window, the slanted glass of the front stairs, and both decks.
+  glass.push(
+    patch(level(0, offside(2.9), 3.02), [
+      [0, 3.92],
+      [offside(1.9), 3.92],
+      [offside(2.4), 3.65],
+      [offside(2.9), 3.03],
+    ]),
+    patch(
+      [
+        [offside(1.9), 3.01],
+        [offside(3.75), 1.3],
+        [offside(9.8), 1.3],
+      ],
+      [
+        [offside(1.9), 3.02],
+        [offside(2.9), 3.02],
+        [offside(3.75), 2.25],
+        [offside(9.8), 2.25],
+      ],
+    ),
+    patch(
+      [
+        [offside(3.2), 3.9],
+        [offside(3.95), 3.08],
+        [offside(10.5), 3.08],
+      ],
+      level(offside(3.2), offside(10.5), 3.92),
+    ),
+    patch(
+      [
+        [offside(0.62), 1.24],
+        [offside(2.3), 1.24],
+      ],
+      [
+        [offside(0.62), 2.32],
+        [offside(1.45), 2.32],
+        [offside(2.3), 1.25],
+      ],
+    ),
+    // Round the back, the glass of the rear stairs climbs from the platform to the top deck.
+    patch(
+      [
+        [offside(10.5), 3.08],
+        [across(1), 2.55],
+        [across(-0.7), 0.45],
+        [nearside(10.5), 0.4],
+      ],
+      [
+        [offside(10.5), 3.92],
+        [across(1), 3.86],
+        [across(-1), 2.42],
+        [nearside(10.5), 2.36],
+      ],
+    ),
+    strip(across(-0.15), across(-1), 2.95, 3.62),
+    // Kerb side: three doors, the windows between them, and the top deck round to the front.
+    strip(nearside(10.5), nearside(9.35), 0.4, 2.36),
+    strip(nearside(9.2), nearside(6.45), 1.3, 2.25),
+    strip(nearside(6.3), nearside(5.0), 0.4, 2.36),
+    strip(nearside(4.85), nearside(2.1), 1.3, 2.25),
+    strip(nearside(1.95), nearside(0.7), 0.4, 2.36),
+    patch(
+      [
+        [nearside(9.6), 3.08],
+        [nearside(1.0), 3.08],
+        [ROUND, 3.02],
+      ],
+      level(nearside(9.6), ROUND, 3.92),
+    ),
+    // The windscreen dips towards the kerb.
+    patch(
+      [
+        [0, 0.98],
+        [offside(0.58), 1.24],
+      ],
+      level(0, offside(0.58), 2.36),
+    ),
+    patch(
+      [
+        [nearside(0.66), 0.55],
+        [ROUND, 0.98],
+      ],
+      level(nearside(0.66), ROUND, 2.36),
+    ),
+  );
+
+  // Window pillars and door edges, just lighter than the glass.
+  const PILLAR = "#46525c";
+  const bar = (u: number, lo: number, hi: number) =>
+    trim.push(coloured(strip(u - 0.025, u + 0.025, lo, hi, 0.024), PILLAR));
+  for (const d of [5.2, 6.6, 8.0, 9.4]) bar(offside(d), 3.08, 3.92);
+  for (const d of [5.2, 6.6, 8.0]) bar(offside(d), 1.3, 2.25);
+  for (const d of [1.0, 2.4, 3.8, 5.2, 6.6, 8.0]) bar(nearside(d), 3.08, 3.92);
+  for (const d of [3.5, 7.8]) bar(nearside(d), 1.3, 2.25);
+  for (const d of [1.32, 5.65, 9.95]) bar(nearside(d), 0.4, 2.36);
+
+  // Destination blinds: the front one, and a small one beside the front door.
+  const blind = (from: number, to: number, lo: number, hi: number) => {
+    trim.push(coloured(strip(from, to, lo, hi, 0.02), BLACK));
+    lamps.push(coloured(strip(from + 0.12, to - 0.12, lo + 0.1, hi - 0.1, 0.03), BLIND));
+  };
+  blind(0, 0.9, 2.48, 2.92);
+  blind(ROUND - 0.9, ROUND, 2.48, 2.92);
+  lamps.push(coloured(strip(0, 0.12, 2.58, 2.82, 0.03), BLIND));
+  lamps.push(coloured(strip(ROUND - 0.12, ROUND, 2.58, 2.82, 0.03), BLIND));
+  blind(nearside(3.2), nearside(2.2), 2.42, 2.8);
+
+  const disc = (u: number, y: number, r: number, colour: string, out: number) => {
+    const [x, , z] = skin(u, y, out);
+    const [px, , pz] = skin(u, y, out + 1);
+    const g = new THREE.CircleGeometry(r, 18)
+      .rotateY(Math.atan2(px - x, pz - z))
+      .translate(x, y, z);
+    return coloured(g, colour);
+  };
+  for (const u of [offside(0.35), nearside(0.35)]) {
+    trim.push(disc(u, 0.78, 0.17, HUB, 0.045));
+    lamps.push(disc(u, 0.78, 0.12, HEADLIGHT, 0.055));
+  }
+  for (const side of [1, -1])
+    for (const y of [0.75, 1.0]) lamps.push(disc(across(side), y, 0.075, TAIL, 0.05));
+  trim.push(
+    coloured(strip(0, 0.26, 0.42, 0.54, 0.02), "#f7f7f2"),
+    coloured(strip(ROUND - 0.26, ROUND, 0.42, 0.54, 0.02), "#f7f7f2"),
+    coloured(strip(across(0.85), across(0.2), 0.62, 0.76, 0.02), "#f5c518"),
+  );
+  // A white roundel amidships, and the pods on the roof.
+  for (const u of [offside(5.6), nearside(4.0)]) {
+    trim.push(disc(u, 0.85, 0.24, "#f4f4f1", 0.012), disc(u, 0.85, 0.15, BUS_RED, 0.02));
+    trim.push(coloured(strip(u - 0.32, u + 0.32, 0.8, 0.9, 0.028), "#f4f4f1"));
+  }
+  trim.push(
+    coloured(block([-1.6, RM.top + 0.02, 0], [3.4, 0.1, 1.5]), ROOF),
+    coloured(block([1.6, RM.top + 0.01, 0], [1.4, 0.07, 1.2]), ROOF),
+  );
+  for (const d of RM.axles)
+    for (const side of [-1, 1]) trim.push(...wheel(RM.half - d, side, RM.wide));
+  trim.push(coloured(block([0, FLOOR, 0], [RM.length - 1.2, 0.16, RM.wide * 1.7]), BLACK));
+  for (const side of [-1, 1])
+    trim.push(
+      coloured(block([RM.half - 0.28, 2.15, side * (RM.wide + 0.08)], [0.1, 0.42, 0.18]), BLACK),
+    );
+  return {
+    paint: mergeGeometries(paint),
+    glass: mergeGeometries(glass),
+    trim: mergeGeometries(trim),
+    lamps: mergeGeometries(lamps),
+    beams: beam(RM.half),
   };
 }

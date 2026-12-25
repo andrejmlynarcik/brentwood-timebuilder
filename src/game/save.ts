@@ -16,6 +16,7 @@ import { FOOTBALL, clubOf, newClub, type Club } from "./football";
 import type { News } from "./turn";
 import { BUS_ROUTES } from "./buses";
 import { tileIdAt, type TileId } from "./grid";
+import { TAXI, noTaxis, type Taxis } from "./taxis";
 import { CREW_SIZES, START_MONEY, plotPeople } from "./rules";
 
 const KEY = "build-brentwood-v2";
@@ -33,6 +34,7 @@ export interface Save {
   shops: RunShop[];
   buses: Record<string, number>;
   trains: number;
+  taxis: Taxis;
   population: number;
   council: CouncilState;
   clubs: Club[];
@@ -52,6 +54,7 @@ export const freshSave = (dayMin = DEFAULT_DAY_MIN): Save => ({
   shops: [],
   buses: {},
   trains: 0,
+  taxis: noTaxis(),
   population: 0,
   council: freshCouncil(newSeed()),
   clubs: [],
@@ -85,6 +88,13 @@ function readCouncil(c: Partial<CouncilState> | undefined): CouncilState {
         ? Math.min(COUNCIL.maxTrust, Math.max(-COUNCIL.maxTrust, c.trust))
         : 0,
   };
+}
+
+function readTaxis(t: Partial<Taxis> | undefined): Taxis {
+  if (t?.rank !== true) return noTaxis();
+  const black = whole(t.black, TAXI.spaces);
+  const regular = whole(t.regular, TAXI.spaces - black);
+  return { rank: true, black, regular, drivers: whole(t.drivers, black + regular) };
 }
 
 /** Reads a save of any age, dropping whatever does not fit the map. */
@@ -140,6 +150,7 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
       }),
     ),
     trains: whole(s.trains, TUNING.train.max),
+    taxis: readTaxis(s.taxis),
     // Towns from before people could move had exactly full homes.
     population:
       typeof s.population === "number" && s.population >= 0

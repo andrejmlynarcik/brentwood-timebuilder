@@ -26,6 +26,7 @@ import {
 import { hourOf, trafficShare } from "@/game/daylight";
 import { BUS_ROUTES, type BusRoute } from "@/game/buses";
 import { tileCentre, type TileId } from "@/game/grid";
+import { OTHERS, TAXI, bayLines, setCabs, type Taxis } from "@/game/taxis";
 import { ROAD_HALF_M, headAspect, type Aspect } from "@/game/signals";
 import type { Placed, VehicleLayer } from "./vehicleLayer";
 import { nearOpen } from "./landLayer";
@@ -35,6 +36,8 @@ const BUS = "#c8102e";
 // First and Brentwood Community Transport run green and blue buses; the other two are approximate.
 const BUS_COLOURS: Record<BusRoute["operator"], string> = {
   "Stagecoach London": BUS,
+  "Arriva London": BUS,
+  "Blue Triangle": BUS,
   "First Essex": "#3f9b46",
   NIBSbuses: "#c9921a",
   "Central Connect": "#7a4a9c",
@@ -104,6 +107,8 @@ export interface StreetLife {
   refresh: () => void;
   /** How many buses the player runs on each route. */
   setFleet: (buses: Record<string, number>) => void;
+  /** The player's taxis. Until they buy the rank, other people's cabs work it. */
+  setTaxis: (taxis: Taxis) => void;
 }
 
 const firstPoint = ({ geometry: g }: Feature): LL =>
@@ -222,6 +227,17 @@ export function addStreet(
     for (const h of signals.heads) {
       const w = (ROAD_HALF_M[h.cls] ?? 1.5) / 2;
       mark([h.line[0] - h.uy * w, h.line[1] + h.ux * w], h.ux, h.uy, 0.16, w - 0.15);
+    }
+    const rank = sim?.rank;
+    if (rank) {
+      // The bay of the taxi rank: a line along the kerb and one between each two spaces.
+      const { graph } = sim as Traffic;
+      const a = graph.pos[rank.from] as LL;
+      const b = graph.pos[rank.edge.to] as LL;
+      const ux = (b[0] - a[0]) / rank.edge.len;
+      const uy = (b[1] - a[1]) / rank.edge.len;
+      for (const { at, side, along, across } of bayLines())
+        mark([a[0] + ux * at - uy * side, a[1] + uy * at + ux * side], ux, uy, along, across);
     }
     for (const c of signals.sites) {
       if (c.kind !== "crossing") continue;
@@ -349,6 +365,7 @@ export function addStreet(
   // Cars and lights are 3D models, drawn by a layer that loads with three.js.
   let models: VehicleLayer | null = null;
   let carTypes: { id: string; colours: string[] }[] = [];
+  let cabTypes: { id: string; black: boolean; colours: string[] }[] = [];
   let stopped = false;
   interface Post {
     head: number;
@@ -391,7 +408,7 @@ export function addStreet(
       import("./vehicleLayer"),
       import("./vehicleModels"),
       import("./busModels"),
-    ]).then(([ml, { createVehicleLayer }, m, { buildBus }]) => {
+    ]).then(([ml, { createVehicleLayer }, m, { buildRoutemaster, buildSingleDecker }]) => {
       if (stopped) return;
       const layer = createVehicleLayer(map, ml.MercatorCoordinate, "street-models", origin, 14.5);
       map.addLayer(layer, before);
@@ -400,16 +417,18 @@ export function addStreet(
         const most = BUS_ROUTES.filter((r) => !!r.doubleDecker === double);
         layer.addModel(
           busModel(double),
-          buildBus(double),
+          double ? buildRoutemaster() : buildSingleDecker(),
           most.reduce((n, r) => n + r.buses, 0),
         );
       }
+      for (const t of m.CAB_MODELS) layer.addModel(t.id, t.build(), TAXI.spaces);
       layer.addModel("signal", m.buildSignalPost(), allPosts.length);
       for (const lens of [0, 1, 2]) {
         layer.addModel(`lens-${lens}`, m.buildLens(lens), allPosts.length);
         layer.addModel(`halo-${lens}`, m.buildHalo(lens), allPosts.length);
       }
       carTypes = m.CAR_TYPES;
+      cabTypes = m.CAB_MODELS;
       models = layer;
       showPosts();
       layer.setDarkness(dark);
@@ -429,16 +448,23 @@ export function addStreet(
 
   // Cars keep near the view, and buses to open land.
   let fleet: Record<string, number> = {};
+  let taxis = OTHERS;
   let known = -1;
   const showTraffic = () => {
     if (!sim) return;
     if (known !== landSize()) setBusLand(sim, (tile) => isOpen(tileCentre(tile)));
     known = landSize();
+    setCabs(sim, taxis);
     setCarArea(sim, carTiles(), CARS);
   };
   const setFleet = (buses: Record<string, number>) => {
     fleet = buses;
     if (sim) setBusFleet(sim, fleet);
+  };
+
+  const setTaxis = (t: Taxis) => {
+    taxis = t.rank ? t : OTHERS;
+    if (sim) setCabs(sim, taxis);
   };
 
   const refresh = () => {
@@ -489,6 +515,7 @@ export function addStreet(
     ]);
     const cars = carTypes.map((): Placed[] => []);
     for (const v of activeVehicles(sim, share)) {
+      if (v.kind === "cab") continue; // drawn below, with those at the rank
       const p = vehiclePose(sim, v);
       if (!isOpen(p.c)) continue;
       if (v.kind === "car") {
@@ -511,8 +538,15 @@ export function addStreet(
       });
     }
     carTypes.forEach((t, i) => models?.place(t.id, cars[i] ?? []));
+    for (const { id, black, colours } of cabTypes) {
+      const cabs = (sim.rank?.cabs ?? []).flatMap((c) => {
+        const p = c.black === black && sim ? vehiclePose(sim, c.vehicle) : null;
+        return p && isOpen(p.c) ? [{ ...p, tint: colours[c.vehicle.tint % colours.length] }] : [];
+      });
+      models?.place(id, cabs as Placed[]);
+    }
     for (const [id, copies] of buses) models?.place(id, copies);
     (map.getSource("street-bus-numbers") as GeoJSONSource | undefined)?.setData(fc(numbers));
   };
-  return { start, stop, setDarkness, refresh, setFleet };
+  return { start, stop, setDarkness, refresh, setFleet, setTaxis };
 }

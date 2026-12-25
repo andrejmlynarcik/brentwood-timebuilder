@@ -3,6 +3,7 @@ import type { GeoJSONSource, Map as MlMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { loadTransport, type CityData } from "@/game/data";
+import { RANK_AT, RANK_TILE, type Taxis } from "@/game/taxis";
 import { tileBounds, tileIdAt, type TileId } from "@/game/grid";
 import { WIDER_LANDMARKS } from "@/game/widerLandmarks";
 import type { DrawnPlot } from "@/game/rules";
@@ -43,8 +44,10 @@ interface Props {
   /** How many buses run on each route, and how many trains. */
   buses: Record<string, number>;
   trains: number;
+  taxis: Taxis;
   onTap: (plotId: number) => void;
   onTileTap: (id: TileId) => void;
+  onRankTap: () => void;
   /** Game days played so far, read every frame for the time of day. */
   getClock: () => number;
   /** Called when the player enters or leaves a building interior (plot id, or null outside). */
@@ -76,13 +79,27 @@ async function loadMapLibrary() {
 }
 
 const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
-  { data, built, tiles, forSale, buses, trains, onTap, onTileTap, getClock, onInteriorChange },
+  {
+    data,
+    built,
+    tiles,
+    forSale,
+    buses,
+    trains,
+    taxis,
+    onTap,
+    onTileTap,
+    onRankTap,
+    getClock,
+    onInteriorChange,
+  },
   ref,
 ) {
   const el = useRef<HTMLDivElement>(null);
   const sky = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const markers = useRef(new Map<number, Marker>());
+  const rankPin = useRef<Marker | null>(null);
   const applied = useRef(new Set<number>());
   const glbRef = useRef<GlbLayer | null>(null);
   const darkRef = useRef(0);
@@ -93,12 +110,14 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   builtRef.current = built;
   const tapRef = useRef(onTap);
   tapRef.current = onTap;
+  const rankTapRef = useRef(onRankTap);
+  rankTapRef.current = onRankTap;
   const tileTapRef = useRef(onTileTap);
   tileTapRef.current = onTileTap;
   const landRef = useRef({ tiles, forSale });
   landRef.current = { tiles, forSale };
-  const fleetRef = useRef({ buses, trains });
-  fleetRef.current = { buses, trains };
+  const fleetRef = useRef({ buses, trains, taxis });
+  fleetRef.current = { buses, trains, taxis };
   const lifeRef = useRef<{ street: StreetLife | null; trains: TrainLife | null }>({
     street: null,
     trains: null,
@@ -571,6 +590,22 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           );
         }
 
+        const rank = document.createElement("div");
+        const rankButton = document.createElement("button");
+        rankButton.type = "button";
+        rankButton.className = "taxi-pin";
+        rankButton.textContent = "TAXI";
+        rankButton.setAttribute("aria-label", "Taxi rank");
+        rankButton.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          rankTapRef.current();
+        });
+        rank.append(rankButton);
+        rank.hidden = !isOpen(RANK_AT);
+        rankPin.current = new ml.Marker({ element: rank, anchor: "bottom", offset: [0, -14] })
+          .setLngLat(RANK_AT)
+          .addTo(map);
+
         const transport = loadTransport();
         {
           const m = map;
@@ -588,6 +623,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
             );
             void transport.then((t) => t && street?.start(t));
             street.setFleet(fleetRef.current.buses);
+            street.setTaxis(fleetRef.current.taxis);
             lifeRef.current.street = street;
             day = startDaylight(m, {
               getPlots: () => [...near].flatMap(plotsOf),
@@ -752,6 +788,12 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   useEffect(() => {
     lifeRef.current.street?.setFleet(buses);
   }, [buses, ready]);
+  useEffect(() => {
+    lifeRef.current.street?.setTaxis(taxis);
+  }, [taxis, ready]);
+  useEffect(() => {
+    if (rankPin.current) rankPin.current.getElement().hidden = !tiles.has(RANK_TILE);
+  }, [tiles, ready]);
   useEffect(() => {
     lifeRef.current.trains?.setFleet(trains);
   }, [trains, ready]);

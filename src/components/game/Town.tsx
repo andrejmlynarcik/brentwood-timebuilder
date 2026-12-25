@@ -1,6 +1,6 @@
 // The town as a place to live: how attractive it is, council tax, public services, football clubs
 // and elections.
-import { Flame, GraduationCap, Minus, Plus, Shield, Siren, Trophy, X } from "lucide-react";
+import { Flame, GraduationCap, Shield, Siren, Trophy, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import {
   COUNCIL,
@@ -19,7 +19,7 @@ import { tileIdAt } from "@/game/grid";
 import type { Plot } from "@/game/rules";
 import type { GameState } from "@/game/useGame";
 import Row from "./Row";
-import { Line, money } from "./parts";
+import { Line, Stepper, money } from "./parts";
 
 export const TOWN_TABS = ["People", "Services", "Football", "Election"] as const;
 export type TownTab = (typeof TOWN_TABS)[number];
@@ -111,36 +111,6 @@ const Closed = () => (
     tax and pay for schools, police, ambulances and firefighters. Build homes to bring people in.
   </Note>
 );
-
-function Stepper(props: {
-  value: string;
-  less: string;
-  more: string;
-  onLess: (() => void) | null;
-  onMore: (() => void) | null;
-}) {
-  return (
-    <div className="flex shrink-0 items-center gap-2">
-      <button
-        onClick={() => props.onLess?.()}
-        disabled={!props.onLess}
-        aria-label={props.less}
-        className="game-btn bg-card px-3 disabled:opacity-50"
-      >
-        <Minus className="size-4" />
-      </button>
-      <span className="min-w-10 text-center text-lg font-semibold tabular-nums">{props.value}</span>
-      <button
-        onClick={() => props.onMore?.()}
-        disabled={!props.onMore}
-        aria-label={props.more}
-        className="game-btn bg-card px-3 disabled:opacity-50"
-      >
-        <Plus className="size-4" />
-      </button>
-    </div>
-  );
-}
 
 function People({ game }: { game: GameState }) {
   const { books, council, news } = game;

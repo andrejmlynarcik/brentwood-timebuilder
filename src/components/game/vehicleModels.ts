@@ -1,5 +1,5 @@
-// Small 3D models built in code: four cars shaped after ones common on Essex roads, and a
-// UK traffic light. Metres, Y up, +X forward, +Z to the right, standing on Y = 0.
+// Small 3D models built in code: four cars shaped after ones common on Essex roads, two cabs, and
+// a UK traffic light. Metres, Y up, +X forward, +Z to the right, standing on Y = 0.
 import * as THREE from "three";
 import { mergeGeometries, toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
@@ -17,7 +17,7 @@ export interface Model {
 }
 
 type V3 = [number, number, number];
-type Line = [number, number][]; // x (from the nose, going back) against a value
+export type Line = [number, number][]; // x (from the nose, going back) against a value
 
 const BLACK = "#16181a";
 const TYRE = "#1c1d1f";
@@ -38,7 +38,7 @@ function grown(model: Model, by: number): Model {
   return model;
 }
 
-function valueAt(line: Line, x: number): number {
+export function valueAt(line: Line, x: number): number {
   for (let i = 1; i < line.length; i++) {
     const a = line[i - 1] as [number, number];
     const b = line[i] as [number, number];
@@ -540,6 +540,109 @@ const TOYOTA: CarShape = {
     trim("#8d9398", ...pair([2.8, 1.67, 0.64], [1.9, 0.05, 0.04]));
   },
 };
+
+/** A lit TAXI sign, readable from in front and behind. at: the middle of its foot. */
+function taxiSign([x, y, z]: V3): { box: THREE.BufferGeometry; letters: THREE.BufferGeometry[] } {
+  const LETTERS = ["111010010010010", "010101111101101", "101101010101101", "111010010010111"];
+  const dot = 0.036;
+  const width = 0.64;
+  const letters: THREE.BufferGeometry[] = [];
+  LETTERS.forEach((bits, k) =>
+    [...bits].forEach((bit, i) => {
+      if (bit === "0") return;
+      const across = (k * 4 + (i % 3) - 7) * dot;
+      const up = y + 0.045 + (4.5 - Math.floor(i / 3)) * dot;
+      // Seen from in front of the car, left is the side its left-hand passenger sits on: +Z.
+      letters.push(
+        block([x + 0.081, up, z - across], [0.01, dot, dot]),
+        block([x - 0.081, up, z + across], [0.01, dot, dot]),
+      );
+    }),
+  );
+  return { box: block([x, y + 0.135, z], [0.15, 0.27, width]), letters };
+}
+
+/** A tall, upright cab in the manner of the LEVC TX. */
+const BLACK_CAB: CarShape = {
+  length: 4.86,
+  width: 1.92,
+  axles: [0.82, 3.8],
+  wheel: 0.36,
+  top: [
+    [0, 0.98],
+    [0.1, 1.08],
+    [0.4, 1.14],
+    [1.2, 1.2],
+    [1.85, 1.74],
+    [2.2, 1.86],
+    [3.9, 1.86],
+    [4.45, 1.76],
+    [4.7, 1.2],
+    [4.82, 1.1],
+    [4.86, 0.95],
+  ],
+  belt: [
+    [0, 1.02],
+    [1.1, 1.1],
+    [4.4, 1.12],
+    [4.86, 1.05],
+  ],
+  screen: [1.2, 1.85],
+  rear: [4.45, 4.7],
+  windows: [
+    [1.55, 2.4],
+    [2.48, 3.55],
+    [3.65, 4.25],
+  ],
+  sill: 0.18,
+  noseRound: 0.2,
+  roofHalf: 0.8,
+  face: ({ trim, lamp, wrap, pair, one }) => {
+    // An upright chrome grille between round headlights.
+    trim(CHROME, one([-0.006, 0.76, 0], [0.03, 0.42, 0.7]));
+    trim(BLACK, one([-0.016, 0.76, 0], [0.03, 0.36, 0.62]));
+    for (let k = -4; k <= 4; k++) trim(CHROME, one([-0.028, 0.76, k * 0.066], [0.02, 0.36, 0.014]));
+    trim("#2a2c2e", one([-0.006, 0.36, 0], [0.04, 0.16, 1.36]));
+    const round = (r: number, x: number) =>
+      [1, -1].map((side) =>
+        new THREE.CylinderGeometry(r, r, 0.06, 18)
+          .rotateZ(Math.PI / 2)
+          .translate(4.86 / 2 - x, 0.8, side * 0.6),
+      );
+    trim(CHROME, ...round(0.15, 0.01));
+    lamp(HEADLIGHT, ...round(0.115, -0.01));
+    lamp(TAIL, ...pair([4.86, 0.82, 0.7], [0.04, 0.3, 0.16]));
+    trim("#2a2c2e", one([4.86, 0.36, 0], [0.04, 0.16, 1.36]));
+    trim(CHROME, ...pair([2.42, 0.86, 0.965], [0.18, 0.03, 0.02]));
+    trim(CHROME, ...pair([2.66, 0.86, 0.965], [0.18, 0.03, 0.02]));
+    const sign = taxiSign([4.86 / 2 - 2.15, 1.84, 0]);
+    lamp("#ffab1f", sign.box);
+    trim(BLACK, ...sign.letters);
+  },
+};
+
+/** An ordinary estate with a sign on its roof, as many Essex towns license. */
+const REGULAR_CAB: CarShape = {
+  ...SKODA,
+  face: (add) => {
+    SKODA.face(add);
+    const sign = taxiSign([SKODA.length / 2 - 2.6, 1.46, 0]);
+    add.lamp("#ffd84a", sign.box);
+    add.trim(BLACK, ...sign.letters);
+    // A council plate on each front door.
+    add.trim("#f5c518", ...add.pair([2.05, 0.66, 0.925], [0.3, 0.22, 0.02]));
+  },
+};
+
+export const CAB_MODELS = [
+  { id: "cab-black", black: true, build: () => buildCar(BLACK_CAB), colours: ["#101113"] },
+  {
+    id: "cab-regular",
+    black: false,
+    build: () => buildCar(REGULAR_CAB),
+    colours: ["#eef0ef", "#b9c0c6"],
+  },
+];
 
 export interface CarType {
   id: string;

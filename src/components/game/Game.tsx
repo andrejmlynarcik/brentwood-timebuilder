@@ -39,6 +39,7 @@ import {
 import CityMap, { type CityMapHandle } from "./CityMap";
 import Portfolio from "./Portfolio";
 import ShopSheet from "./ShopSheet";
+import TaxiSheet from "./TaxiSheet";
 import TileSheet from "./TileSheet";
 import Town, { type TownTab } from "./Town";
 import { Sheet, money, shortMoney } from "./parts";
@@ -64,6 +65,7 @@ import { COUNCIL } from "@/game/council";
 import { TUNING, linesOn, tradeOf } from "@/game/economy";
 import { clubOf } from "@/game/football";
 import { tileCentre, tileIdAt, type TileId } from "@/game/grid";
+import { RANK_AT, TAXI } from "@/game/taxis";
 import { useGame } from "@/game/useGame";
 import { PHOTOS, plotBrandDomain, plotPhoto, type Photo } from "@/game/media";
 
@@ -148,6 +150,7 @@ function Play({ data, openLand }: PlayProps) {
   const [seenNews, setSeenNews] = useState(latest?.id ?? 0);
   const popUp = game.news.filter((n) => n.id > seenNews && n.kind !== "town").at(-1);
   const [tileId, setTileId] = useState<TileId | null>(null);
+  const [rankOpen, setRankOpen] = useState(false);
   const [shopId, setShopId] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -179,6 +182,11 @@ function Play({ data, openLand }: PlayProps) {
     setDayOpen(false);
     setTileId(null);
     setShopId(null);
+    setRankOpen(false);
+  };
+  const openRank = () => {
+    closeSheets();
+    setRankOpen(true);
   };
 
   const onTileTap = (id: TileId) => {
@@ -304,8 +312,10 @@ function Play({ data, openLand }: PlayProps) {
         forSale={forSale}
         buses={game.holdings.buses}
         trains={game.holdings.trains}
+        taxis={game.holdings.taxis}
         onTap={onTap}
         onTileTap={onTileTap}
+        onRankTap={openRank}
         getClock={game.getClock}
         onInteriorChange={setInterior}
       />
@@ -558,6 +568,8 @@ function Play({ data, openLand }: PlayProps) {
         />
       )}
 
+      {rankOpen && <TaxiSheet game={game} say={say} onClose={() => setRankOpen(false)} />}
+
       {shopPlot && (
         <ShopSheet
           key={shopPlot.id}
@@ -628,6 +640,11 @@ function Play({ data, openLand }: PlayProps) {
             setPortfolioOpen(false);
             onTileTap(id);
             mapRef.current?.focus(tileCentre(id), 15.5);
+          }}
+          onRank={() => {
+            setPortfolioOpen(false);
+            openRank();
+            mapRef.current?.focus(RANK_AT);
           }}
           onClose={() => setPortfolioOpen(false)}
         />
@@ -789,11 +806,13 @@ function Play({ data, openLand }: PlayProps) {
                 The rest of the map is hidden. Tiles next to your land show their price: buy one to
                 see its streets and build there. Each tile you buy makes the next one dearer.
               </Rule>
-              <Rule title="6. Buses and trains">
+              <Rule title="6. Buses, trains and taxis">
                 When your portfolio is worth {money(TUNING.bus.unlockWorth)} you can buy buses for
                 the real bus lines that call on your land, and opening more of the map brings more
                 of them. They earn more the more of their stops are on your land. Trains unlock at{" "}
-                {money(TUNING.train.unlockWorth)}, once you have built the station.
+                {money(TUNING.train.unlockWorth)}, once you have built the station. On the station's
+                tile you can also buy the taxi rank for {money(TAXI.rank)}. It earns money once you
+                have bought cars and hired a driver for each.
               </Rule>
               <Rule title="7. Look after your people">
                 At {COUNCIL.opensAt} people your town gets a council. Collect council tax and hire

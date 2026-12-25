@@ -1,5 +1,5 @@
 // Everything the player owns and what it earns, with buses, trains and land to buy.
-import { Bus, Hammer, MapPin, Store, TrainFront, X } from "lucide-react";
+import { Bus, CarTaxiFront, Hammer, MapPin, Store, TrainFront, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { BUS_ROUTES } from "@/game/buses";
 import {
@@ -8,10 +8,12 @@ import {
   busPrice,
   busProfit,
   openStops,
+  rankBlocked,
   trainBlocked,
   trainProfit,
 } from "@/game/economy";
 import type { TileId } from "@/game/grid";
+import { TAXI, carsOf } from "@/game/taxis";
 import type { Plot } from "@/game/rules";
 import type { GameState } from "@/game/useGame";
 import Row from "./Row";
@@ -22,6 +24,7 @@ interface Props {
   nameOf: (p: Plot) => string;
   onShop: (plotId: number) => void;
   onTile: (id: TileId) => void;
+  onRank: () => void;
   say: (msg: string) => void;
   onClose: () => void;
 }
@@ -30,7 +33,7 @@ const TABS = ["Summary", "Shops", "Transport", "Land"] as const;
 const count = (n: number, one: string, many = `${one}s`) =>
   `${n.toLocaleString("en-GB")} ${n === 1 ? one : many}`;
 
-export default function Portfolio({ game, nameOf, onShop, onTile, say, onClose }: Props) {
+export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, onClose }: Props) {
   const [tab, setTab] = useState<(typeof TABS)[number]>("Summary");
   const { books, holdings, worth } = game;
   const lines = BUS_ROUTES.map((r) => ({ r, stops: openStops(r, holdings.tiles) }));
@@ -75,6 +78,12 @@ export default function Portfolio({ game, nameOf, onShop, onTile, say, onClose }
               />
               <Line label={count(books.busCount, "bus", "buses")} value={money(books.busProfit)} />
               <Line label={count(holdings.trains, "train")} value={money(books.trainProfit)} />
+              {holdings.taxis.rank && (
+                <Line
+                  label={count(carsOf(holdings.taxis), "taxi")}
+                  value={money(books.taxis.profit)}
+                />
+              )}
               {holdings.clubs.length > 0 && (
                 <Line
                   label={count(holdings.clubs.length, "football club")}
@@ -96,7 +105,7 @@ export default function Portfolio({ game, nameOf, onShop, onTile, say, onClose }
                 value={money(books.worth.property)}
               />
               <Line label="Shop businesses" value={money(books.worth.shops)} />
-              <Line label="Buses and trains" value={money(books.worth.transport)} />
+              <Line label="Buses, trains and taxis" value={money(books.worth.transport)} />
               {holdings.clubs.length > 0 && (
                 <Line label="Football clubs" value={money(books.worth.clubs)} />
               )}
@@ -168,6 +177,23 @@ export default function Portfolio({ game, nameOf, onShop, onTile, say, onClose }
                   game.money < TUNING.train.price
                 }
                 onAction={() => game.buyTrain() && say("Your train is on its way to the station")}
+              />
+              <Row
+                icon={<CarTaxiFront className="size-5" />}
+                title={
+                  holdings.taxis.rank
+                    ? `Taxi rank · ${carsOf(holdings.taxis)} of ${TAXI.spaces} cars`
+                    : "Taxi rank"
+                }
+                detail={
+                  rankBlocked(holdings) ??
+                  (holdings.taxis.rank
+                    ? `${count(holdings.taxis.drivers, "driver")} · ${money(books.taxis.profit)}/day`
+                    : `For sale at Brentwood station for ${money(TAXI.rank)}`)
+                }
+                action={holdings.taxis.rank ? "Manage" : "View"}
+                disabled={rankBlocked(holdings) !== null}
+                onAction={onRank}
               />
               {inReach
                 .sort((a, b) => busProfit(b.r, b.stops) - busProfit(a.r, a.stops))
