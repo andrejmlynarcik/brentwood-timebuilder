@@ -1,0 +1,352 @@
+[
+ {
+  "plot": 64002,
+  "key": "Aurae London",
+  "name": "High Street terrace (Aurae London)",
+  "file": "rf_64002.glb",
+  "at": [
+   0.178393,
+   51.577196
+  ],
+  "rotation": 0,
+  "triangles": 4836,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=897181645916502\">Photos</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 64232,
+  "key": "64232",
+  "name": "Former pub, High Street",
+  "file": "rf_64232.glb",
+  "at": [
+   0.178312,
+   51.57755
+  ],
+  "rotation": 0,
+  "triangles": 1564,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 64255,
+  "key": "64255",
+  "name": "Former Romford Brewery buildings (Havering Museum)",
+  "file": "rf_64255.glb",
+  "at": [
+   0.179606,
+   51.577783
+  ],
+  "rotation": 0,
+  "triangles": 3872,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Former_Romford_Brewery_building_-_geograph.org.uk_-_5462424.jpg\">Photo</a> by Richard Winch, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Former_Romford_Brewery_buildings,_High_Street,_Romford_-_geograph.org.uk_-_6648356.jpg\">Photo</a> by Trevor Harris, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 67882,
+  "key": "Martine UK & Heritage Gold",
+  "name": "High Street and South Street corner (Martine UK, Heritage Gold)",
+  "file": "rf_67882.glb",
+  "at": [
+   0.180266,
+   51.57808
+  ],
+  "rotation": 0,
+  "triangles": 4213,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 64247,
+  "key": "Bridal Shop",
+  "name": "High Street and North Street block with the Golden Lion (Bridal Shop)",
+  "file": "rf_64247.glb",
+  "at": [
+   0.179277,
+   51.578285
+  ],
+  "rotation": 0,
+  "triangles": 4817,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_Golden_Lion_Hotel,_Romford_-_geograph.org.uk_-_7274848.jpg\">Photo</a> by JThomas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 67884,
+  "key": "Home Bargains",
+  "name": "Lloyds Bank, The Lamb and Market Place (Home Bargains)",
+  "file": "rf_67884.glb",
+  "at": [
+   0.180314,
+   51.578784
+  ],
+  "rotation": 0,
+  "triangles": 3397,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_Lamb,_Romford_-_geograph.org.uk_-_7274850.jpg\">Photo</a> by JThomas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 64261,
+  "key": "Café Chateau",
+  "name": "Café Chateau",
+  "file": "rf_64261.glb",
+  "at": [
+   0.179699,
+   51.57886
+  ],
+  "rotation": 0,
+  "triangles": 744,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 64248,
+  "key": "64248",
+  "name": "Angel Way flats",
+  "file": "rf_64248.glb",
+  "at": [
+   0.179278,
+   51.57921
+  ],
+  "rotation": 0,
+  "triangles": 3563,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 64264,
+  "key": "Cafe Shuttle",
+  "name": "Cafe Shuttle row",
+  "file": "rf_64264.glb",
+  "at": [
+   0.179751,
+   51.579272
+  ],
+  "rotation": 0,
+  "triangles": 3910,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 64243,
+  "key": "64243",
+  "name": "Orange tower, North Street",
+  "file": "rf_64243.glb",
+  "at": [
+   0.178903,
+   51.579593
+  ],
+  "rotation": 0,
+  "triangles": 4808,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1912084209390306\">Photos</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1467213834690479\">Photos</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 64259,
+  "key": "Eyelash Bar",
+  "name": "North House (Eyelash Bar)",
+  "file": "rf_64259.glb",
+  "at": [
+   0.179642,
+   51.579943
+  ],
+  "rotation": 0,
+  "triangles": 2162,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1032255665816083\">Photos</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=24075572058747862\">Photos</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 64233,
+  "key": "Abacus Contract Services",
+  "name": "Abacus and Romford Food & Wine",
+  "file": "rf_64233.glb",
+  "at": [
+   0.17833,
+   51.58075
+  ],
+  "rotation": 0,
+  "triangles": 1594,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1722326785609302\">Photos</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1394181645037745\">Photos</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 64218,
+  "key": "Fortune House",
+  "name": "Fortune House row",
+  "file": "rf_64218.glb",
+  "at": [
+   0.177372,
+   51.580853
+  ],
+  "rotation": 0,
+  "triangles": 1706,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1678589299905947\">Photos</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 64226,
+  "key": "Local Chinese Take Away",
+  "name": "Local Chinese Take Away row",
+  "file": "rf_64226.glb",
+  "at": [
+   0.177951,
+   51.581003
+  ],
+  "rotation": 0,
+  "triangles": 1157,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1099334282778209\">Photos</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 64214,
+  "key": "64214",
+  "name": "White house and shop, North Street",
+  "file": "rf_64214.glb",
+  "at": [
+   0.177216,
+   51.581125
+  ],
+  "rotation": 0,
+  "triangles": 717,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=4486471201596251\">Photos</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 64223,
+  "key": "64223",
+  "name": "Brown-brick terrace, North Street",
+  "file": "rf_64223.glb",
+  "at": [
+   0.177584,
+   51.581268
+  ],
+  "rotation": 0,
+  "triangles": 1048,
+  "source": "streetview",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=872068505496981\">Photos</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=139685961506171\">Photos</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 64351,
+  "key": "Romford Bus Garage",
+  "name": "Romford Bus Garage",
+  "file": "rf_64351.glb",
+  "at": [
+   0.175166,
+   51.583964
+  ],
+  "rotation": 0,
+  "triangles": 2330,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Entrance_to_Romford_Bus_Garage_-_geograph.org.uk_-_7469658.jpg\">Photo</a> by David Hillas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:External_view_of_Romford_Bus_Garage_(1)_(geograph_7469073).jpg\">Photo</a> by David Hillas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:External_view_of_Romford_Bus_Garage_(2)_(geograph_7480504).jpg\">Photo</a> by David Hillas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Romford_bus_garage_-_North_Street_frontage_(geograph_7462368).jpg\">Photo</a> by David Kemp, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Romford_bus_garage_-_Seymer_Road_frontage_(geograph_7462383).jpg\">Photo</a> by David Kemp, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1730163374925411\">Photos</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=373764980566588\">Photos</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 67904,
+  "key": "Retro Giant",
+  "name": "Retro Giant, Quadrant Arcade",
+  "file": "rf_67904.glb",
+  "at": [
+   0.181362,
+   51.577897
+  ],
+  "rotation": 0,
+  "triangles": 310,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 67668,
+  "key": "67668",
+  "name": "Station-side shops, South Street and Atlanta Boulevard",
+  "file": "rf_67668.glb",
+  "at": [
+   0.183191,
+   51.574281
+  ],
+  "rotation": 0,
+  "triangles": 3320,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 67671,
+  "key": "Bairstow Eves",
+  "name": "Bairstow Eves",
+  "file": "rf_67671.glb",
+  "at": [
+   0.183259,
+   51.574575
+  ],
+  "rotation": 0,
+  "triangles": 398,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 67670,
+  "key": "Romford Railway Station",
+  "name": "Romford Railway Station",
+  "file": "rf_67670.glb",
+  "at": [
+   0.183208,
+   51.574893
+  ],
+  "rotation": 0,
+  "triangles": 1733,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Railway_bridge_over_South_Street,_Romford_-_geograph.org.uk_-_7274825.jpg\">Photo</a> by JThomas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Romford_Railway_Station_-_geograph.org.uk_-_7271286.jpg\">Photo</a> by JThomas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Romford_Station_2015-06-06.jpg\">Photo</a> by TheJRB, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 67669,
+  "key": "McDonald's",
+  "name": "South Street row with McDonald's",
+  "file": "rf_67669.glb",
+  "at": [
+   0.183191,
+   51.57591
+  ],
+  "rotation": 0,
+  "triangles": 4701,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 67655,
+  "key": "Marks & Spencer",
+  "name": "Marks & Spencer",
+  "file": "rf_67655.glb",
+  "at": [
+   0.182201,
+   51.577447
+  ],
+  "rotation": 0,
+  "triangles": 719,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 67893,
+  "key": "Sushi Handroll",
+  "name": "Halifax and Sushi Handroll",
+  "file": "rf_67893.glb",
+  "at": [
+   0.180708,
+   51.577701
+  ],
+  "rotation": 0,
+  "triangles": 2207,
+  "source": "streetview",
+  "credit": null
+ },
+ {
+  "plot": 67928,
+  "key": "The Liberty Shopping Centre",
+  "name": "The Liberty",
+  "file": "rf_67928.glb",
+  "at": [
+   0.18287,
+   51.578107
+  ],
+  "rotation": 0,
+  "triangles": 3289,
+  "source": "streetview",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Romford_outdoor_market_at_Market_Place_Romford_London_01.jpg\">Photo</a> by Acabashi, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Romford_outdoor_market_at_Market_Place_Romford_London_03.jpg\">Photo</a> by Acabashi, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Romford_outdoor_market_at_Market_Place_Romford_London_04.jpg\">Photo</a> by Acabashi, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:South_Street,_Romford_-_geograph.org.uk_-_6392188.jpg\">Photo</a> by Stephen McKay, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Travelodge_London_Romford_The_Quadrant_-_geograph.org.uk_-_7271673.jpg\">Photo</a> by JThomas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1881769585989962\">Photos</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ }
+]
