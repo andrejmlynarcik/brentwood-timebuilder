@@ -828,7 +828,8 @@ function Play({ data, openLand }: PlayProps) {
               <Rule title="5. Buy land to open up the map">
                 The rest of the map is hidden. Tiles next to your land show their price: buy one to
                 see its streets and build there. Each tile you buy makes the next one dearer. Tap
-                Show all land to look round the whole map without buying it.
+                Show all land to look round the whole map, with its buildings finished, without
+                buying it.
               </Rule>
               <Rule title="6. Buses, trains and taxis">
                 When your portfolio is worth {money(TUNING.bus.unlockWorth)} you can buy buses for
