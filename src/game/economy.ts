@@ -7,6 +7,7 @@ import {
   COUNCIL,
   SERVICES,
   SERVICE_IDS,
+  smellOf,
   appealOf,
   effectsOf,
   freshCouncil,
@@ -386,6 +387,7 @@ export function report(
     police: serviceReport("police"),
     ambulance: serviceReport("ambulance"),
     fire: serviceReport("fire"),
+    garbage: serviceReport("garbage"),
   };
   const needs = {
     coverage: {
@@ -393,6 +395,7 @@ export function report(
       police: services.police.served,
       ambulance: services.ambulance.served,
       fire: services.fire.served,
+      garbage: services.garbage.served,
     },
     parks: enough(t.parkArea, people * COUNCIL.parkM2PerPerson),
     shops: enough(t.shopArea, people * COUNCIL.shopM2PerPerson),
@@ -422,7 +425,8 @@ export function report(
   const s = TUNING.shoppers;
   const shoppers =
     (s.passersBy + people * s.perPerson + busCount * s.perBus + h.trains * s.perTrain) *
-    (1 + effects.shoppers);
+    (1 + effects.shoppers) *
+    (1 - COUNCIL.garbage.smellShoppers * smellOf(council));
   const mine = h.shops.flatMap((shop) => {
     const plot = data.plotById.get(shop.id);
     return plot ? [{ shop, plot }] : [];

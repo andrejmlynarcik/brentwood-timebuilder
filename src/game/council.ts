@@ -23,12 +23,20 @@ export const COUNCIL = {
   donation: 5, // poll points for each donation
   maxDonations: 3,
   donationShare: 0.25, // of a day's income
+  /** Garbage left in the streets runs from 0 (none) to 1 (everywhere). */
+  garbage: {
+    pilePerDay: 0.4, // share of the gap to the uncollected share closed in a day, getting worse
+    clearPerDay: 1.5, // and getting better
+    smellFrom: 0.2, // garbage below this does not smell
+    smellPoints: 20, // town score lost when the smell is at its worst
+    smellShoppers: 0.25, // share of shoppers who then stay away
+  },
   pledgeTrust: 6, // points won or lost when a pledge is judged
   maxTrust: 15,
 };
 
-export type ServiceId = "school" | "police" | "ambulance" | "fire";
-export const SERVICE_IDS: ServiceId[] = ["school", "police", "ambulance", "fire"];
+export type ServiceId = "school" | "police" | "ambulance" | "fire" | "garbage";
+export const SERVICE_IDS: ServiceId[] = ["school", "police", "ambulance", "fire", "garbage"];
 export interface Service {
   label: string;
   team: string; // what one unit is called
@@ -72,6 +80,15 @@ export const SERVICES: Record<ServiceId, Service> = {
     points: 8,
     building: /fire station/i,
   },
+  // Clean streets win no points, because people expect them. Garbage costs points: see COUNCIL.
+  garbage: {
+    label: "Garbage collectors",
+    team: "crew",
+    serves: 1000,
+    cost: 1200,
+    points: 0,
+    building: /council depot/i,
+  },
 };
 const NOT_PUBLIC = /dental|driving|motoring|hair|beauty/i;
 /** Which service a building of this name belongs to, if any. */
@@ -80,7 +97,7 @@ export const serviceOf = (name: string | undefined): ServiceId | null =>
     ? (SERVICE_IDS.find((s) => SERVICES[s].building.test(name)) ?? null)
     : null;
 export type Counts = Record<ServiceId, number>;
-export const noTeams = (): Counts => ({ school: 0, police: 0, ambulance: 0, fire: 0 });
+export const noTeams = (): Counts => ({ school: 0, police: 0, ambulance: 0, fire: 0, garbage: 0 });
 
 /** What a policy changes: points of attractiveness, or a share added to an amount of money. */
 export interface Effects {
@@ -218,6 +235,7 @@ export interface CouncilState {
   backing: number | null; // party the player will vote for
   donations: number;
   trust: number; // points, from pledges kept or broken
+  litter: number; // garbage in the streets, 0 to 1
 }
 export const freshCouncil = (seed: number): CouncilState => ({
   open: false,
@@ -230,7 +248,24 @@ export const freshCouncil = (seed: number): CouncilState => ({
   backing: null,
   donations: 0,
   trust: 0,
+  litter: 0,
 });
+
+/** How bad the smell of garbage is, 0 to 1. */
+export function smellOf(c: Pick<CouncilState, "open" | "litter">): number {
+  const from = COUNCIL.garbage.smellFrom;
+  return c.open ? Math.min(1, Math.max(0, (c.litter - from) / (1 - from))) : 0;
+}
+
+/** Garbage in the streets after some days in which this share of it was collected. */
+export function litterAfter(litter: number, collected: number, days: number): number {
+  const gap = 1 - collected - litter;
+  const { pilePerDay, clearPerDay } = COUNCIL.garbage;
+  return litter + gap * (1 - Math.exp(-(gap > 0 ? pilePerDay : clearPerDay) * days));
+}
+
+/** Collectors stop work when there is no money left and the town loses more every day. */
+export const canPay = (money: number, incomeDay: number) => money > 0 || incomeDay >= 0;
 
 /** The policies in force. */
 export function effectsOf(c: CouncilState): Effects {
@@ -254,10 +289,11 @@ export function appealOf(
   if (!c.open) return { total: COUNCIL.neutral, parts: [] };
   const parts: Part[] = [
     { label: "The town itself", points: COUNCIL.base },
-    ...SERVICE_IDS.map((s) => ({
+    ...SERVICE_IDS.filter((s) => SERVICES[s].points > 0).map((s) => ({
       label: SERVICES[s].label,
       points: SERVICES[s].points * t.coverage[s],
     })),
+    { label: "Smell of garbage", points: -COUNCIL.garbage.smellPoints * smellOf(c) },
     { label: "Shops", points: COUNCIL.shopsPoints * t.shops },
     { label: "Green space", points: COUNCIL.parkPoints * t.parks },
     { label: "Football", points: football },

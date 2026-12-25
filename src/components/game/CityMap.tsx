@@ -45,6 +45,8 @@ interface Props {
   buses: Record<string, number>;
   trains: number;
   taxis: Taxis;
+  /** Garbage left in the streets, 0 to 1. */
+  litter: number;
   onTap: (plotId: number) => void;
   onTileTap: (id: TileId) => void;
   onRankTap: () => void;
@@ -87,6 +89,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     buses,
     trains,
     taxis,
+    litter,
     onTap,
     onTileTap,
     onRankTap,
@@ -116,8 +119,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   tileTapRef.current = onTileTap;
   const landRef = useRef({ tiles, forSale });
   landRef.current = { tiles, forSale };
-  const fleetRef = useRef({ buses, trains, taxis });
-  fleetRef.current = { buses, trains, taxis };
+  const fleetRef = useRef({ buses, trains, taxis, litter });
+  fleetRef.current = { buses, trains, taxis, litter };
   const lifeRef = useRef<{ street: StreetLife | null; trains: TrainLife | null }>({
     street: null,
     trains: null,
@@ -624,6 +627,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
             void transport.then((t) => t && street?.start(t));
             street.setFleet(fleetRef.current.buses);
             street.setTaxis(fleetRef.current.taxis);
+            street.setLitter(fleetRef.current.litter);
             lifeRef.current.street = street;
             day = startDaylight(m, {
               getPlots: () => [...near].flatMap(plotsOf),
@@ -791,6 +795,10 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   useEffect(() => {
     lifeRef.current.street?.setTaxis(taxis);
   }, [taxis, ready]);
+
+  useEffect(() => {
+    lifeRef.current.street?.setLitter(litter);
+  }, [litter, ready]);
   useEffect(() => {
     if (rankPin.current) rankPin.current.getElement().hidden = !tiles.has(RANK_TILE);
   }, [tiles, ready]);
