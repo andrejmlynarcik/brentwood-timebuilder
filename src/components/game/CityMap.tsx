@@ -358,29 +358,32 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         /** Hands the drawn tiles to the layer that draws ordinary buildings. */
         const showHouses = () =>
           houses?.show(
-            [...near].map((id) => {
-              const size = plotsOf(id).length;
-              return {
-                id,
-                size,
-                load: () => {
-                  const b = tileBounds(id);
-                  const by = ([x, y]: [number, number]) =>
-                    x > b.w - 0.001 && x < b.e + 0.001 && y > b.s - 0.0007 && y < b.n + 0.0007;
-                  return {
-                    plots: plotsOf(id),
-                    roads: [
-                      ...data.roads
-                        .filter((r) => r.cls < 3 && r.line.some(by))
-                        .map((r) => ({ line: r.line, named: !!r.name })),
-                      ...landOf([id]).flatMap((t) =>
-                        t.roads.flatMap(([c, line, n]) => (c < 3 ? [{ line, named: !!n }] : [])),
-                      ),
-                    ],
-                  };
-                },
-              };
-            }),
+            // Nothing is built yet on land that is only being looked at.
+            [...near]
+              .filter((id) => landRef.current.tiles.has(id))
+              .map((id) => {
+                const size = plotsOf(id).length;
+                return {
+                  id,
+                  size,
+                  load: () => {
+                    const b = tileBounds(id);
+                    const by = ([x, y]: [number, number]) =>
+                      x > b.w - 0.001 && x < b.e + 0.001 && y > b.s - 0.0007 && y < b.n + 0.0007;
+                    return {
+                      plots: plotsOf(id),
+                      roads: [
+                        ...data.roads
+                          .filter((r) => r.cls < 3 && r.line.some(by))
+                          .map((r) => ({ line: r.line, named: !!r.name })),
+                        ...landOf([id]).flatMap((t) =>
+                          t.roads.flatMap(([c, line, n]) => (c < 3 ? [{ line, named: !!n }] : [])),
+                        ),
+                      ],
+                    };
+                  },
+                };
+              }),
           );
         const plotFeatures = () => {
           for (const id of buildingsOf.keys()) if (!near.has(id)) buildingsOf.delete(id);
