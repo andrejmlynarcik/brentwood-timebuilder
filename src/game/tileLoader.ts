@@ -2,6 +2,7 @@
 // No React, no map imports.
 import { tileCentre, tilesIn, type Bounds, type TileId } from "./grid";
 import { withDealer } from "./dealers";
+import { withFuel } from "./fuel";
 import { withGarage } from "./garages";
 import { withLandmark } from "./landmarks";
 import { packTile } from "./packTile";
@@ -73,7 +74,7 @@ export async function fetchTile(id: TileId): Promise<TileData> {
   const tile = (await res.json()) as TileData;
   return {
     ...tile,
-    plots: tile.plots.map((p) => withLandmark(withDealer(withGarage(withName(p))))),
+    plots: tile.plots.map((p) => withLandmark(withFuel(withDealer(withGarage(withName(p)))))),
   };
 }
 

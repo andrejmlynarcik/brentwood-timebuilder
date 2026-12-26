@@ -7208,6 +7208,81 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   "#50863": { url: "/models/btp_50863.glb", at: [0.426932, 51.617412], rotation: 0 },
   // Mill Meadows Nature Reserve
   "#51322": { url: "/models/btp_51322.glb", at: [0.425821, 51.622824], rotation: 0 },
+  // Petrol stations, built by tools/blender/petrol/ from their outlines on the map.
+  // Esso Collier Row
+  "#55522": { url: "/models/pt_55522.glb", at: [0.15538, 51.598092], rotation: 0 },
+  // Esso Coopers Arms
+  "#63468": { url: "/models/pt_63468.glb", at: [0.176778, 51.565816], rotation: 0 },
+  // Sainsbury's Petrol Station
+  "#64000": { url: "/models/pt_64000.glb", at: [0.178101, 51.576168], rotation: 0 },
+  // Texaco Eastern Avenue East
+  "#64640": { url: "/models/pt_64640.glb", at: [0.175464, 51.588709], rotation: 0 },
+  // Shell Rise Park
+  "#65269": { url: "/models/pt_65269.glb", at: [0.179102, 51.591305], rotation: 0 },
+  // Esso Upper Rainham Road
+  "#70530": { url: "/models/pt_70530.glb", at: [0.188508, 51.556959], rotation: 0 },
+  // Esso Main Road Romford
+  "#68340": { url: "/models/pt_68340.glb", at: [0.186903, 51.582004], rotation: 0 },
+  // BP Harrow Service Station
+  "#82249": { url: "/models/pt_82249.glb", at: [0.203648, 51.565022], rotation: 0 },
+  // Esso Brentwood Road Romford
+  "#78016": { url: "/models/pt_78016.glb", at: [0.19608, 51.573799], rotation: 0 },
+  // Texaco Billet Lane
+  "#91476": { url: "/models/pt_91476.glb", at: [0.219307, 51.567725], rotation: 0 },
+  // BP A127 Hornchurch westbound
+  "#17786": { url: "/models/pt_17786.glb", at: [0.236057, 51.580809], rotation: 0 },
+  // BP A127 Hornchurch eastbound
+  "#145001": { url: "/models/pt_145001.glb", at: [0.240029, 51.579915], rotation: 0 },
+  // Shell Corbets Tey Road
+  "#101805": { url: "/models/pt_101805.glb", at: [0.247104, 51.552637], rotation: 0 },
+  // Shell St Mary's Lane
+  "#102317": { url: "/models/pt_102317.glb", at: [0.251178, 51.555989], rotation: 0 },
+  // BP Four Wantz
+  "#143099": { url: "/models/pt_143099.glb", at: [0.245204, 51.71301], rotation: 0 },
+  // Shell Brook Street
+  "#22439": { url: "/models/pt_22439.glb", at: [0.264966, 51.609023], rotation: 0 },
+  // BP Ongar Road
+  "#26791": { url: "/models/pt_26791.glb", at: [0.288544, 51.632126], rotation: 0 },
+  // Esso South Ockendon
+  "#113787": { url: "/models/pt_113787.glb", at: [0.297708, 51.5245], rotation: 0 },
+  // Esso A127 Little Warley eastbound
+  "#116689": { url: "/models/pt_116689.glb", at: [0.313216, 51.574686], rotation: 0 },
+  // Esso A127 Little Warley westbound
+  "#116684": { url: "/models/pt_116684.glb", at: [0.312912, 51.575197], rotation: 0 },
+  // BP Hutton Mount
+  "#36002": { url: "/models/pt_36002.glb", at: [0.331634, 51.631198], rotation: 0 },
+  // BP Shenfield
+  "#38627": { url: "/models/pt_38627.glb", at: [0.344754, 51.645356], rotation: 0 },
+  // BP Ingrave
+  "#38728": { url: "/models/pt_38728.glb", at: [0.347226, 51.599087], rotation: 0 },
+  // Toomey Filling Station
+  "#125957": { url: "/models/pt_125957.glb", at: [0.398538, 51.574717], rotation: 0 },
+  // BP Billericay
+  "#49197": { url: "/models/pt_49197.glb", at: [0.418293, 51.629326], rotation: 0 },
+  // Esso A127 Laindon
+  "#131681": { url: "/models/pt_131681.glb", at: [0.420863, 51.584219], rotation: 0 },
+  // BP A127 Laindon
+  "#131787": { url: "/models/pt_131787.glb", at: [0.424177, 51.583674], rotation: 0 },
+  // Gulf Billericay
+  "#52946": { url: "/models/pt_52946.glb", at: [0.43235, 51.613879], rotation: 0 },
+  // Tesco Petrol Gallows Corner
+  "#13771": { url: "/models/pt_13771.glb", at: [0.220283, 51.592331], rotation: 0 },
+  // Tesco Petrol Roneo Corner
+  "#71661": { url: "/models/pt_71661.glb", at: [0.191669, 51.566726], rotation: 0 },
+  // Tesco Petrol Langdon Hills
+  "#125570": { url: "/models/pt_125570.glb", at: [0.400141, 51.568414], rotation: 0 },
+  // EG On the Move Norton Heath
+  "#117397": { url: "/models/pt_117397.glb", at: [0.31095, 51.710519], rotation: 0 },
+  // Esso London Road
+  "#145004": { url: "/models/pt_145004.glb", at: [0.291077, 51.616935], rotation: 0 },
+  // Esso Ongar
+  "#145002": { url: "/models/pt_145002.glb", at: [0.244559, 51.70691], rotation: 0 },
+  // Esso Faringdon Avenue
+  "#145000": { url: "/models/pt_145000.glb", at: [0.216927, 51.597254], rotation: 0 },
+  // Esso Harold Park
+  "#145003": { url: "/models/pt_145003.glb", at: [0.248442, 51.603859], rotation: 0 },
+  // Shell Warley Hill
+  "#145005": { url: "/models/pt_145005.glb", at: [0.297689, 51.607261], rotation: 0 },
 };
 
 /** Heights of the central Brentwood models (bc_*) were measured from Environment Agency LIDAR. */

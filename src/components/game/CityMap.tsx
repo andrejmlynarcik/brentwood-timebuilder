@@ -312,8 +312,9 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         const plinth = (p: DrawnPlot) => ({
           ring: p.g,
           b: 0,
-          t: 0.6,
-          col: "#cfc6b0",
+          // The ground under a petrol station's canopy, so that its pumps don't sink in.
+          t: p.fuel ? 0.12 : 0.6,
+          col: p.fuel ? "#b8b6ac" : "#cfc6b0",
           body: 1 as const,
         });
         // houseLayer.ts draws every other building. This layer holds plain solids hidden inside

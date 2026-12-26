@@ -1,0 +1,89 @@
+{
+  "55522": { "brand": "esso", "name": "Esso Collier Row" },
+  "63468": { "brand": "esso", "name": "Esso Coopers Arms" },
+  "64000": { "brand": "sainsburys", "name": "Sainsbury's Petrol Station" },
+  "64640": { "brand": "texaco", "name": "Texaco Eastern Avenue East" },
+  "65269": {
+    "brand": "shell",
+    "name": "Shell Rise Park",
+    "shop": { "bearing": 48, "from": 0.69, "sign": "COSTA COFFEE" }
+  },
+  "70530": { "brand": "esso", "name": "Esso Upper Rainham Road" },
+  "68340": { "brand": "esso", "name": "Esso Main Road Romford" },
+  "82249": { "brand": "bp", "name": "BP Harrow Service Station" },
+  "78016": {
+    "brand": "esso",
+    "name": "Esso Brentwood Road Romford",
+    "shop": { "bearing": 62, "from": 0.74, "sign": "LONDIS" }
+  },
+  "91476": { "brand": "texaco", "name": "Texaco Billet Lane" },
+  "17786": { "brand": "bp", "name": "BP A127 Hornchurch westbound" },
+  "145001": { "brand": "bp", "name": "BP A127 Hornchurch eastbound", "solar": true },
+  "101805": { "brand": "shell", "name": "Shell Corbets Tey Road" },
+  "102317": { "brand": "shell", "name": "Shell St Mary's Lane" },
+  "143099": { "brand": "bp", "name": "BP Four Wantz" },
+  "22439": { "brand": "shell", "name": "Shell Brook Street" },
+  "26791": { "brand": "bp", "name": "BP Ongar Road" },
+  "113787": { "brand": "esso", "name": "Esso South Ockendon" },
+  "116689": { "brand": "esso", "name": "Esso A127 Little Warley eastbound" },
+  "116684": {
+    "brand": "esso",
+    "name": "Esso A127 Little Warley westbound",
+    "shop": { "bearing": 88, "from": 0.66, "sign": "LONDIS" }
+  },
+  "36002": { "brand": "bp", "name": "BP Hutton Mount" },
+  "38627": { "brand": "bp", "name": "BP Shenfield" },
+  "38728": { "brand": "bp", "name": "BP Ingrave" },
+  "125957": {
+    "brand": "toomey",
+    "name": "Toomey Filling Station",
+    "shop": { "bearing": 235, "from": 0.6 }
+  },
+  "49197": { "brand": "bp", "name": "BP Billericay" },
+  "131681": { "brand": "esso", "name": "Esso A127 Laindon" },
+  "131787": { "brand": "bp", "name": "BP A127 Laindon" },
+  "52946": {
+    "brand": "gulf",
+    "name": "Gulf Billericay",
+    "shop": { "bearing": 42, "from": 0.59, "house": true },
+    "roof": "slate"
+  },
+  "13771": {
+    "brand": "tesco",
+    "name": "Tesco Petrol Gallows Corner",
+    "shop": { "bearing": 245, "from": 0.48 }
+  },
+  "71661": {
+    "brand": "tesco",
+    "name": "Tesco Petrol Roneo Corner",
+    "shop": { "bearing": 70, "from": 0.76 }
+  },
+  "125570": {
+    "brand": "tesco",
+    "name": "Tesco Petrol Langdon Hills",
+    "shop": { "bearing": 82, "from": 0.52 }
+  },
+  "117397": {
+    "brand": "eg",
+    "name": "EG On the Move Norton Heath",
+    "shop": { "bearing": 182, "from": 0.68, "sign": "SPAR", "house": true },
+    "roof": "tile"
+  },
+  "145004": {
+    "brand": "esso",
+    "name": "Esso London Road",
+    "shop": { "bearing": 241, "from": 0.68, "sign": "TESCO EXPRESS" }
+  },
+  "145002": {
+    "brand": "esso",
+    "name": "Esso Ongar",
+    "shop": { "bearing": 262, "from": 0.4, "sign": "TESCO EXPRESS" }
+  },
+  "145000": { "brand": "esso", "name": "Esso Faringdon Avenue" },
+  "145003": {
+    "brand": "esso",
+    "name": "Esso Harold Park",
+    "shop": { "bearing": 61, "from": 0.68, "sign": "LONDIS" }
+  },
+  "145005": { "brand": "shell", "name": "Shell Warley Hill", "solar": true }
+}

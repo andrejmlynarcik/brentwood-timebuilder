@@ -1,4 +1,4 @@
-// One shop, garage or car dealership: take it over from the tenant, then set prices and staff, refit it or let it out again.
+// One shop, garage, car dealership or petrol station: take it over from the tenant, then set prices and staff, refit it or let it out again.
 import { Minus, Plus, Store } from "lucide-react";
 import { useState } from "react";
 import {
@@ -59,6 +59,13 @@ const WORDS: Record<
     stock: "Cars bought in",
     sales: "Cars sold to",
     pays: "the cars you sell and salespeople",
+  },
+  fuel: {
+    customers: "drivers",
+    staff: "Cashiers",
+    stock: "Fuel and duty",
+    sales: "Fuel for",
+    pays: "fuel, duty and cashiers",
   },
 };
 /** Small dealers sell less than one car on some days, which must not read as none. */

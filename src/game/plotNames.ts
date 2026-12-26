@@ -123,10 +123,19 @@ const PLOT_NAMES: Record<number, string> = {
   14344: "",
   14350: "",
   21291: "",
-  21314: "",
+  21314: "", // the Londis is inside the petrol station
   78920: "",
   83886: "",
   83931: "",
+  // Buildings beside petrol stations that carried the name of the station, or of the one before it.
+  64626: "Texaco Shop",
+  82252: "SPAR",
+  91481: "Asda Express",
+  36138: "",
+  36284: "",
+  47498: "",
+  71141: "",
+  82227: "",
 };
 
 /** Gives a plot its corrected name, if it has one. An empty name takes a wrong one away. */

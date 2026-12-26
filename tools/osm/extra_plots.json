@@ -1290,5 +1290,259 @@
   ],
   "n": "Ursuline Sixth Form Centre",
   "why": "Sixth Form Centre, Brentwood Ursuline High School: missing from Overture buildings. Outline drawn from EA LIDAR, photos and planning documents, Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 5.6,
+  "a": 804,
+  "c": [
+   0.291077,
+   51.616935
+  ],
+  "g": [
+   [
+    0.290998,
+    51.616729
+   ],
+   [
+    0.291108,
+    51.616804
+   ],
+   [
+    0.291076,
+    51.616849
+   ],
+   [
+    0.291154,
+    51.616878
+   ],
+   [
+    0.291175,
+    51.616858
+   ],
+   [
+    0.291368,
+    51.616924
+   ],
+   [
+    0.291202,
+    51.617116
+   ],
+   [
+    0.291011,
+    51.617051
+   ],
+   [
+    0.291014,
+    51.617027
+   ],
+   [
+    0.290939,
+    51.617001
+   ],
+   [
+    0.290786,
+    51.616946
+   ],
+   [
+    0.290998,
+    51.616729
+   ]
+  ],
+  "n": "Esso London Road",
+  "why": "Petrol station forecourt (canopy and Tesco Express): missing from Overture buildings. Outline drawn from an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 5.6,
+  "a": 679,
+  "c": [
+   0.244559,
+   51.70691
+  ],
+  "g": [
+   [
+    0.244251,
+    51.706791
+   ],
+   [
+    0.244654,
+    51.706816
+   ],
+   [
+    0.244646,
+    51.706906
+   ],
+   [
+    0.24489,
+    51.706917
+   ],
+   [
+    0.244868,
+    51.707044
+   ],
+   [
+    0.244627,
+    51.70703
+   ],
+   [
+    0.24463,
+    51.707001
+   ],
+   [
+    0.244573,
+    51.706997
+   ],
+   [
+    0.244579,
+    51.706951
+   ],
+   [
+    0.24423,
+    51.706921
+   ],
+   [
+    0.244251,
+    51.706791
+   ]
+  ],
+  "n": "Esso Ongar",
+  "why": "Petrol station forecourt (canopy and Tesco Express): missing from Overture buildings. Outline drawn from an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 5.6,
+  "a": 299,
+  "c": [
+   0.216927,
+   51.597254
+  ],
+  "g": [
+   [
+    0.216959,
+    51.597093
+   ],
+   [
+    0.217071,
+    51.597121
+   ],
+   [
+    0.216897,
+    51.597417
+   ],
+   [
+    0.216782,
+    51.597379
+   ],
+   [
+    0.216959,
+    51.597093
+   ]
+  ],
+  "n": "Esso Faringdon Avenue",
+  "why": "Petrol station forecourt (canopy): missing from Overture buildings. Outline drawn from an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 5.6,
+  "a": 614,
+  "c": [
+   0.248442,
+   51.603859
+  ],
+  "g": [
+   [
+    0.248315,
+    51.603719
+   ],
+   [
+    0.248567,
+    51.603776
+   ],
+   [
+    0.24868,
+    51.603836
+   ],
+   [
+    0.248533,
+    51.604017
+   ],
+   [
+    0.248203,
+    51.603879
+   ],
+   [
+    0.248315,
+    51.603719
+   ]
+  ],
+  "n": "Esso Harold Park",
+  "why": "Petrol station forecourt (canopy and shop): missing from Overture buildings. Outline drawn from an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 5.6,
+  "a": 263,
+  "c": [
+   0.297689,
+   51.607261
+  ],
+  "g": [
+   [
+    0.297535,
+    51.607217
+   ],
+   [
+    0.297769,
+    51.607173
+   ],
+   [
+    0.297844,
+    51.607304
+   ],
+   [
+    0.297611,
+    51.607351
+   ],
+   [
+    0.297535,
+    51.607217
+   ]
+  ],
+  "n": "Shell Warley Hill",
+  "why": "Petrol station forecourt (canopy): missing from Overture buildings. Outline drawn from an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 5.6,
+  "a": 402,
+  "c": [
+   0.240029,
+   51.579915
+  ],
+  "g": [
+   [
+    0.239853,
+    51.579847
+   ],
+   [
+    0.240079,
+    51.579786
+   ],
+   [
+    0.240207,
+    51.579983
+   ],
+   [
+    0.239977,
+    51.580044
+   ],
+   [
+    0.239853,
+    51.579847
+   ]
+  ],
+  "n": "BP A127 Hornchurch eastbound",
+  "why": "Petrol station forecourt (canopy): missing from Overture buildings. Outline drawn from an aerial view (about 1 m), Dec 2026."
  }
 ]

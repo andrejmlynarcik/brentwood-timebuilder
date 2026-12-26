@@ -8,6 +8,7 @@ import {
   Coins,
   Eye,
   EyeOff,
+  Fuel,
   Hammer,
   Home,
   Landmark as LandmarkIcon,
@@ -88,6 +89,7 @@ const LIST_EXTRA = {
   pub: { label: "Pubs", has: (p: Plot) => p.k === "shop" && tradeOf(p) === "pub" },
   garage: { label: "Car repairs", has: (p: Plot) => p.garage === true },
   dealer: { label: "Car dealers", has: (p: Plot) => p.dealer === true },
+  fuel: { label: "Petrol stations", has: (p: Plot) => p.fuel === true },
   barber: { label: "Barbers", has: (p: Plot) => p.k === "shop" && tradeOf(p) === "barber" },
   football: { label: "Football", has: (p: Plot) => clubOf(p) !== null },
 };
@@ -99,6 +101,7 @@ const LIST_KEYS: ListKey[] = [
   "barber",
   "garage",
   "dealer",
+  "fuel",
   "football",
 ];
 const inList = (key: ListKey, p: Plot) =>
@@ -917,7 +920,8 @@ function Play({ data, openLand }: PlayProps) {
                 come from homes, buses and trains, and too many shops have to share them. Car repair
                 garages work the same way: hire mechanics, and more residents bring more cars. Car
                 dealerships sell few cars, each for a small profit on a big price, so hire only as
-                many salespeople as there are buyers.
+                many salespeople as there are buyers. Petrol stations serve many drivers and earn a
+                little on each.
               </Rule>
               <Rule title="5. Buy land to open up the map">
                 The rest of the map is hidden. Tiles next to your land show their price: buy one to
@@ -1249,7 +1253,7 @@ function PlotThumb({ plot }: { plot: Plot }) {
         />
       </span>
     );
-  const Icon = plot.garage ? Wrench : plot.dealer ? Car : KIND_ICON[plot.k];
+  const Icon = plot.garage ? Wrench : plot.dealer ? Car : plot.fuel ? Fuel : KIND_ICON[plot.k];
   return (
     <span className={box}>
       <Icon className="size-5 text-muted-foreground" />
