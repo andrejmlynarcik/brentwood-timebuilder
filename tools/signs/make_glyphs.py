@@ -14,7 +14,7 @@ import numpy as np
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 
-CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 &'’.,-|!+/()éÉ£"
+CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789 &'’.,-|!+/()éÉ£ÖÜÈÊ@"
 STEPS = 3  # straight pieces per curve: enough to look round from the street
 
 
