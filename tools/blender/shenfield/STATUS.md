@@ -12,6 +12,9 @@ Finished 25 Dec 2026. 18 models: Hutton Road from the station to the A1023 (Chel
 - Library (way 93403953): the outline in OpenStreetMap may still be the old library. The new building is modelled on it.
 - No open photo was found for four rows: ways 135718379, 224782550, 224782579, 226803870. Their manifest `credit` is null.
 
+- Names on the fronts (26 Dec 2026) are added to the finished GLBs by `python tools/signs/signs.py tools/signs/shenfield.json`; run it again after a rebuild. They were read in Street View (viewed only, mostly September 2026) and checked against Overture places of December 2026.
+- Fronts left blank because no current name could be confirmed: 144 Hutton Road (empty, a Londis is planned), the front right of Shenfield Nails (way 135718377), two fronts in way 224782550, one in 226803870, one in 224781726. From listings only: Loca Barbers, Parry Cohen, Tari Vets, Audika, and Del's Boutique. "P.L.S Cleaning" was only partly readable. The front at 138 says just "Pharmacy", because listings disagree on its name.
+
 ## Left out
 
 - No OSM outline: the shop canopy on the Shenfield Motors forecourt, the bus shelters.

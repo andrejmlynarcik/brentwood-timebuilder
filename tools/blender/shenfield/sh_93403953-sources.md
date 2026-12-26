@@ -11,4 +11,4 @@ Model: `sh_93403953.glb`, 2692 triangles, highest point 10.2 m. Origin (lon, lat
 
 Shows: new three-storey library and flats in brown and buff brick, glazed ground floor, entrance canopy, dark balconies.
 
-Guessed: heights (judged from storeys and doors). The OpenStreetMap outline may still be the old library that stood here; the new building is fitted to it. South and west sides. Fascias carry the sign colours; no sign text is modelled.
+Guessed: heights (judged from storeys and doors). The OpenStreetMap outline may still be the old library that stood here; the new building is fitted to it. South and west sides. Fascias carry the sign colours; no sign text is modelled in Blender. Shop names are added afterwards from tools/signs/shenfield.json.

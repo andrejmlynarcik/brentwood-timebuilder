@@ -34,6 +34,8 @@ const PLOT_NAMES: Record<number, string> = {
   18470: "Co-op Food",
   18490: "Post Office",
   18541: "Haart Estate Agents",
+  // 1 Chelmsford Road, Shenfield: the cycle shop has closed (Overture places, December 2026).
+  32590: "Del's Boutique",
   // The football pitch in Harold Wood Park, where the club plays (midessex.com).
   19857: "Harold Wood Athletic FC",
   // The Deer's Rest is the landmark at plot 14965. These are houses near its postcode.
