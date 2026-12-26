@@ -320,6 +320,7 @@ function Play({ data, openLand }: PlayProps) {
         buses={game.holdings.buses}
         trains={game.holdings.trains}
         taxis={game.holdings.taxis}
+        lanes={game.lanes}
         litter={game.council.open ? Math.round(game.council.litter * 20) / 20 : 0}
         onTap={onTap}
         onTileTap={onTileTap}
@@ -636,12 +637,13 @@ function Play({ data, openLand }: PlayProps) {
       {townTab && (
         <Town
           game={game}
+          data={data}
           tab={townTab}
           onTab={openTown}
           say={say}
-          onShow={(p) => {
+          onShow={(c, zoom) => {
             setTownTab(null);
-            mapRef.current?.focus(p.c);
+            mapRef.current?.focus(c, zoom);
           }}
           onClose={() => setTownTab(null)}
         />
@@ -842,9 +844,10 @@ function Play({ data, openLand }: PlayProps) {
               <Rule title="7. Look after your people">
                 At {COUNCIL.opensAt} people your town gets a council. Collect council tax and hire
                 schools, police, ambulances, firefighters and garbage collectors on the Town screen.
-                Garbage that nobody is paid to collect piles up and stinks. A town with a good score
-                fills its homes, which brings more rent, tax, shoppers and football fans. In a badly
-                run town people move away.
+                Garbage that nobody is paid to collect piles up and stinks. You can also build cycle
+                lanes there, which raise the town score for good. A town with a good score fills its
+                homes, which brings more rent, tax, shoppers and football fans. In a badly run town
+                people move away.
               </Rule>
               <Rule title="8. Vote">
                 At {COUNCIL.electionsAt.toLocaleString("en-GB")} people the town holds an election

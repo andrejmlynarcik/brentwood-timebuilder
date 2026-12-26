@@ -15,6 +15,8 @@ export const DAY = {
   wood: "#6f9a5c",
   road: "#fffaf0",
   roadEdge: "#8a7a5c",
+  lane: "#3f9a68",
+  laneEdge: "#fffaf0",
   path: "#b3a482",
   rail: "#4a4640",
   ink: "#3a342a",
@@ -33,6 +35,8 @@ const NIGHT: Palette = {
   wood: "#233b2c",
   road: "#3b4359",
   roadEdge: "#11151f",
+  lane: "#1f5a40",
+  laneEdge: "#6b748c",
   path: "#4a5268",
   rail: "#0c0f16",
   ink: "#dde1ee",
@@ -132,6 +136,8 @@ export function startDaylight(map: MlMap, o: Options): Daylight {
     for (const cls of [0, 1, 2]) {
       set(`road-edge-${cls}`, "line-color", c.roadEdge);
       set(`road-${cls}`, "line-color", c.road);
+      set(`lanes-${cls}`, "line-color", c.lane);
+      set(`lane-edges-${cls}`, "line-color", c.laneEdge);
     }
     set("rail", "line-color", c.rail);
     set("rail-ties", "line-color", c.paper);

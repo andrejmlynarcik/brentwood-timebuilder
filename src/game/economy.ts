@@ -1,7 +1,7 @@
 // The business side of the game: land, shops you run yourself, buses, trains and the portfolio
 // that adds them up. Pure TypeScript: no React, no map imports.
 // Prices and thresholds are in TUNING here, COUNCIL and SERVICES in council.ts, FOOTBALL in
-// football.ts and TAXI in taxis.ts, so the game can be rebalanced without touching the rules.
+// football.ts, TAXI in taxis.ts and CYCLING in cycling.ts, so the game can be rebalanced without touching the rules.
 import { BUS_ROUTES, tilesOfStops, type BusRoute } from "./buses";
 import {
   COUNCIL,
@@ -18,6 +18,7 @@ import {
   type Part,
   type Standing,
 } from "./council";
+import { CYCLING } from "./cycling";
 import type { CityData } from "./data";
 import { clubInvested, footballPoints, runClub, type Club, type ClubReport } from "./football";
 import { neighbours, tileIdAt, type TileId } from "./grid";
@@ -180,6 +181,7 @@ export interface Holdings {
   buses: Record<string, number>; // by route number
   trains: number;
   taxis: Taxis;
+  lanes: ReadonlySet<TileId>; // tiles with cycle lanes
   landSpent: number;
   population: number;
   council: CouncilState;
@@ -194,6 +196,7 @@ export const emptyHoldings = (): Holdings => ({
   buses: {},
   trains: 0,
   taxis: noTaxis(),
+  lanes: new Set(),
   landSpent: 0,
   population: 0,
   council: freshCouncil(1),
@@ -290,6 +293,7 @@ export interface Tally {
   homeRent: number; // when every home is exactly full
   otherRent: number;
   homes: number; // places for people in them
+  homesOn: Map<TileId, number>; // the same for each tile
   property: number;
   shopArea: number; // m²
   parkArea: number;
@@ -304,6 +308,7 @@ export function tally(
     homeRent: 0,
     otherRent: 0,
     homes: 0,
+    homesOn: new Map(),
     property: 0,
     shopArea: 0,
     parkArea: 0,
@@ -313,7 +318,10 @@ export function tally(
     const p = data.plotById.get(id);
     if (!p) continue;
     t.property += plotCost(p);
-    t.homes += plotPeople(p);
+    const places = plotPeople(p);
+    t.homes += places;
+    const tile = places ? tileIdAt(p.c) : null;
+    if (tile) t.homesOn.set(tile, (t.homesOn.get(tile) ?? 0) + places);
     if (p.k === "home") t.homeRent += plotIncomePerDay(p);
     else if (!running.has(id)) t.otherRent += plotIncomePerDay(p);
     if (p.k === "shop") t.shopArea += p.a;
@@ -343,6 +351,8 @@ export interface Report {
   incomeDay: number;
   people: number;
   homes: number; // places in the homes built
+  homesOn: ReadonlyMap<TileId, number>;
+  cycling: number; // share of residents with cycle lanes near home, 0 to 1
   appeal: { total: number; parts: Part[] };
   standing: Standing;
   services: Record<keyof Counts, ServiceReport>;
@@ -400,7 +410,9 @@ export function report(
     parks: enough(t.parkArea, people * COUNCIL.parkM2PerPerson),
     shops: enough(t.shopArea, people * COUNCIL.shopM2PerPerson),
   };
-  const appeal = appealOf(council, needs, footballPoints(h.clubs));
+  const nearLanes = [...h.lanes].reduce((n, id) => n + (t.homesOn.get(id) ?? 0), 0);
+  const cycling = t.homes ? nearLanes / t.homes : 0;
+  const appeal = appealOf(council, needs, footballPoints(h.clubs), CYCLING.points * cycling);
   const tax = council.open ? people * council.tax : 0;
   const serviceCost = SERVICE_IDS.reduce((n, id) => n + services[id].cost, 0);
 
@@ -458,6 +470,8 @@ export function report(
     incomeDay: rent + shopProfit + buses + trains + taxis.profit + clubProfit + tax - serviceCost,
     people,
     homes: t.homes,
+    homesOn: t.homesOn,
+    cycling,
     appeal,
     standing: { ...needs, tax: council.tax, appeal: appeal.total },
     services,
