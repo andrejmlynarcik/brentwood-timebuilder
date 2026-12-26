@@ -14,6 +14,7 @@ export const FOUND_KINDS = [
   "pub",
   "shop",
   "garage",
+  "dealer",
   "civic",
   "park",
   "building",
@@ -28,6 +29,7 @@ export const FOUND_LABEL: Record<FoundKind, string> = {
   pub: "Pub",
   shop: "Shop",
   garage: "Car repairs",
+  dealer: "Car dealership",
   civic: "Public building",
   park: "Green space",
   building: "Building",
@@ -102,6 +104,7 @@ const KIND_WORDS: Partial<Record<FoundKind, string[]>> = {
   pub: ["pub", "pubs"],
   shop: ["shop", "shops"],
   garage: ["garage", "garages", "repair", "repairs", "mot"],
+  dealer: ["dealer", "dealers", "dealership", "dealerships", "showroom", "showrooms"],
   park: ["park", "parks"],
 };
 
@@ -173,8 +176,8 @@ const metres = (a: LL, b: LL) => Math.hypot((a[0] - b[0]) * KX, (a[1] - b[1]) * 
 
 /** The best matches for what was typed, those near `from` first among equals. */
 export function search(index: SearchIndex, typed: string, from: LL, limit = 30): Found[] {
-  // "Car repairs" means the garages, but "car" alone must not list them under "car park".
-  const q = wordsOf(typed.replace(/\bcar (?=repair)/i, ""));
+  // "Car repairs" means the garages and "car dealers" the dealerships, but "car" alone must not list them under "car park".
+  const q = wordsOf(typed.replace(/\bcar (?=repair|dealer|showroom)/i, ""));
   if (!q.length) return [];
   const run = (words: string[], slips: boolean) => {
     const plain = words.join(" ");

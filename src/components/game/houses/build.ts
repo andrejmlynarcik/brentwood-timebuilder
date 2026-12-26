@@ -724,6 +724,35 @@ function block(m: Mesh, s: Site, kind: Exclude<Common, "home" | "small">): numbe
   return z;
 }
 
+/** A car showroom: one tall storey of glass under a coloured band, with a flat roof. */
+function showroom(m: Mesh, s: Site): number {
+  const r = (salt: number) => chance(s.plot.id, salt);
+  const front = frontOf(s);
+  const size = Math.abs(area(s.ring));
+  const z = clamp(s.plot.h, size > 200 ? 5.2 : 3.6, 9);
+  const wall: Skin = { col: choose(["#e4e6e6", "#c9cdcf", "#8d9499"], r(4)), mat: MAT.cladding };
+  const band = choose(["#1f3a5f", "#23262b", "#9c2430", "#4a5258", "#1d4f9f"], r(8));
+  for (const e of s.edges) {
+    const facing = front ? dot(e.n, front.n) : 0;
+    // Glass towards the street and round the corners; the workshop is at the back.
+    const glass = !e.party && e.w > 3 && facing > -0.4;
+    const n = Math.max(1, Math.round(e.w / 3));
+    m.wall(e.a, e.b, 0, z, {
+      ...wall,
+      storeys: 1,
+      win: glass ? WIN.shopfront : !e.party && e.w > 8 ? WIN.roller : WIN.none,
+      bay: e.w / n,
+    });
+    if (glass)
+      box(m, on(e, e.w / 2, 0.12), dirOf(e), e.w / 2 + 0.1, 0.16, z - (size > 200 ? 1.5 : 0.8), z, {
+        col: band,
+        mat: MAT.plain,
+      });
+  }
+  parapet(m, s.ring, z, "#d5d8d8");
+  return z - 0.4;
+}
+
 const metresCentre = (r: P2[]): P2 => [
   r.reduce((t, p) => t + p[0], 0) / r.length,
   r.reduce((t, p) => t + p[1], 0) / r.length,
@@ -859,7 +888,8 @@ export function buildSite(m: Mesh, s: Site, origin: [number, number]): void {
   const size = area(s.ring);
   const across = Math.min(...sidesOf(s));
   m.begin(Math.floor(chance(plot.id, 0) * 127), lightOrder(plot.id));
-  if (typeof model !== "string") fromParts(m, s, model, metresFrom(origin));
+  if (plot.dealer) showroom(m, s);
+  else if (typeof model !== "string") fromParts(m, s, model, metresFrom(origin));
   else if (model === "small") outbuilding(m, s);
   else if (model === "home" && size < 700 && across < 15) house(m, s);
   else if (model === "generic" && size < 260 && across < 12) house(m, s);
@@ -903,7 +933,7 @@ export function tapParts(p: DrawnPlot): Part[] {
       }),
     ];
   }
-  const storeys = Math.min(4, storeysOf(p.h));
+  const storeys = p.dealer ? 1 : Math.min(4, storeysOf(p.h));
   const walls = model === "small" ? 1.7 : storeys * STOREY - 0.2;
   const small = Math.min(
     ...sidesOf({
@@ -913,7 +943,7 @@ export function tapParts(p: DrawnPlot): Part[] {
   );
   const parts: Part[] = [{ ring: back(shrunk(0.25)), b: 0, t: walls, col, body: 1 }];
   // A core under the ridge, so that a tap on the roof counts too. Wings have lower roofs, which it would pierce.
-  if (model !== "small" && ring.length === 4 && small < 15 && small > 4)
+  if (model !== "small" && !p.dealer && ring.length === 4 && small < 15 && small > 4)
     parts.push({
       ring: back(shrunk(small * 0.3)),
       b: walls,

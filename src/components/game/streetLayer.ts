@@ -25,6 +25,7 @@ import { smellOf } from "@/game/council";
 import { hourOf, trafficShare } from "@/game/daylight";
 import { BUS_ROUTES, type BusRoute } from "@/game/buses";
 import { tileCentre, type TileId } from "@/game/grid";
+import { FORECOURTS, carsForSale } from "@/game/forecourts";
 import { PARKED } from "@/game/parked";
 import { OTHERS, TAXI, bayLines, setCabs, type Taxis } from "@/game/taxis";
 import { ROAD_HALF_M, headAspect, type Aspect } from "@/game/signals";
@@ -56,6 +57,8 @@ const LIT: Record<Aspect, boolean[]> = {
   amber: [false, true, false],
 };
 const CARS = 160;
+const FOR_SALE = 200; // of each model, outside the dealerships near the view
+const FLAGS = ["#c8202c", "#1d4f9f", "#e8a317", "#2f8f57", "#f3f4f4"];
 const HEAPS = 400; // of garbage bags
 const HEAPS_AT_WORST = 0.7; // share of the lamps with a heap beside them
 const SMELL = "#8fa62a";
@@ -108,6 +111,8 @@ export interface StreetLife {
   start: (net: RawNetwork) => void;
   /** Redraws the street furniture after the view or the player's land has changed. */
   refresh: () => void;
+  /** Redraws the cars for sale after a dealership has been built or come into view. */
+  showForecourts: () => void;
   /** How many buses the player runs on each route. */
   setFleet: (buses: Record<string, number>) => void;
   /** The player's taxis. Until they buy the rank, other people's cabs work it. */
@@ -215,6 +220,8 @@ export function addStreet(
   nearTiles: () => TileData[],
   /** The open tiles near the view, which cars are kept on. */
   carTiles: () => ReadonlySet<TileId>,
+  /** Whether a building near the view stands, by plot id. */
+  isUp: (plot: number) => boolean,
   /** Says when the player's land has changed. */
   landSize: () => number,
 ): StreetLife {
@@ -401,6 +408,7 @@ export function addStreet(
   }
   let allPosts: Post[] = [];
   let posts: Post[] = [];
+  const saleModel = (id: string) => `sale-${id}`;
   const busModel = (doubleDecker = false) => (doubleDecker ? "bus-double" : "bus-single");
   const shown: Aspect[] = [];
   const showSignals = (always = false) => {
@@ -469,6 +477,34 @@ export function addStreet(
         }),
       );
   };
+  /** Cars for sale outside the dealerships that stand, with a flag at the end of each row. */
+  let forSale = "";
+  const showForecourts = (always = false) => {
+    if (!models) return;
+    const up = FORECOURTS.filter((f) => isUp(f.plot));
+    const key = up.map((f) => f.plot).join();
+    if (!always && key === forSale) return;
+    forSale = key;
+    const cars = carTypes.map((): Placed[] => []);
+    for (const { c, heading, pick } of carsForSale(isUp)) {
+      const type = pick % (carTypes.length || 1);
+      const paints = carTypes[type]?.colours ?? [];
+      const a = (heading * Math.PI) / 180;
+      const tint = paints[(pick >> 3) % (paints.length || 1)] ?? "#8c949b";
+      cars[type]?.push({ c, ux: Math.sin(a), uy: Math.cos(a), tint });
+    }
+    carTypes.forEach((t, i) => models?.place(saleModel(t.id), cars[i] ?? []));
+    models.place(
+      "flag",
+      up.flatMap((f) =>
+        f.flags.map(([x, y]): Placed => {
+          const a = (f.heading * Math.PI) / 180;
+          const tint = FLAGS[f.plot % FLAGS.length] ?? "";
+          return { c: lonLat(f.c, [x, y]), ux: Math.sin(a), uy: Math.cos(a), tint };
+        }),
+      ),
+    );
+  };
   const showPosts = () => {
     posts = allPosts.filter((p) => isOpen(p.c));
     models?.place("signal", posts);
@@ -485,6 +521,8 @@ export function addStreet(
       const layer = createVehicleLayer(map, ml.MercatorCoordinate, "street-models", origin, 14.5);
       map.addLayer(layer, before);
       for (const t of m.CAR_TYPES) layer.addModel(t.id, t.build(), CARS);
+      for (const t of m.CAR_TYPES) layer.addModel(saleModel(t.id), t.build(), FOR_SALE);
+      layer.addModel("flag", m.buildFlag(), FOR_SALE);
       for (const double of [true, false]) {
         const most = BUS_ROUTES.filter((r) => !!r.doubleDecker === double);
         layer.addModel(
@@ -510,6 +548,7 @@ export function addStreet(
       models = layer;
       showPosts();
       showParked();
+      showForecourts(true);
       showLitter();
       layer.setDarkness(dark);
     });
@@ -630,5 +669,5 @@ export function addStreet(
     for (const [id, copies] of buses) models?.place(id, copies);
     (map.getSource("street-bus-numbers") as GeoJSONSource | undefined)?.setData(fc(numbers));
   };
-  return { start, stop, setDarkness, refresh, setFleet, setTaxis, setLitter };
+  return { start, stop, setDarkness, refresh, showForecourts, setFleet, setTaxis, setLitter };
 }

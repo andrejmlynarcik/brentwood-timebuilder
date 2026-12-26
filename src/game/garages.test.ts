@@ -11,6 +11,7 @@ import {
   tradeOf,
   type RunShop,
 } from "./economy";
+import { withDealer } from "./dealers";
 import { clubOf } from "./football";
 import { GARAGE_PLOTS, withGarage } from "./garages";
 import { withName } from "./plotNames";
@@ -24,7 +25,7 @@ const plots = [
   ...readdirSync("public/data/tiles")
     .filter((f) => f !== "index.json")
     .flatMap((f) => read(`tiles/${f}`)),
-].map((p) => withGarage(withName(p)));
+].map((p) => withDealer(withGarage(withName(p))));
 const plotById = new Map(plots.map((p) => [p.id, p]));
 const garages = plots.filter((p) => p.garage);
 
@@ -43,7 +44,7 @@ describe("car repair garages", () => {
       expect(serviceOf(p.n)).toBeNull();
       expect(clubOf(p)).toBeNull();
     }
-    expect(plots.filter((p) => !p.garage && p.k !== "shop" && canRun(p))).toEqual([]);
+    expect(plots.filter((p) => !p.garage && !p.dealer && p.k !== "shop" && canRun(p))).toEqual([]);
   });
 
   const run = (mine: Plot[], set: Partial<RunShop> = {}, population = 0) => {
@@ -71,7 +72,7 @@ describe("car repair garages", () => {
     expect(empty.shoppersWanted).toBe(0);
     expect(empty.busy).toBe(1);
     const full = run(garages, {}, 1000);
-    expect(full.cars).toBeGreaterThan(empty.cars);
+    expect(full.crowds.garage.come).toBeGreaterThan(empty.crowds.garage.come);
     expect(full.shopProfit).toBeGreaterThan(empty.shopProfit);
   });
 });

@@ -26,6 +26,7 @@ import {
   Users,
   Warehouse,
   Wrench,
+  Car,
   X,
 } from "lucide-react";
 import {
@@ -86,11 +87,20 @@ const LIST_KINDS: Kind[] = ["home", "shop", "civic", "generic", "small", "park",
 const LIST_EXTRA = {
   pub: { label: "Pubs", has: (p: Plot) => p.k === "shop" && tradeOf(p) === "pub" },
   garage: { label: "Car repairs", has: (p: Plot) => p.garage === true },
+  dealer: { label: "Car dealers", has: (p: Plot) => p.dealer === true },
   barber: { label: "Barbers", has: (p: Plot) => p.k === "shop" && tradeOf(p) === "barber" },
   football: { label: "Football", has: (p: Plot) => clubOf(p) !== null },
 };
 type ListKey = Kind | "all" | keyof typeof LIST_EXTRA;
-const LIST_KEYS: ListKey[] = ["all", ...LIST_KINDS, "pub", "barber", "garage", "football"];
+const LIST_KEYS: ListKey[] = [
+  "all",
+  ...LIST_KINDS,
+  "pub",
+  "barber",
+  "garage",
+  "dealer",
+  "football",
+];
 const inList = (key: ListKey, p: Plot) =>
   key === "all" ||
   (key in LIST_EXTRA ? LIST_EXTRA[key as keyof typeof LIST_EXTRA].has(p) : p.k === key);
@@ -905,7 +915,9 @@ function Play({ data, openLand }: PlayProps) {
                 profit instead of the rent. Set the prices, hire staff and refit the shop to sell
                 more. Every kind of shop has its own customers, so try different prices. Shoppers
                 come from homes, buses and trains, and too many shops have to share them. Car repair
-                garages work the same way: hire mechanics, and more residents bring more cars.
+                garages work the same way: hire mechanics, and more residents bring more cars. Car
+                dealerships sell few cars, each for a small profit on a big price, so hire only as
+                many salespeople as there are buyers.
               </Rule>
               <Rule title="5. Buy land to open up the map">
                 The rest of the map is hidden. Tiles next to your land show their price: buy one to
@@ -1237,7 +1249,7 @@ function PlotThumb({ plot }: { plot: Plot }) {
         />
       </span>
     );
-  const Icon = plot.garage ? Wrench : KIND_ICON[plot.k];
+  const Icon = plot.garage ? Wrench : plot.dealer ? Car : KIND_ICON[plot.k];
   return (
     <span className={box}>
       <Icon className="size-5 text-muted-foreground" />
