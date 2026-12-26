@@ -1,0 +1,807 @@
+{
+ "43480": {
+  "name": "Billericay Cricket Club",
+  "tile": "27_9",
+  "lon": 0.400712,
+  "lat": 51.622492,
+  "triangles": 2228,
+  "materials": 22,
+  "height": 9.5,
+  "min_z": 0.0,
+  "bbox": [
+   -35.32,
+   23.32,
+   -48.06,
+   18.02
+  ],
+  "plot_bbox": [
+   -12.46,
+   13.29,
+   -17.02,
+   18.02
+  ],
+  "bytes": 137548
+ },
+ "43563": {
+  "name": "Billericay Lawn Tennis Club",
+  "tile": "27_10",
+  "lon": 0.402211,
+  "lat": 51.623632,
+  "triangles": 3957,
+  "materials": 24,
+  "height": 10.0,
+  "min_z": 0.0,
+  "bbox": [
+   -47.41,
+   45.01,
+   -47.24,
+   43.38
+  ],
+  "plot_bbox": [
+   -11.83,
+   12.94,
+   -17.36,
+   16.69
+  ],
+  "bytes": 232504
+ },
+ "44465": {
+  "name": "Billericay Town Football Club",
+  "tile": "28_9",
+  "lon": 0.404055,
+  "lat": 51.621951,
+  "triangles": 4142,
+  "materials": 29,
+  "height": 11.5,
+  "min_z": 0.0,
+  "bbox": [
+   -91.35,
+   20.24,
+   -43.88,
+   35.88
+  ],
+  "plot_bbox": [
+   -12.32,
+   11.35,
+   -19.25,
+   21.36
+  ],
+  "bytes": 241768
+ },
+ "45351": {
+  "name": "Sainsbury's Local",
+  "tile": "28_11",
+  "lon": 0.409924,
+  "lat": 51.631065,
+  "triangles": 2280,
+  "materials": 26,
+  "height": 9.1,
+  "min_z": 0.0,
+  "bbox": [
+   -18.16,
+   26.9,
+   -13.24,
+   33.48
+  ],
+  "plot_bbox": [
+   -12.94,
+   13.08,
+   -13.24,
+   12.9
+  ],
+  "bytes": 141940
+ },
+ "46468": {
+  "name": "Queen Elizabeth II Field",
+  "tile": "29_9",
+  "lon": 0.41297,
+  "lat": 51.621406,
+  "triangles": 13507,
+  "materials": 38,
+  "height": 14.3,
+  "min_z": 0.0,
+  "bbox": [
+   -152.17,
+   220.54,
+   -171.55,
+   113.47
+  ],
+  "plot_bbox": [
+   -152.17,
+   220.54,
+   -171.55,
+   113.47
+  ],
+  "bytes": 761412
+ },
+ "47460": {
+  "name": "Players Lounge",
+  "tile": "29_11",
+  "lon": 0.416285,
+  "lat": 51.630023,
+  "triangles": 3363,
+  "materials": 27,
+  "height": 9.0,
+  "min_z": 0.0,
+  "bbox": [
+   -25.38,
+   28.67,
+   -42.45,
+   29.48
+  ],
+  "plot_bbox": [
+   -22.28,
+   18.55,
+   -28.81,
+   29.48
+  ],
+  "bytes": 202904
+ },
+ "47498": {
+  "name": "Mayflower Service Station",
+  "tile": "29_11",
+  "lon": 0.417296,
+  "lat": 51.629955,
+  "triangles": 4085,
+  "materials": 24,
+  "height": 9.0,
+  "min_z": 0.0,
+  "bbox": [
+   -20.94,
+   20.14,
+   -50.82,
+   35.51
+  ],
+  "plot_bbox": [
+   -20.07,
+   20.14,
+   -34.93,
+   34.93
+  ],
+  "bytes": 240172
+ },
+ "47509": {
+  "name": "Lake Meadows",
+  "tile": "29_12",
+  "lon": 0.415668,
+  "lat": 51.633482,
+  "triangles": 15332,
+  "materials": 34,
+  "height": 12.9,
+  "min_z": 0.0,
+  "bbox": [
+   -217.36,
+   139.02,
+   -169.99,
+   271.67
+  ],
+  "plot_bbox": [
+   -217.36,
+   133.69,
+   -169.99,
+   271.67
+  ],
+  "bytes": 854164
+ },
+ "47788": {
+  "name": "Billericay Swimming Pool",
+  "tile": "29_12",
+  "lon": 0.415654,
+  "lat": 51.632588,
+  "triangles": 2932,
+  "materials": 33,
+  "height": 10.0,
+  "min_z": 0.0,
+  "bbox": [
+   -32.76,
+   29.88,
+   -40.97,
+   33.8
+  ],
+  "plot_bbox": [
+   -20.76,
+   23.87,
+   -23.81,
+   24.92
+  ],
+  "bytes": 185308
+ },
+ "47829": {
+  "name": "Cafe in the Park",
+  "tile": "29_12",
+  "lon": 0.417308,
+  "lat": 51.632797,
+  "triangles": 1532,
+  "materials": 21,
+  "height": 10.0,
+  "min_z": 0.0,
+  "bbox": [
+   -15.57,
+   15.85,
+   -16.4,
+   16.01
+  ],
+  "plot_bbox": [
+   -8.03,
+   8.1,
+   -8.12,
+   8.23
+  ],
+  "bytes": 96472
+ },
+ "48071": {
+  "name": "Premier Queens Park Store",
+  "tile": "29_13",
+  "lon": 0.41427,
+  "lat": 51.636228,
+  "triangles": 1725,
+  "materials": 32,
+  "height": 8.5,
+  "min_z": 0.0,
+  "bbox": [
+   -26.76,
+   19.91,
+   -13.51,
+   17.06
+  ],
+  "plot_bbox": [
+   -9.07,
+   9.2,
+   -7.79,
+   8.01
+  ],
+  "bytes": 110996
+ },
+ "48077": {
+  "name": "ALDI",
+  "tile": "29_13",
+  "lon": 0.414424,
+  "lat": 51.637587,
+  "triangles": 2074,
+  "materials": 24,
+  "height": 9.9,
+  "min_z": 0.0,
+  "bbox": [
+   -50.39,
+   30.45,
+   -36.63,
+   49.61
+  ],
+  "plot_bbox": [
+   -30.24,
+   30.45,
+   -30.26,
+   30.26
+  ],
+  "bytes": 130476
+ },
+ "48657": {
+  "name": "Mill Meadows Nature Reserve",
+  "tile": "30_9",
+  "lon": 0.422264,
+  "lat": 51.6207,
+  "triangles": 12663,
+  "materials": 21,
+  "height": 12.0,
+  "min_z": 0.0,
+  "bbox": [
+   -264.21,
+   175.49,
+   -300.38,
+   200.25
+  ],
+  "plot_bbox": [
+   -264.21,
+   175.49,
+   -300.37,
+   200.25
+  ],
+  "bytes": 704352
+ },
+ "48728": {
+  "name": "The Billericay School",
+  "tile": "30_9",
+  "lon": 0.419099,
+  "lat": 51.618317,
+  "triangles": 14943,
+  "materials": 25,
+  "height": 11.0,
+  "min_z": 0.0,
+  "bbox": [
+   -54.15,
+   71.48,
+   -108.92,
+   70.95
+  ],
+  "plot_bbox": [
+   -52.11,
+   71.48,
+   -76.65,
+   70.2
+  ],
+  "bytes": 822560
+ },
+ "48771": {
+  "name": "Mill Meadows Nature Reserve",
+  "tile": "30_10",
+  "lon": 0.42244,
+  "lat": 51.622827,
+  "triangles": 7282,
+  "materials": 21,
+  "height": 11.9,
+  "min_z": 0.0,
+  "bbox": [
+   -238.95,
+   163.31,
+   -37.67,
+   81.21
+  ],
+  "plot_bbox": [
+   -238.95,
+   163.31,
+   -36.38,
+   81.21
+  ],
+  "bytes": 410684
+ },
+ "48775": {
+  "name": "Garden of Peace Old Burial Ground",
+  "tile": "30_10",
+  "lon": 0.418216,
+  "lat": 51.623875,
+  "triangles": 3712,
+  "materials": 20,
+  "height": 11.0,
+  "min_z": 0.0,
+  "bbox": [
+   -12.39,
+   12.18,
+   -12.38,
+   12.38
+  ],
+  "plot_bbox": [
+   -12.39,
+   12.18,
+   -12.01,
+   12.35
+  ],
+  "bytes": 214544
+ },
+ "48855": {
+  "name": "The Chantry Centre",
+  "tile": "30_10",
+  "lon": 0.419353,
+  "lat": 51.626279,
+  "triangles": 2704,
+  "materials": 24,
+  "height": 10.0,
+  "min_z": 0.0,
+  "bbox": [
+   -36.16,
+   20.04,
+   -21.02,
+   18.04
+  ],
+  "plot_bbox": [
+   -15.5,
+   15.43,
+   -14.35,
+   14.69
+  ],
+  "bytes": 163480
+ },
+ "49160": {
+  "name": "Festival Gardens",
+  "tile": "30_11",
+  "lon": 0.420788,
+  "lat": 51.627707,
+  "triangles": 4375,
+  "materials": 22,
+  "height": 10.8,
+  "min_z": 0.0,
+  "bbox": [
+   -27.33,
+   24.01,
+   -24.81,
+   21.92
+  ],
+  "plot_bbox": [
+   -27.33,
+   24.01,
+   -24.81,
+   21.92
+  ],
+  "bytes": 250400
+ },
+ "49493": {
+  "name": "Lake Meadows",
+  "tile": "30_12",
+  "lon": 0.419982,
+  "lat": 51.634121,
+  "triangles": 13712,
+  "materials": 26,
+  "height": 13.0,
+  "min_z": 0.0,
+  "bbox": [
+   -206.66,
+   231.06,
+   -249.53,
+   209.04
+  ],
+  "plot_bbox": [
+   -164.83,
+   231.06,
+   -249.53,
+   209.04
+  ],
+  "bytes": 762516
+ },
+ "50758": {
+  "name": "One Stop Convenience Stores",
+  "tile": "31_7",
+  "lon": 0.430575,
+  "lat": 51.613235,
+  "triangles": 2079,
+  "materials": 29,
+  "height": 10.8,
+  "min_z": 0.0,
+  "bbox": [
+   -19.72,
+   57.21,
+   -16.8,
+   47.6
+  ],
+  "plot_bbox": [
+   -19.72,
+   17.72,
+   -16.8,
+   16.35
+  ],
+  "bytes": 133352
+ },
+ "50863": {
+  "name": "Mill Meadows Nature Reserve",
+  "tile": "31_8",
+  "lon": 0.426932,
+  "lat": 51.617412,
+  "triangles": 10759,
+  "materials": 23,
+  "height": 11.7,
+  "min_z": 0.0,
+  "bbox": [
+   -147.53,
+   175.01,
+   -102.91,
+   66.4
+  ],
+  "plot_bbox": [
+   -147.53,
+   157.64,
+   -102.91,
+   65.42
+  ],
+  "bytes": 599764
+ },
+ "51232": {
+  "name": "Mill Meadows Nature Reserve",
+  "tile": "31_9",
+  "lon": 0.427686,
+  "lat": 51.620106,
+  "triangles": 12499,
+  "materials": 23,
+  "height": 12.0,
+  "min_z": 0.0,
+  "bbox": [
+   -199.71,
+   262.82,
+   -234.29,
+   266.33
+  ],
+  "plot_bbox": [
+   -199.71,
+   262.82,
+   -234.29,
+   266.33
+  ],
+  "bytes": 695448
+ },
+ "51322": {
+  "name": "Mill Meadows Nature Reserve",
+  "tile": "31_10",
+  "lon": 0.425821,
+  "lat": 51.622824,
+  "triangles": 4376,
+  "materials": 18,
+  "height": 11.0,
+  "min_z": 0.0,
+  "bbox": [
+   -70.65,
+   87.61,
+   -36.04,
+   53.4
+  ],
+  "plot_bbox": [
+   -70.65,
+   87.61,
+   -36.04,
+   53.4
+  ],
+  "bytes": 249776
+ },
+ "51549": {
+  "name": "Tesco Express",
+  "tile": "31_10",
+  "lon": 0.428371,
+  "lat": 51.626476,
+  "triangles": 791,
+  "materials": 16,
+  "height": 6.5,
+  "min_z": 0.0,
+  "bbox": [
+   -8.57,
+   15.41,
+   -18.84,
+   9.08
+  ],
+  "plot_bbox": [
+   -8.23,
+   8.37,
+   -8.68,
+   8.68
+  ],
+  "bytes": 53140
+ },
+ "51691": {
+  "name": "Premier (Greens Farm Lane)",
+  "tile": "31_10",
+  "lon": 0.430182,
+  "lat": 51.625798,
+  "triangles": 1295,
+  "materials": 25,
+  "height": 9.3,
+  "min_z": 0.0,
+  "bbox": [
+   -24.45,
+   19.76,
+   -13.46,
+   19.74
+  ],
+  "plot_bbox": [
+   -10.66,
+   11.97,
+   -11.01,
+   10.57
+  ],
+  "bytes": 87720
+ },
+ "51843": {
+  "name": "Norsey Wood",
+  "tile": "31_11",
+  "lon": 0.429329,
+  "lat": 51.629752,
+  "triangles": 14438,
+  "materials": 24,
+  "height": 14.0,
+  "min_z": 0.0,
+  "bbox": [
+   -290.22,
+   185.27,
+   -190.24,
+   194.46
+  ],
+  "plot_bbox": [
+   -290.22,
+   184.83,
+   -190.24,
+   194.46
+  ],
+  "bytes": 808224
+ },
+ "51845": {
+  "name": "Norsey Meadow",
+  "tile": "31_11",
+  "lon": 0.428405,
+  "lat": 51.629111,
+  "triangles": 8874,
+  "materials": 21,
+  "height": 10.8,
+  "min_z": 0.0,
+  "bbox": [
+   -226.28,
+   249.08,
+   -118.93,
+   209.94
+  ],
+  "plot_bbox": [
+   -226.28,
+   248.77,
+   -118.93,
+   171.44
+  ],
+  "bytes": 491820
+ },
+ "51853": {
+  "name": "Black Cat Meadow",
+  "tile": "31_11",
+  "lon": 0.431884,
+  "lat": 51.627887,
+  "triangles": 2726,
+  "materials": 22,
+  "height": 9.5,
+  "min_z": 0.0,
+  "bbox": [
+   -9.83,
+   8.59,
+   -17.47,
+   14.84
+  ],
+  "plot_bbox": [
+   -9.83,
+   8.03,
+   -17.47,
+   14.69
+  ],
+  "bytes": 160996
+ },
+ "52082": {
+  "name": "Norsey Wood",
+  "tile": "31_12",
+  "lon": 0.430048,
+  "lat": 51.632529,
+  "triangles": 11013,
+  "materials": 24,
+  "height": 14.0,
+  "min_z": 0.0,
+  "bbox": [
+   -235.83,
+   135.17,
+   -114.48,
+   211.04
+  ],
+  "plot_bbox": [
+   -235.83,
+   135.08,
+   -114.48,
+   211.04
+  ],
+  "bytes": 618964
+ },
+ "53586": {
+  "name": "Norsey Wood",
+  "tile": "32_11",
+  "lon": 0.435084,
+  "lat": 51.630135,
+  "triangles": 15296,
+  "materials": 24,
+  "height": 14.0,
+  "min_z": 0.0,
+  "bbox": [
+   -213.96,
+   284.83,
+   -213.93,
+   152.37
+  ],
+  "plot_bbox": [
+   -213.41,
+   284.83,
+   -213.93,
+   151.86
+  ],
+  "bytes": 850812
+ },
+ "53768": {
+  "name": "Norsey Wood",
+  "tile": "32_12",
+  "lon": 0.435882,
+  "lat": 51.633515,
+  "triangles": 15333,
+  "materials": 24,
+  "height": 14.0,
+  "min_z": 0.0,
+  "bbox": [
+   -268.63,
+   229.61,
+   -224.95,
+   276.46
+  ],
+  "plot_bbox": [
+   -268.63,
+   229.61,
+   -224.17,
+   276.46
+  ],
+  "bytes": 856040
+ },
+ "127538": {
+  "name": "Hannakins Farm Community Centre",
+  "tile": "28_14",
+  "lon": 0.40605,
+  "lat": 51.640882,
+  "triangles": 4268,
+  "materials": 34,
+  "height": 10.0,
+  "min_z": 0.0,
+  "bbox": [
+   -67.61,
+   40.8,
+   -54.35,
+   38.25
+  ],
+  "plot_bbox": [
+   -17.16,
+   20.34,
+   -44.28,
+   31.26
+  ],
+  "bytes": 251272
+ },
+ "134239": {
+  "name": "Co-op Food",
+  "tile": "31_13",
+  "lon": 0.428036,
+  "lat": 51.638307,
+  "triangles": 1594,
+  "materials": 21,
+  "height": 9.0,
+  "min_z": 0.0,
+  "bbox": [
+   -20.42,
+   21.9,
+   -21.57,
+   16.7
+  ],
+  "plot_bbox": [
+   -14.53,
+   16.33,
+   -15.8,
+   14.02
+  ],
+  "bytes": 99760
+ },
+ "134358": {
+  "name": "Kindred Mayflower Nursery And Pre-School",
+  "tile": "31_13",
+  "lon": 0.429993,
+  "lat": 51.639042,
+  "triangles": 4633,
+  "materials": 32,
+  "height": 9.5,
+  "min_z": 0.0,
+  "bbox": [
+   -43.17,
+   38.38,
+   -37.83,
+   25.13
+  ],
+  "plot_bbox": [
+   -22.63,
+   23.87,
+   -21.92,
+   24.14
+  ],
+  "bytes": 274092
+ },
+ "134405": {
+  "name": "Mayflower High School",
+  "tile": "31_13",
+  "lon": 0.43116,
+  "lat": 51.638559,
+  "triangles": 15711,
+  "materials": 36,
+  "height": 10.0,
+  "min_z": 0.0,
+  "bbox": [
+   -67.33,
+   99.11,
+   -92.0,
+   83.1
+  ],
+  "plot_bbox": [
+   -67.33,
+   53.91,
+   -86.11,
+   83.1
+  ],
+  "bytes": 872880
+ }
+}
