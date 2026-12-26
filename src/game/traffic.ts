@@ -1,4 +1,5 @@
 // Street life: traffic lights, cars and buses (trains: trains.ts). Pure TypeScript: no React, no map imports.
+import { PARKED } from "./parked";
 import {
   BUS_ROUTES,
   openRoads,
@@ -45,6 +46,7 @@ const ACCEL = 2.2; // m/s²
 const BRAKE = 3; // comfortable braking, m/s²
 const HARD_BRAKE = 4.5; // drivers who would need more than this carry on through amber
 const FOLLOW_GAP_M = 1.8; // bumper to bumper in a queue
+const PARKED_ON_M = 1.5; // a car whose middle is this close to a road blocks it
 const PLAN_M = 60; // how far ahead each driver has decided the way
 const TRAIL_M = 10; // how much road behind is remembered, for the rear axle
 const TURN_SPEED = 4.5; // m/s round a sharp corner
@@ -55,7 +57,7 @@ export interface Edge {
   len: number;
   cls: number;
   wrongWay?: boolean; // against a one-way road
-  busOnly?: boolean;
+  busOnly?: boolean; // or closed to cars because parked ones stand on it
 }
 
 export interface Graph {
@@ -155,6 +157,16 @@ export function buildGraph(net: Network): Graph {
       else near.set(square, [[from, e]]);
     }
   };
+  const parked = PARKED.map((p) => toM(p.c));
+  /** Whether a parked car stands on the stretch between two points. */
+  const taken = (a: LL, b: LL, len: number) =>
+    parked.some((p) => {
+      const dx = b[0] - a[0];
+      const dy = b[1] - a[1];
+      const along = ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / len ** 2;
+      const f = Math.min(1, Math.max(0, along));
+      return Math.hypot(a[0] + dx * f - p[0], a[1] + dy * f - p[1]) < PARKED_ON_M;
+    });
   for (const r of net.roads) {
     if (r.cls > 2) continue; // footpaths carry no traffic
     for (let k = 1; k < r.line.length; k++) {
@@ -166,7 +178,8 @@ export function buildGraph(net: Network): Graph {
       // Not Math.hypot, which differs a hair from one browser to the next and could tip a bus route.
       const len = Math.sqrt((pb[0] - pa[0]) ** 2 + (pb[1] - pa[1]) ** 2);
       if (len < 0.01) continue;
-      const common = { len, cls: r.cls, ...(r.busOnly ? { busOnly: true } : {}) };
+      const shut = r.busOnly || taken(pa, pb, len);
+      const common = { len, cls: r.cls, ...(shut ? { busOnly: true } : {}) };
       const out: Edge = { to: b, ...common };
       const back: Edge = { to: a, ...common, ...(r.oneWay ? { wrongWay: true } : {}) };
       (adj[a] as Edge[]).push(out);

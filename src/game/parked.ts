@@ -1,4 +1,5 @@
-// Cars that stand in one place and never drive. streetLayer.ts draws them on open land.
+// Cars that stand in one place and never drive. streetLayer.ts draws them on open land, and
+// buildGraph() closes the stretch of road they stand on to traffic.
 // No React, no map imports.
 import type { LL } from "./traffic";
 
@@ -10,6 +11,8 @@ export interface ParkedCar {
 }
 
 export const PARKED: ParkedCar[] = [
-  // The row of kerbside spaces beside 1-11 Regent Way, nose away from the road.
-  { model: "estima", c: [0.295295, 51.627135], heading: 296.6, colour: "#0b0c0e" },
+  // The three bays across the closed end of the lane beside 1-11 Regent Way, from left to right.
+  { model: "estima", c: [0.294887, 51.627205], heading: 298.3, colour: "#0b0c0e" },
+  { model: "hrv", c: [0.294906, 51.627227], heading: 298.3, colour: "#1d4f9f" },
+  { model: "a1", c: [0.294924, 51.627248], heading: 298.3, colour: "#eef0ef" },
 ];

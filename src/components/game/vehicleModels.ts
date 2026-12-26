@@ -1,5 +1,5 @@
-// Small 3D models built in code: four cars shaped after ones common on Essex roads, a parked
-// people carrier, two cabs, a UK traffic light, and a heap of garbage bags. Metres, Y up, +X forward, +Z to the right, standing on Y = 0.
+// Small 3D models built in code: four cars shaped after ones common on Essex roads, three
+// that only park, two cabs, a UK traffic light, and a heap of garbage bags. Metres, Y up, +X forward, +Z to the right, standing on Y = 0.
 import * as THREE from "three";
 import { mergeGeometries, toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
@@ -543,7 +543,7 @@ const TOYOTA: CarShape = {
 /**
  * A people carrier in the manner of the third Toyota Estima (2006-2019) after its 2008 facelift: one
  * line from the nose over a long windscreen, black pillars all round, a slim V of a grille between
- * swept-back headlights, and a red band across the tail. It only parks, so its lights are plain trim.
+ * swept-back headlights, and clear lamps across the tail. It only parks, so its lights are plain trim.
  */
 const ESTIMA: CarShape = {
   length: 4.8,
@@ -563,15 +563,15 @@ const ESTIMA: CarShape = {
     [3.8, 1.72],
     [4.42, 1.66],
     [4.66, 1.14],
-    [4.75, 1.06],
-    [4.8, 0.9],
+    [4.75, 1.09],
+    [4.8, 1.02],
   ],
   belt: [
     [0, 0.8],
     [0.65, 0.97],
     [1.2, 1.02],
     [4.5, 1.12],
-    [4.8, 1.0],
+    [4.8, 1.06],
   ],
   screen: [1.0, 2.05],
   rear: [4.42, 4.66],
@@ -607,15 +607,16 @@ const ESTIMA: CarShape = {
     );
     for (const y of [0.31, 0.36, 0.41]) trim("#3b4046", one([-0.014, y, 0], [0.03, 0.012, 0.92]));
     trim(CHROME, ...pair([0.05, 0.4, 0.7], [0.05, 0.09, 0.09]));
-    // The tail: lamps joined by a red band under the window, with clear glass below the red.
+    // The tail: clear lamps joined by a clear band under the window, and red only low down.
+    const clear = "#c6cdd2";
     trim(
-      TAIL,
-      ...wrap(4.3, [1.0, 1.09], 4.8, [0.86, 0.99]),
-      one([4.79, 0.94, 0], [0.04, 0.05, 1.4]),
+      clear,
+      ...wrap(4.36, [1.0, 1.08], 4.8, [0.84, 0.96]),
+      one([4.79, 0.955, 0], [0.04, 0.035, 1.4]),
     );
-    trim(TAIL, ...pair([4.795, 0.9, 0.6], [0.04, 0.13, 0.3]));
-    trim("#d9dde0", ...pair([4.8, 0.86, 0.58], [0.04, 0.05, 0.22]));
-    trim(TAIL, ...pair([4.79, 0.3, 0.58], [0.04, 0.04, 0.2]));
+    trim(clear, ...pair([4.795, 0.9, 0.6], [0.04, 0.13, 0.3]));
+    trim("#7d868d", ...pair([4.8, 0.87, 0.6], [0.04, 0.03, 0.26]));
+    trim(TAIL, ...pair([4.79, 0.3, 0.58], [0.04, 0.05, 0.26]));
     paint(one([4.46, 1.645, 0], [0.34, 0.035, 1.12], 0.1)); // roof spoiler
     trim(TAIL, one([4.632, 1.628, 0], [0.012, 0.022, 0.4]));
     // The rail of the sliding doors, and the handles.
@@ -626,6 +627,151 @@ const ESTIMA: CarShape = {
 };
 
 export const buildEstima = () => buildCar(ESTIMA);
+
+/** A small SUV in the manner of the second Honda HR-V (2015-2021): a coupe roof on black cladding. */
+const HRV: CarShape = {
+  length: 4.3,
+  width: 1.78,
+  axles: [0.86, 3.47],
+  wheel: 0.345,
+  top: [
+    [0, 0.84],
+    [0.08, 0.94],
+    [0.4, 1.01],
+    [1.0, 1.1],
+    [1.8, 1.5],
+    [2.2, 1.59],
+    [2.75, 1.6],
+    [3.3, 1.55],
+    [3.76, 1.46],
+    [4.12, 1.12],
+    [4.22, 1.07],
+    [4.3, 1.0],
+  ],
+  belt: [
+    [0, 0.88],
+    [1.0, 1.0],
+    [2.4, 1.05],
+    [3.4, 1.17],
+    [4.3, 1.02],
+  ],
+  screen: [1.0, 1.8],
+  rear: [3.76, 4.12],
+  windows: [
+    [1.42, 2.2],
+    [2.28, 3.02],
+    [3.08, 3.4],
+  ],
+  sill: 0.22,
+  noseRound: 0.28,
+  roofHalf: 0.74,
+  cladding: true,
+  face: ({ trim, wrap, paint, pair, one }) => {
+    // A dark chrome bar across the nose runs into the headlights; the grille is below it.
+    trim("#8d9398", one([-0.006, 0.76, 0], [0.04, 0.09, 1.02]));
+    trim(
+      BLACK,
+      one([-0.004, 0.63, 0], [0.04, 0.15, 0.94]),
+      one([-0.004, 0.36, 0], [0.04, 0.1, 1.1]),
+    );
+    trim(HEADLIGHT, ...wrap(0, [0.7, 0.82], 0.62, [0.86, 0.95]));
+    trim("#4b5157", ...wrap(0.04, [0.72, 0.755], 0.4, [0.79, 0.82]));
+    trim(BLACK, ...wrap(0.06, [0.42, 0.53], 0.32, [0.44, 0.52]));
+    trim(CHROME, ...pair([0.05, 0.475, 0.66], [0.05, 0.06, 0.06]));
+    // Tail lamps come to a point on the flank; a dark strip joins them over the number plate.
+    trim(
+      TAIL,
+      ...wrap(3.82, [1.03, 1.06], 4.3, [0.76, 0.94]),
+      ...pair([4.292, 0.91, 0.54], [0.04, 0.1, 0.36]),
+    );
+    trim("#5c6369", one([4.292, 0.88, 0], [0.05, 0.035, 0.8]));
+    trim(
+      "#2a2c2e",
+      one([4.28, 0.36, 0], [0.05, 0.22, 1.4]),
+      ...wrap(4.0, [0.32, 0.48], 4.3, [0.3, 0.47]),
+    );
+    trim(TAIL, ...pair([4.302, 0.36, 0.55], [0.03, 0.05, 0.22]));
+    paint(one([3.8, 1.462, 0], [0.26, 0.035, 1.1], 0.16)); // roof spoiler
+    trim(TAIL, one([3.932, 1.438, 0], [0.012, 0.022, 0.36]));
+    trim("#a9afb5", ...pair([2.55, 1.555, 0.62], [1.4, 0.04, 0.035])); // roof rails
+    trim(CHROME, ...wrap(2.02, [0.92, 0.945], 2.18, [0.925, 0.95]));
+  },
+};
+
+export const buildHrv = () => buildCar(HRV);
+
+/** A short hatchback in the manner of the first Audi A1 (2010-2018): one tall framed grille. */
+const A1: CarShape = {
+  length: 3.95,
+  width: 1.74,
+  axles: [0.79, 3.26],
+  wheel: 0.325,
+  top: [
+    [0, 0.7],
+    [0.08, 0.79],
+    [0.45, 0.88],
+    [1.05, 0.97],
+    [1.75, 1.34],
+    [2.1, 1.41],
+    [2.65, 1.41],
+    [3.38, 1.33],
+    [3.72, 1.0],
+    [3.86, 0.95],
+    [3.95, 0.86],
+  ],
+  belt: [
+    [0, 0.76],
+    [1.0, 0.9],
+    [3.5, 0.98],
+    [3.95, 0.88],
+  ],
+  screen: [1.05, 1.75],
+  rear: [3.38, 3.72],
+  windows: [
+    [1.4, 2.12],
+    [2.18, 2.8],
+    [2.86, 3.12],
+  ],
+  sill: 0.15,
+  noseRound: 0.26,
+  roofHalf: 0.74,
+  face: ({ trim, wrap, paint, pair, one }) => {
+    const LENS = "#9fadb9"; // darker than usual, to stand out on white paint
+    trim(CHROME, one([0.002, 0.47, 0], [0.03, 0.48, 0.84]));
+    trim(BLACK, one([-0.004, 0.47, 0], [0.03, 0.43, 0.78]));
+    for (const y of [0.31, 0.55, 0.61]) trim("#4b5157", one([-0.009, y, 0], [0.024, 0.014, 0.74]));
+    trim(
+      LENS,
+      ...wrap(0, [0.57, 0.71], 0.5, [0.7, 0.8]),
+      ...pair([-0.002, 0.64, 0.54], [0.03, 0.1, 0.16]),
+    );
+    trim("#4b5157", ...wrap(0.04, [0.6, 0.63], 0.34, [0.67, 0.7]));
+    trim(BLACK, ...wrap(0.04, [0.27, 0.41], 0.3, [0.3, 0.4]));
+    trim(CHROME, ...pair([0.05, 0.34, 0.64], [0.05, 0.07, 0.07]));
+    trim(
+      TAIL,
+      ...wrap(3.6, [0.79, 0.87], 3.95, [0.62, 0.8]),
+      ...pair([3.945, 0.72, 0.54], [0.03, 0.13, 0.32]),
+    );
+    trim("#e3a8a8", ...pair([3.956, 0.69, 0.54], [0.02, 0.025, 0.26]));
+    trim(BLACK, one([3.94, 0.25, 0], [0.04, 0.12, 1.1]));
+    trim(
+      CHROME,
+      one([3.965, 0.24, 0.36], [0.05, 0.06, 0.07]),
+      one([3.965, 0.24, 0.46], [0.05, 0.06, 0.07]),
+    );
+    trim(TAIL, ...pair([3.955, 0.33, 0.54], [0.02, 0.035, 0.2]));
+    paint(one([3.42, 1.325, 0], [0.24, 0.03, 1.04], 0.16)); // roof spoiler
+    trim(TAIL, one([3.54, 1.303, 0], [0.012, 0.02, 0.34]));
+    trim(
+      "#8d9398",
+      ...wrap(1.98, [0.8, 0.82], 2.12, [0.805, 0.825]),
+      ...wrap(2.66, [0.82, 0.84], 2.8, [0.825, 0.845]),
+    );
+  },
+};
+
+export const buildA1 = () => buildCar(A1);
 
 /** A lit TAXI sign, readable from in front and behind. at: the middle of its foot. */
 function taxiSign([x, y, z]: V3): { box: THREE.BufferGeometry; letters: THREE.BufferGeometry[] } {
