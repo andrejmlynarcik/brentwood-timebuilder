@@ -20,3 +20,20 @@ The names were read in Street View (viewed only) and checked against Overture pl
 - Blank: 15 and 21 Station Road, the former Costa at 11, the flats over shops at 55-57, the empty unit beside the skin care clinic, 42 and 109 Corbets Tey Road, the boarded shop next to Cake Box.
 - The models of the two Art Deco parades and the long curved parade have fewer shopfronts than the street. The Art Deco signs are divided evenly; on the curved parade Studio Florist and Bizara have no front of their own.
 - Santa Maria Tattoo (66 Station Road) has no model.
+
+## Hornchurch (photos of 2024 to 2026)
+
+- Blank: the half shop beside Fruit & Veg, the former Poundland, the empty units in ways 791161703, 791161704, 1128954632 and 1135777174, and five fronts in 793014719 (Station Lane), one of which is Da Vinci's but which one couldn't be read.
+- Signs under the long canopy of ways 1135777178 and 1135777179 sit on the canopy's edge (`out`), or the camera wouldn't see them.
+
+## Romford (photos of October 2024 to September 2026)
+
+- Blank: the west half of the High Street's north side (trees hide it), 1-2 fronts beside the Market Cafe, 45 and 49 High Street, the new flats on North Street (still to let), the arches on North Street, the former co-operative bank and the hoardings on the market place.
+- Palace Amusements was last seen in 2019 and Ali Barbers in 2019, both on South Street; the other names are from 2024 or later.
+- Several fronts of The Liberty stand for two or three real shops, so their signs are divided.
+
+## Harold Hill, Harold Wood and Gidea Park (photos of October 2024 to October 2026)
+
+- Blank, no name read: the entrances to the flats on Hilldene Avenue and Farnham Road, 14364, all of The Arcade (14304, 14309) but the hair salon, three units on Petersfield Avenue, 18513:5, and in Gidea Park 78920, 78989, 79195, 83684, 83734, 83857, 83865, 83877 and 83926.
+- Older or second-hand names: Hong Kong Garden's sign is from 2018, Pin-Ups, Dogaholic and the two laundry shops from 2018, The Pantry and the pharmacy beside it from 2008 (both still listed in Overture), Tesco Express from 2015. Images (18452) and Good Year (19327) are placed from Overture alone.
+- 79188, 79189 and 79190 were modelled facing away from Main Road and have been turned round. The Archers (79186), VA Clinic (79193) and Meteor (79196) still face the wrong way, and can't be turned because their outlines aren't symmetrical: their names are on the road side, on what the model has as a back wall.
