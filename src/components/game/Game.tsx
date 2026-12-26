@@ -16,6 +16,7 @@ import {
   Minus,
   Moon,
   Plus,
+  Search as SearchIcon,
   Store,
   Sun,
   Sunrise,
@@ -41,6 +42,7 @@ import {
 } from "@/game/daylight";
 import CityMap, { type CityMapHandle } from "./CityMap";
 import Portfolio from "./Portfolio";
+import Search from "./Search";
 import ShopSheet from "./ShopSheet";
 import TaxiSheet from "./TaxiSheet";
 import TileSheet from "./TileSheet";
@@ -70,10 +72,12 @@ import { TUNING, canRun, linesOn, tradeOf } from "@/game/economy";
 import { FOOTBALL, clubOf } from "@/game/football";
 import { tileCentre, tileIdAt, type TileId } from "@/game/grid";
 import { HIDDEN_HOUSES, type HiddenPlace } from "@/game/hidden";
+import { zoomFor, type Found } from "@/game/search";
 import { RANK_AT, TAXI } from "@/game/taxis";
 import { useGame } from "@/game/useGame";
 import { PHOTOS, plotBrandDomain, plotPhoto, type Photo } from "@/game/media";
 
+const FLY_MS = 2500; // to a search result, however far away
 const LIST_LIMIT = 40;
 const DAY_PRESETS = [1, 3, 5, 10];
 const PART_ICON: Record<DayPart, typeof Sun> = { Day: Sun, Night: Moon, Sunrise, Sunset };
@@ -158,6 +162,14 @@ function Play({ data, openLand }: PlayProps) {
   const [tileId, setTileId] = useState<TileId | null>(null);
   // Only a way of looking at the map: it is not saved, and the game never hears of it.
   const [showAll, setShowAll] = useState(false);
+  /** Where the map looked when the search screen was opened. Null while it is closed. */
+  const [searchFrom, setSearchFrom] = useState<[number, number] | null>(null);
+  const closeSearch = useCallback(() => setSearchFrom(null), []);
+  const [found, setFound] = useState<Found | null>(null);
+  // An effect, because the map only lets the view leave the player's land once all land is shown.
+  useEffect(() => {
+    if (found) mapRef.current?.focus(found.c, zoomFor(found), FLY_MS);
+  }, [found]);
   const [rankOpen, setRankOpen] = useState(false);
   const [shopId, setShopId] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -230,9 +242,27 @@ function Play({ data, openLand }: PlayProps) {
       })),
     [game.offers, saleKey],
   );
-  const isOpen = (p: Plot) => {
-    const t = tileIdAt(p.c);
+  const isMine = (c: [number, number]) => {
+    const t = tileIdAt(c);
     return t !== null && game.tiles.has(t);
+  };
+  const isOpen = (p: Plot) => isMine(p.c);
+
+  const openSearch = () => {
+    closeSheets();
+    setSearchFrom(mapRef.current?.centre() ?? tileCentre(TUNING.startTiles[0] ?? "13_9"));
+  };
+  const goTo = (f: Found) => {
+    closeSearch();
+    if (!showAll && !isMine(f.c)) {
+      setShowAll(true);
+      say("Showing all land, because this place isn't on yours yet");
+    }
+    setFound({ ...f }); // a new object each time, so that choosing it again flies back to it
+  };
+  const toggleShowAll = () => {
+    if (showAll && found && !isMine(found.c)) setFound(null);
+    setShowAll(!showAll);
   };
 
   const shopPlot = shopId === null ? undefined : data.plotById.get(shopId);
@@ -350,6 +380,7 @@ function Play({ data, openLand }: PlayProps) {
         onRankTap={openRank}
         getClock={game.getClock}
         onInteriorChange={setInterior}
+        found={insidePlot ? null : found}
       />
 
       {insidePlot && (
@@ -439,11 +470,30 @@ function Play({ data, openLand }: PlayProps) {
 
       <footer className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-3 pb-10">
         {!insidePlot && (
-          <div className="mx-auto mb-2 flex max-w-xl justify-end">
+          <div className="mx-auto mb-2 flex max-w-xl justify-end gap-2">
+            <div className="pointer-events-auto flex min-w-0 flex-1">
+              <button
+                onClick={openSearch}
+                aria-label="Search streets and places"
+                className="game-btn min-w-0 flex-1 bg-card px-3 text-card-foreground"
+              >
+                <SearchIcon className="size-4 shrink-0" />
+                <span className="min-w-0 flex-1 truncate text-left">{found?.name ?? "Search"}</span>
+              </button>
+              {found && (
+                <button
+                  onClick={() => setFound(null)}
+                  aria-label="Clear the search"
+                  className="game-btn ml-2 shrink-0 bg-card px-3 text-card-foreground"
+                >
+                  <X className="size-4" />
+                </button>
+              )}
+            </div>
             <button
-              onClick={() => setShowAll(!showAll)}
+              onClick={toggleShowAll}
               aria-pressed={showAll}
-              className={`game-btn pointer-events-auto px-3 ${
+              className={`game-btn pointer-events-auto shrink-0 px-3 ${
                 showAll ? "bg-foreground text-background" : "bg-card text-card-foreground"
               }`}
             >
@@ -790,6 +840,10 @@ function Play({ data, openLand }: PlayProps) {
         </div>
       )}
 
+      {searchFrom && (
+        <Search from={searchFrom} isOpen={isMine} onPick={goTo} onClose={closeSearch} />
+      )}
+
       {rulesOpen && (
         <div className="absolute inset-0 z-30 overflow-y-auto bg-background p-4">
           <div className="mx-auto max-w-xl pb-10">
@@ -857,7 +911,7 @@ function Play({ data, openLand }: PlayProps) {
                 The rest of the map is hidden. Tiles next to your land show their price: buy one to
                 see its streets and build there. Each tile you buy makes the next one dearer. Tap
                 Show all land to look round the whole map, with its buildings finished, without
-                buying it.
+                buying it. Tap Search to go straight to any street, town, shop, pub or landmark.
               </Rule>
               <Rule title="6. Buses, trains and taxis">
                 When your portfolio is worth {money(TUNING.bus.unlockWorth)} you can buy buses for
