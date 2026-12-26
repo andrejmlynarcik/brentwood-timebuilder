@@ -149,6 +149,13 @@ const PLOT_NAMES: Record<number, string> = {
   91330: "Taste of Bengal",
   91332: "Rienna's",
   91338: "Stephensons",
+  // Romford, December 2026
+  64218: "Papa Johns",
+  64226: "Kenlee",
+  64233: "Fades and Blades",
+  64264: "Andrews",
+  67882: "NatWest",
+  67884: "The Lamb",
 };
 
 /** Gives a plot its corrected name, if it has one. An empty name takes a wrong one away. */

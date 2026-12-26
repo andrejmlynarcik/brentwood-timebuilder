@@ -25,3 +25,9 @@ The names were read in Street View (viewed only) and checked against Overture pl
 
 - Blank: the half shop beside Fruit & Veg, the former Poundland, the empty units in ways 791161703, 791161704, 1128954632 and 1135777174, and five fronts in 793014719 (Station Lane), one of which is Da Vinci's but which one couldn't be read.
 - Signs under the long canopy of ways 1135777178 and 1135777179 sit on the canopy's edge (`out`), or the camera wouldn't see them.
+
+## Romford (photos of October 2024 to September 2026)
+
+- Blank: the west half of the High Street's north side (trees hide it), 1-2 fronts beside the Market Cafe, 45 and 49 High Street, the new flats on North Street (still to let), the arches on North Street, the former co-operative bank and the hoardings on the market place.
+- Palace Amusements was last seen in 2019 and Ali Barbers in 2019, both on South Street; the other names are from 2024 or later.
+- Several fronts of The Liberty stand for two or three real shops, so their signs are divided.
