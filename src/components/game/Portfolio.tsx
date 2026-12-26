@@ -137,7 +137,7 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
           <>
             <p className="mt-4 text-sm">
               {count(Math.round(books.shoppers), "shopper")} a day are out in your town
-              {books.shops.length > 0 &&
+              {books.shops.length > garages &&
                 `, and your shops have room for ${Math.round(books.shoppersWanted).toLocaleString("en-GB")}`}
               . Homes, buses and trains bring more.
               {garages > 0 &&

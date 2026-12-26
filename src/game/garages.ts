@@ -1,7 +1,9 @@
 // Every car repair garage found on the map, by plot id: repairs, MOTs, tyres and bodywork.
 // They are businesses the player can buy, wherever they stand. The names are put on as a tile
 // loads, like those in plotNames.ts. Pure data: no React, no map imports.
-// From Overture places of December 2026, each matched by hand to its building. Left out: firms
+// From Overture places of December 2026 and the government's list of active MOT test stations
+// (gov.uk/government/publications/active-mot-test-stations, same month), each matched by hand to
+// its building. The list only gives postcodes, so for a few the building is a guess. Left out: firms
 // registered at somebody's home, mobile mechanics, car dealers, car washes, parts shops and
 // garages known to have closed. A building shared by several garages has the best known of them.
 // To add a town, run tools/osm/garages.py and pick from the places it lists.
@@ -9,9 +11,11 @@ import type { Plot } from "./rules";
 
 const GARAGE_NAMES: Record<number, string> = {
   // Brentwood, Warley, Hutton and Shenfield.
+  41482: "Going Spare Auto Care",
+  22343: "Brentwood Car & Commercial MOT Centre",
   23420: "Kwik Fit",
   586: "Formula One Autocentres",
-  889: "Khazcustoms",
+  889: "The Garage",
   28723: "Serviceman Garage",
   22403: "Leecotts Motors",
   36371: "Triggs Garage",
@@ -29,13 +33,16 @@ const GARAGE_NAMES: Record<number, string> = {
   // Great and Little Warley, West Horndon.
   116643: "Elite MOT",
   116673: "Adis Vehicle Repairs",
-  117653: "Brentwood Service & Repair Centre",
+  117653: "Childerditch MOT Centre",
   117646: "Brentwood Classic Workshops",
   117657: "Active Motor Services",
   117647: "D & G Cars",
   124541: "S & S Vehicle Services",
   119318: "S D Autos",
   // Pilgrims Hatch, Kelvedon Hatch, Doddinghurst and Blackmore.
+  116020: "Hi Ho Workshops",
+  26764: "Weald Park Garage",
+  143405: "Highwood MOT Centre",
   23862: "SGH Auto Services",
   21725: "AK Auto Service",
   22654: "Brentwood Vehicle Repairs",
@@ -56,17 +63,18 @@ const GARAGE_NAMES: Record<number, string> = {
   143390: "Repair Refurb Your Ride",
   118404: "Blackmore Workshops",
   // Mountnessing and Ingatestone.
-  127759: "A and C Auto Repairs",
+  127759: "Speedwell Service Station",
   125112: "D & A Dennis Automotive Engineers",
   130021: "P & P Motor Engineers",
-  124886: "T.J. Atkinson",
+  124886: "Atkinsons Garage",
   139436: "Disios Motor Services",
   // Chipping Ongar and Stapleford.
-  103203: "Station Garage",
+  100660: "Ongar Bridge Motor Co",
+  103203: "Jackson Engineering",
   111992: "Crownlands Garage",
   112006: "Auto Body Zone",
   111994: "Paul Waters Motor Co",
-  92906: "Tyresavers",
+  92906: "Roding Garage",
   84997: "Epping Motor Co",
   111961: "GS Car Care",
   111962: "Ongar Prestige and 4x4",
@@ -94,6 +102,8 @@ const GARAGE_NAMES: Record<number, string> = {
   53845: "B M Vehicle Maintenance",
   139608: "Whitesbridge Panel Craft",
   // Laindon and Basildon.
+  130737: "Autocraft Engineering",
+  125975: "KSW Autos",
   137741: "Halfords Autocentre",
   137841: "National Tyres and Autocare",
   144703: "Upminster Panelcraft",
@@ -116,6 +126,7 @@ const GARAGE_NAMES: Record<number, string> = {
   125981: "ChipsAway",
   125971: "S X Tyre Services",
   // Upminster, Cranham, Corbets Tey and Bulphan.
+  121704: "Brentwood Road Vehicle Repairs",
   107841: "Cranham Garage",
   107856: "Fleet Car Services",
   110506: "GWS Bodyshop",
@@ -146,7 +157,7 @@ const GARAGE_NAMES: Record<number, string> = {
   72231: "Dennis Brothers Accident Repair",
   91034: "Colwood Motors",
   91036: "Tommys Bodyshop",
-  91883: "Essex Service Centre",
+  91883: "Hi-Tech Motor Centre",
   15815: "Kwik Fit",
   17734: "M & D Autos",
   19787: "AJ Servicing and Repairs",
@@ -157,12 +168,16 @@ const GARAGE_NAMES: Record<number, string> = {
   70515: "Arrow Tyres",
   75375: "Buffalo Autos",
   // Romford.
+  71861: "A & S Autos",
+  71854: "Romford Auto Services",
+  140601: "T & S Autos Garage",
+  59778: "Romford Motors",
   67536: "Halfords Autocentre",
   72026: "RM1 Tyres",
   72041: "Douglas Autos",
   72048: "B.E Autos",
   72849: "Premier Tyre Services",
-  72870: "Albert Road Service Station",
+  72870: "Victoria Garage",
   72725: "UK Gearbox",
   72730: "Romford Garage",
   64302: "Romford Clutch and Service Centre",
@@ -181,7 +196,7 @@ const GARAGE_NAMES: Record<number, string> = {
   63991: "Grays Autocentres",
   56331: "London Road Tyres",
   // Collier Row and Havering-atte-Bower.
-  140194: "Romford MOT Centre",
+  140194: "Romford Motoring Centre",
   140234: "Sungate MOT Test Centre",
   55611: "D J T MOT Test Centre",
   55586: "AM Tyres & Motor Repair",
@@ -193,14 +208,16 @@ const GARAGE_NAMES: Record<number, string> = {
   59090: "Repair & Respray Centre",
   10961: "Porsche Specialist Services",
   // Gidea Park, Harold Wood and Harold Hill.
+  13719: "BS Autos",
+  14099: "Vauxcentre",
+  13910: "Mastertec",
   84418: "Gidea Park Motors",
   84065: "Gidea Motors",
-  83425: "Platinum Motoring Solutions",
+  83425: "BB Motors Solution",
   13505: "MJC Garages",
   11324: "Motorsporttechnik",
   11799: "LED Tyres",
-  11803: "Gallows Corner MOTs",
-  11791: "B.S Auto's",
+  11791: "Gallows Corner Services",
   11765: "G C Auto Tech",
   13705: "Wymans Auto Services",
   13709: "In Front Autos",
@@ -213,7 +230,7 @@ const GARAGE_NAMES: Record<number, string> = {
   20111: "Range Rover Engine Works",
   20125: "Road Runner Tyres",
   18539: "Mercury",
-  13950: "Phoenix Motor Engineering",
+  13950: "RMD Garage",
   13951: "Balgores Motors",
   14109: "J and J Tyres",
   14739: "Hilldene Vehicle Services",
