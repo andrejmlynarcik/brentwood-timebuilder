@@ -1,5 +1,5 @@
 // Everything the player owns and what it earns, with buses, trains and land to buy.
-import { Bus, CarTaxiFront, Hammer, MapPin, Store, TrainFront, X } from "lucide-react";
+import { Bus, CarTaxiFront, Hammer, MapPin, Store, TrainFront, Wrench, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { BUS_ROUTES } from "@/game/buses";
 import {
@@ -36,6 +36,7 @@ const count = (n: number, one: string, many = `${one}s`) =>
 export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, onClose }: Props) {
   const [tab, setTab] = useState<(typeof TABS)[number]>("Summary");
   const { books, holdings, worth } = game;
+  const garages = books.shops.filter((r) => r.plot.garage).length;
   const lines = BUS_ROUTES.map((r) => ({ r, stops: openStops(r, holdings.tiles) }));
   const inReach = lines.filter(({ r, stops }) => stops > 0 || holdings.buses[r.no]);
   const further = lines.length - inReach.length;
@@ -73,7 +74,7 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
             <dl className="mt-1">
               <Line label="Rent from tenants" value={money(books.rent)} />
               <Line
-                label={`Profit from ${count(books.shops.length, "shop")} you run`}
+                label={`Profit from ${count(books.shops.length, garages ? "business" : "shop", garages ? "businesses" : "shops")} you run`}
                 value={money(books.shopProfit)}
               />
               <Line label={count(books.busCount, "bus", "buses")} value={money(books.busProfit)} />
@@ -104,7 +105,10 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
                 label={count(game.builtCount, "building")}
                 value={money(books.worth.property)}
               />
-              <Line label="Shop businesses" value={money(books.worth.shops)} />
+              <Line
+                label={garages ? "Shops and garages" : "Shop businesses"}
+                value={money(books.worth.shops)}
+              />
               <Line label="Buses, trains and taxis" value={money(books.worth.transport)} />
               {holdings.clubs.length > 0 && (
                 <Line label="Football clubs" value={money(books.worth.clubs)} />
@@ -136,11 +140,13 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
               {books.shops.length > 0 &&
                 `, and your shops have room for ${Math.round(books.shoppersWanted).toLocaleString("en-GB")}`}
               . Homes, buses and trains bring more.
+              {garages > 0 &&
+                ` ${count(Math.round(books.cars), "car")} a day need a repair, and your ${garages === 1 ? "garage has" : "garages have"} room for ${Math.round(books.carsWanted).toLocaleString("en-GB")}.`}
             </p>
             {books.shops.length === 0 ? (
               <Note>
-                You do not run any shops yet. Build a shop, then tap it on the map to buy the
-                business from its tenant.
+                You do not run any shops yet. Build a shop or a car repair garage, then tap it on
+                the map to buy the business from its tenant.
               </Note>
             ) : (
               <ul className="mt-4 space-y-2">
@@ -149,7 +155,9 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
                   .map((r) => (
                     <Row
                       key={r.plot.id}
-                      icon={<Store className="size-5" />}
+                      icon={
+                        r.plot.garage ? <Wrench className="size-5" /> : <Store className="size-5" />
+                      }
                       title={nameOf(r.plot)}
                       detail={`${money(r.profit)}/day${r.profit < r.rentGivenUp ? " · less than rent" : ""}`}
                       action="Manage"

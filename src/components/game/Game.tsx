@@ -24,6 +24,7 @@ import {
   TrendingUp,
   Users,
   Warehouse,
+  Wrench,
   X,
 } from "lucide-react";
 import {
@@ -59,12 +60,13 @@ import {
   plotCost,
   paybackDays,
   plotIncomePerDay,
+  plotLabel,
   type Kind,
   type Plot,
 } from "@/game/rules";
 import { MODEL_CREDITS } from "@/game/credits";
 import { COUNCIL } from "@/game/council";
-import { TUNING, linesOn, tradeOf } from "@/game/economy";
+import { TUNING, canRun, linesOn, tradeOf } from "@/game/economy";
 import { FOOTBALL, clubOf } from "@/game/football";
 import { tileCentre, tileIdAt, type TileId } from "@/game/grid";
 import { HIDDEN_HOUSES, type HiddenPlace } from "@/game/hidden";
@@ -79,11 +81,12 @@ const LIST_KINDS: Kind[] = ["home", "shop", "civic", "generic", "small", "park",
 /** Lists of one trade, beside those of one kind of plot. */
 const LIST_EXTRA = {
   pub: { label: "Pubs", has: (p: Plot) => p.k === "shop" && tradeOf(p) === "pub" },
+  garage: { label: "Car repairs", has: (p: Plot) => p.garage === true },
   barber: { label: "Barbers", has: (p: Plot) => p.k === "shop" && tradeOf(p) === "barber" },
   football: { label: "Football", has: (p: Plot) => clubOf(p) !== null },
 };
 type ListKey = Kind | "all" | keyof typeof LIST_EXTRA;
-const LIST_KEYS: ListKey[] = ["all", ...LIST_KINDS, "pub", "barber", "football"];
+const LIST_KEYS: ListKey[] = ["all", ...LIST_KINDS, "pub", "barber", "garage", "football"];
 const inList = (key: ListKey, p: Plot) =>
   key === "all" ||
   (key in LIST_EXTRA ? LIST_EXTRA[key as keyof typeof LIST_EXTRA].has(p) : p.k === key);
@@ -93,8 +96,7 @@ const listLabel = (key: ListKey) =>
     : key in LIST_EXTRA
       ? LIST_EXTRA[key as keyof typeof LIST_EXTRA].label
       : KIND_LABEL[key as Kind];
-const plotName = (p: Plot) =>
-  (p.k === "landmark" ? landmarkById(p.lm)?.name : p.n) ?? KIND_LABEL[p.k];
+const plotName = (p: Plot) => (p.k === "landmark" ? landmarkById(p.lm)?.name : p.n) ?? plotLabel(p);
 
 interface Story {
   kicker?: string; // the line above the title, when it is not about history
@@ -249,13 +251,13 @@ function Play({ data, openLand }: PlayProps) {
       return;
     }
     if (game.built.has(id)) {
-      if (p.k === "shop") {
+      if (canRun(p)) {
         closeSheets();
         setShopId(id);
       } else if (clubOf(p)) openTown("Football");
       else
         say(
-          `${p.n ?? KIND_LABEL[p.k]} · ${money(plotIncomePerDay(p) * (p.k === "home" ? game.people / Math.max(1, game.books.homes) : 1))} a day`,
+          `${plotName(p)} · ${money(plotIncomePerDay(p) * (p.k === "home" ? game.people / Math.max(1, game.books.homes) : 1))} a day`,
         );
       return;
     }
@@ -267,7 +269,7 @@ function Play({ data, openLand }: PlayProps) {
           : `You need ${money(r.need)} more. Build a cheaper plot first to start earning rent`,
       );
     say(
-      `${r.ids.length > 1 ? `${r.ids.length} plots built` : `${p.n ?? KIND_LABEL[p.k]} built`} · −${money(r.spent)}`,
+      `${r.ids.length > 1 ? `${r.ids.length} plots built` : `${plotName(p)} built`} · −${money(r.spent)}`,
     );
     if (r.newTownFact !== null) {
       setSelected(null);
@@ -751,7 +753,7 @@ function Play({ data, openLand }: PlayProps) {
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{plotName(p)}</p>
                       <p className="text-xs text-muted-foreground">
-                        {KIND_LABEL[p.k]} · costs {money(plotCost(p))} · earns £
+                        {plotLabel(p)} · costs {money(plotCost(p))} · earns £
                         {plotIncomePerDay(p).toFixed(1)}/day
                       </p>
                     </div>
@@ -848,7 +850,8 @@ function Play({ data, openLand }: PlayProps) {
                 Tap a shop you have built to buy the business from its tenant. You then keep the
                 profit instead of the rent. Set the prices, hire staff and refit the shop to sell
                 more. Every kind of shop has its own customers, so try different prices. Shoppers
-                come from homes, buses and trains, and too many shops have to share them.
+                come from homes, buses and trains, and too many shops have to share them. Car repair
+                garages work the same way: hire mechanics, and more residents bring more cars.
               </Rule>
               <Rule title="5. Buy land to open up the map">
                 The rest of the map is hidden. Tiles next to your land show their price: buy one to
@@ -1180,7 +1183,7 @@ function PlotThumb({ plot }: { plot: Plot }) {
         />
       </span>
     );
-  const Icon = KIND_ICON[plot.k];
+  const Icon = plot.garage ? Wrench : KIND_ICON[plot.k];
   return (
     <span className={box}>
       <Icon className="size-5 text-muted-foreground" />

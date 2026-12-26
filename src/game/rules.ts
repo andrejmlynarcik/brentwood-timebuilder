@@ -13,6 +13,7 @@ export interface Plot {
   n?: string;
   lm?: string;
   w?: number;
+  garage?: true; // repairs cars, see garages.ts
 }
 
 /** A plot with its outline, which only the map needs. */
@@ -51,6 +52,10 @@ export const KIND_LABEL: Record<Kind, string> = {
   park: "Green space",
   landmark: "Landmark",
 };
+
+/** What a building is called when it has no name of its own. */
+export const plotLabel = (p: Pick<Plot, "k" | "garage">) =>
+  p.garage ? "Car repairs" : KIND_LABEL[p.k];
 
 export function plotCost(p: Plot): number {
   if (p.k === "landmark") return landmarkById(p.lm)?.cost ?? 1000;
