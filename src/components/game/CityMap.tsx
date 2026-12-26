@@ -6,6 +6,8 @@ import { loadTransport, type CityData } from "@/game/data";
 import { RANK_AT, RANK_TILE, type Taxis } from "@/game/taxis";
 import { tileBounds, tileIdAt, type TileId } from "@/game/grid";
 import { WIDER_LANDMARKS } from "@/game/widerLandmarks";
+import { LANE_M, laneSigns, laneStreets } from "@/game/cycling";
+import type { HiddenPlace } from "@/game/hidden";
 import type { DrawnPlot } from "@/game/rules";
 import { lampsIn } from "@/game/lamps";
 import { unpackTile } from "@/game/packTile";
@@ -50,8 +52,13 @@ interface Props {
   buses: Record<string, number>;
   trains: number;
   taxis: Taxis;
+  /** The player's tiles with cycle lanes. */
+  lanes: ReadonlySet<TileId>;
   /** Garbage left in the streets, 0 to 1. */
   litter: number;
+  /** The surprises, which stand on their own ground whatever is built. */
+  hidden: HiddenPlace[];
+  onHiddenTap: (place: HiddenPlace) => void;
   onTap: (plotId: number) => void;
   onTileTap: (id: TileId) => void;
   onRankTap: () => void;
@@ -71,6 +78,49 @@ const roadWidth = (m: number) => [
   19,
   m * 7.5,
 ];
+
+/** A metre on the ground, in the units of roadWidth(). */
+const UNITS_PER_M = 1.44;
+const ROAD_UNITS = [10, 7, 4]; // width of each class of road
+
+/** A white bicycle, painted taller than it is so that it looks right to riders. */
+function bicycle(): ImageData | null {
+  const c = document.createElement("canvas");
+  c.width = 64;
+  c.height = 88;
+  const g = c.getContext("2d");
+  if (!g) return null;
+  g.scale(1, 2);
+  g.strokeStyle = "#ffffff";
+  g.lineWidth = 5;
+  g.lineCap = "round";
+  g.lineJoin = "round";
+  for (const x of [15, 49]) {
+    g.beginPath();
+    g.arc(x, 28, 11, 0, 2 * Math.PI);
+    g.stroke();
+  }
+  g.beginPath();
+  for (const [x, y] of [
+    [15, 28],
+    [25, 12],
+    [43, 12],
+    [31, 28],
+    [15, 28],
+  ] as const)
+    g.lineTo(x, y);
+  g.moveTo(49, 28);
+  g.lineTo(42, 6);
+  g.lineTo(48, 6);
+  g.moveTo(31, 28);
+  g.lineTo(23, 7);
+  g.moveTo(19, 7);
+  g.lineTo(27, 7);
+  g.stroke();
+  return g.getImageData(0, 0, c.width, c.height);
+}
+/** Hidden houses share the model layer with the plots, so their numbers are below zero. */
+const hiddenKey = (h: HiddenPlace) => -1 - h.key;
 
 // The map library is a separate download; on a flaky connection it can fail once,
 // so try a few times before giving up.
@@ -95,7 +145,10 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     buses,
     trains,
     taxis,
+    lanes,
     litter,
+    hidden,
+    onHiddenTap,
     onTap,
     onTileTap,
     onRankTap,
@@ -119,6 +172,10 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   builtRef.current = built;
   const tapRef = useRef(onTap);
   tapRef.current = onTap;
+  const hiddenRef = useRef(hidden);
+  hiddenRef.current = hidden;
+  const hiddenTapRef = useRef(onHiddenTap);
+  hiddenTapRef.current = onHiddenTap;
   const rankTapRef = useRef(onRankTap);
   rankTapRef.current = onRankTap;
   const tileTapRef = useRef(onTileTap);
@@ -136,6 +193,9 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     street: null,
     trains: null,
   });
+  const lanesRef = useRef(lanes);
+  lanesRef.current = lanes;
+  const redrawLanes = useRef<() => void>(() => {});
   const redrawLand = useRef<() => void>(() => {});
   const syncBuilt = useRef<() => void>(() => {});
   const interiorRef = useRef<number | null>(null);
@@ -417,6 +477,21 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
             ...data.roads.map((r) => line(r.line, { c: r.cls })),
             ...open().flatMap((t) => t.roads.map(([c, l]) => line(l, { c }))),
           ]);
+        /** The lanes on the ground drawn now, and the bicycles painted on those near the view. */
+        const laneFeatures = () => {
+          const streets = (id: TileId) =>
+            lanesRef.current.has(id) ? laneStreets(dataRef.current, id) : [];
+          return fc([
+            ...[...ground].flatMap(streets).map((s) => line(s.line, { c: s.cls })),
+            ...[...near].flatMap((id) =>
+              laneSigns(streets(id)).map(({ c, turn }) => ({
+                type: "Feature",
+                properties: { turn },
+                geometry: { type: "Point", coordinates: c },
+              })),
+            ),
+          ]);
+        };
         const railFeatures = () =>
           fc([...data.rail, ...open().flatMap((t) => t.rail)].map((l) => line(l)));
 
@@ -445,6 +520,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
               water: { type: "geojson", data: waterFeatures() },
               roads: { type: "geojson", data: roadFeatures() },
               rail: { type: "geojson", data: railFeatures() },
+              lanes: { type: "geojson", data: laneFeatures() },
             },
             layers: [
               { id: "bg", type: "background", paint: { "background-color": C.paper } },
@@ -472,8 +548,41 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 minzoom: 15,
                 paint: { "line-color": C.path, "line-width": 1.2, "line-dasharray": [2, 2] },
               },
+              // Cycle lanes lie under the roads, so only their outer edges show, and any road that
+              // crosses one covers it.
+              ...["lane-edges", "lanes"].flatMap((id, i) =>
+                [2, 1, 0].map((cls) => ({
+                  id: `${id}-${cls}`,
+                  type: "line",
+                  source: "lanes",
+                  filter: ["==", ["get", "c"], cls],
+                  layout: { "line-cap": "round", "line-join": "round" },
+                  paint: {
+                    "line-color": i ? C.lane : C.laneEdge,
+                    "line-width": roadWidth(
+                      (ROAD_UNITS[cls] ?? 4) + 2 * UNITS_PER_M * (LANE_M + (i ? 0 : 0.2)),
+                    ),
+                  },
+                })),
+              ),
+              {
+                id: "lane-signs",
+                type: "symbol",
+                source: "lanes",
+                filter: ["has", "turn"],
+                minzoom: 17,
+                layout: {
+                  "icon-image": "bicycle",
+                  "icon-rotate": ["get", "turn"],
+                  "icon-rotation-alignment": "map",
+                  "icon-pitch-alignment": "map",
+                  "icon-allow-overlap": true,
+                  "icon-ignore-placement": true,
+                  "icon-size": ["interpolate", ["exponential", 2], ["zoom"], 17, 0.05, 20, 0.4],
+                },
+              },
               ...[2, 1, 0].flatMap((cls) => {
-                const m = [10, 7, 4][cls] ?? 4;
+                const m = ROAD_UNITS[cls] ?? 4;
                 const filter = ["==", ["get", "c"], cls];
                 const layout = { "line-cap": "round", "line-join": "round" };
                 return [
@@ -566,6 +675,26 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         });
         mapRef.current = map;
         map.touchPitch.disable();
+        map.on("styleimagemissing", ({ id }) => {
+          const image = id === "bicycle" && bicycle();
+          if (image && !map?.hasImage(id)) map?.addImage(id, image);
+        });
+
+        /** The hidden house under this pixel, unless a building drawn there stands before it. */
+        const hiddenAt = (p: { x: number; y: number }, front: unknown): HiddenPlace | undefined => {
+          const all = hiddenRef.current;
+          const key = glbRef.current?.pickModel(
+            p,
+            all.map((h) => hiddenKey(h)),
+            front === undefined ? 8 : 0,
+          );
+          const place = all.find((h) => hiddenKey(h) === key);
+          const id = place && typeof front === "number" ? front : undefined;
+          if (!map || !place || id === undefined || !applied.current.has(id)) return place;
+          const plot = [...near].flatMap(plotsOf).find((q) => q.id === id);
+          // Lower on the screen is nearer to the camera.
+          return plot && map.project(plot.c).y > map.project(place.at).y ? undefined : place;
+        };
 
         map.on("click", (e) => {
           if (!map) return;
@@ -583,6 +712,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           }
           const { x, y } = e.point;
           const exact = map.queryRenderedFeatures(e.point, { layers: ["buildings"] });
+          const secret = hiddenAt(e.point, exact[0]?.id);
+          if (secret) return hiddenTapRef.current(secret);
           const ground: [number, number] = [e.lngLat.lng, e.lngLat.lat];
           // Land that is only being looked at answers as land, not as plots to build on.
           const mine = (id: unknown) => {
@@ -784,6 +915,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                     plotId,
                     builtRef.current.has(plotId) || applied.current.has(plotId),
                   );
+                showHidden();
               })
               .catch(() => undefined); // keep the plinth if three.js fails to load
           });
@@ -791,6 +923,26 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
 
         const set = (id: string, d: never) =>
           (map?.getSource(id) as GeoJSONSource | undefined)?.setData(d);
+        /** Puts up the hidden houses on the tiles drawn now. Their models load when first needed. */
+        const hiddenUp = new Set<number>();
+        const showHidden = () => {
+          const glb = glbRef.current;
+          if (!glb) return;
+          const want = hiddenRef.current.filter((h) => {
+            const tile = tileIdAt(h.at);
+            return tile !== null && near.has(tile) && isShown(h.at);
+          });
+          const keys = new Set(want.map(hiddenKey));
+          for (const key of hiddenUp) if (!keys.has(key)) glb.setVisible(key, false);
+          hiddenUp.clear();
+          for (const h of want) {
+            const key = hiddenKey(h);
+            const url = `/models/hidden/${h.house.id}.glb`;
+            glb.add([{ plotId: key, model: { url, at: h.at, rotation: h.rotation } }]);
+            glb.setVisible(key, true);
+            hiddenUp.add(key);
+          }
+        };
         /** Raises the standing buildings among the plots drawn now, and forgets the others. */
         syncBuilt.current = () => {
           if (!map) return;
@@ -808,12 +960,16 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           houses?.setBuilt(want);
           for (const { plotId } of glbModels)
             glbRef.current?.setVisible(plotId, built.has(plotId) || want.has(plotId));
+          showHidden();
         };
+        const drawLanes = () => set("lanes", laneFeatures());
+        redrawLanes.current = drawLanes;
         const drawNear = () => {
           set("plots", fc(plotFeatures()));
           syncBuilt.current();
           showHouses();
           set("road-names", roadNames());
+          drawLanes();
           street?.refresh();
           day?.refresh();
         };
@@ -866,6 +1022,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
       glbRef.current = null;
       lifeRef.current = { street: null, trains: null };
       redrawLand.current = () => {};
+      redrawLanes.current = () => {};
       syncBuilt.current = () => {};
       map?.remove();
       mapRef.current = null;
@@ -877,7 +1034,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     syncBuilt.current();
     for (const [id, m] of markers.current)
       m.getElement().dataset["built"] = built.has(id) ? "true" : "false";
-  }, [built, ready]);
+  }, [built, ready, hidden]);
 
   // Buying a tile lifts the fog and draws what was under it.
   useEffect(() => {
@@ -910,6 +1067,9 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   useEffect(() => {
     if (ready && mapRef.current) showPrices(mapRef.current, forSale);
   }, [forSale, ready]);
+  useEffect(() => {
+    if (ready) redrawLanes.current();
+  }, [lanes, ready]);
   useEffect(() => {
     lifeRef.current.street?.setFleet(buses);
   }, [buses, ready]);

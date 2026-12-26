@@ -18,6 +18,7 @@ import {
 import { cityFrom, streetFrom, type Raw, type RawStreet } from "./data";
 import { canRun, emptyHoldings, report, tradeOf, tradeRun, type Holdings } from "./economy";
 import { CLUBS, FOOTBALL, clubOf, newClub, playMatch, runClub, winChance } from "./football";
+import { withName } from "./plotNames";
 import type { TileInfo } from "./tiles";
 import { tileIdAt } from "./grid";
 import type { Plot } from "./rules";
@@ -41,15 +42,17 @@ const town = (h: Partial<Holdings> = {}) =>
   report(city, { ...emptyHoldings(), built: all, population: full, council: council(), ...h });
 const everyone = { school: 99, police: 99, ambulance: 99, fire: 99, garbage: 99 };
 
+/** What a save owns, as report() takes it. */
+const owned = (s: Save): Holdings => ({
+  ...s,
+  built: new Set(s.built),
+  tiles: new Set(s.tiles),
+  lanes: new Set(s.lanes),
+});
+
 /** Plays on for some days, ten steps a day. */
 function play(s: Save, days: number): Save {
-  for (let i = 0; i < days * 10; i++)
-    s = advance(
-      s,
-      0.1,
-      s.clock + 0.1,
-      report(city, { ...s, built: new Set(s.built), tiles: new Set(s.tiles) }),
-    );
+  for (let i = 0; i < days * 10; i++) s = advance(s, 0.1, s.clock + 0.1, report(city, owned(s)));
   return s;
 }
 const built = (c: Partial<CouncilState> = {}): Save => ({
@@ -72,8 +75,7 @@ describe("services and people", () => {
     const teams = Object.fromEntries(
       SERVICE_IDS.map((s) => [s, Math.ceil((full * 1.5) / SERVICES[s].serves)]),
     ) as CouncilState["teams"];
-    const income = (s: Save) =>
-      report(city, { ...s, built: new Set(s.built), tiles: new Set(s.tiles) }).incomeDay;
+    const income = (s: Save) => report(city, owned(s)).incomeDay;
     expect(income(play(built({ teams }), 8))).toBeGreaterThan(income(play(built(), 8)));
   });
 
@@ -85,6 +87,13 @@ describe("services and people", () => {
     );
     expect(serviceOf("Ongar Road Dental Surgery")).toBeNull();
     expect(serviceOf("The Harold Wood School of Motoring")).toBeNull();
+  });
+
+  it("counts the schools of Harold Hill, Harold Wood and Gidea Park, but not their driving schools", () => {
+    for (const n of ["Drapers' Academy", "The Royal Liberty School", "Hilldene Primary School"])
+      expect(serviceOf(n)).toBe("school");
+    expect(serviceOf("Monarch School Of Motoring")).toBeNull();
+    expect(serviceOf("Playdays Preschool")).toBeNull();
   });
 
   it("opens the council once enough people live in the town", () => {
@@ -217,7 +226,7 @@ describe("pubs, barbers and football", () => {
   it("finds a ground for each club in its tile", () => {
     for (const c of CLUBS) {
       const { plots } = read(`tiles/${c.tile}`) as { plots: Plot[] };
-      const ground = plots.find((p) => clubOf(p) === c.name);
+      const ground = plots.map(withName).find((p) => clubOf(p) === c.name);
       expect(ground && tileIdAt(ground.c)).toBe(c.tile);
     }
   });

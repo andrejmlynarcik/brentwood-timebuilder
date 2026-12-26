@@ -67,6 +67,7 @@ import { COUNCIL } from "@/game/council";
 import { TUNING, linesOn, tradeOf } from "@/game/economy";
 import { clubOf } from "@/game/football";
 import { tileCentre, tileIdAt, type TileId } from "@/game/grid";
+import { HIDDEN_HOUSES, type HiddenPlace } from "@/game/hidden";
 import { RANK_AT, TAXI } from "@/game/taxis";
 import { useGame } from "@/game/useGame";
 import { PHOTOS, plotBrandDomain, plotPhoto, type Photo } from "@/game/media";
@@ -96,6 +97,7 @@ const plotName = (p: Plot) =>
   (p.k === "landmark" ? landmarkById(p.lm)?.name : p.n) ?? KIND_LABEL[p.k];
 
 interface Story {
+  kicker?: string; // the line above the title, when it is not about history
   title: string;
   era: string;
   fact: string;
@@ -273,6 +275,23 @@ function Play({ data, openLand }: PlayProps) {
     }
   };
 
+  const onHiddenTap = ({ house }: HiddenPlace) => {
+    const fresh = !game.found.includes(house.id);
+    const n = game.found.length + (fresh ? 1 : 0);
+    closeSheets();
+    game.findHidden(house.id);
+    setStory({
+      kicker: `${fresh ? "You found a hidden house" : "Hidden house"} · ${n} of ${HIDDEN_HOUSES.length}`,
+      title: house.name,
+      era: house.genre,
+      fact:
+        fresh && n === HIDDEN_HOUSES.length
+          ? `${house.story} That was the last one: you have found them all.`
+          : house.story,
+      fresh,
+    });
+  };
+
   const selectedPlot = selected !== null ? data.plotById.get(selected) : undefined;
   const selectedLm = landmarkById(selectedPlot?.lm);
 
@@ -320,7 +339,10 @@ function Play({ data, openLand }: PlayProps) {
         buses={game.holdings.buses}
         trains={game.holdings.trains}
         taxis={game.holdings.taxis}
+        lanes={game.lanes}
         litter={game.council.open ? Math.round(game.council.litter * 20) / 20 : 0}
+        hidden={game.hidden}
+        onHiddenTap={onHiddenTap}
         onTap={onTap}
         onTileTap={onTileTap}
         onRankTap={openRank}
@@ -567,9 +589,11 @@ function Play({ data, openLand }: PlayProps) {
       {story && (
         <Sheet onClose={() => setStory(null)}>
           <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-            {story.fresh ? "Story unlocked" : "From your history book"} · {story.era}
+            {story.kicker ??
+              `${story.fresh ? "Story unlocked" : "From your history book"} · ${story.era}`}
           </p>
           <h2 className="mt-1 font-display text-2xl font-semibold">{story.title}</h2>
+          {story.kicker && <p className="mt-1 text-sm text-muted-foreground">{story.era}</p>}
           <PhotoFigure photo={story.photo} alt={story.title} />
           <p className="mt-3 leading-relaxed">{story.fact}</p>
           <button
@@ -636,12 +660,13 @@ function Play({ data, openLand }: PlayProps) {
       {townTab && (
         <Town
           game={game}
+          data={data}
           tab={townTab}
           onTab={openTown}
           say={say}
-          onShow={(p) => {
+          onShow={(c, zoom) => {
             setTownTab(null);
-            mapRef.current?.focus(p.c);
+            mapRef.current?.focus(c, zoom);
           }}
           onClose={() => setTownTab(null)}
         />
@@ -842,9 +867,10 @@ function Play({ data, openLand }: PlayProps) {
               <Rule title="7. Look after your people">
                 At {COUNCIL.opensAt} people your town gets a council. Collect council tax and hire
                 schools, police, ambulances, firefighters and garbage collectors on the Town screen.
-                Garbage that nobody is paid to collect piles up and stinks. A town with a good score
-                fills its homes, which brings more rent, tax, shoppers and football fans. In a badly
-                run town people move away.
+                Garbage that nobody is paid to collect piles up and stinks. You can also build cycle
+                lanes there, which raise the town score for good. A town with a good score fills its
+                homes, which brings more rent, tax, shoppers and football fans. In a badly run town
+                people move away.
               </Rule>
               <Rule title="8. Vote">
                 At {COUNCIL.electionsAt.toLocaleString("en-GB")} people the town holds an election
@@ -1013,6 +1039,49 @@ function Play({ data, openLand }: PlayProps) {
                 );
               })}
             </ul>
+
+            {game.found.length > 0 && (
+              <section>
+                <h3 className="mt-6 flex items-baseline justify-between gap-3 font-display text-xl font-semibold">
+                  Hidden houses
+                  <span className="font-sans text-xs font-normal text-muted-foreground">
+                    {game.found.length} of {HIDDEN_HOUSES.length} found
+                  </span>
+                </h3>
+                <ul className="mt-2 space-y-2">
+                  {game.hidden.map(({ house, at }) => {
+                    const done = game.found.includes(house.id);
+                    const tile = tileIdAt(at);
+                    const reachable = showAll || (tile !== null && game.tiles.has(tile));
+                    return (
+                      <li
+                        key={house.id}
+                        className="rounded-lg border-2 border-foreground bg-card p-3"
+                      >
+                        <div className="flex items-start justify-between gap-3">
+                          <div>
+                            <p className="font-semibold">{done ? house.name : "Still hidden"}</p>
+                            <p className="text-xs text-muted-foreground">{house.genre}</p>
+                          </div>
+                          {done && reachable && (
+                            <button
+                              onClick={() => {
+                                setBookOpen(false);
+                                mapRef.current?.focus(at);
+                              }}
+                              className="flex shrink-0 items-center gap-1 text-sm font-semibold text-primary underline-offset-2 hover:underline"
+                            >
+                              <MapPin className="size-4" /> Show
+                            </button>
+                          )}
+                        </div>
+                        {done && <p className="mt-2 text-sm leading-relaxed">{house.story}</p>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
 
             <button
               onClick={() => {

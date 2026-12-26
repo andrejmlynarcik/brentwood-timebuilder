@@ -23,6 +23,8 @@ export interface GlbLayer extends CustomLayerInterface {
   setDarkness: (d: number) => void;
   /** What clickable entrance or exit sits under a map pixel, if any. */
   pick: (p: { x: number; y: number }) => GlbInteraction | null;
+  /** Which of these models is under a map pixel, or within `slack` pixels of it. */
+  pickModel: (p: { x: number; y: number }, ids: number[], slack: number) => number | null;
   /** Show a plot's interior. Returns false when the model has no interior. */
   enter: (plotId: number) => boolean;
   /** Return to the map view. */
@@ -213,6 +215,15 @@ export async function createGlbLayer(
     );
   };
 
+  /** Points the raycaster at `ndc` from the map's camera. */
+  const aimFromMap = () => {
+    // The map camera stores clip = mvp * base * modelMetres, so unprojecting
+    // through its inverse gives points in the scene's own metre space.
+    const n = new THREE.Vector3(ndc.x, ndc.y, -1).applyMatrix4(camera.projectionMatrixInverse);
+    const f = new THREE.Vector3(ndc.x, ndc.y, 1).applyMatrix4(camera.projectionMatrixInverse);
+    raycaster.set(n, f.sub(n).normalize());
+  };
+
   return {
     id: "glb-models",
     type: "custom",
@@ -299,11 +310,7 @@ export async function createGlbLayer(
         }
         return null;
       }
-      // The map camera stores clip = mvp * base * modelMetres, so unprojecting
-      // through its inverse gives points in the scene's own metre space.
-      const n = new THREE.Vector3(ndc.x, ndc.y, -1).applyMatrix4(camera.projectionMatrixInverse);
-      const f = new THREE.Vector3(ndc.x, ndc.y, 1).applyMatrix4(camera.projectionMatrixInverse);
-      raycaster.set(n, f.sub(n).normalize());
+      aimFromMap();
       for (const [plotId, slot] of slots) {
         if (!slot.ready || !visible.has(plotId) || !slot.interior || !slot.shell) continue;
         const hit = hitAction(slot.shell, plotId, isEnter, "enter");
@@ -319,6 +326,28 @@ export async function createGlbLayer(
         const cy = rect.top + ((1 - tmpV.y) / 2) * rect.height;
         const r = PORTAL_RADIUS;
         if ((p.x - cx) ** 2 + (p.y - cy) ** 2 <= r * r) return { plotId, kind: "enter" };
+      }
+      return null;
+    },
+    pickModel(p, ids, slack) {
+      if (!renderer || insidePlot !== null) return null;
+      const steps = slack
+        ? [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
+            const a = (i * Math.PI) / 4;
+            return { x: p.x + slack * Math.cos(a), y: p.y + slack * Math.sin(a) };
+          })
+        : [];
+      for (const at of [p, ...steps]) {
+        setNdc(at);
+        aimFromMap();
+        let best: { id: number; d: number } | null = null;
+        for (const id of ids) {
+          const slot = slots.get(id);
+          if (!slot?.ready || !slot.shell || !visible.has(id)) continue;
+          const d = raycaster.intersectObject(slot.shell, true)[0]?.distance;
+          if (d !== undefined && (!best || d < best.d)) best = { id, d };
+        }
+        if (best) return best.id;
       }
       return null;
     },

@@ -12,6 +12,7 @@ import {
   shopInvested,
   type RunShop,
 } from "./economy";
+import { isHiddenId } from "./hidden";
 import { FOOTBALL, clubOf, newClub, type Club } from "./football";
 import type { News } from "./turn";
 import { BUS_ROUTES } from "./buses";
@@ -30,6 +31,7 @@ export interface Save {
   dayMin: number; // real minutes one game day lasts
   clock: number; // game days played, with the time of day as the fraction
   tiles: TileId[];
+  lanes: TileId[]; // tiles with cycle lanes
   landSpent: number;
   shops: RunShop[];
   buses: Record<string, number>;
@@ -39,6 +41,7 @@ export interface Save {
   council: CouncilState;
   clubs: Club[];
   news: News[]; // latest first
+  hidden: string[]; // the hidden houses found, in the order they were found
 }
 
 const newSeed = () => Math.floor(Math.random() * 1e6);
@@ -50,6 +53,7 @@ export const freshSave = (dayMin = DEFAULT_DAY_MIN): Save => ({
   dayMin,
   clock: START_CLOCK,
   tiles: [...TUNING.startTiles],
+  lanes: [],
   landSpent: 0,
   shops: [],
   buses: {},
@@ -59,6 +63,7 @@ export const freshSave = (dayMin = DEFAULT_DAY_MIN): Save => ({
   council: freshCouncil(newSeed()),
   clubs: [],
   news: [],
+  hidden: [],
 });
 
 const whole = (n: unknown, max: number) =>
@@ -123,6 +128,8 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
     const level = whole(x.level, TUNING.shop.refits.length);
     return p?.k === "landmark" && have.has(x.id) ? sum + shopInvested(p, { ...x, level }) : sum;
   }, 0);
+  const tiles = [...new Set([...TUNING.startTiles, ...bought, ...under])];
+  const lanes = new Set(Array.isArray(s.lanes) ? s.lanes : []);
   return {
     money:
       (typeof s.money === "number" && Number.isFinite(s.money) ? s.money : START_MONEY) + refund,
@@ -130,7 +137,8 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
     crew: whole(s.crew, CREW_SIZES.length - 1),
     dayMin: clampDayMin(s.dayMin ?? DEFAULT_DAY_MIN),
     clock: typeof s.clock === "number" && s.clock >= 0 ? s.clock : START_CLOCK,
-    tiles: [...new Set([...TUNING.startTiles, ...bought, ...under])],
+    tiles,
+    lanes: tiles.filter((t) => lanes.has(t)),
     landSpent: whole(s.landSpent, Infinity),
     shops: shops.flatMap((x) => {
       const p = data.plotById.get(x.id);
@@ -171,6 +179,7 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
         last: typeof c.last === "string" ? c.last : null,
       })),
     news: Array.isArray(s.news) ? s.news : [],
+    hidden: Array.isArray(s.hidden) ? [...new Set(s.hidden.filter(isHiddenId))] : [],
   };
 }
 
