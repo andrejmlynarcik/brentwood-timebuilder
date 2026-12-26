@@ -16,6 +16,7 @@ export interface Plot {
   garage?: true; // repairs cars, see garages.ts
   dealer?: true; // sells cars, see dealers.ts
   fuel?: true; // a petrol station, see fuel.ts
+  pub?: true; // a pub with its own model, see pubs.ts
 }
 
 /** A plot with its outline, which only the map needs. */

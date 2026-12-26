@@ -1,0 +1,5774 @@
+[
+ {
+  "plot": 33112,
+  "key": "#33112",
+  "name": "Chestnut Pub & Kitchen",
+  "file": "pb_33112.glb",
+  "at": [
+   0.327479,
+   51.612552
+  ],
+  "outline": [
+   [
+    0.32757,
+    51.612578
+   ],
+   [
+    0.327459,
+    51.612652
+   ],
+   [
+    0.327291,
+    51.612555
+   ],
+   [
+    0.327454,
+    51.612445
+   ],
+   [
+    0.327696,
+    51.612582
+   ],
+   [
+    0.327641,
+    51.61262
+   ],
+   [
+    0.32757,
+    51.612578
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 474,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 28900,
+  "key": "#28900",
+  "name": "The Duchess & Dressmaker",
+  "file": "pb_28900.glb",
+  "at": [
+   0.298268,
+   51.619612
+  ],
+  "outline": [
+   [
+    0.298333,
+    51.619504
+   ],
+   [
+    0.298332,
+    51.619507
+   ],
+   [
+    0.298493,
+    51.619538
+   ],
+   [
+    0.29838,
+    51.619762
+   ],
+   [
+    0.298292,
+    51.619745
+   ],
+   [
+    0.298341,
+    51.619647
+   ],
+   [
+    0.298257,
+    51.619631
+   ],
+   [
+    0.298228,
+    51.619689
+   ],
+   [
+    0.298197,
+    51.619683
+   ],
+   [
+    0.298175,
+    51.619726
+   ],
+   [
+    0.298012,
+    51.619695
+   ],
+   [
+    0.298061,
+    51.619598
+   ],
+   [
+    0.298188,
+    51.619622
+   ],
+   [
+    0.298209,
+    51.61958
+   ],
+   [
+    0.298128,
+    51.619565
+   ],
+   [
+    0.298174,
+    51.619473
+   ],
+   [
+    0.298333,
+    51.619504
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1050,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 28477,
+  "key": "#28477",
+  "name": "The Essex Arms",
+  "file": "pb_28477.glb",
+  "at": [
+   0.299266,
+   51.612934
+  ],
+  "outline": [
+   [
+    0.29927,
+    51.613086
+   ],
+   [
+    0.299133,
+    51.612995
+   ],
+   [
+    0.299085,
+    51.612818
+   ],
+   [
+    0.299358,
+    51.612789
+   ],
+   [
+    0.299384,
+    51.612881
+   ],
+   [
+    0.299281,
+    51.612892
+   ],
+   [
+    0.299265,
+    51.612881
+   ],
+   [
+    0.299298,
+    51.612862
+   ],
+   [
+    0.29922,
+    51.61287
+   ],
+   [
+    0.299241,
+    51.612949
+   ],
+   [
+    0.2993,
+    51.612943
+   ],
+   [
+    0.299349,
+    51.612914
+   ],
+   [
+    0.299383,
+    51.612911
+   ],
+   [
+    0.299488,
+    51.61298
+   ],
+   [
+    0.299312,
+    51.613081
+   ],
+   [
+    0.29927,
+    51.613086
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1185,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 618,
+  "key": "#618",
+  "name": "The Brave Nelson",
+  "file": "pb_618.glb",
+  "at": [
+   0.307573,
+   51.608968
+  ],
+  "outline": [
+   [
+    0.307502,
+    51.608894
+   ],
+   [
+    0.307593,
+    51.608906
+   ],
+   [
+    0.307688,
+    51.608919
+   ],
+   [
+    0.307644,
+    51.609042
+   ],
+   [
+    0.307458,
+    51.609016
+   ],
+   [
+    0.307502,
+    51.608894
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 451,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 28705,
+  "key": "#28705",
+  "name": "The Brewery Tap",
+  "file": "pb_28705.glb",
+  "at": [
+   0.299733,
+   51.616506
+  ],
+  "outline": [
+   [
+    0.299749,
+    51.616676
+   ],
+   [
+    0.299591,
+    51.616655
+   ],
+   [
+    0.299691,
+    51.616369
+   ],
+   [
+    0.299969,
+    51.616406
+   ],
+   [
+    0.299952,
+    51.616455
+   ],
+   [
+    0.299768,
+    51.616431
+   ],
+   [
+    0.299704,
+    51.616615
+   ],
+   [
+    0.299767,
+    51.616624
+   ],
+   [
+    0.299749,
+    51.616676
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 734,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 755,
+  "key": "#755",
+  "name": "The Peasants' Revolt",
+  "file": "pb_755.glb",
+  "at": [
+   0.299429,
+   51.615601
+  ],
+  "outline": [
+   [
+    0.299294,
+    51.615738
+   ],
+   [
+    0.299573,
+    51.615735
+   ],
+   [
+    0.299563,
+    51.615464
+   ],
+   [
+    0.299284,
+    51.615468
+   ],
+   [
+    0.299294,
+    51.615738
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 906,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": null,
+  "key": null,
+  "name": "Zebrano",
+  "file": "pb_new_1.glb",
+  "at": [
+   0.299408,
+   51.615057
+  ],
+  "outline": [
+   [
+    0.2995,
+    51.615149
+   ],
+   [
+    0.299467,
+    51.614954
+   ],
+   [
+    0.299315,
+    51.614964
+   ],
+   [
+    0.29935,
+    51.61516
+   ],
+   [
+    0.2995,
+    51.615149
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1032,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 757,
+  "key": "#757",
+  "name": "Rumours",
+  "file": "pb_757.glb",
+  "at": [
+   0.299815,
+   51.615305
+  ],
+  "outline": [
+   [
+    0.299766,
+    51.615405
+   ],
+   [
+    0.299875,
+    51.615379
+   ],
+   [
+    0.299865,
+    51.615363
+   ],
+   [
+    0.299893,
+    51.615358
+   ],
+   [
+    0.299865,
+    51.615314
+   ],
+   [
+    0.299899,
+    51.615304
+   ],
+   [
+    0.299889,
+    51.615225
+   ],
+   [
+    0.29973,
+    51.615234
+   ],
+   [
+    0.299766,
+    51.615405
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 473,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 270,
+  "key": "#270",
+  "name": "Toby Carvery Brentwood",
+  "file": "pb_270.glb",
+  "at": [
+   0.308739,
+   51.618882
+  ],
+  "outline": [
+   [
+    0.308465,
+    51.618898
+   ],
+   [
+    0.308915,
+    51.619014
+   ],
+   [
+    0.309013,
+    51.618865
+   ],
+   [
+    0.308564,
+    51.61875
+   ],
+   [
+    0.308465,
+    51.618898
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 627,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 26728,
+  "key": "#26728",
+  "name": "The Robin Hood",
+  "file": "pb_26728.glb",
+  "at": [
+   0.294787,
+   51.628314
+  ],
+  "outline": [
+   [
+    0.294783,
+    51.628398
+   ],
+   [
+    0.294669,
+    51.628317
+   ],
+   [
+    0.294691,
+    51.628305
+   ],
+   [
+    0.294657,
+    51.628281
+   ],
+   [
+    0.294764,
+    51.628222
+   ],
+   [
+    0.294937,
+    51.628345
+   ],
+   [
+    0.294874,
+    51.628379
+   ],
+   [
+    0.29485,
+    51.628362
+   ],
+   [
+    0.294783,
+    51.628398
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 685,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=181413027070385\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=3871078299677021\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 28103,
+  "key": "#28103",
+  "name": "Charlie's Bar",
+  "file": "pb_28103.glb",
+  "at": [
+   0.29755,
+   51.60701
+  ],
+  "outline": [
+   [
+    0.297485,
+    51.607104
+   ],
+   [
+    0.297415,
+    51.606951
+   ],
+   [
+    0.297615,
+    51.606915
+   ],
+   [
+    0.297685,
+    51.607069
+   ],
+   [
+    0.297485,
+    51.607104
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 554,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 23413,
+  "key": "#23413",
+  "name": "Harvester Golden Fleece",
+  "file": "pb_23413.glb",
+  "at": [
+   0.277406,
+   51.613005
+  ],
+  "outline": [
+   [
+    0.277276,
+    51.61287
+   ],
+   [
+    0.277629,
+    51.612984
+   ],
+   [
+    0.27749,
+    51.613151
+   ],
+   [
+    0.277399,
+    51.613122
+   ],
+   [
+    0.277409,
+    51.61311
+   ],
+   [
+    0.277282,
+    51.613069
+   ],
+   [
+    0.277324,
+    51.613018
+   ],
+   [
+    0.277279,
+    51.613003
+   ],
+   [
+    0.277256,
+    51.61303
+   ],
+   [
+    0.277206,
+    51.613014
+   ],
+   [
+    0.277229,
+    51.612987
+   ],
+   [
+    0.277189,
+    51.612974
+   ],
+   [
+    0.277276,
+    51.61287
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 790,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_Golden_Fleece_-_geograph.org.uk_-_7825862.jpg\">Photo</a> by Des Blenkinsopp, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 22821,
+  "key": "#22821",
+  "name": "The Nags Head",
+  "file": "pb_22821.glb",
+  "at": [
+   0.271652,
+   51.610714
+  ],
+  "outline": [
+   [
+    0.27156,
+    51.610768
+   ],
+   [
+    0.271613,
+    51.610707
+   ],
+   [
+    0.271479,
+    51.610662
+   ],
+   [
+    0.271538,
+    51.610593
+   ],
+   [
+    0.271738,
+    51.61066
+   ],
+   [
+    0.271716,
+    51.610686
+   ],
+   [
+    0.271753,
+    51.610698
+   ],
+   [
+    0.271717,
+    51.61074
+   ],
+   [
+    0.271821,
+    51.610774
+   ],
+   [
+    0.271767,
+    51.610837
+   ],
+   [
+    0.27156,
+    51.610768
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 655,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_Nag%27s_Head_Public_House_-_geograph.org.uk_-_4680804.jpg\">Photo</a> by Geographer, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:The_Nag%27s_Head,_Brook_Street_-_geograph.org.uk_-_5523991.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:The_Nags_Head,_Brook_Street_-_geograph.org.uk_-_7826500.jpg\">Photo</a> by Des Blenkinsopp, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 24233,
+  "key": "#24233",
+  "name": "The Thatchers Arms",
+  "file": "pb_24233.glb",
+  "at": [
+   0.284217,
+   51.593061
+  ],
+  "outline": [
+   [
+    0.284298,
+    51.592991
+   ],
+   [
+    0.284233,
+    51.593146
+   ],
+   [
+    0.284137,
+    51.593131
+   ],
+   [
+    0.284202,
+    51.592975
+   ],
+   [
+    0.284298,
+    51.592991
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 559,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Old_Transport_%5E_Thatchers_Arms_-_geograph.org.uk_-_6096903.jpg\">Photo</a> by Glyn Baker, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:The_Thatchers_Arms,_Great_Warley_-_geograph.org.uk_-_7275338.jpg\">Photo</a> by JThomas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 23303,
+  "key": "#23303",
+  "name": "The Bull",
+  "file": "pb_23303.glb",
+  "at": [
+   0.274304,
+   51.611931
+  ],
+  "outline": [
+   [
+    0.274156,
+    51.611838
+   ],
+   [
+    0.274477,
+    51.61194
+   ],
+   [
+    0.274398,
+    51.612035
+   ],
+   [
+    0.274307,
+    51.612006
+   ],
+   [
+    0.274337,
+    51.611969
+   ],
+   [
+    0.274108,
+    51.611896
+   ],
+   [
+    0.274156,
+    51.611838
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 667,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 23898,
+  "key": "#23898",
+  "name": "The Black Horse",
+  "file": "pb_23898.glb",
+  "at": [
+   0.278235,
+   51.638175
+  ],
+  "outline": [
+   [
+    0.278264,
+    51.638288
+   ],
+   [
+    0.278064,
+    51.638218
+   ],
+   [
+    0.278206,
+    51.638062
+   ],
+   [
+    0.278406,
+    51.638132
+   ],
+   [
+    0.278264,
+    51.638288
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 583,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 23971,
+  "key": "#23971",
+  "name": "The Rose & Crown",
+  "file": "pb_23971.glb",
+  "at": [
+   0.280211,
+   51.63704
+  ],
+  "outline": [
+   [
+    0.280174,
+    51.637159
+   ],
+   [
+    0.28002,
+    51.637067
+   ],
+   [
+    0.280248,
+    51.636921
+   ],
+   [
+    0.280402,
+    51.637013
+   ],
+   [
+    0.280174,
+    51.637159
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 467,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=294906268858999\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=211963557115231\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 22110,
+  "key": "#22110",
+  "name": "The White Horse",
+  "file": "pb_22110.glb",
+  "at": [
+   0.258374,
+   51.640382
+  ],
+  "outline": [
+   [
+    0.258403,
+    51.64046
+   ],
+   [
+    0.258259,
+    51.640408
+   ],
+   [
+    0.258348,
+    51.640305
+   ],
+   [
+    0.258486,
+    51.640353
+   ],
+   [
+    0.258403,
+    51.64046
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 533,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=2475739626126680\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1249869503351658\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 34607,
+  "key": "#34607",
+  "name": "The Rose",
+  "file": "pb_34607.glb",
+  "at": [
+   0.327224,
+   51.637803
+  ],
+  "outline": [
+   [
+    0.327108,
+    51.637794
+   ],
+   [
+    0.327055,
+    51.637755
+   ],
+   [
+    0.327139,
+    51.637711
+   ],
+   [
+    0.327176,
+    51.637739
+   ],
+   [
+    0.32724,
+    51.637709
+   ],
+   [
+    0.327398,
+    51.637827
+   ],
+   [
+    0.327226,
+    51.637909
+   ],
+   [
+    0.327122,
+    51.637839
+   ],
+   [
+    0.327139,
+    51.637826
+   ],
+   [
+    0.327097,
+    51.6378
+   ],
+   [
+    0.327108,
+    51.637794
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 477,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1457301648620664\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=671617989188382\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 39864,
+  "key": "#39864",
+  "name": "The Chequers",
+  "file": "pb_39864.glb",
+  "at": [
+   0.351849,
+   51.633093
+  ],
+  "outline": [
+   [
+    0.3517,
+    51.633179
+   ],
+   [
+    0.351798,
+    51.63299
+   ],
+   [
+    0.351867,
+    51.633004
+   ],
+   [
+    0.351839,
+    51.633058
+   ],
+   [
+    0.351917,
+    51.633074
+   ],
+   [
+    0.35194,
+    51.633029
+   ],
+   [
+    0.352015,
+    51.633044
+   ],
+   [
+    0.35196,
+    51.63315
+   ],
+   [
+    0.351883,
+    51.633134
+   ],
+   [
+    0.351874,
+    51.633153
+   ],
+   [
+    0.351794,
+    51.633137
+   ],
+   [
+    0.351765,
+    51.633192
+   ],
+   [
+    0.3517,
+    51.633179
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 459,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 48794,
+  "key": "#48794",
+  "name": "Coach & Horses",
+  "file": "pb_48794.glb",
+  "at": [
+   0.418154,
+   51.624675
+  ],
+  "outline": [
+   [
+    0.41827,
+    51.624698
+   ],
+   [
+    0.418273,
+    51.624743
+   ],
+   [
+    0.418004,
+    51.624751
+   ],
+   [
+    0.418003,
+    51.62473
+   ],
+   [
+    0.418088,
+    51.624727
+   ],
+   [
+    0.418083,
+    51.624663
+   ],
+   [
+    0.418015,
+    51.624665
+   ],
+   [
+    0.418011,
+    51.62461
+   ],
+   [
+    0.418261,
+    51.624603
+   ],
+   [
+    0.418264,
+    51.624648
+   ],
+   [
+    0.418273,
+    51.624648
+   ],
+   [
+    0.418276,
+    51.624698
+   ],
+   [
+    0.41827,
+    51.624698
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 626,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 45749,
+  "key": "#45749",
+  "name": "The Inn on the Green",
+  "file": "pb_45749.glb",
+  "at": [
+   0.408999,
+   51.631601
+  ],
+  "outline": [
+   [
+    0.409185,
+    51.631611
+   ],
+   [
+    0.408903,
+    51.631701
+   ],
+   [
+    0.408812,
+    51.631592
+   ],
+   [
+    0.409094,
+    51.631501
+   ],
+   [
+    0.409185,
+    51.631611
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 477,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 46311,
+  "key": "#46311",
+  "name": "The Duke's Head",
+  "file": "pb_46311.glb",
+  "at": [
+   0.413739,
+   51.608526
+  ],
+  "outline": [
+   [
+    0.413834,
+    51.608606
+   ],
+   [
+    0.413653,
+    51.608672
+   ],
+   [
+    0.4136,
+    51.608616
+   ],
+   [
+    0.413505,
+    51.608651
+   ],
+   [
+    0.413418,
+    51.608558
+   ],
+   [
+    0.413522,
+    51.60852
+   ],
+   [
+    0.413497,
+    51.608494
+   ],
+   [
+    0.41369,
+    51.608424
+   ],
+   [
+    0.413648,
+    51.608379
+   ],
+   [
+    0.413761,
+    51.608338
+   ],
+   [
+    0.413864,
+    51.608448
+   ],
+   [
+    0.413926,
+    51.608425
+   ],
+   [
+    0.414059,
+    51.608566
+   ],
+   [
+    0.413864,
+    51.608637
+   ],
+   [
+    0.413834,
+    51.608606
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 831,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 52783,
+  "key": "#52783",
+  "name": "The Duke of York",
+  "file": "pb_52783.glb",
+  "at": [
+   0.435036,
+   51.61244
+  ],
+  "outline": [
+   [
+    0.435244,
+    51.612514
+   ],
+   [
+    0.435119,
+    51.612608
+   ],
+   [
+    0.435045,
+    51.612567
+   ],
+   [
+    0.435017,
+    51.612584
+   ],
+   [
+    0.434827,
+    51.612475
+   ],
+   [
+    0.434926,
+    51.612404
+   ],
+   [
+    0.434863,
+    51.612362
+   ],
+   [
+    0.43497,
+    51.612282
+   ],
+   [
+    0.435011,
+    51.612304
+   ],
+   [
+    0.435063,
+    51.612265
+   ],
+   [
+    0.435193,
+    51.612333
+   ],
+   [
+    0.435095,
+    51.612406
+   ],
+   [
+    0.435244,
+    51.612514
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 546,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 48060,
+  "key": "#48060",
+  "name": "The Forge",
+  "file": "pb_48060.glb",
+  "at": [
+   0.414058,
+   51.637248
+  ],
+  "outline": [
+   [
+    0.413885,
+    51.637277
+   ],
+   [
+    0.413782,
+    51.637202
+   ],
+   [
+    0.413972,
+    51.637102
+   ],
+   [
+    0.414056,
+    51.637163
+   ],
+   [
+    0.4141,
+    51.637141
+   ],
+   [
+    0.414124,
+    51.637159
+   ],
+   [
+    0.414203,
+    51.637118
+   ],
+   [
+    0.414362,
+    51.637235
+   ],
+   [
+    0.414007,
+    51.637421
+   ],
+   [
+    0.413842,
+    51.6373
+   ],
+   [
+    0.413885,
+    51.637277
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 666,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 47164,
+  "key": "#47164",
+  "name": "The Red Lion",
+  "file": "pb_47164.glb",
+  "at": [
+   0.416246,
+   51.624423
+  ],
+  "outline": [
+   [
+    0.41613,
+    51.624403
+   ],
+   [
+    0.416283,
+    51.624354
+   ],
+   [
+    0.416366,
+    51.624437
+   ],
+   [
+    0.416209,
+    51.624496
+   ],
+   [
+    0.41613,
+    51.624403
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 389,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 48803,
+  "key": "#48803",
+  "name": "The Blue Boar",
+  "file": "pb_48803.glb",
+  "at": [
+   0.418372,
+   51.626988
+  ],
+  "outline": [
+   [
+    0.418681,
+    51.626947
+   ],
+   [
+    0.418188,
+    51.627148
+   ],
+   [
+    0.418064,
+    51.627012
+   ],
+   [
+    0.418588,
+    51.626832
+   ],
+   [
+    0.418681,
+    51.626947
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 570,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 48805,
+  "key": "#48805",
+  "name": "The Chequers Inn",
+  "file": "pb_48805.glb",
+  "at": [
+   0.418488,
+   51.62623
+  ],
+  "outline": [
+   [
+    0.418608,
+    51.626278
+   ],
+   [
+    0.418424,
+    51.626309
+   ],
+   [
+    0.418368,
+    51.626182
+   ],
+   [
+    0.418552,
+    51.62615
+   ],
+   [
+    0.418608,
+    51.626278
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 501,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 49228,
+  "key": "#49228",
+  "name": "The Railway",
+  "file": "pb_49228.glb",
+  "at": [
+   0.419181,
+   51.62813
+  ],
+  "outline": [
+   [
+    0.419301,
+    51.628121
+   ],
+   [
+    0.419334,
+    51.628211
+   ],
+   [
+    0.419121,
+    51.628242
+   ],
+   [
+    0.419043,
+    51.628033
+   ],
+   [
+    0.41925,
+    51.628003
+   ],
+   [
+    0.419269,
+    51.628054
+   ],
+   [
+    0.419122,
+    51.628075
+   ],
+   [
+    0.419147,
+    51.628143
+   ],
+   [
+    0.419301,
+    51.628121
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 679,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 49242,
+  "key": "#49242",
+  "name": "The Crown",
+  "file": "pb_49242.glb",
+  "at": [
+   0.419591,
+   51.62807
+  ],
+  "outline": [
+   [
+    0.419587,
+    51.628024
+   ],
+   [
+    0.419576,
+    51.627994
+   ],
+   [
+    0.419676,
+    51.627976
+   ],
+   [
+    0.419729,
+    51.628097
+   ],
+   [
+    0.419492,
+    51.62816
+   ],
+   [
+    0.419449,
+    51.628045
+   ],
+   [
+    0.419587,
+    51.628024
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 507,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 48795,
+  "key": "#48795",
+  "name": "Billericay Brewing Company",
+  "file": "pb_48795.glb",
+  "at": [
+   0.418189,
+   51.623634
+  ],
+  "outline": [
+   [
+    0.418265,
+    51.623766
+   ],
+   [
+    0.418037,
+    51.623768
+   ],
+   [
+    0.418018,
+    51.623625
+   ],
+   [
+    0.418126,
+    51.623635
+   ],
+   [
+    0.418127,
+    51.623629
+   ],
+   [
+    0.418142,
+    51.623629
+   ],
+   [
+    0.418133,
+    51.623555
+   ],
+   [
+    0.418147,
+    51.623554
+   ],
+   [
+    0.418143,
+    51.623525
+   ],
+   [
+    0.41816,
+    51.623525
+   ],
+   [
+    0.418162,
+    51.62347
+   ],
+   [
+    0.418377,
+    51.62347
+   ],
+   [
+    0.418379,
+    51.623505
+   ],
+   [
+    0.418234,
+    51.623503
+   ],
+   [
+    0.418235,
+    51.623524
+   ],
+   [
+    0.418253,
+    51.623525
+   ],
+   [
+    0.41826,
+    51.623586
+   ],
+   [
+    0.418327,
+    51.623584
+   ],
+   [
+    0.418334,
+    51.623693
+   ],
+   [
+    0.418253,
+    51.623697
+   ],
+   [
+    0.418252,
+    51.623677
+   ],
+   [
+    0.418225,
+    51.623678
+   ],
+   [
+    0.418227,
+    51.623733
+   ],
+   [
+    0.418265,
+    51.623732
+   ],
+   [
+    0.418265,
+    51.623766
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 662,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 52905,
+  "key": "#52905",
+  "name": "The King's Head",
+  "file": "pb_52905.glb",
+  "at": [
+   0.438394,
+   51.609735
+  ],
+  "outline": [
+   [
+    0.438412,
+    51.609822
+   ],
+   [
+    0.438294,
+    51.609913
+   ],
+   [
+    0.438252,
+    51.609892
+   ],
+   [
+    0.438327,
+    51.609834
+   ],
+   [
+    0.438188,
+    51.609766
+   ],
+   [
+    0.438423,
+    51.609583
+   ],
+   [
+    0.438579,
+    51.609661
+   ],
+   [
+    0.438533,
+    51.609697
+   ],
+   [
+    0.438577,
+    51.609718
+   ],
+   [
+    0.438481,
+    51.609793
+   ],
+   [
+    0.438505,
+    51.609805
+   ],
+   [
+    0.438455,
+    51.609844
+   ],
+   [
+    0.438412,
+    51.609822
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 610,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_King%27s_Head,_Billericay_-_geograph.org.uk_-_6151864.jpg\">Photo</a> by JThomas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 122361,
+  "key": "#122361",
+  "name": "The Cricketers",
+  "file": "pb_122361.glb",
+  "at": [
+   0.3695,
+   51.685438
+  ],
+  "outline": [
+   [
+    0.36963,
+    51.685449
+   ],
+   [
+    0.369605,
+    51.685506
+   ],
+   [
+    0.369506,
+    51.685489
+   ],
+   [
+    0.369494,
+    51.685518
+   ],
+   [
+    0.369386,
+    51.6855
+   ],
+   [
+    0.369456,
+    51.685342
+   ],
+   [
+    0.369575,
+    51.685362
+   ],
+   [
+    0.369543,
+    51.685434
+   ],
+   [
+    0.36963,
+    51.685449
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 545,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 122428,
+  "key": "#122428",
+  "name": "The Viper",
+  "file": "pb_122428.glb",
+  "at": [
+   0.372021,
+   51.691387
+  ],
+  "outline": [
+   [
+    0.37194,
+    51.691312
+   ],
+   [
+    0.37202,
+    51.691283
+   ],
+   [
+    0.372152,
+    51.691424
+   ],
+   [
+    0.371992,
+    51.691482
+   ],
+   [
+    0.371929,
+    51.691415
+   ],
+   [
+    0.372002,
+    51.691388
+   ],
+   [
+    0.371986,
+    51.691371
+   ],
+   [
+    0.371918,
+    51.691396
+   ],
+   [
+    0.371891,
+    51.691368
+   ],
+   [
+    0.371967,
+    51.691341
+   ],
+   [
+    0.37194,
+    51.691312
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 424,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_Viper,_Mill_Green_-_geograph.org.uk_-_6030165.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 102891,
+  "key": "#102891",
+  "name": "The Stag",
+  "file": "pb_102891.glb",
+  "at": [
+   0.246706,
+   51.696513
+  ],
+  "outline": [
+   [
+    0.24663,
+    51.696564
+   ],
+   [
+    0.246604,
+    51.696464
+   ],
+   [
+    0.246672,
+    51.696457
+   ],
+   [
+    0.246679,
+    51.696487
+   ],
+   [
+    0.246803,
+    51.696475
+   ],
+   [
+    0.246821,
+    51.696544
+   ],
+   [
+    0.24663,
+    51.696564
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 304,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=976756703065343\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 107384,
+  "key": "#107384",
+  "name": "The Forresters Arms",
+  "file": "pb_107384.glb",
+  "at": [
+   0.265545,
+   51.710811
+  ],
+  "outline": [
+   [
+    0.265468,
+    51.710855
+   ],
+   [
+    0.265395,
+    51.710842
+   ],
+   [
+    0.265437,
+    51.710738
+   ],
+   [
+    0.265684,
+    51.710779
+   ],
+   [
+    0.265629,
+    51.710899
+   ],
+   [
+    0.265546,
+    51.710885
+   ],
+   [
+    0.265588,
+    51.710793
+   ],
+   [
+    0.265503,
+    51.710778
+   ],
+   [
+    0.265468,
+    51.710855
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 559,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 67688,
+  "key": "#67688",
+  "name": "The Goose",
+  "file": "pb_67688.glb",
+  "at": [
+   0.18402,
+   51.574739
+  ],
+  "outline": [
+   [
+    0.18405,
+    51.574667
+   ],
+   [
+    0.184207,
+    51.574688
+   ],
+   [
+    0.184193,
+    51.574732
+   ],
+   [
+    0.184232,
+    51.574737
+   ],
+   [
+    0.184214,
+    51.57479
+   ],
+   [
+    0.184165,
+    51.574784
+   ],
+   [
+    0.184146,
+    51.57484
+   ],
+   [
+    0.183937,
+    51.574812
+   ],
+   [
+    0.183887,
+    51.574796
+   ],
+   [
+    0.18389,
+    51.574788
+   ],
+   [
+    0.183817,
+    51.574779
+   ],
+   [
+    0.183864,
+    51.574642
+   ],
+   [
+    0.183977,
+    51.574657
+   ],
+   [
+    0.183981,
+    51.574645
+   ],
+   [
+    0.184054,
+    51.574655
+   ],
+   [
+    0.18405,
+    51.574667
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 747,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 63491,
+  "key": "#63491",
+  "name": "The Havering Well",
+  "file": "pb_63491.glb",
+  "at": [
+   0.177398,
+   51.565858
+  ],
+  "outline": [
+   [
+    0.177333,
+    51.56597
+   ],
+   [
+    0.177236,
+    51.565969
+   ],
+   [
+    0.177249,
+    51.565757
+   ],
+   [
+    0.177544,
+    51.56576
+   ],
+   [
+    0.177536,
+    51.565879
+   ],
+   [
+    0.177609,
+    51.565914
+   ],
+   [
+    0.177536,
+    51.56597
+   ],
+   [
+    0.177397,
+    51.565916
+   ],
+   [
+    0.177341,
+    51.565912
+   ],
+   [
+    0.177333,
+    51.56597
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 548,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=2009725349210972\">Photo</a> by rskedgell on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:The_Havering_Well,_Rush_Green,_Romford_-_geograph.org.uk_-_6149914.jpg\">Photo</a> by JThomas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 60307,
+  "key": "#60307",
+  "name": "The Mawney Arms",
+  "file": "pb_60307.glb",
+  "at": [
+   0.171554,
+   51.578999
+  ],
+  "outline": [
+   [
+    0.171411,
+    51.578961
+   ],
+   [
+    0.171664,
+    51.578932
+   ],
+   [
+    0.171692,
+    51.579024
+   ],
+   [
+    0.171593,
+    51.579036
+   ],
+   [
+    0.171611,
+    51.579095
+   ],
+   [
+    0.171576,
+    51.579099
+   ],
+   [
+    0.171558,
+    51.579039
+   ],
+   [
+    0.171438,
+    51.579053
+   ],
+   [
+    0.171411,
+    51.578961
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 538,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 71516,
+  "key": "#71516",
+  "name": "The Crown",
+  "file": "pb_71516.glb",
+  "at": [
+   0.188587,
+   51.565561
+  ],
+  "outline": [
+   [
+    0.18856,
+    51.56563
+   ],
+   [
+    0.188397,
+    51.565651
+   ],
+   [
+    0.188352,
+    51.56552
+   ],
+   [
+    0.188784,
+    51.565467
+   ],
+   [
+    0.188815,
+    51.565561
+   ],
+   [
+    0.188738,
+    51.56557
+   ],
+   [
+    0.188745,
+    51.565586
+   ],
+   [
+    0.188777,
+    51.565582
+   ],
+   [
+    0.188788,
+    51.565614
+   ],
+   [
+    0.188566,
+    51.565646
+   ],
+   [
+    0.18856,
+    51.56563
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 632,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=733790492350706\">Photo</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1090852469603969\">Photo</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=593333903803278\">Photo</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 63980,
+  "key": "#63980",
+  "name": "The Sun",
+  "file": "pb_63980.glb",
+  "at": [
+   0.176067,
+   51.57529
+  ],
+  "outline": [
+   [
+    0.176117,
+    51.575422
+   ],
+   [
+    0.175835,
+    51.575248
+   ],
+   [
+    0.175914,
+    51.575198
+   ],
+   [
+    0.175936,
+    51.575211
+   ],
+   [
+    0.175979,
+    51.575184
+   ],
+   [
+    0.176033,
+    51.575218
+   ],
+   [
+    0.176107,
+    51.575171
+   ],
+   [
+    0.176263,
+    51.575268
+   ],
+   [
+    0.176234,
+    51.575285
+   ],
+   [
+    0.17615,
+    51.575233
+   ],
+   [
+    0.176112,
+    51.575257
+   ],
+   [
+    0.176252,
+    51.575343
+   ],
+   [
+    0.176231,
+    51.575356
+   ],
+   [
+    0.17625,
+    51.575367
+   ],
+   [
+    0.176171,
+    51.575417
+   ],
+   [
+    0.176148,
+    51.575402
+   ],
+   [
+    0.176117,
+    51.575422
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 816,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=492678980573447\">Photo</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1252973776419180\">Photo</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 72694,
+  "key": "#72694",
+  "name": "The Victoria",
+  "file": "pb_72694.glb",
+  "at": [
+   0.188729,
+   51.575373
+  ],
+  "outline": [
+   [
+    0.188862,
+    51.57533
+   ],
+   [
+    0.188774,
+    51.575454
+   ],
+   [
+    0.188602,
+    51.575406
+   ],
+   [
+    0.188685,
+    51.57529
+   ],
+   [
+    0.188768,
+    51.575313
+   ],
+   [
+    0.188748,
+    51.57534
+   ],
+   [
+    0.188785,
+    51.57535
+   ],
+   [
+    0.18881,
+    51.575316
+   ],
+   [
+    0.188862,
+    51.57533
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 555,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=310654207271034\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=333648548321057\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 71782,
+  "key": "#71782",
+  "name": "The Wheatsheaf",
+  "file": "pb_71782.glb",
+  "at": [
+   0.187591,
+   51.571736
+  ],
+  "outline": [
+   [
+    0.187601,
+    51.571634
+   ],
+   [
+    0.187746,
+    51.571699
+   ],
+   [
+    0.18759,
+    51.571834
+   ],
+   [
+    0.187433,
+    51.571764
+   ],
+   [
+    0.187524,
+    51.571685
+   ],
+   [
+    0.18758,
+    51.57171
+   ],
+   [
+    0.187603,
+    51.57169
+   ],
+   [
+    0.187559,
+    51.571671
+   ],
+   [
+    0.187601,
+    51.571634
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 681,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 86532,
+  "key": "#86532",
+  "name": "Harvester Compasses",
+  "file": "pb_86532.glb",
+  "at": [
+   0.209299,
+   51.557796
+  ],
+  "outline": [
+   [
+    0.209533,
+    51.557875
+   ],
+   [
+    0.20917,
+    51.557923
+   ],
+   [
+    0.209098,
+    51.557709
+   ],
+   [
+    0.20926,
+    51.557687
+   ],
+   [
+    0.209313,
+    51.557635
+   ],
+   [
+    0.209401,
+    51.55767
+   ],
+   [
+    0.209346,
+    51.557724
+   ],
+   [
+    0.209396,
+    51.557717
+   ],
+   [
+    0.20942,
+    51.557788
+   ],
+   [
+    0.209499,
+    51.557777
+   ],
+   [
+    0.209533,
+    51.557875
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 690,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 91479,
+  "key": "#91479",
+  "name": "The Chequers",
+  "file": "pb_91479.glb",
+  "at": [
+   0.219552,
+   51.568194
+  ],
+  "outline": [
+   [
+    0.219551,
+    51.568328
+   ],
+   [
+    0.219516,
+    51.568297
+   ],
+   [
+    0.21947,
+    51.568228
+   ],
+   [
+    0.219442,
+    51.568097
+   ],
+   [
+    0.219584,
+    51.568081
+   ],
+   [
+    0.219635,
+    51.568104
+   ],
+   [
+    0.219636,
+    51.568281
+   ],
+   [
+    0.219626,
+    51.568283
+   ],
+   [
+    0.219626,
+    51.568308
+   ],
+   [
+    0.219605,
+    51.568323
+   ],
+   [
+    0.219551,
+    51.568328
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 829,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_Chequers_-_geograph.org.uk_-_6313281.jpg\">Photo</a> by Oast House Archive, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 82318,
+  "key": "#82318",
+  "name": "The Harrow",
+  "file": "pb_82318.glb",
+  "at": [
+   0.204876,
+   51.564835
+  ],
+  "outline": [
+   [
+    0.204722,
+    51.564776
+   ],
+   [
+    0.204979,
+    51.56472
+   ],
+   [
+    0.204978,
+    51.564734
+   ],
+   [
+    0.205013,
+    51.564726
+   ],
+   [
+    0.205088,
+    51.564859
+   ],
+   [
+    0.205035,
+    51.564871
+   ],
+   [
+    0.205047,
+    51.56489
+   ],
+   [
+    0.204902,
+    51.564922
+   ],
+   [
+    0.204915,
+    51.564946
+   ],
+   [
+    0.204855,
+    51.564959
+   ],
+   [
+    0.204833,
+    51.56492
+   ],
+   [
+    0.204739,
+    51.56494
+   ],
+   [
+    0.204658,
+    51.564797
+   ],
+   [
+    0.204725,
+    51.564782
+   ],
+   [
+    0.204722,
+    51.564776
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 632,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 91499,
+  "key": "#91499",
+  "name": "Hop Inn",
+  "file": "pb_91499.glb",
+  "at": [
+   0.220239,
+   51.56776
+  ],
+  "outline": [
+   [
+    0.220144,
+    51.56779
+   ],
+   [
+    0.220198,
+    51.56771
+   ],
+   [
+    0.220293,
+    51.567722
+   ],
+   [
+    0.220283,
+    51.567741
+   ],
+   [
+    0.220329,
+    51.567747
+   ],
+   [
+    0.220307,
+    51.567801
+   ],
+   [
+    0.220144,
+    51.56779
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 328,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 108765,
+  "key": "#108765",
+  "name": "The Golden Crane",
+  "file": "pb_108765.glb",
+  "at": [
+   0.266542,
+   51.568892
+  ],
+  "outline": [
+   [
+    0.266373,
+    51.568946
+   ],
+   [
+    0.266352,
+    51.568844
+   ],
+   [
+    0.266394,
+    51.568841
+   ],
+   [
+    0.266392,
+    51.568827
+   ],
+   [
+    0.266515,
+    51.568817
+   ],
+   [
+    0.266518,
+    51.568832
+   ],
+   [
+    0.266707,
+    51.568817
+   ],
+   [
+    0.266733,
+    51.568946
+   ],
+   [
+    0.266405,
+    51.568972
+   ],
+   [
+    0.2664,
+    51.568944
+   ],
+   [
+    0.266373,
+    51.568946
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 620,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 113640,
+  "key": "#113640",
+  "name": "The Royal Oak",
+  "file": "pb_113640.glb",
+  "at": [
+   0.298216,
+   51.523474
+  ],
+  "outline": [
+   [
+    0.29833,
+    51.523587
+   ],
+   [
+    0.298081,
+    51.523577
+   ],
+   [
+    0.298106,
+    51.523343
+   ],
+   [
+    0.298266,
+    51.523346
+   ],
+   [
+    0.298256,
+    51.523429
+   ],
+   [
+    0.2984,
+    51.523435
+   ],
+   [
+    0.298393,
+    51.523502
+   ],
+   [
+    0.298339,
+    51.5235
+   ],
+   [
+    0.29833,
+    51.523587
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 527,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 103532,
+  "key": "#103532",
+  "name": "Huntsman & Hounds",
+  "file": "pb_103532.glb",
+  "at": [
+   0.25201,
+   51.54266
+  ],
+  "outline": [
+   [
+    0.252141,
+    51.5428
+   ],
+   [
+    0.251827,
+    51.542707
+   ],
+   [
+    0.251887,
+    51.542627
+   ],
+   [
+    0.251717,
+    51.542577
+   ],
+   [
+    0.251751,
+    51.542532
+   ],
+   [
+    0.251978,
+    51.542599
+   ],
+   [
+    0.252023,
+    51.54254
+   ],
+   [
+    0.252161,
+    51.54258
+   ],
+   [
+    0.25213,
+    51.542622
+   ],
+   [
+    0.252224,
+    51.542649
+   ],
+   [
+    0.252188,
+    51.542696
+   ],
+   [
+    0.252214,
+    51.542704
+   ],
+   [
+    0.252141,
+    51.5428
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 867,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Huntsman_and_Hounds,_Upminster,_RM14.jpg\">Photo</a> by Ewan-M, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 107807,
+  "key": "#107807",
+  "name": "The Jobber's Rest",
+  "file": "pb_107807.glb",
+  "at": [
+   0.272972,
+   51.557756
+  ],
+  "outline": [
+   [
+    0.273076,
+    51.557817
+   ],
+   [
+    0.273065,
+    51.557871
+   ],
+   [
+    0.272851,
+    51.557854
+   ],
+   [
+    0.27286,
+    51.557813
+   ],
+   [
+    0.272761,
+    51.557805
+   ],
+   [
+    0.272771,
+    51.557754
+   ],
+   [
+    0.27279,
+    51.557755
+   ],
+   [
+    0.272803,
+    51.557693
+   ],
+   [
+    0.272877,
+    51.557699
+   ],
+   [
+    0.272888,
+    51.557644
+   ],
+   [
+    0.273141,
+    51.557664
+   ],
+   [
+    0.273134,
+    51.557699
+   ],
+   [
+    0.273158,
+    51.557701
+   ],
+   [
+    0.273133,
+    51.557822
+   ],
+   [
+    0.273076,
+    51.557817
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 585,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_Jobber%27s_Rest_Pub_Brasserie,_Upminster_-_geograph.org.uk_-_6150790.jpg\">Photo</a> by JThomas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 95842,
+  "key": "#95842",
+  "name": "The Optimist Tavern",
+  "file": "pb_95842.glb",
+  "at": [
+   0.233848,
+   51.548757
+  ],
+  "outline": [
+   [
+    0.233666,
+    51.548769
+   ],
+   [
+    0.233864,
+    51.548644
+   ],
+   [
+    0.234031,
+    51.548747
+   ],
+   [
+    0.233829,
+    51.54887
+   ],
+   [
+    0.233666,
+    51.548769
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 642,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_Optimist_pub,_Upminster_-_geograph.org.uk_-_8023497.jpg\">Photo</a> by David Howard, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Optimist_Tavern,_Upminster,_RM14.jpg\">Photo</a> by Ewan-M, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 107824,
+  "key": "#107824",
+  "name": "The Plough",
+  "file": "pb_107824.glb",
+  "at": [
+   0.266471,
+   51.562159
+  ],
+  "outline": [
+   [
+    0.266451,
+    51.562038
+   ],
+   [
+    0.26666,
+    51.56209
+   ],
+   [
+    0.266533,
+    51.562287
+   ],
+   [
+    0.266342,
+    51.56224
+   ],
+   [
+    0.266355,
+    51.562219
+   ],
+   [
+    0.266277,
+    51.562199
+   ],
+   [
+    0.266357,
+    51.562076
+   ],
+   [
+    0.266417,
+    51.562091
+   ],
+   [
+    0.266451,
+    51.562038
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 549,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Plough,_Upminster,_RM14.jpg\">Photo</a> by Ewan-M, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Plough,_Upminster,_RM14_-_2025-10-26.jpg\">Photo</a> by Ewan-M, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 109812,
+  "key": "#109812",
+  "name": "The Thatched House",
+  "file": "pb_109812.glb",
+  "at": [
+   0.27626,
+   51.55772
+  ],
+  "outline": [
+   [
+    0.276315,
+    51.557675
+   ],
+   [
+    0.276426,
+    51.557668
+   ],
+   [
+    0.276447,
+    51.557784
+   ],
+   [
+    0.276263,
+    51.557797
+   ],
+   [
+    0.276259,
+    51.557778
+   ],
+   [
+    0.276115,
+    51.557788
+   ],
+   [
+    0.276107,
+    51.557743
+   ],
+   [
+    0.276085,
+    51.557744
+   ],
+   [
+    0.276077,
+    51.557697
+   ],
+   [
+    0.276102,
+    51.557695
+   ],
+   [
+    0.276094,
+    51.55765
+   ],
+   [
+    0.276308,
+    51.557636
+   ],
+   [
+    0.276315,
+    51.557675
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 607,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 99077,
+  "key": "#99077",
+  "name": "The Windmill",
+  "file": "pb_99077.glb",
+  "at": [
+   0.239038,
+   51.558654
+  ],
+  "outline": [
+   [
+    0.239225,
+    51.55867
+   ],
+   [
+    0.238857,
+    51.558747
+   ],
+   [
+    0.23881,
+    51.558661
+   ],
+   [
+    0.238941,
+    51.558634
+   ],
+   [
+    0.238932,
+    51.558619
+   ],
+   [
+    0.239218,
+    51.558558
+   ],
+   [
+    0.239254,
+    51.558625
+   ],
+   [
+    0.239206,
+    51.558635
+   ],
+   [
+    0.239225,
+    51.55867
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 706,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:Upminster_Bridge_,_%22The_Windmill%22_public_house_-_geograph.org.uk_-_6082678.jpg\">Photo</a> by Jim Osley, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Windmill,_Upminster,_RM14.jpg\">Photo</a> by Ewan-M, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Windmill,_Upminster,_2025-10-26.jpg\">Photo</a> by Ewan-M, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 102342,
+  "key": "#102342",
+  "name": "Upminster TapRoom",
+  "file": "pb_102342.glb",
+  "at": [
+   0.251625,
+   51.556012
+  ],
+  "outline": [
+   [
+    0.251665,
+    51.556077
+   ],
+   [
+    0.251609,
+    51.55607
+   ],
+   [
+    0.251612,
+    51.556052
+   ],
+   [
+    0.25157,
+    51.556047
+   ],
+   [
+    0.251553,
+    51.556029
+   ],
+   [
+    0.251553,
+    51.555968
+   ],
+   [
+    0.251702,
+    51.555965
+   ],
+   [
+    0.251665,
+    51.556077
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 284,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=3209777272606497\">Photo</a> by rskedgell on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:Upminster_Taproom,_Upminster,_RM14.jpg\">Photo</a> by Ewan-M, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 13359,
+  "key": "#13359",
+  "name": "The Ardleigh",
+  "file": "pb_13359.glb",
+  "at": [
+   0.220968,
+   51.584423
+  ],
+  "outline": [
+   [
+    0.220851,
+    51.584343
+   ],
+   [
+    0.220849,
+    51.584301
+   ],
+   [
+    0.221054,
+    51.584296
+   ],
+   [
+    0.221055,
+    51.58431
+   ],
+   [
+    0.221097,
+    51.584309
+   ],
+   [
+    0.221098,
+    51.584332
+   ],
+   [
+    0.221075,
+    51.584333
+   ],
+   [
+    0.221076,
+    51.584355
+   ],
+   [
+    0.221102,
+    51.584354
+   ],
+   [
+    0.221104,
+    51.584378
+   ],
+   [
+    0.221136,
+    51.5844
+   ],
+   [
+    0.221139,
+    51.584436
+   ],
+   [
+    0.221097,
+    51.584464
+   ],
+   [
+    0.221101,
+    51.584506
+   ],
+   [
+    0.22107,
+    51.584507
+   ],
+   [
+    0.221074,
+    51.584554
+   ],
+   [
+    0.220919,
+    51.584559
+   ],
+   [
+    0.220918,
+    51.584546
+   ],
+   [
+    0.220887,
+    51.584547
+   ],
+   [
+    0.220886,
+    51.584535
+   ],
+   [
+    0.220862,
+    51.584536
+   ],
+   [
+    0.220861,
+    51.58451
+   ],
+   [
+    0.22083,
+    51.584511
+   ],
+   [
+    0.220826,
+    51.584459
+   ],
+   [
+    0.22085,
+    51.584458
+   ],
+   [
+    0.220849,
+    51.584443
+   ],
+   [
+    0.220804,
+    51.584445
+   ],
+   [
+    0.220803,
+    51.584422
+   ],
+   [
+    0.220838,
+    51.584421
+   ],
+   [
+    0.220837,
+    51.58441
+   ],
+   [
+    0.220815,
+    51.584411
+   ],
+   [
+    0.220811,
+    51.584344
+   ],
+   [
+    0.220851,
+    51.584343
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 765,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 11111,
+  "key": "#11111",
+  "name": "The New Inn",
+  "file": "pb_11111.glb",
+  "at": [
+   0.211917,
+   51.582163
+  ],
+  "outline": [
+   [
+    0.211816,
+    51.582084
+   ],
+   [
+    0.212032,
+    51.582123
+   ],
+   [
+    0.211973,
+    51.582248
+   ],
+   [
+    0.211835,
+    51.582223
+   ],
+   [
+    0.211871,
+    51.582147
+   ],
+   [
+    0.211793,
+    51.582133
+   ],
+   [
+    0.211816,
+    51.582084
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 541,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_New_Inn,_Squirrels_Heath_Lane_-_geograph.org.uk_-_7828123.jpg\">Photo</a> by Des Blenkinsopp, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 20981,
+  "key": "#20981",
+  "name": "Array (The Shepherd & Dog in the game)",
+  "file": "pb_20981.glb",
+  "at": [
+   0.244862,
+   51.591548
+  ],
+  "outline": [
+   [
+    0.244966,
+    51.59165
+   ],
+   [
+    0.24471,
+    51.591699
+   ],
+   [
+    0.244623,
+    51.591528
+   ],
+   [
+    0.244723,
+    51.591509
+   ],
+   [
+    0.244705,
+    51.591473
+   ],
+   [
+    0.244724,
+    51.591447
+   ],
+   [
+    0.244897,
+    51.591413
+   ],
+   [
+    0.244916,
+    51.59145
+   ],
+   [
+    0.245052,
+    51.591423
+   ],
+   [
+    0.245124,
+    51.591566
+   ],
+   [
+    0.244942,
+    51.591602
+   ],
+   [
+    0.244966,
+    51.59165
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 596,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 14307,
+  "key": "#14307",
+  "name": "The Alderman",
+  "file": "pb_14307.glb",
+  "at": [
+   0.218552,
+   51.60522
+  ],
+  "outline": [
+   [
+    0.218359,
+    51.605237
+   ],
+   [
+    0.218442,
+    51.605126
+   ],
+   [
+    0.21877,
+    51.60522
+   ],
+   [
+    0.218721,
+    51.605285
+   ],
+   [
+    0.218631,
+    51.605259
+   ],
+   [
+    0.218597,
+    51.605305
+   ],
+   [
+    0.218359,
+    51.605237
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 283,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 65825,
+  "key": "#65825",
+  "name": "The Aspen Tree",
+  "file": "pb_65825.glb",
+  "at": [
+   0.177271,
+   51.60034
+  ],
+  "outline": [
+   [
+    0.177397,
+    51.600267
+   ],
+   [
+    0.177463,
+    51.600325
+   ],
+   [
+    0.177386,
+    51.600358
+   ],
+   [
+    0.177453,
+    51.600417
+   ],
+   [
+    0.177362,
+    51.600457
+   ],
+   [
+    0.17728,
+    51.600385
+   ],
+   [
+    0.177188,
+    51.600426
+   ],
+   [
+    0.177058,
+    51.600313
+   ],
+   [
+    0.17725,
+    51.600228
+   ],
+   [
+    0.177329,
+    51.600297
+   ],
+   [
+    0.177397,
+    51.600267
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 468,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1442312290127971\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1707888693510860\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 69718,
+  "key": "#69718",
+  "name": "The Orange Tree",
+  "file": "pb_69718.glb",
+  "at": [
+   0.181035,
+   51.613699
+  ],
+  "outline": [
+   [
+    0.180981,
+    51.613788
+   ],
+   [
+    0.180931,
+    51.613785
+   ],
+   [
+    0.180955,
+    51.613602
+   ],
+   [
+    0.181163,
+    51.613613
+   ],
+   [
+    0.181149,
+    51.613718
+   ],
+   [
+    0.18108,
+    51.613721
+   ],
+   [
+    0.181059,
+    51.613819
+   ],
+   [
+    0.181015,
+    51.613821
+   ],
+   [
+    0.18101,
+    51.613836
+   ],
+   [
+    0.180987,
+    51.613834
+   ],
+   [
+    0.180981,
+    51.613788
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 463,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=3318558458370602\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=484328249548929\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 58074,
+  "key": "#58074",
+  "name": "The Bell & Gate",
+  "file": "pb_58074.glb",
+  "at": [
+   0.164406,
+   51.596117
+  ],
+  "outline": [
+   [
+    0.164333,
+    51.596163
+   ],
+   [
+    0.16431,
+    51.596162
+   ],
+   [
+    0.164334,
+    51.596023
+   ],
+   [
+    0.164504,
+    51.596034
+   ],
+   [
+    0.164473,
+    51.596216
+   ],
+   [
+    0.164326,
+    51.596207
+   ],
+   [
+    0.164333,
+    51.596163
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 550,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1718854942071868\">Photo</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=24958942407029337\">Photo</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 57889,
+  "key": "#57889",
+  "name": "The Colley Rowe Inn",
+  "file": "pb_57889.glb",
+  "at": [
+   0.160913,
+   51.598931
+  ],
+  "outline": [
+   [
+    0.160615,
+    51.598933
+   ],
+   [
+    0.16069,
+    51.598808
+   ],
+   [
+    0.161215,
+    51.598929
+   ],
+   [
+    0.161129,
+    51.599055
+   ],
+   [
+    0.160615,
+    51.598933
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1445,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1870774843466740\">Photo</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=739666071811902\">Photo</a> by southglos on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 58007,
+  "key": "#58007",
+  "name": "Tipples",
+  "file": "pb_58007.glb",
+  "at": [
+   0.163157,
+   51.599781
+  ],
+  "outline": [
+   [
+    0.162887,
+    51.599606
+   ],
+   [
+    0.162839,
+    51.599573
+   ],
+   [
+    0.162959,
+    51.599482
+   ],
+   [
+    0.163183,
+    51.599628
+   ],
+   [
+    0.163513,
+    51.599948
+   ],
+   [
+    0.163177,
+    51.60005
+   ],
+   [
+    0.163053,
+    51.599909
+   ],
+   [
+    0.163223,
+    51.599838
+   ],
+   [
+    0.163178,
+    51.599805
+   ],
+   [
+    0.163078,
+    51.599845
+   ],
+   [
+    0.163041,
+    51.599807
+   ],
+   [
+    0.163009,
+    51.599823
+   ],
+   [
+    0.162966,
+    51.599792
+   ],
+   [
+    0.163085,
+    51.599724
+   ],
+   [
+    0.163012,
+    51.599671
+   ],
+   [
+    0.162889,
+    51.599737
+   ],
+   [
+    0.162838,
+    51.599636
+   ],
+   [
+    0.162887,
+    51.599606
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1960,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=3196136357245464\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 113128,
+  "key": "#113128",
+  "name": "Bricklayers Arms",
+  "file": "pb_113128.glb",
+  "at": [
+   0.291462,
+   51.680909
+  ],
+  "outline": [
+   [
+    0.291493,
+    51.680873
+   ],
+   [
+    0.291483,
+    51.680858
+   ],
+   [
+    0.291559,
+    51.680839
+   ],
+   [
+    0.29162,
+    51.680931
+   ],
+   [
+    0.291539,
+    51.680952
+   ],
+   [
+    0.291516,
+    51.680916
+   ],
+   [
+    0.291316,
+    51.680967
+   ],
+   [
+    0.291281,
+    51.680914
+   ],
+   [
+    0.29139,
+    51.680886
+   ],
+   [
+    0.291397,
+    51.680898
+   ],
+   [
+    0.291493,
+    51.680873
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 606,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 117903,
+  "key": "#117903",
+  "name": "The Leather Bottle",
+  "file": "pb_117903.glb",
+  "at": [
+   0.318614,
+   51.692991
+  ],
+  "outline": [
+   [
+    0.318637,
+    51.692947
+   ],
+   [
+    0.318722,
+    51.692938
+   ],
+   [
+    0.318748,
+    51.693036
+   ],
+   [
+    0.318559,
+    51.693056
+   ],
+   [
+    0.31855,
+    51.693022
+   ],
+   [
+    0.318486,
+    51.693028
+   ],
+   [
+    0.318468,
+    51.692965
+   ],
+   [
+    0.31855,
+    51.692957
+   ],
+   [
+    0.318543,
+    51.69293
+   ],
+   [
+    0.31863,
+    51.692921
+   ],
+   [
+    0.318637,
+    51.692947
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 456,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1200043094082800\">Photo</a> by rskedgell on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://commons.wikimedia.org/wiki/File:The_Leather_Bottle_Public_House_%5E_Blackmore_Tea_Rooms_-_geograph.org.uk_-_4831467.jpg\">Photo</a> by Geographer, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 38844,
+  "key": "#38844",
+  "name": "The Green Man",
+  "file": "pb_38844.glb",
+  "at": [
+   0.351311,
+   51.596086
+  ],
+  "outline": [
+   [
+    0.351132,
+    51.596117
+   ],
+   [
+    0.351273,
+    51.595998
+   ],
+   [
+    0.351326,
+    51.596022
+   ],
+   [
+    0.351368,
+    51.595986
+   ],
+   [
+    0.351491,
+    51.596041
+   ],
+   [
+    0.351308,
+    51.596197
+   ],
+   [
+    0.351132,
+    51.596117
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 425,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 30714,
+  "key": "#30714",
+  "name": "The Greyhound",
+  "file": "pb_30714.glb",
+  "at": [
+   0.315638,
+   51.5902
+  ],
+  "outline": [
+   [
+    0.315878,
+    51.590223
+   ],
+   [
+    0.315472,
+    51.590314
+   ],
+   [
+    0.315439,
+    51.590257
+   ],
+   [
+    0.315467,
+    51.59025
+   ],
+   [
+    0.315419,
+    51.590167
+   ],
+   [
+    0.315745,
+    51.590094
+   ],
+   [
+    0.315754,
+    51.590111
+   ],
+   [
+    0.315804,
+    51.5901
+   ],
+   [
+    0.315834,
+    51.590153
+   ],
+   [
+    0.315806,
+    51.590159
+   ],
+   [
+    0.315819,
+    51.590182
+   ],
+   [
+    0.31585,
+    51.590175
+   ],
+   [
+    0.315878,
+    51.590223
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 705,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 41926,
+  "key": "#41926",
+  "name": "The Olde Dog Inn",
+  "file": "pb_41926.glb",
+  "at": [
+   0.368405,
+   51.593633
+  ],
+  "outline": [
+   [
+    0.368635,
+    51.59359
+   ],
+   [
+    0.368309,
+    51.593753
+   ],
+   [
+    0.368184,
+    51.593656
+   ],
+   [
+    0.368345,
+    51.593576
+   ],
+   [
+    0.368358,
+    51.593586
+   ],
+   [
+    0.368413,
+    51.593559
+   ],
+   [
+    0.36843,
+    51.593573
+   ],
+   [
+    0.368541,
+    51.593517
+   ],
+   [
+    0.368635,
+    51.59359
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 438,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 40415,
+  "key": "#40415",
+  "name": "The Boar's Head",
+  "file": "pb_40415.glb",
+  "at": [
+   0.35394,
+   51.594777
+  ],
+  "outline": [
+   [
+    0.354005,
+    51.594849
+   ],
+   [
+    0.353808,
+    51.594783
+   ],
+   [
+    0.353876,
+    51.594705
+   ],
+   [
+    0.354073,
+    51.594771
+   ],
+   [
+    0.354005,
+    51.594849
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 505,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_Boars_Head,_Herongate_-_geograph.org.uk_-_8124147.jpg\">Photo</a> by Chris Morgan, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 109409,
+  "key": "#109409",
+  "name": "The Eagle",
+  "file": "pb_109409.glb",
+  "at": [
+   0.271349,
+   51.664166
+  ],
+  "outline": [
+   [
+    0.271291,
+    51.664194
+   ],
+   [
+    0.271169,
+    51.664178
+   ],
+   [
+    0.271198,
+    51.664063
+   ],
+   [
+    0.271462,
+    51.664094
+   ],
+   [
+    0.271447,
+    51.664154
+   ],
+   [
+    0.271517,
+    51.664166
+   ],
+   [
+    0.271489,
+    51.664276
+   ],
+   [
+    0.271461,
+    51.664273
+   ],
+   [
+    0.271451,
+    51.66428
+   ],
+   [
+    0.271274,
+    51.664239
+   ],
+   [
+    0.271291,
+    51.664194
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 423,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 110869,
+  "key": "#110869",
+  "name": "The Shepherd Inn",
+  "file": "pb_110869.glb",
+  "at": [
+   0.276119,
+   51.66301
+  ],
+  "outline": [
+   [
+    0.275973,
+    51.66306
+   ],
+   [
+    0.27593,
+    51.663051
+   ],
+   [
+    0.275956,
+    51.663003
+   ],
+   [
+    0.275993,
+    51.66301
+   ],
+   [
+    0.276039,
+    51.662924
+   ],
+   [
+    0.27629,
+    51.662975
+   ],
+   [
+    0.276238,
+    51.663072
+   ],
+   [
+    0.276196,
+    51.663063
+   ],
+   [
+    0.276182,
+    51.66309
+   ],
+   [
+    0.27598,
+    51.663048
+   ],
+   [
+    0.275973,
+    51.66306
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 603,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 119966,
+  "key": "#119966",
+  "name": "The George & Dragon",
+  "file": "pb_119966.glb",
+  "at": [
+   0.352044,
+   51.653281
+  ],
+  "outline": [
+   [
+    0.351998,
+    51.653184
+   ],
+   [
+    0.352036,
+    51.653143
+   ],
+   [
+    0.352251,
+    51.653216
+   ],
+   [
+    0.352195,
+    51.653263
+   ],
+   [
+    0.352259,
+    51.65329
+   ],
+   [
+    0.352219,
+    51.653328
+   ],
+   [
+    0.352191,
+    51.653315
+   ],
+   [
+    0.352133,
+    51.653369
+   ],
+   [
+    0.352166,
+    51.653384
+   ],
+   [
+    0.352133,
+    51.653418
+   ],
+   [
+    0.352094,
+    51.653404
+   ],
+   [
+    0.352077,
+    51.653416
+   ],
+   [
+    0.351818,
+    51.653332
+   ],
+   [
+    0.351941,
+    51.653166
+   ],
+   [
+    0.351998,
+    51.653184
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 653,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=444297127168076\">Photo</a> by laye on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=3197385057197071\">Photo</a> by laye on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 120609,
+  "key": "#120609",
+  "name": "The Plough",
+  "file": "pb_120609.glb",
+  "at": [
+   0.358438,
+   51.655955
+  ],
+  "outline": [
+   [
+    0.358471,
+    51.656059
+   ],
+   [
+    0.358263,
+    51.655955
+   ],
+   [
+    0.358357,
+    51.655883
+   ],
+   [
+    0.358408,
+    51.655908
+   ],
+   [
+    0.358485,
+    51.655849
+   ],
+   [
+    0.358552,
+    51.655883
+   ],
+   [
+    0.358503,
+    51.655921
+   ],
+   [
+    0.358593,
+    51.655966
+   ],
+   [
+    0.358471,
+    51.656059
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 554,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=553738043163856\">Photo</a> by laye on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 120582,
+  "key": "#120582",
+  "name": "The Prince of Wales",
+  "file": "pb_120582.glb",
+  "at": [
+   0.357191,
+   51.65542
+  ],
+  "outline": [
+   [
+    0.357185,
+    51.65538
+   ],
+   [
+    0.357258,
+    51.655316
+   ],
+   [
+    0.357352,
+    51.655356
+   ],
+   [
+    0.357165,
+    51.655522
+   ],
+   [
+    0.357032,
+    51.655465
+   ],
+   [
+    0.357146,
+    51.655363
+   ],
+   [
+    0.357185,
+    51.65538
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 517,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=725317298683443\">Photo</a> by laye on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=407574891307753\">Photo</a> by laye on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 98094,
+  "key": "#98094",
+  "name": "The Alma Arms",
+  "file": "pb_98094.glb",
+  "at": [
+   0.231036,
+   51.642445
+  ],
+  "outline": [
+   [
+    0.23098,
+    51.642626
+   ],
+   [
+    0.230804,
+    51.642564
+   ],
+   [
+    0.231078,
+    51.642269
+   ],
+   [
+    0.231289,
+    51.642345
+   ],
+   [
+    0.231247,
+    51.64239
+   ],
+   [
+    0.231212,
+    51.642377
+   ],
+   [
+    0.23098,
+    51.642626
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 512,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 62780,
+  "key": "#62780",
+  "name": "The Rabbits",
+  "file": "pb_62780.glb",
+  "at": [
+   0.168861,
+   51.648343
+  ],
+  "outline": [
+   [
+    0.16872,
+    51.648295
+   ],
+   [
+    0.16899,
+    51.648243
+   ],
+   [
+    0.169016,
+    51.648294
+   ],
+   [
+    0.168894,
+    51.648318
+   ],
+   [
+    0.168907,
+    51.648344
+   ],
+   [
+    0.168993,
+    51.648327
+   ],
+   [
+    0.169022,
+    51.648385
+   ],
+   [
+    0.168749,
+    51.648438
+   ],
+   [
+    0.168709,
+    51.648359
+   ],
+   [
+    0.168749,
+    51.648351
+   ],
+   [
+    0.16872,
+    51.648295
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 486,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 89061,
+  "key": "#89061",
+  "name": "The Woodman",
+  "file": "pb_89061.glb",
+  "at": [
+   0.213094,
+   51.676053
+  ],
+  "outline": [
+   [
+    0.213126,
+    51.676176
+   ],
+   [
+    0.212965,
+    51.676079
+   ],
+   [
+    0.213021,
+    51.676044
+   ],
+   [
+    0.212927,
+    51.675977
+   ],
+   [
+    0.213008,
+    51.67594
+   ],
+   [
+    0.212979,
+    51.675915
+   ],
+   [
+    0.213024,
+    51.675894
+   ],
+   [
+    0.213068,
+    51.675933
+   ],
+   [
+    0.213023,
+    51.675953
+   ],
+   [
+    0.213105,
+    51.676017
+   ],
+   [
+    0.213144,
+    51.675995
+   ],
+   [
+    0.213281,
+    51.676077
+   ],
+   [
+    0.213126,
+    51.676176
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 420,
+  "source": "open photos",
+  "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_Woodman_sign_-_geograph.org.uk_-_5298833.jpg\">Photo</a> by Oast House Archive, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>"
+ },
+ {
+  "plot": 69968,
+  "key": "#69968",
+  "name": "Top Oak",
+  "file": "pb_69968.glb",
+  "at": [
+   0.182681,
+   51.628323
+  ],
+  "outline": [
+   [
+    0.182667,
+    51.628268
+   ],
+   [
+    0.182806,
+    51.628243
+   ],
+   [
+    0.182852,
+    51.628323
+   ],
+   [
+    0.182723,
+    51.628351
+   ],
+   [
+    0.182696,
+    51.62831
+   ],
+   [
+    0.182653,
+    51.628316
+   ],
+   [
+    0.182736,
+    51.628381
+   ],
+   [
+    0.182686,
+    51.628421
+   ],
+   [
+    0.182495,
+    51.628336
+   ],
+   [
+    0.18257,
+    51.628291
+   ],
+   [
+    0.182667,
+    51.628268
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 395,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 69751,
+  "key": "#69751",
+  "name": "The Royal Oak",
+  "file": "pb_69751.glb",
+  "at": [
+   0.182663,
+   51.617848
+  ],
+  "outline": [
+   [
+    0.182718,
+    51.617929
+   ],
+   [
+    0.182607,
+    51.617929
+   ],
+   [
+    0.182605,
+    51.617779
+   ],
+   [
+    0.182658,
+    51.617778
+   ],
+   [
+    0.182658,
+    51.617757
+   ],
+   [
+    0.182716,
+    51.617756
+   ],
+   [
+    0.182718,
+    51.617929
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 567,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=498841247933211\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=768165790504989\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 142460,
+  "key": "#142460",
+  "name": "The Good Intent",
+  "file": "pb_142460.glb",
+  "at": [
+   0.202901,
+   51.540606
+  ],
+  "outline": [
+   [
+    0.202937,
+    51.540764
+   ],
+   [
+    0.202837,
+    51.540771
+   ],
+   [
+    0.202775,
+    51.540593
+   ],
+   [
+    0.202754,
+    51.540596
+   ],
+   [
+    0.202739,
+    51.540554
+   ],
+   [
+    0.202794,
+    51.540529
+   ],
+   [
+    0.202792,
+    51.540521
+   ],
+   [
+    0.202876,
+    51.540486
+   ],
+   [
+    0.202963,
+    51.540479
+   ],
+   [
+    0.203012,
+    51.540487
+   ],
+   [
+    0.203059,
+    51.540613
+   ],
+   [
+    0.203039,
+    51.540616
+   ],
+   [
+    0.20305,
+    51.540645
+   ],
+   [
+    0.202934,
+    51.540661
+   ],
+   [
+    0.202947,
+    51.540697
+   ],
+   [
+    0.202931,
+    51.5407
+   ],
+   [
+    0.202942,
+    51.540731
+   ],
+   [
+    0.202926,
+    51.540733
+   ],
+   [
+    0.202937,
+    51.540764
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 566,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 138807,
+  "key": "#138807",
+  "name": "The Hoop",
+  "file": "pb_138807.glb",
+  "at": [
+   0.445627,
+   51.664464
+  ],
+  "outline": [
+   [
+    0.445676,
+    51.664495
+   ],
+   [
+    0.445588,
+    51.664552
+   ],
+   [
+    0.445481,
+    51.664496
+   ],
+   [
+    0.445644,
+    51.664379
+   ],
+   [
+    0.445695,
+    51.664402
+   ],
+   [
+    0.445716,
+    51.664399
+   ],
+   [
+    0.445765,
+    51.66443
+   ],
+   [
+    0.445767,
+    51.66445
+   ],
+   [
+    0.445676,
+    51.664495
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 398,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 138749,
+  "key": "#138749",
+  "name": "The Bear Inn",
+  "file": "pb_138749.glb",
+  "at": [
+   0.442957,
+   51.663366
+  ],
+  "outline": [
+   [
+    0.443104,
+    51.663422
+   ],
+   [
+    0.443005,
+    51.663494
+   ],
+   [
+    0.442801,
+    51.663396
+   ],
+   [
+    0.442833,
+    51.663367
+   ],
+   [
+    0.442798,
+    51.663344
+   ],
+   [
+    0.442991,
+    51.663214
+   ],
+   [
+    0.443042,
+    51.663247
+   ],
+   [
+    0.442957,
+    51.663307
+   ],
+   [
+    0.443007,
+    51.663341
+   ],
+   [
+    0.443067,
+    51.663312
+   ],
+   [
+    0.443117,
+    51.663344
+   ],
+   [
+    0.443059,
+    51.663379
+   ],
+   [
+    0.443069,
+    51.663387
+   ],
+   [
+    0.443045,
+    51.663396
+   ],
+   [
+    0.443104,
+    51.663422
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 527,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 138716,
+  "key": "#138716",
+  "name": "The Harvard Inn",
+  "file": "pb_138716.glb",
+  "at": [
+   0.442013,
+   51.663649
+  ],
+  "outline": [
+   [
+    0.441884,
+    51.66361
+   ],
+   [
+    0.441904,
+    51.663611
+   ],
+   [
+    0.441917,
+    51.663563
+   ],
+   [
+    0.442168,
+    51.663579
+   ],
+   [
+    0.442157,
+    51.663695
+   ],
+   [
+    0.44217,
+    51.663765
+   ],
+   [
+    0.442084,
+    51.66377
+   ],
+   [
+    0.442082,
+    51.663714
+   ],
+   [
+    0.441949,
+    51.663705
+   ],
+   [
+    0.441949,
+    51.663693
+   ],
+   [
+    0.441812,
+    51.663685
+   ],
+   [
+    0.441826,
+    51.663584
+   ],
+   [
+    0.441887,
+    51.663585
+   ],
+   [
+    0.441884,
+    51.66361
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 651,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 137081,
+  "key": "#137081",
+  "name": "The Old Kings Head",
+  "file": "pb_137081.glb",
+  "at": [
+   0.4367,
+   51.65136
+  ],
+  "outline": [
+   [
+    0.436692,
+    51.651472
+   ],
+   [
+    0.436602,
+    51.651484
+   ],
+   [
+    0.436583,
+    51.651395
+   ],
+   [
+    0.436637,
+    51.65139
+   ],
+   [
+    0.436603,
+    51.65126
+   ],
+   [
+    0.436773,
+    51.651243
+   ],
+   [
+    0.436808,
+    51.65138
+   ],
+   [
+    0.436839,
+    51.651422
+   ],
+   [
+    0.436684,
+    51.651447
+   ],
+   [
+    0.436692,
+    51.651472
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 610,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 127748,
+  "key": "#127748",
+  "name": "The Red Lion",
+  "file": "pb_127748.glb",
+  "at": [
+   0.40782,
+   51.687243
+  ],
+  "outline": [
+   [
+    0.407928,
+    51.687324
+   ],
+   [
+    0.40765,
+    51.687247
+   ],
+   [
+    0.407711,
+    51.687162
+   ],
+   [
+    0.407989,
+    51.687239
+   ],
+   [
+    0.407928,
+    51.687324
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 399,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 118944,
+  "key": "#118944",
+  "name": "Railway Hotel",
+  "file": "pb_118944.glb",
+  "at": [
+   0.340683,
+   51.568523
+  ],
+  "outline": [
+   [
+    0.340741,
+    51.568598
+   ],
+   [
+    0.340554,
+    51.568578
+   ],
+   [
+    0.340575,
+    51.568499
+   ],
+   [
+    0.340682,
+    51.56851
+   ],
+   [
+    0.340706,
+    51.568422
+   ],
+   [
+    0.340786,
+    51.568431
+   ],
+   [
+    0.340741,
+    51.568598
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 543,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 121680,
+  "key": "#121680",
+  "name": "Dog & Partridge",
+  "file": "pb_121680.glb",
+  "at": [
+   0.374183,
+   51.536249
+  ],
+  "outline": [
+   [
+    0.374125,
+    51.53614
+   ],
+   [
+    0.374341,
+    51.53621
+   ],
+   [
+    0.374209,
+    51.536367
+   ],
+   [
+    0.3741,
+    51.536332
+   ],
+   [
+    0.374124,
+    51.536304
+   ],
+   [
+    0.374045,
+    51.536278
+   ],
+   [
+    0.37408,
+    51.536236
+   ],
+   [
+    0.374052,
+    51.536227
+   ],
+   [
+    0.374125,
+    51.53614
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 457,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=372328160782566\">Photo</a> by 111015804463313 on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 120358,
+  "key": "#120358",
+  "name": "The Halfway House",
+  "file": "pb_120358.glb",
+  "at": [
+   0.355505,
+   51.580007
+  ],
+  "outline": [
+   [
+    0.355402,
+    51.579948
+   ],
+   [
+    0.355195,
+    51.579926
+   ],
+   [
+    0.355217,
+    51.579845
+   ],
+   [
+    0.355758,
+    51.579902
+   ],
+   [
+    0.355693,
+    51.580139
+   ],
+   [
+    0.355544,
+    51.580124
+   ],
+   [
+    0.355522,
+    51.580205
+   ],
+   [
+    0.355337,
+    51.580185
+   ],
+   [
+    0.355402,
+    51.579948
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 698,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1531507983858791\">Photo</a> by adam2 on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": 121170,
+  "key": "#121170",
+  "name": "Ye Olde Plough House",
+  "file": "pb_121170.glb",
+  "at": [
+   0.36688,
+   51.553204
+  ],
+  "outline": [
+   [
+    0.366357,
+    51.553116
+   ],
+   [
+    0.366389,
+    51.553031
+   ],
+   [
+    0.366588,
+    51.553104
+   ],
+   [
+    0.366744,
+    51.552949
+   ],
+   [
+    0.36705,
+    51.553057
+   ],
+   [
+    0.367031,
+    51.553086
+   ],
+   [
+    0.367154,
+    51.553129
+   ],
+   [
+    0.367167,
+    51.55312
+   ],
+   [
+    0.367271,
+    51.553149
+   ],
+   [
+    0.367249,
+    51.553168
+   ],
+   [
+    0.367287,
+    51.553182
+   ],
+   [
+    0.367249,
+    51.553217
+   ],
+   [
+    0.367214,
+    51.553207
+   ],
+   [
+    0.367148,
+    51.553317
+   ],
+   [
+    0.367079,
+    51.553294
+   ],
+   [
+    0.367053,
+    51.553404
+   ],
+   [
+    0.367104,
+    51.553415
+   ],
+   [
+    0.367024,
+    51.553555
+   ],
+   [
+    0.366855,
+    51.553527
+   ],
+   [
+    0.366907,
+    51.55332
+   ],
+   [
+    0.366956,
+    51.5533
+   ],
+   [
+    0.366357,
+    51.553116
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 866,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 128739,
+  "key": "#128739",
+  "name": "The Four Seasons",
+  "file": "pb_128739.glb",
+  "at": [
+   0.410892,
+   51.575503
+  ],
+  "outline": [
+   [
+    0.411107,
+    51.575688
+   ],
+   [
+    0.410571,
+    51.575627
+   ],
+   [
+    0.410624,
+    51.57544
+   ],
+   [
+    0.410702,
+    51.575382
+   ],
+   [
+    0.410809,
+    51.575323
+   ],
+   [
+    0.410911,
+    51.575323
+   ],
+   [
+    0.411182,
+    51.575362
+   ],
+   [
+    0.411107,
+    51.575688
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 531,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 136057,
+  "key": "#136057",
+  "name": "The Noak Bridge",
+  "file": "pb_136057.glb",
+  "at": [
+   0.438657,
+   51.588436
+  ],
+  "outline": [
+   [
+    0.438532,
+    51.588469
+   ],
+   [
+    0.438534,
+    51.588463
+   ],
+   [
+    0.438427,
+    51.588449
+   ],
+   [
+    0.438463,
+    51.588341
+   ],
+   [
+    0.438756,
+    51.588379
+   ],
+   [
+    0.438753,
+    51.588389
+   ],
+   [
+    0.438864,
+    51.588403
+   ],
+   [
+    0.438816,
+    51.588547
+   ],
+   [
+    0.438654,
+    51.588526
+   ],
+   [
+    0.438667,
+    51.588486
+   ],
+   [
+    0.438532,
+    51.588469
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 721,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 144233,
+  "key": "#144233",
+  "name": "Plough & Tractor",
+  "file": "pb_144233.glb",
+  "at": [
+   0.442032,
+   51.572635
+  ],
+  "outline": [
+   [
+    0.442075,
+    51.572761
+   ],
+   [
+    0.441895,
+    51.572747
+   ],
+   [
+    0.441941,
+    51.572511
+   ],
+   [
+    0.442171,
+    51.572528
+   ],
+   [
+    0.44213,
+    51.572741
+   ],
+   [
+    0.44208,
+    51.572737
+   ],
+   [
+    0.442075,
+    51.572761
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 465,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 614,
+  "key": "#614",
+  "name": "The Gardeners Arms",
+  "file": "pb_614.glb",
+  "at": [
+   0.299203,
+   51.619171
+  ],
+  "outline": [
+   [
+    0.299092,
+    51.619245
+   ],
+   [
+    0.299132,
+    51.619163
+   ],
+   [
+    0.299158,
+    51.619167
+   ],
+   [
+    0.299218,
+    51.619043
+   ],
+   [
+    0.299295,
+    51.619057
+   ],
+   [
+    0.299235,
+    51.619181
+   ],
+   [
+    0.299278,
+    51.619189
+   ],
+   [
+    0.299238,
+    51.619272
+   ],
+   [
+    0.299156,
+    51.619257
+   ],
+   [
+    0.299092,
+    51.619245
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 486,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 1656,
+  "key": "#1656",
+  "name": "Teriss Bar",
+  "file": "pb_1656.glb",
+  "at": [
+   0.300073,
+   51.619399
+  ],
+  "outline": [
+   [
+    0.29999,
+    51.619421
+   ],
+   [
+    0.300125,
+    51.619445
+   ],
+   [
+    0.300157,
+    51.619378
+   ],
+   [
+    0.300022,
+    51.619353
+   ],
+   [
+    0.29999,
+    51.619421
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 351,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 91471,
+  "key": "#91471",
+  "name": "Monty's Bar",
+  "file": "pb_91471.glb",
+  "at": [
+   0.219173,
+   51.568457
+  ],
+  "outline": [
+   [
+    0.219191,
+    51.568433
+   ],
+   [
+    0.21932,
+    51.568399
+   ],
+   [
+    0.219349,
+    51.568439
+   ],
+   [
+    0.219055,
+    51.568518
+   ],
+   [
+    0.219016,
+    51.568463
+   ],
+   [
+    0.219181,
+    51.568419
+   ],
+   [
+    0.219191,
+    51.568433
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 370,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 91273,
+  "key": "#91273",
+  "name": "Frankies Wine Bar",
+  "file": "pb_91273.glb",
+  "at": [
+   0.221023,
+   51.560626
+  ],
+  "outline": [
+   [
+    0.221253,
+    51.560823
+   ],
+   [
+    0.220955,
+    51.560831
+   ],
+   [
+    0.220797,
+    51.560427
+   ],
+   [
+    0.221085,
+    51.560419
+   ],
+   [
+    0.221253,
+    51.560823
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1085,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 117872,
+  "key": "#117872",
+  "name": "The Prince Albert",
+  "file": "pb_117872.glb",
+  "at": [
+   0.318074,
+   51.692615
+  ],
+  "outline": [
+   [
+    0.318178,
+    51.692645
+   ],
+   [
+    0.317995,
+    51.692668
+   ],
+   [
+    0.317969,
+    51.692585
+   ],
+   [
+    0.318153,
+    51.692563
+   ],
+   [
+    0.318178,
+    51.692645
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 345,
+  "source": "open photos",
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=2220251868123498\">Photo</a> by rskedgell on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1928540677356596\">Photo</a> by rskedgell on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
+ },
+ {
+  "plot": null,
+  "key": null,
+  "name": "The Cock Tavern",
+  "file": "pb_new_5.glb",
+  "at": [
+   0.245678,
+   51.705536
+  ],
+  "outline": [
+   [
+    0.245582,
+    51.705578
+   ],
+   [
+    0.245582,
+    51.705489
+   ],
+   [
+    0.245719,
+    51.705489
+   ],
+   [
+    0.245719,
+    51.705502
+   ],
+   [
+    0.245777,
+    51.705502
+   ],
+   [
+    0.245777,
+    51.705583
+   ],
+   [
+    0.245719,
+    51.705583
+   ],
+   [
+    0.245719,
+    51.705578
+   ],
+   [
+    0.245582,
+    51.705578
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 394,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": null,
+  "key": null,
+  "name": "The Bakers Arms",
+  "file": "pb_new_2.glb",
+  "at": [
+   0.447898,
+   51.66502
+  ],
+  "outline": [
+   [
+    0.447734,
+    51.665018
+   ],
+   [
+    0.447919,
+    51.66494
+   ],
+   [
+    0.448037,
+    51.665047
+   ],
+   [
+    0.447915,
+    51.665099
+   ],
+   [
+    0.447836,
+    51.665027
+   ],
+   [
+    0.447773,
+    51.665054
+   ],
+   [
+    0.447734,
+    51.665018
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 424,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": null,
+  "key": null,
+  "name": "The White Hart",
+  "file": "pb_new_3.glb",
+  "at": [
+   0.43423,
+   51.683717
+  ],
+  "outline": [
+   [
+    0.434127,
+    51.683847
+   ],
+   [
+    0.434081,
+    51.68374
+   ],
+   [
+    0.434007,
+    51.683752
+   ],
+   [
+    0.433977,
+    51.683682
+   ],
+   [
+    0.434178,
+    51.683649
+   ],
+   [
+    0.434165,
+    51.683617
+   ],
+   [
+    0.434279,
+    51.683599
+   ],
+   [
+    0.434263,
+    51.683562
+   ],
+   [
+    0.434322,
+    51.683552
+   ],
+   [
+    0.434377,
+    51.683684
+   ],
+   [
+    0.43441,
+    51.683678
+   ],
+   [
+    0.434439,
+    51.683747
+   ],
+   [
+    0.434394,
+    51.683754
+   ],
+   [
+    0.434413,
+    51.683801
+   ],
+   [
+    0.434127,
+    51.683847
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 501,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": null,
+  "key": null,
+  "name": "Brentwood Brewing Tap Room",
+  "file": "pb_new_4.glb",
+  "at": [
+   0.285521,
+   51.628145
+  ],
+  "outline": [
+   [
+    0.28528,
+    51.628226
+   ],
+   [
+    0.285795,
+    51.628149
+   ],
+   [
+    0.285763,
+    51.628064
+   ],
+   [
+    0.285727,
+    51.628069
+   ],
+   [
+    0.285444,
+    51.628112
+   ],
+   [
+    0.285247,
+    51.628141
+   ],
+   [
+    0.28528,
+    51.628226
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 369,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ }
+]

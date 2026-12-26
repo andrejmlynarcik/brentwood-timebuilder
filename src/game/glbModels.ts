@@ -6895,6 +6895,414 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   "#144702": { url: "/models/dl_144702.glb", at: [0.459193, 51.587701], rotation: 0 },
   // Hunter Motor Group, Laindon
   "#144717": { url: "/models/dl_144717.glb", at: [0.460582, 51.589144], rotation: 0 },
+  // Pubs in every town, modelled Dec 2026 (tools/blender/pubs/): outlines, EA LIDAR heights and
+  // open photos where there were any.
+  // Chestnut Pub & Kitchen
+  "#33112": { url: "/models/pb_33112.glb", at: [0.327479, 51.612552], rotation: 0 },
+  // The Duchess & Dressmaker
+  "#28900": { url: "/models/pb_28900.glb", at: [0.298268, 51.619612], rotation: 0 },
+  // The Essex Arms
+  "#28477": { url: "/models/pb_28477.glb", at: [0.299266, 51.612934], rotation: 0 },
+  // The Brave Nelson
+  "#618": { url: "/models/pb_618.glb", at: [0.307573, 51.608968], rotation: 0 },
+  // The Brewery Tap
+  "#28705": { url: "/models/pb_28705.glb", at: [0.299733, 51.616506], rotation: 0 },
+  // The Peasants' Revolt
+  "#755": { url: "/models/pb_755.glb", at: [0.299429, 51.615601], rotation: 0 },
+  // Zebrano
+  "#145006": { url: "/models/pb_145006.glb", at: [0.299408, 51.615057], rotation: 0 },
+  // Rumours
+  "#757": { url: "/models/pb_757.glb", at: [0.299815, 51.615305], rotation: 0 },
+  // Toby Carvery Brentwood
+  "#270": { url: "/models/pb_270.glb", at: [0.308739, 51.618882], rotation: 0 },
+  // Charlie's Bar
+  "#28103": { url: "/models/pb_28103.glb", at: [0.29755, 51.60701], rotation: 0 },
+  // Harvester Golden Fleece
+  "#23413": {
+    url: "/models/pb_23413.glb",
+    at: [0.277406, 51.613005],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_Golden_Fleece_-_geograph.org.uk_-_7825862.jpg\">Photo</a> by Des Blenkinsopp, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>',
+  },
+  // The Nags Head
+  "#22821": {
+    url: "/models/pb_22821.glb",
+    at: [0.271652, 51.610714],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_Nag%27s_Head_Public_House_-_geograph.org.uk_-_4680804.jpg\">Photo</a> by Geographer, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_Nag%27s_Head,_Brook_Street_-_geograph.org.uk_-_5523991.jpg\">Photo</a> by David Howard, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_Nags_Head,_Brook_Street_-_geograph.org.uk_-_7826500.jpg\">Photo</a> by Des Blenkinsopp, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>',
+  },
+  // The Thatchers Arms
+  "#24233": {
+    url: "/models/pb_24233.glb",
+    at: [0.284217, 51.593061],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:Old_Transport_%5E_Thatchers_Arms_-_geograph.org.uk_-_6096903.jpg\">Photo</a> by Glyn Baker, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_Thatchers_Arms,_Great_Warley_-_geograph.org.uk_-_7275338.jpg\">Photo</a> by JThomas, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>',
+  },
+  // The Bull
+  "#23303": { url: "/models/pb_23303.glb", at: [0.274304, 51.611931], rotation: 0 },
+  // The Black Horse
+  "#23898": { url: "/models/pb_23898.glb", at: [0.278235, 51.638175], rotation: 0 },
+  // The Rose & Crown
+  "#23971": {
+    url: "/models/pb_23971.glb",
+    at: [0.280211, 51.63704],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=294906268858999\">Photo</a> by essexboy on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=211963557115231\">Photo</a> by essexboy on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The White Horse
+  "#22110": {
+    url: "/models/pb_22110.glb",
+    at: [0.258374, 51.640382],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=2475739626126680\">Photo</a> by IpswichEdits on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=1249869503351658\">Photo</a> by IpswichEdits on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Rose
+  "#34607": {
+    url: "/models/pb_34607.glb",
+    at: [0.327224, 51.637803],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=1457301648620664\">Photo</a> by IpswichEdits on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=671617989188382\">Photo</a> by IpswichEdits on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Chequers
+  "#39864": { url: "/models/pb_39864.glb", at: [0.351849, 51.633093], rotation: 0 },
+  // Coach & Horses
+  "#48794": { url: "/models/pb_48794.glb", at: [0.418154, 51.624675], rotation: 0 },
+  // The Inn on the Green
+  "#45749": { url: "/models/pb_45749.glb", at: [0.408999, 51.631601], rotation: 0 },
+  // The Duke's Head
+  "#46311": { url: "/models/pb_46311.glb", at: [0.413739, 51.608526], rotation: 0 },
+  // The Duke of York
+  "#52783": { url: "/models/pb_52783.glb", at: [0.435036, 51.61244], rotation: 0 },
+  // The Forge
+  "#48060": { url: "/models/pb_48060.glb", at: [0.414058, 51.637248], rotation: 0 },
+  // Billericay Brewing Company
+  "#48795": { url: "/models/pb_48795.glb", at: [0.418189, 51.623634], rotation: 0 },
+  // The King's Head
+  "#52905": {
+    url: "/models/pb_52905.glb",
+    at: [0.438394, 51.609735],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_King%27s_Head,_Billericay_-_geograph.org.uk_-_6151864.jpg\">Photo</a> by JThomas, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>',
+  },
+  // The Cricketers
+  "#122361": { url: "/models/pb_122361.glb", at: [0.3695, 51.685438], rotation: 0 },
+  // The Viper
+  "#122428": {
+    url: "/models/pb_122428.glb",
+    at: [0.372021, 51.691387],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_Viper,_Mill_Green_-_geograph.org.uk_-_6030165.jpg\">Photo</a> by David Howard, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>',
+  },
+  // The Stag
+  "#102891": {
+    url: "/models/pb_102891.glb",
+    at: [0.246706, 51.696513],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=976756703065343\">Photo</a> by essexboy on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Forresters Arms
+  "#107384": { url: "/models/pb_107384.glb", at: [0.265545, 51.710811], rotation: 0 },
+  // The Goose
+  "#67688": { url: "/models/pb_67688.glb", at: [0.18402, 51.574739], rotation: 0 },
+  // The Havering Well
+  "#63491": {
+    url: "/models/pb_63491.glb",
+    at: [0.177398, 51.565858],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=2009725349210972\">Photo</a> by rskedgell on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_Havering_Well,_Rush_Green,_Romford_-_geograph.org.uk_-_6149914.jpg\">Photo</a> by JThomas, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>',
+  },
+  // The Mawney Arms
+  "#60307": { url: "/models/pb_60307.glb", at: [0.171554, 51.578999], rotation: 0 },
+  // The Crown
+  "#71516": {
+    url: "/models/pb_71516.glb",
+    at: [0.188587, 51.565561],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=733790492350706\">Photo</a> by southglos on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=1090852469603969\">Photo</a> by southglos on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=593333903803278\">Photo</a> by southglos on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Sun
+  "#63980": {
+    url: "/models/pb_63980.glb",
+    at: [0.176067, 51.57529],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=492678980573447\">Photo</a> by southglos on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=1252973776419180\">Photo</a> by southglos on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Victoria
+  "#72694": {
+    url: "/models/pb_72694.glb",
+    at: [0.188729, 51.575373],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=310654207271034\">Photo</a> by essexboy on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=333648548321057\">Photo</a> by essexboy on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Wheatsheaf
+  "#71782": { url: "/models/pb_71782.glb", at: [0.187591, 51.571736], rotation: 0 },
+  // Harvester Compasses
+  "#86532": { url: "/models/pb_86532.glb", at: [0.209299, 51.557796], rotation: 0 },
+  // The Chequers
+  "#91479": {
+    url: "/models/pb_91479.glb",
+    at: [0.219552, 51.568194],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_Chequers_-_geograph.org.uk_-_6313281.jpg\">Photo</a> by Oast House Archive, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>',
+  },
+  // The Harrow
+  "#82318": { url: "/models/pb_82318.glb", at: [0.204876, 51.564835], rotation: 0 },
+  // Hop Inn
+  "#91499": { url: "/models/pb_91499.glb", at: [0.220239, 51.56776], rotation: 0 },
+  // The Golden Crane
+  "#108765": { url: "/models/pb_108765.glb", at: [0.266542, 51.568892], rotation: 0 },
+  // The Royal Oak
+  "#113640": { url: "/models/pb_113640.glb", at: [0.298216, 51.523474], rotation: 0 },
+  // Huntsman & Hounds
+  "#103532": {
+    url: "/models/pb_103532.glb",
+    at: [0.25201, 51.54266],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:Huntsman_and_Hounds,_Upminster,_RM14.jpg\">Photo</a> by Ewan-M, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Jobber's Rest
+  "#107807": {
+    url: "/models/pb_107807.glb",
+    at: [0.272972, 51.557756],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_Jobber%27s_Rest_Pub_Brasserie,_Upminster_-_geograph.org.uk_-_6150790.jpg\">Photo</a> by JThomas, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>',
+  },
+  // The Optimist Tavern
+  "#95842": {
+    url: "/models/pb_95842.glb",
+    at: [0.233848, 51.548757],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_Optimist_pub,_Upminster_-_geograph.org.uk_-_8023497.jpg\">Photo</a> by David Howard, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:Optimist_Tavern,_Upminster,_RM14.jpg\">Photo</a> by Ewan-M, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Plough
+  "#107824": {
+    url: "/models/pb_107824.glb",
+    at: [0.266471, 51.562159],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:Plough,_Upminster,_RM14.jpg\">Photo</a> by Ewan-M, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:Plough,_Upminster,_RM14_-_2025-10-26.jpg\">Photo</a> by Ewan-M, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Thatched House
+  "#109812": { url: "/models/pb_109812.glb", at: [0.27626, 51.55772], rotation: 0 },
+  // The Windmill
+  "#99077": {
+    url: "/models/pb_99077.glb",
+    at: [0.239038, 51.558654],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:Upminster_Bridge_,_%22The_Windmill%22_public_house_-_geograph.org.uk_-_6082678.jpg\">Photo</a> by Jim Osley, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:Windmill,_Upminster,_RM14.jpg\">Photo</a> by Ewan-M, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:Windmill,_Upminster,_2025-10-26.jpg\">Photo</a> by Ewan-M, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // Upminster TapRoom
+  "#102342": {
+    url: "/models/pb_102342.glb",
+    at: [0.251625, 51.556012],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=3209777272606497\">Photo</a> by rskedgell on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:Upminster_Taproom,_Upminster,_RM14.jpg\">Photo</a> by Ewan-M, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Ardleigh
+  "#13359": { url: "/models/pb_13359.glb", at: [0.220968, 51.584423], rotation: 0 },
+  // The New Inn
+  "#11111": {
+    url: "/models/pb_11111.glb",
+    at: [0.211917, 51.582163],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_New_Inn,_Squirrels_Heath_Lane_-_geograph.org.uk_-_7828123.jpg\">Photo</a> by Des Blenkinsopp, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>',
+  },
+  // Array
+  "#20981": { url: "/models/pb_20981.glb", at: [0.244862, 51.591548], rotation: 0 },
+  // The Alderman
+  "#14307": { url: "/models/pb_14307.glb", at: [0.218552, 51.60522], rotation: 0 },
+  // The Aspen Tree
+  "#65825": {
+    url: "/models/pb_65825.glb",
+    at: [0.177271, 51.60034],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=1442312290127971\">Photo</a> by IpswichEdits on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=1707888693510860\">Photo</a> by IpswichEdits on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Orange Tree
+  "#69718": {
+    url: "/models/pb_69718.glb",
+    at: [0.181035, 51.613699],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=3318558458370602\">Photo</a> by essexboy on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=484328249548929\">Photo</a> by essexboy on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Bell & Gate
+  "#58074": {
+    url: "/models/pb_58074.glb",
+    at: [0.164406, 51.596117],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=1718854942071868\">Photo</a> by southglos on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=24958942407029337\">Photo</a> by southglos on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Colley Rowe Inn
+  "#57889": {
+    url: "/models/pb_57889.glb",
+    at: [0.160913, 51.598931],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=1870774843466740\">Photo</a> by southglos on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=739666071811902\">Photo</a> by southglos on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // Tipples
+  "#58007": {
+    url: "/models/pb_58007.glb",
+    at: [0.163157, 51.599781],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=3196136357245464\">Photo</a> by IpswichEdits on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // Bricklayers Arms
+  "#113128": { url: "/models/pb_113128.glb", at: [0.291462, 51.680909], rotation: 0 },
+  // The Leather Bottle
+  "#117903": {
+    url: "/models/pb_117903.glb",
+    at: [0.318614, 51.692991],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=1200043094082800\">Photo</a> by rskedgell on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_Leather_Bottle_Public_House_%5E_Blackmore_Tea_Rooms_-_geograph.org.uk_-_4831467.jpg\">Photo</a> by Geographer, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>',
+  },
+  // The Green Man
+  "#38844": { url: "/models/pb_38844.glb", at: [0.351311, 51.596086], rotation: 0 },
+  // The Greyhound
+  "#30714": { url: "/models/pb_30714.glb", at: [0.315638, 51.5902], rotation: 0 },
+  // The Olde Dog Inn
+  "#41926": { url: "/models/pb_41926.glb", at: [0.368405, 51.593633], rotation: 0 },
+  // The Boar's Head
+  "#40415": {
+    url: "/models/pb_40415.glb",
+    at: [0.35394, 51.594777],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_Boars_Head,_Herongate_-_geograph.org.uk_-_8124147.jpg\">Photo</a> by Chris Morgan, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>',
+  },
+  // The Eagle
+  "#109409": { url: "/models/pb_109409.glb", at: [0.271349, 51.664166], rotation: 0 },
+  // The Shepherd Inn
+  "#110869": { url: "/models/pb_110869.glb", at: [0.276119, 51.66301], rotation: 0 },
+  // The George & Dragon
+  "#119966": {
+    url: "/models/pb_119966.glb",
+    at: [0.352044, 51.653281],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=444297127168076\">Photo</a> by laye on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=3197385057197071\">Photo</a> by laye on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Plough
+  "#120609": {
+    url: "/models/pb_120609.glb",
+    at: [0.358438, 51.655955],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=553738043163856\">Photo</a> by laye on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Prince of Wales
+  "#120582": {
+    url: "/models/pb_120582.glb",
+    at: [0.357191, 51.65542],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=725317298683443\">Photo</a> by laye on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=407574891307753\">Photo</a> by laye on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Alma Arms
+  "#98094": { url: "/models/pb_98094.glb", at: [0.231036, 51.642445], rotation: 0 },
+  // The Rabbits
+  "#62780": { url: "/models/pb_62780.glb", at: [0.168861, 51.648343], rotation: 0 },
+  // The Woodman
+  "#89061": {
+    url: "/models/pb_89061.glb",
+    at: [0.213094, 51.676053],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://commons.wikimedia.org/wiki/File:The_Woodman_sign_-_geograph.org.uk_-_5298833.jpg\">Photo</a> by Oast House Archive, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>',
+  },
+  // Top Oak
+  "#69968": { url: "/models/pb_69968.glb", at: [0.182681, 51.628323], rotation: 0 },
+  // The Royal Oak
+  "#69751": {
+    url: "/models/pb_69751.glb",
+    at: [0.182663, 51.617848],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=498841247933211\">Photo</a> by essexboy on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=768165790504989\">Photo</a> by essexboy on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Good Intent
+  "#142460": { url: "/models/pb_142460.glb", at: [0.202901, 51.540606], rotation: 0 },
+  // The Hoop
+  "#138807": { url: "/models/pb_138807.glb", at: [0.445627, 51.664464], rotation: 0 },
+  // The Bear Inn
+  "#138749": { url: "/models/pb_138749.glb", at: [0.442957, 51.663366], rotation: 0 },
+  // The Harvard Inn
+  "#138716": { url: "/models/pb_138716.glb", at: [0.442013, 51.663649], rotation: 0 },
+  // The Old Kings Head
+  "#137081": { url: "/models/pb_137081.glb", at: [0.4367, 51.65136], rotation: 0 },
+  // The Red Lion
+  "#127748": { url: "/models/pb_127748.glb", at: [0.40782, 51.687243], rotation: 0 },
+  // Railway Hotel
+  "#118944": { url: "/models/pb_118944.glb", at: [0.340683, 51.568523], rotation: 0 },
+  // Dog & Partridge
+  "#121680": {
+    url: "/models/pb_121680.glb",
+    at: [0.374183, 51.536249],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=372328160782566\">Photo</a> by 111015804463313 on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Halfway House
+  "#120358": {
+    url: "/models/pb_120358.glb",
+    at: [0.355505, 51.580007],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=1531507983858791\">Photo</a> by adam2 on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // Ye Olde Plough House
+  "#121170": { url: "/models/pb_121170.glb", at: [0.36688, 51.553204], rotation: 0 },
+  // The Four Seasons
+  "#128739": { url: "/models/pb_128739.glb", at: [0.410892, 51.575503], rotation: 0 },
+  // The Noak Bridge
+  "#136057": { url: "/models/pb_136057.glb", at: [0.438657, 51.588436], rotation: 0 },
+  // Plough & Tractor
+  "#144233": { url: "/models/pb_144233.glb", at: [0.442032, 51.572635], rotation: 0 },
+  // The Gardeners Arms
+  "#614": { url: "/models/pb_614.glb", at: [0.299203, 51.619171], rotation: 0 },
+  // Teriss Bar
+  "#1656": { url: "/models/pb_1656.glb", at: [0.300073, 51.619399], rotation: 0 },
+  // Monty's Bar
+  "#91471": { url: "/models/pb_91471.glb", at: [0.219173, 51.568457], rotation: 0 },
+  // Frankies Wine Bar
+  "#91273": { url: "/models/pb_91273.glb", at: [0.221023, 51.560626], rotation: 0 },
+  // The Prince Albert
+  "#117872": {
+    url: "/models/pb_117872.glb",
+    at: [0.318074, 51.692615],
+    rotation: 0,
+    credit:
+      '<a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=2220251868123498\">Photo</a> by rskedgell on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a target=\"_blank\" rel=\"noreferrer\" href=\"https://www.mapillary.com/app/?pKey=1928540677356596\">Photo</a> by rskedgell on Mapillary, <a target=\"_blank\" rel=\"noreferrer\" href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>',
+  },
+  // The Cock Tavern
+  "#145007": { url: "/models/pb_145007.glb", at: [0.245678, 51.705536], rotation: 0 },
+  // Brentwood Brewing Tap Room
+  "#145008": { url: "/models/pb_145008.glb", at: [0.285521, 51.628145], rotation: 0 },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
   // Regent Way and Ongar Road, second pass (81 plots, files rw2_<plot id>). Plot outlines;
   // houses, shops, the Hawthorn nursing home, the surgeries and St George's follow essexboy's

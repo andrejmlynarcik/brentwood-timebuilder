@@ -1544,5 +1544,128 @@
   ],
   "n": "BP A127 Hornchurch eastbound",
   "why": "Petrol station forecourt (canopy): missing from Overture buildings. Outline drawn from an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 16.4,
+  "a": 230,
+  "c": [
+   0.299408,
+   51.615057
+  ],
+  "g": [
+   [
+    0.2995,
+    51.615149
+   ],
+   [
+    0.299467,
+    51.614954
+   ],
+   [
+    0.299315,
+    51.614964
+   ],
+   [
+    0.29935,
+    51.61516
+   ],
+   [
+    0.2995,
+    51.615149
+   ]
+  ],
+  "n": "Zebrano",
+  "why": "Zebrano: pub missing from Overture buildings. Outline from OpenStreetMap, Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 8.1,
+  "a": 130,
+  "c": [
+   0.245678,
+   51.705536
+  ],
+  "g": [
+   [
+    0.245582,
+    51.705578
+   ],
+   [
+    0.245582,
+    51.705489
+   ],
+   [
+    0.245719,
+    51.705489
+   ],
+   [
+    0.245719,
+    51.705502
+   ],
+   [
+    0.245777,
+    51.705502
+   ],
+   [
+    0.245777,
+    51.705583
+   ],
+   [
+    0.245719,
+    51.705583
+   ],
+   [
+    0.245719,
+    51.705578
+   ],
+   [
+    0.245582,
+    51.705578
+   ]
+  ],
+  "n": "The Cock Tavern",
+  "why": "The Cock Tavern: pub missing from Overture buildings. Outline drawn from EA LIDAR (about 1 m), Dec 2026."
+ },
+ {
+  "k": "shop",
+  "h": 5.2,
+  "a": 356,
+  "c": [
+   0.285521,
+   51.628145
+  ],
+  "g": [
+   [
+    0.28528,
+    51.628226
+   ],
+   [
+    0.285795,
+    51.628149
+   ],
+   [
+    0.285763,
+    51.628064
+   ],
+   [
+    0.285727,
+    51.628069
+   ],
+   [
+    0.285444,
+    51.628112
+   ],
+   [
+    0.285247,
+    51.628141
+   ],
+   [
+    0.28528,
+    51.628226
+   ]
+  ],
+  "n": "Brentwood Brewing Tap Room",
+  "why": "Brentwood Brewing Tap Room: pub missing from Overture buildings. Outline from OpenStreetMap, Dec 2026."
  }
 ]
