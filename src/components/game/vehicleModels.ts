@@ -1104,6 +1104,23 @@ export function buildHalo(which: number): Model {
   return grown({ glow: fade(halo, 0.6, 0.6, 0.6), tintAll: true }, SIGNAL_SCALE);
 }
 
+/** A tall feather flag, as car dealers stand along their forecourts. Paint takes its colour. */
+export function buildFlag(): Model {
+  const cloth = new THREE.Shape();
+  cloth.moveTo(0, 1.1);
+  cloth.lineTo(0, 4.6);
+  cloth.quadraticCurveTo(0.75, 4.7, 0.85, 3.7);
+  cloth.lineTo(0.7, 1.5);
+  cloth.lineTo(0, 1.1);
+  return {
+    paint: plain(new THREE.ExtrudeGeometry(cloth, { depth: 0.05, bevelEnabled: false })),
+    trim: mergeGeometries([
+      coloured(new THREE.CylinderGeometry(0.03, 0.04, 4.7, 6).translate(0, 2.35, 0), "#5b6066"),
+      coloured(block([0, 0.05, 0], [0.7, 0.1, 0.7]), "#2b2e32"),
+    ]),
+  };
+}
+
 /** A heap of tied bin bags and a split box, about two metres across. */
 export function buildGarbage(): Model {
   const bags: [V3, number, string][] = [

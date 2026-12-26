@@ -855,6 +855,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
               isOpen,
               () => landOf(near),
               () => near,
+              (id) => applied.current.has(id),
               () => landRef.current.tiles.size,
             );
             void transport.then((t) => t && street?.start(t));
@@ -985,6 +986,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
             if (!want.has(id)) map.removeFeatureState({ source: "plots", id }, "built");
           applied.current = want;
           houses?.setBuilt(want);
+          street?.showForecourts();
           for (const { plotId } of glbModels)
             glbRef.current?.setVisible(plotId, built.has(plotId) || want.has(plotId));
           showHidden();

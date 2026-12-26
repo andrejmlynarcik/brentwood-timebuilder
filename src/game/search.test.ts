@@ -29,6 +29,14 @@ describe("search", () => {
     expect(find("pubs warley").every((f) => f.kind === "pub")).toBe(true);
     expect(find("pubs warley").length).toBeGreaterThan(1);
   });
+  it("finds car dealerships by name, or all those in a town", () => {
+    expect(find("toomey")[0]?.kind).toBe("dealer");
+    for (const typed of ["car dealers romford", "dealerships romford"]) {
+      expect(find(typed).length).toBeGreaterThan(1);
+      expect(find(typed).every((f) => f.kind === "dealer")).toBe(true);
+    }
+  });
+
   it("finds car repair garages by name, or all those in a town", () => {
     expect(first("triggs garage")).toMatch(/^Triggs Garage/);
     for (const typed of ["garages billericay", "car repairs billericay"]) {
