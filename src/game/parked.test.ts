@@ -55,10 +55,14 @@ it.each(PARKED)("a parked $model is in nobody's way", ({ c, heading }) => {
 });
 
 it("parked cars do not touch each other", () => {
+  const corners = [0, 1, 9, 8]; // of the points from edgeOf, in order round the car
   for (const a of PARKED)
     for (const b of PARKED) {
       if (a === b) continue;
-      const gap = Math.hypot((a.c[0] - b.c[0]) * KX, (a.c[1] - b.c[1]) * KY);
-      expect(gap).toBeGreaterThan(2.5);
+      const box = edgeOf(b.heading);
+      const ring = corners.map((k) => box[k] as LL);
+      const off: LL = [(a.c[0] - b.c[0]) * KX, (a.c[1] - b.c[1]) * KY];
+      for (const [x, y] of edgeOf(a.heading))
+        expect(isInside([x + off[0], y + off[1]], ring)).toBe(false);
     }
 });

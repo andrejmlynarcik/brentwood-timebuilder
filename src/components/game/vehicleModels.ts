@@ -1,4 +1,4 @@
-// Small 3D models built in code: four cars shaped after ones common on Essex roads, three
+// Small 3D models built in code: four cars shaped after ones common on Essex roads, five
 // that only park, two cabs, a UK traffic light, and a heap of garbage bags. Metres, Y up, +X forward, +Z to the right, standing on Y = 0.
 import * as THREE from "three";
 import { mergeGeometries, toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -772,6 +772,149 @@ const A1: CarShape = {
 };
 
 export const buildA1 = () => buildCar(A1);
+
+/** A small SUV in the manner of the first Volkswagen T-Roc: a wide grille and a bright strip over the side windows. */
+const TROC: CarShape = {
+  length: 4.24,
+  width: 1.82,
+  axles: [0.84, 3.43],
+  wheel: 0.345,
+  top: [
+    [0, 0.86],
+    [0.06, 0.94],
+    [0.35, 1.02],
+    [1.05, 1.11],
+    [1.75, 1.48],
+    [2.1, 1.555],
+    [2.6, 1.57],
+    [3.3, 1.54],
+    [3.72, 1.48],
+    [4.08, 1.12],
+    [4.18, 1.07],
+    [4.24, 0.98],
+  ],
+  belt: [
+    [0, 0.9],
+    [1.0, 1.02],
+    [2.6, 1.06],
+    [3.5, 1.11],
+    [4.24, 1.02],
+  ],
+  screen: [1.05, 1.75],
+  rear: [3.72, 4.08],
+  windows: [
+    [1.42, 2.16],
+    [2.24, 2.98],
+    [3.04, 3.36],
+  ],
+  sill: 0.2,
+  noseRound: 0.22,
+  roofHalf: 0.76,
+  cladding: true,
+  face: ({ trim, wrap, paint, pair, one }) => {
+    const LENS = "#eef3f8";
+    // One wide grille joins the headlights, with a bright line along its foot.
+    trim(BLACK, one([-0.004, 0.76, 0], [0.04, 0.15, 1.16]));
+    for (const y of [0.73, 0.785]) trim("#5c6369", one([-0.012, y, 0], [0.036, 0.012, 1.1]));
+    trim(CHROME, one([-0.012, 0.678, 0], [0.036, 0.018, 1.2]));
+    trim(
+      LENS,
+      ...wrap(0, [0.7, 0.83], 0.46, [0.8, 0.92]),
+      ...pair([-0.002, 0.765, 0.61], [0.04, 0.12, 0.08]),
+    );
+    trim("#4b5157", ...wrap(0.06, [0.73, 0.76], 0.34, [0.8, 0.83]));
+    // Running lamps in square pockets, and the lower intake.
+    trim(BLACK, ...wrap(0.03, [0.46, 0.6], 0.26, [0.48, 0.6]));
+    trim(LENS, ...wrap(0.02, [0.505, 0.55], 0.2, [0.52, 0.56]));
+    trim(BLACK, one([-0.004, 0.36, 0], [0.04, 0.13, 1.2]));
+    trim("#a9afb5", one([-0.01, 0.275, 0], [0.04, 0.03, 0.9]));
+    // Tail lamps are broad on the tail and wrap a little way round the flank.
+    trim(
+      TAIL,
+      ...wrap(3.94, [0.88, 1.0], 4.24, [0.8, 0.95]),
+      ...pair([4.232, 0.88, 0.57], [0.04, 0.14, 0.4]),
+    );
+    trim("#7d0f16", ...pair([4.25, 0.85, 0.54], [0.02, 0.03, 0.3]));
+    trim("#2a2c2e", one([4.225, 0.4, 0], [0.05, 0.24, 1.42]));
+    trim(TAIL, ...pair([4.25, 0.47, 0.6], [0.02, 0.05, 0.18]));
+    trim("#a9afb5", one([4.25, 0.3, 0], [0.03, 0.03, 1.1]));
+    paint(one([3.78, 1.475, 0], [0.26, 0.035, 1.16], 0.14)); // roof spoiler
+    trim(TAIL, one([3.912, 1.455, 0], [0.012, 0.022, 0.36]));
+    trim("#3b4046", ...pair([2.6, 1.535, 0.64], [1.5, 0.04, 0.035])); // roof rails
+    trim(
+      "#5a6067",
+      ...wrap(1.98, [0.9, 0.925], 2.14, [0.905, 0.93]),
+      ...wrap(2.8, [0.92, 0.945], 2.96, [0.925, 0.95]),
+    );
+  },
+};
+
+export const buildTroc = () => buildCar(TROC);
+
+/** A low three-door coupe in the manner of the Vauxhall Astra GTC (2011-2018): one long door, a falling roof. */
+const ASTRA_GTC: CarShape = {
+  length: 4.47,
+  width: 1.84,
+  axles: [0.94, 3.635],
+  wheel: 0.355,
+  top: [
+    [0, 0.7],
+    [0.08, 0.8],
+    [0.45, 0.91],
+    [1.1, 1.03],
+    [1.6, 1.26],
+    [2.05, 1.43],
+    [2.5, 1.48],
+    [3.0, 1.46],
+    [3.72, 1.35],
+    [4.2, 1.06],
+    [4.36, 1.02],
+    [4.47, 0.92],
+  ],
+  belt: [
+    [0, 0.76],
+    [1.1, 0.94],
+    [2.6, 1.0],
+    [3.5, 1.12],
+    [4.47, 0.98],
+  ],
+  screen: [1.1, 2.05],
+  rear: [3.72, 4.2],
+  windows: [
+    [1.62, 2.72],
+    [2.79, 3.5],
+  ],
+  sill: 0.15,
+  noseRound: 0.3,
+  roofHalf: 0.72,
+  face: ({ trim, wrap, paint, pair, one }) => {
+    const LENS = "#9fadb9"; // darker than usual, to stand out on white paint
+    // A slim upper grille with a bright bar, over a wide lower mouth.
+    trim(BLACK, one([-0.004, 0.62, 0], [0.04, 0.09, 0.66]));
+    trim(CHROME, one([-0.014, 0.63, 0], [0.036, 0.025, 0.62]));
+    trim(BLACK, one([-0.004, 0.33, 0], [0.04, 0.2, 0.92]));
+    for (const y of [0.29, 0.35]) trim("#3b4046", one([-0.014, y, 0], [0.036, 0.012, 0.86]));
+    trim(LENS, ...wrap(0.02, [0.57, 0.68], 0.72, [0.77, 0.86]));
+    trim("#4b5157", ...wrap(0.1, [0.61, 0.645], 0.5, [0.71, 0.745]));
+    trim(BLACK, ...wrap(0.06, [0.27, 0.38], 0.34, [0.29, 0.37]));
+    trim(CHROME, ...pair([0.07, 0.33, 0.66], [0.05, 0.06, 0.06]));
+    // Pointed tail lamps, a black spoiler over the back window, a dark valance.
+    trim(
+      TAIL,
+      ...wrap(3.98, [0.93, 0.97], 4.47, [0.7, 0.86]),
+      ...pair([4.462, 0.79, 0.55], [0.04, 0.13, 0.34]),
+    );
+    trim("#7d0f16", ...pair([4.48, 0.76, 0.54], [0.02, 0.03, 0.26]));
+    trim(BLACK, one([4.46, 0.3, 0], [0.04, 0.14, 1.16]));
+    trim(CHROME, one([4.48, 0.25, 0.44], [0.05, 0.06, 0.1]));
+    trim(BLACK, one([3.82, 1.352, 0], [0.34, 0.035, 1.06], 0.12)); // roof spoiler
+    trim(TAIL, one([3.992, 1.332, 0], [0.012, 0.02, 0.34]));
+    paint(...pair([1.98, 0.3, 0.9], [1.7, 0.07, 0.05])); // side skirts
+    trim("#8d9398", ...wrap(2.5, [0.86, 0.885], 2.68, [0.868, 0.893]));
+  },
+};
+
+export const buildAstraGtc = () => buildCar(ASTRA_GTC);
 
 /** A lit TAXI sign, readable from in front and behind. at: the middle of its foot. */
 function taxiSign([x, y, z]: V3): { box: THREE.BufferGeometry; letters: THREE.BufferGeometry[] } {

@@ -497,6 +497,8 @@ export function addStreet(
       layer.addModel("estima", m.buildEstima(), PARKED.length);
       layer.addModel("hrv", m.buildHrv(), PARKED.length);
       layer.addModel("a1", m.buildA1(), PARKED.length);
+      layer.addModel("troc", m.buildTroc(), PARKED.length);
+      layer.addModel("astragtc", m.buildAstraGtc(), PARKED.length);
       layer.addModel("garbage", m.buildGarbage(), HEAPS);
       layer.addModel("signal", m.buildSignalPost(), allPosts.length);
       for (const lens of [0, 1, 2]) {
