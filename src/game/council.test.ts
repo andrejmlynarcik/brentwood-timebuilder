@@ -18,6 +18,7 @@ import {
 import { cityFrom, streetFrom, type Raw, type RawStreet } from "./data";
 import { canRun, emptyHoldings, report, tradeOf, tradeRun, type Holdings } from "./economy";
 import { CLUBS, FOOTBALL, clubOf, newClub, playMatch, runClub, winChance } from "./football";
+import { withName } from "./plotNames";
 import type { TileInfo } from "./tiles";
 import { tileIdAt } from "./grid";
 import type { Plot } from "./rules";
@@ -85,6 +86,13 @@ describe("services and people", () => {
     );
     expect(serviceOf("Ongar Road Dental Surgery")).toBeNull();
     expect(serviceOf("The Harold Wood School of Motoring")).toBeNull();
+  });
+
+  it("counts the schools of Harold Hill, Harold Wood and Gidea Park, but not their driving schools", () => {
+    for (const n of ["Drapers' Academy", "The Royal Liberty School", "Hilldene Primary School"])
+      expect(serviceOf(n)).toBe("school");
+    expect(serviceOf("Monarch School Of Motoring")).toBeNull();
+    expect(serviceOf("Playdays Preschool")).toBeNull();
   });
 
   it("opens the council once enough people live in the town", () => {
@@ -217,7 +225,7 @@ describe("pubs, barbers and football", () => {
   it("finds a ground for each club in its tile", () => {
     for (const c of CLUBS) {
       const { plots } = read(`tiles/${c.tile}`) as { plots: Plot[] };
-      const ground = plots.find((p) => clubOf(p) === c.name);
+      const ground = plots.map(withName).find((p) => clubOf(p) === c.name);
       expect(ground && tileIdAt(ground.c)).toBe(c.tile);
     }
   });

@@ -254,8 +254,13 @@ function landmark(p: DrawnPlot, f: Frame): Part[] | Common {
         ...[-ex + 1.5, 0, ex - 1.5].map((du) => box(du, 0, 1.5, ey, 0, h, "#8f9c66")),
       ];
     case "churchhouse":
+    case "ship":
+    case "deersrest":
       return named("pub", p, f);
+    case "harehall": // stone front with columns
+      return named("bank", p, f);
     case "fairkytes":
+    case "grange":
       return "home";
     case "oldchapel":
       return "civic";
@@ -290,7 +295,7 @@ const ARCHETYPES: [RegExp, Archetype | "flats"][] = [
   [/premier inn|hotel/i, "hotel"],
   [/puregym|anytime fitness|sports hall|sports block$/i, "gym"],
   [/royal mail|telephone exchange/i, "depot"],
-  [/school|block|building$|hall$|cafeteria|justin welby/i, "school"],
+  [/school|drapers' academy|lime academy|park academy|block|building$|hall$|cafeteria|justin welby/i, "school"],
   [/court|house$|almshouses|lodge|the beeches|the spires|the square|sf way|ravenscourt/i, "flats"],
 ];
 

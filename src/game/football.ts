@@ -129,6 +129,7 @@ export function playMatch(
 /** The clubs on the map, and a tile each one has a ground or clubhouse in. */
 export const CLUBS: { name: string; area: string; tile: TileId }[] = [
   { name: "Brentwood Town FC", area: "Pilgrims Hatch", tile: "13_12" },
+  { name: "Harold Wood Athletic FC", area: "Harold Wood", tile: "5_2" },
   { name: "Hutton FC", area: "Hutton", tile: "21_10" },
   { name: "Herongate Athletic FC", area: "Herongate", tile: "22_3" },
   { name: "Billericay Town FC", area: "Billericay", tile: "28_9" },

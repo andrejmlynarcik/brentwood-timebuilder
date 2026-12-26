@@ -148,7 +148,7 @@ const TRADE_WORDS: [Trade, RegExp][] = [
   ],
   [
     "takeaway",
-    /greggs|kfc|mcdonald|papa john|domino|subway|cr[eê]perie|eighttea|caff|coffee|costa/i,
+    /greggs|kfc|mcdonald|papa john|domino|subway|cr[eê]perie|eighttea|caff|coffee|costa|tea cosy|country kitchen/i,
   ],
   ["restaurant", /nando|pizza|zizzi|squid|peking|taro|bar\b|restaurant|grill|carvery|rossi|yaya/i],
   [

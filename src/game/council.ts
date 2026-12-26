@@ -54,7 +54,7 @@ export const SERVICES: Record<ServiceId, Service> = {
     cost: 2000,
     points: 18,
     building:
-      /\b(primary|junior|infants?|high|preparatory|grove house|johnstone c of e|barking abbey|mead) .*school|the billericay school|st martin's school|college\b/i,
+      /\b(primary|junior|infants?|high|preparatory|grove house|johnstone c of e|barking abbey|mead) .*school|the billericay school|st martin's school|royal liberty school|redden court school|ingrebourne school|dycorts school|hare park school|pyrgo priory school|lime academy|drapers' academy|marshalls park academy|college\b/i,
   },
   police: {
     label: "Police",
