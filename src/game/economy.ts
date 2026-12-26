@@ -221,9 +221,10 @@ type Sort = Pick<Plot, "garage" | "dealer" | "fuel">;
 export const businessOf = (p: Sort): Business =>
   p.garage ? "garage" : p.dealer ? "dealer" : p.fuel ? "fuel" : "shop";
 
-export const tradeOf = (p: Pick<Plot, "n"> & Sort): Trade => {
+export const tradeOf = (p: Pick<Plot, "n" | "pub"> & Sort): Trade => {
   const b = businessOf(p);
   if (b !== "shop") return b;
+  if (p.pub) return "pub";
   return TRADE_WORDS.find(([, words]) => words.test(p.n ?? ""))?.[0] ?? "goods";
 };
 
