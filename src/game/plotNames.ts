@@ -204,6 +204,13 @@ const PLOT_NAMES: Record<number, string> = {
   // Found while modelling the Brentwood schools and the car dealerships (tools/blender/schools/,
   // tools/blender/dealers/).
   140419: "Allen Ford Transit Centre",
+  // Around the town centres, read off the fronts (photos of 2024 to 2026).
+  64267: "The Bitter End Fresh Fish",
+  102266: "Gold Jewellery",
+  102291: "Sweet Rose Cakery",
+  102301: "Hi Hao",
+  123928: "Noka",
+  123976: "The New Folly Surgery",
 };
 
 /** Gives a plot its corrected name, if it has one. An empty name takes a wrong one away. */

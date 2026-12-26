@@ -37,3 +37,13 @@ The names were read in Street View (viewed only) and checked against Overture pl
 - Blank, no name read: the entrances to the flats on Hilldene Avenue and Farnham Road, 14364, all of The Arcade (14304, 14309) but the hair salon, three units on Petersfield Avenue, 18513:5, and in Gidea Park 78920, 78989, 79195, 83684, 83734, 83857, 83865, 83877 and 83926.
 - Older or second-hand names: Hong Kong Garden's sign is from 2018, Pin-Ups, Dogaholic and the two laundry shops from 2018, The Pantry and the pharmacy beside it from 2008 (both still listed in Overture), Tesco Express from 2015. Images (18452) and Good Year (19327) are placed from Overture alone.
 - 79188, 79189 and 79190 were modelled facing away from Main Road and have been turned round. The Archers (79186), VA Clinic (79193) and Meteor (79196) still face the wrong way, and can't be turned because their outlines aren't symmetrical: their names are on the road side, on what the model has as a back wall.
+
+## Around the town centres (photos of July 2023 to October 2026)
+
+Files `brentwood-core.json`, `towns-a.json` and `towns-b.json`. Most buildings there are houses, flats and yards with no sign.
+
+- Central Brentwood, blank: the two empty fronts at 7 Coptfold Road, the shop to let at 6 Ingrave Road (Lunch Bucks), the side of The Spread Eagle. The convenience store and Solar Armour on Ongar Road were last seen in 2023; both are still in Overture.
+- Romford: the Brewery Walk names were last seen in 2017. VIP Nails, Dr Gadgets, Prickly Pear and The Fragrance Boutique are still in Overture, the last two placed by unit number with guessed colours. The two units between them, once Vida, are blank.
+- Hornchurch: 91277 is Stirling House; the shop beside its door is for sale and blank.
+- Upminster, blank: the taxi office in Wilson Close and the building beside Aldi, neither seen from a road.
+- Ingatestone: Stones is now Noka, and 123976 is The New Folly, a surgery. Nothing to name around Shenfield and Ongar.
