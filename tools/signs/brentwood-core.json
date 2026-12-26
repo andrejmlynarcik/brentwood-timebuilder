@@ -1,0 +1,224 @@
+{
+  "bc_204.glb": [
+    {
+      "text": "MACKFIELDS\nDOMESTIC APPLIANCES",
+      "from": [2.4, 4.67],
+      "to": [7.35, 2.63],
+      "y": [2.5, 3.3],
+      "color": "#7a2320",
+      "board": "#f1ede2"
+    },
+    {
+      "text": "BRANDLER GALLERIES",
+      "from": [7.59, 2.53],
+      "to": [12.86, 0.35],
+      "y": [2.5, 3.2],
+      "color": "#27336e",
+      "board": "#e3e7ee"
+    },
+    {
+      "text": "BRANDLER GALLERIES",
+      "from": [13.05, -0.11],
+      "to": [11.39, -4.17],
+      "y": [2.5, 3.2],
+      "color": "#27336e",
+      "board": "#e3e7ee"
+    }
+  ],
+  "bc_279.glb": [
+    {
+      "text": "THE NEW SURGERY",
+      "from": [4.2, -12.19],
+      "to": [-8.1, -5.23],
+      "y": [3.0, 4.2],
+      "color": "#ffffff",
+      "board": "#b69264"
+    },
+    {
+      "text": "THE NEW SURGERY",
+      "from": [-9.08, -0.81],
+      "to": [-1.81, 13.0],
+      "y": [3.0, 4.2],
+      "color": "#ffffff",
+      "board": "#b69264"
+    }
+  ],
+  "bc_281.glb": [
+    {
+      "text": "INGRAVE HOUSE",
+      "from": [22.77, -11.42],
+      "to": [20.89, -14.61],
+      "y": [4.05, 4.4],
+      "color": "#ffffff",
+      "board": "#7c3a2c"
+    }
+  ],
+  "bc_583.glb": [
+    {
+      "text": "SunShine Co.",
+      "from": [-4.47, 5.61],
+      "to": [-0.35, 11.55],
+      "y": [2.6, 3.35],
+      "color": "#f3d9a0",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "CAMILLE",
+      "from": [-11.77, -4.91],
+      "to": [-6.41, 2.81],
+      "y": [2.6, 3.35],
+      "color": "#e4d3ad",
+      "board": "#1e1e20"
+    }
+  ],
+  "bc_613.glb": [
+    {
+      "text": "VICTORIA ARMS",
+      "from": [7.28, -4.27],
+      "to": [3.79, -7.42],
+      "y": [3.7, 4.6],
+      "color": "#e8c766",
+      "board": "#283b52"
+    }
+  ],
+  "bc_617.glb": [
+    {
+      "text": "THE SPREAD EAGLE",
+      "from": [12.71, -2.23],
+      "to": [10.63, -6.85],
+      "y": [2.8, 3.35],
+      "color": "#1e1e20",
+      "board": "#e9e2cf"
+    }
+  ],
+  "bc_642.glb": [
+    {
+      "text": "CITY CARPETS",
+      "from": [5.1, -0.82],
+      "to": [2.49, -5.2],
+      "y": [2.4, 2.95],
+      "color": "#ffffff",
+      "board": "#1c2b4f",
+      "out": 2.58
+    },
+    {
+      "text": "Neatsmith",
+      "from": [7.76, 3.65],
+      "to": [5.25, -0.56],
+      "y": [2.4, 2.95],
+      "color": "#e6e6e6",
+      "board": "#26282b",
+      "out": 2.58
+    }
+  ],
+  "bc_845.glb": [
+    {
+      "text": "WORROWS\nCONVENIENCE STORE",
+      "from": [-11.11, 2.0],
+      "to": [-7.04, 6.33],
+      "y": [2.6, 3.4],
+      "color": "#ffffff",
+      "board": "#204fa5"
+    },
+    {
+      "text": "SOLAR ARMOUR",
+      "from": [-6.83, 6.55],
+      "to": [-2.75, 10.87],
+      "y": [2.6, 3.4],
+      "color": "#ffffff",
+      "board": "#86be3f"
+    }
+  ],
+  "bc_846.glb": [
+    {
+      "text": "Peter Alexander Carpets",
+      "from": [-6.47, 6.79],
+      "to": [-2.96, 10.58],
+      "y": [2.75, 3.2],
+      "color": "#2f4a3c",
+      "board": "#ececdf"
+    },
+    {
+      "text": "THE SALON BOX",
+      "from": [-10.98, 1.89],
+      "to": [-6.93, 6.27],
+      "y": [2.6, 3.3],
+      "color": "#d9b978",
+      "board": "#1e1e20"
+    }
+  ],
+  "bc_847.glb": [
+    {
+      "text": "H2O AQUATICS",
+      "from": [-7.92, 0.98],
+      "to": [-3.92, 6.98],
+      "y": [2.5, 3.5],
+      "color": "#ffffff",
+      "board": "#20344a"
+    }
+  ],
+  "bc_848.glb": [
+    {
+      "text": "Ongar Road Dental Surgery",
+      "from": [8.61, -2.29],
+      "to": [3.76, -7.96],
+      "y": [2.7, 3.6],
+      "color": "#1f2428",
+      "board": "#eceeef"
+    }
+  ],
+  "bc_849.glb": [
+    {
+      "text": "the pink parachute",
+      "from": [8.24, -2.94],
+      "to": [5.91, -5.82],
+      "y": [2.6, 3.5],
+      "color": "#d94594",
+      "board": "#f6f1f3"
+    },
+    {
+      "text": "LANDONS SOLICITORS",
+      "from": [5.79, -5.97],
+      "to": [3.96, -8.23],
+      "y": [2.6, 3.5],
+      "color": "#ffffff",
+      "board": "#1f3b4d"
+    },
+    {
+      "text": "POTTERY PAINTING\n& CRAFTS STUDIO",
+      "from": [4.58, 0.69],
+      "to": [8.26, -2.47],
+      "y": [2.6, 3.5],
+      "color": "#d94594",
+      "board": "#f6f1f3"
+    }
+  ],
+  "bc_1723.glb": [
+    {
+      "text": "The Kitchen Express",
+      "from": [-8.15, 1.26],
+      "to": [-5.27, 4.47],
+      "y": [2.6, 3.25],
+      "color": "#f0cf60",
+      "board": "#614234"
+    },
+    {
+      "text": "Serenity Spa",
+      "from": [-4.95, 4.85],
+      "to": [-2.07, 8.06],
+      "y": [2.62, 3.33],
+      "color": "#f0dfa0",
+      "board": "#204fa5"
+    }
+  ],
+  "bc_1746.glb": [
+    {
+      "text": "THE NAILS STORY",
+      "from": [3.76, -9.88],
+      "to": [-6.3, -5.55],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#204fa5"
+    }
+  ]
+}

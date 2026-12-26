@@ -1,0 +1,258 @@
+{
+  "ta_64267.glb": [
+    {
+      "text": "FRESH FISH",
+      "from": [-14.75, -16.3],
+      "to": [-19.18, -13.12],
+      "y": [3.0, 3.75],
+      "color": "#ffffff",
+      "board": "#2f8fc0",
+      "out": 0.55
+    }
+  ],
+  "ta_67630.glb": [
+    {
+      "text": "VIP NAILS",
+      "from": [-23.02, 18.5],
+      "to": [-17.38, 15.97],
+      "y": [3.0, 3.8],
+      "color": "#4a2a6a",
+      "board": "#b9a3cc"
+    },
+    {
+      "text": "DR GADGETS",
+      "from": [-17.17, 15.92],
+      "to": [-11.52, 13.43],
+      "y": [3.0, 3.8],
+      "color": "#ffffff",
+      "board": "#c4242c"
+    },
+    {
+      "text": "PRICKLY PEAR\nCOFFEE & DELI",
+      "from": [0.39, 8.2],
+      "to": [6.04, 5.71],
+      "y": [3.0, 3.8],
+      "color": "#ffffff",
+      "board": "#2f5a48"
+    },
+    {
+      "text": "THE FRAGRANCE BOUTIQUE",
+      "from": [6.24, 5.62],
+      "to": [17.75, 0.57],
+      "y": [3.0, 3.8],
+      "color": "#f0dfa0",
+      "board": "#2b2e32"
+    }
+  ],
+  "ta_67902.glb": [
+    {
+      "text": "Big Brands Big Savings",
+      "from": [14.39, 27.08],
+      "to": [26.9, 16.46],
+      "y": [3.2, 4.1],
+      "color": "#1e1e20",
+      "board": "#bb9d6c",
+      "out": 0.73
+    },
+    {
+      "text": "B&M",
+      "from": [8.34, 27.69],
+      "to": [13.16, 27.31],
+      "y": [3.25, 4.0],
+      "color": "#ffffff",
+      "board": "#204fa5",
+      "out": 0.68
+    },
+    {
+      "text": "B&M",
+      "from": [-20.45, -5.39],
+      "to": [-15.38, 0.67],
+      "y": [3.0, 3.8],
+      "color": "#ffffff",
+      "board": "#204fa5"
+    }
+  ],
+  "ta_91240.glb": [
+    {
+      "text": "LEWIS MORGAN\nPHYSIOTHERAPY",
+      "from": [-7.1, -8.48],
+      "to": [-5.67, -1.26],
+      "y": [3.0, 3.5],
+      "color": "#ffffff",
+      "board": "#232c5c"
+    }
+  ],
+  "ta_91277.glb": [
+    {
+      "text": "STIRLING HOUSE",
+      "from": [-10.86, 3.52],
+      "to": [-12.24, 6.91],
+      "y": [3.2, 4.0],
+      "color": "#2b2e32",
+      "board": "#e4e4e0",
+      "out": 0.7
+    }
+  ],
+  "ta_102182.glb": [
+    {
+      "text": "ALDI",
+      "from": [-5.3, 13.86],
+      "to": [-0.49, 14.8],
+      "y": [3.2, 4.0],
+      "color": "#ffffff",
+      "board": "#204fa5"
+    }
+  ],
+  "ta_102254.glb": [
+    {
+      "text": "The co-operative funeralcare",
+      "from": [-3.95, 5.71],
+      "to": [3.68, 5.6],
+      "y": [2.8, 3.6],
+      "color": "#2a2a5e",
+      "board": "#ad94ad"
+    }
+  ],
+  "ta_102266.glb": [
+    {
+      "text": "GOLD JEWELLERY",
+      "from": [-2.06, 8.69],
+      "to": [2.28, 8.59],
+      "y": [2.9, 3.6],
+      "color": "#e6e6e6",
+      "board": "#1e1e20"
+    }
+  ],
+  "ta_102270.glb": [
+    {
+      "text": "YIN COURT",
+      "from": [-2.61, 12.1],
+      "to": [2.76, 11.99],
+      "y": [2.9, 3.6],
+      "color": "#f3dfa0",
+      "board": "#bb2026"
+    }
+  ],
+  "ta_102272.glb": [
+    {
+      "text": "Coffee Bloom Cafe",
+      "from": [-2.33, 9.2],
+      "to": [2.91, 8.89],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1e1e20"
+    }
+  ],
+  "ta_102281.glb": [
+    {
+      "text": "COLOURHUT",
+      "from": [-2.11, 10.43],
+      "to": [2.74, 10.33],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#c23a34"
+    }
+  ],
+  "ta_102283.glb": [
+    {
+      "text": "Masala Grill",
+      "from": [-1.76, 11.87],
+      "to": [3.17, 11.56],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1e1e20"
+    }
+  ],
+  "ta_102287.glb": [
+    {
+      "text": "PANCHEM PHARMACY",
+      "from": [4.02, -11.0],
+      "to": [-2.32, -11.53],
+      "y": [2.9, 3.6],
+      "color": "#1f6b4a",
+      "board": "#d9e6e4"
+    }
+  ],
+  "ta_102289.glb": [
+    {
+      "text": "SUPREMA",
+      "from": [-1.96, 13.32],
+      "to": [3.58, 13.0],
+      "y": [2.9, 3.6],
+      "color": "#2b62ad",
+      "board": "#eef0f2"
+    }
+  ],
+  "ta_102291.glb": [
+    {
+      "text": "Sweet Rose Cakery",
+      "from": [3.32, -11.11],
+      "to": [-1.71, -11.43],
+      "y": [2.9, 3.6],
+      "color": "#8a4a63",
+      "board": "#efe8e0",
+      "out": 0.65
+    }
+  ],
+  "ta_102294.glb": [
+    {
+      "text": "St Mary's Dental Care",
+      "from": [-1.68, 12.31],
+      "to": [3.1, 12.0],
+      "y": [2.9, 3.6],
+      "color": "#1f2f6e",
+      "board": "#d4cbb4"
+    }
+  ],
+  "ta_102297.glb": [
+    {
+      "text": "ISTANBUL BARBERS",
+      "from": [4.02, -9.56],
+      "to": [-1.29, -9.98],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1e1e20"
+    }
+  ],
+  "ta_102298.glb": [
+    {
+      "text": "NATURAL BALANCE",
+      "from": [-1.69, 13.32],
+      "to": [3.3, 13.0],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#30943f"
+    }
+  ],
+  "ta_102301.glb": [
+    {
+      "text": "HI HAO",
+      "from": [3.19, -7.78],
+      "to": [-1.56, -8.2],
+      "y": [2.9, 3.6],
+      "color": "#f5d530",
+      "board": "#bb2026"
+    }
+  ],
+  "ta_102302.glb": [
+    {
+      "text": "A LATTE OF FUN",
+      "from": [-1.82, 11.87],
+      "to": [3.86, 11.45],
+      "y": [2.9, 3.6],
+      "color": "#5a5a40",
+      "board": "#d4cbb4"
+    }
+  ],
+  "ta_102312.glb": [
+    {
+      "text": "Shell",
+      "from": [2.18, -3.32],
+      "to": [-1.74, -3.57],
+      "y": [3.4, 4.3],
+      "color": "#d8261c",
+      "board": "#f7d117",
+      "out": 1.04
+    }
+  ]
+}
