@@ -1,0 +1,2267 @@
+{
+  "hg_14293.glb": [
+    {
+      "text": "WILLIAM HILL",
+      "from": [3.01, -7.04],
+      "to": [-7.33, -2.23],
+      "y": [2.8, 3.55],
+      "color": "#f0d020",
+      "board": "#1c2b4f"
+    },
+    {
+      "text": "WILLIAM HILL",
+      "from": [7.47, 1.6],
+      "to": [3.41, -6.89],
+      "y": [2.8, 3.55],
+      "color": "#f0d020",
+      "board": "#1c2b4f"
+    }
+  ],
+  "hg_14286.glb": [
+    {
+      "text": "JOE'S MARKET\n& OFF LICENCE",
+      "from": [-0.04, -6.92],
+      "to": [-5.12, -4.45],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#c4242c"
+    }
+  ],
+  "hg_14282.glb": [
+    {
+      "text": "CARD FACTORY",
+      "from": [-0.87, -9.71],
+      "to": [-6.5, -7.23],
+      "y": [2.8, 3.55],
+      "color": "#ffd820",
+      "board": "#1f3f9e"
+    }
+  ],
+  "hg_14277.glb": [
+    {
+      "text": "SAINT FRANCIS HOSPICE",
+      "from": [0.8, -11.38],
+      "to": [-9.26, -6.68],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#e8721c"
+    }
+  ],
+  "hg_14271.glb": [
+    {
+      "text": "F & J CARING & SONS",
+      "from": [-1.63, -9.82],
+      "to": [-6.22, -7.68],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1f4a9e"
+    }
+  ],
+  "hg_14260.glb": [
+    {
+      "text": "HAROLD NEWS",
+      "from": [-0.46, -9.37],
+      "to": [-6.71, -6.34],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_14254.glb": [
+    {
+      "text": "EYE CLINIC OPTICIANS",
+      "from": [-1.21, -10.71],
+      "to": [-7.53, -7.79],
+      "y": [2.8, 3.55],
+      "color": "#2a2f3a",
+      "board": "#ececea"
+    }
+  ],
+  "hg_14251.glb": [
+    {
+      "text": "HONG KONG GARDEN",
+      "from": [-2.05, -9.48],
+      "to": [-6.16, -7.46],
+      "y": [2.8, 3.55],
+      "color": "#f5d530",
+      "board": "#b8242c"
+    }
+  ],
+  "hg_14244.glb": [
+    {
+      "text": "TSB",
+      "from": [1.22, -10.38],
+      "to": [-8.33, -5.99],
+      "y": [2.8, 3.55],
+      "color": "#1a3f8f",
+      "board": "#e6e8ea"
+    }
+  ],
+  "hg_14238.glb": [
+    {
+      "text": "SANDERSON'S BAKERY",
+      "from": [-1.29, -8.48],
+      "to": [-5.47, -6.45],
+      "y": [2.8, 3.55],
+      "color": "#f0e4c4",
+      "board": "#1f3f30"
+    }
+  ],
+  "hg_14236.glb": [
+    {
+      "text": "KB TUITION\nCENTRE",
+      "from": [-1.56, -8.14],
+      "to": [-5.4, -6.23],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1c2b4f"
+    }
+  ],
+  "hg_14232.glb": [
+    {
+      "text": "DRY CLEANERS",
+      "from": [-0.66, -8.59],
+      "to": [-5.94, -6.12],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#204fa5"
+    }
+  ],
+  "hg_14225.glb": [
+    {
+      "text": "COMET CARPETS",
+      "from": [1.01, -11.27],
+      "to": [-9.41, -6.45],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#b8242c"
+    }
+  ],
+  "hg_14321.glb": [
+    {
+      "text": "BARGAIN TOWN",
+      "from": [8.75, -15.16],
+      "to": [0.18, -11.01],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1f4fb0"
+    },
+    {
+      "text": "BARGAIN TOWN",
+      "from": [0.01, -10.93],
+      "to": [-8.55, -6.79],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1f4fb0"
+    },
+    {
+      "text": "BARGAIN TOWN",
+      "from": [-8.74, -6.7],
+      "to": [-17.29, -2.56],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1f4fb0"
+    },
+    {
+      "text": "BARGAIN TOWN",
+      "from": [-17.44, -2.16],
+      "to": [-12.5, 8.0],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1f4fb0"
+    },
+    {
+      "text": "BARGAIN TOWN",
+      "from": [-12.41, 8.19],
+      "to": [-9.15, 14.9],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1f4fb0"
+    }
+  ],
+  "hg_14336.glb": [
+    {
+      "text": "FLOWERGIRL",
+      "from": [-1.56, -10.26],
+      "to": [-7.06, -7.57],
+      "y": [2.8, 3.55],
+      "color": "#d8b45a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_14339.glb": [
+    {
+      "text": "SCISSOR LOUNGE",
+      "from": [-1.9, -10.04],
+      "to": [-6.71, -7.68],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#5a5d61"
+    }
+  ],
+  "hg_14346.glb": [
+    {
+      "text": "YOUR LABELS FOR LESS",
+      "from": [-0.67, -7.81],
+      "to": [-5.47, -5.45],
+      "y": [2.8, 3.55],
+      "color": "#d8b45a",
+      "board": "#33241c"
+    }
+  ],
+  "hg_14349.glb": [
+    {
+      "text": "TRAIAN EASTERN\nEUROPEAN FOOD STORE",
+      "from": [-1.97, -10.15],
+      "to": [-6.78, -7.79],
+      "y": [2.8, 3.55],
+      "color": "#1d1d1f",
+      "board": "#ececea"
+    }
+  ],
+  "hg_14352.glb": [
+    {
+      "text": "ROSELAND NEWS",
+      "from": [-1.07, -9.93],
+      "to": [-6.78, -7.12],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#c4242c"
+    }
+  ],
+  "hg_14356.glb": [
+    {
+      "text": "SAINT FRANCIS HOSPICE FURNITURE",
+      "from": [0.86, -9.48],
+      "to": [-8.36, -5.12],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#e8721c"
+    }
+  ],
+  "hg_14371.glb": [
+    {
+      "text": "HH BARBERS",
+      "from": [-1.49, -9.93],
+      "to": [-6.5, -7.57],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_14374.glb": [
+    {
+      "text": "FISHNCHICKN",
+      "from": [-0.79, -7.82],
+      "to": [-5.46, -5.68],
+      "y": [2.8, 3.55],
+      "color": "#1f4fa0",
+      "board": "#ececea"
+    }
+  ],
+  "hg_14296.glb": [
+    {
+      "text": "THE GREENGROCERS",
+      "from": [8.06, 1.48],
+      "to": [3.87, -7.25],
+      "y": [2.8, 3.55],
+      "color": "#2f7a35",
+      "board": "#ececea"
+    }
+  ],
+  "hg_14299.glb": [
+    {
+      "text": "GREGGS",
+      "from": [7.27, 0.16],
+      "to": [4.44, -5.9],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1f4aa0"
+    }
+  ],
+  "hg_14291.glb": [
+    {
+      "text": "CO-OP FOOD",
+      "from": [24.12, -3.54],
+      "to": [20.29, -11.36],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#3f4246"
+    }
+  ],
+  "hg_14300.glb": [
+    {
+      "text": "ICELAND",
+      "from": [22.95, -1.97],
+      "to": [16.37, -15.92],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#c4242c"
+    }
+  ],
+  "hg_14305.glb": [
+    {
+      "text": "BOOTS",
+      "from": [18.48, -4.74],
+      "to": [15.38, -11.45],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1c2b6f"
+    }
+  ],
+  "hg_14308.glb": [
+    {
+      "text": "SUPERDRUG",
+      "from": [15.85, -3.62],
+      "to": [12.82, -10.11],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_14313.glb": [
+    {
+      "text": "CAKES BY ALEINA",
+      "from": [6.78, 0.04],
+      "to": [4.31, -5.22],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#6a6d71"
+    }
+  ],
+  "hg_14317.glb": [
+    {
+      "text": "GADGETBASE",
+      "from": [1.96, -4.03],
+      "to": [-4.42, -1.0],
+      "y": [2.8, 3.3],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_14319.glb": [
+    {
+      "text": "ROBERT PARISH",
+      "from": [7.72, -0.52],
+      "to": [5.31, -5.68],
+      "y": [2.8, 3.55],
+      "color": "#1d1d1f",
+      "board": "#e7bb26"
+    }
+  ],
+  "hg_14315.glb": [
+    {
+      "text": "SAINSBURY'S LOCAL",
+      "from": [21.49, 0.69],
+      "to": [13.75, -15.25],
+      "y": [2.8, 3.55],
+      "color": "#f08a1c",
+      "board": "#33302f"
+    }
+  ],
+  "hg_14322.glb": [
+    {
+      "text": "SENSE",
+      "from": [14.5, -2.64],
+      "to": [11.19, -9.8],
+      "y": [2.8, 3.55],
+      "color": "#5a2f8f",
+      "board": "#ececea"
+    }
+  ],
+  "hg_14332.glb": [
+    {
+      "text": "HAVERING HOMES & HOUSING",
+      "from": [7.54, 1.82],
+      "to": [3.34, -7.11],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1c3f7a"
+    }
+  ],
+  "hg_14331.glb": [
+    {
+      "text": "NIKEE HEALTH CARE SERVICES",
+      "from": [11.07, -0.29],
+      "to": [7.77, -7.34],
+      "y": [2.8, 3.55],
+      "color": "#2f7a35",
+      "board": "#ececea"
+    }
+  ],
+  "hg_14324.glb": [
+    {
+      "text": "BARNARDO'S",
+      "from": [-11.76, 1.85],
+      "to": [-8.81, 7.79],
+      "y": [2.8, 3.55],
+      "color": "#3f8f3a",
+      "board": "#ececea"
+    }
+  ],
+  "hg_14326.glb": [
+    {
+      "text": "RAJJA'S GRILL",
+      "from": [-13.01, 3.62],
+      "to": [-11.09, 7.67],
+      "y": [2.8, 3.55],
+      "color": "#f0e0c8",
+      "board": "#7a1f28"
+    }
+  ],
+  "hg_14328.glb": [
+    {
+      "text": "HAVENS HOSPICES",
+      "from": [-11.88, 1.65],
+      "to": [-8.55, 8.35],
+      "y": [2.8, 3.55],
+      "color": "#1f4fa0",
+      "board": "#ececea"
+    }
+  ],
+  "hg_14330.glb": [
+    {
+      "text": "IMPERIAL",
+      "from": [-9.75, 2.29],
+      "to": [-7.69, 6.57],
+      "y": [2.8, 3.55],
+      "color": "#d8d8d8",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_14333.glb": [
+    {
+      "text": "PAUL'S DELI & BUTCHERY",
+      "from": [-10.24, 1.29],
+      "to": [-7.77, 6.56],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#a81f28"
+    }
+  ],
+  "hg_14337.glb": [
+    {
+      "text": "TSURAI",
+      "from": [-13.87, 4.2],
+      "to": [-11.97, 8.14],
+      "y": [2.8, 3.55],
+      "color": "#1d1d1f",
+      "board": "#ececea"
+    }
+  ],
+  "hg_14340.glb": [
+    {
+      "text": "TGF PIZZA",
+      "from": [-13.56, 4.63],
+      "to": [-11.99, 7.78],
+      "y": [2.8, 3.55],
+      "color": "#f5d530",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_14338.glb": [
+    {
+      "text": "LADBROKES",
+      "from": [-11.63, 2.73],
+      "to": [-9.5, 7.23],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#d0202c"
+    }
+  ],
+  "hg_14343.glb": [
+    {
+      "text": "POST OFFICE",
+      "from": [-13.81, 0.86],
+      "to": [-8.91, 11.03],
+      "y": [2.8, 3.55],
+      "color": "#d0202c",
+      "board": "#ececea"
+    }
+  ],
+  "hg_14348.glb": [
+    {
+      "text": "MAGIC SCISSOR",
+      "from": [-6.15, 0.29],
+      "to": [-4.03, 4.56],
+      "y": [2.8, 3.55],
+      "color": "#d8b45a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_14350.glb": [
+    {
+      "text": "CILIOS BEAUTY",
+      "from": [-6.75, 0.42],
+      "to": [-4.55, 4.91],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#6a3a8f"
+    }
+  ],
+  "hg_14353.glb": [
+    {
+      "text": "APEX FOOD STORE",
+      "from": [-13.19, 1.86],
+      "to": [-9.74, 9.02],
+      "y": [2.8, 3.55],
+      "color": "#2f8a3a",
+      "board": "#ececea"
+    }
+  ],
+  "hg_14354.glb": [
+    {
+      "text": "F. COOKE\nEEL & PIE HOUSE",
+      "from": [-12.32, 3.29],
+      "to": [-10.33, 7.44],
+      "y": [2.8, 3.55],
+      "color": "#e8d8a8",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_14360.glb": [
+    {
+      "text": "FUNLAND",
+      "from": [-15.96, 3.09],
+      "to": [-12.44, 10.47],
+      "y": [2.8, 3.55],
+      "color": "#d0302c",
+      "board": "#f4f1e6"
+    }
+  ],
+  "hg_14355.glb": [
+    {
+      "text": "SUNCITY TANNING",
+      "from": [-8.35, -2.36],
+      "to": [-3.07, 8.96],
+      "y": [2.8, 3.55],
+      "color": "#f08a2c",
+      "board": "#3f4246"
+    }
+  ],
+  "hg_14357.glb": [
+    {
+      "text": "HILLDENE HAIR & BEAUTY PRODUCTS",
+      "from": [-4.43, -3.5],
+      "to": [-0.01, 5.79],
+      "y": [2.8, 3.55],
+      "color": "#d8b45a",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "HAIR & BEAUTY",
+      "from": [0.39, 5.92],
+      "to": [4.21, 4.12],
+      "y": [2.8, 3.55],
+      "color": "#d8b45a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_14314.glb": [
+    {
+      "text": "THE DRINKS SELLER",
+      "from": [0.04, 6.92],
+      "to": [5.39, 4.34],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1f4f3a",
+      "out": 0.88
+    }
+  ],
+  "hg_14316.glb": [
+    {
+      "text": "OMAR HALAL MEATS",
+      "from": [0.31, 7.15],
+      "to": [5.4, 4.67],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1d1d1f",
+      "out": 0.88
+    }
+  ],
+  "hg_14320.glb": [
+    {
+      "text": "MAGS NEWSAGENT",
+      "from": [0.38, 7.15],
+      "to": [5.26, 4.78],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#204fa5",
+      "out": 0.88
+    }
+  ],
+  "hg_14361.glb": [
+    {
+      "text": "PARAMOUNT ESTATES",
+      "from": [-0.45, 6.15],
+      "to": [4.97, 3.67],
+      "y": [2.8, 3.55],
+      "color": "#e04038",
+      "board": "#1d1d1f",
+      "out": 0.88
+    }
+  ],
+  "hg_14363.glb": [
+    {
+      "text": "L'DEES COUNTRY\nKITCHEN",
+      "from": [0.11, 6.59],
+      "to": [4.77, 4.45],
+      "y": [2.8, 3.55],
+      "color": "#5a2a1a",
+      "board": "#f0b030",
+      "out": 0.88
+    }
+  ],
+  "hg_14372.glb": [
+    {
+      "text": "CHIPPENHAM ROAD\nCHILDREN'S CENTRE",
+      "from": [0.37, 6.99],
+      "to": [5.46, 4.66],
+      "y": [2.8, 3.55],
+      "color": "#1c2b5f",
+      "board": "#ececea",
+      "out": 0.88
+    }
+  ],
+  "hg_14304.glb": [
+    {
+      "text": "HAIR CARE",
+      "from": [-8.29, 7.16],
+      "to": [-3.64, 4.93],
+      "y": [2.35, 2.95],
+      "color": "#1d1d1f",
+      "board": "#ece4d0",
+      "out": 0.88
+    }
+  ],
+  "hg_19327.glb": [
+    {
+      "text": "WEST & COE\nFUNERAL DIRECTORS",
+      "from": [46.93, 43.85],
+      "to": [42.23, 38.59],
+      "y": [2.8, 3.55],
+      "color": "#a8c8f0",
+      "board": "#1d1d1f",
+      "out": 1.18
+    },
+    {
+      "text": "EXPRESS SUPERMARKET",
+      "from": [42.1, 38.43],
+      "to": [37.4, 33.17],
+      "y": [2.8, 3.55],
+      "color": "#f5d530",
+      "board": "#7a1f2f",
+      "out": 1.18
+    },
+    {
+      "text": "PETERSFIELD\nDRY CLEANERS",
+      "from": [37.27, 33.02],
+      "to": [32.57, 27.76],
+      "y": [2.8, 3.55],
+      "color": "#c4242c",
+      "board": "#ececea",
+      "out": 1.18
+    },
+    {
+      "text": "POST OFFICE",
+      "from": [32.43, 27.6],
+      "to": [27.73, 22.34],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#c4242c",
+      "out": 1.18
+    },
+    {
+      "text": "BOOTS",
+      "from": [27.6, 22.19],
+      "to": [22.9, 16.93],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1c2b6f",
+      "out": 1.18
+    },
+    {
+      "text": "LADBROKES",
+      "from": [22.77, 16.77],
+      "to": [18.07, 11.52],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#d0202c",
+      "out": 1.2
+    },
+    {
+      "text": "LION'S CAVE",
+      "from": [17.94, 11.36],
+      "to": [13.24, 6.1],
+      "y": [2.8, 3.55],
+      "color": "#d8b45a",
+      "board": "#1d1d1f",
+      "out": 1.18
+    },
+    {
+      "text": "MAGIC MIRRORZ",
+      "from": [13.1, 5.95],
+      "to": [8.4, 0.69],
+      "y": [2.8, 3.55],
+      "color": "#d0d0d0",
+      "board": "#1d1d1f",
+      "out": 1.19
+    },
+    {
+      "text": "GOOD YEAR",
+      "from": [8.27, 0.53],
+      "to": [3.57, -4.73],
+      "y": [2.8, 3.55],
+      "color": "#f5d530",
+      "board": "#8d2634",
+      "out": 1.18
+    },
+    {
+      "text": "SANDERSON'S BAKERY",
+      "from": [-1.39, -10.3],
+      "to": [-6.09, -15.56],
+      "y": [2.8, 3.55],
+      "color": "#5a3a20",
+      "board": "#efe4c8",
+      "out": 1.18
+    },
+    {
+      "text": "VIBE & GLOW",
+      "from": [-11.06, -21.12],
+      "to": [-15.76, -26.38],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1d1d1f",
+      "out": 1.18
+    },
+    {
+      "text": "CONTINENTAL FOOD STORE",
+      "from": [-20.73, -31.95],
+      "to": [-25.42, -37.21],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1d1d1f",
+      "out": 1.23
+    },
+    {
+      "text": "THE LOCAL OFFY",
+      "from": [-25.56, -37.37],
+      "to": [-30.26, -42.63],
+      "y": [2.8, 3.55],
+      "color": "#f0e0c0",
+      "board": "#4a2f20",
+      "out": 1.18
+    },
+    {
+      "text": "THE FRYERY",
+      "from": [-30.38, -42.78],
+      "to": [-35.09, -48.04],
+      "y": [2.8, 3.55],
+      "color": "#1d1d1f",
+      "board": "#ececea",
+      "out": 1.12
+    },
+    {
+      "text": "CAFÉ 90",
+      "from": [-35.22, -48.19],
+      "to": [-39.91, -53.45],
+      "y": [2.8, 3.55],
+      "color": "#f0e8d0",
+      "board": "#1f4a35",
+      "out": 1.25
+    }
+  ],
+  "hg_19232.glb": [
+    {
+      "text": "THE SAXON KING",
+      "from": [6.9, 4.71],
+      "to": [3.25, -5.77],
+      "y": [2.6, 3.25],
+      "color": "#e0c070",
+      "board": "#8d2634"
+    }
+  ],
+  "hg_14138.glb": [
+    {
+      "text": "MORRISONS DAILY",
+      "from": [-26.43, -5.01],
+      "to": [-20.26, -2.26],
+      "y": [2.65, 3.3],
+      "color": "#ffffff",
+      "board": "#1f6a3a"
+    },
+    {
+      "text": "NAILS BY LE",
+      "from": [-20.07, -2.18],
+      "to": [-13.9, 0.57],
+      "y": [2.65, 3.3],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "B&B CAFE",
+      "from": [-13.71, 0.65],
+      "to": [-8.31, 3.06],
+      "y": [2.65, 3.3],
+      "color": "#e04038",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "BESTIN'S SUPER STORES",
+      "from": [-7.86, 3.26],
+      "to": [-2.46, 5.66],
+      "y": [2.65, 3.3],
+      "color": "#ffffff",
+      "board": "#2f8a3a"
+    },
+    {
+      "text": "CAMBORNE WINE",
+      "from": [-2.27, 5.74],
+      "to": [3.9, 8.49],
+      "y": [2.65, 3.3],
+      "color": "#a81f28",
+      "board": "#f0c820"
+    },
+    {
+      "text": "CAMBORNE\nFISH & CHIPS",
+      "from": [4.08, 8.57],
+      "to": [10.26, 11.32],
+      "y": [2.65, 3.3],
+      "color": "#6ab0f0",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "LADBROKES",
+      "from": [10.44, 11.4],
+      "to": [16.6, 14.14],
+      "y": [2.65, 3.3],
+      "color": "#ffffff",
+      "board": "#d0202c"
+    }
+  ],
+  "hg_21248.glb": [
+    {
+      "text": "BON BON FOOD STORE",
+      "from": [12.63, 11.49],
+      "to": [10.09, 5.85],
+      "y": [2.65, 3.3],
+      "color": "#ffffff",
+      "board": "#1f4fa0"
+    },
+    {
+      "text": "BON BON FOOD STORE",
+      "from": [10.0, 5.66],
+      "to": [7.46, 0.02],
+      "y": [2.65, 3.3],
+      "color": "#ffffff",
+      "board": "#1f4fa0"
+    },
+    {
+      "text": "GENTLEHANDS\nUNISEX SALON",
+      "from": [7.34, -0.15],
+      "to": [4.79, -5.79],
+      "y": [2.65, 3.3],
+      "color": "#b08a3a",
+      "board": "#efe8d8"
+    },
+    {
+      "text": "C&R ELECTRONICS",
+      "from": [4.71, -5.98],
+      "to": [2.16, -11.62],
+      "y": [2.65, 3.3],
+      "color": "#c4242c",
+      "board": "#ececea"
+    },
+    {
+      "text": "C&R ELECTRONICS",
+      "from": [2.08, -11.81],
+      "to": [-0.47, -17.46],
+      "y": [2.65, 3.3],
+      "color": "#c4242c",
+      "board": "#ececea"
+    }
+  ],
+  "hg_18452.glb": [
+    {
+      "text": "NISA LOCAL",
+      "from": [-2.94, 11.93],
+      "to": [3.76, 8.51],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "IMAGES",
+      "from": [3.92, 8.42],
+      "to": [7.91, 6.39],
+      "y": [2.8, 3.55],
+      "color": "#1d1d1f",
+      "board": "#ececea"
+    },
+    {
+      "text": "WELL PHARMACY",
+      "from": [8.23, 6.23],
+      "to": [13.02, 3.78],
+      "y": [2.8, 3.55],
+      "color": "#1f8a8a",
+      "board": "#ececea"
+    }
+  ],
+  "hg_18461.glb": [
+    {
+      "text": "HAROLD WOOD\nDRY CLEANERS",
+      "from": [-3.5, 7.26],
+      "to": [2.04, 4.56],
+      "y": [2.65, 3.3],
+      "color": "#ffffff",
+      "board": "#c4242c"
+    },
+    {
+      "text": "MISSY MOO\nBALLOONS",
+      "from": [2.21, 4.48],
+      "to": [4.92, 3.16],
+      "y": [2.65, 3.3],
+      "color": "#d0408f",
+      "board": "#ececea"
+    },
+    {
+      "text": "POST &\nPACKING",
+      "from": [5.04, 3.1],
+      "to": [7.75, 1.78],
+      "y": [2.65, 3.3],
+      "color": "#1f3f8f",
+      "board": "#ececea"
+    }
+  ],
+  "hg_18470.glb": [
+    {
+      "text": "THE CO-OPERATIVE FOOD",
+      "from": [-4.88, 14.16],
+      "to": [13.97, 5.23],
+      "y": [2.65, 3.3],
+      "color": "#ffffff",
+      "board": "#6fa52f"
+    }
+  ],
+  "hg_18490.glb": [
+    {
+      "text": "BAMBOO GARDEN",
+      "from": [-15.32, 14.6],
+      "to": [-10.08, 12.11],
+      "y": [2.65, 3.3],
+      "color": "#c4242c",
+      "board": "#ececea"
+    },
+    {
+      "text": "CORAL",
+      "from": [-9.89, 12.02],
+      "to": [0.8, 6.95],
+      "y": [2.65, 3.3],
+      "color": "#ffffff",
+      "board": "#1f4fb0"
+    },
+    {
+      "text": "CAFÉ BREAK",
+      "from": [0.97, 6.87],
+      "to": [6.22, 4.38],
+      "y": [2.65, 3.3],
+      "color": "#e8dcc0",
+      "board": "#1c2b24"
+    },
+    {
+      "text": "POST OFFICE",
+      "from": [6.41, 4.29],
+      "to": [11.65, 1.8],
+      "y": [2.65, 3.3],
+      "color": "#ffffff",
+      "board": "#c4242c"
+    },
+    {
+      "text": "DELANEY'S",
+      "from": [11.84, 1.71],
+      "to": [17.09, -0.78],
+      "y": [2.65, 3.3],
+      "color": "#7a1f3a",
+      "board": "#ececea"
+    }
+  ],
+  "hg_18513.glb": [
+    {
+      "text": "WILLIAMS BAKERY\n& SANDWICH BAR",
+      "from": [-5.13, 11.09],
+      "to": [0.04, 8.31],
+      "y": [2.65, 3.3],
+      "color": "#f4e6d0",
+      "board": "#7a1f28"
+    },
+    {
+      "text": "LADIES & GENTLEMEN",
+      "from": [0.22, 8.22],
+      "to": [5.39, 5.44],
+      "y": [2.65, 3.3],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "THE CHIPPY",
+      "from": [5.56, 5.35],
+      "to": [11.26, 2.29],
+      "y": [2.65, 3.3],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "HAROLD WOOD\nFUNERAL SERVICES",
+      "from": [11.45, 2.22],
+      "to": [16.62, -0.55],
+      "y": [2.65, 3.3],
+      "color": "#d8b45a",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "DESHI",
+      "from": [16.79, -0.65],
+      "to": [21.96, -3.42],
+      "y": [2.65, 3.3],
+      "color": "#f5d530",
+      "board": "#5a2f7f"
+    }
+  ],
+  "hg_18533.glb": [
+    {
+      "text": "NICKY NEWS",
+      "from": [-0.23, 5.14],
+      "to": [4.36, 2.78],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#c4242c"
+    }
+  ],
+  "hg_18541.glb": [
+    {
+      "text": "HAART",
+      "from": [-1.75, 8.92],
+      "to": [4.42, 5.7],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#64348b"
+    }
+  ],
+  "hg_18555.glb": [
+    {
+      "text": "THE HAROLD",
+      "from": [6.87, 3.59],
+      "to": [9.12, 2.49],
+      "y": [3.5, 4.05],
+      "color": "#2a3a30"
+    }
+  ],
+  "hg_21316.glb": [
+    {
+      "text": "WOODWARD BUILDING SERVICES LTD",
+      "from": [6.75, -19.28],
+      "to": [-4.13, -14.89],
+      "y": [2.4, 3.0],
+      "color": "#1f4fa0",
+      "board": "#ececea"
+    },
+    {
+      "text": "DOMINO'S",
+      "from": [-9.85, -12.59],
+      "to": [-13.21, -11.3],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#2b2d33"
+    },
+    {
+      "text": "AARDVARK PRESCHOOL & NURSERY",
+      "from": [-13.41, -11.18],
+      "to": [-20.62, -8.27],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1f3fa0"
+    }
+  ],
+  "hg_21354.glb": [
+    {
+      "text": "ROMFORD DRAGON",
+      "from": [3.11, -12.68],
+      "to": [-2.76, -10.12],
+      "y": [2.3, 2.95],
+      "color": "#f5d060",
+      "board": "#c4242c",
+      "out": 0.44
+    }
+  ],
+  "hg_83627.glb": [
+    {
+      "text": "BALGORES NATURAL\nTHERAPY CENTRE",
+      "from": [0.17, -5.58],
+      "to": [-4.5, -3.23],
+      "y": [2.8, 3.55],
+      "color": "#d8b45a",
+      "board": "#2f3134"
+    }
+  ],
+  "hg_83630.glb": [
+    {
+      "text": "GODDARD VETERINARY GROUP",
+      "from": [0.17, -5.48],
+      "to": [-4.42, -3.34],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1f3f9e"
+    }
+  ],
+  "hg_83634.glb": [
+    {
+      "text": "NAILS IN THE PARK",
+      "from": [5.35, -4.64],
+      "to": [-5.94, -3.55],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_83645.glb": [
+    {
+      "text": "BEAUTY EMPIRE",
+      "from": [8.41, -8.9],
+      "to": [2.24, -11.17],
+      "y": [2.8, 3.55],
+      "color": "#c0a050",
+      "board": "#ececea"
+    }
+  ],
+  "hg_83648.glb": [
+    {
+      "text": "BALGORES LANE\nCONVENIENCE STORE",
+      "from": [10.06, -8.35],
+      "to": [4.83, -11.9],
+      "y": [2.8, 3.55],
+      "color": "#f5d530",
+      "board": "#6a1f38"
+    }
+  ],
+  "hg_83652.glb": [
+    {
+      "text": "PERSONAL VAPOUR",
+      "from": [10.06, -7.9],
+      "to": [5.45, -10.9],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#5a2f7f"
+    }
+  ],
+  "hg_83655.glb": [
+    {
+      "text": "GUSTO",
+      "from": [6.27, -3.45],
+      "to": [1.44, -7.0],
+      "y": [2.8, 3.55],
+      "color": "#d8b45a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_83658.glb": [
+    {
+      "text": "WEBUYANYCAR",
+      "from": [6.68, -4.0],
+      "to": [2.2, -7.22],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#2f8a3a"
+    }
+  ],
+  "hg_83672.glb": [
+    {
+      "text": "BALGORES BEST KEBAB",
+      "from": [-5.66, 1.85],
+      "to": [-3.48, 5.47],
+      "y": [2.3, 2.8],
+      "color": "#f04a3a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_83675.glb": [
+    {
+      "text": "INCOO KEBAB\n& CHICKEN",
+      "from": [-5.38, 0.52],
+      "to": [-2.99, 4.47],
+      "y": [2.5, 3.15],
+      "color": "#f04a3a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_83676.glb": [
+    {
+      "text": "CHILLIES",
+      "from": [-5.31, 0.41],
+      "to": [-2.85, 4.36],
+      "y": [2.5, 3.15],
+      "color": "#f4e6d0",
+      "board": "#c4242c"
+    }
+  ],
+  "hg_83686.glb": [
+    {
+      "text": "KERVAN KITCHEN",
+      "from": [15.06, -3.2],
+      "to": [8.8, -12.6],
+      "y": [2.8, 3.55],
+      "color": "#e8d8b0",
+      "board": "#2f3337"
+    }
+  ],
+  "hg_83691.glb": [
+    {
+      "text": "ONE CLICK HOMES",
+      "from": [8.48, -1.75],
+      "to": [4.93, -7.04],
+      "y": [2.8, 3.55],
+      "color": "#1d1d1f",
+      "board": "#b6b8b9"
+    }
+  ],
+  "hg_83690.glb": [
+    {
+      "text": "T.A. NEWMAN & SONS\nFUNERAL DIRECTORS",
+      "from": [12.29, -4.64],
+      "to": [9.29, -9.26],
+      "y": [2.8, 3.55],
+      "color": "#1d1d1f",
+      "board": "#efe4c0"
+    }
+  ],
+  "hg_83694.glb": [
+    {
+      "text": "WILLIAMS",
+      "from": [8.28, -0.97],
+      "to": [4.58, -6.7],
+      "y": [2.8, 3.55],
+      "color": "#f0ead8",
+      "board": "#1c2b4f"
+    }
+  ],
+  "hg_83706.glb": [
+    {
+      "text": "GIDEA PARK NEWSAGENTS",
+      "from": [2.74, -6.05],
+      "to": [-4.05, -3.56],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "GIDEA PARK NEWSAGENTS",
+      "from": [-5.76, 0.27],
+      "to": [-3.96, 5.64],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_83710.glb": [
+    {
+      "text": "LONDIS",
+      "from": [-7.18, -2.61],
+      "to": [-4.0, 6.55],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#4fae2f"
+    }
+  ],
+  "hg_83714.glb": [
+    {
+      "text": "CA LA MAMA",
+      "from": [-5.34, -0.61],
+      "to": [-3.68, 3.98],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#1f4fa0"
+    }
+  ],
+  "hg_83715.glb": [
+    {
+      "text": "JOE & JAM",
+      "from": [-5.28, -0.28],
+      "to": [-3.82, 3.75],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_83716.glb": [
+    {
+      "text": "GRADANS HARDWARE",
+      "from": [-5.48, -0.72],
+      "to": [-3.61, 4.09],
+      "y": [2.7, 3.3],
+      "color": "#d8b45a",
+      "board": "#2f3134"
+    }
+  ],
+  "hg_83713.glb": [
+    {
+      "text": "THE INJURY CLINIC",
+      "from": [0.94, -5.05],
+      "to": [-3.91, -3.34],
+      "y": [2.7, 3.3],
+      "color": "#1d1d1f",
+      "board": "#ececea"
+    }
+  ],
+  "hg_83717.glb": [
+    {
+      "text": "ESSEX BARBERS",
+      "from": [0.94, -5.05],
+      "to": [-3.99, -3.22],
+      "y": [2.7, 3.3],
+      "color": "#d8b45a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_83722.glb": [
+    {
+      "text": "GETURKISH",
+      "from": [1.08, -5.05],
+      "to": [-4.12, -3.23],
+      "y": [2.7, 3.3],
+      "color": "#d8b45a",
+      "board": "#1f8088"
+    }
+  ],
+  "hg_83718.glb": [
+    {
+      "text": "GIDEA PARK STATION",
+      "from": [-9.6, 1.97],
+      "to": [-6.59, 6.81],
+      "y": [2.3, 2.95],
+      "color": "#ffffff",
+      "board": "#1c2b6f"
+    }
+  ],
+  "hg_83787.glb": [
+    {
+      "text": "HEAVEN & EARTH",
+      "from": [-1.31, 6.51],
+      "to": [4.17, 5.11],
+      "y": [2.7, 3.3],
+      "color": "#6a6d71",
+      "board": "#ececea"
+    }
+  ],
+  "hg_83798.glb": [
+    {
+      "text": "LOVELAUNDRY",
+      "from": [-1.66, 7.29],
+      "to": [4.93, 5.78],
+      "y": [2.7, 3.3],
+      "color": "#1d1d1f",
+      "board": "#ececea"
+    }
+  ],
+  "hg_83805.glb": [
+    {
+      "text": "SMOKIN' GRIDDLE",
+      "from": [-0.75, 7.18],
+      "to": [4.04, 5.89],
+      "y": [2.7, 3.3],
+      "color": "#d0302c",
+      "board": "#ececea"
+    }
+  ],
+  "hg_83813.glb": [
+    {
+      "text": "INTERIOR DESIGN",
+      "from": [0.21, 12.74],
+      "to": [6.17, 11.34],
+      "y": [2.7, 3.3],
+      "color": "#3a3a3c",
+      "board": "#d6d0bc"
+    }
+  ],
+  "hg_83830.glb": [
+    {
+      "text": "LIGHTHOUSE\nFISH & CHIPS",
+      "from": [-1.85, 6.5],
+      "to": [4.46, 4.67],
+      "y": [2.8, 3.55],
+      "color": "#f5d530",
+      "board": "#1f3fa0"
+    }
+  ],
+  "hg_83838.glb": [
+    {
+      "text": "HEATH PARK\nDRY CLEANERS",
+      "from": [-0.9, 6.4],
+      "to": [4.03, 5.33],
+      "y": [2.8, 3.55],
+      "color": "#1d1d1f",
+      "board": "#ececea"
+    }
+  ],
+  "hg_83847.glb": [
+    {
+      "text": "ELYSIUM",
+      "from": [-1.1, 6.96],
+      "to": [4.52, 5.56],
+      "y": [2.8, 3.55],
+      "color": "#3fd0c0",
+      "board": "#243230"
+    }
+  ],
+  "hg_83856.glb": [
+    {
+      "text": "THE CONSERVATORY II",
+      "from": [-1.02, 6.84],
+      "to": [6.05, 4.78],
+      "y": [2.8, 3.55],
+      "color": "#e8e8e8",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_83873.glb": [
+    {
+      "text": "SUNSHINE CO.",
+      "from": [-3.72, 10.51],
+      "to": [0.88, 9.15],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "TIME SUSHI",
+      "from": [10.65, -2.41],
+      "to": [8.3, -6.82],
+      "y": [2.8, 3.55],
+      "color": "#1d1d1f",
+      "board": "#ececea"
+    },
+    {
+      "text": "ROUTE 1",
+      "from": [8.16, -7.09],
+      "to": [5.81, -11.5],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1f2f9e"
+    }
+  ],
+  "hg_83886.glb": [
+    {
+      "text": "JACOB'S CORNER",
+      "from": [-2.2, 4.84],
+      "to": [3.0, 3.44],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#d0202c"
+    },
+    {
+      "text": "JACOB'S CORNER",
+      "from": [4.63, -0.63],
+      "to": [2.44, -5.0],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#d0202c"
+    }
+  ],
+  "hg_83871.glb": [
+    {
+      "text": "GENTLE TOUCH",
+      "from": [1.17, -5.85],
+      "to": [-4.03, -4.67],
+      "y": [2.8, 3.55],
+      "color": "#d8c08a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_83876.glb": [
+    {
+      "text": "NATURAL BEAN",
+      "from": [1.31, -6.07],
+      "to": [-3.62, -4.89],
+      "y": [2.8, 3.55],
+      "color": "#3a3a3c",
+      "board": "#ececea"
+    }
+  ],
+  "hg_83884.glb": [
+    {
+      "text": "HAWKINS & SONS",
+      "from": [1.31, -5.74],
+      "to": [-4.1, -4.55],
+      "y": [2.8, 3.55],
+      "color": "#f0ead8",
+      "board": "#1f4a35"
+    }
+  ],
+  "hg_83890.glb": [
+    {
+      "text": "NAILS",
+      "from": [1.38, -5.85],
+      "to": [-3.48, -4.67],
+      "y": [2.8, 3.55],
+      "color": "#d0204a",
+      "board": "#e8d8dc"
+    }
+  ],
+  "hg_83895.glb": [
+    {
+      "text": "FILLERS",
+      "from": [1.73, -5.3],
+      "to": [-3.6, -4.33],
+      "y": [2.8, 3.55],
+      "color": "#e8c870",
+      "board": "#6a1f28"
+    },
+    {
+      "text": "FILLERS",
+      "from": [2.02, 2.75],
+      "to": [3.62, -2.85],
+      "y": [2.8, 3.55],
+      "color": "#e8c870",
+      "board": "#6a1f28"
+    }
+  ],
+  "hg_83874.glb": [
+    {
+      "text": "TESCO EXPRESS",
+      "from": [6.89, 10.06],
+      "to": [10.9, -0.52],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#1c2b4f"
+    }
+  ],
+  "hg_83913.glb": [
+    {
+      "text": "THE DRILL",
+      "from": [-6.07, -5.27],
+      "to": [-7.94, -0.53],
+      "y": [3.7, 4.15],
+      "color": "#1d1d1f",
+      "board": "#ececea"
+    }
+  ],
+  "hg_83443.glb": [
+    {
+      "text": "THE BEAUTY ROOM",
+      "from": [-10.88, -7.44],
+      "to": [-12.74, -3.17],
+      "y": [2.7, 3.3],
+      "color": "#d8d8d8",
+      "board": "#26302f"
+    }
+  ],
+  "hg_83446.glb": [
+    {
+      "text": "SHAFTESBURY HIRE",
+      "from": [-10.4, -6.99],
+      "to": [-12.11, -3.07],
+      "y": [2.7, 3.3],
+      "color": "#1f4fa0",
+      "board": "#ececea"
+    }
+  ],
+  "hg_83448.glb": [
+    {
+      "text": "KERVAN SARAY",
+      "from": [-9.77, -6.66],
+      "to": [-11.36, -2.84],
+      "y": [2.7, 3.3],
+      "color": "#d8a83a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_83449.glb": [
+    {
+      "text": "CHINA TOWN",
+      "from": [-9.15, -6.34],
+      "to": [-11.0, -2.52],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#a83a44"
+    }
+  ],
+  "hg_83447.glb": [
+    {
+      "text": "GLITTER ANGELS",
+      "from": [-5.55, -4.89],
+      "to": [-7.48, -0.61],
+      "y": [2.7, 3.3],
+      "color": "#c02f7a",
+      "board": "#f0b8d0"
+    }
+  ],
+  "hg_83454.glb": [
+    {
+      "text": "NUMBER ONE",
+      "from": [-8.32, -6.1],
+      "to": [-10.04, -2.07],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#6a2f7f"
+    }
+  ],
+  "hg_83452.glb": [
+    {
+      "text": "SELECT",
+      "from": [-5.76, -4.66],
+      "to": [-7.48, -0.73],
+      "y": [2.7, 3.3],
+      "color": "#e04038",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_83480.glb": [
+    {
+      "text": "CO-OP",
+      "from": [-9.69, -9.11],
+      "to": [-11.92, -4.19],
+      "y": [3.45, 4.45],
+      "color": "#ffffff",
+      "board": "#1fa0c8"
+    }
+  ],
+  "hg_83920.glb": [
+    {
+      "text": "STATION ROAD\nCONVENIENCE STORE",
+      "from": [2.87, -11.25],
+      "to": [-3.85, -11.03],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#1f4fa0"
+    }
+  ],
+  "hg_83933.glb": [
+    {
+      "text": "SUSHI PARK",
+      "from": [2.24, -6.87],
+      "to": [-2.75, -6.66],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_83938.glb": [
+    {
+      "text": "GREAT WALL",
+      "from": [1.83, -10.02],
+      "to": [-2.75, -9.81],
+      "y": [2.7, 3.3],
+      "color": "#c4242c",
+      "board": "#ececea"
+    }
+  ],
+  "hg_83942.glb": [
+    {
+      "text": "YEBABA",
+      "from": [2.18, -8.76],
+      "to": [-3.23, -8.55],
+      "y": [2.7, 3.3],
+      "color": "#e8d8b0",
+      "board": "#26402f"
+    }
+  ],
+  "hg_83949.glb": [
+    {
+      "text": "BOOZE EXPRESS",
+      "from": [1.14, -7.47],
+      "to": [-3.58, -7.25],
+      "y": [2.7, 3.3],
+      "color": "#e04038",
+      "board": "#1f7a50"
+    },
+    {
+      "text": "BOOZE\nEXPRESS",
+      "from": [3.24, -5.78],
+      "to": [1.45, -7.32],
+      "y": [2.8, 3.55],
+      "color": "#e04038",
+      "board": "#1f7a50"
+    }
+  ],
+  "hg_84065.glb": [
+    {
+      "text": "GIDEA MOTORS",
+      "from": [1.9, -6.26],
+      "to": [-0.47, -12.84],
+      "y": [3.5, 4.5],
+      "color": "#ffffff",
+      "board": "#1f3f9e"
+    },
+    {
+      "text": "GIDEA MOTORS",
+      "from": [5.71, 10.52],
+      "to": [11.27, 8.55],
+      "y": [2.6, 3.1],
+      "color": "#ffffff",
+      "board": "#1f3f9e"
+    },
+    {
+      "text": "GIDEA MOTORS",
+      "from": [-5.68, 9.38],
+      "to": [0.04, 10.85],
+      "y": [2.6, 3.1],
+      "color": "#ffffff",
+      "board": "#1f3f9e"
+    },
+    {
+      "text": "GIDEA MOTORS",
+      "from": [-13.81, -7.99],
+      "to": [-11.44, -1.4],
+      "y": [3.5, 4.5],
+      "color": "#ffffff",
+      "board": "#1f3f9e"
+    }
+  ],
+  "hg_84092.glb": [
+    {
+      "text": "GIDEA PARK\nLAUNDRY CO.",
+      "from": [6.67, 0.13],
+      "to": [5.18, -4.11],
+      "y": [2.85, 3.6],
+      "color": "#ffffff",
+      "board": "#1f3f9e"
+    }
+  ],
+  "hg_84090.glb": [
+    {
+      "text": "DOGAHOLIC",
+      "from": [6.6, 0.02],
+      "to": [5.18, -4.22],
+      "y": [2.85, 3.6],
+      "color": "#a8405a",
+      "board": "#dcdcda"
+    }
+  ],
+  "hg_84088.glb": [
+    {
+      "text": "PIN-UPS",
+      "from": [6.88, 0.58],
+      "to": [4.98, -4.88],
+      "y": [2.85, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "PIN-UPS",
+      "from": [4.75, -4.99],
+      "to": [-6.79, -0.97],
+      "y": [2.85, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_84095.glb": [
+    {
+      "text": "DRY CLEANING CO.",
+      "from": [6.95, 0.8],
+      "to": [4.9, -4.89],
+      "y": [2.85, 3.6],
+      "color": "#ffffff",
+      "board": "#1f3f9e"
+    },
+    {
+      "text": "GIDEA PARK DRY CLEANING CO.",
+      "from": [-4.63, 5.14],
+      "to": [6.84, 1.02],
+      "y": [2.85, 3.6],
+      "color": "#ffffff",
+      "board": "#1f3f9e"
+    }
+  ],
+  "hg_78890.glb": [
+    {
+      "text": "BISHOPS GLASS\n& GLAZING",
+      "from": [0.34, -15.75],
+      "to": [-5.35, -14.35],
+      "y": [2.7, 3.3],
+      "color": "#b8242c",
+      "board": "#dcdcda"
+    }
+  ],
+  "hg_78899.glb": [
+    {
+      "text": "MAIN ROAD TOOLS",
+      "from": [0.89, -13.3],
+      "to": [-6.66, -11.45],
+      "y": [2.7, 3.3],
+      "color": "#1d1d1f",
+      "board": "#ececea"
+    }
+  ],
+  "hg_78906.glb": [
+    {
+      "text": "SUTRA",
+      "from": [1.24, -9.07],
+      "to": [-5.0, -7.67],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_78911.glb": [
+    {
+      "text": "WILSONS",
+      "from": [0.96, -9.07],
+      "to": [-4.86, -7.78],
+      "y": [2.7, 3.3],
+      "color": "#2f3134",
+      "board": "#c9c4b4"
+    }
+  ],
+  "hg_78915.glb": [
+    {
+      "text": "BURLINGTON'S",
+      "from": [0.69, -8.96],
+      "to": [-4.58, -7.78],
+      "y": [2.7, 3.3],
+      "color": "#e8e8e8",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_78966.glb": [
+    {
+      "text": "WING HING",
+      "from": [0.11, -8.5],
+      "to": [-5.23, -6.67],
+      "y": [2.7, 3.3],
+      "color": "#f0b830",
+      "board": "#5a1f28"
+    }
+  ],
+  "hg_78973.glb": [
+    {
+      "text": "MAIN ROAD\nDRY CLEANERS",
+      "from": [-0.3, -8.61],
+      "to": [-5.09, -7.01],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#1f3f9e"
+    }
+  ],
+  "hg_78976.glb": [
+    {
+      "text": "ELEGANCE",
+      "from": [-0.43, -10.62],
+      "to": [-5.01, -9.23],
+      "y": [2.7, 3.3],
+      "color": "#8a6a64",
+      "board": "#dcd2cc"
+    }
+  ],
+  "hg_78981.glb": [
+    {
+      "text": "CORE CLUB.",
+      "from": [-0.02, -8.06],
+      "to": [-5.15, -6.45],
+      "y": [2.7, 3.3],
+      "color": "#2a2624",
+      "board": "#efe2c8"
+    }
+  ],
+  "hg_78986.glb": [
+    {
+      "text": "CHARLES STRATTON",
+      "from": [0.32, -7.28],
+      "to": [-3.84, -5.9],
+      "y": [2.7, 3.3],
+      "color": "#d8c08a",
+      "board": "#3f4a52",
+      "out": 0.43
+    }
+  ],
+  "hg_78979.glb": [
+    {
+      "text": "THE PANTRY",
+      "from": [-8.39, -0.5],
+      "to": [-6.45, 4.98],
+      "y": [2.7, 3.3],
+      "color": "#d0602c",
+      "board": "#ddd6c4"
+    }
+  ],
+  "hg_78983.glb": [
+    {
+      "text": "PHARMACY",
+      "from": [-8.46, 0.16],
+      "to": [-6.59, 5.64],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#1c2b7f"
+    }
+  ],
+  "hg_79174.glb": [
+    {
+      "text": "RICHER SOUNDS",
+      "from": [0.63, 11.63],
+      "to": [6.73, 10.23],
+      "y": [2.8, 3.55],
+      "color": "#c4242c",
+      "board": "#ececea"
+    },
+    {
+      "text": "RICHER SOUNDS",
+      "from": [6.96, 9.87],
+      "to": [5.94, 5.18],
+      "y": [2.8, 3.55],
+      "color": "#c4242c",
+      "board": "#ececea"
+    }
+  ],
+  "hg_79176.glb": [
+    {
+      "text": "WILLIAM H BROWN",
+      "from": [-0.62, 9.52],
+      "to": [5.14, 8.12],
+      "y": [2.7, 3.3],
+      "color": "#2a2a2c",
+      "board": "#ececea"
+    }
+  ],
+  "hg_79177.glb": [
+    {
+      "text": "PED'S",
+      "from": [-0.9, 8.18],
+      "to": [4.86, 6.89],
+      "y": [2.7, 3.3],
+      "color": "#c8c8c8",
+      "board": "#23282b"
+    }
+  ],
+  "hg_79180.glb": [
+    {
+      "text": "KINGS",
+      "from": [-0.55, 8.85],
+      "to": [5.07, 7.45],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#14172a"
+    }
+  ],
+  "hg_79181.glb": [
+    {
+      "text": "COSTA COFFEE",
+      "from": [0.57, 10.73],
+      "to": [5.15, 9.45],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#6f1f33"
+    }
+  ],
+  "hg_79182.glb": [
+    {
+      "text": "BERESFORDS",
+      "from": [0.08, 9.4],
+      "to": [4.93, 8.12],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#1f6a4a"
+    }
+  ],
+  "hg_79183.glb": [
+    {
+      "text": "BRICK LANE BAGEL CO.",
+      "from": [0.43, 10.84],
+      "to": [5.43, 9.34],
+      "y": [2.7, 3.3],
+      "color": "#f0d860",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_79184.glb": [
+    {
+      "text": "HIGHWOOD OPTICIANS",
+      "from": [0.43, 9.51],
+      "to": [5.29, 8.12],
+      "y": [2.7, 3.3],
+      "color": "#d0c8b8",
+      "board": "#2f3134"
+    }
+  ],
+  "hg_79186.glb": [
+    {
+      "text": "THE ARCHERS",
+      "from": [0.25, -7.71],
+      "to": [-5.34, -5.54],
+      "y": [2.45, 3.05],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_79187.glb": [
+    {
+      "text": "HARVESTER",
+      "from": [3.44, 11.6],
+      "to": [7.09, 10.23],
+      "y": [2.75, 3.3],
+      "color": "#ffffff",
+      "board": "#1f5c3a"
+    }
+  ],
+  "hg_79188.glb": [
+    {
+      "text": "RADHUNI",
+      "from": [-0.5, -6.59],
+      "to": [-4.18, -5.21],
+      "y": [2.7, 3.3],
+      "color": "#f0e0c8",
+      "board": "#8d2634"
+    }
+  ],
+  "hg_79189.glb": [
+    {
+      "text": "ELLIOTT DEAN",
+      "from": [-1.73, -8.55],
+      "to": [-4.44, -7.51],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_79190.glb": [
+    {
+      "text": "I.C.E. MAN",
+      "from": [-1.36, -8.66],
+      "to": [-4.7, -7.4],
+      "y": [2.7, 3.3],
+      "color": "#1c2b4f",
+      "board": "#8fb0d8"
+    }
+  ],
+  "hg_79193.glb": [
+    {
+      "text": "VA CLINIC",
+      "from": [-1.51, -8.95],
+      "to": [-5.71, -7.07],
+      "y": [2.6, 3.2],
+      "color": "#6a5a50",
+      "board": "#ececea"
+    }
+  ],
+  "hg_79196.glb": [
+    {
+      "text": "METEOR",
+      "from": [-1.15, -11.36],
+      "to": [-7.52, -8.43],
+      "y": [2.5, 3.2],
+      "color": "#e0c070",
+      "board": "#2b3338"
+    }
+  ],
+  "hg_79199.glb": [
+    {
+      "text": "CO-OP",
+      "from": [4.46, 13.45],
+      "to": [8.29, 11.49],
+      "y": [3.2, 4.15],
+      "color": "#ffffff",
+      "board": "#1fa0c8"
+    }
+  ],
+  "hg_79201.glb": [
+    {
+      "text": "MASTERCOOL AIR CONDITIONING",
+      "from": [2.18, -6.82],
+      "to": [-6.21, -3.45],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#3a4247"
+    }
+  ],
+  "hg_79203.glb": [
+    {
+      "text": "MAJESTIC",
+      "from": [0.19, 9.31],
+      "to": [7.51, 5.35],
+      "y": [3.5, 4.1],
+      "color": "#1d1d1f",
+      "board": "#ececea"
+    }
+  ],
+  "hg_84418.glb": [
+    {
+      "text": "GIDEA PARK MOTORS",
+      "from": [3.43, -13.93],
+      "to": [-9.75, -7.18],
+      "y": [5.35, 6.5],
+      "color": "#1d1d1f",
+      "board": "#dcdcda"
+    }
+  ],
+  "hg_84419.glb": [
+    {
+      "text": "ZAAFRAN",
+      "from": [-3.01, -13.93],
+      "to": [-8.99, -11.13],
+      "y": [2.7, 3.3],
+      "color": "#f0d080",
+      "board": "#a82448"
+    }
+  ],
+  "hg_84421.glb": [
+    {
+      "text": "GIDEA PARK MICROPUB",
+      "from": [-2.19, -12.04],
+      "to": [-7.32, -9.68],
+      "y": [2.7, 3.3],
+      "color": "#b8b8b0",
+      "board": "#2f3a38"
+    }
+  ],
+  "hg_84424.glb": [
+    {
+      "text": "POST OFFICE",
+      "from": [-6.64, -9.5],
+      "to": [-9.98, -7.92],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#d0202c"
+    },
+    {
+      "text": "NISA CORNER",
+      "from": [0.86, -13.04],
+      "to": [-6.38, -9.62],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#d0202c"
+    },
+    {
+      "text": "NISA CORNER",
+      "from": [3.18, -8.76],
+      "to": [1.25, -12.93],
+      "y": [2.8, 3.55],
+      "color": "#ffffff",
+      "board": "#d0202c"
+    }
+  ],
+  "hg_84432.glb": [
+    {
+      "text": "PICTURE FRAME GALLERY",
+      "from": [-0.8, -8.36],
+      "to": [-6.58, -5.34],
+      "y": [2.7, 3.3],
+      "color": "#d8b45a",
+      "board": "#2a2c2e"
+    }
+  ],
+  "hg_84435.glb": [
+    {
+      "text": "J & CO",
+      "from": [-1.7, -7.81],
+      "to": [-5.61, -5.79],
+      "y": [2.7, 3.3],
+      "color": "#1f3f9e",
+      "board": "#b8d0e4"
+    }
+  ],
+  "hg_84437.glb": [
+    {
+      "text": "JENNINGSBET",
+      "from": [-1.92, -8.14],
+      "to": [-5.81, -6.12],
+      "y": [2.7, 3.3],
+      "color": "#6fd03f",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_84440.glb": [
+    {
+      "text": "RAZZA",
+      "from": [-3.64, -13.03],
+      "to": [-9.69, -9.79],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "hg_84443.glb": [
+    {
+      "text": "ABSOLUTE ALARMS",
+      "from": [-0.25, -10.81],
+      "to": [-8.94, -6.01],
+      "y": [2.7, 3.3],
+      "color": "#1c2b4f",
+      "board": "#ececea"
+    }
+  ],
+  "hg_13712.glb": [
+    {
+      "text": "CHARLES CERAMICS",
+      "from": [-16.38, 2.01],
+      "to": [-1.29, 16.47],
+      "y": [3.6, 4.7],
+      "color": "#ffffff",
+      "board": "#204fa5"
+    }
+  ],
+  "hg_13562.glb": [
+    {
+      "text": "ACCESS SELF STORAGE",
+      "from": [-29.45, 25.91],
+      "to": [-20.02, 33.17],
+      "y": [3.5, 4.2],
+      "color": "#ffffff",
+      "board": "#204fa5"
+    }
+  ],
+  "hg_13585.glb": [
+    {
+      "text": "McDONALD'S",
+      "from": [8.23, 2.3],
+      "to": [5.0, -5.99],
+      "y": [3.1, 3.9],
+      "color": "#ffffff",
+      "board": "#cb3030"
+    },
+    {
+      "text": "McDONALD'S",
+      "from": [-9.34, -0.49],
+      "to": [-6.11, 7.81],
+      "y": [3.1, 3.9],
+      "color": "#ffffff",
+      "board": "#cb3030"
+    }
+  ],
+  "hg_11771.glb": [
+    {
+      "text": "KFC",
+      "from": [0.23, 6.12],
+      "to": [3.74, 4.44],
+      "y": [3.3, 4.6],
+      "color": "#ffffff",
+      "board": "#cb3030"
+    }
+  ],
+  "hg_17025.glb": [
+    {
+      "text": "LIDL",
+      "from": [20.56, -5.35],
+      "to": [17.23, -12.21],
+      "y": [3.4, 4.4],
+      "color": "#ffe600",
+      "board": "#1f4fa8"
+    }
+  ],
+  "hg_16264.glb": [
+    {
+      "text": "LONDON SOUTH BANK UNIVERSITY",
+      "from": [-18.92, -13.95],
+      "to": [-23.3, -5.07],
+      "y": [2.7, 3.3],
+      "color": "#ffffff",
+      "board": "#204fa5"
+    }
+  ],
+  "hg_14965.glb": [
+    {
+      "text": "THE DEER'S REST",
+      "from": [9.17, 0.06],
+      "to": [-2.54, 10.97],
+      "y": [2.55, 3.25],
+      "color": "#f0e4c4",
+      "board": "#5b4538"
+    }
+  ]
+}
