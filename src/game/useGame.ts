@@ -25,7 +25,16 @@ import {
 } from "./economy";
 import { laneOffers } from "./cycling";
 import { COUNCIL, type ServiceId } from "./council";
-import { FOOTBALL, clubOf, groundUpgrade, newClub, squadUpgrade, type Club } from "./football";
+import {
+  clubOf,
+  clubPrice,
+  groundUpgrade,
+  newClub,
+  sign,
+  type Candidate,
+  type Club,
+  type Offer,
+} from "./football";
 import { TAXI, carsOf, type CabKind } from "./taxis";
 import { advance } from "./turn";
 import { tileIdAt, type TileId } from "./grid";
@@ -268,15 +277,23 @@ export function useGame(data: CityData) {
   const buyClub = (name: string): boolean => {
     if (clubs.some((c) => c.name === name)) return false;
     if (!openPlots.some((p) => built.has(p.id) && clubOf(p) === name)) return false;
-    return pay(FOOTBALL.price, (s) => ({ clubs: [...s.clubs, newClub(name)] }));
+    return pay(clubPrice(name), (s) => ({
+      clubs: [...s.clubs, newClub(name, s.council.seed, s.clubs)],
+    }));
   };
-  const improveClub = (name: string, what: "squad" | "ground"): boolean => {
+  const changeClub = (name: string, cost: number, change: (c: Club) => Club): boolean =>
+    clubs.some((c) => c.name === name) &&
+    pay(cost, (s) => ({ clubs: s.clubs.map((c) => (c.name === name ? change(c) : c)) }));
+  const buildStands = (name: string): boolean => {
     const club = clubs.find((c) => c.name === name);
-    const cost = club && (what === "squad" ? squadUpgrade(club) : groundUpgrade(club));
-    if (cost === undefined || cost === null) return false;
-    const up = (c: Club) => (c.name === name ? { ...c, [what]: c[what] + 1 } : c);
-    return pay(cost, (s) => ({ clubs: s.clubs.map(up) }));
+    const cost = club ? groundUpgrade(club) : null;
+    if (cost === null) return false;
+    return changeClub(name, cost, (c) => ({ ...c, ground: c.ground + 1, paid: c.paid + cost }));
   };
+  const signPlayer = (name: string, offer: Offer): boolean =>
+    changeClub(name, offer.fee - offer.back, (c) => sign(c, offer));
+  const appoint = (name: string, { manager, fee }: Candidate): boolean =>
+    changeClub(name, fee, (c) => ({ ...c, manager }));
 
   const findHidden = (id: string) => {
     if (!save.hidden.includes(id)) setSave((s) => ({ ...s, hidden: [...s.hidden, id] }));
@@ -325,7 +342,9 @@ export function useGame(data: CityData) {
     donationCost,
     donate,
     buyClub,
-    improveClub,
+    buildStands,
+    signPlayer,
+    appoint,
     dayMin: save.dayMin,
     clock: save.clock,
     getClock,

@@ -1,0 +1,352 @@
+[
+  {
+    "plot": 43480,
+    "name": "Billericay Cricket Club",
+    "file": "btp_43480.glb",
+    "at": [0.400712, 51.622492],
+    "rotation": 0,
+    "triangles": 2228,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 43563,
+    "name": "Billericay Lawn Tennis Club",
+    "file": "btp_43563.glb",
+    "at": [0.402211, 51.623632],
+    "rotation": 0,
+    "triangles": 3957,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 44465,
+    "name": "Billericay Town Football Club",
+    "file": "btp_44465.glb",
+    "at": [0.404055, 51.621951],
+    "rotation": 0,
+    "triangles": 4142,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 45351,
+    "name": "Sainsbury's Local",
+    "file": "btp_45351.glb",
+    "at": [0.409924, 51.631065],
+    "rotation": 0,
+    "triangles": 2280,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 46468,
+    "name": "Queen Elizabeth II Field",
+    "file": "btp_46468.glb",
+    "at": [0.41297, 51.621406],
+    "rotation": 0,
+    "triangles": 13507,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 47460,
+    "name": "Players Lounge",
+    "file": "btp_47460.glb",
+    "at": [0.416285, 51.630023],
+    "rotation": 0,
+    "triangles": 3363,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 47498,
+    "name": "Mayflower Service Station",
+    "file": "btp_47498.glb",
+    "at": [0.417296, 51.629955],
+    "rotation": 0,
+    "triangles": 4085,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 47509,
+    "name": "Lake Meadows",
+    "file": "btp_47509.glb",
+    "at": [0.415668, 51.633482],
+    "rotation": 0,
+    "triangles": 15332,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 47788,
+    "name": "Billericay Swimming Pool",
+    "file": "btp_47788.glb",
+    "at": [0.415654, 51.632588],
+    "rotation": 0,
+    "triangles": 2932,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 47829,
+    "name": "Cafe in the Park",
+    "file": "btp_47829.glb",
+    "at": [0.417308, 51.632797],
+    "rotation": 0,
+    "triangles": 1532,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 48071,
+    "name": "Premier Queens Park Store",
+    "file": "btp_48071.glb",
+    "at": [0.41427, 51.636228],
+    "rotation": 0,
+    "triangles": 1725,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 48077,
+    "name": "ALDI",
+    "file": "btp_48077.glb",
+    "at": [0.414424, 51.637587],
+    "rotation": 0,
+    "triangles": 2074,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 48657,
+    "name": "Mill Meadows Nature Reserve",
+    "file": "btp_48657.glb",
+    "at": [0.422264, 51.6207],
+    "rotation": 0,
+    "triangles": 12663,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 48728,
+    "name": "The Billericay School",
+    "file": "btp_48728.glb",
+    "at": [0.419099, 51.618317],
+    "rotation": 0,
+    "triangles": 14943,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 48771,
+    "name": "Mill Meadows Nature Reserve",
+    "file": "btp_48771.glb",
+    "at": [0.42244, 51.622827],
+    "rotation": 0,
+    "triangles": 7282,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 48775,
+    "name": "Garden of Peace Old Burial Ground",
+    "file": "btp_48775.glb",
+    "at": [0.418216, 51.623875],
+    "rotation": 0,
+    "triangles": 3712,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 48855,
+    "name": "The Chantry Centre",
+    "file": "btp_48855.glb",
+    "at": [0.419353, 51.626279],
+    "rotation": 0,
+    "triangles": 2704,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 49160,
+    "name": "Festival Gardens",
+    "file": "btp_49160.glb",
+    "at": [0.420788, 51.627707],
+    "rotation": 0,
+    "triangles": 4375,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 49493,
+    "name": "Lake Meadows",
+    "file": "btp_49493.glb",
+    "at": [0.419982, 51.634121],
+    "rotation": 0,
+    "triangles": 13712,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 50758,
+    "name": "One Stop Convenience Stores",
+    "file": "btp_50758.glb",
+    "at": [0.430575, 51.613235],
+    "rotation": 0,
+    "triangles": 2079,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 50863,
+    "name": "Mill Meadows Nature Reserve",
+    "file": "btp_50863.glb",
+    "at": [0.426932, 51.617412],
+    "rotation": 0,
+    "triangles": 10759,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 51232,
+    "name": "Mill Meadows Nature Reserve",
+    "file": "btp_51232.glb",
+    "at": [0.427686, 51.620106],
+    "rotation": 0,
+    "triangles": 12499,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 51322,
+    "name": "Mill Meadows Nature Reserve",
+    "file": "btp_51322.glb",
+    "at": [0.425821, 51.622824],
+    "rotation": 0,
+    "triangles": 4376,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 51549,
+    "name": "Tesco Express",
+    "file": "btp_51549.glb",
+    "at": [0.428371, 51.626476],
+    "rotation": 0,
+    "triangles": 791,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 51691,
+    "name": "Premier (Greens Farm Lane)",
+    "file": "btp_51691.glb",
+    "at": [0.430182, 51.625798],
+    "rotation": 0,
+    "triangles": 1295,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 51843,
+    "name": "Norsey Wood",
+    "file": "btp_51843.glb",
+    "at": [0.429329, 51.629752],
+    "rotation": 0,
+    "triangles": 14438,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 51845,
+    "name": "Norsey Meadow",
+    "file": "btp_51845.glb",
+    "at": [0.428405, 51.629111],
+    "rotation": 0,
+    "triangles": 8874,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 51853,
+    "name": "Black Cat Meadow",
+    "file": "btp_51853.glb",
+    "at": [0.431884, 51.627887],
+    "rotation": 0,
+    "triangles": 2726,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 52082,
+    "name": "Norsey Wood",
+    "file": "btp_52082.glb",
+    "at": [0.430048, 51.632529],
+    "rotation": 0,
+    "triangles": 11013,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 53586,
+    "name": "Norsey Wood",
+    "file": "btp_53586.glb",
+    "at": [0.435084, 51.630135],
+    "rotation": 0,
+    "triangles": 15296,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 53768,
+    "name": "Norsey Wood",
+    "file": "btp_53768.glb",
+    "at": [0.435882, 51.633515],
+    "rotation": 0,
+    "triangles": 15333,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 127538,
+    "name": "Hannakins Farm Community Centre",
+    "file": "btp_127538.glb",
+    "at": [0.40605, 51.640882],
+    "rotation": 0,
+    "triangles": 4268,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 134239,
+    "name": "Co-op Food",
+    "file": "btp_134239.glb",
+    "at": [0.428036, 51.638307],
+    "rotation": 0,
+    "triangles": 1594,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 134358,
+    "name": "Kindred Mayflower Nursery And Pre-School",
+    "file": "btp_134358.glb",
+    "at": [0.429993, 51.639042],
+    "rotation": 0,
+    "triangles": 4633,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 134405,
+    "name": "Mayflower High School",
+    "file": "btp_134405.glb",
+    "at": [0.43116, 51.638559],
+    "rotation": 0,
+    "triangles": 15711,
+    "source": "streetview",
+    "credit": null
+  }
+]
