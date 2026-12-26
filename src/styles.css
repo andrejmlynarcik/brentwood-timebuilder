@@ -257,6 +257,32 @@
   box-shadow: 2px 2px 0 0 var(--foreground);
 }
 
+/* The name over a search result. Taps go through it to the building. */
+.found-pin {
+  max-width: 14rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.4rem;
+  border: 2px solid var(--foreground);
+  background: #e0672f;
+  color: #16181a;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  pointer-events: none;
+  z-index: 1;
+}
+.found-pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  translate: -50% 0;
+  border: 0.45rem solid transparent;
+  border-top-color: var(--foreground);
+  border-bottom: 0;
+}
+
 /* Sunrise and sunset: a warm wash over the map, faded in and out by the game clock. */
 .sky-glow {
   background: linear-gradient(to bottom, #ff7f50, #ffb35c 55%, #ffd89a);

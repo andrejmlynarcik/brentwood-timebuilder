@@ -8,6 +8,7 @@ import { tileBounds, tileIdAt, type TileId } from "@/game/grid";
 import { WIDER_LANDMARKS } from "@/game/widerLandmarks";
 import { LANE_M, laneSigns, laneStreets } from "@/game/cycling";
 import type { HiddenPlace } from "@/game/hidden";
+import type { Found } from "@/game/search";
 import type { DrawnPlot } from "@/game/rules";
 import { lampsIn } from "@/game/lamps";
 import { unpackTile } from "@/game/packTile";
@@ -34,7 +35,10 @@ import {
 } from "./landLayer";
 
 export interface CityMapHandle {
-  focus: (c: [number, number], zoom?: number) => void;
+  /** Flies to a place, in so many milliseconds or as long as the distance asks for. */
+  focus: (c: [number, number], zoom?: number, ms?: number) => void;
+  /** Where the map is looking now. */
+  centre: () => [number, number] | null;
   /** Leave a building interior if the player is in one. */
   leaveInterior: () => void;
 }
@@ -66,6 +70,8 @@ interface Props {
   getClock: () => number;
   /** Called when the player enters or leaves a building interior (plot id, or null outside). */
   onInteriorChange?: (plotId: number | null) => void;
+  /** A search result to put a pin on. A street is painted along its length as well. */
+  found: Found | null;
 }
 
 const isBuilt = ["boolean", ["feature-state", "built"], false];
@@ -78,6 +84,9 @@ const roadWidth = (m: number) => [
   19,
   m * 7.5,
 ];
+
+/** A street that was searched for: the same by day and night, and like nothing else on the map. */
+const FOUND_COLOUR = "#e0672f";
 
 /** A metre on the ground, in the units of roadWidth(). */
 const UNITS_PER_M = 1.44;
@@ -154,6 +163,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     onRankTap,
     getClock,
     onInteriorChange,
+    found,
   },
   ref,
 ) {
@@ -258,7 +268,12 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   };
 
   useImperativeHandle(ref, () => ({
-    focus: (c, zoom = 17.6) => mapRef.current?.flyTo({ center: c, zoom, speed: 1.4 }),
+    focus: (c, zoom = 17.6, ms) =>
+      mapRef.current?.flyTo({ center: c, zoom, speed: 1.4, ...(ms ? { duration: ms } : {}) }),
+    centre: () => {
+      const c = mapRef.current?.getCenter();
+      return c ? [c.lng, c.lat] : null;
+    },
     leaveInterior: () => leaveInterior.current(),
   }));
 
@@ -622,6 +637,18 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                   "line-color": C.paper,
                   "line-width": roadWidth(1.6),
                   "line-dasharray": [3, 3],
+                },
+              },
+              {
+                id: "found-street",
+                type: "line",
+                source: "road-names",
+                filter: ["==", ["get", "n"], ""],
+                layout: { "line-cap": "round", "line-join": "round" },
+                paint: {
+                  "line-color": FOUND_COLOUR,
+                  "line-width": roadWidth(8),
+                  "line-opacity": 0.75,
                 },
               },
               ...fogLayers,
@@ -1067,6 +1094,25 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   useEffect(() => {
     if (ready && mapRef.current) showPrices(mapRef.current, forSale);
   }, [forSale, ready]);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map || !found) return;
+    if (found.kind === "street") map.setFilter("found-street", ["==", ["get", "n"], found.name]);
+    const pin = document.createElement("div");
+    pin.className = "found-pin";
+    pin.textContent = found.name;
+    let marker: Marker | null = null;
+    let gone = false;
+    void loadMapLibrary().then((ml) => {
+      if (gone) return;
+      marker = new ml.Marker({ element: pin, anchor: "bottom" }).setLngLat(found.c).addTo(map);
+    });
+    return () => {
+      gone = true;
+      marker?.remove();
+      if (mapRef.current === map) map.setFilter("found-street", ["==", ["get", "n"], ""]);
+    };
+  }, [found, ready]);
   useEffect(() => {
     if (ready) redrawLanes.current();
   }, [lanes, ready]);
