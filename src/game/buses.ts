@@ -1,10 +1,14 @@
 // Real bus lines: which stops each one serves, the way it drives between them, and the buses
 // running on it. Pure TypeScript: no React, no map imports.
-// Lines, stops and stop order: bustimes.org timetables, December 2026. Stop positions:
-// OpenStreetMap. Both are put together by tools/osm/network.py from tools/osm/bus_lines.txt.
+// Lines, stops and stop order in Essex: bustimes.org timetables, December 2026. Stop positions, and
+// everything about the lines of Bratislava, trams included: OpenStreetMap. Both are put together by tools/osm/network.py from tools/osm/bus_lines.txt.
 import { tileIdAt, type TileId } from "./grid";
-import raw from "./busLines.json";
+import { ofCity } from "./city";
+import brentwood from "./busLines.json";
+import bratislava from "./bratislava/busLines.json";
 import { newVehicle, type Graph, type LL, type Traffic, type Vehicle } from "./traffic";
+
+const raw = ofCity<{ stops: object; lines: unknown[] }>({ brentwood, bratislava });
 
 export interface BusStop {
   name: string;
@@ -21,8 +25,11 @@ export interface BusRoute {
     | "First Essex"
     | "NIBSbuses"
     | "Central Connect"
-    | "Brentwood Community Transport";
+    | "Brentwood Community Transport"
+    | "DPB";
   doubleDecker?: boolean;
+  /** Runs on the tram tracks. */
+  tram?: boolean;
   buses: number;
   /**
    * Stop codes in the order they are served, for each stretch the line runs on the map. An empty

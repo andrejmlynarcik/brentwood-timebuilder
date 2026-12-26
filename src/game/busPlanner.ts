@@ -1,13 +1,14 @@
 // Works out how each bus line drives from stop to stop. It takes a second or two for all of them,
 // so tools/osm/drives.ts runs it once and the game reads the answer from network.json.
+import { CITY } from "./city";
 import { BUS_ROUTES, BUS_STOPS, packDrive, type BusTrip, type RawDrive } from "./buses";
-import { KX, KY, roadsNear, type Graph, type LL } from "./traffic";
+import { KX, KY, TRAM, roadsNear, type Graph, type LL } from "./traffic";
 
 const STOP_SNAP_M = 30;
-const CLASS_COST = [1, 1.4, 4]; // buses keep to bigger roads
+const CLASS_COST = [1, 1.4, 4, 1]; // buses keep to bigger roads
 const U_TURN_COST = 5000;
 const EXIT_COST = [0, 300, 3000]; // and leave the map by them
-// A stop belongs to the nearest road, on its left. Where that makes no sensible drive, say
+// A stop belongs to the nearest road, on the side traffic keeps to. Where that makes no sensible drive, say
 // because the position is a little off, another road close by will do.
 const WRONG_SIDE_COST = 250;
 const FURTHER_COST = 12; // a metre
@@ -33,17 +34,18 @@ export function planner(g: Graph) {
   const id = (x: Arc) => x.from * n + x.to;
   const edge = (from: number, to: number) => g.adj[from]?.find((e) => e.to === to);
 
+  let tram = false; // trams and buses share their stops, but not the ways between them
   const spots = new Map<string, Spot[]>();
   /** The stretches of road a stop may be on, in the direction buses call there. */
   const snap = (code: string): Spot[] => {
-    const known = spots.get(code);
+    const known = spots.get(`${tram}${code}`);
     if (known) return known;
     const stop = BUS_STOPS.get(code);
     const found = new Map<number, Spot & { d: number }>();
     if (stop) {
       const x = (stop.c[0] - g.origin[0]) * KX;
       const y = (stop.c[1] - g.origin[1]) * KY;
-      for (const [from, e] of roadsNear(g, [x, y], STOP_SNAP_M)) {
+      for (const [from, e] of roadsNear({ near: tram ? g.tracks : g.near }, [x, y], STOP_SNAP_M)) {
         if (e.wrongWay) continue;
         const p = g.pos[from] as LL;
         const q = g.pos[e.to] as LL;
@@ -52,9 +54,9 @@ export function planner(g: Graph) {
         const along = Math.min(e.len, Math.max(0, (x - p[0]) * ux + (y - p[1]) * uy));
         const d = Math.hypot(p[0] + ux * along - x, p[1] + uy * along - y);
         if (d > STOP_SNAP_M) continue;
-        const left = ux * (y - p[1]) - uy * (x - p[0]) >= 0;
+        const side = (ux * (y - p[1]) - uy * (x - p[0])) * CITY.hand;
         const arc = { from, to: e.to };
-        const cost = (left ? 0 : WRONG_SIDE_COST) + (e.cls > 1 ? YARD_COST : 0);
+        const cost = (side >= 0 ? 0 : WRONG_SIDE_COST) + (e.cls === 2 ? YARD_COST : 0);
         found.set(id(arc), { ...arc, along, d, cost });
       }
     }
@@ -63,7 +65,7 @@ export function planner(g: Graph) {
       .map(({ d, ...s }) => ({ ...s, cost: s.cost + (d - nearest) * FURTHER_COST }))
       .sort((a, b) => a.cost - b.cost)
       .slice(0, 5);
-    spots.set(code, out);
+    spots.set(`${tram}${code}`, out);
     return out;
   };
 
@@ -72,6 +74,7 @@ export function planner(g: Graph) {
   const ways: Spot[] = [];
   for (const node of g.exits)
     for (const e of g.adj[node] ?? []) {
+      if (e.cls === TRAM) continue;
       const spot = { along: 0, cost: EXIT_COST[e.cls] ?? 3000 };
       if (!e.wrongWay) entries.push({ from: node, to: e.to, ...spot });
       if (!edge(e.to, node)?.wrongWay) ways.push({ from: e.to, to: node, ...spot });
@@ -164,7 +167,8 @@ export function planner(g: Graph) {
     code: string;
   }
 
-  return (codes: string[]): BusTrip | null => {
+  return (codes: string[], onTracks = false): BusTrip | null => {
+    tram = onTracks;
     let steps: Step[] = [];
     codes.forEach((code, k) => {
       const goals = code ? snap(code) : ways;
@@ -220,9 +224,9 @@ export function planner(g: Graph) {
 export function allDrives(g: Graph): Record<string, RawDrive[]> {
   const plan = planner(g);
   const out: Record<string, RawDrive[]> = {};
-  for (const { no, trips } of BUS_ROUTES)
+  for (const { no, trips, tram } of BUS_ROUTES)
     out[no] = trips.map((codes, k) => {
-      const trip = plan(codes);
+      const trip = plan(codes, tram);
       if (!trip) throw new Error(`Trip ${k + 1} of route ${no} does not fit the roads`);
       return packDrive(trip);
     });

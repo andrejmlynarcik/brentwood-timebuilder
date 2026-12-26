@@ -1,7 +1,9 @@
 // The hidden houses: twelve surprises that each nod to a kind of film or show. Every one is an
 // original design with a name of its own, because the game is public. Each town hides them in
 // other places, picked from its seed. Pure TypeScript: no React, no map imports.
-import spots from "./hiddenSpots.json";
+import { CITY, ofCity } from "./city";
+import brentwood from "./hiddenSpots.json";
+import bratislava from "./bratislava/hiddenSpots.json";
 import { KX, KY, mulberry } from "./traffic";
 
 /** Longitude, latitude, and degrees clockwise that the house is turned to face its road. */
@@ -111,7 +113,7 @@ export interface HiddenPlace {
   key: number; // no two spots or houses share one
 }
 
-const HIGH_STREET: [number, number] = [0.3032, 51.6201];
+const HIGH_STREET = CITY.centre;
 /** So many houses within so many metres of the High Street. The first can be found early on. */
 export const RINGS: { within: number; houses: number }[] = [
   { within: 1000, houses: 2 },
@@ -131,6 +133,8 @@ function shuffled<T>(items: readonly T[], roll: () => number): T[] {
   }
   return out;
 }
+
+const spots = ofCity<unknown>({ brentwood, bratislava });
 
 /** Where this town's twelve houses are hidden. */
 export function hidingPlaces(seed: number, from: Spot[] = spots as Spot[]): HiddenPlace[] {

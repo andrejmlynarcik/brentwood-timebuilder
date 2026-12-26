@@ -5,9 +5,11 @@
 // each matched by hand to its canopy. Closed stations and those just outside the map are left out.
 // A plot is the canopy, with the shop where the map draws the two as one building.
 // The models are built by tools/blender/petrol/, whose stations.json holds the same plots.
+import { BRATISLAVA_FUEL } from "./bratislava/places";
+import { ofCity } from "./city";
 import type { Plot } from "./rules";
 
-const FUEL_NAMES: Record<number, string> = {
+const BRENTWOOD: Record<number, string> = {
   // Brentwood, Warley, Shenfield, Hutton and Ingrave.
   22439: "Shell Brook Street",
   26791: "BP Ongar Road",
@@ -53,6 +55,7 @@ const FUEL_NAMES: Record<number, string> = {
   102317: "Shell St Mary's Lane",
   113787: "Esso South Ockendon",
 };
+const FUEL_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_FUEL });
 export const FUEL_PLOTS = Object.keys(FUEL_NAMES).map(Number);
 
 /** Shops of petrol stations that stand apart from the canopy, and that the map takes for houses. */

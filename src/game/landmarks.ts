@@ -1,5 +1,8 @@
 // Landmark and town-story content. Pure data: no React, no map imports.
 import type { Plot } from "./rules";
+import { BRATISLAVA_FACTS } from "./bratislava/facts";
+import { BRATISLAVA_LANDMARKS } from "./bratislava/landmarks";
+import { ofCity } from "./city";
 import { WIDER_LANDMARKS } from "./widerLandmarks";
 
 export interface Landmark {
@@ -126,7 +129,15 @@ const TOWN_LANDMARKS: Landmark[] = [
   },
 ];
 
-export const LANDMARKS: Landmark[] = [...TOWN_LANDMARKS, ...WIDER_LANDMARKS];
+/** Those that take the place of a plot in the tile files, given by its id. */
+export const PLACED_LANDMARKS = ofCity({
+  brentwood: WIDER_LANDMARKS,
+  bratislava: BRATISLAVA_LANDMARKS,
+});
+export const LANDMARKS: Landmark[] = [
+  ...ofCity({ brentwood: TOWN_LANDMARKS, bratislava: [] }),
+  ...PLACED_LANDMARKS,
+];
 
 export interface TownFact {
   at: number; // buildings needed
@@ -135,7 +146,7 @@ export interface TownFact {
   fact: string;
 }
 
-export const TOWN_FACTS: TownFact[] = [
+const BRENTWOOD_FACTS: TownFact[] = [
   {
     at: 5,
     title: "A burnt wood",
@@ -218,10 +229,12 @@ export const TOWN_FACTS: TownFact[] = [
   },
 ];
 
+export const TOWN_FACTS = ofCity({ brentwood: BRENTWOOD_FACTS, bratislava: BRATISLAVA_FACTS });
+
 const byId = new Map(LANDMARKS.map((l) => [l.id, l]));
 export const landmarkById = (id: string | undefined) => (id ? byId.get(id) : undefined);
 
-const byPlot = new Map(WIDER_LANDMARKS.map((l) => [l.plot, l]));
+const byPlot = new Map(PLACED_LANDMARKS.map((l) => [l.plot, l]));
 /** Turns a plot of the tile files into the landmark that stands on it, if there is one. */
 export function withLandmark<P extends Plot>(p: P): P {
   const lm = byPlot.get(p.id);

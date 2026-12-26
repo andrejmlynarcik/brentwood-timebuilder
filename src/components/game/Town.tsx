@@ -16,6 +16,7 @@ import {
   type Policy,
   type ServiceId,
 } from "@/game/council";
+import { CITY } from "@/game/city";
 import { CYCLING, laneOffers } from "@/game/cycling";
 import type { CityData } from "@/game/data";
 import { tileCentre, tileIdAt } from "@/game/grid";
@@ -146,7 +147,7 @@ function People({ game }: { game: GameState }) {
               </p>
             </div>
             <Stepper
-              value={`£${council.tax}`}
+              value={`${CITY.currency}${council.tax}`}
               less="Lower council tax"
               more="Raise council tax"
               onLess={council.tax > 0 ? () => game.setTax(council.tax - step) : null}

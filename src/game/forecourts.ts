@@ -1,6 +1,8 @@
 // The cars for sale outside each dealership. They are placed by forecourtPlanner.ts, ahead of time.
 // Pure data and TypeScript: no React, no map imports.
-import list from "./forecourts.json";
+import { ofCity } from "./city";
+import brentwood from "./forecourts.json";
+import bratislava from "./bratislava/forecourts.json";
 import { KX, KY, type LL } from "./traffic";
 
 export interface Forecourt {
@@ -10,7 +12,7 @@ export interface Forecourt {
   cars: LL[]; // metres east and north of c
   flags: LL[]; // the same
 }
-export const FORECOURTS = list as Forecourt[];
+export const FORECOURTS = ofCity<unknown>({ brentwood, bratislava }) as Forecourt[];
 
 export interface ForSale {
   c: LL;

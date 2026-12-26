@@ -1,12 +1,16 @@
 // The taxi rank at the station: buying it, its cars and its drivers.
 import { Car, CarTaxiFront } from "lucide-react";
+import { CITY, RANK_STATION } from "@/game/city";
 import { cabBlocked, rankBlocked } from "@/game/economy";
 import { TAXI, carsOf, type CabKind } from "@/game/taxis";
 import type { GameState } from "@/game/useGame";
 import Row from "./Row";
 import { Line, Sheet, Stepper, money } from "./parts";
 
-const NAMES: Record<CabKind, string> = { black: "Black cab", regular: "Regular cab" };
+const NAMES: Record<CabKind, string> = {
+  black: CITY.id === "brentwood" ? "Black cab" : "Premium taxi",
+  regular: CITY.id === "brentwood" ? "Regular cab" : "Taxi",
+};
 const whole = (n: number) => Math.round(n).toLocaleString("en-GB");
 const cars = (n: number) => (n === 1 ? "1 car" : `${n} cars`);
 
@@ -28,9 +32,7 @@ export default function TaxiSheet({ game, say, onClose }: Props) {
   const idle = total - taxis.drivers;
   return (
     <Sheet onClose={onClose}>
-      <p className="text-xs font-semibold uppercase tracking-widest text-primary">
-        Brentwood station
-      </p>
+      <p className="text-xs font-semibold uppercase tracking-widest text-primary">{RANK_STATION}</p>
       <h2 className="mt-1 font-display text-2xl font-semibold">Taxi rank</h2>
       {!taxis.rank ? (
         <>

@@ -1,5 +1,6 @@
 // The council: tax, public services, how attractive the town is, and elections.
 // Pure TypeScript: no React, no map imports. Parties and programmes are invented.
+import { CITY } from "./city";
 import { mulberry } from "./traffic";
 
 export const COUNCIL = {
@@ -157,7 +158,7 @@ const covered = (s: ServiceId, share: number): Pledge => ({
   kept: (t) => t.coverage[s] >= share,
 });
 const taxAtMost = (tax: number): Pledge => ({
-  text: `Council tax of £${tax} a day or less`,
+  text: `Council tax of ${CITY.currency}${tax} a day or less`,
   kept: (t) => t.tax <= tax,
 });
 const PLEDGES: Record<Lean, Pledge[]> = {

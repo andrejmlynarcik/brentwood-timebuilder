@@ -1,4 +1,5 @@
 // Game rules. Pure TypeScript: no React, no map imports.
+import { CITY } from "./city";
 import { DEFAULT_DAY_MIN } from "./daylight";
 import { landmarkById, TOWN_FACTS } from "./landmarks";
 
@@ -24,7 +25,7 @@ export interface DrawnPlot extends Plot {
   g: [number, number][];
 }
 
-export const START_MONEY = 250;
+export const START_MONEY = CITY.startMoney;
 export const CREW_SIZES = [1, 3, 6, 12, 25];
 export const CREW_UPGRADE_COSTS = [400, 1500, 6000, 20000];
 export const CREW_REACH_M = 140;
@@ -60,10 +61,18 @@ export const KIND_LABEL: Record<Kind, string> = {
 export const plotLabel = (p: Pick<Plot, "k" | "garage" | "dealer">) =>
   p.garage ? "Car repairs" : p.dealer ? "Car dealership" : KIND_LABEL[p.k];
 
+const STOREY_M = 3;
+/**
+ * How much more a tall block of flats is worth than the two-storey house its footprint would
+ * make. Only in cities that live in tower blocks, so prices in Brentwood stay as they were.
+ */
+const tallness = (p: Plot): number =>
+  CITY.countStoreys && p.k === "home" ? Math.max(1, p.h / STOREY_M / 2) : 1;
+
 export function plotCost(p: Plot): number {
   if (p.k === "landmark") return landmarkById(p.lm)?.cost ?? 1000;
   if (p.k === "park") return Math.round(Math.min(300, Math.max(10, p.a * 0.01)));
-  return Math.max(10, Math.round(p.a * COST_PER_M2[p.k]));
+  return Math.max(10, Math.round(p.a * COST_PER_M2[p.k] * tallness(p)));
 }
 
 export function plotIncome(p: Plot): number {
@@ -81,11 +90,11 @@ export function paybackDays(k: Kind): number {
 }
 
 export function plotPeople(p: Plot): number {
-  return p.k === "home" ? Math.max(1, Math.round(p.a / 30)) : 0;
+  return p.k === "home" ? Math.max(1, Math.round((p.a * tallness(p)) / 30)) : 0;
 }
 
 function metres(a: [number, number], b: [number, number]): number {
-  const dx = (a[0] - b[0]) * 69200;
+  const dx = (a[0] - b[0]) * CITY.kx;
   const dy = (a[1] - b[1]) * 110540;
   return Math.hypot(dx, dy);
 }

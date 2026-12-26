@@ -1,6 +1,7 @@
 // Traffic lights: which directions each real signal controls, and when it changes.
 // Pure TypeScript: no React, no map imports. Vehicles obey them in traffic.ts and
 // streetLayer.ts draws them.
+import { CITY } from "./city";
 import { roadsNear, type Graph, type LL } from "./traffic";
 
 /** The four things a UK signal shows, in order: red, red with amber, green, amber. */
@@ -199,11 +200,12 @@ export function buildSignals(g: Net, nodes: number[]): Signals {
         const kerb = (ROAD_HALF_M[e.cls] ?? 1.5) + KERB_GAP_M;
         const beside = (m: number): LL => [at.line[0] - at.uy * m, at.line[1] + at.ux * m];
         const posts: LL[] = [];
-        for (const side of [1, -1]) {
+        for (const near of [1, -1]) {
+          const side = near * CITY.hand;
           const spot = [0, 0.8, 1.6, 2.4].map((x) => beside(side * (kerb + x)));
           const free = spot.find((p) => clearOfRoads(g, p));
           if (free) posts.push(free);
-          else if (side === 1) posts.push(spot[0] as LL);
+          else if (near === 1) posts.push(spot[0] as LL);
         }
         byLeg.set(legKey(e.to, node), heads.length);
         heads.push({ site: sites.length, stage, node, setback, cls: e.cls, ...at, posts });

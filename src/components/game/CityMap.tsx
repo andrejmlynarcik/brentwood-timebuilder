@@ -2,10 +2,11 @@ import { forwardRef, memo, useEffect, useImperativeHandle, useMemo, useRef, useS
 import type { CameraOptions, GeoJSONSource, Map as MlMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+import { CITY } from "@/game/city";
 import { loadTransport, type CityData } from "@/game/data";
 import { RANK_AT, RANK_TILE, type Taxis } from "@/game/taxis";
 import { tileBounds, tileIdAt, type TileId } from "@/game/grid";
-import { WIDER_LANDMARKS } from "@/game/widerLandmarks";
+import { PLACED_LANDMARKS } from "@/game/landmarks";
 import { LANE_M, laneSigns, laneStreets } from "@/game/cycling";
 import type { HiddenPlace } from "@/game/hidden";
 import type { Found } from "@/game/search";
@@ -396,7 +397,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         // Green space, roads and water are drawn on the open land in view and a margin round it,
         // but buildings only on the tiles nearest the middle, because they are most of the work
         // for a phone.
-        const START: [number, number] = [0.3032, 51.6201];
+        const START = CITY.centre;
         const START_ZOOM = 16.4;
         let near = new Set<TileId>();
         const lookNear = (): boolean => {
@@ -414,7 +415,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           const v = map?.getBounds();
           const view = v
             ? { w: v.getWest(), s: v.getSouth(), e: v.getEast(), n: v.getNorth() }
-            : tileBounds(tileIdAt(START) ?? "13_9");
+            : tileBounds(tileIdAt(START) ?? CITY.startTiles[0] ?? "");
           const now = pickGround(landRef.current.shown, view, afresh ? new Set() : ground);
           if (now) ground = now;
           for (const id of unpacked.keys())
@@ -799,7 +800,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
 
         const pins = [
           ...data.oldPlots.flatMap((p) => (p.k === "landmark" ? [{ id: p.id, c: p.c }] : [])),
-          ...WIDER_LANDMARKS.map((l) => ({ id: l.plot, c: l.at })),
+          ...PLACED_LANDMARKS.map((l) => ({ id: l.plot, c: l.at })),
         ];
         for (const { id, c } of pins) {
           const pin = document.createElement("button");
@@ -888,18 +889,18 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           const m = map;
           m.once("load", () => {
             void Promise.all([import("./trainLayer"), transport])
-              .then(
-                ([{ addTrains }, t]) =>
-                  t &&
-                  addTrains(
-                    m,
-                    ml.MercatorCoordinate,
-                    t.railway,
-                    "plot-lines",
-                    getClock,
-                    () => cancelled,
-                    nearOpen(isOpen),
-                  ),
+              .then(([{ addTrains }, t]) =>
+                t?.railway
+                  ? addTrains(
+                      m,
+                      ml.MercatorCoordinate,
+                      t.railway,
+                      "plot-lines",
+                      getClock,
+                      () => cancelled,
+                      nearOpen(isOpen),
+                    )
+                  : null,
               )
               .then((life) => {
                 trains = life;

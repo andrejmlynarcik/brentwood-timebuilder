@@ -1,6 +1,7 @@
 // Finds streets, towns and places by name. The list of names is public/data/search.json, built by
 // tools/osm/search.ts, so land that has not been loaded or bought can be found too.
 // No React, no map imports.
+import { CITY } from "./city";
 import type { LL } from "./traffic";
 import { KX, KY } from "./traffic";
 
@@ -230,7 +231,7 @@ export const zoomFor = (f: Found): number =>
 let loading: Promise<SearchIndex> | null = null;
 /** Loads the list of names once, when it is first needed. */
 export function loadIndex(): Promise<SearchIndex> {
-  loading ??= fetch("/data/search.json")
+  loading ??= fetch(`/${CITY.data}/search.json`)
     .then(async (res) => {
       if (!res.ok) throw new Error("Could not load the list of places");
       return unpackIndex((await res.json()) as PackedIndex);

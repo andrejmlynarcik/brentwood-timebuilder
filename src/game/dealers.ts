@@ -11,9 +11,11 @@
 // tools/osm/forecourts.ts for the cars outside.
 // Plots, names and closures re-checked from the fronts while modelling them, Dec 2026
 // (tools/blender/dealers/STATUS.md).
+import { BRATISLAVA_DEALERS } from "./bratislava/places";
+import { ofCity } from "./city";
 import type { Plot } from "./rules";
 
-const DEALER_NAMES: Record<number, string> = {
+const BRENTWOOD: Record<number, string> = {
   // Brentwood, Hutton, West Horndon and Herongate.
   23397: "Allen Kia Brentwood",
   23309: "Grange Jaguar Land Rover",
@@ -71,6 +73,7 @@ const DEALER_NAMES: Record<number, string> = {
   20345: "Harold Wood Audi",
   21261: "Inner Drive Motors",
 };
+const DEALER_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_DEALERS });
 export const DEALER_PLOTS = Object.keys(DEALER_NAMES).map(Number);
 
 /** Marks a plot as a car dealership, if it is one. */

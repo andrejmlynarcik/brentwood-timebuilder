@@ -7,6 +7,9 @@
 // essexseniorleague.co.uk (Romford and Hutton) and haroldwoodathleticfc.com, whose list ends in
 // January. Friendly and cup matches are left out.
 
+import { BRATISLAVA_LEAGUES } from "./bratislava/leagues";
+import { ofCity } from "./city";
+
 export interface League {
   name: string;
   clubs: string[];
@@ -14,7 +17,7 @@ export interface League {
 const list = (s: string) => s.split(",").map((x) => x.trim());
 
 /** From the top down: the first is level 1. */
-export const LEAGUES: League[] = [
+const ENGLISH: League[] = [
   {
     name: "Premier League",
     clubs: list(
@@ -89,6 +92,8 @@ export const LEAGUES: League[] = [
     ),
   },
 ];
+
+export const LEAGUES = ofCity({ brentwood: ENGLISH, bratislava: BRATISLAVA_LEAGUES });
 
 /** The season the clubs and fixtures below are from. */
 export const REAL_SEASON = "2026/27";

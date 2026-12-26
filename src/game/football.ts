@@ -2,6 +2,7 @@
 // with promotion and relegation. Pure TypeScript: no React, no map imports.
 // The leagues, clubs and first fixtures are real (leagues.ts). Players, managers, how strong each
 // club is and every result are invented.
+import { CITY, ofCity } from "./city";
 import type { TileId } from "./grid";
 import { LEAGUES, REAL_FIXTURES } from "./leagues";
 import type { Plot } from "./rules";
@@ -83,8 +84,13 @@ export interface Club {
 
 // ---- The clubs on the map
 
-/** A tile that each club has its ground or clubhouse in. */
-export const CLUBS: { name: string; area: string; tile: TileId; note?: string }[] = [
+interface Ground {
+  name: string;
+  area: string;
+  tile: TileId;
+  note?: string;
+}
+const BRENTWOOD_CLUBS: Ground[] = [
   { name: "Brentwood Town FC", area: "Pilgrims Hatch", tile: "13_12" },
   {
     name: "Hutton FC",
@@ -113,8 +119,13 @@ export const CLUBS: { name: string; area: string; tile: TileId; note?: string }[
   },
 ];
 
+const BRATISLAVA_CLUBS: Ground[] = [];
+/** A tile that each club has its ground or clubhouse in. */
+export const CLUBS = ofCity({ brentwood: BRENTWOOD_CLUBS, bratislava: BRATISLAVA_CLUBS });
+
 /** The club a plot belongs to. Its ground and its clubhouse can be separate plots. */
 export function clubOf(p: Pick<Plot, "n">): string | null {
+  if (CITY.id !== "brentwood") return CLUBS.find((c) => c.name === p.n)?.name ?? null;
   const name = p.n?.replace(/F\.C\./, "FC").replace(/Football Club/, "FC") ?? "";
   return /\bFC$/.test(name) ? name : null;
 }
@@ -143,14 +154,18 @@ function shuffled<T>(rand: () => number, from: readonly T[]): T[] {
   return out;
 }
 
-const FIRST =
-  "Alfie Ben Callum Danny Eddie Femi George Harry Ibrahim Jack Kai Leon Mason Nathan Oscar Pavel Reece Sam Tariq Will Yusuf Zak Luca Archie Kofi Jay".split(
-    " ",
-  );
-const LAST =
-  "Abbott Barlow Chandler Dawes Ekwueme Farrow Gosling Hollis Iqbal Jessop Kerridge Lamming Marlowe Nwosu Oakden Pettit Quilter Rayner Sibley Thorogood Underhill Vickers Wickens Yeldham Achebe Mascall".split(
-    " ",
-  );
+const FIRST = ofCity({
+  brentwood:
+    "Alfie Ben Callum Danny Eddie Femi George Harry Ibrahim Jack Kai Leon Mason Nathan Oscar Pavel Reece Sam Tariq Will Yusuf Zak Luca Archie Kofi Jay",
+  bratislava:
+    "Adam Andrej Boris Dávid Dominik Erik Filip Jakub Ján Juraj Kristián Lukáš Marek Martin Matej Matúš Michal Oliver Patrik Peter Roman Samuel Šimon Tomáš Viktor Zoltán",
+}).split(" ");
+const LAST = ofCity({
+  brentwood:
+    "Abbott Barlow Chandler Dawes Ekwueme Farrow Gosling Hollis Iqbal Jessop Kerridge Lamming Marlowe Nwosu Oakden Pettit Quilter Rayner Sibley Thorogood Underhill Vickers Wickens Yeldham Achebe Mascall",
+  bratislava:
+    "Baláž Bartoš Blaho Černák Dudáš Ďurica Farkaš Gajdoš Halás Hudec Jurčo Kollár Kováč Krajčír Lipták Machala Mlynár Novotný Oravec Polák Rybár Sedlák Šimko Tkáč Urban Zeman",
+}).split(" ");
 const named = (rand: () => number) => `${pick(rand, FIRST)} ${pick(rand, LAST)}`;
 
 // ---- Prices

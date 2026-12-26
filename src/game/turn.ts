@@ -11,6 +11,7 @@ import {
   programme,
   smellOf,
 } from "./council";
+import { CITY } from "./city";
 import type { Report } from "./economy";
 import { FOOTBALL, goesDown, leagueName, placeOf, playMatch, shortName } from "./football";
 import type { Save } from "./save";
@@ -102,7 +103,7 @@ export function advance(s: Save, days: number, clock: number, books: Report): Sa
                 : end.move === "up"
                   ? `${team} are promoted`
                   : `${team} finish ${ordinal(end.place)}`,
-          text: `They finished ${ordinal(end.place)} in the ${league} and earned £${end.prize.toLocaleString("en-GB")} in prize money. ${
+          text: `They finished ${ordinal(end.place)} in the ${league} and earned ${CITY.currency}${end.prize.toLocaleString("en-GB")} in prize money. ${
             end.move === "up"
               ? `Next season they play in the ${leagueName(club.level)}, against better teams.`
               : end.move === "down"
