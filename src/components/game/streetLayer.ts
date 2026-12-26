@@ -25,6 +25,7 @@ import { smellOf } from "@/game/council";
 import { hourOf, trafficShare } from "@/game/daylight";
 import { BUS_ROUTES, type BusRoute } from "@/game/buses";
 import { tileCentre, type TileId } from "@/game/grid";
+import { PARKED } from "@/game/parked";
 import { OTHERS, TAXI, bayLines, setCabs, type Taxis } from "@/game/taxis";
 import { ROAD_HALF_M, headAspect, type Aspect } from "@/game/signals";
 import type { Placed, VehicleLayer } from "./vehicleLayer";
@@ -458,6 +459,16 @@ export function addStreet(
     litter = share;
     showLitter();
   };
+  const showParked = () => {
+    for (const model of new Set(PARKED.map((p) => p.model)))
+      models?.place(
+        model,
+        PARKED.filter((p) => p.model === model && isOpen(p.c)).map((p): Placed => {
+          const a = (p.heading * Math.PI) / 180;
+          return { c: p.c, ux: Math.sin(a), uy: Math.cos(a), tint: p.colour };
+        }),
+      );
+  };
   const showPosts = () => {
     posts = allPosts.filter((p) => isOpen(p.c));
     models?.place("signal", posts);
@@ -483,6 +494,7 @@ export function addStreet(
         );
       }
       for (const t of m.CAB_MODELS) layer.addModel(t.id, t.build(), TAXI.spaces);
+      layer.addModel("estima", m.buildEstima(), PARKED.length);
       layer.addModel("garbage", m.buildGarbage(), HEAPS);
       layer.addModel("signal", m.buildSignalPost(), allPosts.length);
       for (const lens of [0, 1, 2]) {
@@ -493,6 +505,7 @@ export function addStreet(
       cabTypes = m.CAB_MODELS;
       models = layer;
       showPosts();
+      showParked();
       showLitter();
       layer.setDarkness(dark);
     });
@@ -534,6 +547,7 @@ export function addStreet(
     for (const [id, all] of furniture())
       (map.getSource(id) as GeoJSONSource | undefined)?.setData(fc(all));
     showPosts();
+    showParked();
     if (litter) showLitter();
     showTraffic();
   };

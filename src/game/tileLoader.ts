@@ -3,6 +3,7 @@
 import { tileCentre, tilesIn, type Bounds, type TileId } from "./grid";
 import { withLandmark } from "./landmarks";
 import { packTile } from "./packTile";
+import { withName } from "./plotNames";
 import type { DrawnPlot } from "./rules";
 import { KX, KY, type LL } from "./traffic";
 
@@ -68,7 +69,7 @@ export async function fetchTile(id: TileId): Promise<TileData> {
   const res = await fetch(`/data/tiles/${id}.json`);
   if (!res.ok) throw new Error(`Could not load map tile ${id}`);
   const tile = (await res.json()) as TileData;
-  return { ...tile, plots: tile.plots.map(withLandmark) };
+  return { ...tile, plots: tile.plots.map((p) => withLandmark(withName(p))) };
 }
 
 export const fetchPacked = async (id: TileId) => packTile(await fetchTile(id));

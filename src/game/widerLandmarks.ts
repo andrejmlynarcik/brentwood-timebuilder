@@ -273,6 +273,28 @@ export const WIDER_LANDMARKS: (Landmark & { plot: number })[] = [
     cost: 1200,
     fact: "The Great Eastern Railway opened a station here on 1 December 1868, with two wooden platforms that did not face each other. In 1934 the line was widened to four tracks, and the station building you see today was put up.",
   },
+  // historicengland.org.uk list entry 1390585, wikipedia Harold_Wood_Hospital
+  {
+    id: "grange",
+    plot: 18377,
+    name: "The Grange, Harold Wood",
+    place: "Harold Wood",
+    at: [0.230672, 51.592922],
+    era: "1883",
+    cost: 2500,
+    fact: "John Compton made his fortune clothing the army and built this house in 1883. In 1909 West Ham council opened it as a home for children getting over illness, and it grew into Harold Wood Hospital. The hospital closed in 2006, and the homes of Kings Park now stand around the house.",
+  },
+  // british-history.ac.uk VCH Essex vol 7, Hornchurch: Religious history, londonchurchbuildings.com
+  {
+    id: "stpeter",
+    plot: 18279,
+    name: "St Peter's Church, Harold Wood",
+    place: "Harold Wood",
+    at: [0.233978, 51.590359],
+    era: "1939",
+    cost: 1600,
+    fact: "Harold Wood's first church was made of iron and went up in 1871, which is how Church Road got its name. This brick one by J. J. Crowe took its place in 1939. The brothers James and George Matthews, who ran the local flour mill, helped to pay for it.",
+  },
   // historicengland.org.uk list entry 1079927
   {
     id: "noakhill",
@@ -284,6 +306,39 @@ export const WIDER_LANDMARKS: (Landmark & { plot: number })[] = [
     cost: 1000,
     height: 5,
     fact: "A small church built in 1841-42 for the hamlet of Noak Hill. Its east window holds a surprise: pieces of Flemish glass from before the Reformation, about three centuries older than the church around them.",
+  },
+  // havering.gov.uk Local Heritage List 2024 (G10), camra.org.uk, romfordrecorder.co.uk on the bears
+  {
+    id: "deersrest",
+    plot: 14965,
+    name: "The Deer's Rest",
+    place: "Noak Hill",
+    at: [0.218991, 51.616958],
+    era: "Late 17th century",
+    cost: 1200,
+    fact: "There has been an inn here since the late 17th century. It became the Bear in 1715, it is said after a caged bear that lived there. In the 1960s real bears came back: Rhani, then Honey, who moved to Linton Zoo in 1974. The pub took its present name in 2019.",
+  },
+  // british-history.ac.uk VCH Essex vol 7, Romford: Churches
+  {
+    id: "stgeorge",
+    plot: 14362,
+    name: "St George's Church, Harold Hill",
+    place: "Harold Hill",
+    at: [0.219701, 51.605625],
+    era: "1953",
+    cost: 1400,
+    fact: "The church grew up with the estate. It began in 1939 as a mission in Straight Road, when there was hardly a street here. This building opened in 1953, while thousands of new council homes were going up around it, and in 1956 it got a parish of its own.",
+  },
+  // romfordrecorder.co.uk on the opening, havering.gov.uk on the 10th anniversary
+  {
+    id: "myplace",
+    plot: 17012,
+    name: "myplace",
+    place: "Harold Hill",
+    at: [0.223892, 51.608323],
+    era: "2012",
+    cost: 2200,
+    fact: "Harold Hill's youth and community centre opened on 21 June 2012, with a £4 million lottery grant behind it. It has a recording studio, a dance space and a café, and was built to use little energy. The BBC has filmed Question Time here three times.",
   },
   // wikipedia Havering_Palace, historicengland.org.uk list entry 1183663
   {
@@ -306,6 +361,39 @@ export const WIDER_LANDMARKS: (Landmark & { plot: number })[] = [
     era: "1910",
     cost: 1500,
     fact: "Opened on 1 December 1910, just before a new garden suburb. In 1911 about 100 architects took part in an exhibition of modern houses here, and 140 homes stood ready and furnished for visitors. The station was first called Squirrels Heath & Gidea Park.",
+  },
+  // british-history.ac.uk VCH Essex vol 7, Romford, wikipedia Hare_Hall and Wilfred_Owen
+  {
+    id: "harehall",
+    plot: 11039,
+    name: "Hare Hall",
+    place: "Gidea Park",
+    at: [0.210038, 51.5857],
+    era: "1768",
+    cost: 4500,
+    fact: "James Paine designed this mansion of Portland stone for John Wallinger in 1768. In the First World War its park was an army camp for the Artists Rifles, and the poet Wilfred Owen trained here. The Royal Liberty School opened in the house in 1921.",
+  },
+  // historicengland.org.uk list entry 1079902, british-history.ac.uk VCH Essex vol 7, Romford
+  {
+    id: "ship",
+    plot: 79194,
+    name: "The Ship",
+    place: "Gidea Park",
+    at: [0.200983, 51.586947],
+    era: "17th century",
+    cost: 1000,
+    fact: "Before the garden suburb came, this was a hamlet called Hare Street on the road from London to Colchester. The Ship was already a licensed house in 1762, and its timber frame may be a century older. It is Grade II listed.",
+  },
+  // wikipedia St_Michael_and_All_Angels_Church,_Gidea_Park
+  {
+    id: "stmichael",
+    plot: 79205,
+    name: "St Michael and All Angels Church, Gidea Park",
+    place: "Gidea Park",
+    at: [0.201536, 51.587631],
+    era: "1938",
+    cost: 1500,
+    fact: "The new suburb had no parish church of its own at first, only a small mission church from the late 1920s. Work on this one, by the architects Crowe and Careless, began in 1931. It was finished and consecrated on 21 May 1938.",
   },
   // wikipedia Church_of_St_Edward_the_Confessor,_Romford
   {

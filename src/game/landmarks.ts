@@ -196,11 +196,25 @@ export const TOWN_FACTS: TownFact[] = [
     era: "1916",
     fact: "In September 1916 Lieutenant William Leefe Robinson took off from Sutton's Farm in Hornchurch and shot down a German airship raiding London. He was given the Victoria Cross. That same year another airship came down in flames at Billericay.",
   },
+  // wikipedia Gallows_Corner
+  {
+    at: 6000,
+    title: "The gallows on the corner",
+    era: "Before 1465 to 2026",
+    fact: "The manor of Havering once hanged its criminals where Gallows Corner is now. The road to Southend opened through the spot in 1925, and a flyover, meant as a quick fix, was put together over three days in February 1970. It was finally rebuilt, and the junction fully reopened in September 2026.",
+  },
   {
     at: 7500,
     title: "A new town for Londoners",
     era: "1948 to 1958",
     fact: "After the Second World War the London County Council bought the Dagnams estate to house families from the crowded city. Between 1948 and 1958 it built more than 7,600 homes there for about 25,000 people, and Harold Hill was born.",
+  },
+  // romfordrecorder.co.uk on Romford in the 1950s
+  {
+    at: 9000,
+    title: "First the homes, then the shops",
+    era: "1950 to 1955",
+    fact: "The first families on Harold Hill had no shops at all. A small parade opened in Camborne Avenue by July 1950, and the shops in Farnham Road, now the centre of the estate, were finished by 1955.",
   },
 ];
 

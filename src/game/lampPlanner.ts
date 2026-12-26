@@ -86,7 +86,7 @@ export const touches = (p: LL, g: LL[], m: number) =>
   isInside(p, g) || g.some((q, i) => distToSegment(p, q, g[(i + 1) % g.length] as LL) < m);
 
 /** Things filed by the squares they cover, to find those near a point. */
-class Squares<T> {
+export class Squares<T> {
   private cells = new Map<string, T[]>();
   constructor(private size: number) {}
   add(item: T, line: LL[], margin: number) {
@@ -111,7 +111,7 @@ class Squares<T> {
  * Green space that is only the land beside a road: fields, woods and grass verges. Parks, pitches,
  * churchyards and the like are kept free of lamps altogether.
  */
-const isVerge = (p: { n?: string }) => !p.n || p.n === "Farmland" || p.n === "Meadow";
+export const isVerge = (p: { n?: string }) => !p.n || p.n === "Farmland" || p.n === "Meadow";
 
 /** Joins pieces of road that carry straight on into whole streets, so the gaps run through. */
 export function joinRoads(roads: (RoadIn & { name?: string })[]): RoadIn[] {

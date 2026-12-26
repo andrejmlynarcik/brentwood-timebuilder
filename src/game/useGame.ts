@@ -23,11 +23,13 @@ import {
   type RunShop,
   type Trade,
 } from "./economy";
+import { laneOffers } from "./cycling";
 import { COUNCIL, type ServiceId } from "./council";
 import { FOOTBALL, clubOf, groundUpgrade, newClub, squadUpgrade, type Club } from "./football";
 import { TAXI, carsOf, type CabKind } from "./taxis";
 import { advance } from "./turn";
 import { tileIdAt, type TileId } from "./grid";
+import { hidingPlaces } from "./hidden";
 import { freshSave, loadSave, storeSave, type Save } from "./save";
 import {
   CREW_SIZES,
@@ -50,6 +52,7 @@ export function useGame(data: CityData) {
   const built = useMemo(() => new Set(save.built), [save.built]);
 
   const tiles = useMemo(() => new Set(save.tiles), [save.tiles]);
+  const lanes = useMemo(() => new Set(save.lanes), [save.lanes]);
   const openPlots = useMemo(
     () =>
       data.plots.filter((p) => {
@@ -60,8 +63,20 @@ export function useGame(data: CityData) {
   );
   const { shops, buses, trains, taxis, landSpent, population, council, clubs } = save;
   const holdings: Holdings = useMemo(
-    () => ({ built, tiles, shops, buses, trains, taxis, landSpent, population, council, clubs }),
-    [built, tiles, shops, buses, trains, taxis, landSpent, population, council, clubs],
+    () => ({
+      built,
+      tiles,
+      lanes,
+      shops,
+      buses,
+      trains,
+      taxis,
+      landSpent,
+      population,
+      council,
+      clubs,
+    }),
+    [built, tiles, lanes, shops, buses, trains, taxis, landSpent, population, council, clubs],
   );
   // The slow sum over every building, apart from the figures that move with the population.
   const totals = useMemo(
@@ -70,6 +85,7 @@ export function useGame(data: CityData) {
   );
   const books = useMemo(() => report(data, holdings, totals), [data, holdings, totals]);
   const offers = useMemo(() => tileOffers(data.tiles, tiles), [data.tiles, tiles]);
+  const hidden = useMemo(() => hidingPlaces(council.seed), [council.seed]);
   const station = useMemo(() => data.plots.find((p) => p.lm === "station"), [data.plots]);
 
   // The clock lives in a ref so the map can read it every frame; the save copies it each tick.
@@ -228,6 +244,16 @@ export function useGame(data: CityData) {
   const hire = (id: ServiceId, teams: number) => {
     if (council.open) setCouncil({ teams: { ...council.teams, [id]: Math.max(0, teams) } });
   };
+  /** Builds cycle lanes on these tiles, all of them or none. */
+  const buildLanes = (ids: TileId[]): boolean => {
+    if (!council.open) return false;
+    const picked = laneOffers(data, tiles, lanes, books.homesOn).filter((o) => ids.includes(o.id));
+    if (!picked.length) return false;
+    return pay(
+      picked.reduce((n, o) => n + o.price, 0),
+      (s) => ({ lanes: [...new Set([...s.lanes, ...picked.map((o) => o.id)])] }),
+    );
+  };
   /** Backs a party. Money given to another one stays spent. */
   const backParty = (party: number) => {
     if (council.electionDay !== null && council.backing !== party)
@@ -250,6 +276,10 @@ export function useGame(data: CityData) {
     if (cost === undefined || cost === null) return false;
     const up = (c: Club) => (c.name === name ? { ...c, [what]: c[what] + 1 } : c);
     return pay(cost, (s) => ({ clubs: s.clubs.map(up) }));
+  };
+
+  const findHidden = (id: string) => {
+    if (!save.hidden.includes(id)) setSave((s) => ({ ...s, hidden: [...s.hidden, id] }));
   };
 
   const reset = useCallback(() => {
@@ -283,9 +313,14 @@ export function useGame(data: CityData) {
     buyCab,
     setDrivers,
     news: save.news,
+    hidden,
+    found: save.hidden,
+    findHidden,
     council,
     setTax,
     hire,
+    lanes,
+    buildLanes,
     backParty,
     donationCost,
     donate,
