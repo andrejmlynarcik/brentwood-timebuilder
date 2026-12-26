@@ -136,6 +136,9 @@ const PLOT_NAMES: Record<number, string> = {
   47498: "",
   71141: "",
   82227: "",
+  // Found while modelling the Brentwood schools and the car dealerships (tools/blender/schools/,
+  // tools/blender/dealers/).
+  140419: "Allen Ford Transit Centre",
 };
 
 /** Gives a plot its corrected name, if it has one. An empty name takes a wrong one away. */

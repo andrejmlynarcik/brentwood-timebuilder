@@ -6721,6 +6721,180 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     credit:
       '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1315228493630995">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1337090381254556">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1412715097331892">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
   },
+  // Brentwood schools (files sc_<plot id>): St Helen's Catholic Infant, St Thomas of Canterbury
+  // C of E Primary, Hogarth Primary and Becket Keys' sixth-form block, on the game's outlines with
+  // LIDAR heights. No open photos exist; current Google imagery was viewed for reference only.
+  // See tools/blender/schools/STATUS.md.
+  // Justin Welby Building, Becket Keys Church of England School, Sawyers Hall Lane, Brentwood
+  "#295": { url: "/models/sc_295.glb", at: [0.303368, 51.627262], rotation: 0 },
+  // Hogarth Primary School, Riseway, Brentwood
+  "#298": { url: "/models/sc_298.glb", at: [0.317175, 51.617205], rotation: 0 },
+  // House at the school gate, St Thomas of Canterbury C of E Primary School, Sawyers Hall Lane, Brentwood
+  "#299": { url: "/models/sc_299.glb", at: [0.304122, 51.627268], rotation: 0 },
+  // New classroom block, Hogarth Primary School, Riseway, Brentwood
+  "#580": { url: "/models/sc_580.glb", at: [0.317959, 51.617268], rotation: 0 },
+  // Single-storey building beside Hogarth Primary School, Riseway, Brentwood (probably Munchkins Nursery & Preschool)
+  "#581": { url: "/models/sc_581.glb", at: [0.316526, 51.617716], rotation: 0 },
+  // St Thomas of Canterbury C of E Primary School, Sawyers Hall Lane, Brentwood
+  "#1768": { url: "/models/sc_1768.glb", at: [0.304892, 51.626855], rotation: 0 },
+  // St Helen's Catholic Infant and Nursery School, Sawyers Hall Lane, Brentwood
+  "#30597": { url: "/models/sc_30597.glb", at: [0.303079, 51.629001], rotation: 0 },
+  // Small outbuilding, St Helen's Catholic Infant and Nursery School, Sawyers Hall Lane, Brentwood
+  "#30598": { url: "/models/sc_30598.glb", at: [0.303313, 51.62884], rotation: 0 },
+  // Fabric canopies, St Helen's Catholic Infant and Nursery School, Sawyers Hall Lane, Brentwood
+  "#30599": { url: "/models/sc_30599.glb", at: [0.303474, 51.629245], rotation: 0 },
+  // Playground canopy, St Helen's Catholic Infant and Nursery School, Sawyers Hall Lane, Brentwood
+  "#30600": { url: "/models/sc_30600.glb", at: [0.303731, 51.628938], rotation: 0 },
+  // Car dealerships (files dl_<plot id>): showrooms, brand signs, workshop doors and canopies on
+  // the game's outlines with LIDAR heights; the cars outside come from forecourts.json. Fronts
+  // follow 2015+ Mapillary photos where credited, otherwise current Street View imagery viewed for
+  // reference only. See tools/blender/dealers/STATUS.md.
+  // Sytner BMW and MINI, Harold Wood
+  "#13962": {
+    url: "/models/dl_13962.glb",
+    at: [0.221816, 51.595825],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2054071448871540">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Group 1 Volkswagen Romford
+  "#13968": {
+    url: "/models/dl_13968.glb",
+    at: [0.222525, 51.595985],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1586020868791571">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // TM UK Trading, The Moorings, Southend Arterial Road
+  "#19790": {
+    url: "/models/dl_19790.glb",
+    at: [0.244366, 51.578727],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2232200487212954">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Inner Drive Motors, Rosalyn, Colchester Road, Harold Wood
+  "#21261": { url: "/models/dl_21261.glb", at: [0.247194, 51.603433], rotation: 0 },
+  // Toomey Omoda and Jaecoo, Brentwood
+  "#22819": { url: "/models/dl_22819.glb", at: [0.270612, 51.61097], rotation: 0 },
+  // Grange Brentwood (Jaguar and Land Rover service), London Road
+  "#23309": { url: "/models/dl_23309.glb", at: [0.274627, 51.611542], rotation: 0 },
+  // Brentwood Kia, 140 London Road
+  "#23397": { url: "/models/dl_23397.glb", at: [0.276915, 51.612289], rotation: 0 },
+  // Barn Cars, Unit 5 Suffolk House Business Park
+  "#24028": { url: "/models/dl_24028.glb", at: [0.279064, 51.644834], rotation: 0 },
+  // Drivetime Billericay, Greenleas Farm, London Road
+  "#43546": { url: "/models/dl_43546.glb", at: [0.398993, 51.625085], rotation: 0 },
+  // Glyn Hopkin Romford (Nissan, MG, Suzuki, Geely)
+  "#56313": {
+    url: "/models/dl_56313.glb",
+    at: [0.160425, 51.574191],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1215502303216947">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1890582598448446">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Car Universe, 168 Mawney Road, Romford
+  "#56972": { url: "/models/dl_56972.glb", at: [0.165061, 51.582401], rotation: 0 },
+  // Romford Mazda
+  "#58005": {
+    url: "/models/dl_58005.glb",
+    at: [0.163055, 51.598397],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=744305828044109">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Chariots of Romford, London Road
+  "#59886": {
+    url: "/models/dl_59886.glb",
+    at: [0.168706, 51.573938],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3944029092592578">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Advance Vauxhall, 144 London Road, Romford
+  "#59925": { url: "/models/dl_59925.glb", at: [0.1698, 51.575029], rotation: 0 },
+  // LEPAS Romford, 161 London Road
+  "#59932": {
+    url: "/models/dl_59932.glb",
+    at: [0.170116, 51.574069],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=740114938692515">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // GB Cars, 137-143 London Road, Romford
+  "#59948": { url: "/models/dl_59948.glb", at: [0.17094, 51.574293], rotation: 0 },
+  // Stellantis &You Romford (Peugeot, Citroen, DS)
+  "#59951": {
+    url: "/models/dl_59951.glb",
+    at: [0.17121, 51.574958],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1216769170116731">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2059115281278309">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Volvo Cars Romford
+  "#60460": { url: "/models/dl_60460.glb", at: [0.170355, 51.585654], rotation: 0 },
+  // Allen Ford Romford, Used Car Centre
+  "#63994": {
+    url: "/models/dl_63994.glb",
+    at: [0.176917, 51.575662],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=929312609320208">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // SKV Motors, 1 Davidson Way, Romford
+  "#67465": { url: "/models/dl_67465.glb", at: [0.18305, 51.569939], rotation: 0 },
+  // House of Motors, 183 South Street, Romford
+  "#67715": { url: "/models/dl_67715.glb", at: [0.184392, 51.573512], rotation: 0 },
+  // R D Motors, Cardrome, Upper Rainham Road, Hornchurch
+  "#70511": { url: "/models/dl_70511.glb", at: [0.187954, 51.556829], rotation: 0 },
+  // Clayhall Motors, 172 Hornchurch Road
+  "#77435": { url: "/models/dl_77435.glb", at: [0.201098, 51.565065], rotation: 0 },
+  // TM UK Trading Ltd, 69-71 Butts Green Road, Hornchurch
+  "#91873": { url: "/models/dl_91873.glb", at: [0.218915, 51.571479], rotation: 0 },
+  // N-Ten Motors, Marricotts Equestrian Centre, Benskins Lane
+  "#95466": { url: "/models/dl_95466.glb", at: [0.225077, 51.629812], rotation: 0 },
+  // wlmg MG, 321 Corbets Tey Road, Upminster
+  "#101266": { url: "/models/dl_101266.glb", at: [0.250816, 51.543534], rotation: 0 },
+  // Upminster Car Company, 312-314 St Marys Lane
+  "#104626": { url: "/models/dl_104626.glb", at: [0.25901, 51.557332], rotation: 0 },
+  // Cranham Car Sales, Front Lane
+  "#107851": { url: "/models/dl_107851.glb", at: [0.266969, 51.562544], rotation: 0 },
+  // Chris Willbourne Cars, Front Lane
+  "#107852": { url: "/models/dl_107852.glb", at: [0.267007, 51.562474], rotation: 0 },
+  // S I Motors, Leys Farm
+  "#111376": { url: "/models/dl_111376.glb", at: [0.28068, 51.711571], rotation: 0 },
+  // JWV Motors, Unit C1 Place Farm, Doddinghurst
+  "#111816": { url: "/models/dl_111816.glb", at: [0.287863, 51.664748], rotation: 0 },
+  // ET Motor Group, Unit 7a Paslow Hall Farm
+  "#111959": { url: "/models/dl_111959.glb", at: [0.283845, 51.704978], rotation: 0 },
+  // LMC Cars, Clay Tye Road
+  "#112538": { url: "/models/dl_112538.glb", at: [0.29444, 51.544685], rotation: 0 },
+  // Top Value Motors, Unit 8B Cockridden Farm, Brentwood Road
+  "#120401": { url: "/models/dl_120401.glb", at: [0.357552, 51.585692], rotation: 0 },
+  // Motoroo, Unit 1 Portland Lodge, Brentwood Road
+  "#121723": { url: "/models/dl_121723.glb", at: [0.372136, 51.543018], rotation: 0 },
+  // SR Cars, Unit 12 Portland Lodge, Brentwood Road
+  "#121725": { url: "/models/dl_121725.glb", at: [0.37232, 51.543546], rotation: 0 },
+  // Brentwood Motor Company, Portland Lodge, Brentwood Road
+  "#121730": { url: "/models/dl_121730.glb", at: [0.372574, 51.543064], rotation: 0 },
+  // Integrity Vehicle Sales, Southend Arterial Road
+  "#122603": { url: "/models/dl_122603.glb", at: [0.379868, 51.581494], rotation: 0 },
+  // Essex Ford, Basildon
+  "#124729": { url: "/models/dl_124729.glb", at: [0.393055, 51.580653], rotation: 0 },
+  // Toomey Renault and Dacia, Basildon
+  "#125943": { url: "/models/dl_125943.glb", at: [0.396012, 51.574695], rotation: 0 },
+  // Toomey Hyundai, Basildon
+  "#125946": { url: "/models/dl_125946.glb", at: [0.396618, 51.574459], rotation: 0 },
+  // Toomey MG, Basildon
+  "#125948": { url: "/models/dl_125948.glb", at: [0.397406, 51.57493], rotation: 0 },
+  // Toomey Motor Group, Basildon
+  "#125951": { url: "/models/dl_125951.glb", at: [0.397685, 51.574416], rotation: 0 },
+  // Allen Ford Transit Service Centre, Jutsums Lane, Romford
+  "#140419": { url: "/models/dl_140419.glb", at: [0.160469, 51.569931], rotation: 0 },
+  // nucar, Southend Arterial Road, Laindon
+  "#144702": { url: "/models/dl_144702.glb", at: [0.459193, 51.587701], rotation: 0 },
+  // Hunter Motor Group, Laindon
+  "#144717": { url: "/models/dl_144717.glb", at: [0.460582, 51.589144], rotation: 0 },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
   // Regent Way and Ongar Road, second pass (81 plots, files rw2_<plot id>). Plot outlines;
   // houses, shops, the Hawthorn nursing home, the surgeries and St George's follow essexboy's
