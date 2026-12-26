@@ -41,15 +41,17 @@ const town = (h: Partial<Holdings> = {}) =>
   report(city, { ...emptyHoldings(), built: all, population: full, council: council(), ...h });
 const everyone = { school: 99, police: 99, ambulance: 99, fire: 99, garbage: 99 };
 
+/** What a save owns, as report() takes it. */
+const owned = (s: Save): Holdings => ({
+  ...s,
+  built: new Set(s.built),
+  tiles: new Set(s.tiles),
+  lanes: new Set(s.lanes),
+});
+
 /** Plays on for some days, ten steps a day. */
 function play(s: Save, days: number): Save {
-  for (let i = 0; i < days * 10; i++)
-    s = advance(
-      s,
-      0.1,
-      s.clock + 0.1,
-      report(city, { ...s, built: new Set(s.built), tiles: new Set(s.tiles) }),
-    );
+  for (let i = 0; i < days * 10; i++) s = advance(s, 0.1, s.clock + 0.1, report(city, owned(s)));
   return s;
 }
 const built = (c: Partial<CouncilState> = {}): Save => ({
@@ -72,8 +74,7 @@ describe("services and people", () => {
     const teams = Object.fromEntries(
       SERVICE_IDS.map((s) => [s, Math.ceil((full * 1.5) / SERVICES[s].serves)]),
     ) as CouncilState["teams"];
-    const income = (s: Save) =>
-      report(city, { ...s, built: new Set(s.built), tiles: new Set(s.tiles) }).incomeDay;
+    const income = (s: Save) => report(city, owned(s)).incomeDay;
     expect(income(play(built({ teams }), 8))).toBeGreaterThan(income(play(built(), 8)));
   });
 

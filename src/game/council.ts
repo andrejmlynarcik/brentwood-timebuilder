@@ -285,6 +285,7 @@ export function appealOf(
   c: CouncilState,
   t: Omit<Standing, "appeal" | "tax">,
   football: number,
+  cycling: number,
 ): { total: number; parts: Part[] } {
   if (!c.open) return { total: COUNCIL.neutral, parts: [] };
   const parts: Part[] = [
@@ -296,6 +297,7 @@ export function appealOf(
     { label: "Smell of garbage", points: -COUNCIL.garbage.smellPoints * smellOf(c) },
     { label: "Shops", points: COUNCIL.shopsPoints * t.shops },
     { label: "Green space", points: COUNCIL.parkPoints * t.parks },
+    { label: "Cycle lanes", points: cycling },
     { label: "Football", points: football },
     { label: "Council tax", points: (COUNCIL.tax.start - c.tax) * COUNCIL.taxPoints },
     { label: "Policies", points: effectsOf(c).appeal },

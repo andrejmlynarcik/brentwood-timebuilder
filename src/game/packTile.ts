@@ -39,6 +39,18 @@ export function packTile(t: TileData): PackedTile {
   };
 }
 
+/** Only the roads of a tile, without the work of unpacking its buildings. */
+export function packedRoads(p: PackedTile): { cls: number; line: LL[]; name?: string }[] {
+  let i = p.sizes.slice(0, p.plots.length).reduce((n, size) => n + size * 2, 0);
+  return p.roads.map(([cls, name], k) => {
+    const line = Array.from({ length: p.sizes[p.plots.length + k] ?? 0 }, (): LL => [
+      (p.xy[i++] ?? 0) / 1e6,
+      (p.xy[i++] ?? 0) / 1e6,
+    ]);
+    return name ? { cls, line, name } : { cls, line };
+  });
+}
+
 export function unpackTile(p: PackedTile): TileData {
   let i = 0;
   const lines = Array.from(p.sizes, (n) =>

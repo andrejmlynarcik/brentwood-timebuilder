@@ -1,7 +1,7 @@
 // The town as a place to live: how attractive it is, council tax, public services, football clubs
 // and elections.
-import { Flame, GraduationCap, Shield, Siren, Trash2, Trophy, X } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { Bike, Flame, GraduationCap, Shield, Siren, Trash2, Trophy, X } from "lucide-react";
+import { useMemo, useState, type ReactNode } from "react";
 import {
   COUNCIL,
   PARTIES,
@@ -16,8 +16,10 @@ import {
   type Policy,
   type ServiceId,
 } from "@/game/council";
+import { CYCLING, laneOffers } from "@/game/cycling";
+import type { CityData } from "@/game/data";
 import { CLUBS, FOOTBALL, clubOf, groundUpgrade, squadUpgrade, winChance } from "@/game/football";
-import { tileIdAt } from "@/game/grid";
+import { tileCentre, tileIdAt } from "@/game/grid";
 import type { Plot } from "@/game/rules";
 import type { GameState } from "@/game/useGame";
 import Row from "./Row";
@@ -28,9 +30,10 @@ export type TownTab = (typeof TOWN_TABS)[number];
 
 interface Props {
   game: GameState;
+  data: CityData;
   tab: TownTab;
   onTab: (t: TownTab) => void;
-  onShow: (p: Plot) => void;
+  onShow: (c: Plot["c"], zoom?: number) => void;
   say: (msg: string) => void;
   onClose: () => void;
 }
@@ -64,7 +67,7 @@ const effectText = (p: Policy) =>
     .filter(Boolean)
     .join(", ");
 
-export default function Town({ game, tab, onTab, onShow, say, onClose }: Props) {
+export default function Town({ game, data, tab, onTab, onShow, say, onClose }: Props) {
   return (
     <div className="absolute inset-0 z-30 overflow-y-auto bg-background p-4">
       <div className="mx-auto max-w-xl pb-10">
@@ -94,7 +97,7 @@ export default function Town({ game, tab, onTab, onShow, say, onClose }: Props) 
           ))}
         </div>
         {tab === "People" && <People game={game} />}
-        {tab === "Services" && <Services game={game} />}
+        {tab === "Services" && <Services game={game} data={data} onShow={onShow} say={say} />}
         {tab === "Football" && <Football game={game} onShow={onShow} say={say} />}
         {tab === "Election" && <Election game={game} say={say} />}
       </div>
@@ -177,7 +180,9 @@ function People({ game }: { game: GameState }) {
   );
 }
 
-function Services({ game }: { game: GameState }) {
+type ServicesProps = Pick<Props, "game" | "data" | "onShow" | "say">;
+function Services(props: ServicesProps) {
+  const { game } = props;
   const { books, council } = game;
   if (!council.open) return <Closed />;
   const left = books.tax - books.serviceCost;
@@ -238,7 +243,105 @@ function Services({ game }: { game: GameState }) {
         Schools, surgeries, hospitals, council depots, fire, police and ambulance stations you build
         on the map each give one free team.
       </p>
+      <CycleLanes {...props} />
     </>
+  );
+}
+
+const AREAS_SHOWN = 6;
+const kilometres = (m: number) => `${(m / 1000).toFixed(1)} km`;
+
+/** Cycle lanes, built one piece of land at a time. */
+function CycleLanes({ game, data, onShow, say }: ServicesProps) {
+  const { lanes, tiles, books, money: cash } = game;
+  const [all, setAll] = useState(false);
+  const { homesOn } = books;
+  const offers = useMemo(
+    () => laneOffers(data, tiles, lanes, homesOn),
+    [data, tiles, lanes, homesOn],
+  );
+  const total = offers.reduce((n, o) => n + o.price, 0);
+  const nameOf = (id: string) => data.tiles.get(id)?.name ?? "This land";
+  const build = (ids: string[], where: string) => {
+    if (game.buildLanes(ids)) say(`Cycle lanes built: ${where}`);
+  };
+  return (
+    <section className="mt-6">
+      <h3 className="flex items-center gap-2 font-display text-xl font-semibold">
+        <Bike className="size-5 text-primary" /> Cycle lanes
+      </h3>
+      <p className="mt-1 text-sm">
+        Lanes along your streets make people happier with the town. You pay once, and they add up to{" "}
+        {CYCLING.points} points to the town score when everyone lives near one.
+      </p>
+      <p className="mt-2 text-xs text-muted-foreground tabular-nums">
+        Reach {percent(books.cycling)} of residents · {signed(CYCLING.points * books.cycling)} town
+        score
+      </p>
+      <div className="mt-1 h-2 overflow-hidden rounded-full border border-foreground bg-background">
+        <div className="h-full bg-primary" style={{ width: percent(books.cycling) }} />
+      </div>
+      {offers.length === 0 ? (
+        <p className="mt-3 text-sm">All your land has cycle lanes. Buy more land to extend them.</p>
+      ) : (
+        <>
+          <ul className="mt-3 space-y-2">
+            {offers.slice(0, all ? undefined : AREAS_SHOWN).map((o) => (
+              <li
+                key={o.id}
+                className="flex items-center gap-3 rounded-lg border-2 border-foreground bg-card p-3"
+              >
+                <div className="min-w-0 flex-1">
+                  <p className="font-semibold leading-tight">{nameOf(o.id)}</p>
+                  <p className="text-xs text-muted-foreground tabular-nums">
+                    {data.tiles.get(o.id)?.area} · {kilometres(o.metres)}
+                    <br />
+                    Homes for {whole(o.people)} people
+                  </p>
+                </div>
+                <button
+                  onClick={() => onShow(tileCentre(o.id), 16)}
+                  aria-label={`Show ${nameOf(o.id)}`}
+                  className="min-h-11 text-sm font-semibold text-primary underline-offset-2 hover:underline"
+                >
+                  Show
+                </button>
+                <button
+                  onClick={() => build([o.id], nameOf(o.id))}
+                  disabled={cash < o.price}
+                  aria-label={`Build cycle lanes: ${nameOf(o.id)}`}
+                  className="game-btn shrink-0 bg-primary px-3 text-primary-foreground disabled:opacity-50"
+                >
+                  {money(o.price)}
+                </button>
+              </li>
+            ))}
+          </ul>
+          {offers.length > AREAS_SHOWN && (
+            <button
+              onClick={() => setAll(!all)}
+              className="mt-1 min-h-11 text-sm font-semibold text-primary underline-offset-2 hover:underline"
+            >
+              {all ? "Show fewer" : `Show all ${whole(offers.length)}`}
+            </button>
+          )}
+          {offers.length > 1 && (
+            <button
+              onClick={() =>
+                build(
+                  offers.map((o) => o.id),
+                  "all your land",
+                )
+              }
+              disabled={cash < total}
+              className="game-btn mt-2 w-full bg-accent text-accent-foreground disabled:opacity-50"
+            >
+              Build on all your land for {money(total)}
+            </button>
+          )}
+        </>
+      )}
+    </section>
   );
 }
 
@@ -349,7 +452,7 @@ function Football({ game, onShow, say }: { game: GameState } & Pick<Props, "onSh
               {...row}
               detail="Build its ground on the map first"
               action="Show"
-              onAction={() => plot.c && tileIdAt(plot.c) && onShow(plot)}
+              onAction={() => plot.c && tileIdAt(plot.c) && onShow(plot.c)}
             />
           );
         })}

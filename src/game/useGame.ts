@@ -23,6 +23,7 @@ import {
   type RunShop,
   type Trade,
 } from "./economy";
+import { laneOffers } from "./cycling";
 import { COUNCIL, type ServiceId } from "./council";
 import { FOOTBALL, clubOf, groundUpgrade, newClub, squadUpgrade, type Club } from "./football";
 import { TAXI, carsOf, type CabKind } from "./taxis";
@@ -50,6 +51,7 @@ export function useGame(data: CityData) {
   const built = useMemo(() => new Set(save.built), [save.built]);
 
   const tiles = useMemo(() => new Set(save.tiles), [save.tiles]);
+  const lanes = useMemo(() => new Set(save.lanes), [save.lanes]);
   const openPlots = useMemo(
     () =>
       data.plots.filter((p) => {
@@ -60,8 +62,20 @@ export function useGame(data: CityData) {
   );
   const { shops, buses, trains, taxis, landSpent, population, council, clubs } = save;
   const holdings: Holdings = useMemo(
-    () => ({ built, tiles, shops, buses, trains, taxis, landSpent, population, council, clubs }),
-    [built, tiles, shops, buses, trains, taxis, landSpent, population, council, clubs],
+    () => ({
+      built,
+      tiles,
+      lanes,
+      shops,
+      buses,
+      trains,
+      taxis,
+      landSpent,
+      population,
+      council,
+      clubs,
+    }),
+    [built, tiles, lanes, shops, buses, trains, taxis, landSpent, population, council, clubs],
   );
   // The slow sum over every building, apart from the figures that move with the population.
   const totals = useMemo(
@@ -228,6 +242,16 @@ export function useGame(data: CityData) {
   const hire = (id: ServiceId, teams: number) => {
     if (council.open) setCouncil({ teams: { ...council.teams, [id]: Math.max(0, teams) } });
   };
+  /** Builds cycle lanes on these tiles, all of them or none. */
+  const buildLanes = (ids: TileId[]): boolean => {
+    if (!council.open) return false;
+    const picked = laneOffers(data, tiles, lanes, books.homesOn).filter((o) => ids.includes(o.id));
+    if (!picked.length) return false;
+    return pay(
+      picked.reduce((n, o) => n + o.price, 0),
+      (s) => ({ lanes: [...new Set([...s.lanes, ...picked.map((o) => o.id)])] }),
+    );
+  };
   /** Backs a party. Money given to another one stays spent. */
   const backParty = (party: number) => {
     if (council.electionDay !== null && council.backing !== party)
@@ -286,6 +310,8 @@ export function useGame(data: CityData) {
     council,
     setTax,
     hire,
+    lanes,
+    buildLanes,
     backParty,
     donationCost,
     donate,
