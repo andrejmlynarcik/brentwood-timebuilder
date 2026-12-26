@@ -6,6 +6,8 @@
 // its building. The list only gives postcodes, so for a few the building is a guess. Left out: firms
 // registered at somebody's home, mobile mechanics, car dealers, car washes, parts shops and
 // garages known to have closed. A building shared by several garages has the best known of them.
+// Cardrome Auto Services, behind the Esso in Upper Rainham Road, is missing because its workshop
+// is not on the map.
 // To add a town, run tools/osm/garages.py and pick from the places it lists.
 import type { Plot } from "./rules";
 
@@ -98,7 +100,7 @@ const GARAGE_NAMES: Record<number, string> = {
   53906: "C P Autos",
   53931: "P A Autos & Tyres",
   52787: "M & I Autos",
-  52946: "Main Road Garage",
+  52951: "Main Road Garage", // behind the petrol station
   53845: "B M Vehicle Maintenance",
   139608: "Whitesbridge Panel Craft",
   // Laindon and Basildon.
@@ -164,7 +166,6 @@ const GARAGE_NAMES: Record<number, string> = {
   19784: "Andrew Everett Garage",
   19743: "H B Motors",
   71076: "3 Lions Accident Repair Centre",
-  70530: "Cardrome Auto Services",
   70515: "Arrow Tyres",
   75375: "Buffalo Autos",
   // Romford.

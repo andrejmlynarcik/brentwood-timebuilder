@@ -37,6 +37,14 @@ describe("search", () => {
     }
     expect(find("car park")[0]?.kind).not.toBe("garage");
   });
+  it("finds petrol stations by name, or all those in a town", () => {
+    expect(first("shell brook street")).toBe("Shell Brook Street, Brook Street");
+    for (const typed of ["petrol stations romford", "petrol romford", "filling station romford"]) {
+      expect(find(typed).length).toBeGreaterThan(2);
+      expect(find(typed).every((f) => f.kind === "fuel")).toBe(true);
+    }
+    expect(find("stations").some((f) => f.kind === "fuel")).toBe(false);
+  });
   it("does not mind accents, apostrophes, house numbers or one wrong letter", () => {
     expect(wordsOf("St. Mary's & Caffè")).toEqual(["st", "marys", "and", "caffe"]);
     expect(first("mcdonalds")).toBe("McDonald's, Brentwood");

@@ -1,10 +1,11 @@
-// One shop or garage: take it over from the tenant, then set prices and staff, refit it or let it out again.
+// One shop, garage or petrol station: take it over from the tenant, then set prices and staff, refit it or let it out again.
 import { Minus, Plus, Store } from "lucide-react";
 import { useState } from "react";
 import {
   PRICE_LEVELS,
   TRADES,
-  TUNING,
+  CUSTOMERS,
+  businessOf,
   maxStaff,
   refitCost,
   shopSaleValue,
@@ -13,6 +14,7 @@ import {
   canChooseTrade,
   tradeOf,
   tradeRun,
+  type Business,
   type PriceLevel,
   type ShopReport,
   type Trade,
@@ -33,15 +35,40 @@ interface Props {
   onClose: () => void;
 }
 
-const SHOP_WORDS = { customers: "shoppers", staff: "Staff", stock: "Stock" };
-const GARAGE_WORDS = { customers: "cars", staff: "Mechanics", stock: "Parts" };
+const WORDS: Record<
+  Business,
+  { customers: string; staff: string; stock: string; sales: string; pays: string }
+> = {
+  shop: {
+    customers: "shoppers",
+    staff: "Staff",
+    stock: "Stock",
+    sales: "Sales to",
+    pays: "stock and staff",
+  },
+  garage: {
+    customers: "cars",
+    staff: "Mechanics",
+    stock: "Parts",
+    sales: "Repairs to",
+    pays: "parts and mechanics",
+  },
+  fuel: {
+    customers: "drivers",
+    staff: "Cashiers",
+    stock: "Fuel and duty",
+    sales: "Fuel for",
+    pays: "fuel, duty and cashiers",
+  },
+};
 
 const PRICE_LABEL: Record<PriceLevel, string> = { low: "Low", normal: "Normal", high: "High" };
 
 export default function ShopSheet(props: Props) {
   const { plot, name, cash, trading, onTakeOver, onSet, onRefit, onLetOut, onClose } = props;
   const [chosen, setChosen] = useState<Trade>("goods");
-  const words = plot.garage ? GARAGE_WORDS : SHOP_WORDS;
+  const business = businessOf(plot);
+  const words = WORDS[business];
   const free = canChooseTrade(plot);
   const trade = TRADES[trading ? tradeRun(plot, trading.shop) : free ? chosen : tradeOf(plot)];
   if (!trading) {
@@ -54,8 +81,7 @@ export default function ShopSheet(props: Props) {
         <h2 className="mt-1 font-display text-2xl font-semibold">{name}</h2>
         <p className="mt-2 text-sm">
           The tenant pays you {money(plotIncomePerDay(plot))} a day. Buy the business and you keep
-          the profit instead of the rent, but you also pay for{" "}
-          {plot.garage ? "parts and mechanics" : "stock and staff"}.
+          the profit instead of the rent, but you also pay for {words.pays}.
         </p>
         {free && (
           <>
@@ -92,7 +118,7 @@ export default function ShopSheet(props: Props) {
   }
 
   const { shop } = trading;
-  const perStaff = (plot.garage ? TUNING.garage : TUNING.shop).servedPerStaff;
+  const perStaff = CUSTOMERS[business].servedPerStaff;
   const refit = refitCost(plot, shop);
   const turnedAway = Math.floor(trading.wanted - trading.served);
   const idle = Math.floor(shop.staff - trading.served / perStaff);
@@ -151,7 +177,7 @@ export default function ShopSheet(props: Props) {
 
       <dl className="mt-3">
         <Line
-          label={`${plot.garage ? "Repairs to" : "Sales to"} ${Math.floor(trading.served).toLocaleString("en-GB")} ${words.customers}`}
+          label={`${words.sales} ${Math.floor(trading.served).toLocaleString("en-GB")} ${words.customers}`}
           value={`${money(trading.sales)}/day`}
         />
         <Line label={words.stock} value={money(-trading.stock)} />
