@@ -1,17 +1,17 @@
 // Photos and brand logos for plots. Pure data: no React, no map imports.
-import chapel from "@/assets/places/chapel.jpg.asset.json";
-import whitehart from "@/assets/places/whitehart.jpg.asset.json";
-import swan from "@/assets/places/swan.jpg.asset.json";
-import hunter from "@/assets/places/hunter.jpg.asset.json";
-import school from "@/assets/places/school.jpg.asset.json";
-import station from "@/assets/places/station.jpg.asset.json";
-import stthomas from "@/assets/places/stthomas.jpg.asset.json";
-import cathedral from "@/assets/places/cathedral.jpg.asset.json";
-import townhall from "@/assets/places/townhall.jpg.asset.json";
-import theatre from "@/assets/places/theatre.jpg.asset.json";
-import hospital from "@/assets/places/hospital.jpg.asset.json";
-import firestation from "@/assets/places/firestation.jpg.asset.json";
-import urc from "@/assets/places/urc.jpg.asset.json";
+import chapel from "@/assets/places/chapel.jpg";
+import whitehart from "@/assets/places/whitehart.jpg";
+import swan from "@/assets/places/swan.jpg";
+import hunter from "@/assets/places/hunter.jpg";
+import school from "@/assets/places/school.jpg";
+import station from "@/assets/places/station.jpg";
+import stthomas from "@/assets/places/stthomas.jpg";
+import cathedral from "@/assets/places/cathedral.jpg";
+import townhall from "@/assets/places/townhall.jpg";
+import theatre from "@/assets/places/theatre.jpg";
+import hospital from "@/assets/places/hospital.jpg";
+import firestation from "@/assets/places/firestation.jpg";
+import urc from "@/assets/places/urc.jpg";
 import type { Plot } from "./rules";
 
 export interface Photo {
@@ -22,19 +22,19 @@ export interface Photo {
 
 // Keyed by landmark id, or by a short key for other named buildings.
 export const PHOTOS: Record<string, Photo> = {
-  chapel: { url: chapel.url, credit: "John Salmon, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:St_Thomas_Chapel,_Brentwood_-_Ruin_-_geograph.org.uk_-_2657554.jpg" },
-  whitehart: { url: whitehart.url, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:The_White_Hart,_Brentwood_High_Street_-_geograph.org.uk_-_54568.jpg" },
-  swan: { url: swan.url, credit: "Martin Addison, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:High_Street,_Brentwood_-_geograph.org.uk_-_957099.jpg" },
-  hunter: { url: hunter.url, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:The_William_Hunter_Memorial,_Brentwood,_Essex_-_geograph.org.uk_-_34065.jpg" },
-  school: { url: school.url, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_School_(Essex).jpg" },
-  station: { url: station.url, credit: "Smiley.toerist, CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_station_2016.jpg" },
-  stthomas: { url: stthomas.url, credit: "Philip Airey, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:St_Thomas_of_Canterbury_Church,_Brentwood_-_geograph.org.uk_-_2136157.jpg" },
-  cathedral: { url: cathedral.url, credit: "Rhyddfrydol, CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_Cathedral-2.jpg" },
-  townhall: { url: townhall.url, credit: "Richard Kelly, CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_Town_Hall_2023.jpg" },
-  theatre: { url: theatre.url, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_Theatre,_Shenfield_Road,_Brentwood,_Essex_-_geograph.org.uk_-_34064.jpg" },
-  hospital: { url: hospital.url, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_Community_Hospital,_Brentwood,_Essex_-_geograph.org.uk_-_22892.jpg" },
-  firestation: { url: firestation.url, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Fire_Station,_Brentwood,_Essex_-_geograph.org.uk_-_32618.jpg" },
-  urc: { url: urc.url, credit: "Stephen McKay, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_United_Reformed_Church_-_geograph.org.uk_-_7381477.jpg" },
+  chapel: { url: chapel, credit: "John Salmon, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:St_Thomas_Chapel,_Brentwood_-_Ruin_-_geograph.org.uk_-_2657554.jpg" },
+  whitehart: { url: whitehart, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:The_White_Hart,_Brentwood_High_Street_-_geograph.org.uk_-_54568.jpg" },
+  swan: { url: swan, credit: "Martin Addison, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:High_Street,_Brentwood_-_geograph.org.uk_-_957099.jpg" },
+  hunter: { url: hunter, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:The_William_Hunter_Memorial,_Brentwood,_Essex_-_geograph.org.uk_-_34065.jpg" },
+  school: { url: school, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_School_(Essex).jpg" },
+  station: { url: station, credit: "Smiley.toerist, CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_station_2016.jpg" },
+  stthomas: { url: stthomas, credit: "Philip Airey, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:St_Thomas_of_Canterbury_Church,_Brentwood_-_geograph.org.uk_-_2136157.jpg" },
+  cathedral: { url: cathedral, credit: "Rhyddfrydol, CC BY-SA 3.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_Cathedral-2.jpg" },
+  townhall: { url: townhall, credit: "Richard Kelly, CC BY-SA 4.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_Town_Hall_2023.jpg" },
+  theatre: { url: theatre, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_Theatre,_Shenfield_Road,_Brentwood,_Essex_-_geograph.org.uk_-_34064.jpg" },
+  hospital: { url: hospital, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_Community_Hospital,_Brentwood,_Essex_-_geograph.org.uk_-_22892.jpg" },
+  firestation: { url: firestation, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Fire_Station,_Brentwood,_Essex_-_geograph.org.uk_-_32618.jpg" },
+  urc: { url: urc, credit: "Stephen McKay, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_United_Reformed_Church_-_geograph.org.uk_-_7381477.jpg" },
 };
 
 const NAMED_PHOTOS: Record<string, string> = {

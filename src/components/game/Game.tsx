@@ -1189,13 +1189,15 @@ function PlotThumb({ plot }: { plot: Plot }) {
 }
 
 function PhotoFigure({ photo, alt }: { photo: Photo | undefined; alt: string }) {
-  if (!photo) return null;
+  const [failedUrl, setFailedUrl] = useState<string>();
+  if (!photo || photo.url === failedUrl) return null;
   return (
     <figure className="mt-3">
       <img
         src={photo.url}
         alt={alt}
         loading="lazy"
+        onError={() => setFailedUrl(photo.url)}
         className="h-36 w-full rounded-lg border-2 border-foreground object-cover"
       />
       <figcaption className="mt-1 text-[11px] text-muted-foreground">
