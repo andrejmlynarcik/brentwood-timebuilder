@@ -12,8 +12,8 @@ export interface Decoration {
 }
 
 export const DECORATIONS: Decoration[] = [
-  // 28 Regent Way: light-up bows on the panel under the bay window, and on the brick between
-  // the front door and the bay.
-  { kind: "bow", plotId: 28994, at: [6.508, 0.4, 9.578], facing: -21.86, width: 0.82 },
-  { kind: "bow", plotId: 28994, at: [4.004, 1.35, 7.478], facing: -21.86, width: 0.95 },
+  // 28 Regent Way: light-up bows under two upstairs windows, one above the canopy over the front
+  // door and one above the bay.
+  { kind: "bow", plotId: 28994, at: [2.953, 3.08, 7.035], facing: -21.86, width: 0.82 },
+  { kind: "bow", plotId: 28994, at: [6.702, 3.12, 9.078], facing: -21.86, width: 0.82 },
 ];
