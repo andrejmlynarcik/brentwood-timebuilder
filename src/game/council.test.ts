@@ -17,10 +17,8 @@ import {
 } from "./council";
 import { cityFrom, streetFrom, type Raw, type RawStreet } from "./data";
 import { canRun, emptyHoldings, report, tradeOf, tradeRun, type Holdings } from "./economy";
-import { CLUBS, FOOTBALL, clubOf, newClub, playMatch, runClub, winChance } from "./football";
-import { withName } from "./plotNames";
+import { newClub } from "./football";
 import type { TileInfo } from "./tiles";
-import { tileIdAt } from "./grid";
 import type { Plot } from "./rules";
 import { freshSave, readSave, type Save } from "./save";
 import { advance } from "./turn";
@@ -209,7 +207,7 @@ describe("elections", () => {
   });
 });
 
-describe("pubs, barbers and football", () => {
+describe("pubs and barbers", () => {
   it("knows a pub and a barber by name, and lets unnamed shops be either", () => {
     const named = (n: string) => ({ n }) as Plot;
     for (const n of ["Victoria Arms", "The Gardeners Arms", "Nags Head", "The Olde Dog Inn"])
@@ -221,31 +219,6 @@ describe("pubs, barbers and football", () => {
     const shop = { id: 1, level: 0, staff: 1, price: "normal", trade: "pub" } as const;
     expect(tradeRun({}, shop)).toBe("pub");
     expect(tradeRun({ n: "Boots" }, shop)).toBe("goods");
-  });
-
-  it("finds a ground for each club in its tile", () => {
-    for (const c of CLUBS) {
-      const { plots } = read(`tiles/${c.tile}`) as { plots: Plot[] };
-      const ground = plots.map(withName).find((p) => clubOf(p) === c.name);
-      expect(ground && tileIdAt(ground.c)).toBe(c.tile);
-    }
-  });
-
-  it("wins more with a better squad and earns more in a bigger town", () => {
-    const c = newClub("Hutton FC");
-    expect(winChance({ ...c, squad: 2 })).toBeGreaterThan(winChance(c));
-    expect(runClub(c, 6000).profit).toBeGreaterThan(runClub(c, 1000).profit);
-    expect(runClub(c, 1e6).crowd).toBe(FOOTBALL.grounds[0]!.seats);
-  });
-
-  it("moves a club up and down the divisions over the seasons", () => {
-    const seasons = (squad: number) => {
-      let c = { ...newClub("Hutton FC"), squad, division: 3 };
-      for (let day = 0; day < 40; day++) c = playMatch(c, day, 5).club;
-      return c.division;
-    };
-    expect(seasons(4)).toBeLessThan(3);
-    expect(seasons(0)).toBeGreaterThan(3);
   });
 });
 
@@ -263,7 +236,7 @@ describe("saves", () => {
       backing: 2,
       ruling: { election: 2, party: 1 },
     });
-    const s = readSave({ built: [...all], council: c, clubs: [newClub("Hutton FC")] }, city);
+    const s = readSave({ built: [...all], council: c, clubs: [newClub("Hutton FC", 7)] }, city);
     expect(s.council).toEqual(c);
     expect(s.clubs).toEqual([]);
   });

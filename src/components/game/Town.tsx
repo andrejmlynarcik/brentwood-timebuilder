@@ -18,10 +18,10 @@ import {
 } from "@/game/council";
 import { CYCLING, laneOffers } from "@/game/cycling";
 import type { CityData } from "@/game/data";
-import { CLUBS, FOOTBALL, clubOf, groundUpgrade, squadUpgrade, winChance } from "@/game/football";
 import { tileCentre, tileIdAt } from "@/game/grid";
 import type { Plot } from "@/game/rules";
 import type { GameState } from "@/game/useGame";
+import Football from "./Football";
 import Row from "./Row";
 import { Line, Stepper, money } from "./parts";
 
@@ -360,104 +360,6 @@ function Streets({ game }: { game: GameState }) {
           ? `Garbage lies in ${percent(council.litter)} of the streets, but it does not smell.`
           : "The streets are clean."}
     </p>
-  );
-}
-
-function Football({ game, onShow, say }: { game: GameState } & Pick<Props, "onShow" | "say">) {
-  const { books } = game;
-  return (
-    <>
-      <p className="mt-4 text-sm">
-        Buy a club to earn from its fans. It plays one match a day, and {FOOTBALL.season} matches
-        make a season. Climbing the divisions brings bigger crowds and a better town score.
-      </p>
-      <ul className="mt-4 space-y-2">
-        {CLUBS.map(({ name, area, tile }) => {
-          const mine = books.clubs.find((c) => c.club.name === name);
-          if (mine) {
-            const { club } = mine;
-            const squad = squadUpgrade(club);
-            const ground = groundUpgrade(club);
-            const seats = FOOTBALL.grounds[club.ground]?.seats ?? 0;
-            return (
-              <li key={name} className="rounded-lg border-2 border-foreground bg-card p-3">
-                <div className="flex items-center gap-3">
-                  <Trophy className="size-5 shrink-0 text-primary" />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-semibold">{name}</p>
-                    <p className="text-xs text-muted-foreground tabular-nums">
-                      Division {club.division} · {club.points} points from {club.played} matches
-                      {club.last && ` · ${club.last}`}
-                    </p>
-                  </div>
-                </div>
-                <dl className="mt-2">
-                  <Line label={`${whole(mine.crowd)} fans a match`} value={money(mine.gate)} />
-                  <Line label="Players' wages" value={money(-mine.wages)} />
-                  <Line label="Profit" value={`${money(mine.profit)}/day`} strong />
-                </dl>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {mine.fans > seats
-                    ? `${whole(mine.fans - seats)} fans cannot get in. The ground holds ${whole(seats)}.`
-                    : `The ground holds ${whole(seats)}. More residents mean more fans.`}{" "}
-                  Chance of winning: {percent(winChance(club))}.
-                </p>
-                <div className="mt-3 flex gap-2">
-                  <button
-                    onClick={() => game.improveClub(name, "squad")}
-                    disabled={squad === null || game.money < squad}
-                    className="game-btn flex-1 bg-primary px-2 text-primary-foreground disabled:opacity-50"
-                  >
-                    {squad === null ? "Best squad" : `Players ${money(squad)}`}
-                  </button>
-                  <button
-                    onClick={() => game.improveClub(name, "ground")}
-                    disabled={ground === null || game.money < ground}
-                    className="game-btn flex-1 bg-card px-2 disabled:opacity-50"
-                  >
-                    {ground === null ? "Biggest ground" : `Stands ${money(ground)}`}
-                  </button>
-                </div>
-              </li>
-            );
-          }
-          const plots = game.openPlots.filter((p) => clubOf(p) === name);
-          const built = plots.some((p) => game.built.has(p.id));
-          const plot = plots[0];
-          const reached = game.tiles.has(tile) || plot !== undefined;
-          const row = { icon: <Trophy className="size-5" />, title: name };
-          if (!reached || !plot)
-            return (
-              <Row
-                key={name}
-                {...row}
-                detail={`Its ground is on land you do not own yet, in ${area}`}
-                action={money(FOOTBALL.price)}
-                disabled
-                onAction={() => {}}
-              />
-            );
-          return built ? (
-            <Row
-              key={name}
-              {...row}
-              detail={`Division ${FOOTBALL.divisions}, in ${area}`}
-              action={money(FOOTBALL.price)}
-              disabled={game.money < FOOTBALL.price}
-              onAction={() => game.buyClub(name) && say(`${name} is yours`)}
-            />
-          ) : (
-            <Row
-              key={name}
-              {...row}
-              detail="Build its ground on the map first"
-              action="Show"
-              onAction={() => plot.c && tileIdAt(plot.c) && onShow(plot.c)}
-            />
-          );
-        })}
-      </ul>
-    </>
   );
 }
 

@@ -20,7 +20,7 @@ import {
 } from "./council";
 import { CYCLING } from "./cycling";
 import type { CityData } from "./data";
-import { clubInvested, footballPoints, runClub, type Club, type ClubReport } from "./football";
+import { footballPoints, runClub, type Club, type ClubReport } from "./football";
 import { neighbours, tileIdAt, type TileId } from "./grid";
 import { plotCost, plotIncomePerDay, plotPeople, type Plot } from "./rules";
 import {
@@ -455,7 +455,7 @@ export function report(
     property: t.property,
     shops: mine.reduce((sum, { shop, plot }) => sum + shopInvested(plot, shop), 0),
     transport,
-    clubs: h.clubs.reduce((sum, c) => sum + clubInvested(c), 0),
+    clubs: h.clubs.reduce((sum, c) => sum + c.paid, 0),
     land: h.landSpent,
   };
   return {
