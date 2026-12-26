@@ -5887,6 +5887,80 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   "#49251": { url: "/models/bhs_49251.glb", at: [0.419785, 51.627793], rotation: 0 },
   // House, High Street (set back)
   "#49253": { url: "/models/bhs_49253.glb", at: [0.419829, 51.627653], rotation: 0 },
+  // Billericay outlying sites (tiles 28_9 to 32_12): 35 plots, files btp_<plot id>.
+  // Plot outlines from OpenStreetMap; buildings and grounds follow Google Street View
+  // and satellite view, used as reference only (not redistributed; see
+  // tools/blender/billericay-places/).
+  // ALDI
+  "#48077": { url: "/models/btp_48077.glb", at: [0.414424, 51.637587], rotation: 0 },
+  // Sainsbury's Local
+  "#45351": { url: "/models/btp_45351.glb", at: [0.409924, 51.631065], rotation: 0 },
+  // Tesco Express
+  "#51549": { url: "/models/btp_51549.glb", at: [0.428371, 51.626476], rotation: 0 },
+  // Co-op Food
+  "#134239": { url: "/models/btp_134239.glb", at: [0.428036, 51.638307], rotation: 0 },
+  // Premier Queens Park Store
+  "#48071": { url: "/models/btp_48071.glb", at: [0.41427, 51.636228], rotation: 0 },
+  // Premier (Greens Farm Lane)
+  "#51691": { url: "/models/btp_51691.glb", at: [0.430182, 51.625798], rotation: 0 },
+  // One Stop Convenience Stores
+  "#50758": { url: "/models/btp_50758.glb", at: [0.430575, 51.613235], rotation: 0 },
+  // Cafe in the Park
+  "#47829": { url: "/models/btp_47829.glb", at: [0.417308, 51.632797], rotation: 0 },
+  // Billericay Swimming Pool
+  "#47788": { url: "/models/btp_47788.glb", at: [0.415654, 51.632588], rotation: 0 },
+  // The Billericay School
+  "#48728": { url: "/models/btp_48728.glb", at: [0.419099, 51.618317], rotation: 0 },
+  // Mayflower High School
+  "#134405": { url: "/models/btp_134405.glb", at: [0.43116, 51.638559], rotation: 0 },
+  // Billericay Town Football Club
+  "#44465": { url: "/models/btp_44465.glb", at: [0.404055, 51.621951], rotation: 0 },
+  // Billericay Cricket Club
+  "#43480": { url: "/models/btp_43480.glb", at: [0.400712, 51.622492], rotation: 0 },
+  // Billericay Lawn Tennis Club
+  "#43563": { url: "/models/btp_43563.glb", at: [0.402211, 51.623632], rotation: 0 },
+  // Hannakins Farm Community Centre
+  "#127538": { url: "/models/btp_127538.glb", at: [0.40605, 51.640882], rotation: 0 },
+  // Kindred Mayflower Nursery And Pre-School
+  "#134358": { url: "/models/btp_134358.glb", at: [0.429993, 51.639042], rotation: 0 },
+  // Mayflower Service Station
+  "#47498": { url: "/models/btp_47498.glb", at: [0.417296, 51.629955], rotation: 0 },
+  // Players Lounge
+  "#47460": { url: "/models/btp_47460.glb", at: [0.416285, 51.630023], rotation: 0 },
+  // The Chantry Centre
+  "#48855": { url: "/models/btp_48855.glb", at: [0.419353, 51.626279], rotation: 0 },
+  // Lake Meadows
+  "#47509": { url: "/models/btp_47509.glb", at: [0.415668, 51.633482], rotation: 0 },
+  // Lake Meadows
+  "#49493": { url: "/models/btp_49493.glb", at: [0.419982, 51.634121], rotation: 0 },
+  // Festival Gardens
+  "#49160": { url: "/models/btp_49160.glb", at: [0.420788, 51.627707], rotation: 0 },
+  // Garden of Peace Old Burial Ground
+  "#48775": { url: "/models/btp_48775.glb", at: [0.418216, 51.623875], rotation: 0 },
+  // Queen Elizabeth II Field
+  "#46468": { url: "/models/btp_46468.glb", at: [0.41297, 51.621406], rotation: 0 },
+  // Norsey Meadow
+  "#51845": { url: "/models/btp_51845.glb", at: [0.428405, 51.629111], rotation: 0 },
+  // Black Cat Meadow
+  "#51853": { url: "/models/btp_51853.glb", at: [0.431884, 51.627887], rotation: 0 },
+  // Norsey Wood
+  "#51843": { url: "/models/btp_51843.glb", at: [0.429329, 51.629752], rotation: 0 },
+  // Norsey Wood
+  "#52082": { url: "/models/btp_52082.glb", at: [0.430048, 51.632529], rotation: 0 },
+  // Norsey Wood
+  "#53586": { url: "/models/btp_53586.glb", at: [0.435084, 51.630135], rotation: 0 },
+  // Norsey Wood
+  "#53768": { url: "/models/btp_53768.glb", at: [0.435882, 51.633515], rotation: 0 },
+  // Mill Meadows Nature Reserve
+  "#48657": { url: "/models/btp_48657.glb", at: [0.422264, 51.6207], rotation: 0 },
+  // Mill Meadows Nature Reserve
+  "#51232": { url: "/models/btp_51232.glb", at: [0.427686, 51.620106], rotation: 0 },
+  // Mill Meadows Nature Reserve
+  "#48771": { url: "/models/btp_48771.glb", at: [0.42244, 51.622827], rotation: 0 },
+  // Mill Meadows Nature Reserve
+  "#50863": { url: "/models/btp_50863.glb", at: [0.426932, 51.617412], rotation: 0 },
+  // Mill Meadows Nature Reserve
+  "#51322": { url: "/models/btp_51322.glb", at: [0.425821, 51.622824], rotation: 0 },
 };
 
 /** Heights of the central Brentwood models (bc_*) were measured from Environment Agency LIDAR. */
