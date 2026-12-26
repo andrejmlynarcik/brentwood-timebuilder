@@ -11,6 +11,7 @@ import {
   tradeOf,
   type RunShop,
 } from "./economy";
+import { withDealer } from "./dealers";
 import { clubOf } from "./football";
 import { withFuel } from "./fuel";
 import { GARAGE_PLOTS, withGarage } from "./garages";
@@ -25,7 +26,7 @@ const plots = [
   ...readdirSync("public/data/tiles")
     .filter((f) => f !== "index.json")
     .flatMap((f) => read(`tiles/${f}`)),
-].map((p) => withFuel(withGarage(withName(p))));
+].map((p) => withFuel(withDealer(withGarage(withName(p)))));
 const plotById = new Map(plots.map((p) => [p.id, p]));
 const garages = plots.filter((p) => p.garage);
 
@@ -44,7 +45,9 @@ describe("car repair garages", () => {
       expect(serviceOf(p.n)).toBeNull();
       expect(clubOf(p)).toBeNull();
     }
-    expect(plots.filter((p) => !p.garage && !p.fuel && p.k !== "shop" && canRun(p))).toEqual([]);
+    expect(
+      plots.filter((p) => !p.garage && !p.dealer && !p.fuel && p.k !== "shop" && canRun(p)),
+    ).toEqual([]);
   });
 
   const run = (mine: Plot[], set: Partial<RunShop> = {}, population = 0) => {

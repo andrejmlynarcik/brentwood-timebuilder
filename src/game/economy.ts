@@ -63,6 +63,18 @@ export const TUNING = {
     wage: 120, // pounds a day
     cars: { passersBy: 40, perPerson: 0.1 }, // cars a day in the whole town that need a repair
   },
+  /** Dealers sell few cars, each at a small profit on a big price. */
+  dealer: {
+    buyersPerM2: 0.01, // buyers a day a dealership attracts, by floor area
+    leastM2: 120, // a small office still has a forecourt outside
+    spend: 10_000, // pounds a car sells for at normal prices
+    carShare: 0.96, // share of that spent on buying the car in
+    servedPerStaff: 1, // cars one salesperson can sell in a day
+    wage: 120, // pounds a day
+    buyers: { passersBy: 8, perPerson: 0.02 }, // people a day in the whole town after a car
+    // Buyers know what a car is worth, so prices move far less than in a shop.
+    price: { low: 0.985, normal: 1, high: 1.02 },
+  },
   /** Petrol stations fill many cars and keep little of what each driver pays. */
   fuel: {
     driversPerM2: 0.7, // drivers a day a station attracts, by the size of its canopy
@@ -108,10 +120,11 @@ export type Trade =
   | "pub"
   | "barber"
   | "garage"
+  | "dealer"
   | "fuel"
   | "services"
   | "goods";
-/** The trades a shop without a name can be opened as. Garages and petrol stations need their own site. */
+/** The trades a shop without a name can be opened as. Garages, car dealers and petrol stations need their own site. */
 export const TRADE_IDS: Trade[] = [
   "groceries",
   "takeaway",
@@ -159,6 +172,11 @@ export const TRADES: Record<Trade, TradeInfo> = {
     hint: "Drivers here ask around for a fair price.",
     appeal: { low: 1.5, normal: 1, high: 0.5 },
   },
+  dealer: {
+    label: "Car dealership",
+    hint: "Buyers here have seen the same car for less online.",
+    appeal: { low: 1.4, normal: 1, high: 0.55 },
+  },
   fuel: {
     label: "Petrol station",
     hint: "Drivers here read the prices on the big sign before they pull in.",
@@ -197,10 +215,11 @@ const TRADE_WORDS: [Trade, RegExp][] = [
   ],
 ];
 /** The kinds of business there are. Each has a crowd of customers that the others don't share. */
-export const BUSINESSES = ["shop", "garage", "fuel"] as const;
+export const BUSINESSES = ["shop", "garage", "dealer", "fuel"] as const;
 export type Business = (typeof BUSINESSES)[number];
-type Sort = Pick<Plot, "garage" | "fuel">;
-export const businessOf = (p: Sort): Business => (p.garage ? "garage" : p.fuel ? "fuel" : "shop");
+type Sort = Pick<Plot, "garage" | "dealer" | "fuel">;
+export const businessOf = (p: Sort): Business =>
+  p.garage ? "garage" : p.dealer ? "dealer" : p.fuel ? "fuel" : "shop";
 
 export const tradeOf = (p: Pick<Plot, "n"> & Sort): Trade => {
   const b = businessOf(p);
@@ -227,6 +246,11 @@ export const CUSTOMERS: Record<Business, Customers> = {
     stockShare: TUNING.garage.partsShare,
     price: PRICE_FACTOR,
   },
+  dealer: {
+    ...TUNING.dealer,
+    perM2: TUNING.dealer.buyersPerM2,
+    stockShare: TUNING.dealer.carShare,
+  },
   fuel: {
     ...TUNING.fuel,
     perM2: TUNING.fuel.driversPerM2,
@@ -236,7 +260,7 @@ export const CUSTOMERS: Record<Business, Customers> = {
 };
 const customersOf = (p: Sort) => CUSTOMERS[businessOf(p)];
 
-/** A shop, garage or petrol station the player runs, instead of letting it to a tenant. */
+/** A shop, garage, dealership or petrol station the player runs, instead of letting it to a tenant. */
 export interface RunShop {
   id: number; // plot id
   level: number; // 0 as bought, then one per refit
@@ -538,6 +562,7 @@ export function report(
   const crowds: Record<Business, Crowd> = {
     shop: { come: shoppers, wanted: room("shop") },
     garage: { come: from(TUNING.garage.cars), wanted: room("garage") },
+    dealer: { come: from(TUNING.dealer.buyers), wanted: room("dealer") },
     fuel: { come: from(TUNING.fuel.drivers), wanted: room("fuel") },
   };
   const busyAt = (b: Business) => enough(crowds[b].come, crowds[b].wanted);

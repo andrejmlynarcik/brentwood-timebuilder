@@ -4,6 +4,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { BUS_STOPS } from "../../src/game/buses";
 import { streetFrom, type RawStreet } from "../../src/game/data";
+import { withDealer } from "../../src/game/dealers";
 import { withFuel } from "../../src/game/fuel";
 import { withGarage } from "../../src/game/garages";
 import { tileColRow, tileIdAt } from "../../src/game/grid";
@@ -39,7 +40,7 @@ const inTile = <T>(items: T[], at: (t: T) => LL) => {
 };
 const basePlots = inTile(
   base.plots.map((p, id) =>
-    withFuel(withGarage({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h })),
+    withFuel(withDealer(withGarage({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h }))),
   ),
   (p) => p.c,
 );
@@ -90,7 +91,7 @@ const tiles = files.map((id): TileInfo => {
   addRoads(file.roads, id);
   const plots = [
     ...(basePlots.get(id) ?? []),
-    ...file.plots.map((p) => withLandmark(withFuel(withGarage(p)))),
+    ...file.plots.map((p) => withLandmark(withFuel(withDealer(withGarage(p))))),
   ];
   const count = (k: Plot["k"]) => plots.filter((p) => p.k === k).length;
   const sum = (f: (p: Plot) => number) => plots.reduce((n, p) => n + f(p), 0);

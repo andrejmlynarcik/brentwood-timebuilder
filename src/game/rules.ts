@@ -14,6 +14,7 @@ export interface Plot {
   lm?: string;
   w?: number;
   garage?: true; // repairs cars, see garages.ts
+  dealer?: true; // sells cars, see dealers.ts
   fuel?: true; // a petrol station, see fuel.ts
 }
 
@@ -55,8 +56,8 @@ export const KIND_LABEL: Record<Kind, string> = {
 };
 
 /** What a building is called when it has no name of its own. */
-export const plotLabel = (p: Pick<Plot, "k" | "garage" | "fuel">) =>
-  p.garage ? "Car repairs" : p.fuel ? "Petrol station" : KIND_LABEL[p.k];
+export const plotLabel = (p: Pick<Plot, "k" | "garage" | "dealer">) =>
+  p.garage ? "Car repairs" : p.dealer ? "Car dealership" : KIND_LABEL[p.k];
 
 export function plotCost(p: Plot): number {
   if (p.k === "landmark") return landmarkById(p.lm)?.cost ?? 1000;

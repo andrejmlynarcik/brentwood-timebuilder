@@ -1,6 +1,7 @@
 // Everything the player owns and what it earns, with buses, trains and land to buy.
 import {
   Bus,
+  Car,
   CarTaxiFront,
   Fuel,
   Hammer,
@@ -50,8 +51,9 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
   const { books, holdings, worth } = game;
   const running = (b: Business) => books.shops.filter((r) => businessOf(r.plot) === b).length;
   const garages = running("garage");
+  const dealers = running("dealer");
   const stations = running("fuel");
-  const others = garages + stations;
+  const others = garages + dealers + stations;
   const crowd = (b: Business) => Math.round(books.crowds[b].wanted).toLocaleString("en-GB");
   const lines = BUS_ROUTES.map((r) => ({ r, stops: openStops(r, holdings.tiles) }));
   const inReach = lines.filter(({ r, stops }) => stops > 0 || holdings.buses[r.no]);
@@ -158,13 +160,15 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
               . Homes, buses and trains bring more.
               {garages > 0 &&
                 ` ${count(Math.round(books.crowds.garage.come), "car")} a day need a repair, and your ${garages === 1 ? "garage has" : "garages have"} room for ${crowd("garage")}.`}
+              {dealers > 0 &&
+                ` ${count(Math.round(books.crowds.dealer.come), "person", "people")} a day are looking for a car to buy, and your ${dealers === 1 ? "dealership has" : "dealerships have"} room for ${crowd("dealer")}.`}
               {stations > 0 &&
                 ` ${count(Math.round(books.crowds.fuel.come), "driver")} a day fill up, and your petrol ${stations === 1 ? "station has" : "stations have"} room for ${crowd("fuel")}.`}
             </p>
             {books.shops.length === 0 ? (
               <Note>
-                You do not run any shops yet. Build a shop, a car repair garage or a petrol station,
-                then tap it on the map to buy the business from its tenant.
+                You do not run any shops yet. Build a shop, a car repair garage, a car dealership or
+                a petrol station, then tap it on the map to buy the business from its tenant.
               </Note>
             ) : (
               <ul className="mt-4 space-y-2">
@@ -176,6 +180,8 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
                       icon={
                         r.plot.garage ? (
                           <Wrench className="size-5" />
+                        ) : r.plot.dealer ? (
+                          <Car className="size-5" />
                         ) : r.plot.fuel ? (
                           <Fuel className="size-5" />
                         ) : (

@@ -1,4 +1,4 @@
-// One shop, garage or petrol station: take it over from the tenant, then set prices and staff, refit it or let it out again.
+// One shop, garage, car dealership or petrol station: take it over from the tenant, then set prices and staff, refit it or let it out again.
 import { Minus, Plus, Store } from "lucide-react";
 import { useState } from "react";
 import {
@@ -53,6 +53,13 @@ const WORDS: Record<
     sales: "Repairs to",
     pays: "parts and mechanics",
   },
+  dealer: {
+    customers: "buyers",
+    staff: "Salespeople",
+    stock: "Cars bought in",
+    sales: "Cars sold to",
+    pays: "the cars you sell and salespeople",
+  },
   fuel: {
     customers: "drivers",
     staff: "Cashiers",
@@ -61,6 +68,9 @@ const WORDS: Record<
     pays: "fuel, duty and cashiers",
   },
 };
+/** Small dealers sell less than one car on some days, which must not read as none. */
+const people = (n: number) =>
+  (n < 10 ? Math.floor(n * 10) / 10 : Math.floor(n)).toLocaleString("en-GB");
 
 const PRICE_LABEL: Record<PriceLevel, string> = { low: "Low", normal: "Normal", high: "High" };
 
@@ -177,7 +187,7 @@ export default function ShopSheet(props: Props) {
 
       <dl className="mt-3">
         <Line
-          label={`${words.sales} ${Math.floor(trading.served).toLocaleString("en-GB")} ${words.customers}`}
+          label={`${words.sales} ${business === "dealer" ? people(trading.served) : Math.floor(trading.served).toLocaleString("en-GB")} ${words.customers}`}
           value={`${money(trading.sales)}/day`}
         />
         <Line label={words.stock} value={money(-trading.stock)} />
