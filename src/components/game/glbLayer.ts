@@ -6,7 +6,9 @@
 // Clicking the entrance swaps the map view for a full-screen three.js view of the
 // interior cutaway, where clicking the exit portal brings the map back.
 import type { CustomLayerInterface, Map as MlMap, MercatorCoordinate as MC } from "maplibre-gl";
+import { DECORATIONS } from "@/game/decorations";
 import type { GlbModel } from "@/game/glbModels";
+import { buildBow, type Bow } from "./bowModel";
 
 type MercatorCtor = { fromLngLat: (ll: [number, number], alt?: number) => MC };
 
@@ -41,6 +43,8 @@ export const INTERIOR_VIEWS: Record<
 > = {
   192: { eye: [36, -101, 58], target: [6, -9, 0], yaw: 30 },
   597: { eye: [0.5, -31.5, 15.2], target: [0, 0.8, 1.1], yaw: 22.34 },
+  193: { eye: [-22, -13.2, 18.5], target: [1.1, 8.0, 2.2], yaw: 24.4 }, // St Thomas of Canterbury
+  212: { eye: [0, 31.5, 21.5], target: [0, 0.8, 2.6], yaw: 30.2 }, // Brentwood Cathedral
 };
 
 const INTERIOR_BG = 0x232a30;
@@ -84,6 +88,21 @@ export async function createGlbLayer(
   }
   const slots = new Map<number, Slot>();
   const visible = new Set<number>();
+  const bows: Bow[] = [];
+  let darkness = 0;
+  /** Hangs up a building's ornaments. They stay out of `shell`, so a tap reaches the building. */
+  const decorate = (plotId: number, group: InstanceType<typeof THREE.Group>) => {
+    for (const d of DECORATIONS) {
+      if (d.plotId !== plotId) continue;
+      const bow = buildBow();
+      bow.object.position.set(...d.at);
+      bow.object.rotation.y = (d.facing * Math.PI) / 180;
+      bow.object.scale.setScalar(d.width);
+      bow.setDarkness(darkness);
+      group.add(bow.object);
+      bows.push(bow);
+    }
+  };
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 
   const addOne = (plotId: number, model: GlbModel) => {
@@ -128,6 +147,7 @@ export async function createGlbLayer(
           slot.shell = gltf.scene;
           g.add(gltf.scene);
         }
+        decorate(plotId, g);
         slot.ready = true;
         map.triggerRepaint();
       },
@@ -145,7 +165,6 @@ export async function createGlbLayer(
   let renderer: InstanceType<typeof THREE.WebGLRenderer> | null = null;
   const mvp = new THREE.Matrix4();
   let insidePlot: number | null = null;
-  let darkness = 0;
 
   /** Interior views are always day-lit; the map follows the game clock. */
   const applyLighting = () => {
@@ -267,6 +286,7 @@ export async function createGlbLayer(
     },
     setDarkness(d) {
       darkness = d;
+      for (const bow of bows) bow.setDarkness(d);
       applyLighting();
       map.triggerRepaint();
     },

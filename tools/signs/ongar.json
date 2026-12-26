@@ -1,0 +1,203 @@
+{
+  "og_1559247684.glb": [
+    {
+      "text": "DELIMORES CAFE",
+      "from": [7.26, 7.77],
+      "to": [11.15, 2.68],
+      "y": [2.35, 2.95],
+      "color": "#1d1d1f",
+      "board": "#b9b4aa",
+      "out": 1.1
+    }
+  ],
+  "og_1559247683.glb": [
+    {
+      "text": "ONGAR FOOD & WINE",
+      "from": [7.68, 8.6],
+      "to": [12.24, 1.25],
+      "y": [2.35, 2.95],
+      "color": "#ffffff",
+      "board": "#3f9a35",
+      "out": 1.09
+    }
+  ],
+  "og2_100695.glb": [
+    {
+      "text": "BELL NAIL",
+      "from": [-0.52, 14.76],
+      "to": [2.69, 8.88],
+      "y": [2.5, 3.15],
+      "color": "#3b3b3b",
+      "board": "#cfc6b4"
+    }
+  ],
+  "og2_100699.glb": [
+    {
+      "text": "ANCHOR\nFISH & CHIPS",
+      "from": [24.59, 16.3],
+      "to": [26.04, 12.46],
+      "y": [2.6, 3.6],
+      "color": "#1d1d1f",
+      "board": "#ece6d0"
+    },
+    {
+      "text": "BEST-ONE",
+      "from": [26.08, 12.37],
+      "to": [29.3, 3.85],
+      "y": [2.6, 3.6],
+      "color": "#f0b23a",
+      "board": "#4a5056"
+    }
+  ],
+  "og2_100700.glb": [
+    {
+      "text": "ONGAR FAMILY\nFUNERALS",
+      "from": [14.13, 5.7],
+      "to": [15.45, 1.83],
+      "y": [2.7, 3.3],
+      "color": "#3b3b3b",
+      "board": "#ada394"
+    },
+    {
+      "text": "TECH PLANET",
+      "from": [15.54, 1.64],
+      "to": [16.83, -2.12],
+      "y": [2.6, 3.6],
+      "color": "#1b2a6e",
+      "board": "#f2f2ee"
+    },
+    {
+      "text": "THE ROYAL OAK",
+      "from": [8.26, 10.04],
+      "to": [8.98, 6.79],
+      "y": [3.1, 3.65],
+      "color": "#e8d9a0",
+      "board": "#1f3a2a"
+    }
+  ],
+  "og2_103128.glb": [
+    {
+      "text": "BRICK LANE\nBAGEL CO.",
+      "from": [4.66, 3.2],
+      "to": [5.21, -1.87],
+      "y": [2.5, 3.0],
+      "color": "#e8d9a0",
+      "board": "#1f3a2a"
+    },
+    {
+      "text": "OLIVE BISTRO",
+      "from": [5.22, -1.96],
+      "to": [5.73, -6.64],
+      "y": [2.5, 3.0],
+      "color": "#1d1d1f",
+      "board": "#d99a3a"
+    },
+    {
+      "text": "THE MOGUL",
+      "from": [8.56, -7.14],
+      "to": [9.56, -16.09],
+      "y": [3.98, 4.5],
+      "color": "#1d1d1f"
+    }
+  ],
+  "og2_103129.glb": [
+    {
+      "text": "ST CLARE HOSPICE",
+      "from": [7.82, 18.29],
+      "to": [7.23, 13.63],
+      "y": [2.65, 3.2],
+      "color": "#ffffff",
+      "board": "#1b2a4e"
+    },
+    {
+      "text": "CARLY KENT",
+      "from": [5.56, -0.33],
+      "to": [4.86, -5.38],
+      "y": [2.6, 3.15],
+      "color": "#3b3b3b",
+      "board": "#cdd6c8"
+    },
+    {
+      "text": "MARK'D TATTOO",
+      "from": [3.57, -13.23],
+      "to": [2.74, -19.17],
+      "y": [2.6, 3.1],
+      "color": "#9fc4e8",
+      "board": "#1d1d1f"
+    }
+  ],
+  "og2_103137.glb": [
+    {
+      "text": "WELL PHARMACY",
+      "from": [-7.82, -0.11],
+      "to": [-6.7, 17.22],
+      "y": [2.7, 3.6],
+      "color": "#1f4f9a",
+      "board": "#e4e4e0"
+    },
+    {
+      "text": "JOHN SEAR",
+      "from": [-8.09, -6.31],
+      "to": [-7.9, -3.31],
+      "y": [2.6, 3.3],
+      "color": "#ffffff",
+      "board": "#204fa5"
+    }
+  ],
+  "og2_103108.glb": [
+    {
+      "text": "WHELBY DENTAL",
+      "from": [17.08, 10.31],
+      "to": [16.38, 4.65],
+      "y": [2.7, 3.4],
+      "color": "#ffffff",
+      "board": "#22303a"
+    },
+    {
+      "text": "BED",
+      "from": [15.94, 0.88],
+      "to": [15.35, -3.78],
+      "y": [2.6, 3.3],
+      "color": "#ffffff",
+      "board": "#1e1e20"
+    },
+    {
+      "text": "TOP NAILS",
+      "from": [14.19, -13.11],
+      "to": [13.46, -19.0],
+      "y": [2.6, 3.4],
+      "color": "#1d1d1f",
+      "board": "#d4cbb4"
+    }
+  ],
+  "og2_103109.glb": [
+    {
+      "text": "KG COFFEE",
+      "from": [10.1, 3.73],
+      "to": [8.68, -6.47],
+      "y": [3.0, 3.6],
+      "color": "#f2efe2",
+      "board": "#64817b",
+      "out": 0.51
+    }
+  ],
+  "og_219294871.glb": [
+    {
+      "text": "THE TWO BREWERS",
+      "from": [3.15, -3.46],
+      "to": [-2.61, -4.2],
+      "y": [2.6, 3.15],
+      "color": "#f2efe2",
+      "board": "#3c4a55"
+    }
+  ],
+  "og_366012305.glb": [
+    {
+      "text": "THE KING'S HEAD",
+      "from": [13.26, 5.46],
+      "to": [13.37, 0.03],
+      "y": [3.5, 4.05],
+      "color": "#efe3b0"
+    }
+  ]
+}

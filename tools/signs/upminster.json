@@ -1,0 +1,1141 @@
+{
+  "up_119760014.glb": [
+    {
+      "text": "GREGGS",
+      "from": [-12.25, 9.79],
+      "to": [-12.38, 12.68],
+      "y": [3.5, 4.15],
+      "color": "#ffffff",
+      "board": "#2a6fb0"
+    },
+    {
+      "text": "GREGGS",
+      "from": [-12.5, 15.28],
+      "to": [-12.64, 18.18],
+      "y": [3.5, 4.15],
+      "color": "#ffffff",
+      "board": "#2a6fb0"
+    },
+    {
+      "text": "GREGGS",
+      "from": [-11.32, 21.13],
+      "to": [-8.42, 21.26],
+      "y": [3.5, 4.15],
+      "color": "#ffffff",
+      "board": "#2a6fb0"
+    },
+    {
+      "text": "Upminster",
+      "from": [-7.92, -6.92],
+      "to": [-8.18, -1.23],
+      "y": [3.75, 4.75],
+      "color": "#1c2b4f",
+      "board": "#e4e4e0"
+    }
+  ],
+  "up_294299153.glb": [
+    {
+      "text": "RISE & REFORM",
+      "from": [-9.49, -3.75],
+      "to": [-10.31, 0.54],
+      "y": [2.9, 3.6],
+      "color": "#c9a94f",
+      "board": "#1a2a52"
+    }
+  ],
+  "up_318026135.glb": [
+    {
+      "text": "MAGIC NAILS\n& BEAUTY",
+      "from": [-9.14, -3.74],
+      "to": [-10.09, 0.74],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_318026134.glb": [
+    {
+      "text": "GOAT",
+      "from": [-7.69, -4.1],
+      "to": [-9.06, 1.73],
+      "y": [2.9, 3.6],
+      "color": "#d9c9a0",
+      "board": "#26292c"
+    }
+  ],
+  "up_318026133.glb": [
+    {
+      "text": "FETE LOUNGE",
+      "from": [-6.73, -3.33],
+      "to": [-8.42, 4.69],
+      "y": [2.9, 3.6],
+      "color": "#3b3b3b",
+      "board": "#e8d3c4"
+    }
+  ],
+  "up_318026130.glb": [
+    {
+      "text": "Beresfords",
+      "from": [-5.69, -3.3],
+      "to": [-6.16, 1.57],
+      "y": [2.9, 3.7],
+      "color": "#e8e4d2",
+      "board": "#1f8a5a"
+    }
+  ],
+  "up_317010423.glb": [
+    {
+      "text": "HOLLAND & BARRETT",
+      "from": [-9.64, -0.82],
+      "to": [-6.12, 9.34],
+      "y": [2.9, 3.6],
+      "color": "#1f5a44",
+      "board": "#f2f2ee"
+    }
+  ],
+  "up_317010427.glb": [
+    {
+      "text": "BROW",
+      "from": [-6.84, 3.4],
+      "to": [-1.48, 6.7],
+      "y": [2.9, 3.6],
+      "color": "#1d1d1f",
+      "board": "#f2f2ee",
+      "out": 0.38
+    }
+  ],
+  "up_317010421.glb": [
+    {
+      "text": "GOODFELLAS",
+      "from": [-6.47, 6.95],
+      "to": [1.11, 6.75],
+      "y": [2.9, 3.6],
+      "color": "#d9b46a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_317010433.glb": [
+    {
+      "text": "CLOTHES SANCTUARY",
+      "from": [-11.02, 5.85],
+      "to": [-5.82, 5.8],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#8d9296"
+    },
+    {
+      "text": "SAINT FRANCIS HOSPICE",
+      "from": [-5.7, 5.8],
+      "to": [3.4, 5.7],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#e8622a"
+    },
+    {
+      "text": "NATIONWIDE",
+      "from": [3.6, 5.7],
+      "to": [10.4, 5.64],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1b2a6e"
+    }
+  ],
+  "up_318026136.glb": [
+    {
+      "text": "BREWDOG",
+      "from": [-6.44, -2.27],
+      "to": [-6.84, 0.2],
+      "y": [3.75, 4.2],
+      "color": "#ffffff",
+      "board": "#1f5f8a"
+    }
+  ],
+  "up_318026137.glb": [
+    {
+      "text": "ROOMES",
+      "from": [-37.04, -15.25],
+      "to": [-37.74, -11.82],
+      "y": [3.2, 4.2],
+      "color": "#3f4246",
+      "board": "#f2f2ee"
+    }
+  ],
+  "up_318026131.glb": [
+    {
+      "text": "CAFFÉ NERO",
+      "from": [-11.03, -7.16],
+      "to": [-12.99, 2.43],
+      "y": [2.9, 3.6],
+      "color": "#1d1d1f",
+      "board": "#59a5c3"
+    }
+  ],
+  "up_318026132.glb": [
+    {
+      "text": "WELCOME",
+      "from": [-15.74, -8.96],
+      "to": [-17.11, -2.3],
+      "y": [2.9, 3.6],
+      "color": "#1b2a8e",
+      "board": "#7ccf2a"
+    },
+    {
+      "text": "POST OFFICE",
+      "from": [-17.15, -2.1],
+      "to": [-17.61, 0.14],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#c8202a"
+    }
+  ],
+  "up_315141638.glb": [
+    {
+      "text": "RUN ACTIVE",
+      "from": [-9.57, -5.02],
+      "to": [-10.96, 0.61],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#2a3aa8"
+    }
+  ],
+  "up_318061174.glb": [
+    {
+      "text": "GATES, PARISH & CO.",
+      "from": [-9.55, -5.42],
+      "to": [-10.99, 0.38],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#8d2634"
+    }
+  ],
+  "up_318061173.glb": [
+    {
+      "text": "COSTA",
+      "from": [-8.66, -5.56],
+      "to": [-10.28, 0.98],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#a01c30"
+    }
+  ],
+  "up_318061178.glb": [
+    {
+      "text": "JAMES READ\nOPTICIANS",
+      "from": [-4.31, -4.72],
+      "to": [-6.0, 2.07],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_318061176.glb": [
+    {
+      "text": "KUBE KITCHEN STUDIO",
+      "from": [-6.99, -4.7],
+      "to": [-8.51, 1.46],
+      "y": [2.9, 3.6],
+      "color": "#1d1d1f",
+      "board": "#c9c3b6"
+    }
+  ],
+  "up_318061179.glb": [
+    {
+      "text": "SMOKERS PARADISE",
+      "from": [-17.0, -6.68],
+      "to": [-18.17, -1.97],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#d8202a"
+    }
+  ],
+  "up_318061183.glb": [
+    {
+      "text": "BRADS BARBERS",
+      "from": [-9.91, -5.3],
+      "to": [-11.23, 0.06],
+      "y": [2.9, 3.6],
+      "color": "#c9a24a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_318061172.glb": [
+    {
+      "text": "Clarks",
+      "from": [-14.64, -9.03],
+      "to": [-16.94, 0.22],
+      "y": [2.9, 3.6],
+      "color": "#f2e9c0",
+      "board": "#1f4a35"
+    }
+  ],
+  "up_318061180.glb": [
+    {
+      "text": "VICTORIA LODGE",
+      "from": [-8.56, -4.3],
+      "to": [-9.62, 0.02],
+      "y": [2.9, 3.6],
+      "color": "#2b2b2b",
+      "board": "#e8e8e6"
+    }
+  ],
+  "up_318061181.glb": [
+    {
+      "text": "WIMPY",
+      "from": [-17.51, -7.17],
+      "to": [-18.83, -1.79],
+      "y": [2.9, 3.6],
+      "color": "#c8202a",
+      "board": "#e8e8e6"
+    }
+  ],
+  "up_318061169.glb": [
+    {
+      "text": "BARRACUDA",
+      "from": [-13.84, -6.57],
+      "to": [-15.33, -0.54],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#3a6a94"
+    }
+  ],
+  "up_318061182.glb": [
+    {
+      "text": "PINNEY TALFOURD",
+      "from": [-8.8, -6.68],
+      "to": [-10.91, 1.85],
+      "y": [2.9, 3.6],
+      "color": "#5b6470",
+      "board": "#e8ebe8"
+    }
+  ],
+  "up_318064020.glb": [
+    {
+      "text": "SKIN CARE CLINIC",
+      "from": [-5.96, -2.17],
+      "to": [-7.28, 2.79],
+      "y": [2.9, 3.6],
+      "color": "#1d1d1f",
+      "board": "#e8e8e6"
+    }
+  ],
+  "up_318064017.glb": [
+    {
+      "text": "STATION SHOP",
+      "from": [-9.82, -5.43],
+      "to": [-11.27, 0.08],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_318064027.glb": [
+    {
+      "text": "GOVANI CHEMIST",
+      "from": [-10.32, -5.77],
+      "to": [-11.66, -0.14],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#8d8a7a"
+    }
+  ],
+  "up_318064025.glb": [
+    {
+      "text": "OFF LICENCE",
+      "from": [-4.92, -4.72],
+      "to": [-6.73, 3.42],
+      "y": [2.9, 3.6],
+      "color": "#1d1d1f",
+      "board": "#f0b92a"
+    }
+  ],
+  "up_318064018.glb": [
+    {
+      "text": "THE JUNCTION",
+      "from": [-12.18, -5.86],
+      "to": [-13.2, -0.56],
+      "y": [3.0, 3.9],
+      "color": "#e8c98a",
+      "board": "#1f4a3a"
+    }
+  ],
+  "up_315141637.glb": [
+    {
+      "text": "THE HALO",
+      "from": [3.4, 3.39],
+      "to": [4.87, -1.67],
+      "y": [2.9, 3.6],
+      "color": "#d8202a",
+      "board": "#3a4654"
+    }
+  ],
+  "up_315141622.glb": [
+    {
+      "text": "BALGORES",
+      "from": [6.14, 4.28],
+      "to": [7.68, -0.96],
+      "y": [2.9, 3.6],
+      "color": "#e8d9b0",
+      "board": "#1b2440"
+    }
+  ],
+  "up_315141661.glb": [
+    {
+      "text": "THE STATION PANTRY",
+      "from": [7.44, 2.27],
+      "to": [8.79, -1.78],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#3f4246"
+    },
+    {
+      "text": "GADGETS SERVICE",
+      "from": [6.02, 6.52],
+      "to": [7.37, 2.47],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_315141643.glb": [
+    {
+      "text": "M&S FOODHALL",
+      "from": [13.06, 11.31],
+      "to": [18.16, 8.33],
+      "y": [3.6, 4.4],
+      "color": "#1d1d1f",
+      "board": "#bbbec0",
+      "out": 1.63
+    }
+  ],
+  "up_315141634.glb": [
+    {
+      "text": "ROOMES",
+      "from": [17.39, 10.52],
+      "to": [19.27, 2.74],
+      "y": [3.1, 3.9],
+      "color": "#ffffff"
+    }
+  ],
+  "up_315141633.glb": [
+    {
+      "text": "PIENO LLENO",
+      "from": [12.62, 6.1],
+      "to": [13.75, 1.11],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1f4038"
+    }
+  ],
+  "up_315141621.glb": [
+    {
+      "text": "ELBI'S",
+      "from": [12.52, 6.06],
+      "to": [13.59, 1.33],
+      "y": [2.9, 3.6],
+      "color": "#1d1d1f",
+      "board": "#e8e8e6"
+    }
+  ],
+  "up_315141652.glb": [
+    {
+      "text": "JACK BUNNEYS",
+      "from": [12.43, 6.14],
+      "to": [13.5, 1.37],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_315141629.glb": [
+    {
+      "text": "SORRENTO",
+      "from": [8.55, 15.66],
+      "to": [9.68, 10.79],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1f5a44"
+    },
+    {
+      "text": "THE RAILWAY CHILDREN",
+      "from": [10.98, 5.45],
+      "to": [12.14, 0.47],
+      "y": [2.9, 3.6],
+      "color": "#7a9a3a",
+      "board": "#e8e8e2"
+    },
+    {
+      "text": "THE CHILDREN'S SOCIETY",
+      "from": [12.18, 0.28],
+      "to": [13.33, -4.69],
+      "y": [2.9, 3.6],
+      "color": "#2b2b2b",
+      "board": "#e4e4e0"
+    },
+    {
+      "text": "ST VINCENT'S",
+      "from": [13.32, -4.9],
+      "to": [14.52, -10.05],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1f3f9e"
+    }
+  ],
+  "up_315187890.glb": [
+    {
+      "text": "AURA",
+      "from": [4.31, 6.3],
+      "to": [7.26, -1.75],
+      "y": [2.9, 3.6],
+      "color": "#1d1d1f",
+      "board": "#e6e2d8"
+    }
+  ],
+  "up_315187895.glb": [
+    {
+      "text": "GADGETS OUTLET",
+      "from": [9.78, 8.34],
+      "to": [12.21, 3.89],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1f3fae"
+    }
+  ],
+  "up_315187897.glb": [
+    {
+      "text": "MIRO",
+      "from": [5.57, 6.91],
+      "to": [8.42, 2.62],
+      "y": [2.9, 3.6],
+      "color": "#e8d9b0",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_315187892.glb": [
+    {
+      "text": "GADGETS",
+      "from": [2.57, 7.68],
+      "to": [4.18, 6.29],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_315187894.glb": [
+    {
+      "text": "PIZZAEXPRESS",
+      "from": [-5.9, 9.75],
+      "to": [4.03, 6.95],
+      "y": [2.9, 3.6],
+      "color": "#e8d9b0",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_317007131.glb": [
+    {
+      "text": "SHUMAILA'S",
+      "from": [8.97, -24.57],
+      "to": [2.81, -24.43],
+      "y": [2.8, 3.6],
+      "color": "#1f8a8f",
+      "board": "#e8ecee",
+      "out": 0.78
+    },
+    {
+      "text": "L'AMOUR",
+      "from": [-8.02, -21.21],
+      "to": [-9.99, -15.28],
+      "y": [2.8, 3.6],
+      "color": "#c9a24a",
+      "board": "#f0f0ee",
+      "out": 0.78
+    },
+    {
+      "text": "CAKE BOX",
+      "from": [-10.05, -15.09],
+      "to": [-12.03, -9.17],
+      "y": [2.8, 3.6],
+      "color": "#f0c23a",
+      "board": "#6a3a94",
+      "out": 0.77
+    },
+    {
+      "text": "CANCER RESEARCH UK",
+      "from": [-14.13, -2.85],
+      "to": [-16.1, 3.07],
+      "y": [2.8, 3.6],
+      "color": "#ffffff",
+      "board": "#1b2a6e",
+      "out": 0.79
+    },
+    {
+      "text": "SUPERDRUG",
+      "from": [-16.52, 3.2],
+      "to": [-20.6, 15.47],
+      "y": [3.0, 4.2],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_317007133.glb": [
+    {
+      "text": "CONNECT",
+      "from": [-3.89, -23.8],
+      "to": [-5.43, -17.27],
+      "y": [2.8, 3.5],
+      "color": "#1f3f7a",
+      "board": "#e8ebee",
+      "out": 2.45
+    },
+    {
+      "text": "FLAXTEN CARDS",
+      "from": [-5.32, -17.1],
+      "to": [-6.38, -12.82],
+      "y": [2.8, 3.5],
+      "color": "#d9c24a",
+      "board": "#1b2a6e",
+      "out": 2.63
+    },
+    {
+      "text": "PINK LILY",
+      "from": [-6.4, -12.73],
+      "to": [-7.48, -8.36],
+      "y": [2.8, 3.5],
+      "color": "#1d1d1f",
+      "board": "#e07ab0",
+      "out": 2.63
+    },
+    {
+      "text": "Boots Opticians",
+      "from": [-7.5, -8.26],
+      "to": [-8.61, -3.79],
+      "y": [2.8, 3.5],
+      "color": "#ffffff",
+      "board": "#1b2a6e",
+      "out": 2.63
+    },
+    {
+      "text": "VTAX",
+      "from": [-9.59, 0.19],
+      "to": [-10.76, 4.94],
+      "y": [2.8, 3.5],
+      "color": "#ffffff",
+      "board": "#2f7f8a",
+      "out": 2.62
+    },
+    {
+      "text": "CORAL",
+      "from": [-10.78, 5.04],
+      "to": [-11.99, 9.89],
+      "y": [2.8, 3.5],
+      "color": "#ffffff",
+      "board": "#1f4fae",
+      "out": 2.64
+    },
+    {
+      "text": "UPMINSTER CAFE",
+      "from": [-12.05, 9.98],
+      "to": [-13.52, 15.39],
+      "y": [2.8, 3.5],
+      "color": "#ffffff",
+      "board": "#b01c22",
+      "out": 2.52
+    },
+    {
+      "text": "BARBER TIME",
+      "from": [-13.52, 15.49],
+      "to": [-14.67, 20.15],
+      "y": [2.8, 3.5],
+      "color": "#e8d9a0",
+      "board": "#1d1d1f",
+      "out": 2.46
+    }
+  ],
+  "up_317007132.glb": [
+    {
+      "text": "MARK BOWYER",
+      "from": [-0.98, -25.4],
+      "to": [-2.7, -20.39],
+      "y": [2.8, 3.5],
+      "color": "#d9dde0",
+      "board": "#2b3a4e",
+      "out": 2.48
+    },
+    {
+      "text": "VAPERS CHOICE",
+      "from": [-2.74, -20.3],
+      "to": [-4.37, -15.36],
+      "y": [2.8, 3.5],
+      "color": "#ffffff",
+      "board": "#1d1d1f",
+      "out": 2.5
+    },
+    {
+      "text": "MINI MIX",
+      "from": [-4.33, -15.24],
+      "to": [-6.0, -10.31],
+      "y": [2.8, 3.5],
+      "color": "#ffffff",
+      "board": "#1f4fae",
+      "out": 2.66
+    },
+    {
+      "text": "TABLE 23",
+      "from": [-6.03, -10.22],
+      "to": [-7.75, -5.21],
+      "y": [2.8, 3.5],
+      "color": "#ffffff",
+      "board": "#1f3a2a",
+      "out": 2.63
+    },
+    {
+      "text": "DOLCEVITA",
+      "from": [-9.08, -1.33],
+      "to": [-10.77, 3.59],
+      "y": [2.8, 3.5],
+      "color": "#d8302a",
+      "board": "#2b2d30",
+      "out": 2.63
+    },
+    {
+      "text": "STUART IKEMAN",
+      "from": [-10.8, 3.68],
+      "to": [-12.53, 8.69],
+      "y": [2.8, 3.5],
+      "color": "#cfcfd2",
+      "board": "#1d1d1f",
+      "out": 2.64
+    },
+    {
+      "text": "HI-TIDE",
+      "from": [-12.62, 8.77],
+      "to": [-14.39, 13.66],
+      "y": [2.8, 3.5],
+      "color": "#e8c94a",
+      "board": "#1b2a6e",
+      "out": 2.52
+    },
+    {
+      "text": "HOTSHOTS",
+      "from": [-14.42, 13.76],
+      "to": [-16.1, 18.67],
+      "y": [2.8, 3.5],
+      "color": "#e8c23a",
+      "board": "#1d1d1f",
+      "out": 2.46
+    }
+  ],
+  "up_316038850.glb": [
+    {
+      "text": "THE CRUMPLED HORN",
+      "from": [-9.17, -5.38],
+      "to": [-10.97, -0.31],
+      "y": [2.9, 4.0],
+      "color": "#d9b46a",
+      "board": "#3f4a3f"
+    }
+  ],
+  "up_316038854.glb": [
+    {
+      "text": "ODA",
+      "from": [-8.98, -6.87],
+      "to": [-11.28, -0.41],
+      "y": [2.9, 3.6],
+      "color": "#cfcfd2",
+      "board": "#2b2d30"
+    }
+  ],
+  "up_316038841.glb": [
+    {
+      "text": "THE NAIL",
+      "from": [-6.33, -4.74],
+      "to": [-7.91, -0.28],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#6a7078"
+    }
+  ],
+  "up_316038852.glb": [
+    {
+      "text": "GLOW BEAUTY",
+      "from": [-3.83, -3.01],
+      "to": [-4.85, -0.14],
+      "y": [2.9, 3.6],
+      "color": "#4f7a3a",
+      "board": "#e8e2cc"
+    }
+  ],
+  "up_316038844.glb": [
+    {
+      "text": "ICELAND",
+      "from": [-13.36, -11.32],
+      "to": [-14.79, -7.3],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#d8302a"
+    }
+  ],
+  "up_316038847.glb": [
+    {
+      "text": "VINTAGE 51",
+      "from": [-4.84, -4.15],
+      "to": [-6.4, 0.22],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#c8405a"
+    }
+  ],
+  "up_316038846.glb": [
+    {
+      "text": "PREZZO",
+      "from": [-8.69, -7.07],
+      "to": [-11.2, 0.01],
+      "y": [2.9, 3.6],
+      "color": "#e8e8e6",
+      "board": "#1e1e20"
+    }
+  ],
+  "up_316038848.glb": [
+    {
+      "text": "RICHARD HOUSE",
+      "from": [-9.4, -5.17],
+      "to": [-10.58, -1.83],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#5fa8b8"
+    }
+  ],
+  "up_316038842.glb": [
+    {
+      "text": "Boots",
+      "from": [-13.69, -11.01],
+      "to": [-17.59, -0.04],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1b2a6e"
+    }
+  ],
+  "up_316038843.glb": [
+    {
+      "text": "NALLA PATISSERIE",
+      "from": [-7.28, -4.55],
+      "to": [-8.55, -0.98],
+      "y": [2.9, 3.6],
+      "color": "#c9a94f",
+      "board": "#4a7a5f"
+    }
+  ],
+  "up_316038845.glb": [
+    {
+      "text": "PAPA JOHNS",
+      "from": [-5.78, -4.38],
+      "to": [-7.41, 0.21],
+      "y": [2.9, 3.6],
+      "color": "#e8302a",
+      "board": "#1f5a3a"
+    }
+  ],
+  "up_316313879.glb": [
+    {
+      "text": "CLICK HEARING",
+      "from": [-6.55, -4.32],
+      "to": [-8.21, 0.41],
+      "y": [2.9, 3.6],
+      "color": "#1f3f7a",
+      "board": "#e8ebee"
+    }
+  ],
+  "up_316313871.glb": [
+    {
+      "text": "DOMINO'S",
+      "from": [-9.29, -4.31],
+      "to": [-10.66, -0.07],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#3f4a54"
+    }
+  ],
+  "up_316313878.glb": [
+    {
+      "text": "SUSHI HANDROLL",
+      "from": [-7.91, -3.79],
+      "to": [-9.02, 0.39],
+      "y": [2.9, 3.6],
+      "color": "#5fd04a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_316313881.glb": [
+    {
+      "text": "HAYS TRAVEL",
+      "from": [-4.33, -3.33],
+      "to": [-5.49, 0.67],
+      "y": [2.9, 3.6],
+      "color": "#1f2f5a",
+      "board": "#e8ebee"
+    }
+  ],
+  "up_316313880.glb": [
+    {
+      "text": "S&S CHARCOAL GRILL",
+      "from": [-8.06, -4.04],
+      "to": [-9.27, 0.67],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#c8202a"
+    }
+  ],
+  "up_316313882.glb": [
+    {
+      "text": "JOHNSON CRILLY",
+      "from": [-4.78, -3.61],
+      "to": [-5.95, 0.74],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#5a6068"
+    }
+  ],
+  "up_316313885.glb": [
+    {
+      "text": "BRICK LANE\nBAGEL CO.",
+      "from": [-4.99, -3.98],
+      "to": [-6.38, 1.27],
+      "y": [2.9, 3.6],
+      "color": "#e8c94a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_316313876.glb": [
+    {
+      "text": "SAL'S BRASSERIE",
+      "from": [6.57, -39.39],
+      "to": [4.46, -34.65],
+      "y": [2.9, 3.6],
+      "color": "#e8d94a",
+      "board": "#2b3238"
+    },
+    {
+      "text": "SUE RYDER",
+      "from": [4.36, -34.42],
+      "to": [2.59, -30.45],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#2a8fa8"
+    },
+    {
+      "text": "CRAZY BEAT RECORDS",
+      "from": [2.48, -30.2],
+      "to": [0.53, -25.82],
+      "y": [2.9, 3.6],
+      "color": "#1f3f9e",
+      "board": "#e8ebee"
+    },
+    {
+      "text": "SUNSHINE CO.",
+      "from": [0.42, -25.57],
+      "to": [-1.81, -20.56],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1d2433"
+    },
+    {
+      "text": "PREPARE + RECOVER",
+      "from": [-1.91, -20.32],
+      "to": [-4.0, -15.61],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#2a4f8a"
+    },
+    {
+      "text": "SNAPTECH",
+      "from": [-4.11, -15.37],
+      "to": [-6.18, -10.72],
+      "y": [2.9, 3.6],
+      "color": "#e8c94a",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "7 DAYS\nCONVENIENCE STORE",
+      "from": [-6.28, -10.49],
+      "to": [-8.16, -6.27],
+      "y": [2.9, 3.6],
+      "color": "#c8202a",
+      "board": "#f0a82a"
+    },
+    {
+      "text": "URBAN REFORMER",
+      "from": [-10.62, -0.94],
+      "to": [-12.35, 3.04],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "TIK KA",
+      "from": [-13.0, 5.31],
+      "to": [-14.41, 10.37],
+      "y": [2.9, 3.6],
+      "color": "#3f7a4a",
+      "board": "#e8ebe8"
+    },
+    {
+      "text": "CLICKAT",
+      "from": [-14.48, 10.63],
+      "to": [-16.0, 15.91],
+      "y": [2.9, 3.6],
+      "color": "#1f3f9e",
+      "board": "#e8d98a"
+    },
+    {
+      "text": "UPMINSTER THAI\nMASSAGE & SPA",
+      "from": [-16.07, 16.16],
+      "to": [-17.41, 21.02],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "C JOHNSON & SON",
+      "from": [-17.49, 21.28],
+      "to": [-18.91, 26.41],
+      "y": [2.9, 3.6],
+      "color": "#f0e0c0",
+      "board": "#7a3f22"
+    },
+    {
+      "text": "HOMME",
+      "from": [-20.61, 32.54],
+      "to": [-22.11, 37.12],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_316450915.glb": [
+    {
+      "text": "CHAGAR CLOUDS",
+      "from": [4.47, 5.93],
+      "to": [6.23, 1.9],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    },
+    {
+      "text": "STYLO PHONES",
+      "from": [6.28, 1.81],
+      "to": [7.72, -1.49],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_316450913.glb": [
+    {
+      "text": "ALAIA'S",
+      "from": [10.67, 6.29],
+      "to": [12.62, 1.96],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#b9b2a6"
+    }
+  ],
+  "up_316450918.glb": [
+    {
+      "text": "KORAT",
+      "from": [9.55, 6.01],
+      "to": [11.76, 2.01],
+      "y": [2.9, 3.6],
+      "color": "#c9a94f",
+      "board": "#6a7078"
+    }
+  ],
+  "up_316450925.glb": [
+    {
+      "text": "MT NAILS",
+      "from": [5.59, 5.0],
+      "to": [7.63, 0.24],
+      "y": [2.9, 3.6],
+      "color": "#e8c94a",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_316450916.glb": [
+    {
+      "text": "BRITANNIA PHARMACY",
+      "from": [5.13, 5.47],
+      "to": [7.54, 0.49],
+      "y": [2.9, 3.6],
+      "color": "#1f3f9e",
+      "board": "#e8ebee"
+    }
+  ],
+  "up_316450923.glb": [
+    {
+      "text": "ROOTS",
+      "from": [6.65, 3.63],
+      "to": [8.74, -0.71],
+      "y": [2.9, 3.6],
+      "color": "#7a8288",
+      "board": "#e8ebe8"
+    }
+  ],
+  "up_316444396.glb": [
+    {
+      "text": "THE LITTLE PINK CO.",
+      "from": [4.97, 2.97],
+      "to": [5.59, -1.6],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#1d1d1f"
+    }
+  ],
+  "up_316444393.glb": [
+    {
+      "text": "MANDARIN GARDEN",
+      "from": [9.88, 3.93],
+      "to": [10.64, -0.25],
+      "y": [2.9, 3.6],
+      "color": "#c8202a",
+      "board": "#f0b92a"
+    }
+  ],
+  "up_316444394.glb": [
+    {
+      "text": "NEW BEIJING",
+      "from": [9.96, 4.12],
+      "to": [10.93, -1.22],
+      "y": [2.9, 3.6],
+      "color": "#f0c23a",
+      "board": "#a01c22"
+    }
+  ],
+  "up_316444391.glb": [
+    {
+      "text": "THE COD FATHER",
+      "from": [8.58, 4.28],
+      "to": [9.43, -0.37],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#2b3a44"
+    }
+  ],
+  "up_316444392.glb": [
+    {
+      "text": "MIAHS",
+      "from": [8.62, 4.13],
+      "to": [9.57, -1.1],
+      "y": [2.9, 3.6],
+      "color": "#d9b46a",
+      "board": "#2b2622"
+    }
+  ],
+  "up_316444395.glb": [
+    {
+      "text": "SALON 52",
+      "from": [5.61, 3.71],
+      "to": [6.49, -1.13],
+      "y": [2.9, 3.6],
+      "color": "#ffffff",
+      "board": "#8d9296"
+    }
+  ]
+}
