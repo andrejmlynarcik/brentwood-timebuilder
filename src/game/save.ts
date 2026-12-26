@@ -12,6 +12,7 @@ import {
   shopInvested,
   type RunShop,
 } from "./economy";
+import { isHiddenId } from "./hidden";
 import { FOOTBALL, clubOf, newClub, type Club } from "./football";
 import type { News } from "./turn";
 import { BUS_ROUTES } from "./buses";
@@ -39,6 +40,7 @@ export interface Save {
   council: CouncilState;
   clubs: Club[];
   news: News[]; // latest first
+  hidden: string[]; // the hidden houses found, in the order they were found
 }
 
 const newSeed = () => Math.floor(Math.random() * 1e6);
@@ -59,6 +61,7 @@ export const freshSave = (dayMin = DEFAULT_DAY_MIN): Save => ({
   council: freshCouncil(newSeed()),
   clubs: [],
   news: [],
+  hidden: [],
 });
 
 const whole = (n: unknown, max: number) =>
@@ -171,6 +174,7 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
         last: typeof c.last === "string" ? c.last : null,
       })),
     news: Array.isArray(s.news) ? s.news : [],
+    hidden: Array.isArray(s.hidden) ? [...new Set(s.hidden.filter(isHiddenId))] : [],
   };
 }
 

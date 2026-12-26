@@ -28,6 +28,7 @@ import { FOOTBALL, clubOf, groundUpgrade, newClub, squadUpgrade, type Club } fro
 import { TAXI, carsOf, type CabKind } from "./taxis";
 import { advance } from "./turn";
 import { tileIdAt, type TileId } from "./grid";
+import { hidingPlaces } from "./hidden";
 import { freshSave, loadSave, storeSave, type Save } from "./save";
 import {
   CREW_SIZES,
@@ -70,6 +71,7 @@ export function useGame(data: CityData) {
   );
   const books = useMemo(() => report(data, holdings, totals), [data, holdings, totals]);
   const offers = useMemo(() => tileOffers(data.tiles, tiles), [data.tiles, tiles]);
+  const hidden = useMemo(() => hidingPlaces(council.seed), [council.seed]);
   const station = useMemo(() => data.plots.find((p) => p.lm === "station"), [data.plots]);
 
   // The clock lives in a ref so the map can read it every frame; the save copies it each tick.
@@ -252,6 +254,10 @@ export function useGame(data: CityData) {
     return pay(cost, (s) => ({ clubs: s.clubs.map(up) }));
   };
 
+  const findHidden = (id: string) => {
+    if (!save.hidden.includes(id)) setSave((s) => ({ ...s, hidden: [...s.hidden, id] }));
+  };
+
   const reset = useCallback(() => {
     live.current.clock = START_CLOCK;
     setSave((s) => freshSave(s.dayMin));
@@ -283,6 +289,9 @@ export function useGame(data: CityData) {
     buyCab,
     setDrivers,
     news: save.news,
+    hidden,
+    found: save.hidden,
+    findHidden,
     council,
     setTax,
     hire,

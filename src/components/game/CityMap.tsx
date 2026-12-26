@@ -6,6 +6,7 @@ import { loadTransport, type CityData } from "@/game/data";
 import { RANK_AT, RANK_TILE, type Taxis } from "@/game/taxis";
 import { tileBounds, tileIdAt, type TileId } from "@/game/grid";
 import { WIDER_LANDMARKS } from "@/game/widerLandmarks";
+import type { HiddenPlace } from "@/game/hidden";
 import type { DrawnPlot } from "@/game/rules";
 import { lampsIn } from "@/game/lamps";
 import { unpackTile } from "@/game/packTile";
@@ -52,6 +53,9 @@ interface Props {
   taxis: Taxis;
   /** Garbage left in the streets, 0 to 1. */
   litter: number;
+  /** The surprises, which stand on their own ground whatever is built. */
+  hidden: HiddenPlace[];
+  onHiddenTap: (place: HiddenPlace) => void;
   onTap: (plotId: number) => void;
   onTileTap: (id: TileId) => void;
   onRankTap: () => void;
@@ -71,6 +75,9 @@ const roadWidth = (m: number) => [
   19,
   m * 7.5,
 ];
+
+/** Hidden houses share the model layer with the plots, so their numbers are below zero. */
+const hiddenKey = (h: HiddenPlace) => -1 - h.key;
 
 // The map library is a separate download; on a flaky connection it can fail once,
 // so try a few times before giving up.
@@ -96,6 +103,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     trains,
     taxis,
     litter,
+    hidden,
+    onHiddenTap,
     onTap,
     onTileTap,
     onRankTap,
@@ -119,6 +128,10 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   builtRef.current = built;
   const tapRef = useRef(onTap);
   tapRef.current = onTap;
+  const hiddenRef = useRef(hidden);
+  hiddenRef.current = hidden;
+  const hiddenTapRef = useRef(onHiddenTap);
+  hiddenTapRef.current = onHiddenTap;
   const rankTapRef = useRef(onRankTap);
   rankTapRef.current = onRankTap;
   const tileTapRef = useRef(onTileTap);
@@ -567,6 +580,22 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         mapRef.current = map;
         map.touchPitch.disable();
 
+        /** The hidden house under this pixel, unless a building drawn there stands before it. */
+        const hiddenAt = (p: { x: number; y: number }, front: unknown): HiddenPlace | undefined => {
+          const all = hiddenRef.current;
+          const key = glbRef.current?.pickModel(
+            p,
+            all.map((h) => hiddenKey(h)),
+            front === undefined ? 8 : 0,
+          );
+          const place = all.find((h) => hiddenKey(h) === key);
+          const id = place && typeof front === "number" ? front : undefined;
+          if (!map || !place || id === undefined || !applied.current.has(id)) return place;
+          const plot = [...near].flatMap(plotsOf).find((q) => q.id === id);
+          // Lower on the screen is nearer to the camera.
+          return plot && map.project(plot.c).y > map.project(place.at).y ? undefined : place;
+        };
+
         map.on("click", (e) => {
           if (!map) return;
           // Interior mode: only the exit object responds; otherwise the click is swallowed.
@@ -583,6 +612,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           }
           const { x, y } = e.point;
           const exact = map.queryRenderedFeatures(e.point, { layers: ["buildings"] });
+          const secret = hiddenAt(e.point, exact[0]?.id);
+          if (secret) return hiddenTapRef.current(secret);
           const ground: [number, number] = [e.lngLat.lng, e.lngLat.lat];
           // Land that is only being looked at answers as land, not as plots to build on.
           const mine = (id: unknown) => {
@@ -784,6 +815,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                     plotId,
                     builtRef.current.has(plotId) || applied.current.has(plotId),
                   );
+                showHidden();
               })
               .catch(() => undefined); // keep the plinth if three.js fails to load
           });
@@ -791,6 +823,26 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
 
         const set = (id: string, d: never) =>
           (map?.getSource(id) as GeoJSONSource | undefined)?.setData(d);
+        /** Puts up the hidden houses on the tiles drawn now. Their models load when first needed. */
+        const hiddenUp = new Set<number>();
+        const showHidden = () => {
+          const glb = glbRef.current;
+          if (!glb) return;
+          const want = hiddenRef.current.filter((h) => {
+            const tile = tileIdAt(h.at);
+            return tile !== null && near.has(tile) && isShown(h.at);
+          });
+          const keys = new Set(want.map(hiddenKey));
+          for (const key of hiddenUp) if (!keys.has(key)) glb.setVisible(key, false);
+          hiddenUp.clear();
+          for (const h of want) {
+            const key = hiddenKey(h);
+            const url = `/models/hidden/${h.house.id}.glb`;
+            glb.add([{ plotId: key, model: { url, at: h.at, rotation: h.rotation } }]);
+            glb.setVisible(key, true);
+            hiddenUp.add(key);
+          }
+        };
         /** Raises the standing buildings among the plots drawn now, and forgets the others. */
         syncBuilt.current = () => {
           if (!map) return;
@@ -808,6 +860,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           houses?.setBuilt(want);
           for (const { plotId } of glbModels)
             glbRef.current?.setVisible(plotId, built.has(plotId) || want.has(plotId));
+          showHidden();
         };
         const drawNear = () => {
           set("plots", fc(plotFeatures()));
@@ -877,7 +930,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     syncBuilt.current();
     for (const [id, m] of markers.current)
       m.getElement().dataset["built"] = built.has(id) ? "true" : "false";
-  }, [built, ready]);
+  }, [built, ready, hidden]);
 
   // Buying a tile lifts the fog and draws what was under it.
   useEffect(() => {
