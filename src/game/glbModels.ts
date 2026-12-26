@@ -38,7 +38,7 @@ const ST_GEORGES_CREDIT =
 // unnamed plots in brentwood.json.
 export const GLB_MODELS: Record<string, GlbModel> = {
   cathedral: {
-    url: "/models/cathedral.glb",
+    url: "/models/cathedral_int.glb",
     at: [0.3065106, 51.6196805],
     rotation: 0,
     // Mapillary images 767575897234820, 162019075757807, 169483515084606, 1900522843429216,
@@ -121,10 +121,10 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.299465, 51.61381],
     rotation: 0,
   },
-  // St Thomas of Canterbury church. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // St Thomas of Canterbury church, with an enterable interior (tools/blender/interiors/). Redrawn Dec 2026 from current photos (Street View as reference only,
   // not redistributed); see tools/blender/brentwood-rest/.
   stthomas: {
-    url: "/models/br_stthomas.glb",
+    url: "/models/stthomas_int.glb",
     at: [0.304627, 51.61967],
     rotation: 0,
   },
@@ -5472,6 +5472,48 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   "#100766": {
     url: "/models/tb_100766.glb",
     at: [0.244212, 51.704216],
+    rotation: 0,
+  },
+  // Sports hall, Brentwood Ursuline High School
+  "#410": {
+    url: "/models/ur_410.glb",
+    at: [0.304301, 51.617462],
+    rotation: 0,
+  },
+  // School hall by the playing field, Brentwood Ursuline High School
+  "#30316": {
+    url: "/models/ur_30316.glb",
+    at: [0.30532, 51.617593],
+    rotation: 0,
+  },
+  // House in the school grounds, Brentwood Ursuline High School
+  "#30297": {
+    url: "/models/ur_30297.glb",
+    at: [0.304615, 51.616213],
+    rotation: 0,
+  },
+  // Garage in the school grounds, Brentwood Ursuline High School
+  "#30289": {
+    url: "/models/ur_30289.glb",
+    at: [0.304349, 51.616232],
+    rotation: 0,
+  },
+  // Queen's Road block, Brentwood Ursuline High School
+  "#144997": {
+    url: "/models/ur_new_1.glb",
+    at: [0.304726, 51.618443],
+    rotation: 0,
+  },
+  // Eastfield Road wing, Brentwood Ursuline High School
+  "#144998": {
+    url: "/models/ur_new_2.glb",
+    at: [0.304982, 51.618253],
+    rotation: 0,
+  },
+  // Sixth Form Centre, Brentwood Ursuline High School
+  "#144999": {
+    url: "/models/ur_new_3.glb",
+    at: [0.303811, 51.617293],
     rotation: 0,
   },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
