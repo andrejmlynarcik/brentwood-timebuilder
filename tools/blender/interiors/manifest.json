@@ -1,0 +1,474 @@
+[
+ {
+  "file": "cathedral_int.glb",
+  "key": "cathedral",
+  "at": [
+   0.3065106,
+   51.6196805
+  ],
+  "outline": [
+   [
+    0.306195,
+    51.619697
+   ],
+   [
+    0.306338,
+    51.619542
+   ],
+   [
+    0.306432,
+    51.619577
+   ],
+   [
+    0.306483,
+    51.619507
+   ],
+   [
+    0.306563,
+    51.619532
+   ],
+   [
+    0.306574,
+    51.619519
+   ],
+   [
+    0.306767,
+    51.619592
+   ],
+   [
+    0.306746,
+    51.619616
+   ],
+   [
+    0.306826,
+    51.619645
+   ],
+   [
+    0.306627,
+    51.619854
+   ],
+   [
+    0.306456,
+    51.619795
+   ],
+   [
+    0.306426,
+    51.61981
+   ],
+   [
+    0.306389,
+    51.619812
+   ],
+   [
+    0.306367,
+    51.6198
+   ],
+   [
+    0.306354,
+    51.61978
+   ],
+   [
+    0.306367,
+    51.619762
+   ],
+   [
+    0.306195,
+    51.619697
+   ]
+  ],
+  "name": "Brentwood Cathedral (St Mary and St Helen)",
+  "kind": "landmark",
+  "height": 27.4,
+  "credit": "<a href=\"https://www.mapillary.com/app/?pKey=767575897234820\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=162019075757807\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=169483515084606\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1900522843429216\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1942241759267610\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=958443694907223\">Photo</a> by essexboy on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>",
+  "view": {
+   "eye": [
+    0,
+    31.5,
+    21.5
+   ],
+   "target": [
+    0,
+    0.8,
+    2.6
+   ],
+   "yaw": 30.2
+  }
+ },
+ {
+  "file": "stthomas_int.glb",
+  "key": "stthomas",
+  "at": [
+   0.304627,
+   51.61967
+  ],
+  "outline": [
+   [
+    0.304412,
+    51.61974
+   ],
+   [
+    0.304747,
+    51.619833
+   ],
+   [
+    0.304757,
+    51.619819
+   ],
+   [
+    0.304893,
+    51.619857
+   ],
+   [
+    0.304988,
+    51.619726
+   ],
+   [
+    0.304958,
+    51.619717
+   ],
+   [
+    0.304981,
+    51.619685
+   ],
+   [
+    0.304938,
+    51.619673
+   ],
+   [
+    0.30493,
+    51.619684
+   ],
+   [
+    0.304875,
+    51.619668
+   ],
+   [
+    0.304893,
+    51.619644
+   ],
+   [
+    0.304925,
+    51.619653
+   ],
+   [
+    0.304982,
+    51.619574
+   ],
+   [
+    0.304653,
+    51.619483
+   ],
+   [
+    0.304596,
+    51.619563
+   ],
+   [
+    0.304458,
+    51.619524
+   ],
+   [
+    0.304329,
+    51.619704
+   ],
+   [
+    0.304313,
+    51.6197
+   ],
+   [
+    0.304266,
+    51.619766
+   ],
+   [
+    0.304372,
+    51.619796
+   ],
+   [
+    0.304412,
+    51.61974
+   ]
+  ],
+  "name": "St Thomas of Canterbury church",
+  "kind": "landmark",
+  "height": 43.0,
+  "credit": null,
+  "view": {
+   "eye": [
+    -22,
+    -13.2,
+    18.5
+   ],
+   "target": [
+    1.1,
+    8.0,
+    2.2
+   ],
+   "yaw": 24.4
+  }
+ },
+ {
+  "file": "ur_410.glb",
+  "key": "#410",
+  "at": [
+   0.304301,
+   51.617462
+  ],
+  "outline": [
+   [
+    0.303968,
+    51.617421
+   ],
+   [
+    0.30449,
+    51.617647
+   ],
+   [
+    0.304637,
+    51.617517
+   ],
+   [
+    0.304129,
+    51.617273
+   ],
+   [
+    0.303968,
+    51.617421
+   ]
+  ],
+  "name": "Sports hall, Brentwood Ursuline High School",
+  "kind": "civic",
+  "height": 9.9,
+  "credit": null
+ },
+ {
+  "file": "ur_30316.glb",
+  "key": "#30316",
+  "at": [
+   0.30532,
+   51.617593
+  ],
+  "outline": [
+   [
+    0.305512,
+    51.617594
+   ],
+   [
+    0.3054,
+    51.617701
+   ],
+   [
+    0.305128,
+    51.617592
+   ],
+   [
+    0.305239,
+    51.617485
+   ],
+   [
+    0.305512,
+    51.617594
+   ]
+  ],
+  "name": "School hall by the playing field, Brentwood Ursuline High School",
+  "kind": "civic",
+  "height": 8.3,
+  "credit": null
+ },
+ {
+  "file": "ur_30297.glb",
+  "key": "#30297",
+  "at": [
+   0.304615,
+   51.616213
+  ],
+  "outline": [
+   [
+    0.304539,
+    51.616216
+   ],
+   [
+    0.304504,
+    51.616207
+   ],
+   [
+    0.304556,
+    51.616128
+   ],
+   [
+    0.30476,
+    51.616179
+   ],
+   [
+    0.304716,
+    51.616246
+   ],
+   [
+    0.304674,
+    51.616235
+   ],
+   [
+    0.304628,
+    51.616305
+   ],
+   [
+    0.304501,
+    51.616273
+   ],
+   [
+    0.304539,
+    51.616216
+   ]
+  ],
+  "name": "House in the school grounds, Brentwood Ursuline High School",
+  "kind": "civic",
+  "height": 10.4,
+  "credit": null
+ },
+ {
+  "file": "ur_30289.glb",
+  "key": "#30289",
+  "at": [
+   0.304349,
+   51.616232
+  ],
+  "outline": [
+   [
+    0.304273,
+    51.616236
+   ],
+   [
+    0.304301,
+    51.616195
+   ],
+   [
+    0.304425,
+    51.616228
+   ],
+   [
+    0.304397,
+    51.616269
+   ],
+   [
+    0.304273,
+    51.616236
+   ]
+  ],
+  "name": "Garage in the school grounds, Brentwood Ursuline High School",
+  "kind": "civic",
+  "height": 4.2,
+  "credit": null
+ },
+ {
+  "file": "ur_new_1.glb",
+  "key": null,
+  "at": [
+   0.304726,
+   51.618443
+  ],
+  "outline": [
+   [
+    0.304563,
+    51.618431
+   ],
+   [
+    0.304621,
+    51.618377
+   ],
+   [
+    0.304692,
+    51.618405
+   ],
+   [
+    0.304741,
+    51.618371
+   ],
+   [
+    0.304747,
+    51.618389
+   ],
+   [
+    0.304874,
+    51.61844
+   ],
+   [
+    0.304792,
+    51.618525
+   ],
+   [
+    0.304563,
+    51.618431
+   ]
+  ],
+  "name": "Queen's Road block, Brentwood Ursuline High School",
+  "kind": "civic",
+  "height": 15.1,
+  "credit": null
+ },
+ {
+  "file": "ur_new_2.glb",
+  "key": null,
+  "at": [
+   0.304982,
+   51.618253
+  ],
+  "outline": [
+   [
+    0.304777,
+    51.618371
+   ],
+   [
+    0.30505,
+    51.618085
+   ],
+   [
+    0.305188,
+    51.618136
+   ],
+   [
+    0.304914,
+    51.618421
+   ],
+   [
+    0.304777,
+    51.618371
+   ]
+  ],
+  "name": "Eastfield Road wing, Brentwood Ursuline High School",
+  "kind": "civic",
+  "height": 15.6,
+  "credit": null
+ },
+ {
+  "file": "ur_new_3.glb",
+  "key": null,
+  "at": [
+   0.303811,
+   51.617293
+  ],
+  "outline": [
+   [
+    0.303615,
+    51.61728
+   ],
+   [
+    0.303722,
+    51.617183
+   ],
+   [
+    0.304007,
+    51.617307
+   ],
+   [
+    0.3039,
+    51.617403
+   ],
+   [
+    0.303615,
+    51.61728
+   ]
+  ],
+  "name": "Sixth Form Centre, Brentwood Ursuline High School",
+  "kind": "civic",
+  "height": 10.0,
+  "credit": null
+ }
+]

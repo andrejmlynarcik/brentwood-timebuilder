@@ -1179,5 +1179,116 @@
   ],
   "n": "The Brentwood Kitchen",
   "why": "Wilsons Corner: The Brentwood Kitchen and clock tower: missing from Overture buildings. Outline drawn from EA LIDAR and an aerial view (about 1 m), Dec 2026."
+ },
+ {
+  "k": "civic",
+  "h": 15.1,
+  "a": 184,
+  "c": [
+   0.304726,
+   51.618443
+  ],
+  "g": [
+   [
+    0.304563,
+    51.618431
+   ],
+   [
+    0.304621,
+    51.618377
+   ],
+   [
+    0.304692,
+    51.618405
+   ],
+   [
+    0.304741,
+    51.618371
+   ],
+   [
+    0.304747,
+    51.618389
+   ],
+   [
+    0.304874,
+    51.61844
+   ],
+   [
+    0.304792,
+    51.618525
+   ],
+   [
+    0.304563,
+    51.618431
+   ]
+  ],
+  "n": "Brentwood Ursuline High School",
+  "why": "Queen's Road block, Brentwood Ursuline High School: missing from Overture buildings. Outline drawn from EA LIDAR, photos and planning documents, Dec 2026."
+ },
+ {
+  "k": "civic",
+  "h": 15.6,
+  "a": 409,
+  "c": [
+   0.304982,
+   51.618253
+  ],
+  "g": [
+   [
+    0.304777,
+    51.618371
+   ],
+   [
+    0.30505,
+    51.618085
+   ],
+   [
+    0.305188,
+    51.618136
+   ],
+   [
+    0.304914,
+    51.618421
+   ],
+   [
+    0.304777,
+    51.618371
+   ]
+  ],
+  "n": "Brentwood Ursuline High School",
+  "why": "Eastfield Road wing, Brentwood Ursuline High School: missing from Overture buildings. Outline drawn from EA LIDAR, photos and planning documents, Dec 2026."
+ },
+ {
+  "k": "civic",
+  "h": 10.0,
+  "a": 313,
+  "c": [
+   0.303811,
+   51.617293
+  ],
+  "g": [
+   [
+    0.303615,
+    51.61728
+   ],
+   [
+    0.303722,
+    51.617183
+   ],
+   [
+    0.304007,
+    51.617307
+   ],
+   [
+    0.3039,
+    51.617403
+   ],
+   [
+    0.303615,
+    51.61728
+   ]
+  ],
+  "n": "Ursuline Sixth Form Centre",
+  "why": "Sixth Form Centre, Brentwood Ursuline High School: missing from Overture buildings. Outline drawn from EA LIDAR, photos and planning documents, Dec 2026."
  }
 ]

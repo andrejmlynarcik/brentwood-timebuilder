@@ -38,7 +38,7 @@ const ST_GEORGES_CREDIT =
 // unnamed plots in brentwood.json.
 export const GLB_MODELS: Record<string, GlbModel> = {
   cathedral: {
-    url: "/models/cathedral.glb",
+    url: "/models/cathedral_int.glb",
     at: [0.3065106, 51.6196805],
     rotation: 0,
     // Mapillary images 767575897234820, 162019075757807, 169483515084606, 1900522843429216,
@@ -121,10 +121,10 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     at: [0.299465, 51.61381],
     rotation: 0,
   },
-  // St Thomas of Canterbury church. Redrawn Dec 2026 from current photos (Street View as reference only,
+  // St Thomas of Canterbury church, with an enterable interior (tools/blender/interiors/). Redrawn Dec 2026 from current photos (Street View as reference only,
   // not redistributed); see tools/blender/brentwood-rest/.
   stthomas: {
-    url: "/models/br_stthomas.glb",
+    url: "/models/stthomas_int.glb",
     at: [0.304627, 51.61967],
     rotation: 0,
   },
@@ -5473,6 +5473,1253 @@ export const GLB_MODELS: Record<string, GlbModel> = {
     url: "/models/tb_100766.glb",
     at: [0.244212, 51.704216],
     rotation: 0,
+  },
+  // Sports hall, Brentwood Ursuline High School
+  "#410": {
+    url: "/models/ur_410.glb",
+    at: [0.304301, 51.617462],
+    rotation: 0,
+  },
+  // School hall by the playing field, Brentwood Ursuline High School
+  "#30316": {
+    url: "/models/ur_30316.glb",
+    at: [0.30532, 51.617593],
+    rotation: 0,
+  },
+  // House in the school grounds, Brentwood Ursuline High School
+  "#30297": {
+    url: "/models/ur_30297.glb",
+    at: [0.304615, 51.616213],
+    rotation: 0,
+  },
+  // Garage in the school grounds, Brentwood Ursuline High School
+  "#30289": {
+    url: "/models/ur_30289.glb",
+    at: [0.304349, 51.616232],
+    rotation: 0,
+  },
+  // Queen's Road block, Brentwood Ursuline High School
+  "#144997": {
+    url: "/models/ur_new_1.glb",
+    at: [0.304726, 51.618443],
+    rotation: 0,
+  },
+  // Eastfield Road wing, Brentwood Ursuline High School
+  "#144998": {
+    url: "/models/ur_new_2.glb",
+    at: [0.304982, 51.618253],
+    rotation: 0,
+  },
+  // Sixth Form Centre, Brentwood Ursuline High School
+  "#144999": {
+    url: "/models/ur_new_3.glb",
+    at: [0.303811, 51.617293],
+    rotation: 0,
+  },
+  // Harold Hill, Harold Wood and Gidea Park (255 plots, files hg_<plot id>): parades, station
+  // roads, Gallows Corner and six landmarks, on the game's plot outlines with Environment Agency
+  // LIDAR heights. Fronts follow 2015+ open photos where credited; the rest were shaped after
+  // current Google Street View imagery used as reference only (not redistributed). See
+  // tools/blender/harold/STATUS.md.
+  // Hare Hall (Royal Liberty School), Gidea Park
+  "#11039": {
+    url: "/models/hg_11039.glb",
+    at: [0.210038, 51.585703],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Hare_Hall_by_W._Bartlett_%26_E._Young.tif">Engraving</a> by W. Bartlett and E. Young, public domain',
+  },
+  // KFC, Gallows Corner, Romford
+  "#11771": {
+    url: "/models/hg_11771.glb",
+    at: [0.214054, 51.593196],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1015698001105653">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1200467108062230">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2439346313200898">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Next, Halfords and Furniture Village, Gallows Corner, Romford
+  "#11807": {
+    url: "/models/hg_11807.glb",
+    at: [0.215471, 51.592576],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1413057663336122">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=721776010794557">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=989089536038584">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Flooring Superstore and neighbours, Gallows Corner, Romford
+  "#11814": {
+    url: "/models/hg_11814.glb",
+    at: [0.215701, 51.591737],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1014342734192981">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1785133918737702">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2185127155234981">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // St Dominic's Church, Straight Road, Harold Hill
+  "#12118": {
+    url: "/models/hg_12118.glb",
+    at: [0.209015, 51.60417],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1556971718848432">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // McDonald's, Straight Road, Harold Hill
+  "#12198": { url: "/models/hg_12198.glb", at: [0.211347, 51.600393], rotation: 0 },
+  // Shed, formerly Tile Giant, Gallows Corner, Romford
+  "#13522": {
+    url: "/models/hg_13522.glb",
+    at: [0.217518, 51.590734],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1421241762340326">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=444951492046326">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=594991939899516">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Topps Tiles and Jollyes, Gallows Corner, Romford
+  "#13539": {
+    url: "/models/hg_13539.glb",
+    at: [0.217966, 51.59063],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1237509737759565">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1447396769623307">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1898439737590203">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Access Self Storage, Gallows Corner, Romford
+  "#13562": {
+    url: "/models/hg_13562.glb",
+    at: [0.218726, 51.590326],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2491673247843430">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=699501326382848">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=732250206027314">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Brayley Honda, Gallows Corner, Romford
+  "#13577": {
+    url: "/models/hg_13577.glb",
+    at: [0.219435, 51.589763],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=747178927825071">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=23924201433941075">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=5000402916851733">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // McDonald's, Gallows Corner, Romford
+  "#13585": {
+    url: "/models/hg_13585.glb",
+    at: [0.219931, 51.589427],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1479827656714476">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2921850718007710">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1351709192561882">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Charles Ceramics, Gallows Corner, Romford
+  "#13712": { url: "/models/hg_13712.glb", at: [0.216343, 51.591613], rotation: 0 },
+  // Renault Romford, Gallows Corner, Romford
+  "#13713": {
+    url: "/models/hg_13713.glb",
+    at: [0.216437, 51.591335],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3061032264061775">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1673306413338834">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=688449504030580">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Pets at Home, Gallows Corner, Romford
+  "#13722": {
+    url: "/models/hg_13722.glb",
+    at: [0.216815, 51.593287],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=356465940884234">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=982114736700420">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1546174562965633">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Steven Eagell Toyota, Gallows Corner, Romford
+  "#13730": {
+    url: "/models/hg_13730.glb",
+    at: [0.217119, 51.591054],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=573032595647122">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=501837399685890">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=712713248179311">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Low school-like building, Gallows Corner, Romford
+  "#13751": { url: "/models/hg_13751.glb", at: [0.218283, 51.594954], rotation: 0 },
+  // Units off Bryant Avenue, Gallows Corner, Romford
+  "#13752": { url: "/models/hg_13752.glb", at: [0.218295, 51.591064], rotation: 0 },
+  // B&Q, Gallows Corner, Romford
+  "#13948": {
+    url: "/models/hg_13948.glb",
+    at: [0.219675, 51.59554],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=887631586978922">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=969731229224302">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=902442509071371">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Industrial units, Tonbridge Road, Harold Hill
+  "#14104": { url: "/models/hg_14104.glb", at: [0.220869, 51.600113], rotation: 0 },
+  // Shops, Camborne Avenue, Harold Hill
+  "#14138": { url: "/models/hg_14138.glb", at: [0.222193, 51.600003], rotation: 0 },
+  // Shop (red shutters), Hilldene Avenue, Harold Hill
+  "#14225": {
+    url: "/models/hg_14225.glb",
+    at: [0.217113, 51.606553],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1992356168026700">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3955767268056402">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=854122524270678">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Garage, West Dene Drive, Harold Hill
+  "#14226": { url: "/models/hg_14226.glb", at: [0.217139, 51.606421], rotation: 0 },
+  // Harold Hill Evangelical Church, Bridgwater Road, Harold Hill
+  "#14231": {
+    url: "/models/hg_14231.glb",
+    at: [0.217211, 51.60756],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1295905475641095">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1606577190538081">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1376790851130069">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Dry Cleaners, Hilldene Avenue, Harold Hill
+  "#14232": {
+    url: "/models/hg_14232.glb",
+    at: [0.217216, 51.6066],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=854122524270678">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1471278977378050">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3955767268056402">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // HB Tuition Centre, Hilldene Avenue, Harold Hill
+  "#14236": {
+    url: "/models/hg_14236.glb",
+    at: [0.217287, 51.606622],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3036219386570410">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2180380992788464">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1568299004439940">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Anderson's Bakery, Hilldene Avenue, Harold Hill
+  "#14238": {
+    url: "/models/hg_14238.glb",
+    at: [0.217346, 51.606638],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=918341711132586">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1428316062027218">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1400692308422663">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // TSB, Hilldene Avenue, Harold Hill
+  "#14244": {
+    url: "/models/hg_14244.glb",
+    at: [0.21745, 51.606661],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1101805815156661">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1445791286895460">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3036219386570410">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14251": {
+    url: "/models/hg_14251.glb",
+    at: [0.217559, 51.606688],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1238782431533213">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=756353173627398">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14254": {
+    url: "/models/hg_14254.glb",
+    at: [0.217641, 51.606704],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1930104841116855">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1471403844413091">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=846292718409658">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Card Factory, Hilldene Avenue, Harold Hill
+  "#14260": {
+    url: "/models/hg_14260.glb",
+    at: [0.217723, 51.606744],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2176384152876051">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=732963332438191">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1354950046221875">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14264": {
+    url: "/models/hg_14264.glb",
+    at: [0.217786, 51.606779],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=910360914704981">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1250890106702554">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14271": {
+    url: "/models/hg_14271.glb",
+    at: [0.217861, 51.606774],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1214746657451108">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1043006167966495">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14277": {
+    url: "/models/hg_14277.glb",
+    at: [0.217974, 51.606803],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1932407697550890">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1785223822377932">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2741797649497818">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14282": {
+    url: "/models/hg_14282.glb",
+    at: [0.218082, 51.606841],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1044505021211390">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=772533928484611">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14286": {
+    url: "/models/hg_14286.glb",
+    at: [0.218146, 51.606889],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1625125718061336">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3909962129313804">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Co-op Food, Farnham Road, Harold Hill
+  "#14291": { url: "/models/hg_14291.glb", at: [0.218249, 51.606583], rotation: 0 },
+  // William Hill, Hilldene Avenue, Harold Hill
+  "#14293": {
+    url: "/models/hg_14293.glb",
+    at: [0.218254, 51.606932],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2165853724217979">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1643249143027802">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1416971436290454">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Greengrocers, Farnham Road, Harold Hill
+  "#14296": { url: "/models/hg_14296.glb", at: [0.218308, 51.606851], rotation: 0 },
+  // Greggs, Farnham Road, Harold Hill
+  "#14299": { url: "/models/hg_14299.glb", at: [0.218361, 51.606783], rotation: 0 },
+  // Iceland, Farnham Road, Harold Hill
+  "#14300": { url: "/models/hg_14300.glb", at: [0.218362, 51.60647], rotation: 0 },
+  // Entrance and shop, Farnham Road, Harold Hill
+  "#14301": { url: "/models/hg_14301.glb", at: [0.218401, 51.606732], rotation: 0 },
+  // Shops, Farnham Road, Harold Hill
+  "#14304": { url: "/models/hg_14304.glb", at: [0.218445, 51.606187], rotation: 0 },
+  // Boots Pharmacy, Farnham Road, Harold Hill
+  "#14305": { url: "/models/hg_14305.glb", at: [0.218472, 51.606383], rotation: 0 },
+  // Superdrug, Farnham Road, Harold Hill
+  "#14308": { url: "/models/hg_14308.glb", at: [0.218555, 51.606333], rotation: 0 },
+  // Shops, Farnham Road, Harold Hill
+  "#14309": { url: "/models/hg_14309.glb", at: [0.218558, 51.606086], rotation: 0 },
+  // Shop with stairs to the flats, Farnham Road, Harold Hill
+  "#14312": { url: "/models/hg_14312.glb", at: [0.218706, 51.606322], rotation: 0 },
+  // GadgetBase, Farnham Road, Harold Hill
+  "#14313": { url: "/models/hg_14313.glb", at: [0.218728, 51.606279], rotation: 0 },
+  // The Drinks Seller, Farnham Road, Harold Hill
+  "#14314": { url: "/models/hg_14314.glb", at: [0.218729, 51.605674], rotation: 0 },
+  // Sainsbury's Local, Farnham Road, Harold Hill
+  "#14315": { url: "/models/hg_14315.glb", at: [0.218773, 51.605988], rotation: 0 },
+  // Omar Halal Meats, Farnham Road, Harold Hill
+  "#14316": { url: "/models/hg_14316.glb", at: [0.218809, 51.605695], rotation: 0 },
+  // GadgetBase, Farnham Road, Harold Hill
+  "#14317": { url: "/models/hg_14317.glb", at: [0.218842, 51.606171], rotation: 0 },
+  // Bargain Town, Farnham Road, Harold Hill
+  "#14318": { url: "/models/hg_14318.glb", at: [0.218858, 51.606949], rotation: 0 },
+  // Robert Parish, Farnham Road, Harold Hill
+  "#14319": { url: "/models/hg_14319.glb", at: [0.218859, 51.606122], rotation: 0 },
+  // Mac's newsagent, Farnham Road, Harold Hill
+  "#14320": { url: "/models/hg_14320.glb", at: [0.218884, 51.605718], rotation: 0 },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14321": {
+    url: "/models/hg_14321.glb",
+    at: [0.218893, 51.607072],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1176431364501840">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1162120605998776">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1783587652540475">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, Farnham Road, Harold Hill
+  "#14322": { url: "/models/hg_14322.glb", at: [0.218923, 51.605892], rotation: 0 },
+  // Entrance to the flats, Farnham Road, Harold Hill
+  "#14323": { url: "/models/hg_14323.glb", at: [0.218946, 51.605736], rotation: 0 },
+  // Barnardo's, Farnham Road, Harold Hill
+  "#14324": { url: "/models/hg_14324.glb", at: [0.218955, 51.606924], rotation: 0 },
+  // Rajja's Grill, Farnham Road, Harold Hill
+  "#14326": { url: "/models/hg_14326.glb", at: [0.219017, 51.606885], rotation: 0 },
+  // Charity shop, Farnham Road, Harold Hill
+  "#14328": { url: "/models/hg_14328.glb", at: [0.219029, 51.606829], rotation: 0 },
+  // Imperial, Farnham Road, Harold Hill
+  "#14330": { url: "/models/hg_14330.glb", at: [0.219048, 51.606773], rotation: 0 },
+  // Nikee Health Care Services, Farnham Road, Harold Hill
+  "#14331": { url: "/models/hg_14331.glb", at: [0.219083, 51.605766], rotation: 0 },
+  // Havering Homes & Housing, Farnham Road, Harold Hill
+  "#14332": { url: "/models/hg_14332.glb", at: [0.219085, 51.60585], rotation: 0 },
+  // Paul's Deli & Butchery, Farnham Road, Harold Hill
+  "#14333": { url: "/models/hg_14333.glb", at: [0.219086, 51.606724], rotation: 0 },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14336": {
+    url: "/models/hg_14336.glb",
+    at: [0.219124, 51.607141],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=4272820102964997">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1570053504044787">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Pizza shop, Farnham Road, Harold Hill
+  "#14337": { url: "/models/hg_14337.glb", at: [0.219175, 51.606701], rotation: 0 },
+  // Ladbrokes, Farnham Road, Harold Hill
+  "#14338": { url: "/models/hg_14338.glb", at: [0.219196, 51.606621], rotation: 0 },
+  // Ellden Homewares & Gifts, Hilldene Avenue, Harold Hill
+  "#14339": {
+    url: "/models/hg_14339.glb",
+    at: [0.219201, 51.607165],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1305410564717443">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=951250194602912">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Mahal Gyros Kebab, Farnham Road, Harold Hill
+  "#14340": { url: "/models/hg_14340.glb", at: [0.2192, 51.606668], rotation: 0 },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14342": {
+    url: "/models/hg_14342.glb",
+    at: [0.219243, 51.607211],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1445614503854242">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Post Office, Farnham Road, Harold Hill
+  "#14343": { url: "/models/hg_14343.glb", at: [0.219259, 51.606562], rotation: 0 },
+  // Shop with stairs to the flats, Farnham Road, Harold Hill
+  "#14344": { url: "/models/hg_14344.glb", at: [0.219263, 51.606433], rotation: 0 },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14346": {
+    url: "/models/hg_14346.glb",
+    at: [0.219308, 51.607223],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=4386073138344390">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Magic Scissor, Farnham Road, Harold Hill
+  "#14348": { url: "/models/hg_14348.glb", at: [0.219373, 51.606312], rotation: 0 },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14349": {
+    url: "/models/hg_14349.glb",
+    at: [0.219399, 51.607224],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1231296975106878">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1022886333452912">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Nails and beauty shop, Farnham Road, Harold Hill
+  "#14350": { url: "/models/hg_14350.glb", at: [0.219401, 51.606269], rotation: 0 },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14352": {
+    url: "/models/hg_14352.glb",
+    at: [0.219471, 51.607252],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1438816637626068">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Apex Food Store, Farnham Road, Harold Hill
+  "#14353": { url: "/models/hg_14353.glb", at: [0.21951, 51.606235], rotation: 0 },
+  // F. Cooke Eel & Pie House, Farnham Road, Harold Hill
+  "#14354": { url: "/models/hg_14354.glb", at: [0.219549, 51.606182], rotation: 0 },
+  // SunCity Tanning, Farnham Road, Harold Hill
+  "#14355": { url: "/models/hg_14355.glb", at: [0.219573, 51.606024], rotation: 0 },
+  // Shop, Hilldene Avenue, Harold Hill
+  "#14356": {
+    url: "/models/hg_14356.glb",
+    at: [0.219583, 51.607294],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=26003007575961302">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1687588762138936">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Hilldene Hair & Beauty Products, Farnham Road, Harold Hill
+  "#14357": { url: "/models/hg_14357.glb", at: [0.219587, 51.60592], rotation: 0 },
+  // Funland, Farnham Road, Harold Hill
+  "#14360": { url: "/models/hg_14360.glb", at: [0.219631, 51.606141], rotation: 0 },
+  // Paramount Estates, Farnham Road, Harold Hill
+  "#14361": { url: "/models/hg_14361.glb", at: [0.219657, 51.605939], rotation: 0 },
+  // L'Dees Country Kitchen, Farnham Road, Harold Hill
+  "#14363": { url: "/models/hg_14363.glb", at: [0.21973, 51.605966], rotation: 0 },
+  // Furniture Shop 4 Sale, Hilldene Avenue, Harold Hill
+  "#14364": {
+    url: "/models/hg_14364.glb",
+    at: [0.21975, 51.607338],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1610093657080676">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1372591224725176">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1410859457194658">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Entrance to the flats, Farnham Road, Harold Hill
+  "#14368": { url: "/models/hg_14368.glb", at: [0.219788, 51.605986], rotation: 0 },
+  // Furniture Shop 4 Sale, Hilldene Avenue, Harold Hill
+  "#14371": {
+    url: "/models/hg_14371.glb",
+    at: [0.219913, 51.607376],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1370389917380316">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3270908356402454">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Havering housing office, Farnham Road, Harold Hill
+  "#14372": { url: "/models/hg_14372.glb", at: [0.219929, 51.606027], rotation: 0 },
+  // Saint Francis Hospice shop, Hilldene Avenue, Harold Hill
+  "#14374": {
+    url: "/models/hg_14374.glb",
+    at: [0.219973, 51.607415],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1442596143752073">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=630449923393881">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Deer's Rest, Harold Hill
+  "#14965": {
+    url: "/models/hg_14965.glb",
+    at: [0.218991, 51.616959],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Deers_Rest_-_geograph.org.uk_-_7266306.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Deers_Rest_-_geograph.org.uk_-_7266311.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=746661948041619">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1109603454318660">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=23906896922304698">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Harold Wood Polyclinic, Goldcrest Way, Harold Wood
+  "#16210": { url: "/models/hg_16210.glb", at: [0.224394, 51.592227], rotation: 0 },
+  // Clinic building, Goldcrest Way, Harold Wood
+  "#16262": { url: "/models/hg_16262.glb", at: [0.225773, 51.593216], rotation: 0 },
+  // London South Bank University, Havering campus, Goldcrest Way, Harold Wood
+  "#16264": { url: "/models/hg_16264.glb", at: [0.225787, 51.592273], rotation: 0 },
+  // Harold Hill Fire Station, Spilsby Road, Harold Hill
+  "#16431": { url: "/models/hg_16431.glb", at: [0.223541, 51.598375], rotation: 0 },
+  // myplace, Harold Hill
+  "#17012": {
+    url: "/models/hg_17012.glb",
+    at: [0.223892, 51.608322],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3989150198012363">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1315030936878589">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1057341033157136">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Lidl, Gooshays Drive, Harold Hill
+  "#17025": {
+    url: "/models/hg_17025.glb",
+    at: [0.22433, 51.605781],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1899870670790569">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1412215180076134">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1344448656654415">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Harold Hill Medical Centre, Gooshays Drive, Harold Hill
+  "#17040": {
+    url: "/models/hg_17040.glb",
+    at: [0.224941, 51.606272],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1632322638066362">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1083679014221489">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2525251301251181">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Grange, Harold Wood
+  "#18377": { url: "/models/hg_18377.glb", at: [0.230672, 51.592922], rotation: 0 },
+  // Kings Park flats, St Clements Avenue, Harold Wood
+  "#18395": { url: "/models/hg_18395.glb", at: [0.231294, 51.593641], rotation: 0 },
+  // Harold Wood Methodist Church, The Drive, Harold Wood
+  "#18414": { url: "/models/hg_18414.glb", at: [0.23189, 51.594509], rotation: 0 },
+  // Nisa Local and corner shops, Station Road, Harold Wood
+  "#18452": {
+    url: "/models/hg_18452.glb",
+    at: [0.232939, 51.593443],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Junction_of_Gubbins_Lane_and_Station_Road,_Harold_Wood_-_geograph.org.uk_-_5343416.jpg">Photo</a> by Richard Winch, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Launderette and shop, Station Road, Harold Wood
+  "#18461": { url: "/models/hg_18461.glb", at: [0.233198, 51.59348], rotation: 0 },
+  // Co-op Food, Station Road, Harold Wood
+  "#18470": {
+    url: "/models/hg_18470.glb",
+    at: [0.233396, 51.593595],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Co-operative,_Harold_Wood_-_25747329692.jpg">Photo</a> by sludgegulper, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Post Office parade, Station Road, Harold Wood
+  "#18490": { url: "/models/hg_18490.glb", at: [0.23383, 51.593687], rotation: 0 },
+  // Regency House, off Arundel Road, Harold Wood
+  "#18496": { url: "/models/hg_18496.glb", at: [0.233936, 51.594417], rotation: 0 },
+  // Williams Bakery parade, Station Road, Harold Wood
+  "#18513": { url: "/models/hg_18513.glb", at: [0.234336, 51.593844], rotation: 0 },
+  // Nicky News, Station Road, Harold Wood
+  "#18533": { url: "/models/hg_18533.glb", at: [0.234665, 51.593924], rotation: 0 },
+  // Haart, Station Road, Harold Wood
+  "#18541": { url: "/models/hg_18541.glb", at: [0.234781, 51.593985], rotation: 0 },
+  // The Harold, Station Road, Harold Wood
+  "#18555": { url: "/models/hg_18555.glb", at: [0.235071, 51.594108], rotation: 0 },
+  // Harold Wood Library, Arundel Road, Harold Wood
+  "#18578": {
+    url: "/models/hg_18578.glb",
+    at: [0.235491, 51.59452],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Harold_Wood_Public_Library_-_geograph.org.uk_-_6053785.jpg">Photo</a> by Jim Osley, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Harold_Wood_Library_-_geograph.org.uk_-_7623853.jpg">Photo</a> by Richard Vince, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Maisonettes, Ethelburga Road, Harold Wood
+  "#18583": { url: "/models/hg_18583.glb", at: [0.235626, 51.592514], rotation: 0 },
+  // The Saxon King, Petersfield Avenue, Harold Hill
+  "#19232": {
+    url: "/models/hg_19232.glb",
+    at: [0.237052, 51.603665],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1314744990286092">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=975767968778394">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1003289378952123">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Most Holy Redeemer Catholic Church, Petersfield Avenue, Harold Hill
+  "#19316": {
+    url: "/models/hg_19316.glb",
+    at: [0.234306, 51.606225],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1087476543848846">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1161816919453397">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1020422874273893">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // St Paul's, Petersfield Avenue, Harold Hill
+  "#19326": {
+    url: "/models/hg_19326.glb",
+    at: [0.234629, 51.606016],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=976722745196677">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=883211724141460">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1087476543848846">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Boots Pharmacy and shops, Petersfield Avenue, Harold Hill
+  "#19327": {
+    url: "/models/hg_19327.glb",
+    at: [0.234678, 51.605207],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1726290588515969">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=984016517850399">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2603117120104592">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Petersfield Centre, Petersfield Avenue, Harold Hill
+  "#19339": {
+    url: "/models/hg_19339.glb",
+    at: [0.23508, 51.605825],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1308404514743286">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1008054321593326">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2436824996728969">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Harold Wood Audi, Colchester Road, Harold Wood
+  "#20345": {
+    url: "/models/hg_20345.glb",
+    at: [0.242603, 51.601326],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=458341997140935">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=993928666777627">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=813433557566439">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Harold Court Road shops, Harold Court Road, Harold Wood
+  "#21248": {
+    url: "/models/hg_21248.glb",
+    at: [0.247031, 51.602678],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1021114899411355">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=987380196513830">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1900402690431793">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Flats, Harold Court Road, Harold Wood
+  "#21266": {
+    url: "/models/hg_21266.glb",
+    at: [0.247321, 51.60294],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=490947340089500">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1957478034704920">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1688143915053119">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Pair of houses, Harold Court Road, Harold Wood
+  "#21291": { url: "/models/hg_21291.glb", at: [0.247655, 51.602636], rotation: 0 },
+  // House, Colchester Road, Harold Wood
+  "#21314": {
+    url: "/models/hg_21314.glb",
+    at: [0.248084, 51.603749],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=919645476586056">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2208422136170171">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3702093386668971">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Domino's and shops, Colchester Road, Harold Wood
+  "#21316": {
+    url: "/models/hg_21316.glb",
+    at: [0.248101, 51.60311],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=441279855377746">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1627061314533577">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3521399548010661">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Mirchi, Colchester Road, Harold Wood
+  "#21329": {
+    url: "/models/hg_21329.glb",
+    at: [0.24831, 51.603269],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=837786047793569">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1545315719674489">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1354106503327372">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Pair of houses, Colchester Road, Harold Wood
+  "#21339": {
+    url: "/models/hg_21339.glb",
+    at: [0.248476, 51.603306],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=863471732310609">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3702593126672956">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=4740949652817228">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Stop N Munch and neighbours, Colchester Road, Harold Wood
+  "#21354": {
+    url: "/models/hg_21354.glb",
+    at: [0.248848, 51.603387],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1681054022596181">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1625734901419375">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1449316726204431">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Bishops Glass and Glazing, Main Road, Gidea Park
+  "#78890": {
+    url: "/models/hg_78890.glb",
+    at: [0.198612, 51.586123],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=27456268507341369">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1376644011067618">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=27787331504287255">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Main Road Tools, Main Road, Gidea Park
+  "#78899": {
+    url: "/models/hg_78899.glb",
+    at: [0.198716, 51.586162],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2262142147526946">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2110195639845298">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1549786893182591">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Kushi, Main Road, Gidea Park
+  "#78906": {
+    url: "/models/hg_78906.glb",
+    at: [0.19884, 51.586234],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1798942271476140">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2110195639845298">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1549786893182591">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Wilsons Barber Shop, Main Road, Gidea Park
+  "#78911": {
+    url: "/models/hg_78911.glb",
+    at: [0.198931, 51.586246],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=873019992508690">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3082228648635789">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1366257945409928">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Burlingtons Fish and Chips, Main Road, Gidea Park
+  "#78915": {
+    url: "/models/hg_78915.glb",
+    at: [0.199014, 51.586258],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=873019992508690">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1366257945409928">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1382102103986825">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, closed, Main Road, Gidea Park
+  "#78920": {
+    url: "/models/hg_78920.glb",
+    at: [0.19911, 51.586247],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1382102103986825">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1761946065183357">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1655241569104831">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // 192 Main Road, Main Road, Gidea Park
+  "#78931": {
+    url: "/models/hg_78931.glb",
+    at: [0.199305, 51.586288],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1325968449002603">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1569326751505873">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1542543034095578">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Garages, Main Road, Gidea Park
+  "#78936": { url: "/models/hg_78936.glb", at: [0.199379, 51.585728], rotation: 0 },
+  // Low building, Main Road, Gidea Park
+  "#78940": {
+    url: "/models/hg_78940.glb",
+    at: [0.199489, 51.58616],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1327779656216066">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1325968449002603">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1542543034095578">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Garage, Main Road, Gidea Park
+  "#78949": { url: "/models/hg_78949.glb", at: [0.199612, 51.58576], rotation: 0 },
+  // Gidea Park Preparatory School, Main Road, Gidea Park
+  "#78951": {
+    url: "/models/hg_78951.glb",
+    at: [0.199668, 51.58601],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1325968449002603">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1542543034095578">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Wing Hing, Main Road, Gidea Park
+  "#78966": {
+    url: "/models/hg_78966.glb",
+    at: [0.199958, 51.586399],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1306033711688006">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2387855248289847">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1050151580775270">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Low shop behind the corner, Main Road, Gidea Park
+  "#78972": { url: "/models/hg_78972.glb", at: [0.200032, 51.586278], rotation: 0 },
+  // Main Road Dry Cleaners, Main Road, Gidea Park
+  "#78973": {
+    url: "/models/hg_78973.glb",
+    at: [0.200036, 51.586413],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1363215925712876">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=4646410842255523">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1306033711688006">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Elegance of Gidea Park, Main Road, Gidea Park
+  "#78976": {
+    url: "/models/hg_78976.glb",
+    at: [0.200107, 51.586408],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1002659709023976">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1354541243219958">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1477190634082417">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Pantry, Main Road, Gidea Park
+  "#78979": { url: "/models/hg_78979.glb", at: [0.200159, 51.5862], rotation: 0 },
+  // Core Club, Main Road, Gidea Park
+  "#78981": {
+    url: "/models/hg_78981.glb",
+    at: [0.200178, 51.586446],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1302515885375136">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=999216576162244">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1977403702753169">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Britcrown Pharmacy, Main Road, Gidea Park
+  "#78983": { url: "/models/hg_78983.glb", at: [0.200189, 51.586155], rotation: 0 },
+  // Charles Stratton, Main Road, Gidea Park
+  "#78986": {
+    url: "/models/hg_78986.glb",
+    at: [0.200236, 51.586466],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1573151007936846">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3238695512997976">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1306033711688006">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, formerly Barclays, Main Road, Gidea Park
+  "#78989": { url: "/models/hg_78989.glb", at: [0.200277, 51.586089], rotation: 0 },
+  // Garage, Main Road, Gidea Park
+  "#78990": { url: "/models/hg_78990.glb", at: [0.200284, 51.586341], rotation: 0 },
+  // Richer Sounds, Main Road, Gidea Park
+  "#79174": {
+    url: "/models/hg_79174.glb",
+    at: [0.199371, 51.586707],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1018836640753248">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1012922231346682">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1742487433765748">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Jarvis & Co, Main Road, Gidea Park
+  "#79175": {
+    url: "/models/hg_79175.glb",
+    at: [0.199645, 51.586722],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1596885865165339">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=987209020596095">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1015395648018946">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // William H Brown, Main Road, Gidea Park
+  "#79176": {
+    url: "/models/hg_79176.glb",
+    at: [0.199803, 51.586757],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1927713148186641">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3224032654464842">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1600397281663343">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, formerly Ped's Pizza, Main Road, Gidea Park
+  "#79177": {
+    url: "/models/hg_79177.glb",
+    at: [0.199893, 51.586758],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1734280287706253">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1002659709023976">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1927713148186641">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Romford Golf Club, Main Road, Gidea Park
+  "#79178": {
+    url: "/models/hg_79178.glb",
+    at: [0.199897, 51.587438],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Club_house,_Romford_Golf_Club,_Gidea_Park_-_geograph.org.uk_-_5365178.jpg">Photo</a> by Jim Osley, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Kings Barber, Main Road, Gidea Park
+  "#79180": {
+    url: "/models/hg_79180.glb",
+    at: [0.199974, 51.586776],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1637150860681530">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2235322977280986">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2240147780054144">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Costa, Main Road, Gidea Park
+  "#79181": {
+    url: "/models/hg_79181.glb",
+    at: [0.200042, 51.586806],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1288040703409795">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1800370907795874">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1734280287706253">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Beresfords, Main Road, Gidea Park
+  "#79182": {
+    url: "/models/hg_79182.glb",
+    at: [0.200118, 51.586806],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1496181162189296">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1977403702753169">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1637150860681530">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Brick Lane Bagel Co, Main Road, Gidea Park
+  "#79183": {
+    url: "/models/hg_79183.glb",
+    at: [0.200186, 51.586831],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2754057941644912">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1703543914292796">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1288040703409795">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Highwood Opticians, Main Road, Gidea Park
+  "#79184": {
+    url: "/models/hg_79184.glb",
+    at: [0.200261, 51.586833],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1513317427208439">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1525147855930022">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1618179356398042">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Archers, Main Road, Gidea Park
+  "#79186": {
+    url: "/models/hg_79186.glb",
+    at: [0.200472, 51.586535],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Archers,_Romford_-_geograph.org.uk_-_7266264.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=27393275130289047">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1344388504548246">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=28022738477333948">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Harvester Gidea Park, Main Road, Gidea Park
+  "#79187": {
+    url: "/models/hg_79187.glb",
+    at: [0.200514, 51.586934],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Harvester_Gidea_Park,_Romford_-_geograph.org.uk_-_7266268.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2065766860993011">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=991940896776555">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=840069792213989">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Radhuni, Main Road, Gidea Park
+  "#79188": {
+    url: "/models/hg_79188.glb",
+    at: [0.200643, 51.586585],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1037954368716691">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2059512791670693">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1927713148186641">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Elliot Dean Salon, Main Road, Gidea Park
+  "#79189": {
+    url: "/models/hg_79189.glb",
+    at: [0.200705, 51.586576],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1229511545873307">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1569125971595492">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1927713148186641">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Ice Man, Main Road, Gidea Park
+  "#79190": {
+    url: "/models/hg_79190.glb",
+    at: [0.200752, 51.586587],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1575445904166270">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1552218156317565">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1340071177678818">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Garage, Main Road, Gidea Park
+  "#79191": { url: "/models/hg_79191.glb", at: [0.200752, 51.587], rotation: 0 },
+  // VA Clinic, Main Road, Gidea Park
+  "#79193": {
+    url: "/models/hg_79193.glb",
+    at: [0.200916, 51.586563],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=991940896776555">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1493626845567084">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3486779104830421">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // The Ship, Gidea Park
+  "#79194": {
+    url: "/models/hg_79194.glb",
+    at: [0.200983, 51.586947],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Ship_Inn_-_geograph.org.uk_-_5324650.jpg">Photo</a> by Chris Clarke, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Ship,_Romford_-_geograph.org.uk_-_7266273.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1534597718398156">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1379342570962617">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1744926716866272">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Shop, Main Road, Gidea Park
+  "#79195": {
+    url: "/models/hg_79195.glb",
+    at: [0.200992, 51.586584],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1054105597051542">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1552218156317565">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1340071177678818">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Meteor, Main Road, Gidea Park
+  "#79196": {
+    url: "/models/hg_79196.glb",
+    at: [0.201112, 51.586598],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1013714521271746">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1529973568578913">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1534597718398156">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Co-op Food, Main Road, Gidea Park
+  "#79199": {
+    url: "/models/hg_79199.glb",
+    at: [0.20127, 51.587116],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1534597718398156">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2145033313108654">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1551758983013417">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Long low building, Main Road, Gidea Park
+  "#79200": { url: "/models/hg_79200.glb", at: [0.201271, 51.587321], rotation: 0 },
+  // MasterCool Air Conditioning, Main Road, Gidea Park
+  "#79201": {
+    url: "/models/hg_79201.glb",
+    at: [0.201282, 51.586694],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1564343525084671">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2059512791670693">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1329802189345194">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Capstick-Dale & Partners, Main Road, Gidea Park
+  "#79202": {
+    url: "/models/hg_79202.glb",
+    at: [0.201482, 51.586714],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Gidea_Park_Motors_on_Main_Road_-_geograph.org.uk_-_5302910.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1482046919801215">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1004648649197738">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1339091524829321">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Majestic, Main Road, Gidea Park
+  "#79203": {
+    url: "/models/hg_79203.glb",
+    at: [0.201492, 51.587221],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3045074052356233">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3754917881340123">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1046568481061247">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // St Michael and All Angels, Gidea Park
+  "#79205": {
+    url: "/models/hg_79205.glb",
+    at: [0.201536, 51.587631],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:St_Michael_%5E_All_Angels_Gidea_Park_-_geograph.org.uk_-_5391185.jpg">Photo</a> by Marathon, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // The Beauty Room, Brentwood Road, Gidea Park
+  "#83443": { url: "/models/hg_83443.glb", at: [0.20754, 51.576952], rotation: 0 },
+  // Shaftesbury Hire, Brentwood Road, Gidea Park
+  "#83446": { url: "/models/hg_83446.glb", at: [0.207559, 51.576993], rotation: 0 },
+  // Glitter Angels, Brentwood Road, Gidea Park
+  "#83447": { url: "/models/hg_83447.glb", at: [0.20757, 51.577124], rotation: 0 },
+  // Kervansaray, Brentwood Road, Gidea Park
+  "#83448": { url: "/models/hg_83448.glb", at: [0.207574, 51.577032], rotation: 0 },
+  // China Town, Brentwood Road, Gidea Park
+  "#83449": { url: "/models/hg_83449.glb", at: [0.207593, 51.577071], rotation: 0 },
+  // Select Car and Van Sales, Brentwood Road, Gidea Park
+  "#83452": { url: "/models/hg_83452.glb", at: [0.207625, 51.577201], rotation: 0 },
+  // Number One, Brentwood Road, Gidea Park
+  "#83454": { url: "/models/hg_83454.glb", at: [0.207636, 51.577151], rotation: 0 },
+  // Co-op Food, Brentwood Road, Gidea Park
+  "#83480": { url: "/models/hg_83480.glb", at: [0.20794, 51.577307], rotation: 0 },
+  // Osteopathy practice, Balgores Lane, Gidea Park
+  "#83627": { url: "/models/hg_83627.glb", at: [0.203582, 51.581655], rotation: 0 },
+  // Goddard Veterinary, Balgores Lane, Gidea Park
+  "#83630": { url: "/models/hg_83630.glb", at: [0.203651, 51.581676], rotation: 0 },
+  // Nails in the Park, Balgores Lane, Gidea Park
+  "#83634": { url: "/models/hg_83634.glb", at: [0.203743, 51.581694], rotation: 0 },
+  // Beauty Empire, Balgores Lane, Gidea Park
+  "#83645": { url: "/models/hg_83645.glb", at: [0.203792, 51.581635], rotation: 0 },
+  // Balgores Lane Convenience Store, Balgores Lane, Gidea Park
+  "#83648": { url: "/models/hg_83648.glb", at: [0.203847, 51.581607], rotation: 0 },
+  // Vape shop, Balgores Lane, Gidea Park
+  "#83652": { url: "/models/hg_83652.glb", at: [0.203916, 51.581583], rotation: 0 },
+  // Shop with green front, Balgores Lane, Gidea Park
+  "#83655": { url: "/models/hg_83655.glb", at: [0.204043, 51.58159], rotation: 0 },
+  // Shop with shutter, Balgores Lane, Gidea Park
+  "#83658": { url: "/models/hg_83658.glb", at: [0.204104, 51.581555], rotation: 0 },
+  // Balgores Best Kebab, Balgores Lane, Gidea Park
+  "#83672": { url: "/models/hg_83672.glb", at: [0.204475, 51.581771], rotation: 0 },
+  // Incoo Kebab & Chicken, Balgores Lane, Gidea Park
+  "#83675": { url: "/models/hg_83675.glb", at: [0.204504, 51.581725], rotation: 0 },
+  // Chillies, Balgores Lane, Gidea Park
+  "#83676": { url: "/models/hg_83676.glb", at: [0.204539, 51.581687], rotation: 0 },
+  // Shop, changing hands, Balgores Lane, Gidea Park
+  "#83684": { url: "/models/hg_83684.glb", at: [0.204824, 51.581101], rotation: 0 },
+  // Kervan Kitchen, Balgores Lane, Gidea Park
+  "#83686": { url: "/models/hg_83686.glb", at: [0.204875, 51.581025], rotation: 0 },
+  // T.A. Newman & Sons, Balgores Lane, Gidea Park
+  "#83690": { url: "/models/hg_83690.glb", at: [0.205013, 51.58092], rotation: 0 },
+  // One Click Homes, Balgores Lane, Gidea Park
+  "#83691": { url: "/models/hg_83691.glb", at: [0.205023, 51.580989], rotation: 0 },
+  // Corner shop, Balgores Lane, Gidea Park
+  "#83694": { url: "/models/hg_83694.glb", at: [0.205126, 51.5809], rotation: 0 },
+  // Gidea Park Newsagents, Balgores Lane, Gidea Park
+  "#83706": { url: "/models/hg_83706.glb", at: [0.205536, 51.581186], rotation: 0 },
+  // Londis, Balgores Lane, Gidea Park
+  "#83710": { url: "/models/hg_83710.glb", at: [0.205583, 51.58111], rotation: 0 },
+  // The Injury Clinic, Station Road, Gidea Park
+  "#83713": { url: "/models/hg_83713.glb", at: [0.205626, 51.581227], rotation: 0 },
+  // Florist and greengrocer, Balgores Lane, Gidea Park
+  "#83714": { url: "/models/hg_83714.glb", at: [0.205634, 51.58105], rotation: 0 },
+  // Joe & Jam, Balgores Lane, Gidea Park
+  "#83715": { url: "/models/hg_83715.glb", at: [0.205658, 51.58101], rotation: 0 },
+  // Gradans Hardware, Balgores Lane, Gidea Park
+  "#83716": { url: "/models/hg_83716.glb", at: [0.205683, 51.580968], rotation: 0 },
+  // Essex Barbers, Station Road, Gidea Park
+  "#83717": { url: "/models/hg_83717.glb", at: [0.2057, 51.581244], rotation: 0 },
+  // Gidea Park station, Station Road, Gidea Park
+  "#83718": {
+    url: "/models/hg_83718.glb",
+    at: [0.205724, 51.581512],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Gidea_Park_Station_-_geograph.org.uk_-_8020724.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Station_Road,_Gidea_Park_-_geograph.org.uk_-_7828917.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // C.Do Sushi, Station Road, Gidea Park
+  "#83722": { url: "/models/hg_83722.glb", at: [0.205776, 51.581261], rotation: 0 },
+  // Gidea Park Library, Balgores Lane, Gidea Park
+  "#83729": { url: "/models/hg_83729.glb", at: [0.205898, 51.579989], rotation: 0 },
+  // Dixy Chicken, Station Road, Gidea Park
+  "#83734": { url: "/models/hg_83734.glb", at: [0.205985, 51.581246], rotation: 0 },
+  // Semi-detached houses, Heath Park Road, Gidea Park
+  "#83754": { url: "/models/hg_83754.glb", at: [0.206246, 51.577781], rotation: 0 },
+  // Heaven and Earth, Heath Park Road, Gidea Park
+  "#83787": { url: "/models/hg_83787.glb", at: [0.206651, 51.578169], rotation: 0 },
+  // Love Laundry, Heath Park Road, Gidea Park
+  "#83798": { url: "/models/hg_83798.glb", at: [0.206738, 51.578189], rotation: 0 },
+  // Smokin Griddle, Heath Park Road, Gidea Park
+  "#83805": { url: "/models/hg_83805.glb", at: [0.206823, 51.578202], rotation: 0 },
+  // Interior Design, Heath Park Road, Gidea Park
+  "#83813": { url: "/models/hg_83813.glb", at: [0.206881, 51.578264], rotation: 0 },
+  // Lighthouse Fish & Chips, Heath Park Road, Gidea Park
+  "#83830": { url: "/models/hg_83830.glb", at: [0.207034, 51.578223], rotation: 0 },
+  // Heath Park Dry Cleaners, Heath Park Road, Gidea Park
+  "#83838": { url: "/models/hg_83838.glb", at: [0.207114, 51.578239], rotation: 0 },
+  // Elysium, Heath Park Road, Gidea Park
+  "#83847": { url: "/models/hg_83847.glb", at: [0.207191, 51.578254], rotation: 0 },
+  // House, Brentwood Road, Gidea Park
+  "#83853": { url: "/models/hg_83853.glb", at: [0.207254, 51.577516], rotation: 0 },
+  // The Conservatory II, Heath Park Road, Gidea Park
+  "#83856": { url: "/models/hg_83856.glb", at: [0.207274, 51.578266], rotation: 0 },
+  // Shops, Brentwood Road, Gidea Park
+  "#83857": { url: "/models/hg_83857.glb", at: [0.207275, 51.57763], rotation: 0 },
+  // Corner shop, Balgores Lane, Gidea Park
+  "#83865": { url: "/models/hg_83865.glb", at: [0.207342, 51.578444], rotation: 0 },
+  // Gentle Touch, Heath Park Road, Gidea Park
+  "#83871": { url: "/models/hg_83871.glb", at: [0.207377, 51.577974], rotation: 0 },
+  // SunShine Co., Heath Park Road, Gidea Park
+  "#83873": { url: "/models/hg_83873.glb", at: [0.207418, 51.578318], rotation: 0 },
+  // Tesco Express, Brentwood Road, Gidea Park
+  "#83874": { url: "/models/hg_83874.glb", at: [0.207428, 51.577805], rotation: 0 },
+  // Natural Bean, Heath Park Road, Gidea Park
+  "#83876": { url: "/models/hg_83876.glb", at: [0.207449, 51.577983], rotation: 0 },
+  // Shop, Brentwood Road, Gidea Park
+  "#83877": { url: "/models/hg_83877.glb", at: [0.207453, 51.577695], rotation: 0 },
+  // Hawkins & Sons, Heath Park Road, Gidea Park
+  "#83884": { url: "/models/hg_83884.glb", at: [0.20753, 51.577997], rotation: 0 },
+  // Corner shop, Heath Park Road, Gidea Park
+  "#83886": { url: "/models/hg_83886.glb", at: [0.207538, 51.578293], rotation: 0 },
+  // Nails, Heath Park Road, Gidea Park
+  "#83890": { url: "/models/hg_83890.glb", at: [0.207602, 51.578007], rotation: 0 },
+  // Fillers, Heath Park Road, Gidea Park
+  "#83895": { url: "/models/hg_83895.glb", at: [0.207677, 51.578021], rotation: 0 },
+  // The Drill, Brentwood Road, Gidea Park
+  "#83913": {
+    url: "/models/hg_83913.glb",
+    at: [0.207973, 51.577702],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:The_Drill,_Romford_-_geograph.org.uk_-_7269484.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Station Road Convenience Store, Station Road, Gidea Park
+  "#83920": { url: "/models/hg_83920.glb", at: [0.208076, 51.581156], rotation: 0 },
+  // Shop, Station Road, Gidea Park
+  "#83926": { url: "/models/hg_83926.glb", at: [0.208168, 51.581202], rotation: 0 },
+  // House, Slewins Lane, Gidea Park
+  "#83931": { url: "/models/hg_83931.glb", at: [0.208222, 51.577636], rotation: 0 },
+  // Sushi Park, Station Road, Gidea Park
+  "#83933": { url: "/models/hg_83933.glb", at: [0.208261, 51.581194], rotation: 0 },
+  // Great Wall, Station Road, Gidea Park
+  "#83938": { url: "/models/hg_83938.glb", at: [0.208336, 51.581168], rotation: 0 },
+  // Yebaba, Station Road, Gidea Park
+  "#83942": { url: "/models/hg_83942.glb", at: [0.208412, 51.581181], rotation: 0 },
+  // Corner food shop, Station Road, Gidea Park
+  "#83949": { url: "/models/hg_83949.glb", at: [0.208498, 51.581195], rotation: 0 },
+  // Gidea Motors, Balgores Square, Gidea Park
+  "#84065": {
+    url: "/models/hg_84065.glb",
+    at: [0.203215, 51.58203],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Gidea_Motors,_Balgores_Road_-_geograph.org.uk_-_7827147.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Block next to the square, Balgores Square, Gidea Park
+  "#84078": { url: "/models/hg_84078.glb", at: [0.203478, 51.582369], rotation: 0 },
+  // Small building, Balgores Square, Gidea Park
+  "#84079": { url: "/models/hg_84079.glb", at: [0.2035, 51.58202], rotation: 0 },
+  // Pin-Ups, Balgores Square, Gidea Park
+  "#84088": {
+    url: "/models/hg_84088.glb",
+    at: [0.20367, 51.58218],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Balgores_Square,_Gidea_Park_-_geograph.org.uk_-_7827133.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Dogaholic, Balgores Square, Gidea Park
+  "#84090": {
+    url: "/models/hg_84090.glb",
+    at: [0.203695, 51.582136],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Balgores_Square,_Gidea_Park_-_geograph.org.uk_-_7827133.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Gidea Park Laundry, Balgores Square, Gidea Park
+  "#84092": {
+    url: "/models/hg_84092.glb",
+    at: [0.203716, 51.582098],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Balgores_Square,_Gidea_Park_-_geograph.org.uk_-_7827133.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Gidea Park Dry Cleaners, Balgores Square, Gidea Park
+  "#84095": {
+    url: "/models/hg_84095.glb",
+    at: [0.203742, 51.582052],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Balgores_Square,_Gidea_Park_-_geograph.org.uk_-_7827133.jpg">Photo</a> by Des Blenkinsopp, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Gidea_Park_Dry_Cleaning_Co_-_geograph.org.uk_-_8024562.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Barnes Solicitors, Balgores Square, Gidea Park
+  "#84113": { url: "/models/hg_84113.glb", at: [0.204069, 51.582185], rotation: 0 },
+  // Oakleafe Claims, Main Road, Gidea Park
+  "#84417": {
+    url: "/models/hg_84417.glb",
+    at: [0.201763, 51.587224],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1042398991458573">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1558479692458993">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1350856720350321">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Gidea Park Motors, Main Road, Gidea Park
+  "#84418": {
+    url: "/models/hg_84418.glb",
+    at: [0.201822, 51.586729],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Gidea_Park_Motors_on_Main_Road_-_geograph.org.uk_-_5302910.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Gidea_Park_Motors_on_Main_Road_-_geograph.org.uk_-_8024568.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3476706489176451">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3045074052356233">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2148174919297185">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Zaafran, Main Road, Gidea Park
+  "#84419": {
+    url: "/models/hg_84419.glb",
+    at: [0.201998, 51.58683],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2862505547458722">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1325443146389205">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1338300591092054">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Gidea Park MicroPub, Main Road, Gidea Park
+  "#84421": {
+    url: "/models/hg_84421.glb",
+    at: [0.202063, 51.586869],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1044423971241927">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1653208042568590">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1043381645031133">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Nisa Local and Post Office, Main Road, Gidea Park
+  "#84424": {
+    url: "/models/hg_84424.glb",
+    at: [0.202179, 51.586907],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Shops_on_Main_Road,_Gidea_Park_-_geograph.org.uk_-_5302922.jpg">Photo</a> by David Howard, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1699588717853962">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1176967841279408">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1560196459048872">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Picture Frame Gallery, Main Road, Gidea Park
+  "#84432": {
+    url: "/models/hg_84432.glb",
+    at: [0.202453, 51.587061],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1541080584479420">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1609255047873612">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=900996759014971">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // J&Co, Main Road, Gidea Park
+  "#84435": {
+    url: "/models/hg_84435.glb",
+    at: [0.202525, 51.587085],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=4008072029329284">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=904902125949684">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3138122166386877">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Jennings Bet, Main Road, Gidea Park
+  "#84437": {
+    url: "/models/hg_84437.glb",
+    at: [0.202587, 51.587101],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2439880053157897">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1365995858678703">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1562215255289787">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Raza, Main Road, Gidea Park
+  "#84440": {
+    url: "/models/hg_84440.glb",
+    at: [0.202692, 51.587097],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2090470251897239">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1242627804531057">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=2230942190807903">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Absolute Alarms, Main Road, Gidea Park
+  "#84443": {
+    url: "/models/hg_84443.glb",
+    at: [0.202797, 51.587166],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1315228493630995">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1337090381254556">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1412715097331892">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
   },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
   // Regent Way and Ongar Road, second pass (81 plots, files rw2_<plot id>). Plot outlines;

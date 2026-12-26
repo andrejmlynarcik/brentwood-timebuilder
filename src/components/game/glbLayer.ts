@@ -41,6 +41,8 @@ export const INTERIOR_VIEWS: Record<
 > = {
   192: { eye: [36, -101, 58], target: [6, -9, 0], yaw: 30 },
   597: { eye: [0.5, -31.5, 15.2], target: [0, 0.8, 1.1], yaw: 22.34 },
+  193: { eye: [-22, -13.2, 18.5], target: [1.1, 8.0, 2.2], yaw: 24.4 }, // St Thomas of Canterbury
+  212: { eye: [0, 31.5, 21.5], target: [0, 0.8, 2.6], yaw: 30.2 }, // Brentwood Cathedral
 };
 
 const INTERIOR_BG = 0x232a30;
