@@ -1,5 +1,5 @@
 // Writes public/data/search.json, the names that the search screen looks through. Run after
-// tiles.py, and after a change to plotNames.ts, the landmarks, tools/signs/ or extra_names.json:
+// tiles.py, and after a change to plotNames.ts, garages.ts, the landmarks, tools/signs/ or extra_names.json:
 //   bun tools/osm/search.ts
 // extra_names.json fills what the map data cannot tell. shopsInModel lists shops by the GLB model
 // they are in, for models whose names were made in Blender, because one building often holds many
@@ -9,6 +9,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import type { Raw } from "../../src/game/data";
 import { GLB_MODELS, glbModelFor } from "../../src/game/glbModels";
+import { withGarage } from "../../src/game/garages";
 import { tileIdAt } from "../../src/game/grid";
 import { withLandmark } from "../../src/game/landmarks";
 import { withName } from "../../src/game/plotNames";
@@ -47,9 +48,9 @@ const areaAt = (c: LL) => tiles.get(tileIdAt(c) ?? "")?.area ?? "Brentwood";
 
 const old = read<Raw>(`${DATA}/brentwood.json`);
 const plots: { area: string; plot: Plot }[] = [
-  ...old.plots.map((p, id) => ({ plot: { ...p, id }, area: areaAt(p.c) })),
+  ...old.plots.map((p, id) => ({ plot: withGarage({ ...p, id }), area: areaAt(p.c) })),
   ...[...tiles.values()].flatMap((t) =>
-    t.plots.map((p) => ({ plot: withLandmark(withName(p)), area: t.area })),
+    t.plots.map((p) => ({ plot: withLandmark(withGarage(withName(p))), area: t.area })),
   ),
 ];
 const roads: NamedRoad[] = [

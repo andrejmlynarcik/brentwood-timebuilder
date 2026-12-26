@@ -4,6 +4,7 @@
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { BUS_STOPS } from "../../src/game/buses";
 import { streetFrom, type RawStreet } from "../../src/game/data";
+import { withGarage } from "../../src/game/garages";
 import { tileColRow, tileIdAt } from "../../src/game/grid";
 import { landmarkById, withLandmark } from "../../src/game/landmarks";
 import { plotCost, plotIncomePerDay, plotPeople, type Plot } from "../../src/game/rules";
@@ -36,7 +37,7 @@ const inTile = <T>(items: T[], at: (t: T) => LL) => {
   return out;
 };
 const basePlots = inTile(
-  base.plots.map((p, id) => ({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h })),
+  base.plots.map((p, id) => withGarage({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h })),
   (p) => p.c,
 );
 // The old town's street file lacks some stops that its bus lines use.
@@ -84,7 +85,10 @@ const money = (n: number) => Math.round(n * 100) / 100;
 const tiles = files.map((id): TileInfo => {
   const file = read<TileFile>(`${DIR}/${id}.json`);
   addRoads(file.roads, id);
-  const plots = [...(basePlots.get(id) ?? []), ...file.plots.map(withLandmark)];
+  const plots = [
+    ...(basePlots.get(id) ?? []),
+    ...file.plots.map((p) => withLandmark(withGarage(p))),
+  ];
   const count = (k: Plot["k"]) => plots.filter((p) => p.k === k).length;
   const sum = (f: (p: Plot) => number) => plots.reduce((n, p) => n + f(p), 0);
   return {

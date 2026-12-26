@@ -12,6 +12,7 @@ import {
   TrainFront,
   TreePine,
   Trophy,
+  Wrench,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -32,6 +33,7 @@ const ICON: Record<FoundKind, LucideIcon> = {
   football: Trophy,
   pub: Beer,
   shop: Store,
+  garage: Wrench,
   civic: Building2,
   park: TreePine,
   building: Building,

@@ -1,6 +1,7 @@
 // Fetches map tiles and decides which ones are near enough to draw in full.
 // No React, no map imports.
 import { tileCentre, tilesIn, type Bounds, type TileId } from "./grid";
+import { withGarage } from "./garages";
 import { withLandmark } from "./landmarks";
 import { packTile } from "./packTile";
 import { withName } from "./plotNames";
@@ -69,7 +70,7 @@ export async function fetchTile(id: TileId): Promise<TileData> {
   const res = await fetch(`/data/tiles/${id}.json`);
   if (!res.ok) throw new Error(`Could not load map tile ${id}`);
   const tile = (await res.json()) as TileData;
-  return { ...tile, plots: tile.plots.map((p) => withLandmark(withName(p))) };
+  return { ...tile, plots: tile.plots.map((p) => withLandmark(withGarage(withName(p)))) };
 }
 
 export const fetchPacked = async (id: TileId) => packTile(await fetchTile(id));

@@ -1,4 +1,5 @@
 import type { DrawnPlot, Plot } from "./rules";
+import { withGarage } from "./garages";
 import { landmarkById } from "./landmarks";
 import type { TileId } from "./grid";
 import type { PackedLamps } from "./lamps";
@@ -92,7 +93,9 @@ export function cityFrom(
   infos: TileInfo[],
   lamps: PackedLamps = {},
 ): CityData {
-  const plots = raw.plots.map((p, id) => ({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h }));
+  const plots = raw.plots.map((p, id) =>
+    withGarage({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h }),
+  );
   return {
     roads: raw.roads.map(([cls, line, name]) => (name ? { cls, line, name } : { cls, line })),
     rail: raw.rail,

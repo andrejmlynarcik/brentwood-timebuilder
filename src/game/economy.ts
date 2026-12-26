@@ -54,6 +54,15 @@ export const TUNING = {
     servedPerStaff: 25, // shoppers one member of staff can serve a day
     wage: 25, // pounds a day
   },
+  /** Garages have fewer customers than shops, who each spend far more. */
+  garage: {
+    carsPerM2: 0.045, // cars a day a garage attracts, by floor area
+    spend: 160, // pounds a repair costs at normal prices
+    partsShare: 0.4, // share of that spent on parts
+    servedPerStaff: 3, // cars one mechanic can repair in a day
+    wage: 120, // pounds a day
+    cars: { passersBy: 40, perPerson: 0.1 }, // cars a day in the whole town that need a repair
+  },
   /** How much of the rent on shops, offices and the like follows how full the homes are. */
   tenantShare: 0.5,
   shoppers: { passersBy: 1000, perPerson: 5, perBus: 400, perTrain: 2500 },
@@ -82,7 +91,8 @@ export const PRICE_LEVELS: PriceLevel[] = ["low", "normal", "high"];
 const PRICE_FACTOR: Record<PriceLevel, number> = { low: 0.8, normal: 1, high: 1.3 };
 
 export type Trade =
-  "groceries" | "takeaway" | "restaurant" | "pub" | "barber" | "services" | "goods";
+  "groceries" | "takeaway" | "restaurant" | "pub" | "barber" | "garage" | "services" | "goods";
+/** The trades a shop without a name can be opened as. A garage needs a workshop. */
 export const TRADE_IDS: Trade[] = [
   "groceries",
   "takeaway",
@@ -125,6 +135,11 @@ export const TRADES: Record<Trade, TradeInfo> = {
     hint: "Customers here gladly pay more for a good cut.",
     appeal: { low: 1.1, normal: 1, high: 0.8 },
   },
+  garage: {
+    label: "Car repairs",
+    hint: "Drivers here ask around for a fair price.",
+    appeal: { low: 1.5, normal: 1, high: 0.5 },
+  },
   services: {
     label: "Services",
     hint: "Customers here care more about trust than price.",
@@ -157,10 +172,18 @@ const TRADE_WORDS: [Trade, RegExp][] = [
     /bank|hsbc|halifax|natwest|santander|building society|funeral|gym|letting|brown|beauty|solicitor|insurance|coral|betfred|specsavers|hospital/i,
   ],
 ];
-export const tradeOf = (p: Pick<Plot, "n">): Trade =>
-  TRADE_WORDS.find(([, words]) => words.test(p.n ?? ""))?.[0] ?? "goods";
+export const tradeOf = (p: Pick<Plot, "n" | "garage">): Trade =>
+  p.garage ? "garage" : (TRADE_WORDS.find(([, words]) => words.test(p.n ?? ""))?.[0] ?? "goods");
 
-/** A shop the player runs, instead of letting it to a tenant. */
+/** What a customer brings in and what serving them takes, at normal prices. */
+const customersOf = (p: Pick<Plot, "garage">) => {
+  const { shop, garage } = TUNING;
+  return p.garage
+    ? { ...garage, perM2: garage.carsPerM2, stockShare: garage.partsShare }
+    : { ...shop, perM2: shop.shoppersPerM2 };
+};
+
+/** A shop or garage the player runs, instead of letting it to a tenant. */
 export interface RunShop {
   id: number; // plot id
   level: number; // 0 as bought, then one per refit
@@ -170,7 +193,7 @@ export interface RunShop {
 }
 /** A shop without a real name can be opened as anything. */
 export const canChooseTrade = (p: Pick<Plot, "n">) => !p.n;
-export const tradeRun = (p: Pick<Plot, "n">, s: RunShop): Trade =>
+export const tradeRun = (p: Pick<Plot, "n" | "garage">, s: RunShop): Trade =>
   (canChooseTrade(p) && s.trade) || tradeOf(p);
 
 /** Everything the player owns, apart from cash. */
@@ -203,18 +226,18 @@ export const emptyHoldings = (): Holdings => ({
   clubs: [],
 });
 
-export const canRun = (p: Plot) => p.k === "shop";
+export const canRun = (p: Plot) => p.k === "shop" || p.garage === true;
 
-/** Shoppers a day who would come to this shop if the town had plenty of them. */
+/** Customers a day who would come to this shop or garage if the town had plenty of them. */
 const wantedBy = (p: Plot, s: RunShop) =>
   p.a *
-  TUNING.shop.shoppersPerM2 *
+  customersOf(p).perM2 *
   (TUNING.shop.size[s.level] ?? 1) *
   TRADES[tradeRun(p, s)].appeal[s.price];
 
 /** Staff needed to serve everyone who could want to come. */
 export const staffFor = (p: Plot, s: RunShop) =>
-  Math.max(1, Math.ceil(wantedBy(p, s) / TUNING.shop.servedPerStaff));
+  Math.max(1, Math.ceil(wantedBy(p, s) / customersOf(p).servedPerStaff));
 export const maxStaff = (p: Plot, s: RunShop) =>
   Math.max(...PRICE_LEVELS.map((price) => staffFor(p, { ...s, price })));
 
@@ -235,7 +258,7 @@ export const shopSaleValue = (p: Plot, s: RunShop) =>
 export interface ShopReport {
   shop: RunShop;
   plot: Plot;
-  wanted: number; // shoppers who would like to come, given how many the town has
+  wanted: number; // customers who would like to come, given how many the town has
   served: number;
   sales: number;
   stock: number;
@@ -244,9 +267,9 @@ export interface ShopReport {
   rentGivenUp: number;
 }
 
-/** A day's trading. `busy` is the share of its possible shoppers that each shop gets, 0 to 1. */
+/** A day's trading. `busy` is the share of its possible customers that each one gets, 0 to 1. */
 export function runShop(plot: Plot, shop: RunShop, busy: number): ShopReport {
-  const t = TUNING.shop;
+  const t = customersOf(plot);
   const wanted = wantedBy(plot, shop) * busy;
   const served = Math.min(wanted, shop.staff * t.servedPerStaff);
   const sales = served * t.spend * PRICE_FACTOR[shop.price];
@@ -360,6 +383,8 @@ export interface Report {
   shoppers: number;
   shoppersWanted: number; // by the shops you run
   busy: number;
+  cars: number; // a day that need a repair
+  carsWanted: number; // by the garages you run
   shops: ShopReport[];
   busCount: number;
   worth: { property: number; shops: number; transport: number; clubs: number; land: number };
@@ -444,12 +469,22 @@ export function report(
     return plot ? [{ shop, plot }] : [];
   });
   // Measured at normal prices, so a dear shop loses its shoppers to the rest of the town.
-  const shoppersWanted = mine.reduce(
-    (sum, { shop, plot }) => sum + wantedBy(plot, { ...shop, price: "normal" }),
-    0,
-  );
-  const busy = shoppersWanted > 0 ? Math.min(1, shoppers / shoppersWanted) : 1;
-  const shops = mine.map(({ shop, plot }) => runShop(plot, shop, busy));
+  const room = (garages: boolean) =>
+    mine.reduce(
+      (sum, { shop, plot }) =>
+        (plot.garage === true) === garages
+          ? sum + wantedBy(plot, { ...shop, price: "normal" })
+          : sum,
+      0,
+    );
+  const shoppersWanted = room(false);
+  const busy = enough(shoppers, shoppersWanted);
+  // Cars that need a repair are a crowd of their own, so garages and shops don't compete.
+  const { passersBy, perPerson } = TUNING.garage.cars;
+  const cars = passersBy + people * perPerson;
+  const carsWanted = room(true);
+  const garagesBusy = enough(cars, carsWanted);
+  const shops = mine.map(({ shop, plot }) => runShop(plot, shop, plot.garage ? garagesBusy : busy));
   const shopProfit = shops.reduce((sum, r) => sum + r.profit, 0);
   const worth = {
     property: t.property,
@@ -479,6 +514,8 @@ export function report(
     shoppers,
     shoppersWanted,
     busy,
+    cars,
+    carsWanted,
     shops,
     busCount,
     worth,

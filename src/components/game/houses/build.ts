@@ -633,9 +633,10 @@ function block(m: Mesh, s: Site, kind: Exclude<Common, "home" | "small">): numbe
   for (const e of s.edges) {
     const isFront = e === front;
     const facing = front ? dot(e.n, front.n) : 0;
-    const n = Math.max(1, Math.round(e.w / (shed ? 6 : 3)));
+    const n = Math.max(1, Math.round(e.w / (shed ? 6 : plot.garage ? 4 : 3)));
     let win: Skin["win"] = upper;
     if (e.party || e.w < 2.2) win = WIN.none;
+    else if (plot.garage && kind === "generic") win = isFront ? WIN.roller : WIN.none;
     else if (shed) win = !isFront ? WIN.none : kind === "shop" ? WIN.shopfront : WIN.roller;
     else if (kind === "shop" && !isFront)
       win = facing > 0.5 ? upper : facing < -0.5 ? WIN.small : WIN.none;
@@ -646,6 +647,7 @@ function block(m: Mesh, s: Site, kind: Exclude<Common, "home" | "small">): numbe
       bay: e.w / n,
       ...(isFront &&
         kind !== "shop" &&
+        !plot.garage &&
         !shed && {
           door: Math.floor(n / 2),
           period: Math.min(31, Math.max(n, kind === "flats" ? 6 : n)),

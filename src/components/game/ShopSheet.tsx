@@ -1,4 +1,4 @@
-// One shop: take it over from the tenant, then set prices and staff, refit it or let it out again.
+// One shop or garage: take it over from the tenant, then set prices and staff, refit it or let it out again.
 import { Minus, Plus, Store } from "lucide-react";
 import { useState } from "react";
 import {
@@ -33,11 +33,15 @@ interface Props {
   onClose: () => void;
 }
 
+const SHOP_WORDS = { customers: "shoppers", staff: "Staff", stock: "Stock" };
+const GARAGE_WORDS = { customers: "cars", staff: "Mechanics", stock: "Parts" };
+
 const PRICE_LABEL: Record<PriceLevel, string> = { low: "Low", normal: "Normal", high: "High" };
 
 export default function ShopSheet(props: Props) {
   const { plot, name, cash, trading, onTakeOver, onSet, onRefit, onLetOut, onClose } = props;
   const [chosen, setChosen] = useState<Trade>("goods");
+  const words = plot.garage ? GARAGE_WORDS : SHOP_WORDS;
   const free = canChooseTrade(plot);
   const trade = TRADES[trading ? tradeRun(plot, trading.shop) : free ? chosen : tradeOf(plot)];
   if (!trading) {
@@ -50,7 +54,8 @@ export default function ShopSheet(props: Props) {
         <h2 className="mt-1 font-display text-2xl font-semibold">{name}</h2>
         <p className="mt-2 text-sm">
           The tenant pays you {money(plotIncomePerDay(plot))} a day. Buy the business and you keep
-          the profit instead of the rent, but you also pay for stock and staff.
+          the profit instead of the rent, but you also pay for{" "}
+          {plot.garage ? "parts and mechanics" : "stock and staff"}.
         </p>
         {free && (
           <>
@@ -87,14 +92,15 @@ export default function ShopSheet(props: Props) {
   }
 
   const { shop } = trading;
+  const perStaff = (plot.garage ? TUNING.garage : TUNING.shop).servedPerStaff;
   const refit = refitCost(plot, shop);
   const turnedAway = Math.floor(trading.wanted - trading.served);
-  const idle = Math.floor(shop.staff - trading.served / TUNING.shop.servedPerStaff);
+  const idle = Math.floor(shop.staff - trading.served / perStaff);
   const advice =
     turnedAway > 0
-      ? `${turnedAway} shoppers a day leave because nobody can serve them. Hire more staff.`
+      ? `${turnedAway} ${words.customers} a day leave because nobody can serve them. Hire more ${words.staff.toLowerCase()}.`
       : idle > 0
-        ? `${idle} of your staff have nothing to do.`
+        ? `${idle} of your ${words.staff.toLowerCase()} have nothing to do.`
         : trade.hint;
   return (
     <Sheet onClose={onClose}>
@@ -121,12 +127,12 @@ export default function ShopSheet(props: Props) {
         </div>
       </div>
       <div className="mt-2 flex items-center justify-between gap-3">
-        <span className="text-sm font-semibold">Staff</span>
+        <span className="text-sm font-semibold">{words.staff}</span>
         <div className="flex items-center gap-2">
           <button
             onClick={() => onSet({ staff: shop.staff - 1 })}
             disabled={shop.staff <= 0}
-            aria-label="Fewer staff"
+            aria-label={`Fewer ${words.staff.toLowerCase()}`}
             className="game-btn bg-card px-3 disabled:opacity-50"
           >
             <Minus className="size-4" />
@@ -135,7 +141,7 @@ export default function ShopSheet(props: Props) {
           <button
             onClick={() => onSet({ staff: shop.staff + 1 })}
             disabled={shop.staff >= maxStaff(plot, shop)}
-            aria-label="More staff"
+            aria-label={`More ${words.staff.toLowerCase()}`}
             className="game-btn bg-card px-3 disabled:opacity-50"
           >
             <Plus className="size-4" />
@@ -145,10 +151,10 @@ export default function ShopSheet(props: Props) {
 
       <dl className="mt-3">
         <Line
-          label={`Sales to ${Math.floor(trading.served).toLocaleString("en-GB")} shoppers`}
+          label={`${plot.garage ? "Repairs to" : "Sales to"} ${Math.floor(trading.served).toLocaleString("en-GB")} ${words.customers}`}
           value={`${money(trading.sales)}/day`}
         />
-        <Line label="Stock" value={money(-trading.stock)} />
+        <Line label={words.stock} value={money(-trading.stock)} />
         <Line label="Wages" value={money(-trading.wages)} />
         <Line label="Profit" value={`${money(trading.profit)}/day`} strong />
       </dl>
