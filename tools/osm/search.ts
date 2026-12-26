@@ -15,6 +15,7 @@ import { withGarage } from "../../src/game/garages";
 import { tileIdAt } from "../../src/game/grid";
 import { withLandmark } from "../../src/game/landmarks";
 import { withName } from "../../src/game/plotNames";
+import { withPub } from "../../src/game/pubs";
 import type { Plot } from "../../src/game/rules";
 import { packIndex, wordsOf, type Found } from "../../src/game/search";
 import {
@@ -51,12 +52,12 @@ const areaAt = (c: LL) => tiles.get(tileIdAt(c) ?? "")?.area ?? "Brentwood";
 const old = read<Raw>(`${DATA}/brentwood.json`);
 const plots: { area: string; plot: Plot }[] = [
   ...old.plots.map((p, id) => ({
-    plot: withFuel(withDealer(withGarage({ ...p, id }))),
+    plot: withFuel(withDealer(withGarage(withPub({ ...p, id })))),
     area: areaAt(p.c),
   })),
   ...[...tiles.values()].flatMap((t) =>
     t.plots.map((p) => ({
-      plot: withLandmark(withFuel(withDealer(withGarage(withName(p))))),
+      plot: withLandmark(withFuel(withDealer(withGarage(withPub(withName(p)))))),
       area: t.area,
     })),
   ),

@@ -7,6 +7,7 @@ import { withGarage } from "./garages";
 import { withLandmark } from "./landmarks";
 import { packTile } from "./packTile";
 import { withName } from "./plotNames";
+import { withPub } from "./pubs";
 import type { DrawnPlot } from "./rules";
 import { KX, KY, type LL } from "./traffic";
 
@@ -74,7 +75,9 @@ export async function fetchTile(id: TileId): Promise<TileData> {
   const tile = (await res.json()) as TileData;
   return {
     ...tile,
-    plots: tile.plots.map((p) => withLandmark(withFuel(withDealer(withGarage(withName(p)))))),
+    plots: tile.plots.map((p) =>
+      withLandmark(withFuel(withDealer(withGarage(withPub(withName(p)))))),
+    ),
   };
 }
 
