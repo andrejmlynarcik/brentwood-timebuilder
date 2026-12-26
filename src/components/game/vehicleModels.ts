@@ -1,5 +1,5 @@
-// Small 3D models built in code: four cars shaped after ones common on Essex roads, two cabs, and
-// a UK traffic light, and a heap of garbage bags. Metres, Y up, +X forward, +Z to the right, standing on Y = 0.
+// Small 3D models built in code: four cars shaped after ones common on Essex roads, a parked
+// people carrier, two cabs, a UK traffic light, and a heap of garbage bags. Metres, Y up, +X forward, +Z to the right, standing on Y = 0.
 import * as THREE from "three";
 import { mergeGeometries, toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
@@ -308,8 +308,7 @@ function buildCar(c: CarShape): Model {
       paint: mergeGeometries(paint),
       glass: skin(tris.glass),
       trim: mergeGeometries(trim),
-      lamps: mergeGeometries(lamps),
-      beams: beam(half),
+      ...(lamps.length ? { lamps: mergeGeometries(lamps), beams: beam(half) } : {}), // else parked
     },
     CAR_SCALE,
   );
@@ -540,6 +539,93 @@ const TOYOTA: CarShape = {
     trim("#8d9398", ...pair([2.8, 1.67, 0.64], [1.9, 0.05, 0.04]));
   },
 };
+
+/**
+ * A people carrier in the manner of the third Toyota Estima (2006-2019) after its 2008 facelift: one
+ * line from the nose over a long windscreen, black pillars all round, a slim V of a grille between
+ * swept-back headlights, and a red band across the tail. It only parks, so its lights are plain trim.
+ */
+const ESTIMA: CarShape = {
+  length: 4.8,
+  width: 1.82,
+  axles: [0.94, 3.89],
+  wheel: 0.345,
+  top: [
+    [0, 0.76],
+    [0.08, 0.86],
+    [0.3, 0.95],
+    [0.65, 1.05],
+    [1.0, 1.14],
+    [1.55, 1.44],
+    [2.05, 1.65],
+    [2.45, 1.72],
+    [3.1, 1.74],
+    [3.8, 1.72],
+    [4.42, 1.66],
+    [4.66, 1.14],
+    [4.75, 1.06],
+    [4.8, 0.9],
+  ],
+  belt: [
+    [0, 0.8],
+    [0.65, 0.97],
+    [1.2, 1.02],
+    [4.5, 1.12],
+    [4.8, 1.0],
+  ],
+  screen: [1.0, 2.05],
+  rear: [4.42, 4.66],
+  windows: [
+    [1.3, 1.62],
+    [1.68, 2.52],
+    [2.6, 3.52],
+    [3.6, 4.5],
+  ],
+  sill: 0.17,
+  noseRound: 0.26,
+  roofHalf: 0.74,
+  face: ({ trim, wrap, paint, pair, one }) => {
+    // The grille is a shallow V: each half climbs from the middle to its headlight.
+    for (const side of [1, -1])
+      for (const [colour, y, thick, out] of [
+        [BLACK, 0.63, 0.1, 0],
+        [CHROME, 0.692, 0.016, -0.012],
+      ] as const)
+        trim(
+          colour,
+          new THREE.BoxGeometry(0.04, thick, 0.46)
+            .rotateX(-side * 0.13)
+            .translate(2.4 - out, y, side * 0.22),
+        );
+    trim(HEADLIGHT, ...wrap(0, [0.63, 0.74], 0.72, [0.86, 0.94]));
+    trim("#4b5157", ...wrap(0.1, [0.655, 0.69], 0.42, [0.74, 0.77]));
+    // The wide lower intake, and a fog lamp in a dark pocket at each corner.
+    trim(
+      BLACK,
+      one([0, 0.36, 0], [0.04, 0.2, 0.96]),
+      ...wrap(0.06, [0.3, 0.52], 0.26, [0.34, 0.5]),
+    );
+    for (const y of [0.31, 0.36, 0.41]) trim("#3b4046", one([-0.014, y, 0], [0.03, 0.012, 0.92]));
+    trim(CHROME, ...pair([0.05, 0.4, 0.7], [0.05, 0.09, 0.09]));
+    // The tail: lamps joined by a red band under the window, with clear glass below the red.
+    trim(
+      TAIL,
+      ...wrap(4.3, [1.0, 1.09], 4.8, [0.86, 0.99]),
+      one([4.79, 0.94, 0], [0.04, 0.05, 1.4]),
+    );
+    trim(TAIL, ...pair([4.795, 0.9, 0.6], [0.04, 0.13, 0.3]));
+    trim("#d9dde0", ...pair([4.8, 0.86, 0.58], [0.04, 0.05, 0.22]));
+    trim(TAIL, ...pair([4.79, 0.3, 0.58], [0.04, 0.04, 0.2]));
+    paint(one([4.46, 1.645, 0], [0.34, 0.035, 1.12], 0.1)); // roof spoiler
+    trim(TAIL, one([4.632, 1.628, 0], [0.012, 0.022, 0.4]));
+    // The rail of the sliding doors, and the handles.
+    trim("#34383d", ...wrap(3.55, [0.975, 0.99], 4.3, [0.985, 1.0]));
+    trim("#5a6067", ...wrap(2.36, [0.9, 0.925], 2.52, [0.905, 0.93]));
+    trim("#5a6067", ...wrap(2.62, [0.905, 0.93], 2.78, [0.91, 0.935]));
+  },
+};
+
+export const buildEstima = () => buildCar(ESTIMA);
 
 /** A lit TAXI sign, readable from in front and behind. at: the middle of its foot. */
 function taxiSign([x, y, z]: V3): { box: THREE.BufferGeometry; letters: THREE.BufferGeometry[] } {
