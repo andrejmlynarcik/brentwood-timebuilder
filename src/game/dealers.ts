@@ -9,52 +9,51 @@
 // garages that sell a few cars beside their repairs (those are in garages.ts).
 // To add a town, run tools/osm/dealers.py and pick from the places it lists, then run
 // tools/osm/forecourts.ts for the cars outside.
+// Plots, names and closures re-checked from the fronts while modelling them, Dec 2026
+// (tools/blender/dealers/STATUS.md).
 import type { Plot } from "./rules";
 
 const DEALER_NAMES: Record<number, string> = {
   // Brentwood, Hutton, West Horndon and Herongate.
-  23397: "Allen Ford and Kia Brentwood",
-  23309: "Grange Aston Martin and Jaguar",
+  23397: "Allen Kia Brentwood",
+  23309: "Grange Jaguar Land Rover",
   22819: "Toomey Omoda and Jaecoo",
-  41467: "Fairmont Sports and Classics",
-  120398: "Top Value Motors",
+  120401: "Top Value Motors",
   122603: "Integrity Vehicle Sales",
   // Pilgrims Hatch, Kelvedon Hatch and Ongar.
   24028: "Barn Cars",
   111816: "JWV Motors",
-  111379: "S I Motors",
-  111971: "ET Motor Group",
+  111376: "S I Motors",
+  111959: "ET Motor Group",
   // Billericay, Laindon and Basildon.
   43546: "Drivetime Billericay",
-  144719: "Comptons Cars",
-  144716: "Hunter Motor Group",
-  144702: "Reynolds Motor Group",
+  144717: "Hunter Motor Group",
+  144702: "nucar Basildon",
   124729: "Essex Ford",
   125951: "Toomey Motor Group",
   125948: "Toomey MG",
-  125946: "Toomey Citroën",
-  125943: "Toomey Dacia",
+  125946: "Toomey Hyundai",
+  125943: "Toomey Renault and Dacia",
   // Upminster, Cranham and Bulphan.
-  101266: "MG and Hyundai Upminster",
+  101266: "WLMG MG Upminster",
   107851: "Cranham Car Sales",
   107852: "Chris Willbourne Cars",
   104626: "Upminster Car Company",
   112538: "LMC Cars",
   121723: "Motoroo",
-  121729: "SR Cars",
+  121725: "SR Cars",
   121730: "Brentwood Motor Company",
   // Hornchurch.
   77435: "Clayhall Motors",
-  91873: "Imperials",
-  71448: "Roneo Prestige",
-  70525: "R D Motors",
+  91873: "TM UK Trading Ltd",
+  70511: "R D Motors",
   19790: "TM UK Trading",
   // Romford and Collier Row.
   60460: "Volvo Cars Romford",
   58005: "Romford Mazda",
-  67494: "SKV Motors",
+  67465: "SKV Motors",
   67715: "House of Motors",
-  56313: "Glyn Hopkin Nissan",
+  56313: "Glyn Hopkin Romford",
   63994: "Allen Ford Romford",
   59932: "Lepas Romford",
   59925: "Advance Vauxhall",
@@ -62,7 +61,6 @@ const DEALER_NAMES: Record<number, string> = {
   59948: "GB Cars",
   59886: "Chariots of Romford",
   56972: "Car Universe",
-  140419: "The Motor Gallery",
   95466: "N-Ten Motors",
   // Gallows Corner and Harold Wood.
   13713: "Renault Romford",

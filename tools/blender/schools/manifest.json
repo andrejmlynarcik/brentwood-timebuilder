@@ -1,0 +1,534 @@
+[
+ {
+  "plot": 30597,
+  "key": "#30597",
+  "name": "St Helen's Catholic Infant and Nursery School, Sawyers Hall Lane, Brentwood",
+  "file": "sc_30597.glb",
+  "at": [
+   0.303079,
+   51.629001
+  ],
+  "outline": [
+   [
+    0.302835,
+    51.629123
+   ],
+   [
+    0.302587,
+    51.629058
+   ],
+   [
+    0.302791,
+    51.62876
+   ],
+   [
+    0.303578,
+    51.628968
+   ],
+   [
+    0.303432,
+    51.62918
+   ],
+   [
+    0.303352,
+    51.629159
+   ],
+   [
+    0.303293,
+    51.629246
+   ],
+   [
+    0.303083,
+    51.62919
+   ],
+   [
+    0.303111,
+    51.62915
+   ],
+   [
+    0.302861,
+    51.629084
+   ],
+   [
+    0.302835,
+    51.629123
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 744,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 30600,
+  "key": "#30600",
+  "name": "Playground canopy, St Helen's Catholic Infant and Nursery School, Sawyers Hall Lane, Brentwood",
+  "file": "sc_30600.glb",
+  "at": [
+   0.303731,
+   51.628938
+  ],
+  "outline": [
+   [
+    0.303922,
+    51.628848
+   ],
+   [
+    0.303753,
+    51.629086
+   ],
+   [
+    0.30354,
+    51.629028
+   ],
+   [
+    0.303709,
+    51.62879
+   ],
+   [
+    0.303922,
+    51.628848
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 568,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 30598,
+  "key": "#30598",
+  "name": "Small outbuilding, St Helen's Catholic Infant and Nursery School, Sawyers Hall Lane, Brentwood",
+  "file": "sc_30598.glb",
+  "at": [
+   0.303313,
+   51.62884
+  ],
+  "outline": [
+   [
+    0.303405,
+    51.628847
+   ],
+   [
+    0.303386,
+    51.628875
+   ],
+   [
+    0.303221,
+    51.628832
+   ],
+   [
+    0.303239,
+    51.628804
+   ],
+   [
+    0.303405,
+    51.628847
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 248,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 30599,
+  "key": "#30599",
+  "name": "Fabric canopies, St Helen's Catholic Infant and Nursery School, Sawyers Hall Lane, Brentwood",
+  "file": "sc_30599.glb",
+  "at": [
+   0.303474,
+   51.629245
+  ],
+  "outline": [
+   [
+    0.303412,
+    51.629278
+   ],
+   [
+    0.303467,
+    51.629194
+   ],
+   [
+    0.303536,
+    51.629212
+   ],
+   [
+    0.303481,
+    51.629295
+   ],
+   [
+    0.303412,
+    51.629278
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 102,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 1768,
+  "key": "#1768",
+  "name": "St Thomas of Canterbury C of E Primary School, Sawyers Hall Lane, Brentwood",
+  "file": "sc_1768.glb",
+  "at": [
+   0.304892,
+   51.626855
+  ],
+  "outline": [
+   [
+    0.305069,
+    51.627177
+   ],
+   [
+    0.304952,
+    51.627191
+   ],
+   [
+    0.304973,
+    51.627258
+   ],
+   [
+    0.305247,
+    51.627224
+   ],
+   [
+    0.305021,
+    51.626528
+   ],
+   [
+    0.305136,
+    51.626515
+   ],
+   [
+    0.305114,
+    51.626441
+   ],
+   [
+    0.305081,
+    51.626427
+   ],
+   [
+    0.304621,
+    51.626478
+   ],
+   [
+    0.30465,
+    51.626583
+   ],
+   [
+    0.304816,
+    51.626565
+   ],
+   [
+    0.304863,
+    51.62671
+   ],
+   [
+    0.304519,
+    51.626754
+   ],
+   [
+    0.304648,
+    51.627158
+   ],
+   [
+    0.305048,
+    51.627109
+   ],
+   [
+    0.305069,
+    51.627177
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1331,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 299,
+  "key": "#299",
+  "name": "House at the school gate, St Thomas of Canterbury C of E Primary School, Sawyers Hall Lane, Brentwood",
+  "file": "sc_299.glb",
+  "at": [
+   0.304122,
+   51.627268
+  ],
+  "outline": [
+   [
+    0.304052,
+    51.627277
+   ],
+   [
+    0.304123,
+    51.627313
+   ],
+   [
+    0.304192,
+    51.627259
+   ],
+   [
+    0.304122,
+    51.627223
+   ],
+   [
+    0.304052,
+    51.627277
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 318,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 295,
+  "key": "#295",
+  "name": "Justin Welby Building, Becket Keys Church of England School, Sawyers Hall Lane, Brentwood",
+  "file": "sc_295.glb",
+  "at": [
+   0.303368,
+   51.627262
+  ],
+  "outline": [
+   [
+    0.303588,
+    51.627127
+   ],
+   [
+    0.303377,
+    51.62707
+   ],
+   [
+    0.303148,
+    51.627396
+   ],
+   [
+    0.303359,
+    51.627453
+   ],
+   [
+    0.303588,
+    51.627127
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 1010,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 298,
+  "key": "#298",
+  "name": "Hogarth Primary School, Riseway, Brentwood",
+  "file": "sc_298.glb",
+  "at": [
+   0.317175,
+   51.617205
+  ],
+  "outline": [
+   [
+    0.316974,
+    51.617091
+   ],
+   [
+    0.317093,
+    51.616989
+   ],
+   [
+    0.317007,
+    51.61695
+   ],
+   [
+    0.316711,
+    51.617203
+   ],
+   [
+    0.316815,
+    51.61725
+   ],
+   [
+    0.316865,
+    51.617208
+   ],
+   [
+    0.317055,
+    51.617294
+   ],
+   [
+    0.316965,
+    51.617371
+   ],
+   [
+    0.317166,
+    51.617462
+   ],
+   [
+    0.317276,
+    51.617368
+   ],
+   [
+    0.317251,
+    51.617338
+   ],
+   [
+    0.317382,
+    51.617226
+   ],
+   [
+    0.317485,
+    51.617272
+   ],
+   [
+    0.317574,
+    51.617196
+   ],
+   [
+    0.317654,
+    51.617233
+   ],
+   [
+    0.317715,
+    51.61718
+   ],
+   [
+    0.317405,
+    51.617041
+   ],
+   [
+    0.317219,
+    51.617201
+   ],
+   [
+    0.316974,
+    51.617091
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 962,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 580,
+  "key": "#580",
+  "name": "New classroom block, Hogarth Primary School, Riseway, Brentwood",
+  "file": "sc_580.glb",
+  "at": [
+   0.317959,
+   51.617268
+  ],
+  "outline": [
+   [
+    0.317658,
+    51.617279
+   ],
+   [
+    0.318001,
+    51.617433
+   ],
+   [
+    0.318237,
+    51.61723
+   ],
+   [
+    0.317966,
+    51.617108
+   ],
+   [
+    0.317834,
+    51.617222
+   ],
+   [
+    0.317762,
+    51.617189
+   ],
+   [
+    0.317658,
+    51.617279
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 624,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ },
+ {
+  "plot": 581,
+  "key": "#581",
+  "name": "Single-storey building beside Hogarth Primary School, Riseway, Brentwood (probably Munchkins Nursery & Preschool)",
+  "file": "sc_581.glb",
+  "at": [
+   0.316526,
+   51.617716
+  ],
+  "outline": [
+   [
+    0.31691,
+    51.617691
+   ],
+   [
+    0.316863,
+    51.617778
+   ],
+   [
+    0.316797,
+    51.617765
+   ],
+   [
+    0.316724,
+    51.617901
+   ],
+   [
+    0.316524,
+    51.61786
+   ],
+   [
+    0.316545,
+    51.61782
+   ],
+   [
+    0.31637,
+    51.617784
+   ],
+   [
+    0.316393,
+    51.61774
+   ],
+   [
+    0.316243,
+    51.617709
+   ],
+   [
+    0.316227,
+    51.61774
+   ],
+   [
+    0.31611,
+    51.617716
+   ],
+   [
+    0.316163,
+    51.617617
+   ],
+   [
+    0.316226,
+    51.61763
+   ],
+   [
+    0.316264,
+    51.617558
+   ],
+   [
+    0.31691,
+    51.617691
+   ]
+  ],
+  "rotation": 0,
+  "triangles": 474,
+  "source": "outline + LIDAR, Google Maps viewed for reference",
+  "credit": null
+ }
+]
