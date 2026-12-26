@@ -13,7 +13,7 @@ import {
   type RunShop,
 } from "./economy";
 import { isHiddenId } from "./hidden";
-import { FOOTBALL, clubOf, newClub, type Club } from "./football";
+import { clubOf, readClub, type Club } from "./football";
 import type { News } from "./turn";
 import { BUS_ROUTES } from "./buses";
 import { tileIdAt, type TileId } from "./grid";
@@ -121,6 +121,7 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
   const homes = plots.reduce((n, p) => n + plotPeople(p), 0);
   const grounds = new Set(plots.map(clubOf));
   const clubs = Array.isArray(s.clubs) ? s.clubs : [];
+  const council = readCouncil(s.council);
   const seen = new Set<number>();
   // A shop whose plot has since become a landmark can no longer be run: its owner is paid back.
   const refund = shops.reduce((sum, x) => {
@@ -166,18 +167,8 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
       typeof s.population === "number" && s.population >= 0
         ? Math.min(s.population, homes * COUNCIL.fullest)
         : homes,
-    council: readCouncil(s.council),
-    clubs: clubs
-      .filter((c) => grounds.has(c.name))
-      .map((c) => ({
-        ...newClub(c.name),
-        squad: whole(c.squad, FOOTBALL.squads.length - 1),
-        ground: whole(c.ground, FOOTBALL.grounds.length - 1),
-        division: Math.max(1, whole(c.division, FOOTBALL.divisions)),
-        played: whole(c.played, FOOTBALL.season - 1),
-        points: whole(c.points, FOOTBALL.season * 3),
-        last: typeof c.last === "string" ? c.last : null,
-      })),
+    council,
+    clubs: clubs.filter((c) => grounds.has(c.name)).map((c) => readClub(c, council.seed)),
     news: Array.isArray(s.news) ? s.news : [],
     hidden: Array.isArray(s.hidden) ? [...new Set(s.hidden.filter(isHiddenId))] : [],
   };

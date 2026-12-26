@@ -36,6 +36,14 @@ const PLOT_NAMES: Record<number, string> = {
   18541: "Haart Estate Agents",
   // The football pitch in Harold Wood Park, where the club plays (midessex.com).
   19857: "Harold Wood Athletic FC",
+  // Grounds of other local clubs, from the clubs' and leagues' own pages (December 2026).
+  // Hornchurch Stadium, Bridge Avenue, by its map reference on sports-facilities.co.uk.
+  99044: "Hornchurch FC",
+  20436: "Harold Hill FC", // beside its clubhouse in Kenilworth Avenue
+  38935: "Shenfield Association FC", // a pitch at St Martin's School
+  104943: "Emerson & Upminster FC", // Upminster Hall Playing Fields
+  103193: "Ongar Town FC", // the old ground in Love Lane; the first team plays in Harlow
+  56979: "Romford FC", // King George's Playing Fields: the real club shares a ground in Dagenham
   // The Deer's Rest is the landmark at plot 14965. These are houses near its postcode.
   14931: "",
   74457: "",

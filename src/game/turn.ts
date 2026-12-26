@@ -1,5 +1,5 @@
-// What time does to the town: money comes in, residents move, and at midnight there are matches
-// and elections. Pure TypeScript: no React, no map imports.
+// What time does to the town: money comes in, residents move, and at midnight there are
+// elections. Football matches are spread over the day. Pure TypeScript: no React, no map imports.
 import {
   COUNCIL,
   PARTIES,
@@ -12,7 +12,7 @@ import {
   smellOf,
 } from "./council";
 import type { Report } from "./economy";
-import { playMatch } from "./football";
+import { FOOTBALL, goesDown, leagueName, placeOf, playMatch, shortName } from "./football";
 import type { Save } from "./save";
 
 export type NewsKind = "council" | "election" | "football" | "garbage" | "town";
@@ -24,7 +24,13 @@ export interface News {
   text: string;
 }
 const NEWS_KEPT = 12;
+const WARN_AT = 0.7; // of a season gone, when a club near the bottom makes the news
 const LEAVING_AT = 35; // attractiveness
+
+export const ordinal = (n: number) => {
+  const teen = n % 100 > 10 && n % 100 < 14;
+  return `${n}${(!teen && ["", "st", "nd", "rd"][n % 10]) || "th"}`;
+};
 
 /** Moves the game on by part of a day, given the books as they stand. */
 export function advance(s: Save, days: number, clock: number, books: Report): Save {
@@ -75,16 +81,49 @@ export function advance(s: Save, days: number, clock: number, books: Report): Sa
     });
   }
 
-  if (today > Math.floor(s.clock)) {
-    const matches = s.clubs.map((c) => playMatch(c, today, council.seed));
-    next.clubs = matches.map((m) => m.club);
-    for (const { club, season } of matches)
-      if (season)
+  const { matchesPerDay } = FOOTBALL;
+  const rounds = Math.floor(clock * matchesPerDay) - Math.floor(s.clock * matchesPerDay);
+  for (let i = 0; i < rounds && next.clubs.length; i++) {
+    const before = next.clubs;
+    next.clubs = before.map((c) => {
+      const { club, end } = playMatch(c, before, council.seed);
+      const team = shortName(c.name);
+      if (end) {
+        next.money += end.prize;
+        const won = end.place === 1;
+        const league = leagueName(end.level);
         news.push({
           kind: "football",
-          title: season === "up" ? `${club.name} are promoted` : `${club.name} go down`,
-          text: `They start the new season in Division ${club.division}.`,
+          title:
+            end.move === "down"
+              ? `${team} are relegated`
+              : won
+                ? `${team} win the league`
+                : end.move === "up"
+                  ? `${team} are promoted`
+                  : `${team} finish ${ordinal(end.place)}`,
+          text: `They finished ${ordinal(end.place)} in the ${league} and earned £${end.prize.toLocaleString("en-GB")} in prize money. ${
+            end.move === "up"
+              ? `Next season they play in the ${leagueName(club.level)}, against better teams.`
+              : end.move === "down"
+                ? `Next season they play in the ${leagueName(club.level)}.`
+                : "They stay in the same league next season."
+          } Your players are a season older, so think about new signings.`,
         });
+      } else if (
+        club.scores.length === Math.floor(club.fixtures.length * WARN_AT) &&
+        goesDown(club.level, placeOf(club), club.teams.length)
+      )
+        news.push({
+          kind: "football",
+          title: `${team} fear relegation`,
+          text: `They are ${ordinal(placeOf(club))} of ${club.teams.length} with ${club.fixtures.length - club.scores.length} matches left, and the last ${FOOTBALL.relegated} go down. A better manager or new players could still save them.`,
+        });
+      return club;
+    });
+  }
+
+  if (today > Math.floor(s.clock)) {
     if (council.electionDay !== null && today >= council.electionDay) {
       const before = council.ruling;
       const vote = holdElection(council, books.standing, today);

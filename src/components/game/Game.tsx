@@ -65,7 +65,7 @@ import {
 import { MODEL_CREDITS } from "@/game/credits";
 import { COUNCIL } from "@/game/council";
 import { TUNING, linesOn, tradeOf } from "@/game/economy";
-import { clubOf } from "@/game/football";
+import { FOOTBALL, clubOf } from "@/game/football";
 import { tileCentre, tileIdAt, type TileId } from "@/game/grid";
 import { HIDDEN_HOUSES, type HiddenPlace } from "@/game/hidden";
 import { RANK_AT, TAXI } from "@/game/taxis";
@@ -878,8 +878,10 @@ function Play({ data, openLand }: PlayProps) {
                 policies then apply, and keeping its pledge wins trust.
               </Rule>
               <Rule title="9. Football clubs">
-                Build a real club's ground, then buy the club on the Town screen. Pay for better
-                players and stands to climb the divisions.
+                Build a real club's ground, then buy the club on the Town screen. Appoint a manager
+                and sign better players before the next match. The top {FOOTBALL.promoted} go up at
+                the end of a season and the last {FOOTBALL.relegated} go down, from the local
+                leagues to the Premier League.
               </Rule>
               <Rule title="10. Landmarks unlock history">
                 Stars mark {LANDMARKS.length} real landmarks, from Brentwood to Romford, Ongar and
