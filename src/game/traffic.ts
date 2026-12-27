@@ -1,4 +1,5 @@
 // Street life: traffic lights, cars and buses (trains: trains.ts). Pure TypeScript: no React, no map imports.
+import { STOCK } from "./bratislava/fleet";
 import { CITY } from "./city";
 import { PARKED } from "./parked";
 import {
@@ -58,11 +59,11 @@ const PARKED_ON_M = 3.5; // a car whose middle is this close to a road leaves no
 const PLAN_M = 60; // how far ahead each driver has decided the way
 const TRAIL_M = 22; // how much road behind is remembered, for the rear axle
 const TURN_SPEED = 4.5; // m/s round a sharp corner
-export const VEHICLE_LEN_M = { car: 5.6, cab: 5.8, bus: 11.2, tram: 32 };
-/** A tram bends between its sections: metres from its middle to the middle of each, front first. */
-export const TRAM_SECTION_M = 10.6;
-export const TRAM_SECTIONS = [TRAM_SECTION_M, 0, -TRAM_SECTION_M];
-const lengthOf = (v: Vehicle) => VEHICLE_LEN_M[v.run?.route.tram ? "tram" : v.kind];
+export const VEHICLE_LEN_M = { car: 5.6, cab: 5.8, bus: 11.2 };
+/** The lengths of the parts a vehicle bends between, front first. */
+const partsOf = (v: Vehicle): number[] =>
+  v.run?.stock ? STOCK[v.run.stock].parts : [VEHICLE_LEN_M[v.kind]];
+export const lengthOf = (v: Vehicle) => partsOf(v).reduce((m, l) => m + l, 0);
 
 export interface Edge {
   to: number;
@@ -512,8 +513,38 @@ function planAhead(sim: Traffic, v: Vehicle): void {
 /** The fastest speed from which a vehicle can slow to `end` within d metres. */
 const brakeTo = (d: number, end = 0) => Math.sqrt(end * end + 2 * BRAKE * Math.max(0, d));
 
+/** Metres from a vehicle to a stretch of road it has chosen to drive, if it has. */
+function wayTo(v: Vehicle, key: string): number | undefined {
+  let d = -v.s;
+  for (const leg of [v, ...v.ahead]) {
+    if (legKey(leg.from, leg.to) === key) return d;
+    d += leg.len;
+  }
+  return undefined;
+}
+
+/** The room a tram has behind another that comes first to where their tracks join. */
+function roomToJoin(v: Vehicle, trams: Vehicle[]): number {
+  let room = Infinity;
+  for (const o of trams) {
+    if (o === v) continue;
+    let mine = -v.s;
+    for (const leg of [v, ...v.ahead]) {
+      const theirs = wayTo(o, legKey(leg.from, leg.to));
+      if (theirs !== undefined) {
+        const lead = mine - theirs || v.tint - o.tint;
+        if (lead > 0)
+          room = Math.min(room, mine - theirs - (lengthOf(v) + lengthOf(o)) / 2 - FOLLOW_GAP_M);
+        break;
+      }
+      mine += leg.len;
+    }
+  }
+  return room;
+}
+
 /** How fast a driver may go now, and how far they may move, given the road ahead. */
-function limits(sim: Traffic, v: Vehicle, onLeg: Map<string, Vehicle[]>) {
+function limits(sim: Traffic, v: Vehicle, onLeg: Map<string, Vehicle[]>, trams: Vehicle[]) {
   const g = sim.graph;
   const half = lengthOf(v) / 2;
   let speed = (CAR_SPEED[v.cls] ?? 6) * v.pace;
@@ -523,6 +554,11 @@ function limits(sim: Traffic, v: Vehicle, onLeg: Map<string, Vehicle[]>) {
   if (v.haltIn !== undefined) {
     speed = Math.min(speed, brakeTo(v.haltIn, 0.3));
     room = Math.max(0, v.haltIn);
+  }
+  if (v.cls === TRAM) {
+    const join = Math.max(0, roomToJoin(v, trams));
+    speed = Math.min(speed, brakeTo(join));
+    room = Math.min(room, join);
   }
   const legs: Leg[] = [v, ...v.ahead];
   for (let i = 0; i < legs.length && start < PLAN_M; i++) {
@@ -603,6 +639,7 @@ export function stepTraffic(sim: Traffic, dt: number, share = 1): void {
     else onLeg.set(key, [v]);
     planAhead(sim, v);
   }
+  const trams = out.filter((v) => v.cls === TRAM);
   // Everyone looks before anyone moves, so the order of the list does not matter.
   const moves = out.map((v) => {
     if (v.wait > 0) {
@@ -610,7 +647,7 @@ export function stepTraffic(sim: Traffic, dt: number, share = 1): void {
       v.speed = 0;
       return 0;
     }
-    const { speed, room } = limits(sim, v, onLeg);
+    const { speed, room } = limits(sim, v, onLeg, trams);
     v.speed = Math.min(speed, v.speed + ACCEL * dt);
     return Math.min(v.speed * dt, room);
   });
@@ -663,12 +700,15 @@ function lanePoint(g: Graph, v: Vehicle, d: number): LL {
   ];
 }
 
-/** The middles of the sections of a tram, each on the track it has reached. */
-export function tramPoses(sim: Traffic, v: Vehicle): Pose[] {
+/** The middles of the parts of a vehicle, front first, each on the road or track it has reached. */
+export function partPoses(sim: Traffic, v: Vehicle): Pose[] {
   const g = sim.graph;
-  return TRAM_SECTIONS.map((at) => {
-    const front = lanePoint(g, v, at + TRAM_SECTION_M / 2);
-    const rear = lanePoint(g, v, at - TRAM_SECTION_M / 2);
+  const parts = partsOf(v);
+  if (parts.length === 1) return [vehiclePose(sim, v)];
+  let at = lengthOf(v) / 2;
+  return parts.map((part) => {
+    const front = lanePoint(g, v, at);
+    const rear = lanePoint(g, v, (at -= part));
     const len = Math.hypot(front[0] - rear[0], front[1] - rear[1]) || 1;
     return {
       c: [g.origin[0] + (front[0] + rear[0]) / 2 / KX, g.origin[1] + (front[1] + rear[1]) / 2 / KY],
@@ -680,7 +720,7 @@ export function tramPoses(sim: Traffic, v: Vehicle): Pose[] {
 
 export function vehiclePose(sim: Traffic, v: Vehicle): Pose {
   const g = sim.graph;
-  const axle = VEHICLE_LEN_M[v.kind] * 0.3;
+  const axle = lengthOf(v) * 0.3;
   const front = lanePoint(g, v, axle);
   const rear = lanePoint(g, v, -axle);
   const a = g.pos[v.from] as LL;

@@ -4,6 +4,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { BRIDGES, onGround } from "@/game/bridges";
 import { CITY } from "@/game/city";
+import { vehiclesOut } from "@/game/economy";
 import { loadTransport, type CityData } from "@/game/data";
 import { RANK_AT, RANK_TILE, type Taxis } from "@/game/taxis";
 import { loadFlyovers, setFlyovers } from "@/game/flyovers";
@@ -59,7 +60,7 @@ interface Props {
   showAll: boolean;
   /** Tiles next door that can be bought. */
   forSale: TileForSale[];
-  /** How many buses run on each route, and how many trains. */
+  /** How many buses the player has bought for each route, and how many trains. */
   buses: Record<string, number>;
   trains: number;
   taxis: Taxis;
@@ -160,7 +161,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     tiles,
     showAll,
     forSale,
-    buses,
+    buses: bought,
     trains,
     taxis,
     lanes,
@@ -205,6 +206,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   /** The tiles to draw: the player's, or every one there is. */
   const allTiles = useMemo(() => new Set(data.tiles.keys()), [data.tiles]);
   const shown: ReadonlySet<TileId> = showAll ? allTiles : tiles;
+  const buses = useMemo(() => vehiclesOut(bought, shown), [bought, shown]);
   const landRef = useRef({ tiles, shown, forSale });
   landRef.current = { tiles, shown, forSale };
   /** Where the player was looking when all land was shown, to go back to. */
@@ -944,7 +946,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
               () => landOf(near),
               () => near,
               (id) => applied.current.has(id),
-              () => landRef.current.tiles.size,
+              () => landRef.current.shown.size,
               () => [...near].flatMap((id) => carParksOf(id).bays),
             );
             void loadCarParks().then((file) => {

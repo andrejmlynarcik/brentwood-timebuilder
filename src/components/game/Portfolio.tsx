@@ -9,11 +9,14 @@ import {
   MapPin,
   Store,
   TrainFront,
+  TramFront,
   Wrench,
   X,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { BUS_ROUTES } from "@/game/buses";
+import { BUS_ROUTES, typesOn, type BusRoute } from "@/game/buses";
+import { STOCK } from "@/game/bratislava/fleet";
+import { CITY } from "@/game/city";
 import { RANK_STATION, TRAIN_LINE } from "@/game/city";
 import {
   TUNING,
@@ -45,6 +48,8 @@ interface Props {
 }
 
 const TABS = ["Summary", "Shops", "Transport", "Land"] as const;
+/** The real vehicles that work a line, such as "Škoda 29T". */
+const typeNames = (r: BusRoute) => [...new Set(typesOn(r).map((id) => STOCK[id].name))].slice(0, 2);
 const count = (n: number, one: string, many = `${one}s`) =>
   `${n.toLocaleString("en-GB")} ${n === 1 ? one : many}`;
 
@@ -241,6 +246,14 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
                 disabled={rankBlocked(holdings) !== null}
                 onAction={onRank}
               />
+            </ul>
+            {CITY.id === "bratislava" && (
+              <Note>
+                Trams, trolleybuses and buses of the city run on your land from the start. Buy your
+                own to put more on a line and earn their fares.
+              </Note>
+            )}
+            <ul className="mt-2 space-y-2">
               {inReach
                 .sort((a, b) => busProfit(b.r, b.stops) - busProfit(a.r, a.stops))
                 .map(({ r, stops }) => {
@@ -248,15 +261,18 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
                   return (
                     <Row
                       key={r.no}
-                      icon={<Bus className="size-5" />}
+                      icon={r.tram ? <TramFront className="size-5" /> : <Bus className="size-5" />}
                       title={`${r.no} ${r.ends}`}
-                      detail={`${holdings.buses[r.no] ?? 0} of ${r.buses} · ${
+                      detail={`${[...typeNames(r), `${holdings.buses[r.no] ?? 0} of ${r.buses} bought`].join(" · ")} · ${
                         blocked ??
-                        `${count(stops, "stop")} on your land · each bus earns ${money(busProfit(r, stops))}/day`
+                        `${count(stops, "stop")} on your land · each ${r.tram ? "tram" : "bus"} earns ${money(busProfit(r, stops))}/day`
                       }`}
                       action={money(busPrice(r))}
                       disabled={blocked !== null || game.money < busPrice(r)}
-                      onAction={() => game.buyBus(r.no) && say(`A new bus is out on route ${r.no}`)}
+                      onAction={() =>
+                        game.buyBus(r.no) &&
+                        say(`A new ${r.tram ? "tram" : "bus"} is out on route ${r.no}`)
+                      }
                     />
                   );
                 })}

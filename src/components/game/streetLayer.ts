@@ -14,7 +14,7 @@ import {
   setBusLand,
   setCarArea,
   stepTraffic,
-  tramPoses,
+  partPoses,
   vehiclePose,
   type LL,
   type Pose,
@@ -29,13 +29,14 @@ import { roadHeight } from "@/game/bridges";
 import { CITY } from "@/game/city";
 import { KERB_BAY_M, type Bay } from "@/game/carParks";
 import { hourOf, parkedShare, trafficShare } from "@/game/daylight";
-import { BUS_ROUTES, type BusRoute } from "@/game/buses";
+import { BUS_ROUTES, typesOn, type BusRoute } from "@/game/buses";
 import { tileCentre, type TileId } from "@/game/grid";
 import { FORECOURTS, carsForSale } from "@/game/forecourts";
 import { PARKED } from "@/game/parked";
 import { OTHERS, TAXI, bayLines, setCabs, type Taxis } from "@/game/taxis";
 import { ROAD_HALF_M, headAspect, type Aspect } from "@/game/signals";
 import type { Placed, VehicleLayer } from "./vehicleLayer";
+import type { Model } from "./vehicleModels";
 import { nearOpen } from "./landLayer";
 import { dayNight, mix, nightOf } from "./colour";
 
@@ -49,7 +50,7 @@ const BUS_COLOURS: Record<BusRoute["operator"], string> = {
   NIBSbuses: "#c9921a",
   "Central Connect": "#7a4a9c",
   "Brentwood Community Transport": "#2f6fb5",
-  DPB: BUS,
+  DPB: "#d0161f",
 };
 const RAILWAY = CITY.id === "brentwood" ? "#6950a1" : "#1f4e8c"; // the Elizabeth line, or ŽSR
 const POLE = "#4a4640";
@@ -234,9 +235,9 @@ export function addStreet(
   data: CityData,
   before: string,
   getClock: () => number,
-  /** Only things on open land are drawn, which includes land the player is only looking at. */
+  /** Where things are drawn and buses run, which includes land the player is only looking at. */
   isOpen: (c: LL) => boolean,
-  /** The player's own land, where buses run and garbage piles up. */
+  /** The player's own land, where garbage piles up. */
   isMine: (c: LL) => boolean,
   /** The tiles near the view, whose street furniture is drawn with the old town's. */
   nearTiles: () => TileData[],
@@ -244,7 +245,7 @@ export function addStreet(
   carTiles: () => ReadonlySet<TileId>,
   /** Whether a building near the view stands, by plot id. */
   isUp: (plot: number) => boolean,
-  /** Says when the player's land has changed. */
+  /** Says when the open land has changed. */
   landSize: () => number,
   /** The bays of the car parks near the view. */
   bays: () => Bay[],
@@ -428,6 +429,7 @@ export function addStreet(
   let carTypes: { id: string; colours: string[] }[] = [];
   let lotTypes: { id: string; colours: string[] }[] = [];
   let cabTypes: { id: string; black: boolean; colours: string[] }[] = [];
+  const busModels: string[] = [];
   let stopped = false;
   interface Post {
     head: number;
@@ -584,53 +586,57 @@ export function addStreet(
       import("./vehicleLayer"),
       import("./vehicleModels"),
       import("./busModels"),
-    ]).then(
-      ([ml, { createVehicleLayer }, m, { buildRoutemaster, buildSingleDecker, buildTram }]) => {
-        if (stopped) return;
-        const layer = createVehicleLayer(map, ml.MercatorCoordinate, "street-models", origin, 14.5);
-        map.addLayer(layer, before);
-        for (const t of m.CAR_TYPES) layer.addModel(t.id, t.build(), CARS);
-        for (const t of m.CAR_TYPES) layer.addModel(saleModel(t.id), t.build(), FOR_SALE);
-        layer.addModel("flag", m.buildFlag(), FOR_SALE);
-        for (const double of [true, false]) {
-          const most = BUS_ROUTES.filter((r) => !r.tram && !!r.doubleDecker === double);
-          layer.addModel(
-            busModel(double),
-            double ? buildRoutemaster() : buildSingleDecker(),
-            most.reduce((n, r) => n + r.buses, 0),
-          );
+      CITY.id === "bratislava" ? import("./mhdModels") : null,
+    ]).then(([ml, { createVehicleLayer }, m, { buildRoutemaster, buildSingleDecker }, mhd]) => {
+      if (stopped) return;
+      const layer = createVehicleLayer(map, ml.MercatorCoordinate, "street-models", origin, 14.5);
+      map.addLayer(layer, before);
+      for (const t of m.CAR_TYPES) layer.addModel(t.id, t.build(), CARS);
+      for (const t of m.CAR_TYPES) layer.addModel(saleModel(t.id), t.build(), FOR_SALE);
+      layer.addModel("flag", m.buildFlag(), FOR_SALE);
+      const addBus = (id: string, model: Model, max: number) => {
+        layer.addModel(id, model, max);
+        busModels.push(id);
+      };
+      for (const double of [true, false]) {
+        const most = BUS_ROUTES.filter((r) => !typesOn(r).length && !!r.doubleDecker === double);
+        addBus(
+          busModel(double),
+          double ? buildRoutemaster() : buildSingleDecker(),
+          most.reduce((n, r) => n + r.buses, 0),
+        );
+      }
+      if (mhd)
+        for (const id of new Set(BUS_ROUTES.flatMap(typesOn))) {
+          const most = BUS_ROUTES.filter((r) => typesOn(r).includes(id));
+          const max = most.reduce((n, r) => n + r.buses, 0);
+          mhd.buildStock(id).forEach((part, i) => addBus(`${id}-${i}`, part, max));
         }
-        const trams = BUS_ROUTES.reduce((n, r) => n + (r.tram ? r.buses : 0), 0);
-        if (trams) {
-          layer.addModel("tram-end", buildTram(true), trams * 2);
-          layer.addModel("tram-middle", buildTram(false), trams);
-        }
-        for (const t of m.CAB_MODELS) layer.addModel(t.id, t.build(), TAXI.spaces);
-        layer.addModel("estima", m.buildEstima(), PARKED.length);
-        layer.addModel("hrv", m.buildHrv(), PARKED.length);
-        layer.addModel("a1", m.buildA1(), PARKED.length);
-        layer.addModel("troc", m.buildTroc(), PARKED.length);
-        layer.addModel("astragtc", m.buildAstraGtc(), PARKED.length);
-        layer.addModel("voyager", m.buildVoyager(), PARKED.length);
-        for (const t of m.LOT_CARS) layer.addModel(t.id, t.build(), IN_CAR_PARKS);
-        layer.addModel("garbage", m.buildGarbage(), HEAPS);
-        layer.addModel("signal", m.buildSignalPost(), allPosts.length);
-        for (const lens of [0, 1, 2]) {
-          layer.addModel(`lens-${lens}`, m.buildLens(lens), allPosts.length);
-          layer.addModel(`halo-${lens}`, m.buildHalo(lens), allPosts.length);
-        }
-        carTypes = m.CAR_TYPES;
-        lotTypes = m.LOT_CARS;
-        cabTypes = m.CAB_MODELS;
-        models = layer;
-        showPosts();
-        showParked();
-        showForecourts(true);
-        showCarParks();
-        showLitter();
-        layer.setDarkness(dark);
-      },
-    );
+      for (const t of m.CAB_MODELS) layer.addModel(t.id, t.build(), TAXI.spaces);
+      layer.addModel("estima", m.buildEstima(), PARKED.length);
+      layer.addModel("hrv", m.buildHrv(), PARKED.length);
+      layer.addModel("a1", m.buildA1(), PARKED.length);
+      layer.addModel("troc", m.buildTroc(), PARKED.length);
+      layer.addModel("astragtc", m.buildAstraGtc(), PARKED.length);
+      layer.addModel("voyager", m.buildVoyager(), PARKED.length);
+      for (const t of m.LOT_CARS) layer.addModel(t.id, t.build(), IN_CAR_PARKS);
+      layer.addModel("garbage", m.buildGarbage(), HEAPS);
+      layer.addModel("signal", m.buildSignalPost(), allPosts.length);
+      for (const lens of [0, 1, 2]) {
+        layer.addModel(`lens-${lens}`, m.buildLens(lens), allPosts.length);
+        layer.addModel(`halo-${lens}`, m.buildHalo(lens), allPosts.length);
+      }
+      carTypes = m.CAR_TYPES;
+      lotTypes = m.LOT_CARS;
+      cabTypes = m.CAB_MODELS;
+      models = layer;
+      showPosts();
+      showParked();
+      showForecourts(true);
+      showCarParks();
+      showLitter();
+      layer.setDarkness(dark);
+    });
 
   const setDarkness = (d: number) => {
     dark = d;
@@ -648,16 +654,21 @@ export function addStreet(
   let fleet: Record<string, number> = {};
   let taxis = OTHERS;
   let known = -1;
+  const showBusLand = (on: Traffic) => {
+    if (known !== landSize()) setBusLand(on, (tile) => isOpen(tileCentre(tile)));
+    known = landSize();
+  };
   const showTraffic = () => {
     if (!sim) return;
-    if (known !== landSize()) setBusLand(sim, (tile) => isMine(tileCentre(tile)));
-    known = landSize();
+    showBusLand(sim);
     setCabs(sim, taxis);
     setCarArea(sim, carTiles(), CARS);
   };
   const setFleet = (buses: Record<string, number>) => {
     fleet = buses;
-    if (sim) setBusFleet(sim, fleet);
+    if (!sim) return;
+    showBusLand(sim); // first, so that new buses are spread over all of it
+    setBusFleet(sim, fleet);
   };
 
   const setTaxis = (t: Taxis) => {
@@ -718,12 +729,8 @@ export function addStreet(
     drawn = now;
     showSignals();
     const numbers: Feature[] = [];
-    const buses = new Map<string, Placed[]>([
-      [busModel(true), []],
-      [busModel(false), []],
-      ["tram-end", []],
-      ["tram-middle", []],
-    ]);
+    const buses = new Map(busModels.map((id): [string, Placed[]] => [id, []]));
+    const showBus = (id: string, p: Placed) => buses.get(id)?.push(p);
     const cars = carTypes.map((): Placed[] => []);
     for (const v of activeVehicles(sim, share)) {
       if (v.kind === "cab") continue; // drawn below, with those at the rank
@@ -741,18 +748,12 @@ export function addStreet(
       const route = v.run?.route;
       if (!route) continue;
       const col = BUS_COLOURS[route.operator];
-      if (route.tram) {
-        const [front, middle, rear] = tramPoses(sim, v).map((q) => lifted(q, v)) as [
-          typeof p,
-          typeof p,
-          typeof p,
-        ];
-        buses.get("tram-middle")?.push({ ...middle, tint: col });
-        buses.get("tram-end")?.push(
-          { ...front, tint: col },
-          { ...rear, ux: -rear.ux, uy: -rear.uy, climb: -rear.climb, tint: col }, // it could drive the other way
+      const stock = v.run?.stock;
+      if (stock)
+        partPoses(sim, v).forEach((q, i) =>
+          showBus(`${stock}-${i}`, { ...lifted(q, v), tint: col }),
         );
-      } else buses.get(busModel(route.doubleDecker))?.push({ ...p, tint: col });
+      else showBus(busModel(route.doubleDecker), { ...p, tint: col });
       if (Math.abs(p.z) > LABEL_MAX_M) continue;
       numbers.push({
         type: "Feature",

@@ -6,6 +6,7 @@ import { tileIdAt, type TileId } from "./grid";
 import { ofCity } from "./city";
 import brentwood from "./busLines.json";
 import bratislava from "./bratislava/busLines.json";
+import { LINE_STOCK, type StockId } from "./bratislava/fleet";
 import { newVehicle, type Graph, type LL, type Traffic, type Vehicle } from "./traffic";
 
 const raw = ofCity<{ stops: object; lines: unknown[] }>({ brentwood, bratislava });
@@ -63,6 +64,10 @@ export function tilesOfStops(route: BusRoute): TileId[] {
   return tiles;
 }
 
+/** The type of vehicle of each line, one after the other, where they are modelled one by one. */
+const TYPES = ofCity<Record<string, StockId[]>>({ brentwood: {}, bratislava: LINE_STOCK });
+export const typesOn = (route: BusRoute): StockId[] => TYPES[route.no] ?? [];
+
 export interface BusTrip {
   nodes: number[];
   /** Metres from the start of the trip to each node. */
@@ -82,6 +87,7 @@ export interface BusPlan {
 /** What a bus on the road carries: its trip, and how far along it is. */
 export interface BusRun {
   route: BusRoute;
+  stock?: StockId | undefined;
   trip: BusTrip;
   planned: number; // stretches already handed out as the next one to drive
   at: number; // stretch the bus is on now
@@ -163,6 +169,7 @@ export function openParts(trip: BusTrip, isOpen: (node: number) => boolean): Bus
 /** One bus in service, on open land or waiting to come back onto it. */
 export interface Bus {
   plan: BusPlan;
+  stock?: StockId | undefined;
   /** The parts of its trips on open land, in the order it drives them. */
   parts: BusTrip[];
   trip: number; // which of those it is on
@@ -192,6 +199,7 @@ function enter(g: Graph, bus: Bus, at: number): Vehicle | null {
     tint: bus.rank,
     run: {
       route: bus.plan.route,
+      stock: bus.stock,
       trip,
       planned: at + 1,
       at,
@@ -206,8 +214,10 @@ const lengthOf = (t: BusTrip) => (t.cum[t.cum.length - 1] ?? 0) - (t.cum[0] ?? 0
 export function startBuses(g: Graph, plan: BusPlan, isOpen: (node: number) => boolean): Bus[] {
   const parts = plan.trips.flatMap((t) => openParts(t, isOpen));
   const total = parts.reduce((m, t) => m + lengthOf(t), 0);
+  const types = typesOn(plan.route);
   return Array.from({ length: plan.route.buses }, (_, k) => {
-    const bus: Bus = { plan, parts, trip: 0, away: 0, vehicle: null, rank: 0 };
+    const stock = types[k % (types.length || 1)];
+    const bus: Bus = { plan, stock, parts, trip: 0, away: 0, vehicle: null, rank: 0 };
     let gone = (total * (k + 0.2)) / plan.route.buses;
     while (bus.trip < parts.length - 1 && gone > lengthOf(parts[bus.trip] as BusTrip))
       gone -= lengthOf(parts[bus.trip++] as BusTrip);

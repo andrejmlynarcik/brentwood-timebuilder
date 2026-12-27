@@ -134,6 +134,7 @@ export function createVehicleLayer(
       }
       for (const m of entry.meshes) {
         m.count = n;
+        m.visible = n > 0; // most kinds of tram and bus are not out at any one time
         m.instanceMatrix.needsUpdate = true;
         if (m.instanceColor) m.instanceColor.needsUpdate = true;
       }
