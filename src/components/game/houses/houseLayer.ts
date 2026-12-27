@@ -113,7 +113,14 @@ void main() {
   float seed = vMore.z;
   float lit = vMore.w;
   bool shop = win == ${WIN.shopSash} || win == ${WIN.shopCasement} || win == ${WIN.shopfront};
+  bool slovak = win >= ${WIN.tall};
+  float rise = 2.7;
   float ground = shop ? 3.3 : 2.7;
+  if (slovak) {
+    bool town = win == ${WIN.tall} || win == ${WIN.shopTall};
+    rise = town ? 3.5 : win == ${WIN.panel} ? 2.8 : win == ${WIN.curtain} ? 3.6 : 3.2;
+    ground = town ? 4.0 : rise;
+  }
   bool upper = p.y > ground;
 
   vec3 c = vCol;
@@ -133,14 +140,21 @@ void main() {
   } else if (mat == ${MAT.cladding}) c *= 1.0 - 0.14 * lines(p.x, 0.6, 0.2) * fine(0.6);
   else if (mat == ${MAT.tile}) c = tiles(c, p, 0.36);
   else if (mat == ${MAT.slate}) c = tiles(c, p, 0.42);
+  else if (mat == ${MAT.panel}) {
+    // Joints between the panels, and some floors painted in the second colour.
+    float floor_ = floor(p.y / 2.8);
+    float style = mod(seed, 4.0);
+    if (floor_ < 1.0 || (style < 1.5 && mod(floor_ + seed, 5.0) < 1.0)) c = mix(c, vCol2, 0.75);
+    c *= 1.0 - 0.13 * max(lines(p.y, 2.8, 0.07), lines(p.x, max(bay, 3.0), 0.06)) * fine(1.2);
+  }
   else if (mat == ${MAT.metal}) c *= 1.0 - 0.16 * lines(p.x, 1.0, 0.16) * fine(1.0);
 
   float glow = 0.0;
   if (win != ${WIN.none} && win != ${WIN.tudorFront}) {
     float i = floor(p.x / bay);
-    float s = upper ? 1.0 + floor((p.y - ground) / 2.7) : 0.0;
+    float s = upper ? 1.0 + floor((p.y - ground) / rise) : 0.0;
     float x = p.x - (i + 0.5) * bay;
-    float y = upper ? p.y - ground - (s - 1.0) * 2.7 : p.y;
+    float y = upper ? p.y - ground - (s - 1.0) * rise : p.y;
     vec2 q = vec2(x, y);
     float house = floor(i / vMore.y);
     float pick = hash(vec2(seed + house, 3.0));
@@ -150,7 +164,99 @@ void main() {
     float room = lit * step(0.35, hash(vec2(i + seed, s + 1.0)));
     vec3 warm = mix(vec3(1.0, 0.62, 0.24), vec3(1.0, 0.74, 0.42), hash(vec2(s, i + seed)));
 
-    if (win == ${WIN.garage}) {
+    if (slovak) {
+      float w = bay * 0.5;
+      bool shops = win == ${WIN.shopTall} || win == ${WIN.shopWide};
+      if (shops && s == 0.0) {
+        float foot = mod(i, 3.0) == 1.0 ? 0.08 : 0.55;
+        vec2 h = vec2(min(w - 0.22, 1.5), (2.95 - foot) * 0.5);
+        vec2 mid = vec2(0.0, (2.95 + foot) * 0.5);
+        c = mix(c, vCol2 * 0.9, inBox(q, mid, h + 0.14));
+        c = mix(c, vec3(0.06, 0.055, 0.05), inBox(q, mid, h));
+        float m = inBox(q, mid, h - 0.07) * (1.0 - lines(x, h.x, 0.05));
+        c = mix(c, glass * 1.3 + 0.03, m);
+        glow = m * lit;
+        warm = vec3(1.0, 0.78, 0.5);
+      } else if (door) {
+        bool big = win == ${WIN.tall};
+        vec2 h = big ? vec2(min(w - 0.1, 0.95), 1.55) : vec2(min(w - 0.1, 0.8), 1.15);
+        c = mix(c, vCol2, inBox(q, vec2(0.0, h.y), h + 0.16));
+        c = mix(c, big ? vec3(0.14, 0.07, 0.035) : vec3(0.10, 0.12, 0.13), inBox(q, vec2(0.0, h.y), h));
+        float m = inBox(q, vec2(0.0, h.y * 1.62), vec2(h.x - 0.1, h.y * 0.26));
+        c = mix(c, glass, m);
+        glow = m * lit;
+      } else if (s < storeys) {
+        float m = 0.0;
+        if (win == ${WIN.tall} || win == ${WIN.shopTall}) {
+          vec2 h = vec2(min(0.55, w - 0.28), 0.98);
+          vec2 mid = vec2(0.0, 1.75);
+          c = mix(c, vCol2, inBox(q, mid, h + 0.15));
+          float over = inBox(q, vec2(0.0, mid.y + h.y + 0.36), vec2(h.x + 0.3, 0.08));
+          c = mix(c, vCol2 * (s < storeys - 1.0 ? 1.0 : 0.9), over);
+          c = mix(c, vCol * 0.62, inBox(q, vec2(0.0, mid.y + h.y + 0.245), vec2(h.x + 0.26, 0.035)) * fine(0.25));
+          c = mix(c, vCol2 * 0.86, inBox(q, vec2(0.0, mid.y - h.y - 0.2), vec2(h.x + 0.22, 0.06)));
+          c = mix(c, white, inBox(q, mid, h));
+          m = inBox(q, mid, h - 0.07);
+          m *= 1.0 - max(inBox(q, mid, vec2(0.045, h.y)), inBox(q, vec2(0.0, mid.y + 0.36), vec2(h.x, 0.04)));
+        } else if (win == ${WIN.panel}) {
+          if (mod(i + floor(seed * 0.5), 4.0) < 1.0 && s > 0.0) {
+            // A loggia: a shaded recess behind a painted parapet. Many have been glazed in.
+            vec2 h = vec2(w - 0.14, 1.24);
+            vec2 mid = vec2(0.0, 1.38);
+            float hole = inBox(q, mid, h);
+            c = mix(c, vCol * 0.33, hole);
+            float inner = inBox(q, vec2(0.0, 1.5), vec2(w - 0.55, 0.95));
+            float glazed = step(0.62, hash(vec2(i + seed, s * 3.1)));
+            m = mix(inner * 0.9, hole * (1.0 - lines(x, 0.8, 0.07)), glazed);
+            c = mix(c, glass, m);
+            float rail = inBox(q, vec2(0.0, 0.62), vec2(w - 0.14, 0.5));
+            c = mix(c, mix(vCol2, vCol2 * 1.12, step(0.5, hash(vec2(i, seed)))), rail);
+            m *= 1.0 - rail;
+          } else {
+            vec2 h = vec2(min(1.05, w - 0.25), 0.72);
+            vec2 mid = vec2(0.0, 1.62);
+            c = mix(c, white, inBox(q, mid, h));
+            c = mix(c, vCol * 0.6, inBox(q, vec2(0.0, mid.y - h.y - 0.05), vec2(h.x + 0.06, 0.04)) * fine(0.3));
+            m = inBox(q, mid, h - 0.07) * (1.0 - lines(x + h.x / 3.0, h.x * 2.0 / 3.0, 0.08));
+            float blind = step(0.72, hash(vec2(i * 1.7 + seed, s)));
+            c = mix(c, vec3(0.62, 0.58, 0.5), m * blind * step(mid.y, y));
+            m *= 1.0 - blind * step(mid.y, y);
+          }
+        } else if (win == ${WIN.curtain}) {
+          float beam = inBox(q, vec2(0.0, 0.2), vec2(w, 0.22));
+          float bars = max(lines(p.x, bay, 0.09), beam);
+          float sky = 0.55 + 0.45 * sin(p.y * 0.045 + p.x * 0.03 + seed);
+          vec3 pane = mix(vCol2 * 0.5, vCol2 * 1.15 + 0.05, sky) * (0.9 + 0.2 * hash(vec2(i, s + seed)));
+          c = mix(pane, vCol * 0.75, bars);
+          glass = pane;
+          m = 1.0 - bars;
+        } else if (win == ${WIN.flats}) {
+          bool balcony = s > 0.0 && mod(i + mod(seed, 3.0), 2.0) < 1.0;
+          vec2 h = vec2(min(w - 0.3, balcony ? 1.5 : 1.0), 1.12);
+          vec2 mid = vec2(0.0, 1.3);
+          if (balcony) c = mix(c, vCol2, inBox(q, vec2(0.0, 1.5), vec2(w - 0.1, 1.5)));
+          c = mix(c, vec3(0.10, 0.11, 0.12), inBox(q, mid, h));
+          m = inBox(q, mid, h - 0.06) * (1.0 - lines(x, h.x, 0.06));
+          if (balcony) {
+            c = mix(c, glass, m);
+            float slab = inBox(q, vec2(0.0, 0.08), vec2(w - 0.05, 0.1));
+            float rail = inBox(q, vec2(0.0, 0.65), vec2(w - 0.05, 0.47));
+            c = mix(c, mix(glass * 1.6, white, 0.35), rail * 0.6);
+            c = mix(c, white * 0.92, slab);
+            m *= 1.0 - max(rail * 0.5, slab);
+          }
+        } else {
+          vec2 h = vec2(min(0.95, w - 0.3), 0.78);
+          vec2 mid = vec2(0.0, 1.7);
+          c = mix(c, vCol2, inBox(q, mid, h + 0.1));
+          c = mix(c, white, inBox(q, mid, h));
+          m = inBox(q, mid, h - 0.07) * (1.0 - inBox(q, mid, vec2(0.05, h.y)));
+          m *= 1.0 - inBox(q, vec2(0.0, mid.y + 0.38), vec2(h.x, 0.035));
+        }
+        c = mix(c, glass, win == ${WIN.curtain} ? 0.0 : m * (win == ${WIN.flats} ? 0.6 : 1.0));
+        glow = m * room;
+      }
+    } else if (win == ${WIN.garage}) {
       float m = inBox(q, vec2(0.0, 1.0), vec2(min(bay * 0.5 - 0.2, 1.25), 1.0));
       vec3 d = pick < 0.6 ? white * 0.9 : doorColour(pick);
       c = mix(c, d * (1.0 - 0.25 * lines(p.y, 0.4, 0.05) * fine(0.4)), m);

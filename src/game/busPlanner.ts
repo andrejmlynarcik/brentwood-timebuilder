@@ -70,12 +70,16 @@ export function planner(g: Graph) {
   };
 
   // Stretches on which a bus can come onto the map, and leave it.
-  const entries: Spot[] = [];
-  const ways: Spot[] = [];
+  interface Edges {
+    entries: Spot[];
+    ways: Spot[];
+  }
+  const byRoad: Edges = { entries: [], ways: [] };
+  const byTrack: Edges = { entries: [], ways: [] };
   for (const node of g.exits)
     for (const e of g.adj[node] ?? []) {
-      if (e.cls === TRAM) continue;
-      const spot = { along: 0, cost: EXIT_COST[e.cls] ?? 3000 };
+      const { entries, ways } = e.cls === TRAM ? byTrack : byRoad;
+      const spot = { along: 0, cost: EXIT_COST[e.cls] ?? 0 };
       if (!e.wrongWay) entries.push({ from: node, to: e.to, ...spot });
       if (!edge(e.to, node)?.wrongWay) ways.push({ from: e.to, to: node, ...spot });
     }
@@ -169,6 +173,7 @@ export function planner(g: Graph) {
 
   return (codes: string[], onTracks = false): BusTrip | null => {
     tram = onTracks;
+    const { entries, ways } = tram ? byTrack : byRoad;
     let steps: Step[] = [];
     codes.forEach((code, k) => {
       const goals = code ? snap(code) : ways;

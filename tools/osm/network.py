@@ -4,20 +4,23 @@ src/game/busLines.json    the bus lines of bus_lines.txt with the name and place
 Usage: pip install pyarrow shapely && python3 tools/osm/network.py <folder>
 Then:  bun tools/osm/drives.ts   (adds the way every bus line drives to network.json)
 
+For Bratislava (CITY=bratislava) the files are public/data/bratislava/network.json, with the tram
+tracks, and src/game/bratislava/busLines.json, from tools/osm/bratislava/lines.json.
+
 Unlike the map tiles, roads here run unbroken from one side of the map to the other. They follow
 the same source as the drawn roads, so vehicles stay on them.
 """
-import collections, json, math, sys
+import collections, heapq, json, math, sys
 import pyarrow.parquet as pq
 import shapely
 from shapely import STRtree, wkb
 from shapely.geometry import LineString, Point, box
 from shapely.ops import substring, unary_union
+from cities import DX, DY, KX, KY, NAME, S, W, city
 
-W, S, DX, DY = 0.2016, 51.5775, 0.0072, 0.0045  # the grid in src/game/grid.ts
-KX, KY = 69200, 110540  # metres per degree, as in src/game/traffic.ts
 src = sys.argv[1]
-street = json.load(open("public/data/brentwood-street.json"))
+BRENTWOOD = NAME == "brentwood"
+street = json.load(open("public/data/brentwood-street.json")) if BRENTWOOD else {"signals": []}
 
 
 def layer(name):
@@ -33,7 +36,7 @@ def lonlat(x, y):
 
 
 TW, TH = DX * KX, DY * KY
-tile_ids = [tuple(map(int, i["id"].split("_"))) for i in json.load(open("public/data/tiles/index.json"))["tiles"]]
+tile_ids = [tuple(map(int, i["id"].split("_"))) for i in json.load(open(f"{city.data}/tiles/index.json"))["tiles"]]
 area = unary_union([box(c * TW, r * TH, (c + 1) * TW, (r + 1) * TH) for c, r in tile_ids])
 shapely.prepare(area)
 segments = layer("segment")
@@ -206,118 +209,202 @@ for p, pair in meet.items():
     b[2] = []
 ways = [w for w in ways if w[2]]
 
+# --- Tram tracks: roads of their own, that no car can turn onto ------------------------------
+tracks = []
+rails = []
+if not BRENTWOOD:
+    # Pieces from one point where tracks meet to the next.
+    told = json.load(open("tools/osm/bratislava/lines.json"))
+    uses = collections.Counter(tuple(p) for t in told["tracks"] for p in t)
+    for t in told["tracks"]:
+        run = [t[0]]
+        for i, p in enumerate(t[1:], 1):
+            run.append(p)
+            if uses[tuple(p)] > 1 or i == len(t) - 1:
+                rails.append(LineString([((x - W) * KX, (y - S) * KY) for x, y in run]))
+                run = [p]
+# Which way trams go along each piece: whichever way the lines take between their stops, which stand
+# on the right one of the two tracks.
+ahead = collections.Counter()
+if rails:
+    joints = collections.defaultdict(list)
+    knot = lambda p: (round(p[0], 1), round(p[1], 1))
+    for i, g in enumerate(rails):
+        a, b = knot(g.coords[0]), knot(g.coords[-1])
+        joints[a].append((b, i, 1))
+        joints[b].append((a, i, -1))
+    rail_tree = STRtree(rails)
+
+    def ride(start, goal):
+        """The pieces of the shortest way from the middle of one piece to that of another."""
+        heap = [(0, joint, turn, ((start, turn),)) for turn in (1, -1)
+                for joint in [knot(rails[start].coords[-1 if turn > 0 else 0])]]
+        done = set()
+        while heap:
+            d, here, turn, way = heapq.heappop(heap)
+            last = way[-1]
+            if last[0] == goal and len(way) > 1:
+                return way
+            if d > 6000 or last in done:
+                continue
+            done.add(last)
+            u = rails[last[0]].coords if turn > 0 else rails[last[0]].coords[::-1]
+            for to, i, t in joints[here]:
+                v = rails[i].coords if t > 0 else rails[i].coords[::-1]
+                bend = (u[-1][0] - u[-2][0]) * (v[1][0] - v[0][0]) + (u[-1][1] - u[-2][1]) * (v[1][1] - v[0][1])
+                if i != last[0] and bend > 0:
+                    heapq.heappush(heap, (d + rails[i].length, to, t, way + ((i, t),)))
+        return ()
+
+    for t in told["lines"]:
+        for w in t["ways"] if t["kind"] == "tram" else []:
+            at = [Point((lon - W) * KX, (lat - S) * KY) for _, lon, lat in (told["stops"][c] for c in w["stops"] if c in told["stops"])]
+            for p, q in zip(at, at[1:]):
+                for i, turn in ride(rail_tree.nearest(p), rail_tree.nearest(q)):
+                    ahead[i] += turn
+for i, g in enumerate(rails):
+    if not g.intersects(area):
+        continue
+    one = ahead[i] != 0
+    if ahead[i] < 0:
+        g = g.reverse()
+    part = g.intersection(area)
+    for piece in getattr(part, "geoms", [part]):
+        if piece.geom_type == "LineString" and piece.length > 0.05:
+            tracks.append((one, [lonlat(*p) for p in piece.simplify(0.15).coords]))
+
+# Cars and trams do not see each other in the game, so a street that a track runs along is left to
+# buses, unless that would cut other streets off.
+if tracks:
+    beds = unary_union([LineString([((x - W) * KX, (y - S) * KY) for x, y in pts]) for _, pts in tracks]).buffer(2.6)
+    shared = 0
+    for w in sorted(ways, key=lambda w: w[2][0]):
+        line = LineString([((x - W) * KX, (y - S) * KY) for x, y in w[2]])
+        if w[0] < 3 and line.length > 25 and line.intersection(beds).length > 0.6 * line.length:
+            w[0] += 3
+            shared += line.length
+    print(len(tracks), "pieces of tram track,", round(shared), "m of street shared with them")
+
 roads = []
+for one, pts in sorted(tracks, key=lambda t: t[1]):
+    pts = [p for i, p in enumerate(pts) if i == 0 or p != pts[i - 1]]
+    if len(pts) > 1:
+        roads.append([12 + one, *packed(pts)])
 for cls, one, pts in sorted(ways, key=lambda w: (w[2][0], w[2][-1], w[0])):
     pts = [p for i, p in enumerate(pts) if i == 0 or p != pts[i - 1]]
     if len(pts) > 1:
         roads.append([cls * 2 + one, *packed(pts)])
 
 # Where traffic comes onto the map and leaves it.
-exits = sorted({p for w in ways for p in (w[2][0], w[2][-1]) if w[0] < 2 and edge_of_map(p)})
+exits = sorted({p for w in ways for p in (w[2][0], w[2][-1]) if w[0] < 2 and edge_of_map(p)}
+               | {p for _, pts in tracks for p in (pts[0], pts[-1]) if edge_of_map(p)})
 
 # --- The Elizabeth line -------------------------------------------------------------------
-rail = {s["id"]: s for s in segments if s["subtype"] == "rail"}
-links = collections.defaultdict(list)
-at = {}  # where each rail junction is
-for s in rail.values():
-    if "is_abandoned" in str(s["rail_flags"]):
-        continue
-    g = geom(s)
-    cs = [(c["at"], c["connector_id"]) for c in s["connectors"]]
-    for (a, p), (b, q) in zip(cs, cs[1:]):
-        piece = list(substring(g, a, b, normalized=True).coords)
-        links[p].append((q, piece))
-        links[q].append((p, piece[::-1]))
-        at[p], at[q] = piece[0], piece[-1]
-
-
-def route(start, goal, first_step=None):
-    """The shortest way along the rails that never doubles back."""
-    import heapq, itertools
-    tick = itertools.count()
-    heap = [(0, next(tick), start, None, [])]
-    done = set()
-    while heap:
-        d, _, here, came, pts = heapq.heappop(heap)
-        if here == goal:
-            return pts
-        if (here, came) in done:
+railway = None
+if BRENTWOOD:
+    rail = {s["id"]: s for s in segments if s["subtype"] == "rail"}
+    links = collections.defaultdict(list)
+    at = {}  # where each rail junction is
+    for s in rail.values():
+        if "is_abandoned" in str(s["rail_flags"]):
             continue
-        done.add((here, came))
-        for to, piece in links[here]:
-            if pts:
-                a, b, c = pts[-2], pts[-1], piece[1]
-                if (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]) <= 0:
-                    continue
-            heapq.heappush(heap, (d + LineString(piece).length, next(tick), to, here, pts + piece[1 if pts else 0:]))
-    raise SystemExit(f"no way by rail from {start} to {goal}")
+        g = geom(s)
+        cs = [(c["at"], c["connector_id"]) for c in s["connectors"]]
+        for (a, p), (b, q) in zip(cs, cs[1:]):
+            piece = list(substring(g, a, b, normalized=True).coords)
+            links[p].append((q, piece))
+            links[q].append((p, piece[::-1]))
+            at[p], at[q] = piece[0], piece[-1]
 
 
-def end_near(x, y):
-    return min(links, key=lambda c: math.hypot(at[c][0] - x, at[c][1] - y))
+    def route(start, goal, first_step=None):
+        """The shortest way along the rails that never doubles back."""
+        import itertools
+        tick = itertools.count()
+        heap = [(0, next(tick), start, None, [])]
+        done = set()
+        while heap:
+            d, _, here, came, pts = heapq.heappop(heap)
+            if here == goal:
+                return pts
+            if (here, came) in done:
+                continue
+            done.add((here, came))
+            for to, piece in links[here]:
+                if pts:
+                    a, b, c = pts[-2], pts[-1], piece[1]
+                    if (b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1]) <= 0:
+                        continue
+                heapq.heappush(heap, (d + LineString(piece).length, next(tick), to, here, pts + piece[1 if pts else 0:]))
+        raise SystemExit(f"no way by rail from {start} to {goal}")
 
 
-# Junctions, in metres from the corner of the map: where each line comes in from London, and
-# where the tracks through platform 5 at Shenfield end.
-shenfield = end_near(9027, 6087)
-down = route(end_near(1237, 1092), shenfield)
-# By the crossover at Shenfield onto the track to London, and along that one.
-via = [shenfield, end_near(8743, 5570), end_near(8648, 5162), end_near(545, 648)]
-up = [p for i, (a, b) in enumerate(zip(via, via[1:])) for p in route(a, b)[1 if i else 0:]]
-print("down", round(LineString(down).length), "up", round(LineString(up).length))
+    def end_near(x, y):
+        return min(links, key=lambda c: math.hypot(at[c][0] - x, at[c][1] - y))
 
 
-def extend(node, pts, front):
-    """Carries a line on, straight ahead, to the edge of the map."""
-    while area.contains(Point(pts[0] if front else pts[-1])):
-        a, b = (pts[1], pts[0]) if front else (pts[-2], pts[-1])
-        best = max(
-            ((to, p) for to, p in links[node] if len(p) > 1),
-            key=lambda t: ((b[0] - a[0]) * (t[1][1][0] - b[0]) + (b[1] - a[1]) * (t[1][1][1] - b[1]))
-            / (math.hypot(b[0] - a[0], b[1] - a[1]) * math.hypot(t[1][1][0] - b[0], t[1][1][1] - b[1])),
-        )
-        node = best[0]
-        pts = [*best[1][::-1], *pts[1:]] if front else [*pts, *best[1][1:]]
-    return pts
+    # Junctions, in metres from the corner of the map: where each line comes in from London, and
+    # where the tracks through platform 5 at Shenfield end.
+    shenfield = end_near(9027, 6087)
+    down = route(end_near(1237, 1092), shenfield)
+    # By the crossover at Shenfield onto the track to London, and along that one.
+    via = [shenfield, end_near(8743, 5570), end_near(8648, 5162), end_near(545, 648)]
+    up = [p for i, (a, b) in enumerate(zip(via, via[1:])) for p in route(a, b)[1 if i else 0:]]
+    print("down", round(LineString(down).length), "up", round(LineString(up).length))
 
 
-down = extend(end_near(1237, 1092), down, True)
-up = extend(end_near(545, 648), up, False)
+    def extend(node, pts, front):
+        """Carries a line on, straight ahead, to the edge of the map."""
+        while area.contains(Point(pts[0] if front else pts[-1])):
+            a, b = (pts[1], pts[0]) if front else (pts[-2], pts[-1])
+            best = max(
+                ((to, p) for to, p in links[node] if len(p) > 1),
+                key=lambda t: ((b[0] - a[0]) * (t[1][1][0] - b[0]) + (b[1] - a[1]) * (t[1][1][1] - b[1]))
+                / (math.hypot(b[0] - a[0], b[1] - a[1]) * math.hypot(t[1][1][0] - b[0], t[1][1][1] - b[1])),
+            )
+            node = best[0]
+            pts = [*best[1][::-1], *pts[1:]] if front else [*pts, *best[1][1:]]
+        return pts
 
 
-def clipped(pts):
-    g = LineString(pts).intersection(area)
-    g = max(getattr(g, "geoms", [g]), key=lambda p: p.length)
-    return [list(lonlat(*p)) for p in g.simplify(0.05).coords]
+    down = extend(end_near(1237, 1092), down, True)
+    up = extend(end_near(545, 648), up, False)
 
 
-tile = lambda name: json.load(open(f"public/data/tiles/{name}.json"))["street"]["platforms"]
-gidea = tile("0_0") + tile("0_1")
-platform = lambda all_, ref: next(p["g"] for p in all_ if p["ref"] == ref)
-stations = [
-    {"name": "Romford", "down": platform(tile("-3_-1"), "5"), "up": platform(tile("-3_-1"), "4")},
-    {"name": "Gidea Park", "down": platform(gidea, "4"), "up": platform(gidea, "3")},
-    {"name": "Harold Wood", "down": platform(tile("4_3"), "4"), "up": platform(tile("4_3"), "3")},
-    {"name": "Brentwood", "down": platform(street["platforms"], "4"), "up": platform(street["platforms"], "3")},
-    {"name": "Shenfield", "down": platform(tile("17_11"), "5"), "up": platform(tile("17_11"), "5")},
-]
-railway = {"down": clipped(down), "up": clipped(up)[::-1], "stations": stations}
+    def clipped(pts):
+        g = LineString(pts).intersection(area)
+        g = max(getattr(g, "geoms", [g]), key=lambda p: p.length)
+        return [list(lonlat(*p)) for p in g.simplify(0.05).coords]
 
-for s in stations:
-    for way in ("down", "up"):
-        to = [LineString([m for m in (((x - W) * KX, (y - S) * KY) for x, y in g)]) for g in (railway[way], s[way])]
-        print(s["name"], way, "platform", round(to[0].distance(to[1]), 1), "m from the track")
 
-with open("public/data/network.json", "w") as f:
+    tile = lambda name: json.load(open(f"public/data/tiles/{name}.json"))["street"]["platforms"]
+    gidea = tile("0_0") + tile("0_1")
+    platform = lambda all_, ref: next(p["g"] for p in all_ if p["ref"] == ref)
+    stations = [
+        {"name": "Romford", "down": platform(tile("-3_-1"), "5"), "up": platform(tile("-3_-1"), "4")},
+        {"name": "Gidea Park", "down": platform(gidea, "4"), "up": platform(gidea, "3")},
+        {"name": "Harold Wood", "down": platform(tile("4_3"), "4"), "up": platform(tile("4_3"), "3")},
+        {"name": "Brentwood", "down": platform(street["platforms"], "4"), "up": platform(street["platforms"], "3")},
+        {"name": "Shenfield", "down": platform(tile("17_11"), "5"), "up": platform(tile("17_11"), "5")},
+    ]
+    railway = {"down": clipped(down), "up": clipped(up)[::-1], "stations": stations}
+
+    for s in stations:
+        for way in ("down", "up"):
+            to = [LineString([m for m in (((x - W) * KX, (y - S) * KY) for x, y in g)]) for g in (railway[way], s[way])]
+            print(s["name"], way, "platform", round(to[0].distance(to[1]), 1), "m from the track")
+
+with open(f"{city.data}/network.json", "w") as f:
     json.dump(
-        {"roads": roads, "exits": exits, "signals": [lonlat(p.x, p.y) for p in signals], "railway": railway},
+        {"roads": roads, "exits": exits, "signals": [lonlat(p.x, p.y) for p in signals],
+         **({"railway": railway} if railway else {})},
         f, separators=(",", ":"),
     )
     print(len(roads), "roads,", sum(len(r) // 2 for r in roads), "points,", len(signals), "signals,", f.tell() // 1000, "kB")
 
 # --- Bus lines ------------------------------------------------------------------------------
-well_inside = area.buffer(-300)  # nearer the edge, the roads a bus turns round on may be cut off
-stops = {"1500IM1249": ("Eagle Way", 0.2999, 51.600666)}  # only on bustimes.org
+well_inside = area.buffer(-300 if BRENTWOOD else -40)  # nearer the edge, the roads a bus turns round on may be cut off
+stops = {"1500IM1249": ("Eagle Way", 0.2999, 51.600666)} if BRENTWOOD else {}  # only on bustimes.org
 for i in layer("infrastructure"):
     tags = dict(i["source_tags"] or [])
     if i["class"] not in ("bus_stop", "platform") or "naptan:AtcoCode" not in tags:
@@ -330,8 +417,16 @@ for i in layer("infrastructure"):
         for code in tags["naptan:AtcoCode"].split(";"):
             stops[code.strip().upper()] = (name, *lonlat(g.x, g.y))
 
+if not BRENTWOOD:
+    stops = {
+        c: (name or "Zastávka", lon, lat) for c, (name, lon, lat) in told["stops"].items()
+        if well_inside.contains(Point((lon - W) * KX, (lat - S) * KY))
+        # The roads by Patrónka and Hroboňova only join the rest beyond the edge of the map.
+        and not (lon < 17.0915 and lat > 48.1595)
+    }
+
 # A stop in a street that only joins the rest beyond the map cannot be served.
-road_lines = [LineString([((x - W) * KX, (y - S) * KY) for x, y in w[2]]) for w in ways]
+road_lines = [LineString([((x - W) * KX, (y - S) * KY) for x, y in pts]) for pts in [w[2] for w in ways] + [t[1] for t in tracks]]
 road_tree = STRtree(road_lines)
 stops = {
     c: s for c, s in stops.items()
@@ -370,7 +465,7 @@ def close(a, b):
 
 
 lines, used = [], set()
-for row in open("tools/osm/bus_lines.txt"):
+for row in open("tools/osm/bus_lines.txt") if BRENTWOOD else []:
     row = row.strip()
     if not row or row.startswith("#"):
         continue
@@ -379,13 +474,31 @@ for row in open("tools/osm/bus_lines.txt"):
         lines.append({"no": no, "ends": ends, "operator": operator, "buses": int(buses), **({"doubleDecker": True} if double else {}), "trips": []})
     else:
         lines[-1]["trips"] += trips_of(row.split(","))
+for t in [] if BRENTWOOD else told["lines"]:
+    # The longest stretch on the map each way, and enough vehicles for one every ten minutes or so.
+    ways_ = [max(trips_of(w["stops"]), key=len, default=[]) for w in t["ways"]]
+    trips = []
+    for w in sorted(ways_, key=lambda x: -len(x)):
+        there = {stops[c][0] for c in w if c}
+        if len(w) > 3 and len(trips) < 2 and not any(w[-1] == x[-1] or w[0] == x[0] != "" for x in trips):
+            trips.append(w)
+    if not trips:
+        continue
+    far = max(t["ways"], key=lambda w: len(w["stops"]))
+    lines.append({
+        "no": t["no"], "ends": f"{far['from']} – {far['to']}", "operator": "DPB",
+        "buses": max(2, min(6, round(sum(map(len, trips)) / 8))),
+        **({"tram": True} if t["kind"] == "tram" else {}), "trips": trips,
+    })
 for l in lines:
     # A bus that ends its trip where the next one starts simply carries on.
     joined = True
     while joined:
         joined = False
         for a in l["trips"]:
-            b = next((b for b in l["trips"] if b is not a and close(a[-1], b[0])), None)
+            # A tram that changes ends at a terminus cannot be driven round, so it starts afresh.
+            turns = l.get("tram") and a[-1] and stops[a[-1]][0] == "Južné mesto"
+            b = next((b for b in l["trips"] if b is not a and close(a[-1], b[0]) and not turns), None)
             if b:
                 l["trips"].remove(b)
                 a += b[1:] if a[-1] == b[0] else b
@@ -394,10 +507,10 @@ for l in lines:
     l["trips"] = [t + [t[0]] if close(t[0], t[-1]) and t[0] != t[-1] else t for t in l["trips"]]
     used |= {c for t in l["trips"] for c in t if c}
     print(l["no"], [f"{'>' if not t[0] else ''}{len(t)}{'>' if not t[-1] else ''}{' round' if t[0] and t[0] == t[-1] else ''}" for t in l["trips"]])
-with open("src/game/busLines.json", "w") as f:
+with open(city.lines, "w") as f:
     f.write('{\n  "stops": {\n')
-    f.write(",\n".join(f"    {json.dumps(c)}: {json.dumps(stops[c])}" for c in sorted(used)))
+    f.write(",\n".join(f"    {json.dumps(c)}: {json.dumps(stops[c], ensure_ascii=False)}" for c in sorted(used)))
     f.write('\n  },\n  "lines": [\n')
-    f.write(",\n".join("    " + json.dumps(l) for l in lines))
+    f.write(",\n".join("    " + json.dumps(l, ensure_ascii=False) for l in lines))
     f.write("\n  ]\n}\n")
 print(len(used), "stops on", len(lines), "lines")

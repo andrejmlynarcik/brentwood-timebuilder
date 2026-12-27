@@ -2,23 +2,25 @@
 // a change to src/game/dealers.ts, after lamps.ts and hidden.ts, and after adding a GLB model of a
 // dealership:
 //   bun tools/osm/forecourts.ts
-import { readdirSync, writeFileSync } from "node:fs";
-import type { Raw } from "../../src/game/data";
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { ofCity } from "../../src/game/city";
 import { DEALER_PLOTS } from "../../src/game/dealers";
 import { planForecourts } from "../../src/game/forecourtPlanner";
-import hidden from "../../src/game/hiddenSpots.json";
 import { lampsIn, type PackedLamps } from "../../src/game/lamps";
 import type { TileData } from "../../src/game/tileLoader";
 import type { LL } from "../../src/game/traffic";
-import { ground, read } from "./ground";
+import { DIR, ground, oldTown, read } from "./ground";
+
+const FOLDER = `src/game${ofCity({ brentwood: "", bratislava: "/bratislava" })}`;
+const hidden = JSON.parse(readFileSync(`${FOLDER}/hiddenSpots.json`, "utf8")) as number[][];
 
 const packed = read<PackedLamps>("lamps.json");
 const lamps = Object.keys(packed).flatMap((id) => lampsIn(packed, id));
 // The outlines of the dealerships, as the same objects that are on the ground.
 const outlines = new Map(ground.plots.map((p) => [JSON.stringify(p.g), p.g]));
 const plots = [
-  ...read<Raw>("brentwood.json").plots.map((p, id) => ({ ...p, id })),
-  ...readdirSync("public/data/tiles")
+  ...oldTown.plots.map((p, id) => ({ ...p, id })),
+  ...readdirSync(`${DIR}/tiles`)
     .filter((f) => f !== "index.json")
     .flatMap((f) => read<TileData>(`tiles/${f}`).plots),
 ];
@@ -32,7 +34,7 @@ const found = planForecourts(
   lamps,
   hidden.map(([x, y]) => [x, y] as LL),
 );
-writeFileSync("src/game/forecourts.json", JSON.stringify(found) + "\n");
+writeFileSync(`${FOLDER}/forecourts.json`, JSON.stringify(found) + "\n");
 const bare = sites.filter((s) => !found.some((f) => f.plot === s.id));
 console.log(
   found.reduce((n, f) => n + f.cars.length, 0),

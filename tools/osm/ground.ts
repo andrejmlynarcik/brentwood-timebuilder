@@ -5,14 +5,20 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { GLB_MODELS } from "../../src/game/glbModels";
 import type { LampGround } from "../../src/game/lampPlanner";
-import type { Raw, RawStreet } from "../../src/game/data";
+import { CITY } from "../../src/game/city";
+import { NO_OLD_TOWN, type Raw, type RawStreet } from "../../src/game/data";
 import type { TileData } from "../../src/game/tileLoader";
 import { KX, KY, buildGraph, networkFrom, type LL } from "../../src/game/traffic";
 
-export const DIR = "public/data";
+export const DIR = `public/${CITY.data}`;
 export const read = <T>(f: string) => JSON.parse(readFileSync(`${DIR}/${f}`, "utf8")) as T;
-const base = read<Raw>("brentwood.json");
-const street = read<RawStreet>("brentwood-street.json");
+// Only Brentwood has an old town outside its tiles.
+export const oldTown = CITY.id === "brentwood" ? read<Raw>("brentwood.json") : NO_OLD_TOWN;
+const base = oldTown;
+const street: Pick<RawStreet, "stops" | "lamps" | "platforms" | "tracks"> =
+  CITY.id === "brentwood"
+    ? read<RawStreet>("brentwood-street.json")
+    : { stops: [], lamps: [], platforms: [], tracks: [] };
 const tiles = readdirSync(`${DIR}/tiles`)
   .filter((f) => f !== "index.json")
   .sort()

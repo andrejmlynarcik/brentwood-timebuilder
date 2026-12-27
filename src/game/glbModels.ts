@@ -1,6 +1,8 @@
 // Hand-made 3D models (GLB) that replace a landmark's procedural model once it is built.
 // Pure data: no React, no map imports.
 
+import { BRATISLAVA_MODELS } from "./bratislava/models";
+import { ofCity } from "./city";
 export interface GlbModel {
   url: string; // served from public/
   at: [number, number]; // lng, lat of the model origin (footprint centre, ground level)
@@ -36,7 +38,7 @@ const ST_GEORGES_CREDIT =
 
 // Keyed by landmark id, by plot name for other named buildings, or by "#<plot id>" for
 // unnamed plots in brentwood.json.
-export const GLB_MODELS: Record<string, GlbModel> = {
+const BRENTWOOD: Record<string, GlbModel> = {
   cathedral: {
     url: "/models/cathedral_int.glb",
     at: [0.3065106, 51.6196805],
@@ -7866,6 +7868,7 @@ export const GLB_MODELS: Record<string, GlbModel> = {
   // Shell Warley Hill
   "#145005": { url: "/models/pt_145005.glb", at: [0.297689, 51.607261], rotation: 0 },
 };
+export const GLB_MODELS = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_MODELS });
 
 /** Heights of the central Brentwood models (bc_*) were measured from Environment Agency LIDAR. */
 export const EA_LIDAR_CREDIT =

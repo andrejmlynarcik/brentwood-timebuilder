@@ -215,7 +215,9 @@ export function buildGraph(net: Network): Graph {
     return best < 0 ? [] : [best];
   };
   const signals = buildSignals({ pos, adj, near }, (net.signals ?? []).flatMap(nearest));
-  const exits = (net.exits ?? []).flatMap((p) => index.get(`${p[0]},${p[1]}`) ?? []);
+  const exits = (net.exits ?? []).flatMap((p) =>
+    ["", "t"].flatMap((of) => index.get(`${of}${p[0]},${p[1]}`) ?? []),
+  );
   return { pos, origin, adj, signals, exits, near, tracks };
 }
 

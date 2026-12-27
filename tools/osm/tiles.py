@@ -1,11 +1,14 @@
 """Turns the Overture layers from overture_download.py into one file per map tile,
-public/data/tiles/<col>_<row>.json. The grid is the one in src/game/grid.ts.
+public/data/tiles/<col>_<row>.json. The grid is the one in src/game/city.ts.
 Usage: pip install pyarrow shapely && python3 tools/osm/tiles.py <folder>
 Then:  bun tools/osm/index.ts   (writes public/data/tiles/index.json)
 
 brentwood.json is never changed: saved games use its plot ids and buses use its road indexes.
 Tiles only hold what that file lacks. New plot ids start at 10000 and are kept when this runs
 again, by matching each plot with the one that stood in the same place before.
+
+Bratislava (CITY=bratislava) has no such file: its tiles hold everything, and its ids start at a
+million. What else is different there is in slovak.py.
 """
 import collections, glob, json, math, os, re, sys
 import pyarrow.parquet as pq
@@ -13,12 +16,13 @@ import shapely
 from shapely import STRtree, wkb
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.ops import unary_union
+import slovak
+from cities import DX, DY, KX, KY, NAME, S, W, city
 
-W, S, DX, DY = 0.2016, 51.5775, 0.0072, 0.0045
-COLS, ROWS = range(-9, 37), range(-13, 32)
-KX, KY = 69200, 110540  # metres per degree, as in src/game/traffic.ts
-FIRST_ID = 10000
-OUT = "public/data/tiles"
+SLOVAK = NAME == "bratislava"
+COLS, ROWS = city.cols, city.rows
+FIRST_ID = city.first_id
+OUT = f"{city.data}/tiles"
 # The perimeter: everything between these places, and this far around each of them.
 PERIMETER = [
     (0.2202, 51.6049), (0.2310, 51.5936), (0.2872, 51.6401), (0.3019, 51.6202),
@@ -28,11 +32,14 @@ REACH_M = 1700
 # And everything as far from the middle of Brentwood as the far side of Romford.
 MIDDLE, RADIUS_M = (0.3020, 51.6202), 11300
 # Inside this box brentwood.json already has every road, green space and pond.
-COMPLETE = (0.2870, 51.6085, 0.3205, 51.6265)
+COMPLETE = (0.2870, 51.6085, 0.3205, 51.6265) if not SLOVAK else (W, S, W, S)
 
 src = sys.argv[1]
-base = json.load(open("public/data/brentwood.json"))
-street = json.load(open("public/data/brentwood-street.json"))
+base = {"plots": [], "roads": [], "rail": [], "water": []}
+street = {"stops": [], "signals": [], "lamps": []}
+if not SLOVAK:
+    base = json.load(open("public/data/brentwood.json"))
+    street = json.load(open("public/data/brentwood-street.json"))
 
 
 def layer(name):
@@ -60,12 +67,16 @@ def m_point(lon, lat):
 
 
 TW, TH = DX * KX, DY * KY
-hull = MultiPoint([m_point(*p) for p in PERIMETER]).convex_hull.buffer(REACH_M).union(m_point(*MIDDLE).buffer(RADIUS_M))
+if SLOVAK:
+    district = {name_of(d): geom(d) for d in layer("division_area") if name_of(d) in city.districts}
+    hull = unary_union(list(district.values()))
+else:
+    hull = MultiPoint([m_point(*p) for p in PERIMETER]).convex_hull.buffer(REACH_M).union(m_point(*MIDDLE).buffer(RADIUS_M))
 cells = {}
 for col in COLS:
     for row in ROWS:
         cell = box(col * TW, row * TH, (col + 1) * TW, (row + 1) * TH)
-        if hull.intersects(cell.centroid):
+        if hull.intersects(cell.centroid) or SLOVAK and hull.intersection(cell).area > 0.3 * cell.area:
             cells[(col, row)] = cell
 tiles = {k: {"roads": [], "rail": [], "water": [], "plots": [], "street": collections.defaultdict(list)} for k in cells}
 keys = list(cells)
@@ -75,7 +86,7 @@ cell_tree = STRtree([cells[k] for k in keys])
 def tile_at(p):
     # Go through the rounded lon, lat so that this always agrees with tileIdAt in grid.ts.
     lon, lat = lonlat(p.x, p.y)
-    k = ((round(lon * 1e6) - 201_600) // 7_200, (round(lat * 1e6) - 51_577_500) // 4_500)
+    k = ((round(lon * 1e6) - city.west) // city.step[0], (round(lat * 1e6) - city.south) // city.step[1])
     return k if k in cells else None
 
 
@@ -113,7 +124,7 @@ def polygons(g):
     return [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon"]
 
 
-complete = box(*m_point(*COMPLETE[:2]).coords[0], *m_point(*COMPLETE[2:]).coords[0])
+complete = Polygon() if SLOVAK else box(*m_point(*COMPLETE[:2]).coords[0], *m_point(*COMPLETE[2:]).coords[0])
 
 # --- Roads and rail -----------------------------------------------------------------------
 CLASS = {
@@ -158,6 +169,13 @@ for s in segments:
             geom(s), old_roads[cls == 3],
             lambda t, pts: t["roads"].append([cls, pts, name] if name else [cls, pts]),
         )
+
+if SLOVAK:
+    drawn = unary_union([LineString([m_point(*p).coords[0] for p in pts]) for t in tiles.values() for pts in t["rail"]]).buffer(1)
+    for pts in json.load(open("tools/osm/bratislava/lines.json"))["tracks"]:
+        g = LineString([m_point(*p).coords[0] for p in pts])
+        if g.difference(drawn).length > 0.5 * g.length:
+            add_line(g, old_rail, lambda t, pts: t["rail"].append(pts))
 
 # --- Water --------------------------------------------------------------------------------
 STREAM_HALF_M = {"river": 2.5, "stream": 0.8}
@@ -205,7 +223,7 @@ NOT_PUBLIC = {"educational_service", "civic_organization", "social_or_community_
 STANDALONE = {"place_of_worship", "place_of_learning", "alcoholic_beverage_venue", "hospital", "fueling_station", "library"}
 
 # What a name says about a building that the map data only calls a building.
-SAYS = [
+SAYS = slovak.SAYS if SLOVAK else [
     ("civic", r"church|chapel|methodist|baptist|kingdom hall|parish|village hall|community|scouts?\b|surgery|clinic|"
               r"practi[cs]e|medical|dental|library|school|academy|nursery|pre-?school|college|visitor|pavilion|"
               r"^st\.? |^saint |tennis|football|cricket|swimming|\bhall$"),
@@ -245,6 +263,8 @@ for p in layer("place"):
     path = (p["taxonomy"] or {}).get("hierarchy") or []
     if not path or p["operating_status"] == "permanently_closed" or p["confidence"] < 0.7 or not name_of(p):
         continue
+    if SLOVAK and slovak.NOT_NAMES.search(name_of(p)):
+        continue
     if {s["dataset"] for s in p["sources"]} <= {"Overture", "BrightQuery"}:  # company registrations
         continue
     sub = path[1] if len(path) > 1 else ""
@@ -283,6 +303,9 @@ def business(g, area, zone, housing):
     return best and best[1]
 
 
+if SLOVAK:
+    heights = slovak.Heights(layer("building"), layer("building_part"), geom)
+    old_town = next(geom(d) for d in layer("division_area") if name_of(d) == "Vnútorné mesto")
 new_plots = []  # (tile, plot without id, centre)
 for b in layer("building"):
     if b["is_underground"]:
@@ -302,6 +325,8 @@ for b in layer("building"):
         zone = zones[hit[0]][0] if len(hit) else None
         housing = KIND.get(cls) == "home"
         name = "" if housing else name_of(b)
+        if SLOVAK and slovak.NOT_NAMES.search(name):
+            name = ""
         shop = business(g, area, zone, housing)
         if cls in KIND:
             kind = KIND[cls]
@@ -323,15 +348,20 @@ for b in layer("building"):
         name = RENAMED.get(name, name)
         if name and kind in ("home", "generic"):
             kind = says(name) or kind
-        h = max(HEIGHT[kind], min(40, b["height"] or 0))
+        h = heights.of(b, g, kind) if SLOVAK else max(HEIGHT[kind], min(40, b["height"] or 0))
+        look = SLOVAK and slovak.style(
+            b, lonlat(c.x, c.y), area, h, kind, old_town.contains(c), district[city.districts[1]].contains(c)
+        )
         g = g.simplify(0.3)
         plot = {"k": kind, "h": round(h, 1), "a": round(area), "c": lonlat(c.x, c.y), "g": ring(Polygon(g.exterior))}
         if name:
             plot["n"] = name
+        if look:
+            plot["y"] = look
         new_plots.append((k, plot))
 
-# --- Buildings Overture misses, drawn by hand (tools/osm/extra_plots.json) -------------------
-for extra in json.load(open(os.path.join(os.path.dirname(__file__), "extra_plots.json"))):
+# --- Buildings Overture misses, drawn by hand (extra_plots.json) -------------------
+for extra in json.load(open(city.extra)):
     plot = {k: v for k, v in extra.items() if k != "why"}
     new_plots.append((tile_at(m_point(*plot["c"])), plot))
 
@@ -437,7 +467,9 @@ for i in layer("infrastructure"):
 
 # --- Areas -----------------------------------------------------------------------------------
 places = []
-for d in layer("division"):
+for name, lon, lat in slovak.AREAS if SLOVAK else []:
+    places.append((m_point(lon, lat), name))
+for d in layer("division") if not SLOVAK else []:
     # Skip combined parishes and the housing estates inside a town.
     if d["subtype"] in ("locality", "macrohood") and " and " not in name_of(d):
         places.append((geom(d), name_of(d).replace("Pilgrims' Hatch", "Pilgrims Hatch")))

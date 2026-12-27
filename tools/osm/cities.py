@@ -1,0 +1,28 @@
+"""What the map scripts need to know about each city. Say which one with the environment variable
+CITY, as the scripts in TypeScript do (src/game/city.ts, which holds the same grid):
+    CITY=bratislava python3 tools/osm/tiles.py <folder>
+"""
+import os
+from types import SimpleNamespace
+
+NAME = os.environ.get("CITY", "brentwood")
+KY = 110540  # metres per degree of latitude, as in src/game/traffic.ts
+
+CITIES = {
+    "brentwood": SimpleNamespace(
+        west=201_600, south=51_577_500, step=(7_200, 4_500), cols=range(-9, 37), rows=range(-13, 32),
+        kx=69200, data="public/data", first_id=10_000, lines="src/game/busLines.json",
+        extra="tools/osm/extra_plots.json",
+    ),
+    "bratislava": SimpleNamespace(
+        west=17_047_400, south=48_078_000, step=(6_700, 4_500), cols=range(0, 17), rows=range(0, 23),
+        kx=74280, data="public/data/bratislava", first_id=1_000_000,  # so that no id means two plots
+        lines="src/game/bratislava/busLines.json", extra="tools/osm/bratislava/extra_plots.json",
+        bbox=(17.040, 48.075, 17.160, 48.180),
+        districts=("Bratislava-Staré Mesto", "Bratislava-Petržalka"),
+    ),
+}
+city = CITIES[NAME]
+W, S = city.west / 1e6, city.south / 1e6
+DX, DY = city.step[0] / 1e6, city.step[1] / 1e6
+KX = city.kx

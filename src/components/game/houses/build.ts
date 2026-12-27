@@ -4,6 +4,7 @@
 // Pure TypeScript: no three.js and no map imports.
 import type { DrawnPlot } from "@/game/rules";
 import { modelOf, type Common, type Part } from "../models";
+import { slovakSite, wallsOf } from "./slovak";
 import { MAT, Mesh, WIN, type P2, type P3, type Skin } from "./mesh";
 import {
   area,
@@ -27,12 +28,12 @@ const LEAD = "#6b6f78";
 const FELT = "#77736b";
 
 /** A steady number from 0 to 1 for a plot; `salt` gives independent ones. */
-const chance = (id: number, salt: number): number => {
+export const chance = (id: number, salt: number): number => {
   let x = Math.imul(id + 1, 374761393) ^ Math.imul(salt + 7, 668265263);
   x = Math.imul(x ^ (x >>> 13), 1274126177);
   return ((x ^ (x >>> 16)) >>> 0) / 4294967296;
 };
-const choose = <T>(list: readonly T[], r: number): T =>
+export const choose = <T>(list: readonly T[], r: number): T =>
   list[Math.min(list.length - 1, Math.floor(r * list.length))] as T;
 const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
@@ -139,7 +140,16 @@ function pitchedRoof(m: Mesh, [a, b, c, d]: Rect, r: Roof): void {
 }
 
 /** A small upright box lined up with a direction. */
-function box(m: Mesh, at: P2, dir: P2, hu: number, hv: number, z0: number, z1: number, s: Skin) {
+export function box(
+  m: Mesh,
+  at: P2,
+  dir: P2,
+  hu: number,
+  hv: number,
+  z0: number,
+  z1: number,
+  s: Skin,
+) {
   const p = (u: number, v: number): P2 => [
     at[0] + dir[0] * u - dir[1] * v,
     at[1] + dir[1] * u + dir[0] * v,
@@ -147,7 +157,7 @@ function box(m: Mesh, at: P2, dir: P2, hu: number, hv: number, z0: number, z1: n
   m.prism([p(-hu, -hv), p(hu, -hv), p(hu, hv), p(-hu, hv)], z0, z1, s);
 }
 
-function chimney(m: Mesh, at: P2, ridge: P2, z0: number, z1: number, col: string, pots = 2) {
+export function chimney(m: Mesh, at: P2, ridge: P2, z0: number, z1: number, col: string, pots = 2) {
   box(m, at, ridge, 0.32, 0.55, z0, z1, { col, mat: MAT.brick });
   const clay: Skin = { col: TERRACOTTA, mat: MAT.plain };
   for (let i = 0; i < pots; i++) {
@@ -160,11 +170,11 @@ function chimney(m: Mesh, at: P2, ridge: P2, z0: number, z1: number, col: string
   }
 }
 
-const on = (e: Edge, u: number, out = 0): P2 => [
+export const on = (e: Edge, u: number, out = 0): P2 => [
   e.a[0] + ((e.b[0] - e.a[0]) * u) / e.w + e.n[0] * out,
   e.a[1] + ((e.b[1] - e.a[1]) * u) / e.w + e.n[1] * out,
 ];
-const dirOf = (e: Edge): P2 => [(e.b[0] - e.a[0]) / e.w, (e.b[1] - e.a[1]) / e.w];
+export const dirOf = (e: Edge): P2 => [(e.b[0] - e.a[0]) / e.w, (e.b[1] - e.a[1]) / e.w];
 
 /** A bay window with slanting cheeks and a small roof of its own. */
 function bayWindow(m: Mesh, e: Edge, u: number, w: number, z1: number, wall: Skin, roof: Skin) {
@@ -383,7 +393,7 @@ const partyAt = (s: Site, p: P2, q: P2): boolean => {
 };
 
 /** Puts roofs on a building and returns the main one's rectangle and rise. */
-function roofOver(
+export function roofOver(
   m: Mesh,
   s: Site,
   z: number,
@@ -578,7 +588,7 @@ const asEdge = (a: P2, b: P2): Edge => {
 };
 
 /** A flat roof behind a low parapet. */
-function parapet(m: Mesh, ring: P2[], z: number, coping: string): void {
+export function parapet(m: Mesh, ring: P2[], z: number, coping: string): void {
   const inner = inset(ring, 0.35);
   ring.forEach((a, i) => {
     const j = (i + 1) % ring.length;
@@ -889,6 +899,7 @@ export function buildSite(m: Mesh, s: Site, origin: [number, number]): void {
   const across = Math.min(...sidesOf(s));
   m.begin(Math.floor(chance(plot.id, 0) * 127), lightOrder(plot.id));
   if (plot.dealer) showroom(m, s);
+  else if (plot.y && !plot.garage && plot.k !== "landmark") slovakSite(m, s);
   else if (typeof model !== "string") fromParts(m, s, model, metresFrom(origin));
   else if (model === "small") outbuilding(m, s);
   else if (model === "home" && size < 700 && across < 15) house(m, s);
@@ -934,7 +945,7 @@ export function tapParts(p: DrawnPlot): Part[] {
     ];
   }
   const storeys = p.dealer ? 1 : Math.min(4, storeysOf(p.h));
-  const walls = model === "small" ? 1.7 : storeys * STOREY - 0.2;
+  const walls = model === "small" ? 1.7 : p.y ? wallsOf(p) - 0.4 : storeys * STOREY - 0.2;
   const small = Math.min(
     ...sidesOf({
       ring,

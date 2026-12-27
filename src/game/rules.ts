@@ -22,6 +22,8 @@ export interface Plot {
 
 /** A plot with its outline, which only the map needs. */
 export interface DrawnPlot extends Plot {
+  /** What it looks like, in Bratislava: see houses/slovak.ts. */
+  y?: "p" | "f" | "m" | "g" | "t" | "o" | "v";
   g: [number, number][];
 }
 

@@ -7,7 +7,8 @@
 // the name alone does not (by plot id, and by name for shops without a plot of their own). townAt
 // gives the middle of a town whose most shops are elsewhere, as in a retail park.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
-import type { Raw } from "../../src/game/data";
+import { CITY } from "../../src/game/city";
+import { NO_OLD_TOWN, type Raw } from "../../src/game/data";
 import { GLB_MODELS, glbModelFor } from "../../src/game/glbModels";
 import { withDealer } from "../../src/game/dealers";
 import { withFuel } from "../../src/game/fuel";
@@ -30,7 +31,8 @@ import {
 import type { TileData } from "../../src/game/tileLoader";
 import { KX, KY, type LL } from "../../src/game/traffic";
 
-const DATA = "public/data";
+const DATA = `public/${CITY.data}`;
+const BRENTWOOD = CITY.id === "brentwood";
 const read = <T>(path: string) => JSON.parse(readFileSync(path, "utf8")) as T;
 
 const extras = read<{
@@ -38,7 +40,7 @@ const extras = read<{
   pubPlots: Record<string, string>;
   pubNames: string[];
   townAt: Record<string, LL>;
-}>("tools/osm/extra_names.json");
+}>(BRENTWOOD ? "tools/osm/extra_names.json" : "tools/osm/bratislava/extra_names.json");
 const fileOf = (url: string) => url.replace("/models/", "");
 
 const tiles = new Map(
@@ -47,9 +49,9 @@ const tiles = new Map(
     .sort()
     .map((f) => [f.slice(0, -5), read<TileData>(`${DATA}/tiles/${f}`)] as const),
 );
-const areaAt = (c: LL) => tiles.get(tileIdAt(c) ?? "")?.area ?? "Brentwood";
+const areaAt = (c: LL) => tiles.get(tileIdAt(c) ?? "")?.area ?? CITY.name;
 
-const old = read<Raw>(`${DATA}/brentwood.json`);
+const old = BRENTWOOD ? read<Raw>(`${DATA}/brentwood.json`) : NO_OLD_TOWN;
 const plots: { area: string; plot: Plot }[] = [
   ...old.plots.map((p, id) => ({
     plot: withFuel(withDealer(withGarage(withPub({ ...p, id })))),
@@ -116,7 +118,7 @@ interface Sign {
   from: LL;
   to: LL;
 }
-const signs = readdirSync("tools/signs")
+const signs = (BRENTWOOD ? readdirSync("tools/signs") : [])
   .filter((f) => f.endsWith(".json") && f !== "glyphs.json")
   .flatMap((f) => Object.entries(read<Record<string, Sign[]>>(`tools/signs/${f}`)))
   .flatMap(([file, list]) => {
@@ -145,7 +147,9 @@ const places = plots.flatMap(({ plot, area }) => {
   return placeFrom({ plot, area }).map((p) => (isPub ? { ...p, kind: "pub" as const } : p));
 });
 
-const street = read<{ station?: { c: LL; name: string } }>(`${DATA}/brentwood-street.json`);
+const street: { station?: { c: LL; name: string } } = BRENTWOOD
+  ? read(`${DATA}/brentwood-street.json`)
+  : {};
 const stations = [
   ...(street.station ? [street.station] : []),
   ...[...tiles.values()].flatMap((t) => (t.street?.station ? [t.street.station] : [])),
