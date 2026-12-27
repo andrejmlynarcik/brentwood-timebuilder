@@ -117,6 +117,55 @@ def statue(h, x, y, z, high, mat="Stone"):
     h.turned(mat, x, y, [(0.08 * k, z + 1.46 * k), (0.15 * k, z + 1.62 * k), (0, z + 1.8 * k)], 7)
 
 
+def ball(h, mat, at, rx, ry, rz, u=Vector((1, 0)), n=10, m=5):
+    """A round lump: a head, a helmet, a cloud. rx runs along u."""
+    v = Vector((-u.y, u.x))
+    c = Vector(at)
+    ring = lambda k: [
+        c + Vector((*(u * rx * math.cos(a) * math.sin(k) + v * ry * math.sin(a) * math.sin(k)), -rz * math.cos(k)))
+        for a in (math.pi * 2 * i / n for i in range(n))
+    ]
+    rows = [ring(math.pi * j / m) for j in range(1, m)]
+    foot, top = c - Vector((0, 0, rz)), c + Vector((0, 0, rz))
+    for i in range(n):
+        j = (i + 1) % n
+        h.face(mat, [foot, rows[0][i], rows[0][j]], (0, 0, -1))
+        h.face(mat, [top, rows[-1][i], rows[-1][j]], (0, 0, 1))
+        for lo, hi in zip(rows, rows[1:]):
+            h.face(mat, [lo[i], lo[j], hi[j], hi[i]], (lo[i] + hi[j]) / 2 - c)
+
+
+def limb(h, mat, pts, n=7):
+    """A bent tube through points of (x, y, z, radius): an arm, a banner's pole, a ray."""
+    p = [Vector(q[:3]) for q in pts]
+    rows = []
+    for i, q in enumerate(pts):
+        d = (p[min(i + 1, len(p) - 1)] - p[max(i - 1, 0)]).normalized()
+        a = d.cross(Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))).normalized()
+        b = d.cross(a)
+        rows.append([p[i] + (a * math.cos(t) + b * math.sin(t)) * q[3] for t in (math.pi * 2 * k / n for k in range(n))])
+    for i, (lo, hi) in enumerate(zip(rows, rows[1:])):
+        for k in range(n):
+            j = (k + 1) % n
+            mid = (lo[k] + lo[j] + hi[k] + hi[j]) / 4
+            h.face(mat, [lo[k], lo[j], hi[j], hi[k]], mid - (p[i] + p[i + 1]) / 2)
+    for row, q, d in ((rows[0], p[0], p[0] - p[1]), (rows[-1], p[-1], p[-1] - p[-2])):
+        if (row[0] - row[n // 2]).length > 0.02:
+            h.face(mat, row, d)
+
+
+def figure(h, x, y, z, high, mat="Stone", u=Vector((1, 0)), raised=0.0):
+    """A robed figure with a head, shoulders and arms, facing square to u. raised lifts the right arm."""
+    k = high / 1.8
+    v = Vector((-u.y, u.x))
+    at = lambda a, b, c: (x + (u.x * a + v.x * b) * k, y + (u.y * a + v.y * b) * k, z + c * k)
+    h.turned(mat, x, y, [(0.3 * k, z), (0.34 * k, z + 0.1 * k), (0.23 * k, z + 0.85 * k), (0.2 * k, z + 1.0 * k)], 8)
+    ball(h, mat, at(0, 0, 1.18), 0.27 * k, 0.17 * k, 0.28 * k, u, 8, 4)
+    ball(h, mat, at(0, -0.02, 1.62), 0.12 * k, 0.13 * k, 0.17 * k, u, 8, 4)
+    limb(h, mat, [(*at(-0.25, 0, 1.32), 0.08 * k), (*at(-0.33, -0.1, 1.02), 0.075 * k), (*at(-0.08, -0.26, 1.0), 0.06 * k)], 6)
+    limb(h, mat, [(*at(0.25, 0, 1.32), 0.08 * k), (*at(0.36, -0.12, 1.05 + 0.4 * raised), 0.075 * k), (*at(0.24 + 0.2 * raised, -0.28, 1.1 + 0.85 * raised), 0.06 * k)], 6)
+
+
 def portico(h, w, s, n, gap, z0, z1, deep=2.2, r=0.38, gable=0.0, mat="Trim"):
     """Columns before a wall, a beam, and a gable over them if it has a height."""
     half = gap * (n - 1) / 2 + r * 2
@@ -424,19 +473,39 @@ def trinity(h, s):
 
 
 def jesuit(h, s):
+    """Built as a Protestant church, which had to do without a tower: a wide white front under a great roof."""
     e = 13.5
     h.shell("Wall", s.poly, 0, e)
-    dress(h, s.poly, [(5, 1.7, 5.4, "round", None)], 5.6, e, corner=False, least=6)
-    c0, u, long, wide = axes(s.poly)
-    ends = [w for w in h.walls(s.poly) if abs(w.n.dot(u)) > 0.9 and w.len > 8]
-    ridge = h.roof("Tile", s.poly, e, 0.95, 0.5, [(w.p(0, 0, 0)[:2], w.p(w.len, 0, 0)[:2]) for w in ends], most=12)
-    w = max(ends, key=lambda w: -w.n.x)  # the west front on Františkánske námestie
+    w = facing(h, s.poly, -0.86, -0.51)  # the front on Františkánske námestie
+    dress(h, s.poly, [(5, 1.7, 5.4, "round", "ledge")], 5.6, e, corner=False, only=lambda q: q.n.dot(w.n) < 0.9, least=6)
+    strip = Polygon([w.p(q, 0, d)[:2] for q, d in ((-2, 2), (w.len + 2, 2), (w.len + 2, -0.7), (-2, -0.7))])
+    h.roof("Tile", s.poly.difference(strip), e, 0.95, 0.5, most=12)  # it starts behind the front
     m = w.len / 2
-    h.door(w, m, 2.4, 4.6, "Stone")
-    w.poly("Trim", [(m - 5, e), (m + 5, e), (m + 3.4, e + 5), (m, ridge + 1.6), (m - 3.4, e + 5)], 0, 0.4)
-    h.opening(w, m, e + 1.5, 1.4, 2.8, "Stone", "round", sill=False)
-    x, y, _ = w.p(m, 0, 0.2)
-    h.cross(x, y, ridge + 1.5, 1.8, u=w.a)
+    w.poly("Wall", [(0, e - 0.6), (w.len, e - 0.6), (w.len, e), (w.len - 6, e + 3.6), (6, e + 3.6), (0, e)], -0.9, 0.12)
+    for a, b, z0, z1 in ((0, 6, e, e + 3.6), (w.len, w.len - 6, e, e + 3.6), (6, w.len - 6, e + 3.6, e + 3.6)):
+        w.poly("Trim", [(a, z0 - 0.45), (b, z1 - 0.45), (b, z1 + 0.1), (a, z0 + 0.1)], -1.0, 0.45)
+    w.rect("Plinth", 0, w.len, 0, 0.8, 0, 0.15)
+    for x in (m - 9.6, m - 3.4, m + 3.4, m + 9.6):
+        h.opening(w, x, 5.7, 1.8, 4.2, "Stone", "round", "ledge")
+    for x in (m - 9.6, m, m + 9.6):  # the round windows over them
+        r, z = (1.05, 11.9) if x == m else (0.75, 11.6)
+        h.shape("Stone", w, h.ngon(16, r + 0.22, x, z), 0.2)
+        h.shape("Glass", w, h.ngon(16, r, x, z), 0.23)
+    for x in (m - 4.6, m + 4.6):
+        h.opening(w, x, 1.8, 1.7, 2.6, "Stone", "round")
+    for x in (m - 9.6, m + 9.6):
+        h.door(w, x, 1.8, 3.2, "Stone", arch=False)
+    w.rect("Stone", m - 2.2, m - 1.5, 0, 4.9, 0, 0.35)
+    w.rect("Stone", m + 1.5, m + 2.2, 0, 4.9, 0, 0.35)
+    w.rect("Stone", m - 2.5, m + 2.5, 4.9, 5.4, 0, 0.6)
+    h.door(w, m, 2.4, 4.4, "Stone")
+    x, y, _ = w.p(m, 0, 0.3)
+    for i in range(12):  # the gilded sunburst over the door
+        a = math.pi * 2 * i / 12
+        w.poly("Gold", [(m + math.cos(a + t) * r, 6.9 + math.sin(a + t) * r * 1.2) for r, t in ((0.5, -0.2), (1.15, 0), (0.5, 0.2))], 0.1, 0.3)
+    h.shape("Gold", w, h.ngon(12, 0.55, m, 6.9), 0.32)
+    x, y, _ = w.p(m, 0, -9.5)
+    h.cross(x, y, e + 11.2, 2.6, "Iron", w.a)
 
 
 def franciscan(h, s):
@@ -483,17 +552,37 @@ def clarissine(h, s):
 
 
 def synagogue(h, s):
+    """The street front on Heydukova: seven tall square pillars before a red wall with lattice windows."""
     e = 13
+    w = facing(h, s.poly, 0.76, -0.65, 8)
     h.shell("Wall", s.poly, 0, e)
-    dress(h, s.poly, [(6.2, 1.3, 4.2, "round", None), (1.6, 1.2, 2.2, "flat", None)], 3.0, e)
+    dress(h, s.poly, [(6.2, 1.3, 4.2, "round", None), (1.6, 1.2, 2.2, "flat", None)], 3.0, e, only=lambda q: q.n.dot(w.n) < 0.95)
     h.lid("Flat", s.poly, e)
     h.ring("Trim", tidy_ring(s.poly.exterior.coords), 0, 0.35, e, e + 1.1)
-    w = facing(h, s.poly, -0.7, 0.7, 4)
-    w.rect("Trim", 0, w.len, 5.2, 5.8, 0, 1.4)
-    n = max(3, int(w.len / 1.7))
-    for i in range(n):
-        a, b, _ = w.p(0.5 + (w.len - 1) * i / (n - 1), 0, 1.1)
-        h.column(a, b, 0.32, 0, 5.2)
+    deep, k, top = 2.6, 7, 12.2
+    h.pane("Red", w, 0, w.len, 0, top, 0.04)
+    for i in range(k):
+        x = 0.5 + (w.len - 1) * i / (k - 1)
+        w.rect("Pillar", x - 0.42, x + 0.42, 0, top - 0.5, deep - 0.84, deep)
+        w.rect("Pillar", x - 0.54, x + 0.54, 0, 0.7, deep - 0.96, deep + 0.12)
+        for j in range(1, 6):  # the joints of the blocks
+            z = 0.7 + j * 1.8
+            h.pane("Plinth", w, x - 0.42, x + 0.42, z, z + 0.07, deep + 0.01)
+        w.poly("Pillar", [(x - 0.42, top - 1.3), (x + 0.42, top - 1.3), (x + 0.66, top - 0.5), (x - 0.66, top - 0.5)], deep - 0.96, deep + 0.14)
+        if i < k - 1:
+            m = x + (w.len - 1) / (k - 1) / 2
+            for z, high, kind in ((1.5, 2.9, "flat"), (6.2, 3.8, "round")):
+                h.opening(w, m, z, 0.95, high, "Plinth", kind, bars=False)
+                for t in range(1, int(high / 0.5)):
+                    h.pane("Plinth", w, m - 0.42, m + 0.42, z + t * 0.5 - 0.04, z + t * 0.5 + 0.04, 0.13)
+                h.pane("Plinth", w, m - 0.04, m + 0.04, z + 0.1, z + high - 0.2, 0.135)
+            for t in range(7):  # the railing between the pillars
+                a = x + 0.5 + t * ((w.len - 1) / (k - 1) - 1.0) / 6
+                h.pane("Iron", w, a - 0.03, a + 0.03, 0, 1.6, deep - 0.4)
+            h.pane("Iron", w, x + 0.4, x + (w.len - 1) / (k - 1) - 0.4, 1.45, 1.55, deep - 0.39)
+    w.rect("Pillar", -0.1, w.len + 0.1, top - 0.5, e + 0.5, 0, deep + 0.15)
+    w.rect("Plinth", -0.25, w.len + 0.25, e + 0.5, e + 0.95, -0.2, deep + 0.45)
+    w.rect("Plinth", 0, w.len, 0, 0.25, 0, deep + 0.2)
 
 
 # ------------------------------------------------------------------------------ palaces and halls
@@ -654,23 +743,48 @@ def museum(h, s):
     e = 17.0
     p = tidy(s.poly, 0.4)
     h.shell("Wall", p, 0, e)
-    dress(h, p, [(1.4, 1.5, 2.2, "flat", None), (5.6, 1.6, 2.8, "flat", "ledge"), (10.2, 1.6, 2.6, "flat", None), (14.0, 1.4, 1.5, "flat", None)], 3.6, e, band=(4.6,), least=3)
+    # The front is the west end: a temple gable over tall pillars, with a stone group on either side.
+    left, right = Vector((-44.9, 4.2)), Vector((-43.6, -12.6))
+    w = h.wall(tuple(left), tuple(right))
+    front = Polygon([left, right, right - w.n.to_2d() * 6, left - w.n.to_2d() * 6]).buffer(0.3)
+    dress(h, p, [(1.4, 1.5, 2.2, "flat", None), (5.6, 1.6, 2.8, "flat", "ledge"), (10.2, 1.6, 2.6, "flat", None), (14.0, 1.4, 1.5, "flat", None)],
+          3.6, e, band=(4.6,), least=3, only=lambda q: not front.contains(Point((q.p(0, 0, 0)[0] + q.p(q.len, 0, 0)[0]) / 2, (q.p(0, 0, 0)[1] + q.p(q.len, 0, 0)[1]) / 2)))
     h.roof("Tile", tidy(s.poly.buffer(-1.5, join_style="mitre").buffer(1.5, join_style="mitre", mitre_limit=2), 1.0), e, 0.6, 0.5, most=5)
-    w = facing(h, p, 0, -1, 8)
-    m = w.len / 2
-    w.rect("Stone", m - 7, m + 7, 0, e + 2.4, -4, 1.0)
-    for i in range(5):
-        x = m - 5.4 + i * 2.7
-        w.rect("Trim", x - 0.85, x + 0.85, 5.4, 14.4, 1.0, 1.1)
-        h.pane("Glass", w, x - 0.7, x + 0.7, 5.6, 14.2, 1.14)
-        h.pane("Dark" if i in (1, 2, 3) else "Glass", w, x - 0.8, x + 0.8, 0.8, 4.2, 1.06)
-    x, y, _ = w.p(m, 0, -2)
-    h.block("Stone", (x, y), w.a, 7, 6, e + 2.4, e + 8)
-    h.cone("Copper", [(*q, e + 8) for q in square(x, y, 3.9, w.a)], (x, y, e + 12.5))
+    m, n = w.len / 2, w.len
+    w.rect("Front", 0, n, 0, e + 0.6, -5, 0.9)
+    w.rect("Stone", -0.15, n + 0.15, 0, 1.4, -5, 1.05)
+    w.rect("Stone", -0.1, n + 0.1, 5.6, 6.1, -5, 1.15)
+    for i in range(1, 9):  # the grooves of the ground floor
+        h.pane("Stone", w, 0, n, 1.4 + i * 0.47, 1.45 + i * 0.47, 0.91)
+    for x in (m - 5.0, m - 1.7, m + 1.7, m + 5.0):
+        w.rect("Trim", x - 0.55, x + 0.55, 6.1, 14.6, 0.9, 1.35)
+        w.rect("Trim", x - 0.7, x + 0.7, 14.1, 14.6, 0.9, 1.5)
+    for x in (m - 3.35, m, m + 3.35):
+        h.pane("Frame", w, x - 1.05, x + 1.05, 6.4, 13.8, 0.94)
+        for z0, z1 in ((6.5, 8.6), (8.8, 11.2), (11.4, 13.7)):
+            h.pane("Glass", w, x - 0.95, x - 0.05, z0, z1, 0.97)
+            h.pane("Glass", w, x + 0.05, x + 0.95, z0, z1, 0.97)
+    w.rect("Trim", -0.2, n + 0.2, 14.6, 15.1, -5, 1.3)
+    h.text(w, m, 15.45, 0.95, "SLOVENSKÉ NÁRODNÉ MÚZEUM", "Dark", 0.95, n - 3)
+    w.rect("Trim", -0.5, n + 0.5, e, e + 0.7, -5, 1.7)
+    w.poly("Tile", [(-0.8, e + 0.7), (n + 0.8, e + 0.7), (m, e + 5.6)], -14, 1.7)
+    h.shape("Front", w, [(0.9, e + 1.1), (n - 0.9, e + 1.1), (m, e + 4.8)], 1.75)
+    for a, b in ((-0.9, m), (n + 0.9, m)):
+        w.poly("Trim", [(a, e + 0.7), (a, e + 1.15), (b, e + 6.1), (b, e + 5.5)], 1.2, 2.0)
+    w.rect("Stone", m - 2.9, m + 2.9, 0, 5.2, 0.9, 2.0)  # the porch
+    w.poly("Stone", [(m - 3.1, 5.2), (m + 3.1, 5.2), (m + 1.6, 5.9), (m - 1.6, 5.9)], 0.9, 2.2)
+    h.pane("Wood", w, m - 1.3, m + 1.3, 0.8, 4.4, 2.03)
+    h.pane("Glass", w, m - 1.1, m - 0.1, 1.8, 4.2, 2.06)
+    h.pane("Glass", w, m + 0.1, m + 1.1, 1.8, 4.2, 2.06)
+    for x in (2.0, n - 2.0):
+        w.rect("Stone", x - 1.2, x + 1.2, 6.1, 6.7, 0.9, 2.5)
+        a, b, _ = w.p(x, 0, 1.8)
+        figure(h, a, b, 6.7, 3.0, "Stone", Vector((-w.a.x, -w.a.y)))
+        a, b, _ = w.p(x + 0.8, 0, 1.9)
+        figure(h, a, b, 6.7, 1.7, "Stone", Vector((-w.a.x, -w.a.y)))
+        h.opening(w, x + (0.6 if x < m else -0.6), 2.0, 1.3, 2.2, "Trim")
     for k in (0, 1, 2):
-        w.rect("Pave", m - 7 - k, m + 7 + k, 0, 0.8 - 0.25 * k, 1.0, 2.2 + k)
-    a, b, _ = w.p(m - 10, 0, 9)
-    h.block("Stone", (a, b), w.a, 1.6, 2.6, 0, 2.2)
+        w.rect("Pave", m - 4 - k, m + 4 + k, 0, 0.75 - 0.25 * k, 0.9, 3.0 + k)
 
 
 def market(h, s):
@@ -748,13 +862,31 @@ def station(h, s):
             h.roof("Tile", g, e, slope, 0.5, most=4.5)
         else:
             h.lid("Flat", g, e)
-    # The glass hall of 1988 before the old front.
+    # The glass hall of 1988 before the old front, under two wide sloping roofs of ribbed metal.
     g = Polygon([(-19, -14), (6, -27.5), (12.5, -15.5), (-12.5, -2)])
-    curtain(h, g, 0.0, 7.2, 2.4, "Shop", "Iron", 1.6, 0.3)
-    h.solid_block("Iron", Polygon(g.buffer(1.0, join_style="mitre").exterior), 7.2, 8.0, "Flat")
-    w = facing(h, g, -0.47, -0.88, 8)
-    w.rect("Board", 4, w.len - 4, 8.0, 10.0, -0.3, 0.9)
-    h.text(w, w.len / 2, 8.35, 1.15, "BRATISLAVA HLAVNÁ STANICA", "Letters", 0.95, w.len - 9)
+    curtain(h, g, 0.0, 9.0, 4.5, "Shop", "Iron", 1.6, 0.3)
+    q = [Vector(c) for c in g.exterior.coords[:-1]]
+    mid, u, v = sum(q, Vector((0, 0))) / 4, (q[1] - q[0]).normalized(), (q[2] - q[1]).normalized()
+    long, wide = (q[1] - q[0]).length / 2, (q[2] - q[1]).length / 2
+    # Its back stands against the station, so the roofs reach out only to the front and sides.
+    edge = lambda out: [mid + u * i * (long + out) + v * j for i, j in ((-1, -wide - out), (1, -wide - out), (1, wide), (-1, wide))]
+    for (r0, z0), (r1, z1) in (((2.0, 3.7), (3.6, 4.6)), ((3.6, 4.6), (1.6, 5.7)), ((1.8, 7.7), (4.2, 8.4)), ((4.2, 8.4), (1.4, 10.6))):
+        h.loft("Hall", [(*c, z0) for c in edge(r0)], [(*c, z1) for c in edge(r1)])
+        lo, hi = edge(r0), edge(r1)
+        if r1 < r0:  # the ribs
+            for (a, b), (c, d) in (((lo[i], lo[(i + 1) % 4]), (hi[i], hi[(i + 1) % 4])) for i in (3, 0, 1)):
+                k = int((b - a).length / 1.1)
+                n = Vector(((b - a).y, -(b - a).x)).normalized() * 0.05
+                for t in (i / k for i in range(1, k)):
+                    e, f, g0 = a.lerp(b, t) + n, c.lerp(d, t) + n, (b - a).normalized() * 0.06
+                    h.face("Rib", [(*(e - g0), z0 + 0.03), (*(e + g0), z0 + 0.03), (*(f + g0), z1 + 0.03), (*(f - g0), z1 + 0.03)], (n.x, n.y, 0.03))
+    h.lid("Flat", Polygon(edge(1.35)), 10.62)
+    f = edge(1.4)
+    w = h.wall(tuple(f[0]), tuple(f[1]))
+    h.text(w, w.len / 2, 10.8, 1.5, "BRATISLAVA HLAVNÁ STANICA", "Board", 0.1, w.len - 6)
+    h.pane("Iron", w, 3, w.len - 3, 10.62, 10.8, 0.08)
+    for x in (4 + i * (w.len - 8) / 5 for i in range(6)):
+        h.block("Iron", w.p(x, 0, -0.1)[:2], w.a, 0.1, 0.1, 10.6, 12.2)
 
 
 # ------------------------------------------------------------------------------ the twentieth century and after
@@ -918,18 +1050,35 @@ def parliament(h, s):
 
 # ------------------------------------------------------------------------------ in the squares and over the river
 def ganymede(h, s):
-    """Ganymede's fountain of 1888: the eagle carries the boy off, over four children on fish."""
-    h.turned("Pave", 0, 0, [(4.6, 0), (4.6, 0.3), (4.3, 0.31)], 20)
-    h.turned("Stone", 0, 0, [(4.2, 0.2), (4.2, 0.95), (3.8, 1.0), (3.8, 0.6)], 20)
-    h.turned("Shop", 0, 0, [(3.8, 0.75), (0, 0.751)], 20)
-    h.turned("Stone", 0, 0, [(1.1, 0.6), (0.8, 1.6), (0.6, 2.8), (1.0, 3.2), (1.0, 3.4), (0, 3.41)], 10)
+    """Ganymede's fountain of 1888: the eagle carries the boy off, over a wide bowl and four children on fish."""
+    h.turned("Pave", 0, 0, [(5.3, 0), (5.3, 0.25), (4.9, 0.26)], 28)
+    h.turned("Stone", 0, 0, [(4.8, 0.2), (4.95, 0.45), (4.7, 0.6), (4.75, 0.95), (4.95, 1.05), (4.3, 1.1), (4.3, 0.6)], 28)
+    h.turned("Shop", 0, 0, [(4.3, 0.85), (0, 0.851)], 28)
+    h.turned("Stone", 0, 0, [(1.35, 0.6), (1.35, 1.5), (1.15, 1.6), (0.75, 1.75), (0.6, 2.9), (0.8, 3.2)], 12)
+    h.turned("Stone", 0, 0, [(0.8, 3.2), (1.7, 3.45), (2.3, 3.8), (2.4, 4.0), (2.2, 4.02), (2.1, 3.9)], 28)
+    h.turned("Shop", 0, 0, [(2.1, 3.93), (0, 3.931)], 24)
+    h.turned("Stone", 0, 0, [(0.6, 3.9), (0.45, 4.2), (0.35, 4.9), (0.5, 5.2), (0.5, 5.4), (0.32, 5.65), (0.2, 5.95), (0, 5.96)], 12)
     for i in range(4):
         a = math.pi / 4 + math.pi * i / 2
-        statue(h, 1.5 * math.cos(a), 1.5 * math.sin(a), 1.0, 1.0, "Copper")
-    statue(h, 0, 0, 3.4, 1.9, "Copper")
-    for k in (-1, 1):  # the wings
-        h.solid("Copper", [(0, 0.2, 4.3), (0, 0.35, 4.9), (k * 1.7, 0.5, 6.2), (k * 1.9, 0.45, 5.2)], [(0, 1, 2, 3)])
-        h.solid("Copper", [(0, 0.24, 4.3), (0, 0.39, 4.9), (k * 1.7, 0.54, 6.2), (k * 1.9, 0.49, 5.2)], [(3, 2, 1, 0)])
+        d = Vector((math.cos(a), math.sin(a)))
+        t = Vector((d.y, -d.x))
+        at = lambda r, side, z: (*(d * r + t * side), z)
+        limb(h, "Copper", [(*at(1.5, -0.6, 1.25), 0.02), (*at(1.75, -0.25, 1.05), 0.2), (*at(1.85, 0.25, 1.05), 0.24), (*at(1.9, 0.65, 1.2), 0.14), (*at(1.85, 0.8, 1.5), 0.03)], 7)  # the fish
+        ball(h, "Copper", at(1.7, 0, 1.55), 0.24, 0.2, 0.32, t, 8, 4)
+        ball(h, "Copper", at(1.75, 0, 2.02), 0.16, 0.17, 0.19, t, 8, 4)
+        for k in (-1, 1):
+            limb(h, "Copper", [(*at(1.75, 0.2 * k, 1.7), 0.07), (*at(1.95, 0.36 * k, 1.45), 0.06), (*at(2.1, 0.22 * k, 1.25), 0.05)], 6)
+            limb(h, "Copper", [(*at(1.75, 0.12 * k, 1.35), 0.11), (*at(2.1, 0.24 * k, 1.3), 0.09), (*at(2.12, 0.26 * k, 0.95), 0.06)], 6)
+    # The eagle, wings spread, and the boy on its back with a raised cup.
+    limb(h, "Copper", [(0, 0.55, 5.45, 0.05), (0, 0.3, 5.7, 0.2), (0, 0, 6.0, 0.3), (0, -0.3, 6.35, 0.2), (0, -0.45, 6.55, 0.13), (0, -0.68, 6.5, 0.02)], 8)
+    for k in (-1, 1):
+        for i in range(6):  # feathers, longest at the tip
+            t = i / 5
+            a, b = Vector((k * (0.2 + 1.3 * t), 0.02, 6.25 + 0.55 * t)), Vector((k * (0.45 + 1.55 * t), 0.3, 5.55 + 0.35 * t))
+            limb(h, "Copper", [(*a, 0.12), (*(a + b) / 2, 0.15), (*b, 0.04)], 5)
+        limb(h, "Copper", [(k * 0.15, -0.05, 6.2, 0.14), (k * 0.9, -0.05, 6.65, 0.12), (k * 1.65, 0.05, 6.8, 0.06)], 6)
+    figure(h, 0.05, 0.05, 6.15, 1.7, "Copper", Vector((1, 0)), 1.0)
+    h.turned("Copper", 0.47, -0.22, [(0.03, 7.9), (0.05, 8.0), (0.15, 8.08)], 8)
 
 
 def gothictower(h, s):
@@ -960,41 +1109,99 @@ def fountain(h, s):
     h.turned("Stone", 0, 0, [(0.42, 2.8), (0.36, 6.2), (0.62, 6.5), (0.62, 6.8), (0, 6.81)], 10)
     for i in range(4):
         a = math.pi / 4 + math.pi * i / 2
-        statue(h, 1.15 * math.cos(a), 1.15 * math.sin(a), 1.3, 1.1)
-    statue(h, 0, 0, 6.8, 2.2)
+        figure(h, 1.15 * math.cos(a), 1.15 * math.sin(a), 1.3, 1.2, "Stone", Vector((-math.sin(a), math.cos(a))))
+    figure(h, 0, 0, 6.8, 2.2, "Stone", Vector((1, 0)), 0.3)
     h.block("Stone", (0.5, 0), Vector((1, 0)), 0.08, 0.08, 6.9, 9.4)
 
 
 def cumil(h, s):
-    """Čumil, the bronze man looking out of a manhole."""
-    h.turned("Iron", 0, 0, [(0.62, 0), (0.62, 0.05), (0.4, 0.06)], 16)
-    h.turned("Dark", 0, 0, [(0.45, 0.065), (0, 0.066)], 16)
-    h.block("Bronze", (0, 0), Vector((1, 0)), 0.62, 0.3, 0.02, 0.3)
+    """Čumil, the bronze man in a helmet who looks out of a manhole with his chin on his folded arms."""
+    h.turned("Iron", 0, 0, [(0.66, 0), (0.66, 0.05), (0.52, 0.06)], 28)
+    h.turned("Dark", 0, 0, [(0.53, 0.062), (0, 0.063)], 28)
+    for i in range(5):  # the lid, pushed off behind him
+        h.turned("Iron" if i % 2 == 0 else "Dark", 0.25, 1.02, [(0.52 - i * 0.1, 0.05 + i * 0.003), (0, 0.051 + i * 0.003)], 24)
+    h.turned("Iron", 0.25, 1.02, [(0.52, 0), (0.52, 0.05)], 24)
+    ball(h, "Bronze", (0, 0.1, 0.1), 0.46, 0.3, 0.26, n=16, m=8)  # back and shoulders
     for k in (-1, 1):
-        h.block("Bronze", (0.24 * k, -0.33), Vector((0.5 * -k, 1)).normalized(), 0.5, 0.14, 0.06, 0.2)
-    h.turned("Bronze", 0, -0.22, [(0, 0.22), (0.15, 0.3), (0.16, 0.42), (0.09, 0.52)], 9)
-    h.turned("Bronze", 0, -0.22, [(0.24, 0.45), (0.23, 0.48), (0.15, 0.5), (0.13, 0.58), (0, 0.6)], 10)
+        ball(h, "Bronze", (0.36 * k, -0.02, 0.17), 0.17, 0.18, 0.15, n=12, m=6)
+        limb(h, "Bronze", [(0.36 * k, 0.0, 0.18, 0.13), (0.55 * k, -0.2, 0.13, 0.12), (0.56 * k, -0.33, 0.12, 0.115), (0.42 * k, -0.43, 0.12, 0.105), (0.2 * k, -0.47, 0.13, 0.09), (0.09 * k, -0.48, 0.13, 0.08)], 12)
+        for z in (0.0, 0.12):  # the folds of the sleeves
+            limb(h, "Fold", [((0.5 - z) * k, -0.33 - z * 0.5, 0.235, 0.02), ((0.56 - z) * k, -0.36 - z * 0.5, 0.215, 0.025), ((0.6 - z * 1.2) * k, -0.42 - z * 0.4, 0.13, 0.01)], 6)
+    ball(h, "Bronze", (0.04, -0.54, 0.13), 0.13, 0.08, 0.055, n=12, m=6)  # one hand over the other
+    for i in range(4):
+        limb(h, "Bronze", [(-0.03 + i * 0.045, -0.56, 0.15, 0.024), (-0.05 + i * 0.045, -0.63, 0.11, 0.022), (-0.055 + i * 0.045, -0.65, 0.06, 0.016)], 6)
+    ball(h, "Bronze", (0, -0.3, 0.36), 0.155, 0.17, 0.19, n=16, m=10)  # the head
+    ball(h, "Bronze", (0, -0.475, 0.35), 0.03, 0.045, 0.045, n=8, m=6)  # nose
+    for k in (-1, 1):
+        ball(h, "Bronze", (0.08 * k, -0.43, 0.32), 0.05, 0.045, 0.045, n=8, m=6)  # cheeks
+        ball(h, "Dark", (0.06 * k, -0.455, 0.395), 0.026, 0.02, 0.014, n=8, m=4)
+        ball(h, "Bronze", (0.158 * k, -0.29, 0.36), 0.02, 0.035, 0.05, n=8, m=6)
+    limb(h, "Dark", [(-0.055, -0.455, 0.285, 0.006), (0, -0.473, 0.272, 0.009), (0.055, -0.455, 0.285, 0.006)], 6)  # the smile
+    h.turned("Fold", 0, -0.3, [(0.19, 0.42), (0.245, 0.425), (0.235, 0.45), (0.19, 0.465)], 20)  # the helmet
+    h.turned("Bronze", 0, -0.3, [(0.195, 0.46), (0.185, 0.53), (0.145, 0.59), (0.08, 0.625), (0, 0.635)], 20)
+    limb(h, "Fold", [(0, -0.49, 0.47, 0.018), (0, -0.44, 0.585, 0.018), (0, -0.3, 0.64, 0.018), (0, -0.16, 0.585, 0.018), (0, -0.11, 0.47, 0.018)], 6)
 
 
 def column(h, s):
-    """The Holy Trinity column of 1713 in Rybné námestie, put up after the plague."""
-    for i, k in enumerate((3.4, 2.9, 2.4)):
-        h.solid_block("Pave", box(-k, -k, k, k), i * 0.3, i * 0.3 + 0.3, "Pave")
-    h.solid_block("Stone", box(-1.5, -1.5, 1.5, 1.5), 0.9, 3.6, "Stone")
-    h.solid_block("Stone", box(-1.8, -1.8, 1.8, 1.8), 3.6, 4.0, "Stone")
-    for x in (-1.4, 1.4):
-        for y in (-1.4, 1.4):
-            statue(h, x, y, 4.0, 1.9)
-    h.turned("Stone", 0, 0, [(0.7, 4), (0.6, 4.6), (0.5, 11), (0.95, 11.5), (0.95, 11.9), (0, 11.91)], 10)
-    h.turned("Cloud", 0, 0, [(0.4, 11.9), (1.2, 12.6), (1.1, 13.3), (0, 13.9)], 8)
-    statue(h, -0.4, 0, 13.4, 1.6, "Gold")
-    statue(h, 0.4, 0, 13.4, 1.6, "Gold")
-    h.turned("Gold", 0, 0, [(0, 14.9), (0.55, 15.4), (0, 15.9)], 8)
+    """The Holy Trinity column of 1713 in Rybné námestie: a tall column with the Trinity in a golden sunburst,
+    saints round its foot and a stone balustrade."""
+    east = Vector((1, 0))
+    for i, k in enumerate((5.0, 4.6)):
+        h.solid_block("Pave", Polygon(h.ngon(8, k, 0, 0, math.pi / 8)), i * 0.25, i * 0.25 + 0.25, "Pave")
+    ring = h.ngon(8, 4.2, 0, 0, math.pi / 8)
+    for j, (a, b) in enumerate(zip(ring, ring[1:] + ring[:1])):
+        a, b = Vector(a), Vector(b)
+        u, l = (b - a).normalized(), (b - a).length
+        h.block("Stone", a, u, 0.5, 0.5, 0.5, 1.65)
+        h.block("Stone", a, u, 0.62, 0.62, 1.65, 1.8)
+        if j == 5:  # the iron gate
+            for i in range(9):
+                h.block("Iron", a + u * (0.4 + i * (l - 0.8) / 8), u, 0.05, 0.05, 0.5, 1.75)
+            h.block("Iron", (a + b) / 2, u, l - 0.5, 0.06, 1.55, 1.62)
+            continue
+        h.block("Stone", (a + b) / 2, u, l - 0.4, 0.42, 0.5, 0.7)
+        h.block("Stone", (a + b) / 2, u, l - 0.4, 0.42, 1.45, 1.65)
+        for i in range(6):
+            q = a + u * (0.5 + i * (l - 1.0) / 5)
+            h.turned("Stone", q.x, q.y, [(0.09, 0.7), (0.15, 0.95), (0.07, 1.2), (0.11, 1.45)], 7)
+    h.block("Stone", (0, 0), east, 2.4, 2.4, 0.5, 0.95)
+    h.block("Stone", (0, 0), east, 2.0, 2.0, 0.95, 3.0)
+    for w in h.walls(box(-1, -1, 1, 1)):  # the reliefs
+        h.pane("Cloud", w, 0.3, 1.7, 1.2, 2.75, 0.04)
+        for x, z, r in ((0.7, 1.7, 0.22), (1.1, 1.6, 0.26), (1.35, 1.95, 0.2), (0.9, 2.2, 0.24)):
+            h.shape("Stone", w, h.ngon(9, r, x, z), 0.07)
+    h.block("Stone", (0, 0), east, 2.5, 2.5, 3.0, 3.35)
+    for x, y in ((-0.85, -0.85), (0.85, -0.85), (0.85, 0.85), (-0.85, 0.85)):
+        figure(h, x, y, 3.35, 2.0, "Stone", Vector((-y, x)).normalized(), 0.4 if x > 0 else 0)
+    for x, lift in ((-3.0, 0.8), (3.0, 0.2)):  # two more saints on pedestals of their own, with halos
+        h.block("Stone", (x, 0), east, 1.0, 1.0, 0.5, 0.8)
+        h.turned("Stone", x, 0, [(0.42, 0.8), (0.36, 2.0), (0.58, 2.25), (0.58, 2.4), (0, 2.41)], 8)
+        ball(h, "Cloud", (x, 0, 2.5), 0.45, 0.4, 0.2, n=9)
+        figure(h, x, 0, 2.55, 2.2, "Stone", east, lift)
+        for i in range(12):
+            a, b = math.pi * 2 * i / 12, math.pi * 2 * (i + 1) / 12
+            limb(h, "Gold", [(x + 0.32 * math.cos(a), 0.05, 4.62 + 0.32 * math.sin(a), 0.025), (x + 0.32 * math.cos(b), 0.05, 4.62 + 0.32 * math.sin(b), 0.025)], 4)
+    h.turned("Stone", 0, 0, [(0.62, 3.35), (0.62, 3.6), (0.5, 3.8), (0.46, 7.5), (0.4, 11.0), (0.48, 11.1), (0.42, 11.25), (0.6, 11.7), (0.72, 11.8), (0.72, 12.0), (0, 12.01)], 14)
+    for i in range(8):  # the leaves of the capital
+        a = math.pi * 2 * i / 8
+        limb(h, "Stone", [(0.42 * math.cos(a), 0.42 * math.sin(a), 11.25, 0.09), (0.62 * math.cos(a), 0.62 * math.sin(a), 11.6, 0.08), (0.75 * math.cos(a), 0.75 * math.sin(a), 11.55, 0.02)], 5)
+    for x, y, z, r in ((0, 0, 12.4, 0.6), (-0.45, 0.1, 12.6, 0.42), (0.45, -0.05, 12.7, 0.42), (0.05, -0.4, 12.8, 0.38), (0, 0.2, 13.1, 0.5)):
+        ball(h, "Cloud", (x, y, z), r, r * 0.85, r * 0.75, n=9)
+    figure(h, -0.38, -0.05, 12.8, 1.7, "Stone", east, 0.6)
+    figure(h, 0.38, -0.05, 12.8, 1.7, "Stone", east, 0.2)
+    for i in range(20):  # the sunburst, and the dove of the Holy Spirit in it
+        a = math.pi * 2 * i / 20
+        r = 1.35 if i % 2 else 1.0
+        limb(h, "Gold", [(0.25 * math.cos(a), 0.12, 14.7 + 0.25 * math.sin(a), 0.06), (r * math.cos(a), 0.12, 14.7 + r * math.sin(a), 0.012)], 4)
+    ball(h, "Gold", (0, 0.1, 14.7), 0.32, 0.12, 0.32, n=12)
+    ball(h, "White", (0, -0.05, 14.7), 0.1, 0.1, 0.16, n=8)
+    for k in (-1, 1):
+        limb(h, "White", [(0, -0.05, 14.72, 0.07), (0.28 * k, -0.05, 14.88, 0.02)], 5)
 
 
 COLOURS = {
     "castle": dict(Wall="f2efe6", Trim="e2ddcf", Stone="c9b99a", Tile="b0563a", Rock="7f8566", Gold="d8a93a"),
-    "martin": dict(Wall="e4dbc8", Trim="cfc4ad", Stone="b9ab92", Tower="cbbd9f", Slate="6f5a4e", Copper="76a893"),
+    "martin": dict(Wall="efe8da", Trim="d8cfbb", Stone="c4b89f", Tower="ebe3d2", Slate="b0533a", Copper="76a893"),
     "michael": dict(Wall="f1ead9", Trim="fbf8ef", Stone="b9ab92", Copper="7fb09c"),
     "townhall": dict(Wall="ddd0ae", Trim="f5eedd", Yellow="e4b758", Stone="b9ab92", Tile="a35236", Plinth="a79d8e", Copper="7fb09c"),
     "primate": dict(Wall="e8b9a4", Trim="f8f1e4", Plinth="cbbfae", Tile="96503c"),
@@ -1005,25 +1212,25 @@ COLOURS = {
     "newtheatre": dict(Wall="ddd2bd", Trim="c3b69e", Glass="46606c"),
     "slavin": dict(Wall="e6dfcf", Trim="f2ede0", Stone="d2c8b4", Copper="55524a"),
     "reduta": dict(Wall="e6d3ac", Trim="f8f1df", Slate="5f6b66", Plinth="a79d8e"),
-    "museum": dict(Wall="e2cfa3", Trim="f4ead2", Stone="d6c6a2", Tile="99523c", Plinth="b0a48c"),
+    "museum": dict(Wall="e2cfa3", Trim="f0dcbc", Stone="b9a184", Front="e6c39c", Tile="99523c", Plinth="b0a48c"),
     "radio": dict(Wall="a7a196", Steel="7b4a35", Rust="5d3526", Glass="55483f"),
-    "station": dict(Wall="ecdcb4", Trim="fbf6e8", Tile="9c4f3a", Plinth="b8afa0", Board="1f3f7a"),
+    "station": dict(Wall="ecdcb4", Trim="fbf6e8", Tile="9c4f3a", Plinth="b8afa0", Board="2a5d9e", Hall="cfc9ae", Rib="a9a48b"),
     "bank": dict(Wall="d9d3c6", Trim="e8e3d8", Glass="3f6675"),
     "market": dict(Wall="e8d3a0", Trim="f8f2e2", Tin="8f9a96", Plinth="a79d8e"),
     "euroveatower": dict(Wall="d8dadb", Trim="f2f2f0", Glass="46687a"),
     "trinity": dict(Wall="ecd6ae", Trim="fbf5e6", Copper="7fb09c", Tile="9c4f3a", Plinth="b8afa0"),
-    "jesuit": dict(Wall="f0e6cb", Trim="fbf7ec", Stone="c9bfa9", Tile="9c4f3a", Plinth="b8afa0"),
+    "jesuit": dict(Wall="f1eee6", Trim="d9d4c8", Stone="b5b0a4", Tile="93493a", Plinth="b8afa0", Wood="6d2a22"),
     "franciscan": dict(Wall="efe2c2", Trim="fbf7ec", Tile="9c4f3a", Plinth="b8afa0", Stone="c9bfa9", Copper="7fb09c"),
     "clarissine": dict(Wall="ddd2bd", Trim="cabfa8", Stone="b9ab92", Tile="8f4a38"),
     "carlton": dict(Wall="efe3c6", Trim="fbf7ec", Slate="59605f", Plinth="b8afa0"),
     "parliament": dict(Wall="ece7dc", Trim="d8d2c5", Glass="3f5560", Flagw="f4f4f4", Flagb="2d4f9e", Flagr="c4262e"),
     "aupark": dict(Wall="d8dadb", Trim="b9c3c9", Glass="41677c"),
     "eurovea": dict(Wall="e8e4da", Trim="f2f0ea", Glass="4b6a78", Letters="ffffff"),
-    "synagogue": dict(Wall="e3cfa4", Trim="f6eeda", Plinth="b8afa0"),
+    "synagogue": dict(Wall="d9c8a6", Trim="c9bda6", Plinth="6f675b", Pillar="a08e72", Red="a4472f"),
     "fountain": dict(Stone="bdb29c", Shop="5f93a6"),
-    "ganymede": dict(Stone="d5ccb8", Shop="5f93a6", Copper="5f7f70"),
+    "ganymede": dict(Stone="d5ccb8", Shop="5f93a6", Copper="55685c"),
     "gothictower": dict(Stone="b3a588", Trim="cabd9f"),
-    "cumil": dict(Bronze="6b4f2e"),
+    "cumil": dict(Bronze="7a5b38", Fold="96754a"),
     "column": dict(Stone="d9d0bd", Cloud="e9e4d8"),
 }
 

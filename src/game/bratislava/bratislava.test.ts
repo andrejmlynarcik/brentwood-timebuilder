@@ -20,6 +20,7 @@ import { LEAGUES } from "../leagues";
 import { PHOTOS } from "../media";
 import { PARKED } from "../parked";
 import { KX, KY, buildGraph, networkFrom, roadsNear, type LL, type RawNetwork } from "../traffic";
+import { repeats, twins } from "../landmarkRules";
 import { BRATISLAVA_LANDMARKS } from "./landmarks";
 import {
   BLOCK_PUBS,
@@ -62,6 +63,23 @@ describe("Bratislava", () => {
     }
     const at = TOWN_FACTS.map((f) => f.at);
     expect(at).toEqual([...at].sort((a, b) => a - b));
+  });
+
+  it("shows a picture of every landmark, with its credit, and never the same one twice", () => {
+    for (const l of LANDMARKS) {
+      expect(PHOTOS[l.id], `${l.name} needs a photo in photos.ts`).toBeDefined();
+      expect(PHOTOS[l.id]?.credit, l.name).toMatch(/, (CC BY|CC0|Public domain)/);
+    }
+    expect(Object.keys(PHOTOS).filter((id) => !LANDMARKS.some((l) => l.id === id))).toEqual([]);
+    expect(repeats(Object.values(PHOTOS).map((p) => p.page))).toEqual([]);
+    expect(repeats(Object.values(PHOTOS).map((p) => p.url))).toEqual([]);
+  });
+
+  it("has no landmark twice", () => {
+    expect(twins(LANDMARKS)).toEqual([]);
+    expect(repeats(BRATISLAVA_LANDMARKS.map((l) => l.plot))).toEqual([]);
+    const models = LANDMARKS.map((l) => readFileSync(`public${GLB_MODELS[l.id]?.url}`, "base64"));
+    expect(repeats(models)).toEqual([]);
   });
 
   it("counts its landmarks in the list of tiles", () => {

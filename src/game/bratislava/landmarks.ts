@@ -149,17 +149,17 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 23,
     fact: "A granary built on the orders of Maria Theresa in 1773 stood here first. The town bought it in 1901 and replaced it with a hall for concerts, balls and one of the city's first cinemas. The Slovak Philharmonic plays here today.",
   },
-  // general knowledge, not checked against a source
+  // register-architektury.sk 191-slovak-national-museum
   {
     id: "museum",
     plot: 1010813,
     name: "Slovak National Museum",
     place: "Staré Mesto",
     at: [17.113471, 48.140246],
-    era: "1920s",
+    era: "1928",
     cost: 2200,
     height: 29,
-    fact: "The museum looks out over the Danube from the embankment. It was put up in the 1920s as a museum of farming, to a design by Milan Michal Harminc, and shows natural history today.",
+    fact: "Milan Michal Harminc designed this temple front in 1924 for a museum of farming, finished in 1928. The two stone groups beside the pillars, Sowing and Harvest, are by the sculptor Franta Uprka. Today the building shows natural history.",
   },
   // en.wikipedia.org Slovak_Radio_Building
   {
@@ -269,7 +269,7 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 43,
     fact: "The church of the Poor Clares, with a rare tower of five sides added about 1400. The composer Béla Bartók went to school in the convent next to it. Today it is a concert hall.",
   },
-  // spectator.sme.sk the-carlton-savoy-1913
+  // spectator.sme.sk what-prominent-guests-has-the-carlton-hotel-hosted
   {
     id: "carlton",
     plot: 1010860,
@@ -279,9 +279,9 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     era: "1913",
     cost: 3000,
     height: 32,
-    fact: "The grand hotel on Hviezdoslavovo námestie, made of several older hotels side by side, the Savoy among them.",
+    fact: "Travellers have slept here since the inn At the Swan of the 13th century. Franz Liszt stayed at a later one, the Green Tree. Heinrich Prüger, once manager of the Savoy in London, joined the old hotels into the Savoy-Carlton, which opened in June 1913. The single front dates from the late 1920s.",
   },
-  // general knowledge, not checked against a source
+  // sita.sk parlament-si-pripomina-30-vyrocie
   {
     id: "parliament",
     plot: 1006073,
@@ -291,7 +291,7 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     era: "1994",
     cost: 3000,
     height: 22,
-    fact: "The National Council of the Slovak Republic meets beside the castle, high above the Danube. The building was designed by Ľudovít Jendreják, Peter Puškár and Ján Šilinger.",
+    fact: "Work began in June 1986, when Slovakia was part of a one-party Czechoslovakia. After the revolution of November 1989 it stopped for about a year, and the plans were redrawn for a parliament of many parties. The National Council moved in on 25 May 1994. The architects were Ľudovít Jendreják, Peter Puškár and Ján Šilinger.",
   },
   // en.wikipedia.org Timeline_of_Bratislava
   {
@@ -305,7 +305,7 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 96,
     fact: "The tallest office tower in Petržalka, finished in 2007 beside the Aupark shopping centre of 2001. Both are named after the old park next door, once called the Au Park.",
   },
-  // en.wikipedia.org Timeline_of_Bratislava
+  // en.wikipedia.org Eurovea_Galleria
   {
     id: "eurovea",
     plot: 1014262,
@@ -315,7 +315,7 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     era: "2010",
     cost: 5000,
     height: 25,
-    fact: "A shopping centre with a promenade along the Danube, opened in 2010 on old harbour land and made much longer since.",
+    fact: "A shopping centre with a promenade along the Danube, opened on 26 March 2010. An extension of May 2023 brought it to 85,000 square metres.",
   },
   // en.wikipedia.org Heydukova_Street_Synagogue
   {
@@ -353,19 +353,19 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 1,
     fact: "The bronze man peeping out of a manhole is the best known statue in Bratislava. Viktor Hulík made him for the reopening of the pedestrian streets on 26 July 1997.",
   },
-  // general knowledge, not checked against a source
+  // krakow.pl epidemic_diseases_and_their_reminders_in_the_city_of_bratislava
   {
     id: "column",
     plot: 1015783,
     name: "Holy Trinity Column",
     place: "Staré Mesto",
     at: [17.10658, 48.14079],
-    era: "18th century",
+    era: "1713",
     cost: 600,
     height: 16,
-    fact: "Plague columns like this one were put up all over the Habsburg lands to give thanks for the end of an epidemic. It stands in Rybné námestie, the old fish market.",
+    fact: "Put up in thanks when the plague of 1712 and 1713 ended, the last one to strike the city. Christian August of Saxe-Zeitz, the archbishop of Esztergom, paid for it. The Holy Trinity stands at the top, over Rybné námestie, the old fish market.",
   },
-  // general knowledge, not checked against a source
+  // visitbratislava.com ganymedes-fountain, en.wikipedia.org List_of_fountains_in_Bratislava
   {
     id: "ganymede",
     plot: 1015786,
@@ -375,7 +375,7 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     era: "1888",
     cost: 700,
     height: 7,
-    fact: "The eagle carries off Ganymede in front of the theatre. The sculptor Viktor Tilgner, who was born in the city, made the fountain in 1888.",
+    fact: "Zeus, turned into an eagle, carries off the boy Ganymede. Viktor Tilgner made the fountain in 1888, the first in the city built only to be looked at. The children below hold fish of the Danube: a carp, a catfish, a zander and a pike. Look for the turtles, frogs and crayfish on the rim.",
   },
   // en.wikipedia.org Janko_Kráľ_Park
   {

@@ -6,8 +6,12 @@ vi.hoisted(() => {
   process.env["CITY"] = "bratislava";
 });
 import { buildBridges } from "../../components/game/bridgeModel";
+import { buildSite } from "../../components/game/houses/build";
+import { Mesh, UNIT } from "../../components/game/houses/mesh";
+import { survey } from "../../components/game/houses/outline";
 import { BOAT_PLOTS, withBoat } from "../boats";
 import { BRIDGES, BRIDGE_ORIGIN, onGround, roadHeight } from "../bridges";
+import { FLYOVER_ORIGIN, unpackFlyovers, type RawFlyovers } from "../flyovers";
 import { glbModelFor } from "../glbModels";
 import { tileIdAt } from "../grid";
 import { withName } from "../plotNames";
@@ -64,6 +68,68 @@ describe("the bridges over the Danube", () => {
       const [ux, uy] = [(q.x - p.x) / len, (q.y - p.y) / len];
       expect(roadHeight(lonLat(p), ux, uy, 0).z, b.name).toBeGreaterThan(6);
       expect(roadHeight(lonLat(p), -uy, ux, 0).z, `under ${b.name}`).toBe(0);
+    }
+  });
+
+  it("clear the roofs of the houses under the ramps of Most SNP", () => {
+    const { roads } = unpackFlyovers(
+      JSON.parse(readFileSync("public/data/bratislava/flyovers.json", "utf8")) as RawFlyovers,
+    );
+    const snp = BRIDGES.find((b) => b.id === "snp")!;
+    const plots = [...tiles.values()].flatMap((t) => t.plots);
+    const NEAR_M = 150; // further than either house reaches
+    for (const id of [1008351, 1008356]) {
+      const plot = plots.find((p) => p.id === id)!;
+      const m = new Mesh();
+      for (const site of survey([plot], [], plot.c)) buildSite(m, site, plot.c);
+      const { pos, index } = m.done();
+      const corner = (i: number) =>
+        [0, 1, 2].map((k) => (pos[(index[i] ?? 0) * 4 + k] ?? 0) / UNIT);
+      const [x0, y0] = [(plot.c[0] - FLYOVER_ORIGIN[0]) * KX, (plot.c[1] - FLYOVER_ORIGIN[1]) * KY];
+      // Only the main roads near the house: looking at all of them for every point takes seconds.
+      const near = roads.flatMap(({ cls, pts }) =>
+        cls === 0
+          ? pts
+              .slice(1)
+              .map((q, j) => [pts[j]!, q] as const)
+              .filter(([p, q]) =>
+                [0, 1].every(
+                  (k) =>
+                    Math.min(p[k]!, q[k]!) < [x0, y0][k]! + NEAR_M &&
+                    Math.max(p[k]!, q[k]!) > [x0, y0][k]! - NEAR_M,
+                ),
+              )
+          : [],
+      );
+      let least = Infinity;
+      let under = 0;
+      const clear = (z: number, deck: number, thick: number) => {
+        under++;
+        least = Math.min(least, deck - thick - z);
+      };
+      for (let i = 0; i < index.length; i += 3) {
+        const [a, b, c] = [corner(i), corner(i + 1), corner(i + 2)];
+        for (let u = 0; u <= 10; u++)
+          for (let v = 0; v <= 10 - u; v++) {
+            const at = (k: number) =>
+              a[k]! + ((b[k]! - a[k]!) * u) / 10 + ((c[k]! - a[k]!) * v) / 10;
+            const [x, y, z] = [x0 + at(0), y0 + at(1), at(2)];
+            const deck = snp.axis.nearest([x, y]);
+            if (deck.d < snp.road) clear(z, snp.height(deck.s), 1.1);
+            for (const r of snp.slips) {
+              const n = r.way.nearest([x, y]);
+              if (n.d < 3.2 && n.s < r.down) clear(z, r.height(n.s), 0.9);
+            }
+            for (const [p, q] of near) {
+              const [dx, dy] = [q[0] - p[0], q[1] - p[1]];
+              const t = ((x - p[0]) * dx + (y - p[1]) * dy) / (dx * dx + dy * dy || 1);
+              const off = Math.abs((x - p[0]) * dy - (y - p[1]) * dx) / (Math.hypot(dx, dy) || 1);
+              if (t >= 0 && t <= 1 && off < 3.5) clear(z, p[2] + (q[2] - p[2]) * t, 0.8);
+            }
+          }
+      }
+      expect(under, String(id)).toBeGreaterThan(0);
+      expect(least, String(id)).toBeGreaterThan(0.2);
     }
   });
 

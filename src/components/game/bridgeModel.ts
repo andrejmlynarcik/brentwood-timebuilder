@@ -3,14 +3,7 @@
 // Prístavný most) and a pair of leaning arches (Apollo). Every part is filed under the map tile it
 // stands on, so that a bridge can be drawn as far as the player's land goes.
 // Points are metres: x east, y north, z up from BRIDGE_ORIGIN. No three.js and no map imports.
-import {
-  BRIDGES,
-  BRIDGE_ORIGIN,
-  SLIP_DOWN_M,
-  type Bridge,
-  type BridgeId,
-  type Way,
-} from "@/game/bridges";
+import { BRIDGES, BRIDGE_ORIGIN, type Bridge, type BridgeId, type Way } from "@/game/bridges";
 import { tileIdAt, type TileId } from "@/game/grid";
 import { KX, KY } from "@/game/traffic";
 
@@ -215,8 +208,10 @@ function truss(
 
 /** Depth of the girder under the road. Lanfranconi's swells towards the two piers of its main span. */
 function depthOf(b: Bridge): (s: number) => number {
+  // Over the houses at the end of Most SNP the deck is thinner than over the river.
+  if (b.id === "snp") return (s) => (s < 860 ? 2.6 : Math.max(1.1, 2.6 - (s - 860) / 30));
   if (b.id !== "lanfranconi")
-    return () => ({ snp: 2.6, stary: 1.2, apollo: 1.8, pristavny: 1.3 })[b.id as "snp"];
+    return () => ({ stary: 1.2, apollo: 1.8, pristavny: 1.3 })[b.id as "stary"];
   const main = [b.piers[3] ?? 0, b.piers[4] ?? 0];
   return (s) => {
     const off = Math.min(...main.map((p) => Math.abs(s - p)));
@@ -322,7 +317,7 @@ function deck(m: Builder, b: Bridge) {
   // Broken white lines between the lanes of the roads themselves.
   for (const { way, height } of [...b.roads, ...b.slips].filter(() => b.id !== "stary")) {
     const on = beside(way);
-    const end = b.slips.some((r) => r.way === way) ? SLIP_DOWN_M : way.length;
+    const end = b.slips.find((r) => r.way === way)?.down ?? way.length;
     for (let s = 4; s + 4 < end; s += 12) {
       const p = on(s, 0, 0);
       if (height(s) < 0.4) continue;
@@ -334,10 +329,10 @@ function deck(m: Builder, b: Bridge) {
 
 function slips(m: Builder, b: Bridge) {
   const col = COLOURS[b.id];
-  for (const { way, height } of b.slips) {
+  for (const { way, height, down } of b.slips) {
     const at = beside(way);
     const z = (s: number) => height(s) + 0.04;
-    stretches(0, Math.min(way.length, SLIP_DOWN_M), 6, (a, c) => {
+    stretches(0, Math.min(way.length, down), 6, (a, c) => {
       const p = at((a + c) / 2, 0, 0);
       m.on(p[0], p[1]);
       const h = height((a + c) / 2);
