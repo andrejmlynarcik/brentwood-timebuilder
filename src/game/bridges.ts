@@ -10,6 +10,9 @@ import { KX, KY, type LL } from "./traffic";
 
 export type BridgeId = keyof typeof raw;
 
+/** So far along a slip road it is so high, and falls so steeply. */
+type Knot = [s: number, z: number, fall: number];
+
 interface Shape {
   /** Height of the road over the water, in metres. */
   top: number;
@@ -21,13 +24,29 @@ interface Shape {
   road: number;
   /** Where the footpaths begin and end. */
   paths: [from: number, to: number];
+  /** Places each slip road goes through on its way down, the last one on the ground. */
+  slips?: Knot[][];
   /** The same for the rails underneath, if it has a deck for them. */
   rail?: { top: number; span: [number, number]; level: [number, number] };
 }
 
 const SHAPES: Record<BridgeId, Shape> = {
   lanfranconi: { top: 9, level: [950, 1060], half: 16, road: 11.5, paths: [800, 1230] },
-  snp: { top: 9, level: [560, 800], half: 10.5, road: 7.6, paths: [450, 880] },
+  // High enough at the Old Town end for the houses that stand under its ramps.
+  snp: {
+    top: 9.6,
+    level: [560, 902],
+    half: 10.5,
+    road: 7.6,
+    paths: [450, 880],
+    slips: [
+      [[104, 0, 0.13]], // on into an underpass
+      [
+        [70, 7.9, 0.05], // over the roof of a house
+        [170, 0, 0.04],
+      ],
+    ],
+  },
   stary: { top: 8, level: [500, 590], half: 10.5, road: 5.4, paths: [330, 740] },
   apollo: { top: 10, level: [330, 640], half: 15.5, road: 11, paths: [270, 700] },
   pristavny: {
@@ -39,9 +58,8 @@ const SHAPES: Record<BridgeId, Shape> = {
     rail: { top: 5.5, span: [200, 985], level: [380, 780] },
   },
 };
-/** A slip road leaves the deck level, and is down after this many metres. */
-const SLIP_LEVEL_M = 25;
-export const SLIP_DOWN_M = 105;
+/** A slip road keeps level with the deck beside it for this many metres. */
+const SLIP_BESIDE_M = 25;
 /** How far from the line of a road something can be and still be on it. */
 const ON_ROAD_M = 2;
 /** Least cosine between a road and what moves along it. Roads passing under the bridge fail it. */
@@ -102,10 +120,22 @@ const smooth = (t: number) => {
 const hump = (s: number, top: number, [s0, s3]: [number, number], [s1, s2]: [number, number]) =>
   top * smooth((s - s0) / (s1 - s0)) * smooth((s3 - s) / (s3 - s2));
 
+/** Height on the smooth curve from one knot to the next. */
+const between = ([s0, z0, f0]: Knot, [s1, z1, f1]: Knot, s: number) => {
+  const long = s1 - s0;
+  const t = (s - s0) / long;
+  const u = 1 - t;
+  return u * u * (z0 * (1 + 2 * t) - f0 * long * t) + t * t * (z1 * (1 + 2 * u) + f1 * long * u);
+};
+
 /** A road or railway on the bridge, with the height of its surface at each place. */
 export interface Carried {
   way: Way;
   height: (s: number) => number;
+}
+export interface Slip extends Carried {
+  /** Where it is down on the ground. */
+  down: number;
 }
 export interface Bridge {
   id: BridgeId;
@@ -119,7 +149,7 @@ export interface Bridge {
   /** Height of the deck, by metres along the axis. */
   height: (s: number) => number;
   roads: Carried[];
-  slips: Carried[];
+  slips: Slip[];
   rails: Carried[];
   /** Height of the lower deck, on the bridge that has one. */
   railHeight?: (s: number) => number;
@@ -152,12 +182,21 @@ function bridgeOf(id: BridgeId): Bridge {
     piers,
     height,
     roads: roads.map((r) => along(wayOf(r), height)),
-    slips: (slips as number[][][]).map((r) => {
+    slips: (slips as number[][][]).map((r, i) => {
       const way = wayOf(r);
-      const from = height(axis.nearest(way.pts[0] as LL).s);
+      const beside = along(way, height).height;
+      const z = beside(SLIP_BESIDE_M);
+      const start: Knot = [SLIP_BESIDE_M, z, (beside(SLIP_BESIDE_M - 5) - z) / 5];
+      const knots = [start, ...(shape.slips?.[i] ?? [[way.length, 0, 0] as Knot])];
+      const down = knots[knots.length - 1]?.[0] ?? 0;
       return {
         way,
-        height: (s) => from * smooth((SLIP_DOWN_M - s) / (SLIP_DOWN_M - SLIP_LEVEL_M)),
+        down,
+        height: (s) => {
+          if (s <= SLIP_BESIDE_M) return beside(s);
+          const k = knots.findIndex((q) => q[0] > s);
+          return k < 1 ? 0 : between(knots[k - 1] as Knot, knots[k] as Knot, s);
+        },
       };
     }),
     rails: (rails as number[][][]).map((r) => along(wayOf(r), railHeight ?? height)),
@@ -313,6 +352,6 @@ export function bridgeGround(): LL[][] {
   };
   return BRIDGES.flatMap((b) => [
     ...strip(b.axis, b.span[0], b.span[1], b.half),
-    ...b.slips.flatMap((r) => strip(r.way, 0, SLIP_DOWN_M, 4)),
+    ...b.slips.flatMap((r) => strip(r.way, 0, r.down, 4)),
   ]);
 }
