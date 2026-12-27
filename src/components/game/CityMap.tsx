@@ -6,6 +6,7 @@ import { BRIDGES, onGround } from "@/game/bridges";
 import { CITY } from "@/game/city";
 import { loadTransport, type CityData } from "@/game/data";
 import { RANK_AT, RANK_TILE, type Taxis } from "@/game/taxis";
+import { loadFlyovers, setFlyovers } from "@/game/flyovers";
 import { tileBounds, tileIdAt, type TileId } from "@/game/grid";
 import { PLACED_LANDMARKS } from "@/game/landmarks";
 import { LANE_M, laneSigns, laneStreets } from "@/game/cycling";
@@ -20,7 +21,9 @@ import { pickGround, pickTiles, tilesAtZoom, type TileData } from "@/game/tileLo
 import { LAST_TOWN_ID, glbModelFor } from "@/game/glbModels";
 import { tapParts } from "./houses/build";
 import type { HouseLayer } from "./houses/houseLayer";
+import { TRAM } from "@/game/traffic";
 import type { BridgeLayer } from "./bridgeLayer";
+import type { FlyoverLayer } from "./flyoverLayer";
 import type { GlbLayer } from "./glbLayer";
 import { addStreet, type StreetLife } from "./streetLayer";
 import type { TrainLife } from "./trainLayer";
@@ -289,6 +292,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     let day: Daylight | null = null;
     let houses: HouseLayer | null = null;
     let bridges: BridgeLayer | null = null;
+    let flyovers: FlyoverLayer | null = null;
+    setFlyovers(null); // roads lie flat until the layer that draws the others is there
     let lit = 0;
     const data = dataRef.current; // the old town, which never changes
     void loadMapLibrary().then(
@@ -503,18 +508,20 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
             })),
           );
         const roadFeatures = () =>
-          fc([
-            ...data.roads.map((r) => line(r.line, { c: r.cls })),
-            ...open().flatMap((t) =>
-              t.roads.flatMap(([c, l]) => onGround(l).map((part) => line(part, { c }))),
-            ),
-          ]);
+          fc(
+            [
+              ...data.roads.map((r): [number, [number, number][]] => [r.cls, r.line]),
+              ...open().flatMap((t) =>
+                t.roads.map(([c, l]): [number, [number, number][]] => [c, l]),
+              ),
+            ].flatMap(([c, l]) => (c > 2 ? [l] : onGround(l, c)).map((part) => line(part, { c }))),
+          );
         /** The lanes on the ground drawn now, and the bicycles painted on those near the view. */
         const laneFeatures = () => {
           const streets = (id: TileId) =>
             lanesRef.current.has(id)
               ? laneStreets(dataRef.current, id).flatMap((s) =>
-                  onGround(s.line).map((part) => ({ ...s, line: part })),
+                  onGround(s.line, s.cls).map((part) => ({ ...s, line: part })),
                 )
               : [];
           return fc([
@@ -544,7 +551,9 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           );
         const railFeatures = () =>
           fc(
-            [...data.rail, ...open().flatMap((t) => t.rail.flatMap(onGround))].map((l) => line(l)),
+            [...data.rail, ...open().flatMap((t) => t.rail.flatMap((l) => onGround(l, TRAM)))].map(
+              (l) => line(l),
+            ),
           );
 
         map = new ml.Map({
@@ -894,6 +903,24 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           .addTo(map);
 
         const transport = loadTransport();
+        /** Raises and sinks the roads that cross, before anything drives on them. */
+        const raised = new Promise<void>((done) => {
+          const m = map;
+          m?.once("load", () => {
+            void Promise.all([import("./flyoverLayer"), loadFlyovers()])
+              .then(([{ createFlyoverLayer }, all]) => {
+                if (cancelled || !all) return;
+                flyovers = createFlyoverLayer(m, ml.MercatorCoordinate, all);
+                m.addLayer(flyovers, "buildings"); // above the ground, below all that stands on it
+                flyovers.setDarkness(darkRef.current);
+                setFlyovers(all);
+                drawGround();
+                drawLanes();
+              })
+              .catch(() => undefined) // roads cross on the ground if three.js fails to load
+              .finally(done);
+          });
+        });
         {
           const m = map;
           m.once("load", () => {
@@ -918,7 +945,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
               drawCarParks();
               street?.showCarParks();
             });
-            void transport.then((t) => t && street?.start(t));
+            void Promise.all([transport, raised]).then(([t]) => t && street?.start(t));
             street.setFleet(fleetRef.current.buses);
             street.setTaxis(fleetRef.current.taxis);
             street.setLitter(fleetRef.current.litter);
@@ -934,6 +961,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 glbRef.current?.setDarkness(d);
                 houses?.setDarkness(d);
                 bridges?.setDarkness(d);
+                flyovers?.setDarkness(d);
                 darkRef.current = d;
               },
               onLit: (share) => {
@@ -1087,6 +1115,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           set("car-parks", carParkFeatures());
           set("roads", roadFeatures());
           set("rail", railFeatures());
+          flyovers?.show(ground);
         };
         map.on("moveend", () => {
           const newNear = lookNear();

@@ -21,6 +21,8 @@ import {
   type RawNetwork,
   type StreetData,
   type Traffic,
+  midRoad,
+  type Vehicle,
 } from "@/game/traffic";
 import { smellOf } from "@/game/council";
 import { roadHeight } from "@/game/bridges";
@@ -214,11 +216,15 @@ function furnishTile(t: TileData) {
   return done;
 }
 
-/** Lifts something on a road of this class onto the bridge it is crossing, if it is on one. */
-const lifted = (p: Pose, cls: number): Pose & { z: number; climb: number } => ({
-  ...p,
-  ...roadHeight(p.c, p.ux, p.uy, cls),
-});
+/** How high each vehicle stood when it was last drawn. */
+const stood = new WeakMap<Vehicle, number>();
+/** Lifts a vehicle, or a part of it, onto the bridge or into the underpass it is driving through. */
+const lifted = (p: Pose, v: Vehicle): Pose & { z: number; climb: number } => {
+  const at = roadHeight(midRoad(p, v.cls), p.ux, p.uy, v.cls, stood.get(v));
+  stood.set(v, at.z);
+  return { ...p, ...at };
+};
+const PAINT_MAX_M = 0.05;
 const LABEL_MAX_M = 2; // labels are drawn on the ground, so one far below its bus is left out
 
 const lonLat = (origin: LL, m: LL): LL => [origin[0] + m[0] / KX, origin[1] + m[1] / KY];
@@ -250,7 +256,9 @@ export function addStreet(
   // Stop lines on the approach side, and studs either side of where people cross.
   const marks: Feature[] = [];
   const paintMarks = ({ signals, origin }: Traffic["graph"]) => {
-    const mark = (m: LL, ux: number, uy: number, along: number, across: number) =>
+    const mark = (m: LL, ux: number, uy: number, along: number, across: number, cls = 0) => {
+      // Paint lies on the flat map, so a road that is raised or sunk goes without.
+      if (Math.abs(roadHeight(lonLat(origin, m), ux, uy, cls).z) > PAINT_MAX_M) return;
       marks.push({
         type: "Feature",
         properties: {},
@@ -259,9 +267,10 @@ export function addStreet(
           coordinates: [rect(lonLat(origin, m), ux, uy, along, across)],
         },
       });
+    };
     for (const h of signals.heads) {
       const w = (ROAD_HALF_M[h.cls] ?? 1.5) / 2;
-      mark([h.line[0] - h.uy * w, h.line[1] + h.ux * w], h.ux, h.uy, 0.16, w - 0.15);
+      mark([h.line[0] - h.uy * w, h.line[1] + h.ux * w], h.ux, h.uy, 0.16, w - 0.15, h.cls);
     }
     const rank = sim?.rank;
     if (rank) {
@@ -285,6 +294,7 @@ export function addStreet(
             c.uy,
             0.09,
             0.09,
+            c.cls,
           );
     }
   };
@@ -424,6 +434,7 @@ export function addStreet(
     c: LL;
     ux: number;
     uy: number;
+    z: number;
   }
   let allPosts: Post[] = [];
   let posts: Post[] = [];
@@ -673,7 +684,13 @@ export function addStreet(
     const { signals, origin } = sim.graph;
     paintMarks(sim.graph);
     allPosts = signals.heads.flatMap((h, head) =>
-      h.posts.map((p) => ({ head, c: lonLat(origin, p), ux: h.ux, uy: h.uy })),
+      h.posts.map((p) => ({
+        head,
+        c: lonLat(origin, p),
+        ux: h.ux,
+        uy: h.uy,
+        z: roadHeight(lonLat(origin, h.line), h.ux, h.uy, h.cls).z,
+      })),
     );
     refresh();
     setFleet(fleet);
@@ -710,7 +727,7 @@ export function addStreet(
     const cars = carTypes.map((): Placed[] => []);
     for (const v of activeVehicles(sim, share)) {
       if (v.kind === "cab") continue; // drawn below, with those at the rank
-      const p = lifted(vehiclePose(sim, v), v.cls);
+      const p = lifted(vehiclePose(sim, v), v);
       if (!isOpen(p.c)) continue;
       if (v.kind === "car") {
         const type = v.tint % (carTypes.length || 1);
@@ -725,7 +742,7 @@ export function addStreet(
       if (!route) continue;
       const col = BUS_COLOURS[route.operator];
       if (route.tram) {
-        const [front, middle, rear] = tramPoses(sim, v).map((q) => lifted(q, v.cls)) as [
+        const [front, middle, rear] = tramPoses(sim, v).map((q) => lifted(q, v)) as [
           typeof p,
           typeof p,
           typeof p,
@@ -736,7 +753,7 @@ export function addStreet(
           { ...rear, ux: -rear.ux, uy: -rear.uy, climb: -rear.climb, tint: col }, // it could drive the other way
         );
       } else buses.get(busModel(route.doubleDecker))?.push({ ...p, tint: col });
-      if (p.z > LABEL_MAX_M) continue;
+      if (Math.abs(p.z) > LABEL_MAX_M) continue;
       numbers.push({
         type: "Feature",
         properties: { n: route.no, col },
@@ -748,7 +765,7 @@ export function addStreet(
       const cabs = (sim.rank?.cabs ?? []).flatMap((c) => {
         const p = c.black === black && sim ? vehiclePose(sim, c.vehicle) : null;
         return p && isOpen(p.c)
-          ? [{ ...lifted(p, c.vehicle.cls), tint: colours[c.vehicle.tint % colours.length] }]
+          ? [{ ...lifted(p, c.vehicle), tint: colours[c.vehicle.tint % colours.length] }]
           : [];
       });
       models?.place(id, cabs as Placed[]);

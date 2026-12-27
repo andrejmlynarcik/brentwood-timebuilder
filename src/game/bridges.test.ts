@@ -8,6 +8,6 @@ it("leaves a city without bridges as it was", () => {
   ];
   expect(BRIDGES).toEqual([]);
   expect(bridgeGround()).toEqual([]);
-  expect(onGround(line)).toEqual([line]);
+  expect(onGround(line, 0)).toEqual([line]);
   expect(roadHeight([0.3, 51.6], 1, 0, 0)).toEqual({ z: 0, climb: 0 });
 });
