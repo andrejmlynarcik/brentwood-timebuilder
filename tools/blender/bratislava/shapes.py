@@ -12,7 +12,7 @@ from shapely import STRtree, wkb
 from shapely.geometry import Point, Polygon, box
 
 src = sys.argv[1]
-from landmarks_list import CORE, LANDMARKS  # noqa: E402
+from landmarks_list import CENTRES, CORE, LANDMARKS  # noqa: E402
 
 plots = {}
 for f in glob.glob("public/data/bratislava/tiles/*_*.json"):
@@ -38,6 +38,8 @@ def shape(p):
     if p["id"] > 1015782:  # from extra_plots.json, so not in Overture
         return {"c": p["c"], "h": p["h"], "k": p["k"], "g": [p["g"]], "n": p["n"]}
     i = max(tree.query(mine), key=lambda i: shapes[i].intersection(mine).area / shapes[i].union(mine).area)
+    if shapes[i].intersection(mine).area < 0.3 * mine.area:  # not in this layer: the game's own outline
+        return {"c": p["c"], "h": p["h"], "k": p["k"], "g": [p["g"]]}
     out = {"c": p["c"], "h": p["h"], "k": p["k"], "y": p.get("y"), "g": round_(big(shapes[i]))}
     if p.get("n"):
         out["n"] = p["n"]
@@ -81,6 +83,8 @@ pubs = {**table("BRATISLAVA_PUBS"), **table("BLOCK_PUBS")}
 trades = {"garage": table("BRATISLAVA_GARAGES"), "dealer": table("BRATISLAVA_DEALERS"), "fuel": table("BRATISLAVA_FUEL")}
 for i in pubs:
     out.setdefault(str(i), shape(plots[i]))
+for i in CENTRES.values():
+    out[str(i)] = shape(plots[i])
 for trade, found in trades.items():
     for i, name in found.items():
         out[str(i)] = {**shape(plots[i]), "trade": trade, "n": name}

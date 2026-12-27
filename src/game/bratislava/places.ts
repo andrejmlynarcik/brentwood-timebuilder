@@ -7,7 +7,10 @@
 export const BRATISLAVA_NAMES: Record<number, string> = {
   1000055: "Vodárenský zdroj",
   1003068: "For.space",
+  1003089: "OC Danubia",
   1003907: "Riverbank",
+  1005310: "Tesco Petržalka",
+  1005883: "Incheba Expo",
   1006073: "Národná rada Slovenskej republiky",
   1006174: "Bratislavský hrad",
   1007981: "",

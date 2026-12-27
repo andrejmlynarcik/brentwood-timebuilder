@@ -36,15 +36,18 @@ export interface GlbLayer extends CustomLayerInterface {
 }
 
 // Interior camera per plot. Eye and target are (u, v, height) in metres in the
-// model's build frame, which is rotated `yaw` degrees anticlockwise from east.
+// model's build frame, which is rotated `yaw` degrees anticlockwise from east. With `whole` the
+// camera steps back on a narrow screen, so that a very wide interior still fits.
 export const INTERIOR_VIEWS: Record<
   number,
-  { eye: [number, number, number]; target: [number, number, number]; yaw: number }
+  { eye: [number, number, number]; target: [number, number, number]; yaw: number; whole?: true }
 > = {
   192: { eye: [36, -101, 58], target: [6, -9, 0], yaw: 30 },
   597: { eye: [0.5, -31.5, 15.2], target: [0, 0.8, 1.1], yaw: 22.34 },
   193: { eye: [-22, -13.2, 18.5], target: [1.1, 8.0, 2.2], yaw: 24.4 }, // St Thomas of Canterbury
   212: { eye: [0, 31.5, 21.5], target: [0, 0.8, 2.6], yaw: 30.2 }, // Brentwood Cathedral
+  1006174: { eye: [0, -38, 16.5], target: [0, 6, 6.6], yaw: -4, whole: true }, // Bratislava Castle
+  1008519: { eye: [-20, -50, 34], target: [7.5, -3, 1], yaw: 16, whole: true }, // St Martin's Cathedral
 };
 
 const INTERIOR_BG = 0x232a30;
@@ -159,6 +162,8 @@ export async function createGlbLayer(
 
   const camera = new THREE.Camera();
   const interiorCam = new THREE.PerspectiveCamera(42, 1, 0.5, 900);
+  const interiorEye = new THREE.Vector3();
+  const interiorTarget = new THREE.Vector3();
   const raycaster = new THREE.Raycaster();
   const ndc = new THREE.Vector2();
   const tmpV = new THREE.Vector3();
@@ -272,6 +277,11 @@ export async function createGlbLayer(
                 78,
                 (2 * Math.atan(Math.tan((21 * Math.PI) / 180) * (design / aspect)) * 180) / Math.PI,
               );
+        const wanted = Math.tan((21 * Math.PI) / 180) * (design / aspect);
+        const widest = Math.tan((39 * Math.PI) / 180);
+        const back = INTERIOR_VIEWS[insidePlot]?.whole ? Math.max(1, wanted / widest) : 1;
+        interiorCam.position.lerpVectors(interiorTarget, interiorEye, back);
+        interiorCam.updateMatrixWorld(true);
         interiorCam.updateProjectionMatrix();
         renderer.render(scene, interiorCam);
         return;
@@ -384,6 +394,8 @@ export async function createGlbLayer(
       const tgt = localPoint(plotId, view.target, view.yaw);
       slot.group.localToWorld(eye);
       slot.group.localToWorld(tgt);
+      interiorEye.copy(eye);
+      interiorTarget.copy(tgt);
       interiorCam.position.copy(eye);
       interiorCam.lookAt(tgt);
       interiorCam.updateProjectionMatrix();
