@@ -3,6 +3,7 @@
 import { tileCentre, tilesIn, type Bounds, type TileId } from "./grid";
 import { CITY } from "./city";
 import { withDealer } from "./dealers";
+import { withFood } from "./food";
 import { withFuel } from "./fuel";
 import { withGarage } from "./garages";
 import { withLandmark } from "./landmarks";
@@ -78,7 +79,7 @@ export async function fetchTile(id: TileId): Promise<TileData> {
   return {
     ...tile,
     plots: tile.plots.map((p) =>
-      withLandmark(withFuel(withDealer(withGarage(withBoat(withPub(withName(p))))))),
+      withLandmark(withFood(withFuel(withDealer(withGarage(withBoat(withPub(withName(p)))))))),
     ),
   };
 }

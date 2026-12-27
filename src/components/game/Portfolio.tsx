@@ -4,6 +4,7 @@ import {
   Car,
   CarTaxiFront,
   Fuel,
+  Sandwich,
   Hammer,
   MapPin,
   Store,
@@ -54,7 +55,8 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
   const garages = running("garage");
   const dealers = running("dealer");
   const stations = running("fuel");
-  const others = garages + dealers + stations;
+  const drives = running("drive");
+  const others = garages + dealers + stations + drives;
   const crowd = (b: Business) => Math.round(books.crowds[b].wanted).toLocaleString("en-GB");
   const lines = BUS_ROUTES.map((r) => ({ r, stops: openStops(r, holdings.tiles) }));
   const inReach = lines.filter(({ r, stops }) => stops > 0 || holdings.buses[r.no]);
@@ -165,11 +167,14 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
                 ` ${count(Math.round(books.crowds.dealer.come), "person", "people")} a day are looking for a car to buy, and your ${dealers === 1 ? "dealership has" : "dealerships have"} room for ${crowd("dealer")}.`}
               {stations > 0 &&
                 ` ${count(Math.round(books.crowds.fuel.come), "driver")} a day fill up, and your petrol ${stations === 1 ? "station has" : "stations have"} room for ${crowd("fuel")}.`}
+              {drives > 0 &&
+                ` ${count(Math.round(books.crowds.drive.come), "car")} a day stop for a meal, and your ${drives === 1 ? "drive-thru has" : "drive-thrus have"} room for ${crowd("drive")}.`}
             </p>
             {books.shops.length === 0 ? (
               <Note>
-                You do not run any shops yet. Build a shop, a car repair garage, a car dealership or
-                a petrol station, then tap it on the map to buy the business from its tenant.
+                You do not run any shops yet. Build a shop, a car repair garage, a car dealership, a
+                petrol station or a drive-thru, then tap it on the map to buy the business from its
+                tenant.
               </Note>
             ) : (
               <ul className="mt-4 space-y-2">
@@ -185,6 +190,8 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
                           <Car className="size-5" />
                         ) : r.plot.fuel ? (
                           <Fuel className="size-5" />
+                        ) : r.plot.drive ? (
+                          <Sandwich className="size-5" />
                         ) : (
                           <Store className="size-5" />
                         )

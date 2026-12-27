@@ -1,5 +1,5 @@
 // Writes public/data/search.json, the names that the search screen looks through. Run after
-// tiles.py, and after a change to plotNames.ts, garages.ts, dealers.ts, fuel.ts, the landmarks, tools/signs/ or extra_names.json:
+// tiles.py, and after a change to plotNames.ts, garages.ts, dealers.ts, fuel.ts, food.ts, the landmarks, tools/signs/ or extra_names.json:
 //   bun tools/osm/search.ts
 // extra_names.json fills what the map data cannot tell. shopsInModel lists shops by the GLB model
 // they are in, for models whose names were made in Blender, because one building often holds many
@@ -12,6 +12,7 @@ import { NO_OLD_TOWN, type Raw } from "../../src/game/data";
 import { GLB_MODELS, glbModelFor } from "../../src/game/glbModels";
 import { withBoat } from "../../src/game/boats";
 import { withDealer } from "../../src/game/dealers";
+import { withFood } from "../../src/game/food";
 import { withFuel } from "../../src/game/fuel";
 import { withGarage } from "../../src/game/garages";
 import { tileIdAt } from "../../src/game/grid";
@@ -55,12 +56,14 @@ const areaAt = (c: LL) => tiles.get(tileIdAt(c) ?? "")?.area ?? CITY.name;
 const old = BRENTWOOD ? read<Raw>(`${DATA}/brentwood.json`) : NO_OLD_TOWN;
 const plots: { area: string; plot: Plot }[] = [
   ...old.plots.map((p, id) => ({
-    plot: withFuel(withDealer(withGarage(withPub({ ...p, id })))),
+    plot: withFood(withFuel(withDealer(withGarage(withPub({ ...p, id }))))),
     area: areaAt(p.c),
   })),
   ...[...tiles.values()].flatMap((t) =>
     t.plots.map((p) => ({
-      plot: withLandmark(withFuel(withDealer(withGarage(withBoat(withPub(withName(p))))))),
+      plot: withLandmark(
+        withFood(withFuel(withDealer(withGarage(withBoat(withPub(withName(p))))))),
+      ),
       area: t.area,
     })),
   ),

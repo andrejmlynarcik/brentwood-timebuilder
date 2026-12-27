@@ -9,6 +9,7 @@ export const BRATISLAVA_NAMES: Record<number, string> = {
   1003068: "For.space",
   1003089: "OC Danubia",
   1003907: "Riverbank",
+  1005179: "Petržalská pekáreň, výrobná hala",
   1005310: "Tesco Petržalka",
   1005883: "Incheba Expo",
   1006073: "Národná rada Slovenskej republiky",
@@ -266,6 +267,20 @@ export const BRATISLAVA_DEALERS: Record<number, string> = {
   1011850: "BMW Bavaria",
   1014166: "Mikona Suzuki",
   1015673: "Porsche Bratislava",
+};
+
+/** Drive-thru restaurants. The one at Einpark is the low wing beside the offices, and the one at
+ * Relaxx the ground floor at the east end, with its lane. */
+export const BRATISLAVA_DRIVES: Record<number, string> = {
+  1005311: "McDonald's Budatínska",
+  1005856: "McDonald's Einpark",
+  1012458: "KFC Relaxx",
+};
+
+/** Pekáreň Petržalka, the big bakery at Budatínska 36: its shop and offices. The hall behind it,
+ * 1005179, has a name below but is let like any other building. */
+export const BRATISLAVA_BAKERIES: Record<number, string> = {
+  1005180: "Petržalská pekáreň",
 };
 
 /** Petrol stations, each on its canopy, or on its shop where the map has no canopy. */

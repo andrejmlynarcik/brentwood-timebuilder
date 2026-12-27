@@ -8,12 +8,15 @@ import {
   Coins,
   Eye,
   EyeOff,
+  Croissant,
   Fuel,
+  Sandwich,
   Hammer,
   Home,
   Landmark as LandmarkIcon,
   ListChecks,
   MapPin,
+  Plane,
   Minus,
   Moon,
   Plus,
@@ -29,7 +32,6 @@ import {
   Warehouse,
   Wrench,
   Car,
-  ChevronDown,
   X,
 } from "lucide-react";
 import {
@@ -50,11 +52,12 @@ import Search from "./Search";
 import ShopSheet from "./ShopSheet";
 import TaxiSheet from "./TaxiSheet";
 import TileSheet from "./TileSheet";
+import Travel from "./Travel";
 import Town, { type TownTab } from "./Town";
 import { Sheet, money, shortMoney } from "./parts";
 import type { CityData } from "@/game/data";
 import { useCity } from "@/game/useCity";
-import { CITIES, CITY, playCity, type CityId } from "@/game/city";
+import { CITIES, CITY, type City, type CityId } from "@/game/city";
 import { LANDMARKS, TOWN_FACTS, landmarkById } from "@/game/landmarks";
 import {
   COST_PER_M2,
@@ -93,6 +96,7 @@ const LIST_EXTRA = {
   garage: { label: "Car repairs", has: (p: Plot) => p.garage === true },
   dealer: { label: "Car dealers", has: (p: Plot) => p.dealer === true },
   fuel: { label: "Petrol stations", has: (p: Plot) => p.fuel === true },
+  drive: { label: "Drive-thrus", has: (p: Plot) => p.drive === true },
   barber: { label: "Barbers", has: (p: Plot) => p.k === "shop" && tradeOf(p) === "barber" },
   football: { label: "Football", has: (p: Plot) => clubOf(p) !== null },
 };
@@ -105,6 +109,7 @@ const LIST_KEYS: ListKey[] = [
   "garage",
   "dealer",
   "fuel",
+  "drive",
   "football",
 ];
 const inList = (key: ListKey, p: Plot) =>
@@ -134,6 +139,9 @@ interface Story {
 
 export default function Game() {
   const { data, failed, open } = useCity();
+  const [goingTo, setGoingTo] = useState<City | null>(null);
+  // Instead of the game, not over it: the map would slow the trip down, and the town is saved.
+  if (goingTo) return <Travel from={CITY} to={goingTo} />;
   if (!data)
     return (
       <main className="grid h-dvh place-items-center bg-background px-6 text-center">
@@ -145,15 +153,16 @@ export default function Game() {
         </div>
       </main>
     );
-  return <Play data={data} openLand={open} />;
+  return <Play data={data} openLand={open} onTravel={setGoingTo} />;
 }
 
 interface PlayProps {
   data: CityData;
   openLand: (ids: Iterable<TileId>) => void;
+  onTravel: (to: City) => void;
 }
 
-function Play({ data, openLand }: PlayProps) {
+function Play({ data, openLand, onTravel }: PlayProps) {
   const game = useGame(data);
   useEffect(() => openLand(game.tiles), [openLand, game.tiles]);
   const mapRef = useRef<CityMapHandle>(null);
@@ -226,6 +235,10 @@ function Play({ data, openLand }: PlayProps) {
     setTileId(null);
     setShopId(null);
     setRankOpen(false);
+  };
+  const openTravel = () => {
+    closeSheets();
+    setCitiesOpen(true);
   };
   const openRank = () => {
     closeSheets();
@@ -430,20 +443,31 @@ function Play({ data, openLand }: PlayProps) {
           <div className="flex items-baseline justify-between gap-2">
             <h1 className="font-display text-lg font-semibold leading-none">
               <button
-                onClick={() => setCitiesOpen(true)}
-                aria-label={`Build ${CITY.name}. Choose another city`}
-                className="flex items-center gap-1"
+                onClick={openTravel}
+                aria-label={`Build ${CITY.name}. Travel to another city`}
+                className="whitespace-nowrap"
               >
-                Build {CITY.name} <ChevronDown className="size-4 text-primary" />
+                Build {CITY.name}
               </button>
             </h1>
-            <span className="flex items-center gap-2 text-xs text-muted-foreground">
-              {game.builtCount} / {game.openPlots.length} plots
+            <span className="flex items-center gap-2 whitespace-nowrap text-xs text-muted-foreground">
+              <span>
+                {game.builtCount} / {game.openPlots.length}
+                <span className="hidden min-[420px]:inline"> plots</span>
+              </span>
               <button
-                onClick={() => setRulesOpen(true)}
+                onClick={openTravel}
                 className="flex items-center gap-1 font-semibold text-primary underline-offset-2 hover:underline"
               >
-                <CircleHelp className="size-4" /> Rules
+                <Plane className="size-4" /> Travel
+              </button>
+              <button
+                onClick={() => setRulesOpen(true)}
+                aria-label="Rules"
+                className="flex items-center gap-1 font-semibold text-primary underline-offset-2 hover:underline"
+              >
+                <CircleHelp className="size-4" />
+                <span className="hidden min-[420px]:inline">Rules</span>
               </button>
             </span>
           </div>
@@ -1000,6 +1024,14 @@ function Play({ data, openLand }: PlayProps) {
                 Open the Build list. It only shows plots you can afford right now, with the best
                 earners at the top.
               </Rule>
+              <Rule title="15. Travel to another city">
+                Tap Travel at the top to fly to{" "}
+                {CITIES.filter((c) => c.id !== CITY.id)
+                  .map((c) => c.name)
+                  .join(" or ")}
+                . Each city is a game of its own with its own money, and this one waits for you just
+                as you leave it.
+              </Rule>
             </ol>
             <p className="mt-6 text-xs text-muted-foreground">Your town is saved on this device.</p>
             <button
@@ -1014,7 +1046,7 @@ function Play({ data, openLand }: PlayProps) {
 
       {citiesOpen && (
         <Sheet onClose={() => setCitiesOpen(false)}>
-          <h2 className="font-display text-2xl font-semibold">Choose a city</h2>
+          <h2 className="font-display text-2xl font-semibold">Travel to another city</h2>
           <p className="mt-1 text-sm text-muted-foreground">
             Each city is a game of its own, and stays saved while you play the other.
           </p>
@@ -1022,7 +1054,7 @@ function Play({ data, openLand }: PlayProps) {
             {CITIES.map((c) => (
               <li key={c.id}>
                 <button
-                  onClick={() => (c.id === CITY.id ? setCitiesOpen(false) : playCity(c.id))}
+                  onClick={() => (c.id === CITY.id ? setCitiesOpen(false) : onTravel(c))}
                   aria-current={c.id === CITY.id}
                   className={`w-full rounded-lg border-2 border-foreground p-3 text-left ${
                     c.id === CITY.id ? "bg-accent text-accent-foreground" : "bg-card"
@@ -1030,9 +1062,15 @@ function Play({ data, openLand }: PlayProps) {
                 >
                   <span className="flex items-baseline justify-between gap-3">
                     <span className="font-display text-lg font-semibold">{c.name}</span>
-                    <span className="text-xs">{c.id === CITY.id ? "Playing now" : c.country}</span>
+                    <span className="text-xs">{c.id === CITY.id ? "You are here" : c.country}</span>
                   </span>
                   <span className="mt-1 block text-sm">{c.blurb}</span>
+                  {c.id !== CITY.id && (
+                    <span className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-primary">
+                      <Plane className="size-4 shrink-0" />
+                      Fly from {CITY.airport.name} to {c.airport.name}
+                    </span>
+                  )}
                 </button>
               </li>
             ))}
@@ -1307,7 +1345,11 @@ function PlotThumb({ plot }: { plot: Plot }) {
         ? Fuel
         : plot.boat
           ? Ship
-          : KIND_ICON[plot.k];
+          : plot.drive
+            ? Sandwich
+            : plot.bakery
+              ? Croissant
+              : KIND_ICON[plot.k];
   return (
     <span className={box}>
       <Icon className="size-5 text-muted-foreground" />

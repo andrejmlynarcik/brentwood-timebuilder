@@ -8319,6 +8319,17 @@ const BRENTWOOD: Record<string, GlbModel> = {
   "#142835": { url: "/models/ogp_142835.glb", at: [0.241017, 51.71519], rotation: 0 },
   // Londis Four Wantz
   "#143116": { url: "/models/ogp_143116.glb", at: [0.245648, 51.713759], rotation: 0 },
+  // Drive-thrus, built by tools/blender/food/ from their outlines on the map.
+  // Burger King Eastern Avenue
+  "#60403": { url: "/models/ft_60403.glb", at: [0.167573, 51.583008], rotation: 0 },
+  // Burger King Roneo Corner
+  "#71718": { url: "/models/ft_71718.glb", at: [0.193465, 51.565346], rotation: 0 },
+  // McDonald's Laindon
+  "#131779": { url: "/models/ft_131779.glb", at: [0.424084, 51.584236], rotation: 0 },
+  // KFC Laindon
+  "#130886": { url: "/models/ft_130886.glb", at: [0.421031, 51.570304], rotation: 0 },
+  // Burger King Pipps Hill
+  "#137825": { url: "/models/ft_137825.glb", at: [0.444325, 51.582025], rotation: 0 },
 };
 export const GLB_MODELS = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_MODELS });
 
