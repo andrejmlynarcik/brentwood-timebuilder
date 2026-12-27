@@ -5,6 +5,7 @@
 // Pure TypeScript: no React, no map imports.
 import raw from "./bratislava/bridges.json";
 import { CITY } from "./city";
+import { flyoverHeight, flyoversNear, isLifted } from "./flyovers";
 import { KX, KY, type LL } from "./traffic";
 
 export type BridgeId = keyof typeof raw;
@@ -40,9 +41,9 @@ const SHAPES: Record<BridgeId, Shape> = {
 };
 /** A slip road leaves the deck level, and is down after this many metres. */
 const SLIP_LEVEL_M = 25;
-export const SLIP_DOWN_M = 140;
-/** How far from the line of a road something can be and still be on it: a lane and a bit. */
-const ON_ROAD_M = 3.4;
+export const SLIP_DOWN_M = 105;
+/** How far from the line of a road something can be and still be on it. */
+const ON_ROAD_M = 2;
 /** Least cosine between a road and what moves along it. Roads passing under the bridge fail it. */
 const ALONG = 0.8;
 /** Lines on the ground under a deck this high are left out, as the deck carries them. */
@@ -191,11 +192,8 @@ const LANES = BRIDGES.flatMap((b) =>
 );
 
 const FLAT = { z: 0, climb: 0 };
-/**
- * How high something stands at a place on a road of this class, going this way, and how steeply it
- * climbs.
- */
-export function roadHeight(
+/** How high the bridges over the Danube carry something, going this way on a road of this class. */
+export function danubeHeight(
   c: LL,
   ux: number,
   uy: number,
@@ -214,6 +212,16 @@ export function roadHeight(
     best = { z: r.height(n.s), climb, d: n.d };
   }
   return best ?? FLAT;
+}
+
+/**
+ * How high something stands at a place on a road of this class, going this way, and how steeply it
+ * climbs. Below zero it is in an underpass. `c` is on the middle line of the road, see midRoad();
+ * `was` is how high it stood a moment ago, if it did.
+ */
+export function roadHeight(c: LL, ux: number, uy: number, cls: number, was?: number) {
+  const over = danubeHeight(c, ux, uy, cls);
+  return over.z > 0.01 ? over : flyoverHeight(c, ux, uy, cls, was);
 }
 
 const DECKS = BRIDGES.map((b) => ({ b, box: box(b.axis, b.half + 2) }));
@@ -242,16 +250,20 @@ function carries(b: Bridge, p: LL): boolean {
 }
 
 const STEP_M = 4;
-/** The parts of a line on the map that lie on the ground, without what a bridge carries. */
-export function onGround(line: LL[]): LL[][] {
-  if (!BRIDGES.length) return [line];
+/**
+ * The parts of a road (or tram track) on the map that lie on the ground, without what a bridge
+ * carries and what is raised or sunk where roads cross.
+ */
+export function onGround(line: LL[], cls: number): LL[][] {
+  const crossing = flyoversNear(line);
+  if (!BRIDGES.length && !crossing) return [line];
   const pts = line.map(metres);
   const near = [...DECKS, ...SLIPS].some(({ box: [w, s, e, n] }) => {
     const xs = pts.map((p) => p[0]);
     const ys = pts.map((p) => p[1]);
     return Math.max(...xs) > w && Math.min(...xs) < e && Math.max(...ys) > s && Math.min(...ys) < n;
   });
-  if (!near) return [line];
+  if (!near && !crossing) return [line];
   const out: LL[][] = [];
   let run: LL[] = [];
   let cut = false;
@@ -271,7 +283,8 @@ export function onGround(line: LL[]): LL[][] {
     ];
     for (let k = 0; k < steps; k++) {
       const t = (k + 0.5) / steps;
-      if (isCarried([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], ux, uy)) {
+      const p: LL = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+      if ((near && isCarried(p, ux, uy)) || (crossing && isLifted(p, ux, uy, cls))) {
         cut = true;
         end();
         continue;

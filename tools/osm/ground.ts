@@ -1,5 +1,5 @@
 // Everything on the ground of the whole map, for the scripts that place things on it.
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
@@ -8,11 +8,13 @@ import type { LampGround } from "../../src/game/lampPlanner";
 import { bridgeGround } from "../../src/game/bridges";
 import { CITY } from "../../src/game/city";
 import { NO_OLD_TOWN, type Raw, type RawStreet } from "../../src/game/data";
+import { flyoverGround, setFlyovers, unpackFlyovers } from "../../src/game/flyovers";
 import type { TileData } from "../../src/game/tileLoader";
 import { KX, KY, buildGraph, networkFrom, type LL } from "../../src/game/traffic";
 
 export const DIR = `public/${CITY.data}`;
 export const read = <T>(f: string) => JSON.parse(readFileSync(`${DIR}/${f}`, "utf8")) as T;
+if (existsSync(`${DIR}/flyovers.json`)) setFlyovers(unpackFlyovers(read("flyovers.json")));
 // Only Brentwood has an old town outside its tiles.
 export const oldTown = CITY.id === "brentwood" ? read<Raw>("brentwood.json") : NO_OLD_TOWN;
 const base = oldTown;
@@ -79,6 +81,7 @@ export const ground: LampGround = {
     ...[...street.platforms, ...tiles.flatMap((t) => t.street?.platforms ?? [])].map((p) => p.g),
     ...(await modelShapes()),
     ...bridgeGround(),
+    ...flyoverGround(),
   ],
   posts: [
     ...[...street.stops, ...tiles.flatMap((t) => t.street?.stops ?? [])].map((s): LL => [

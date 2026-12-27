@@ -21,7 +21,7 @@ CITIES = {
         bbox=(17.040, 48.075, 17.160, 48.180),
         districts=("Bratislava-Staré Mesto", "Bratislava-Petržalka"),
         merged=((17.1044, 48.136857), (17.104785, 48.136866)),  # the legs of the UFO, part of its model
-        under=((17.105061, 48.128784),),  # a car park below the raised Panónska cesta, which the map draws at ground level
+        under=((17.105061, 48.128784),),  # a car park below the raised Panónska cesta, taller than the road is high there
         also=((12, 13), (13, 13), (14, 12), (14, 13)),  # past the districts: the far ends of two bridges
     ),
 }

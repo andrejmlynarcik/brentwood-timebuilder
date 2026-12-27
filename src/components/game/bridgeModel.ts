@@ -45,7 +45,8 @@ const STEP_M = 8;
 const SOLID_M = 2.2; // a lower ramp than this stands on earth, not on piers
 const LAMP_GAP_M = 34;
 
-class Builder {
+/** Puts bodies together, filed by tile. flyoverModel.ts uses it too. */
+export class Builder {
   readonly tiles = new Map<TileId, TilePart>();
   private part: TilePart = { solid: { at: [], colours: [] }, lamps: { at: [], colours: [] } };
 
