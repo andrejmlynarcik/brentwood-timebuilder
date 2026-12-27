@@ -11,6 +11,8 @@ export interface City {
   /** The country, for the screen where a city is chosen. */
   country: string;
   blurb: string;
+  /** Where trips to and from other cities take off and land. */
+  airport: { name: string; code: string };
   /** Folder of its map files, below public/. */
   data: string;
   /** Where its towns are saved in the browser. */
@@ -49,6 +51,7 @@ const BRENTWOOD: City = {
   name: "Brentwood",
   country: "Essex, England",
   blurb: "A market town on the Roman road, and everything from Romford to Billericay.",
+  airport: { name: "London Stansted", code: "STN" },
   data: "data",
   saveKey: "build-brentwood-v2",
   oldSaveKey: "build-brentwood-v1",
@@ -77,6 +80,7 @@ const BRATISLAVA: City = {
   name: "Bratislava",
   country: "Slovakia",
   blurb: "The Old Town under the castle, and the tower blocks of Petržalka across the Danube.",
+  airport: { name: "Bratislava Airport", code: "BTS" },
   data: "data/bratislava",
   saveKey: "build-bratislava-v1",
   currency: "€",
@@ -124,14 +128,17 @@ export const CITY: City = chosen();
 /** Picks what belongs to the city being played. */
 export const ofCity = <T>(all: Record<CityId, T>): T => all[CITY.id];
 
-/** Goes to another city. The town left behind stays saved. */
+/**
+ * Opens another city, at the end of a trip there. The town left behind stays saved. It takes the
+ * place of this page, so that the Back button never leads into a trip that is over.
+ */
 export function playCity(id: CityId): void {
   try {
     localStorage.setItem(CHOICE_KEY, id);
   } catch {
     // Without storage the address alone says which city it is.
   }
-  window.location.assign(`${window.location.pathname}?city=${id}`);
+  window.location.replace(`${window.location.pathname}?city=${id}`);
 }
 
 /** What the screens call the railway, and the station with the taxi rank. */
