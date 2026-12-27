@@ -27,7 +27,7 @@ export const DAY = {
   fogLine: "#8a7a5c",
 };
 type Palette = typeof DAY;
-const NIGHT: Palette = {
+export const NIGHT: Palette = {
   paper: "#1a2132",
   water: "#132c44",
   plot: "#283046",

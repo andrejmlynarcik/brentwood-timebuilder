@@ -44,6 +44,11 @@ const CAR_SPEED = [11, 9, 6, 10]; // m/s by road class; the last is for trams
 export const TRAM = 3;
 const CLASS_PULL = [16, 4, 1]; // how strongly a turn prefers bigger roads
 const LANE_OFFSET = [1.75, 1.25, 0.8, 0].map((m) => m * CITY.hand); // metres left of the centre line
+/** The place on the middle line of the road beside a vehicle in its lane. */
+export const midRoad = ({ c, ux, uy }: Pose, cls: number): LL => {
+  const off = LANE_OFFSET[cls] ?? 0;
+  return [c[0] + (uy * off) / KX, c[1] - (ux * off) / KY];
+};
 const SIGNAL_SNAP_M = 20;
 const ACCEL = 2.2; // m/s²
 const BRAKE = 3; // comfortable braking, m/s²

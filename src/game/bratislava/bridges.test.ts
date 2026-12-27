@@ -71,7 +71,7 @@ describe("the bridges over the Danube", () => {
     let cut = 0;
     for (const t of tiles.values())
       for (const [, line] of t.roads) {
-        const left = onGround(line);
+        const left = onGround(line, 0);
         if (left.length !== 1 || left[0]?.length !== line.length) cut++;
       }
     expect(cut).toBeGreaterThan(20);
