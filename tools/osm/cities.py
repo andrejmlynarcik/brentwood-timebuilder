@@ -12,7 +12,7 @@ CITIES = {
     "brentwood": SimpleNamespace(
         west=201_600, south=51_577_500, step=(7_200, 4_500), cols=range(-9, 37), rows=range(-13, 32),
         kx=69200, data="public/data", first_id=10_000, lines="src/game/busLines.json",
-        extra="tools/osm/extra_plots.json",
+        extra="tools/osm/extra_plots.json", merged=(),
     ),
     "bratislava": SimpleNamespace(
         west=17_047_400, south=48_078_000, step=(6_700, 4_500), cols=range(0, 17), rows=range(0, 23),
@@ -20,6 +20,7 @@ CITIES = {
         lines="src/game/bratislava/busLines.json", extra="tools/osm/bratislava/extra_plots.json",
         bbox=(17.040, 48.075, 17.160, 48.180),
         districts=("Bratislava-Staré Mesto", "Bratislava-Petržalka"),
+        merged=((17.1044, 48.136857), (17.104785, 48.136866)),  # the legs of the UFO, part of its model
     ),
 }
 city = CITIES[NAME]

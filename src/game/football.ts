@@ -119,7 +119,11 @@ const BRENTWOOD_CLUBS: Ground[] = [
   },
 ];
 
-const BRATISLAVA_CLUBS: Ground[] = [];
+// ŠK Slovan and Inter play in other districts, off this map.
+const BRATISLAVA_CLUBS: Ground[] = [
+  { name: "FC Petržalka", area: "Petržalka", tile: "12_9" },
+  { name: "MŠK Iskra Petržalka", area: "Petržalka", tile: "7_5" },
+];
 /** A tile that each club has its ground or clubhouse in. */
 export const CLUBS = ofCity({ brentwood: BRENTWOOD_CLUBS, bratislava: BRATISLAVA_CLUBS });
 

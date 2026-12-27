@@ -12,6 +12,8 @@ import theatre from "@/assets/places/theatre.jpg";
 import hospital from "@/assets/places/hospital.jpg";
 import firestation from "@/assets/places/firestation.jpg";
 import urc from "@/assets/places/urc.jpg";
+import { BRATISLAVA_PHOTOS } from "./bratislava/photos";
+import { ofCity } from "./city";
 import type { Plot } from "./rules";
 
 export interface Photo {
@@ -21,7 +23,7 @@ export interface Photo {
 }
 
 // Keyed by landmark id, or by a short key for other named buildings.
-export const PHOTOS: Record<string, Photo> = {
+const BRENTWOOD_PHOTOS: Record<string, Photo> = {
   chapel: { url: chapel, credit: "John Salmon, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:St_Thomas_Chapel,_Brentwood_-_Ruin_-_geograph.org.uk_-_2657554.jpg" },
   whitehart: { url: whitehart, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:The_White_Hart,_Brentwood_High_Street_-_geograph.org.uk_-_54568.jpg" },
   swan: { url: swan, credit: "Martin Addison, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:High_Street,_Brentwood_-_geograph.org.uk_-_957099.jpg" },
@@ -36,6 +38,12 @@ export const PHOTOS: Record<string, Photo> = {
   firestation: { url: firestation, credit: "John Winfield, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Fire_Station,_Brentwood,_Essex_-_geograph.org.uk_-_32618.jpg" },
   urc: { url: urc, credit: "Stephen McKay, CC BY-SA 2.0", page: "https://commons.wikimedia.org/wiki/File:Brentwood_United_Reformed_Church_-_geograph.org.uk_-_7381477.jpg" },
 };
+
+// Both cities have a "townhall", a "station" and a "theatre", so each looks only at its own.
+export const PHOTOS = ofCity<Record<string, Photo>>({
+  brentwood: BRENTWOOD_PHOTOS,
+  bratislava: BRATISLAVA_PHOTOS,
+});
 
 const NAMED_PHOTOS: Record<string, string> = {
   "Brentwood Community Hospital": "hospital",

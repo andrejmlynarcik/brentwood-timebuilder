@@ -61,6 +61,8 @@ const GREYS = ["#d8d3c5", "#c9c3b4", "#e4dfd2", "#bfb9aa", "#d9cdb8"];
 const MOULDING = ["#f7f3e8", "#efe9da", "#fbf8f0"];
 const RED_TILES = ["#a3553d", "#b1604a", "#96503c", "#a96a4e"];
 const DARK_TILES = ["#6d5a50", "#5f5f62", "#7a5748"];
+/** Flat roofs: gravel, pale sheet and weathered felt. */
+const ROOFING = ["#a8a499", "#b7b5ae", "#9c9a94", "#aaa294"];
 const TIN = ["#7f8f86", "#8a8d8c", "#6f7478"];
 const GLASS = ["#5e7684", "#4f6672", "#6b8190", "#54707a"];
 const SIGNS = ["#2f4f45", "#1f3a5f", "#7a2430", "#35353a", "#8a6a2f", "#e9e2d0"];
@@ -181,7 +183,7 @@ export function slovakSite(m: Mesh, s: Site): void {
     return;
   }
 
-  parapet(m, s.ring, top, y === "g" ? "#9aa1a6" : "#cfcabd");
+  parapet(m, s.ring, top, y === "g" ? "#9aa1a6" : "#cfcabd", choose(ROOFING, own(10)));
   // What stands on a flat roof: lift housings on the panel blocks, one over each stairway.
   const along = s.edges.reduce<Edge | null>((best, e) => (!best || e.w > best.w ? e : best), null);
   if (!along || size < 180 || storeys < 3) return;

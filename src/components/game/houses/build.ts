@@ -588,13 +588,13 @@ const asEdge = (a: P2, b: P2): Edge => {
 };
 
 /** A flat roof behind a low parapet. */
-export function parapet(m: Mesh, ring: P2[], z: number, coping: string): void {
+export function parapet(m: Mesh, ring: P2[], z: number, coping: string, felt: string = FELT): void {
   const inner = inset(ring, 0.35);
   ring.forEach((a, i) => {
     const j = (i + 1) % ring.length;
     m.cap([a, ring[j] as P2, inner[j] as P2, inner[i] as P2], z, { col: coping, mat: MAT.plain });
   });
-  m.lid(inner, z - 0.4, { col: FELT, mat: MAT.flat });
+  m.lid(inner, z - 0.4, { col: felt, mat: MAT.flat });
 }
 
 /** Shops, flats, public buildings and works. Returns the height of the walls. */
