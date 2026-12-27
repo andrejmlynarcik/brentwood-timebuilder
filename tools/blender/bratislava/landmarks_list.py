@@ -24,3 +24,14 @@ CENTRES = {
 
 # Boats moored on the Danube, which the map draws as buildings in the river. Drawn by boats.py.
 BOATS = (1003845, 1005898, 1005914, 1005917, 1008361, 1008375, 1008377, 1010784, 1015755)
+
+# The buildings round the lake Veľký Draždiak, drawn from photos by lake.py.
+LAKE = {
+    "drazdiakhaus": 1010205, "hauswing": 1010204, "medissimo": 1010200, "procare": 1010192, "sporthall": 1010193, "airdome": 1010195,
+    "centrum": 1010194, "centrumeast": 1010271, "centrumnorth": 1010268, "centrumend": 1010269, "surfroof": 1010275, "oaza": 1010199,
+    "beachroof": 1010198, "gazebo": 1010196, "university": 1010288, "podskolou": 1010286, "sutrovka": 1010290, "bufet": 1010280, "klimenta": 1010267,
+    "hospitalpark": 1011990, "hospitalwest": 1011992, "hospitalmid": 1011993, "hospitaladult": 1011994, "hospitalfront": 1011995,
+    "hospitaleast": 1011996, "hospitalbirth": 1011997, "hospitalwomen": 1011998, "hospitalcore": 1011999, "hospitalpath": 1012000,
+    "hospitalnorth": 1012001, "hospitalround": 1012002, "hospitalgas": 1012003, "dormitory": 1011988, "antolska4": 1011989,
+    "rezidencia": 1011991, "horaren": 1012020,
+}
