@@ -10,6 +10,7 @@ import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { CITY } from "../../src/game/city";
 import { NO_OLD_TOWN, type Raw } from "../../src/game/data";
 import { GLB_MODELS, glbModelFor } from "../../src/game/glbModels";
+import { withBoat } from "../../src/game/boats";
 import { withDealer } from "../../src/game/dealers";
 import { withFood } from "../../src/game/food";
 import { withFuel } from "../../src/game/fuel";
@@ -60,7 +61,9 @@ const plots: { area: string; plot: Plot }[] = [
   })),
   ...[...tiles.values()].flatMap((t) =>
     t.plots.map((p) => ({
-      plot: withLandmark(withFood(withFuel(withDealer(withGarage(withPub(withName(p))))))),
+      plot: withLandmark(
+        withFood(withFuel(withDealer(withGarage(withBoat(withPub(withName(p))))))),
+      ),
       area: t.area,
     })),
   ),

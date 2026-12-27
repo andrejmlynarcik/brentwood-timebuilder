@@ -21,6 +21,7 @@ CITIES = {
         bbox=(17.040, 48.075, 17.160, 48.180),
         districts=("Bratislava-Staré Mesto", "Bratislava-Petržalka"),
         merged=((17.1044, 48.136857), (17.104785, 48.136866)),  # the legs of the UFO, part of its model
+        also=((12, 13), (13, 13), (14, 12), (14, 13)),  # past the districts: the far ends of two bridges
     ),
 }
 city = CITIES[NAME]

@@ -21,6 +21,7 @@ import {
   Moon,
   Plus,
   Search as SearchIcon,
+  Ship,
   Store,
   Sun,
   Sunrise,
@@ -1342,11 +1343,13 @@ function PlotThumb({ plot }: { plot: Plot }) {
       ? Car
       : plot.fuel
         ? Fuel
-        : plot.drive
-          ? Sandwich
-          : plot.bakery
-            ? Croissant
-            : KIND_ICON[plot.k];
+        : plot.boat
+          ? Ship
+          : plot.drive
+            ? Sandwich
+            : plot.bakery
+              ? Croissant
+              : KIND_ICON[plot.k];
   return (
     <span className={box}>
       <Icon className="size-5 text-muted-foreground" />

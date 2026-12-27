@@ -5,6 +5,7 @@ import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import { GLB_MODELS } from "../../src/game/glbModels";
 import type { LampGround } from "../../src/game/lampPlanner";
+import { bridgeGround } from "../../src/game/bridges";
 import { CITY } from "../../src/game/city";
 import { NO_OLD_TOWN, type Raw, type RawStreet } from "../../src/game/data";
 import type { TileData } from "../../src/game/tileLoader";
@@ -77,6 +78,7 @@ export const ground: LampGround = {
   solid: [
     ...[...street.platforms, ...tiles.flatMap((t) => t.street?.platforms ?? [])].map((p) => p.g),
     ...(await modelShapes()),
+    ...bridgeGround(),
   ],
   posts: [
     ...[...street.stops, ...tiles.flatMap((t) => t.street?.stops ?? [])].map((s): LL => [

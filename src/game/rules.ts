@@ -17,6 +17,7 @@ export interface Plot {
   garage?: true; // repairs cars, see garages.ts
   dealer?: true; // sells cars, see dealers.ts
   fuel?: true; // a petrol station, see fuel.ts
+  boat?: true; // moored on the river, see boats.ts
   drive?: true; // a drive-thru restaurant, see food.ts
   bakery?: true; // see food.ts
   pub?: true; // a pub with its own model, see pubs.ts
@@ -62,8 +63,8 @@ export const KIND_LABEL: Record<Kind, string> = {
 };
 
 /** What a building is called when it has no name of its own. */
-export const plotLabel = (p: Pick<Plot, "k" | "garage" | "dealer">) =>
-  p.garage ? "Car repairs" : p.dealer ? "Car dealership" : KIND_LABEL[p.k];
+export const plotLabel = (p: Pick<Plot, "k" | "garage" | "dealer" | "boat">) =>
+  p.garage ? "Car repairs" : p.dealer ? "Car dealership" : p.boat ? "Boat" : KIND_LABEL[p.k];
 
 const STOREY_M = 3;
 /**
