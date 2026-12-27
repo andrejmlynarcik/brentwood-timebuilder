@@ -47,6 +47,7 @@ import {
   hourOf,
   type DayPart,
 } from "@/game/daylight";
+import { TownChoice } from "./AccountPanel";
 import CityMap, { type CityMapHandle } from "./CityMap";
 import Portfolio from "./Portfolio";
 import Saves from "./Saves";
@@ -57,6 +58,7 @@ import TileSheet from "./TileSheet";
 import Travel from "./Travel";
 import Town, { type TownTab } from "./Town";
 import { Sheet, money, shortMoney } from "./parts";
+import { cameBack } from "@/game/account";
 import { keepBeforeReset } from "@/game/backups";
 import type { CityData } from "@/game/data";
 import { useCity } from "@/game/useCity";
@@ -85,6 +87,7 @@ import { tileCentre, tileIdAt, type TileId } from "@/game/grid";
 import { HIDDEN_HOUSES, type HiddenPlace } from "@/game/hidden";
 import { zoomFor, type Found } from "@/game/search";
 import { RANK_AT, TAXI } from "@/game/taxis";
+import { useAccount, useAccountSync } from "@/game/useAccount";
 import { useGame } from "@/game/useGame";
 import { PHOTOS, plotBrandDomain, plotPhoto, type Photo } from "@/game/media";
 
@@ -168,12 +171,15 @@ interface PlayProps {
 function Play({ data, openLand, onTravel }: PlayProps) {
   const game = useGame(data);
   useEffect(() => openLand(game.tiles), [openLand, game.tiles]);
+  useAccountSync(game.save);
+  const account = useAccount();
+  const [chooseLater, setChooseLater] = useState(false);
   const mapRef = useRef<CityMapHandle>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [story, setStory] = useState<Story | null>(null);
   const [bookOpen, setBookOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
-  const [savesOpen, setSavesOpen] = useState(false);
+  const [savesOpen, setSavesOpen] = useState(cameBack !== "no");
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [citiesOpen, setCitiesOpen] = useState(false);
   const [listOpen, setListOpen] = useState(false);
@@ -913,6 +919,12 @@ function Play({ data, openLand, onTravel }: PlayProps) {
         <Search from={searchFrom} isOpen={isMine} onPick={goTo} onClose={closeSearch} />
       )}
 
+      {account.other && !chooseLater && !savesOpen && (
+        <Sheet onClose={() => setChooseLater(true)}>
+          <TownChoice playing={game.save} other={account.other} />
+        </Sheet>
+      )}
+
       {savesOpen && <Saves playing={game.save} onClose={() => setSavesOpen(false)} />}
 
       {rulesOpen && (
@@ -1049,8 +1061,7 @@ function Play({ data, openLand, onTravel }: PlayProps) {
               </Rule>
               <Rule title="16. Save and restore">
                 Your town is saved in this browser as you play. Tap Save at the top to keep a copy
-                you can go back to, or to download a file that restores your towns on another phone
-                or computer.
+                you can go back to, or to take your towns to another phone or computer.
               </Rule>
             </ol>
             <button

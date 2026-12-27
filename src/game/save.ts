@@ -207,6 +207,9 @@ export const holdSaving = (hold: boolean): void => {
   held = hold;
 };
 
+/** Whether the town in memory has been replaced, so that nothing may save it any more. */
+export const isHeld = (): boolean => held;
+
 export function storeSave(save: Save): void {
   if (held) return;
   try {

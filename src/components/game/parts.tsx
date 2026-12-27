@@ -1,7 +1,9 @@
 // Small pieces shared by the game's sheets and screens.
 import { Minus, Plus, X } from "lucide-react";
 import type { ReactNode } from "react";
-import { CITY } from "@/game/city";
+import { townSummary } from "@/game/backups";
+import { CITY, type City } from "@/game/city";
+import type { Save } from "@/game/save";
 
 /** Whole pounds or euros, with the minus sign in front of the currency. */
 export const money = (n: number) => {
@@ -86,3 +88,12 @@ export function Stepper(props: {
     </div>
   );
 }
+
+export const when = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
+
+/** What tells one saved town from another, on one line. */
+export const townLine = (town: Partial<Save>, city: City) => {
+  const { day, built, money } = townSummary(town);
+  const amount = shortMoney(money).replace(CITY.currency, city.currency);
+  return `Day ${day} · ${built.toLocaleString("en-GB")} ${built === 1 ? "building" : "buildings"} · ${amount}`;
+};

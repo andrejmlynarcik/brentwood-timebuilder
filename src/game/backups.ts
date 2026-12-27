@@ -30,7 +30,7 @@ const listOf = (x: unknown, fits: (item: unknown) => boolean) =>
   x === undefined || (Array.isArray(x) && x.every(fits));
 
 /** Whether readSave() can make a town of this. It drops what doesn't fit the map, not odd shapes. */
-function isTown(x: unknown): x is Town {
+export function isTown(x: unknown): x is Town {
   return (
     isObject(x) &&
     Array.isArray(x["built"]) &&
@@ -124,7 +124,7 @@ const VERSION = 1;
 export type Towns = Partial<Record<CityId, Town>>;
 
 /** A short number that changes when any letter of the text does (FNV-1a). */
-function checksum(text: string): number {
+export function checksum(text: string): number {
   let h = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 0x01000193);
   return h >>> 0;

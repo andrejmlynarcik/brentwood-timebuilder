@@ -2,6 +2,7 @@
 // to take to another device. What is kept, and how, is in src/game/backups.ts.
 import { useEffect, useRef, useState } from "react";
 import { Download, FolderOpen, History, Save as SaveIcon, Trash2, X } from "lucide-react";
+import AccountPanel from "./AccountPanel";
 import {
   NAME_MAX,
   allTowns,
@@ -18,9 +19,7 @@ import {
 } from "@/game/backups";
 import { CITIES, CITY, type City } from "@/game/city";
 import type { Save } from "@/game/save";
-import { shortMoney } from "./parts";
-
-const when = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" });
+import { townLine, when } from "./parts";
 
 const NO_ROOM =
   "This browser has no room for another copy. Delete a saved town first, or download a file instead.";
@@ -28,12 +27,6 @@ const WRONG_FILE = {
   other: "That file isn't a saved game. Choose one that was downloaded from this screen.",
   newer: "That file comes from a newer version of the game. Refresh this page and try again.",
   damaged: "That file is damaged, so it can't be restored. Your town hasn't changed.",
-};
-
-const describe = (town: Partial<Save>, city: City) => {
-  const { day, built, money } = townSummary(town);
-  const amount = shortMoney(money).replace(CITY.currency, city.currency);
-  return `Day ${day} · ${built.toLocaleString("en-GB")} ${built === 1 ? "building" : "buildings"} · ${amount}`;
 };
 
 interface Props {
@@ -141,6 +134,8 @@ export default function Saves({ playing, onClose }: Props) {
           {note?.text}
         </p>
 
+        <AccountPanel playing={playing} />
+
         <section className="mt-6">
           <h3 className="font-display text-xl font-semibold">Saved copies of {CITY.name}</h3>
           <form
@@ -174,7 +169,7 @@ export default function Saves({ playing, onClose }: Props) {
                   <div className="min-w-0">
                     <p className="truncate font-semibold">{k.name}</p>
                     <p className="text-xs text-muted-foreground tabular-nums">
-                      {describe(k.town, CITY)}
+                      {townLine(k.town, CITY)}
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {when.format(k.at)}
@@ -208,7 +203,7 @@ export default function Saves({ playing, onClose }: Props) {
         </section>
 
         <section className="mt-8">
-          <h3 className="font-display text-xl font-semibold">Move to another device</h3>
+          <h3 className="font-display text-xl font-semibold">Take a file to another device</h3>
           <p className="mt-1 text-sm text-muted-foreground">
             The file holds your town in every city. Send it to your other phone or computer, open
             the game there and choose it on this screen.
@@ -262,7 +257,7 @@ export default function Saves({ playing, onClose }: Props) {
                       <span>
                         <span className="block font-semibold">{c.name}</span>
                         <span className="text-xs text-muted-foreground tabular-nums">
-                          {describe(file.towns[c.id] ?? {}, c)}
+                          {townLine(file.towns[c.id] ?? {}, c)}
                         </span>
                       </span>
                     </label>
