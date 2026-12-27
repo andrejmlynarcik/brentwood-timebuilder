@@ -87,6 +87,15 @@ export const TUNING = {
     // The price is on a big sign by the road, so a few pence make all the difference.
     price: { low: 0.95, normal: 1, high: 1.06 },
   },
+  /** Drive-thrus serve one car after another, each for the price of a meal. */
+  drive: {
+    carsPerM2: 0.9, // cars a day a drive-thru attracts, by floor area
+    spend: 9, // pounds a car spends at normal prices
+    foodShare: 0.4, // share of that spent on food and packaging
+    servedPerStaff: 30, // cars one member of the crew can serve in a day
+    wage: 40, // pounds a day
+    cars: { passersBy: 400, perPerson: 1 }, // cars a day in the whole town that stop for a meal
+  },
   /** How much of the rent on shops, offices and the like follows how full the homes are. */
   tenantShare: 0.5,
   shoppers: { passersBy: 1000, perPerson: 5, perBus: 400, perTrain: 2500 },
@@ -123,9 +132,11 @@ export type Trade =
   | "garage"
   | "dealer"
   | "fuel"
+  | "drive"
+  | "bakery"
   | "services"
   | "goods";
-/** The trades a shop without a name can be opened as. Garages, car dealers and petrol stations need their own site. */
+/** The trades a shop without a name can be opened as. Garages, car dealers, petrol stations, drive-thrus and bakeries need their own site. */
 export const TRADE_IDS: Trade[] = [
   "groceries",
   "takeaway",
@@ -183,6 +194,16 @@ export const TRADES: Record<Trade, TradeInfo> = {
     hint: "Drivers here read the prices on the big sign before they pull in.",
     appeal: { low: 2.3, normal: 1, high: 0.55 },
   },
+  drive: {
+    label: "Drive-thru",
+    hint: "Drivers here go for the cheap menu, and won't wait in a long queue.",
+    appeal: { low: 1.9, normal: 1, high: 0.5 },
+  },
+  bakery: {
+    label: "Bakery",
+    hint: "Neighbours here come for warm rolls, and more of them when the rolls are cheap.",
+    appeal: { low: 1.8, normal: 1, high: 0.55 },
+  },
   services: {
     label: "Services",
     hint: "Customers here care more about trust than price.",
@@ -216,16 +237,17 @@ const TRADE_WORDS: [Trade, RegExp][] = [
   ],
 ];
 /** The kinds of business there are. Each has a crowd of customers that the others don't share. */
-export const BUSINESSES = ["shop", "garage", "dealer", "fuel"] as const;
+export const BUSINESSES = ["shop", "garage", "dealer", "fuel", "drive"] as const;
 export type Business = (typeof BUSINESSES)[number];
-type Sort = Pick<Plot, "garage" | "dealer" | "fuel">;
+type Sort = Pick<Plot, "garage" | "dealer" | "fuel" | "drive">;
 export const businessOf = (p: Sort): Business =>
-  p.garage ? "garage" : p.dealer ? "dealer" : p.fuel ? "fuel" : "shop";
+  p.garage ? "garage" : p.dealer ? "dealer" : p.fuel ? "fuel" : p.drive ? "drive" : "shop";
 
-export const tradeOf = (p: Pick<Plot, "n" | "pub"> & Sort): Trade => {
+export const tradeOf = (p: Pick<Plot, "n" | "pub" | "bakery"> & Sort): Trade => {
   const b = businessOf(p);
   if (b !== "shop") return b;
   if (p.pub) return "pub";
+  if (p.bakery) return "bakery";
   return TRADE_WORDS.find(([, words]) => words.test(p.n ?? ""))?.[0] ?? "goods";
 };
 
@@ -259,10 +281,17 @@ export const CUSTOMERS: Record<Business, Customers> = {
     leastM2: 0,
     stockShare: TUNING.fuel.fuelShare,
   },
+  drive: {
+    ...TUNING.drive,
+    perM2: TUNING.drive.carsPerM2,
+    leastM2: 0,
+    stockShare: TUNING.drive.foodShare,
+    price: PRICE_FACTOR,
+  },
 };
 const customersOf = (p: Sort) => CUSTOMERS[businessOf(p)];
 
-/** A shop, garage, dealership or petrol station the player runs, instead of letting it to a tenant. */
+/** A shop, garage, dealership, petrol station or drive-thru the player runs, instead of letting it to a tenant. */
 export interface RunShop {
   id: number; // plot id
   level: number; // 0 as bought, then one per refit
@@ -566,6 +595,7 @@ export function report(
     garage: { come: from(TUNING.garage.cars), wanted: room("garage") },
     dealer: { come: from(TUNING.dealer.buyers), wanted: room("dealer") },
     fuel: { come: from(TUNING.fuel.drivers), wanted: room("fuel") },
+    drive: { come: from(TUNING.drive.cars), wanted: room("drive") },
   };
   const busyAt = (b: Business) => enough(crowds[b].come, crowds[b].wanted);
   const shops = mine.map(({ shop, plot }) => runShop(plot, shop, busyAt(businessOf(plot))));

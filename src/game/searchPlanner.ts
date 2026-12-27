@@ -109,6 +109,7 @@ export const kindOf = (p: Plot): FoundKind => {
   if (p.garage) return "garage";
   if (p.dealer) return "dealer";
   if (p.fuel) return "fuel";
+  if (p.drive) return "drive";
   if (clubOf(p)) return "football";
   if (p.k === "park" || p.k === "civic") return p.k;
   if (p.k === "shop") return tradeOf(p) === "pub" ? "pub" : "shop";

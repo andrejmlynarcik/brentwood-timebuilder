@@ -17,6 +17,7 @@ export const FOUND_KINDS = [
   "garage",
   "dealer",
   "fuel",
+  "drive",
   "civic",
   "park",
   "building",
@@ -33,6 +34,7 @@ export const FOUND_LABEL: Record<FoundKind, string> = {
   garage: "Car repairs",
   dealer: "Car dealership",
   fuel: "Petrol station",
+  drive: "Drive-thru",
   civic: "Public building",
   park: "Green space",
   building: "Building",
@@ -109,6 +111,7 @@ const KIND_WORDS: Partial<Record<FoundKind, string[]>> = {
   garage: ["garage", "garages", "repair", "repairs", "mot"],
   dealer: ["dealer", "dealers", "dealership", "dealerships", "showroom", "showrooms"],
   fuel: ["petrol", "fuel", "filling", "diesel"],
+  drive: ["drivethru"],
   park: ["park", "parks"],
 };
 
@@ -134,7 +137,9 @@ export const unpackIndex = ({ areas, items }: PackedIndex): SearchIndex =>
       words,
       plain: words.join(" "),
       where: kind === "town" ? [] : wordsOf(area),
-      sort: KIND_WORDS[kind === "landmark" && words.at(-1) === "station" ? "station" : kind] ?? [],
+      sort: words.includes("pekaren")
+        ? ["bakery", "bakeries", "shop", "shops"]
+        : (KIND_WORDS[kind === "landmark" && words.at(-1) === "station" ? "station" : kind] ?? []),
     };
   });
 
@@ -186,6 +191,7 @@ export function search(index: SearchIndex, typed: string, from: LL, limit = 30):
   const q = wordsOf(
     typed
       .replace(/\bcar (?=repair|dealer|showroom)/i, "")
+      .replace(/\b(drive[- ]?(thru|through|in)|fast food|mcdrive)s?\b/i, "drivethru")
       .replace(/\b(petrol|fuel|filling) stations?\b/i, "$1"),
   );
   if (!q.length) return [];
