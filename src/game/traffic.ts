@@ -1,4 +1,5 @@
 // Street life: traffic lights, cars and buses (trains: trains.ts). Pure TypeScript: no React, no map imports.
+import { CITY } from "./city";
 import { PARKED } from "./parked";
 import {
   BUS_ROUTES,
@@ -32,15 +33,17 @@ export const EMPTY_STREET: StreetData = {
   tracks: [],
 };
 
-// Metres per degree at Brentwood's latitude.
-export const KX = 69200;
+// Metres per degree at the city's latitude.
+export const KX = CITY.kx;
 export const KY = 110540;
 
 /** Gap left between a stopped vehicle's nose and the stop line. */
 export const STOP_GAP_M = 1;
-const CAR_SPEED = [11, 9, 6]; // m/s by road class
+const CAR_SPEED = [11, 9, 6, 10]; // m/s by road class; the last is for trams
+/** The class of tram tracks. */
+export const TRAM = 3;
 const CLASS_PULL = [16, 4, 1]; // how strongly a turn prefers bigger roads
-const LANE_OFFSET = [1.75, 1.25, 0.8]; // metres left of the centre line (UK: drive on the left)
+const LANE_OFFSET = [1.75, 1.25, 0.8, 0].map((m) => m * CITY.hand); // metres left of the centre line
 const SIGNAL_SNAP_M = 20;
 const ACCEL = 2.2; // m/s²
 const BRAKE = 3; // comfortable braking, m/s²
@@ -48,9 +51,13 @@ const HARD_BRAKE = 4.5; // drivers who would need more than this carry on throug
 const FOLLOW_GAP_M = 1.8; // bumper to bumper in a queue
 const PARKED_ON_M = 3.5; // a car whose middle is this close to a road leaves no room to pass
 const PLAN_M = 60; // how far ahead each driver has decided the way
-const TRAIL_M = 10; // how much road behind is remembered, for the rear axle
+const TRAIL_M = 22; // how much road behind is remembered, for the rear axle
 const TURN_SPEED = 4.5; // m/s round a sharp corner
-export const VEHICLE_LEN_M = { car: 5.6, cab: 5.8, bus: 11.2 };
+export const VEHICLE_LEN_M = { car: 5.6, cab: 5.8, bus: 11.2, tram: 32 };
+/** A tram bends between its sections: metres from its middle to the middle of each, front first. */
+export const TRAM_SECTION_M = 10.6;
+export const TRAM_SECTIONS = [TRAM_SECTION_M, 0, -TRAM_SECTION_M];
+const lengthOf = (v: Vehicle) => VEHICLE_LEN_M[v.run?.route.tram ? "tram" : v.kind];
 
 export interface Edge {
   to: number;
@@ -67,12 +74,14 @@ export interface Graph {
   signals: Signals;
   exits: number[]; // nodes where roads run on beyond the map
   near: Map<number, [from: number, edge: Edge][]>; // roads by square: see roadsNear
+  tracks: Graph["near"]; // the same for tram tracks
 }
 
 export interface RoadIn {
   cls: number;
   oneWay?: boolean; // traffic follows the order of the line
   busOnly?: boolean;
+  tram?: boolean; // a tram track, which joins no road
   line: LL[];
 }
 
@@ -86,7 +95,7 @@ export interface Network {
 
 /** network.json: whole millionths of a degree, as a first point and then steps. */
 export interface RawNetwork {
-  roads: number[][]; // class * 2 + one-way, plus 6 for buses only, then the line
+  roads: number[][]; // class * 2 + one-way, plus 6 for buses only or 12 for trams, then the line
   signals: LL[];
   exits: LL[];
   drives: Record<string, RawDrive[]>;
@@ -104,10 +113,11 @@ export const networkFrom = (raw: RawNetwork): Network => ({
       line.push([x / 1e6, y / 1e6]);
     }
     return {
-      cls: (kind % 6) >> 1,
+      cls: kind >= 12 ? TRAM : (kind % 6) >> 1,
       line,
       ...(kind % 2 ? { oneWay: true } : {}),
       ...(kind >= 6 ? { busOnly: true } : {}),
+      ...(kind >= 12 ? { tram: true } : {}),
     };
   }),
 });
@@ -130,8 +140,9 @@ export function buildGraph(net: Network): Graph {
   const index = new Map<string, number>(); // node at "lon,lat"
   const pos: LL[] = [];
   const adj: Edge[][] = [];
-  const node = (p: LL) => {
-    const key = `${p[0]},${p[1]}`;
+  // Tracks and roads cross without sharing a node, so that nothing turns from one onto the other.
+  const node = (p: LL, tram = false) => {
+    const key = `${tram ? "t" : ""}${p[0]},${p[1]}`;
     let i = index.get(key);
     if (i === undefined) {
       i = pos.length;
@@ -142,7 +153,9 @@ export function buildGraph(net: Network): Graph {
     return i;
   };
   const near: Graph["near"] = new Map();
+  const tracks: Graph["near"] = new Map();
   const file = (from: number, e: Edge) => {
+    const by = e.cls === TRAM ? tracks : near;
     const a = pos[from] as LL;
     const b = pos[e.to] as LL;
     const steps = Math.ceil(e.len / (SQUARE_M / 2));
@@ -152,9 +165,9 @@ export function buildGraph(net: Network): Graph {
       const square = squareAt(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f);
       if (square === last) continue;
       last = square;
-      const there = near.get(square);
+      const there = by.get(square);
       if (there) there.push([from, e]);
-      else near.set(square, [[from, e]]);
+      else by.set(square, [[from, e]]);
     }
   };
   const parked = PARKED.map((p) => toM(p.c));
@@ -168,10 +181,10 @@ export function buildGraph(net: Network): Graph {
       return Math.hypot(a[0] + dx * f - p[0], a[1] + dy * f - p[1]) < PARKED_ON_M;
     });
   for (const r of net.roads) {
-    if (r.cls > 2) continue; // footpaths carry no traffic
+    if (r.cls > 2 && !r.tram) continue; // footpaths carry no traffic
     for (let k = 1; k < r.line.length; k++) {
-      const a = node(r.line[k - 1] as LL);
-      const b = node(r.line[k] as LL);
+      const a = node(r.line[k - 1] as LL, r.tram);
+      const b = node(r.line[k] as LL, r.tram);
       if (a === b) continue;
       const pa = pos[a] as LL;
       const pb = pos[b] as LL;
@@ -202,8 +215,10 @@ export function buildGraph(net: Network): Graph {
     return best < 0 ? [] : [best];
   };
   const signals = buildSignals({ pos, adj, near }, (net.signals ?? []).flatMap(nearest));
-  const exits = (net.exits ?? []).flatMap((p) => index.get(`${p[0]},${p[1]}`) ?? []);
-  return { pos, origin, adj, signals, exits, near };
+  const exits = (net.exits ?? []).flatMap((p) =>
+    ["", "t"].flatMap((of) => index.get(`${of}${p[0]},${p[1]}`) ?? []),
+  );
+  return { pos, origin, adj, signals, exits, near, tracks };
 }
 
 /** One stretch of road between two nodes, in the direction it is driven. */
@@ -495,7 +510,7 @@ const brakeTo = (d: number, end = 0) => Math.sqrt(end * end + 2 * BRAKE * Math.m
 /** How fast a driver may go now, and how far they may move, given the road ahead. */
 function limits(sim: Traffic, v: Vehicle, onLeg: Map<string, Vehicle[]>) {
   const g = sim.graph;
-  const half = VEHICLE_LEN_M[v.kind] / 2;
+  const half = lengthOf(v) / 2;
   let speed = (CAR_SPEED[v.cls] ?? 6) * v.pace;
   let room = Infinity;
   let start = -v.s; // where the leg being looked at begins, relative to the vehicle
@@ -514,7 +529,7 @@ function limits(sim: Traffic, v: Vehicle, onLeg: Map<string, Vehicle[]>) {
         if (o !== v && (i > 0 || o.s > v.s) && (!lead || o.s < lead.s)) lead = o;
       if (lead) {
         led = true;
-        const gap = start + lead.s - half - VEHICLE_LEN_M[lead.kind] / 2 - FOLLOW_GAP_M;
+        const gap = start + lead.s - half - lengthOf(lead) / 2 - FOLLOW_GAP_M;
         speed = Math.min(speed, gap > 0 ? brakeTo(gap, lead.speed) : 0);
         room = Math.min(room, Math.max(0, gap + lead.speed * 0.1));
       }
@@ -541,7 +556,7 @@ function limits(sim: Traffic, v: Vehicle, onLeg: Map<string, Vehicle[]>) {
       const c = g.pos[next.to] as LL;
       const cos =
         ((b[0] - a[0]) * (c[0] - b[0]) + (b[1] - a[1]) * (c[1] - b[1])) / (leg.len * next.len);
-      if (cos < 0.75) speed = Math.min(speed, brakeTo(end, TURN_SPEED));
+      if (cos < 0.75 && leg.cls !== TRAM) speed = Math.min(speed, brakeTo(end, TURN_SPEED));
       speed = Math.min(speed, brakeTo(end, (CAR_SPEED[next.cls] ?? 6) * v.pace));
     }
     start = end;
@@ -641,6 +656,21 @@ function lanePoint(g: Graph, v: Vehicle, d: number): LL {
     a[0] + ((b[0] - a[0]) * s) / leg.len + own[0] * (1 - w) + o[0] * w,
     a[1] + ((b[1] - a[1]) * s) / leg.len + own[1] * (1 - w) + o[1] * w,
   ];
+}
+
+/** The middles of the sections of a tram, each on the track it has reached. */
+export function tramPoses(sim: Traffic, v: Vehicle): Pose[] {
+  const g = sim.graph;
+  return TRAM_SECTIONS.map((at) => {
+    const front = lanePoint(g, v, at + TRAM_SECTION_M / 2);
+    const rear = lanePoint(g, v, at - TRAM_SECTION_M / 2);
+    const len = Math.hypot(front[0] - rear[0], front[1] - rear[1]) || 1;
+    return {
+      c: [g.origin[0] + (front[0] + rear[0]) / 2 / KX, g.origin[1] + (front[1] + rear[1]) / 2 / KY],
+      ux: (front[0] - rear[0]) / len,
+      uy: (front[1] - rear[1]) / len,
+    };
+  });
 }
 
 export function vehiclePose(sim: Traffic, v: Vehicle): Pose {

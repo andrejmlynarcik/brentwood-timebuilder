@@ -1,9 +1,11 @@
 // Names for plots of the tile files that the map data leaves blank or has wrong, by plot id.
 // They are put on as a tile loads, so rebuilding the map with tiles.py cannot lose them.
 // Pure data: no React, no map imports.
+import { BRATISLAVA_NAMES } from "./bratislava/places";
+import { ofCity } from "./city";
 import type { Plot } from "./rules";
 
-const PLOT_NAMES: Record<number, string> = {
+const BRENTWOOD: Record<number, string> = {
   // Schools: the main building on each school site in OpenStreetMap, so each site counts once.
   10731: "Hilldene Primary School",
   10806: "St Ursula's Catholic Primary School",
@@ -212,6 +214,7 @@ const PLOT_NAMES: Record<number, string> = {
   123928: "Noka",
   123976: "The New Folly Surgery",
 };
+const PLOT_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_NAMES });
 
 /** Gives a plot its corrected name, if it has one. An empty name takes a wrong one away. */
 export function withName<P extends Plot>(p: P): P {

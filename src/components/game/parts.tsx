@@ -1,17 +1,20 @@
 // Small pieces shared by the game's sheets and screens.
 import { Minus, Plus, X } from "lucide-react";
 import type { ReactNode } from "react";
+import { CITY } from "@/game/city";
 
-/** Whole pounds, with the minus sign in front of the pound sign. */
+/** Whole pounds or euros, with the minus sign in front of the currency. */
 export const money = (n: number) => {
   const whole = Math.floor(Math.abs(n));
-  return `${n < 0 && whole > 0 ? "−" : ""}£${whole.toLocaleString("en-GB")}`;
+  return `${n < 0 && whole > 0 ? "−" : ""}${CITY.currency}${whole.toLocaleString("en-GB")}`;
 };
 
 const compact = new Intl.NumberFormat("en-GB", { notation: "compact", maximumFractionDigits: 1 });
 /** Pounds for narrow places: exact up to six figures, then 235.8K or 1.2M. */
 export const shortMoney = (n: number) =>
-  Math.abs(n) < 100_000 ? money(n) : `${n < 0 ? "−" : ""}£${compact.format(Math.abs(n))}`;
+  Math.abs(n) < 100_000
+    ? money(n)
+    : `${n < 0 ? "−" : ""}${CITY.currency}${compact.format(Math.abs(n))}`;
 
 /** A card that slides up from the bottom, over the map. */
 export function Sheet({ children, onClose }: { children: ReactNode; onClose: () => void }) {

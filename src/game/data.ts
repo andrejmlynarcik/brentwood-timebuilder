@@ -1,4 +1,5 @@
 import type { DrawnPlot, Plot } from "./rules";
+import { CITY } from "./city";
 import { withDealer } from "./dealers";
 import { withPub } from "./pubs";
 import { withFuel } from "./fuel";
@@ -48,6 +49,7 @@ export const streetFrom = (raw: RawStreet): StreetData => ({
 
 // Street furniture is decoration: if its file fails to load the game still runs without it.
 async function loadStreet(): Promise<StreetData> {
+  if (CITY.id !== "brentwood") return EMPTY_STREET;
   try {
     const res = await fetch("/data/brentwood-street.json");
     if (!res.ok) return EMPTY_STREET;
@@ -59,20 +61,20 @@ async function loadStreet(): Promise<StreetData> {
 
 async function loadLamps(): Promise<PackedLamps> {
   try {
-    const res = await fetch("/data/lamps.json");
+    const res = await fetch(`/${CITY.data}/lamps.json`);
     return res.ok ? ((await res.json()) as PackedLamps) : {};
   } catch {
     return {};
   }
 }
 
-export type Transport = RawNetwork & { railway: RailwayData };
+export type Transport = RawNetwork & { railway?: RailwayData };
 
 /** The roads and rails that traffic runs on. It is decoration too, so nothing waits for it. */
 export async function loadTransport(): Promise<Transport | null> {
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await fetch("/data/network.json");
+      const res = await fetch(`/${CITY.data}/network.json`);
       if (res.ok) return (await res.json()) as Transport;
     } catch {
       // try again
@@ -126,14 +128,20 @@ export function withTiles(city: CityData, loaded: [TileId, PackedTile][]): CityD
   };
 }
 
+/** Only Brentwood has a part of its map outside the tiles. */
+export const NO_OLD_TOWN: Raw = { roads: [], rail: [], water: [], plots: [] };
+
+async function json<T>(res: Response): Promise<T> {
+  if (!res.ok) throw new Error(`Could not load the map of ${CITY.name}`);
+  return (await res.json()) as T;
+}
+
 export async function loadCity(): Promise<CityData> {
-  const [res, list, street, lamps] = await Promise.all([
-    fetch("/data/brentwood.json"),
-    fetch("/data/tiles/index.json"),
+  const [raw, { tiles }, street, lamps] = await Promise.all([
+    CITY.id === "brentwood" ? fetch("/data/brentwood.json").then(json<Raw>) : NO_OLD_TOWN,
+    fetch(`/${CITY.data}/tiles/index.json`).then(json<{ tiles: TileInfo[] }>),
     loadStreet(),
     loadLamps(),
   ]);
-  if (!res.ok || !list.ok) throw new Error("Could not load the map of Brentwood");
-  const { tiles } = (await list.json()) as { tiles: TileInfo[] };
-  return cityFrom((await res.json()) as Raw, street, tiles, lamps);
+  return cityFrom(raw, street, tiles, lamps);
 }

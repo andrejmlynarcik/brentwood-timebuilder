@@ -3,7 +3,8 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries, toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
-import { VEHICLE_LEN_M } from "@/game/traffic";
+import { CITY } from "@/game/city";
+import { TRAM_SECTION_M, VEHICLE_LEN_M } from "@/game/traffic";
 import { beam, block, coloured, plain, valueAt, type Line, type Model } from "./vehicleModels";
 
 const LENGTH = VEHICLE_LEN_M.bus;
@@ -69,11 +70,12 @@ export function buildSingleDecker(): Model {
     plain(block([-HALF, y + h / 2, 0], [0.04, h * 0.8, WIDE * 1.5])),
   );
   // Passenger door by the front on the kerb side, and the driver's window opposite.
+  const kerb = -WIDE * CITY.hand;
   glass.push(
-    plain(block([HALF - 0.95, 1.4, -WIDE], [1.15, 1.85, 0.04])),
-    plain(block([HALF - 0.95, 1.8, WIDE], [1.1, 0.9, 0.04])),
+    plain(block([HALF - 0.95, 1.4, kerb], [1.15, 1.85, 0.04])),
+    plain(block([HALF - 0.95, 1.8, -kerb], [1.1, 0.9, 0.04])),
   );
-  trim.push(coloured(block([HALF - 0.95, 1.4, -WIDE - 0.022], [0.06, 1.85, 0.02]), BLACK));
+  trim.push(coloured(block([HALF - 0.95, 1.4, kerb * 1.016], [0.06, 1.85, 0.02]), BLACK));
 
   // Destination blind above the windscreen, dark with a lit panel.
   const blindY = 2.72;
@@ -96,6 +98,94 @@ export function buildSingleDecker(): Model {
     trim: mergeGeometries(trim),
     lamps: mergeGeometries(lamps),
     beams: beam(HALF),
+  };
+}
+
+/**
+ * A section of a low-floor tram in the manner of the Škoda 30 T of Bratislava: the two ends have a
+ * driver's cab with a raked nose at +X, the middle one carries the pantograph. Trams with a cab at
+ * each end have doors on both sides.
+ */
+export function buildTram(end: boolean): Model {
+  const half = TRAM_SECTION_M / 2;
+  const wide = 1.24;
+  const floor = 0.3;
+  const top = 3.35;
+  const paint: THREE.BufferGeometry[] = [];
+  const glass: THREE.BufferGeometry[] = [];
+  const trim: THREE.BufferGeometry[] = [];
+  const lamps: THREE.BufferGeometry[] = [];
+
+  // The side view of the body, drawn out across the width.
+  const nose = end ? half : half - 0.3;
+  const side = new THREE.Shape();
+  side.moveTo(-half + 0.3, floor);
+  side.lineTo(nose, floor);
+  if (end) {
+    side.lineTo(nose, 1.15);
+    side.quadraticCurveTo(nose - 0.15, 2.5, nose - 1.1, top);
+  } else side.lineTo(nose, top);
+  side.lineTo(-half + 0.3, top);
+  side.closePath();
+  paint.push(
+    plain(
+      new THREE.ExtrudeGeometry(side, {
+        depth: wide * 2 - 0.16,
+        bevelThickness: 0.08,
+        bevelSize: 0.06,
+        bevelSegments: 2,
+        curveSegments: 8,
+      }).translate(0, 0, -wide + 0.08),
+    ),
+  );
+
+  // The bellows to the next section, on whichever ends have one.
+  for (const x of end ? [-half + 0.15] : [-half + 0.15, half - 0.15])
+    trim.push(
+      coloured(block([x, (top + floor) / 2, 0], [0.34, top - floor - 0.3, 2.1]), "#26282b"),
+    );
+
+  const from = -half + 0.5;
+  const to = end ? half - 1.9 : half - 0.5;
+  const doors = end ? [from + 1.6, to - 1.2] : [-1.7, 1.7];
+  for (const z of [-1, 1]) {
+    // One dark band of windows with the doors in it, and a white line below.
+    glass.push(plain(block([(from + to) / 2, 1.95, z * wide], [to - from, 1.25, 0.05])));
+    trim.push(coloured(block([(from + to) / 2, 0.72, z * wide], [to - from, 0.1, 0.045]), ROOF));
+    for (const x of doors) {
+      glass.push(plain(block([x, 1.45, z * (wide + 0.012)], [1.3, 2.15, 0.05])));
+      trim.push(coloured(block([x, 1.45, z * (wide + 0.03)], [0.05, 2.15, 0.03]), BLACK));
+    }
+    if (end) glass.push(plain(block([half - 1.25, 1.85, z * wide], [0.8, 0.9, 0.05])));
+  }
+  trim.push(coloured(block([0, 0.3, 0], [TRAM_SECTION_M - 2, 0.35, 1.9]), BLACK));
+
+  // What a low-floor tram has to carry on its roof.
+  trim.push(coloured(block([-0.6, top + 0.17, 0], [5.6, 0.34, 1.7]), "#c9ccca"));
+  if (end) {
+    const windscreen = new THREE.PlaneGeometry(1.95, 1.75)
+      .rotateY(Math.PI / 2)
+      .rotateZ(0.42)
+      .translate(half - 0.33, 2.2, 0);
+    glass.push(plain(windscreen));
+    trim.push(coloured(block([half - 0.72, 3.12, 0], [0.5, 0.3, 1.5], 0, -0.7), BLACK));
+    lamps.push(coloured(block([half - 0.5, 3.16, 0], [0.4, 0.17, 1.2], 0, -0.7), BLIND));
+    for (const z of [-1, 1])
+      lamps.push(coloured(block([half + 0.03, 0.95, z * 0.85], [0.06, 0.16, 0.42]), HEADLIGHT));
+  } else {
+    for (const [x, y, len, pitch] of [
+      [0.35, top + 0.75, 1.5, 0.75],
+      [0.35, top + 1.55, 1.3, -0.6],
+    ] as const)
+      for (const z of [-0.3, 0.3])
+        trim.push(coloured(block([x, y, z], [len, 0.06, 0.06], 0, pitch), "#55585c"));
+    trim.push(coloured(block([-0.15, top + 1.92, 0], [0.24, 0.06, 1.7]), "#3a3c40"));
+  }
+  return {
+    paint: mergeGeometries(paint),
+    glass: mergeGeometries(glass),
+    trim: mergeGeometries(trim),
+    ...(end ? { lamps: mergeGeometries(lamps), beams: beam(half) } : {}),
   };
 }
 

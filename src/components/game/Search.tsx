@@ -18,6 +18,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import { ofCity } from "@/game/city";
 import {
   FOUND_LABEL,
   loadIndex,
@@ -43,22 +44,37 @@ const ICON: Record<FoundKind, LucideIcon> = {
   building: Building,
 };
 /** Offered before anything is typed. */
-const TOWNS = [
-  "Brentwood",
-  "Shenfield",
-  "Hutton",
-  "Warley",
-  "Pilgrims Hatch",
-  "Ingatestone",
-  "Billericay",
-  "Chipping Ongar",
-  "Harold Hill",
-  "Harold Wood",
-  "Gidea Park",
-  "Romford",
-  "Hornchurch",
-  "Upminster",
-];
+const TOWNS = ofCity({
+  brentwood: [
+    "Brentwood",
+    "Shenfield",
+    "Hutton",
+    "Warley",
+    "Pilgrims Hatch",
+    "Ingatestone",
+    "Billericay",
+    "Chipping Ongar",
+    "Harold Hill",
+    "Harold Wood",
+    "Gidea Park",
+    "Romford",
+    "Hornchurch",
+    "Upminster",
+  ],
+  bratislava: [
+    "Staré Mesto",
+    "Hrad",
+    "Obchodná",
+    "Dunajská",
+    "Eurovea",
+    "Slavín",
+    "Hlavná stanica",
+    "Petržalka",
+    "Dvory",
+    "Háje",
+    "Lúky",
+  ],
+});
 
 interface Props {
   /** The middle of the map, because places near it are listed first. */

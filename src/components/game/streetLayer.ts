@@ -14,6 +14,7 @@ import {
   setBusLand,
   setCarArea,
   stepTraffic,
+  tramPoses,
   vehiclePose,
   type LL,
   type Pose,
@@ -22,6 +23,7 @@ import {
   type Traffic,
 } from "@/game/traffic";
 import { smellOf } from "@/game/council";
+import { CITY } from "@/game/city";
 import { hourOf, trafficShare } from "@/game/daylight";
 import { BUS_ROUTES, type BusRoute } from "@/game/buses";
 import { tileCentre, type TileId } from "@/game/grid";
@@ -43,8 +45,9 @@ const BUS_COLOURS: Record<BusRoute["operator"], string> = {
   NIBSbuses: "#c9921a",
   "Central Connect": "#7a4a9c",
   "Brentwood Community Transport": "#2f6fb5",
+  DPB: BUS,
 };
-const ELIZABETH = "#6950a1";
+const RAILWAY = CITY.id === "brentwood" ? "#6950a1" : "#1f4e8c"; // the Elizabeth line, or ŽSR
 const POLE = "#4a4640";
 const LAMP_HEAD = "#ffe9a8";
 // Red, amber and green lenses, lit and unlit, and which are lit for each thing a light shows.
@@ -372,7 +375,7 @@ export function addStreet(
         "text-anchor": "top",
       },
       paint: {
-        "text-color": station ? ELIZABETH : BUS,
+        "text-color": station ? RAILWAY : BUS,
         "text-halo-color": "#fffaf0",
         "text-halo-width": 1.6,
       },
@@ -516,42 +519,49 @@ export function addStreet(
       import("./vehicleLayer"),
       import("./vehicleModels"),
       import("./busModels"),
-    ]).then(([ml, { createVehicleLayer }, m, { buildRoutemaster, buildSingleDecker }]) => {
-      if (stopped) return;
-      const layer = createVehicleLayer(map, ml.MercatorCoordinate, "street-models", origin, 14.5);
-      map.addLayer(layer, before);
-      for (const t of m.CAR_TYPES) layer.addModel(t.id, t.build(), CARS);
-      for (const t of m.CAR_TYPES) layer.addModel(saleModel(t.id), t.build(), FOR_SALE);
-      layer.addModel("flag", m.buildFlag(), FOR_SALE);
-      for (const double of [true, false]) {
-        const most = BUS_ROUTES.filter((r) => !!r.doubleDecker === double);
-        layer.addModel(
-          busModel(double),
-          double ? buildRoutemaster() : buildSingleDecker(),
-          most.reduce((n, r) => n + r.buses, 0),
-        );
-      }
-      for (const t of m.CAB_MODELS) layer.addModel(t.id, t.build(), TAXI.spaces);
-      layer.addModel("estima", m.buildEstima(), PARKED.length);
-      layer.addModel("hrv", m.buildHrv(), PARKED.length);
-      layer.addModel("a1", m.buildA1(), PARKED.length);
-      layer.addModel("troc", m.buildTroc(), PARKED.length);
-      layer.addModel("astragtc", m.buildAstraGtc(), PARKED.length);
-      layer.addModel("garbage", m.buildGarbage(), HEAPS);
-      layer.addModel("signal", m.buildSignalPost(), allPosts.length);
-      for (const lens of [0, 1, 2]) {
-        layer.addModel(`lens-${lens}`, m.buildLens(lens), allPosts.length);
-        layer.addModel(`halo-${lens}`, m.buildHalo(lens), allPosts.length);
-      }
-      carTypes = m.CAR_TYPES;
-      cabTypes = m.CAB_MODELS;
-      models = layer;
-      showPosts();
-      showParked();
-      showForecourts(true);
-      showLitter();
-      layer.setDarkness(dark);
-    });
+    ]).then(
+      ([ml, { createVehicleLayer }, m, { buildRoutemaster, buildSingleDecker, buildTram }]) => {
+        if (stopped) return;
+        const layer = createVehicleLayer(map, ml.MercatorCoordinate, "street-models", origin, 14.5);
+        map.addLayer(layer, before);
+        for (const t of m.CAR_TYPES) layer.addModel(t.id, t.build(), CARS);
+        for (const t of m.CAR_TYPES) layer.addModel(saleModel(t.id), t.build(), FOR_SALE);
+        layer.addModel("flag", m.buildFlag(), FOR_SALE);
+        for (const double of [true, false]) {
+          const most = BUS_ROUTES.filter((r) => !r.tram && !!r.doubleDecker === double);
+          layer.addModel(
+            busModel(double),
+            double ? buildRoutemaster() : buildSingleDecker(),
+            most.reduce((n, r) => n + r.buses, 0),
+          );
+        }
+        const trams = BUS_ROUTES.reduce((n, r) => n + (r.tram ? r.buses : 0), 0);
+        if (trams) {
+          layer.addModel("tram-end", buildTram(true), trams * 2);
+          layer.addModel("tram-middle", buildTram(false), trams);
+        }
+        for (const t of m.CAB_MODELS) layer.addModel(t.id, t.build(), TAXI.spaces);
+        layer.addModel("estima", m.buildEstima(), PARKED.length);
+        layer.addModel("hrv", m.buildHrv(), PARKED.length);
+        layer.addModel("a1", m.buildA1(), PARKED.length);
+        layer.addModel("troc", m.buildTroc(), PARKED.length);
+        layer.addModel("astragtc", m.buildAstraGtc(), PARKED.length);
+        layer.addModel("garbage", m.buildGarbage(), HEAPS);
+        layer.addModel("signal", m.buildSignalPost(), allPosts.length);
+        for (const lens of [0, 1, 2]) {
+          layer.addModel(`lens-${lens}`, m.buildLens(lens), allPosts.length);
+          layer.addModel(`halo-${lens}`, m.buildHalo(lens), allPosts.length);
+        }
+        carTypes = m.CAR_TYPES;
+        cabTypes = m.CAB_MODELS;
+        models = layer;
+        showPosts();
+        showParked();
+        showForecourts(true);
+        showLitter();
+        layer.setDarkness(dark);
+      },
+    );
 
   const setDarkness = (d: number) => {
     dark = d;
@@ -633,6 +643,8 @@ export function addStreet(
     const buses = new Map<string, Placed[]>([
       [busModel(true), []],
       [busModel(false), []],
+      ["tram-end", []],
+      ["tram-middle", []],
     ]);
     const cars = carTypes.map((): Placed[] => []);
     for (const v of activeVehicles(sim, share)) {
@@ -651,7 +663,14 @@ export function addStreet(
       const route = v.run?.route;
       if (!route) continue;
       const col = BUS_COLOURS[route.operator];
-      buses.get(busModel(route.doubleDecker))?.push({ ...p, tint: col });
+      if (route.tram) {
+        const [front, middle, rear] = tramPoses(sim, v) as [Pose, Pose, Pose];
+        buses.get("tram-middle")?.push({ ...middle, tint: col });
+        buses.get("tram-end")?.push(
+          { ...front, tint: col },
+          { c: rear.c, ux: -rear.ux, uy: -rear.uy, tint: col }, // it could drive the other way
+        );
+      } else buses.get(busModel(route.doubleDecker))?.push({ ...p, tint: col });
       numbers.push({
         type: "Feature",
         properties: { n: route.no, col },

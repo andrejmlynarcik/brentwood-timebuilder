@@ -9,9 +9,11 @@
 // Cardrome Auto Services, behind the Esso in Upper Rainham Road, is missing because its workshop
 // is not on the map.
 // To add a town, run tools/osm/garages.py and pick from the places it lists.
+import { BRATISLAVA_GARAGES } from "./bratislava/places";
+import { ofCity } from "./city";
 import type { Plot } from "./rules";
 
-const GARAGE_NAMES: Record<number, string> = {
+const BRENTWOOD: Record<number, string> = {
   // Brentwood, Warley, Hutton and Shenfield.
   41482: "Going Spare Auto Care",
   22343: "Brentwood Car & Commercial MOT Centre",
@@ -237,6 +239,7 @@ const GARAGE_NAMES: Record<number, string> = {
   14739: "Hilldene Vehicle Services",
   92732: "Glenwood Autos",
 };
+const GARAGE_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_GARAGES });
 export const GARAGE_PLOTS = Object.keys(GARAGE_NAMES).map(Number);
 
 /** Marks a plot as a garage, if it is one. The map data often takes a workshop for a house. */

@@ -1,5 +1,6 @@
 // The saved game: its shape, a fresh start, and how older saves are brought up to date.
 // Pure TypeScript apart from localStorage: no React, no map imports.
+import { CITY } from "./city";
 import type { CityData } from "./data";
 import { COUNCIL, PARTIES, SERVICE_IDS, freshCouncil, noTeams, type CouncilState } from "./council";
 import { DEFAULT_DAY_MIN, START_CLOCK, clampDayMin } from "./daylight";
@@ -20,9 +21,9 @@ import { tileIdAt, type TileId } from "./grid";
 import { TAXI, noTaxis, type Taxis } from "./taxis";
 import { CREW_SIZES, START_MONEY, plotPeople } from "./rules";
 
-const KEY = "build-brentwood-v2";
+const KEY = CITY.saveKey;
 /** Saves from before land had to be bought. Read once, then left alone as a backup. */
-const OLD_KEY = "build-brentwood-v1";
+const OLD_KEY = CITY.oldSaveKey;
 
 export interface Save {
   money: number;
@@ -176,7 +177,7 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
 
 const stored = (): Partial<Save> | null => {
   try {
-    const raw = localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY);
+    const raw = localStorage.getItem(KEY) ?? (OLD_KEY ? localStorage.getItem(OLD_KEY) : null);
     return raw ? (JSON.parse(raw) as Partial<Save>) : null;
   } catch {
     return null;

@@ -5,9 +5,11 @@
 // building while modelling it (tools/blender/pubs/STATUS.md). Plots 145006-145008 are new: their
 // buildings were missing from the map (tools/osm/extra_plots.json). Left out: pubs that have
 // closed, bars in clubs and hotels, and pubs off the edge of the map.
+import { BRATISLAVA_PUBS } from "./bratislava/places";
+import { ofCity } from "./city";
 import type { Plot } from "./rules";
 
-const PUB_NAMES: Record<number, string> = {
+const BRENTWOOD: Record<number, string> = {
   270: "Toby Carvery Brentwood",
   614: "The Gardeners Arms",
   618: "The Brave Nelson",
@@ -110,6 +112,7 @@ const PUB_NAMES: Record<number, string> = {
   145007: "The Cock Tavern",
   145008: "Brentwood Brewing Tap Room",
 };
+const PUB_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_PUBS });
 
 /** Makes a pub of a plot in the list: a shop that trades as a pub, under its real name. */
 export function withPub<P extends Plot>(p: P): P {

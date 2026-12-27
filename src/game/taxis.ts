@@ -2,6 +2,7 @@
 // the business the player can make of it. Pure TypeScript: no React, no map imports.
 // The council lists a hackney carriage stand at Brentwood Station (brentwood.gov.uk/taxi-ranks,
 // 2023) but not its exact place, so the forecourt road beside the platform is a guess.
+import { CITY } from "./city";
 import { tileIdAt, type TileId } from "./grid";
 import {
   KX,
@@ -65,15 +66,15 @@ export function runTaxis(t: Taxis, people: number, trains: number): TaxiReport {
   return { customers, room, rides, fares, wages, running, profit: fares - wages - running };
 }
 
-export const RANK_AT: LL = [0.300304, 51.613792]; // the middle of the rank
+export const RANK_AT: LL = CITY.rank; // the middle of the rank
 export const RANK_TILE = tileIdAt(RANK_AT) as TileId;
 /** Cabs that work the rank until the player buys it. */
 export const OTHERS: Taxis = { rank: false, black: 2, regular: 2, drivers: 4 };
 
 const SPACE_M = 6.6;
 const HEAD_M = 53; // where the first cab stands, along its stretch of road
-const BAY_M = -4.6; // from the lane to the bay, which is on the right of a one-way road
-const LANE_M = 1.25; // the lane itself is this far left of the centre line
+const BAY_M = -4.6 * CITY.hand; // from the lane to the bay, which is on the right of a one-way road
+const LANE_M = 1.25 * CITY.hand; // the lane itself is this far left of the centre line
 const PULL_OUT_M = 9; // a cab moves between lane and bay over this distance
 const CLEAR_M = 12;
 const SHUFFLE_SPEED = 2; // m/s, moving up the queue
@@ -118,7 +119,7 @@ export function bayLines() {
   const lines = [
     {
       at: (spaceAt(0) + spaceAt(TAXI.spaces - 1)) / 2,
-      side: middle + 1.45,
+      side: middle + 1.45 * CITY.hand,
       along: (SPACE_M * TAXI.spaces) / 2,
       across: 0.07,
     },

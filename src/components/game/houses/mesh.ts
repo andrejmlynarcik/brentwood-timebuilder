@@ -19,6 +19,7 @@ export const MAT = {
   slate: 11,
   flat: 12,
   metal: 13,
+  panel: 14, // concrete panels, with bands and loggias in the second colour
 } as const;
 export type Mat = (typeof MAT)[keyof typeof MAT];
 
@@ -37,6 +38,14 @@ export const WIN = {
   garage: 10,
   shopfront: 11, // glass below, blank above
   tudorFront: 12, // blank, for gables that carry only their timbers
+  // Bratislava, from here on: see slovak.ts.
+  tall: 13, // of a town house, in a moulded frame of the second colour
+  panel: 14, // three lights, and a loggia in every fourth bay
+  curtain: 15, // glass from floor to floor, tinted with the second colour
+  flats: 16, // down to the floor, with balconies
+  plainWide: 17, // two lights
+  shopTall: 18, // shops under tall windows
+  shopWide: 19, // shops under plain ones
 } as const;
 export type Win = (typeof WIN)[keyof typeof WIN];
 

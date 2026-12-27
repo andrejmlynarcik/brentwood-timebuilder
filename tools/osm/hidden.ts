@@ -3,6 +3,7 @@
 //   bun tools/osm/hidden.ts
 // A new list moves the houses of saved towns to other places. What was found stays found.
 import { writeFileSync } from "node:fs";
+import { ofCity } from "../../src/game/city";
 import { tileIdAt } from "../../src/game/grid";
 import { planSpots } from "../../src/game/hiddenPlanner";
 import { lampsIn, type PackedLamps } from "../../src/game/lamps";
@@ -13,5 +14,8 @@ const packed = read<PackedLamps>("lamps.json");
 const lamps = Object.keys(packed).flatMap((id) => lampsIn(packed, id));
 const known = new Set(read<{ tiles: TileInfo[] }>("tiles/index.json").tiles.map((t) => t.id));
 const spots = planSpots(ground, lamps, (c) => known.has(tileIdAt(c) ?? ""));
-writeFileSync("src/game/hiddenSpots.json", JSON.stringify(spots) + "\n");
+writeFileSync(
+  `src/game/${ofCity({ brentwood: "", bratislava: "bratislava/" })}hiddenSpots.json`,
+  JSON.stringify(spots) + "\n",
+);
 console.log(spots.length, "spots");

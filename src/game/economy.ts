@@ -18,6 +18,7 @@ import {
   type Part,
   type Standing,
 } from "./council";
+import { CITY } from "./city";
 import { CYCLING } from "./cycling";
 import type { CityData } from "./data";
 import { footballPoints, runClub, type Club, type ClubReport } from "./football";
@@ -36,8 +37,8 @@ import {
 import type { TileInfo } from "./tiles";
 
 export const TUNING = {
-  /** Tiles open at the start: the two halves of the High Street. */
-  startTiles: ["13_9", "14_9"] as TileId[],
+  /** Tiles open at the start: the middle of the town. */
+  startTiles: CITY.startTiles as TileId[],
   tile: {
     base: 5000, // price of empty countryside
     valueShare: 2, // plus this many times what its plots cost to build
@@ -637,7 +638,7 @@ export function tileOffers(
 export function busBlocked(r: BusRoute, h: Holdings, worth: number): string | null {
   const t = TUNING.bus;
   if (worth < t.unlockWorth)
-    return `Buses unlock at a portfolio of £${t.unlockWorth.toLocaleString("en-GB")}`;
+    return `Buses unlock at a portfolio of ${CITY.currency}${t.unlockWorth.toLocaleString("en-GB")}`;
   if ((h.buses[r.no] ?? 0) >= r.buses) return "This route has all its buses";
   const stops = openStops(r, h.tiles);
   if (stops < t.minStops) return `Needs ${t.minStops} stops on your land, has ${stops}`;
@@ -648,7 +649,7 @@ export function busBlocked(r: BusRoute, h: Holdings, worth: number): string | nu
 export function trainBlocked(station: Plot | undefined, h: Holdings, worth: number): string | null {
   const t = TUNING.train;
   if (worth < t.unlockWorth)
-    return `Trains unlock at a portfolio of £${t.unlockWorth.toLocaleString("en-GB")}`;
+    return `Trains unlock at a portfolio of ${CITY.currency}${t.unlockWorth.toLocaleString("en-GB")}`;
   if (h.trains >= t.max) return "The line has all its trains";
   if (!station || !h.built.has(station.id))
     return "Buy the station's tile and build the station first";

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { BUS_ROUTES } from "@/game/buses";
+import { RANK_STATION, TRAIN_LINE } from "@/game/city";
 import {
   TUNING,
   businessOf,
@@ -204,7 +205,7 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
             <ul className="mt-4 space-y-2">
               <Row
                 icon={<TrainFront className="size-5" />}
-                title={`Elizabeth line · ${holdings.trains} of ${TUNING.train.max}`}
+                title={`${TRAIN_LINE} · ${holdings.trains} of ${TUNING.train.max}`}
                 detail={
                   trainBlocked(game.station, holdings, worth) ??
                   `Each earns ${money(trainProfit(books.people))}/day`
@@ -227,7 +228,7 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
                   rankBlocked(holdings) ??
                   (holdings.taxis.rank
                     ? `${count(holdings.taxis.drivers, "driver")} · ${money(books.taxis.profit)}/day`
-                    : `For sale at Brentwood station for ${money(TAXI.rank)}`)
+                    : `For sale at ${RANK_STATION} for ${money(TAXI.rank)}`)
                 }
                 action={holdings.taxis.rank ? "Manage" : "View"}
                 disabled={rankBlocked(holdings) !== null}

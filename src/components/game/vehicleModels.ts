@@ -1,6 +1,7 @@
 // Small 3D models built in code: four cars shaped after ones common on Essex roads, five
 // that only park, two cabs, a UK traffic light, and a heap of garbage bags. Metres, Y up, +X forward, +Z to the right, standing on Y = 0.
 import * as THREE from "three";
+import { CITY } from "@/game/city";
 import { mergeGeometries, toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 
 /** Geometry by material: see vehicleLayer.ts. Paint takes the colour of each copy. */
@@ -1010,7 +1011,13 @@ const REGULAR_CAB: CarShape = {
 };
 
 export const CAB_MODELS = [
-  { id: "cab-black", black: true, build: () => buildCar(BLACK_CAB), colours: ["#101113"] },
+  {
+    id: "cab-black",
+    black: true,
+    // Only Britain has the black cab: elsewhere the dearer taxi is a saloon painted black.
+    build: () => buildCar(CITY.id === "brentwood" ? BLACK_CAB : REGULAR_CAB),
+    colours: ["#101113"],
+  },
   {
     id: "cab-regular",
     black: false,

@@ -28,6 +28,7 @@ import {
   Warehouse,
   Wrench,
   Car,
+  ChevronDown,
   X,
 } from "lucide-react";
 import {
@@ -52,6 +53,7 @@ import Town, { type TownTab } from "./Town";
 import { Sheet, money, shortMoney } from "./parts";
 import type { CityData } from "@/game/data";
 import { useCity } from "@/game/useCity";
+import { CITIES, CITY, playCity, type CityId } from "@/game/city";
 import { LANDMARKS, TOWN_FACTS, landmarkById } from "@/game/landmarks";
 import {
   COST_PER_M2,
@@ -71,7 +73,7 @@ import {
 import { MODEL_CREDITS } from "@/game/credits";
 import { COUNCIL } from "@/game/council";
 import { TUNING, canRun, linesOn, tradeOf } from "@/game/economy";
-import { FOOTBALL, clubOf } from "@/game/football";
+import { FOOTBALL, clubOf, leagueName } from "@/game/football";
 import { tileCentre, tileIdAt, type TileId } from "@/game/grid";
 import { HIDDEN_HOUSES, type HiddenPlace } from "@/game/hidden";
 import { zoomFor, type Found } from "@/game/search";
@@ -115,6 +117,11 @@ const listLabel = (key: ListKey) =>
       : KIND_LABEL[key as Kind];
 const plotName = (p: Plot) => (p.k === "landmark" ? landmarkById(p.lm)?.name : p.n) ?? plotLabel(p);
 
+const LANDMARKS_REACH: Record<CityId, string> = {
+  brentwood: "from Brentwood to Romford, Ongar and Billericay",
+  bratislava: "from the castle and the Old Town to Petržalka",
+};
+
 interface Story {
   kicker?: string; // the line above the title, when it is not about history
   title: string;
@@ -130,7 +137,7 @@ export default function Game() {
     return (
       <main className="grid h-dvh place-items-center bg-background px-6 text-center">
         <div>
-          <h1 className="font-display text-4xl font-semibold">Build Brentwood</h1>
+          <h1 className="font-display text-4xl font-semibold">Build {CITY.name}</h1>
           <p className="mt-3 text-muted-foreground">
             {failed ? "The map could not be loaded. Please refresh." : "Unrolling the map…"}
           </p>
@@ -154,6 +161,7 @@ function Play({ data, openLand }: PlayProps) {
   const [bookOpen, setBookOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [creditsOpen, setCreditsOpen] = useState(false);
+  const [citiesOpen, setCitiesOpen] = useState(false);
   const [listOpen, setListOpen] = useState(false);
   const [dayOpen, setDayOpen] = useState(false);
   const part = dayPart(hourOf(game.clock));
@@ -210,6 +218,7 @@ function Play({ data, openLand }: PlayProps) {
 
   /** Only one sheet shows at a time. */
   const closeSheets = () => {
+    setCitiesOpen(false);
     setSelected(null);
     setStory(null);
     setDayOpen(false);
@@ -418,7 +427,15 @@ function Play({ data, openLand }: PlayProps) {
       <header className="pointer-events-none absolute inset-x-0 top-0 z-10 p-3">
         <div className="panel pointer-events-auto mx-auto max-w-xl rounded-xl border-2 border-foreground bg-card px-3 py-2">
           <div className="flex items-baseline justify-between gap-2">
-            <h1 className="font-display text-lg font-semibold leading-none">Build Brentwood</h1>
+            <h1 className="font-display text-lg font-semibold leading-none">
+              <button
+                onClick={() => setCitiesOpen(true)}
+                aria-label={`Build ${CITY.name}. Choose another city`}
+                className="flex items-center gap-1"
+              >
+                Build {CITY.name} <ChevronDown className="size-4 text-primary" />
+              </button>
+            </h1>
             <span className="flex items-center gap-2 text-xs text-muted-foreground">
               {game.builtCount} / {game.openPlots.length} plots
               <button
@@ -467,8 +484,9 @@ function Play({ data, openLand }: PlayProps) {
 
       {game.builtCount === 0 && !selectedPlot && !story && !dayOpen && !offer && (
         <p className="panel absolute inset-x-6 top-36 z-10 mx-auto max-w-sm rounded-lg border-2 border-foreground bg-accent px-3 py-2 text-center text-sm font-medium text-accent-foreground">
-          The High Street is yours. Tap a dashed plot to build on it, and every building pays you
-          rent each day. Save up to run your own shops and to buy the land next door.
+          {CITY.id === "brentwood" ? "The High Street" : "The Old Town"} is yours. Tap a dashed plot
+          to build on it, and every building pays you rent each day. Save up to run your own shops
+          and to buy the land next door.
         </p>
       )}
 
@@ -816,7 +834,7 @@ function Play({ data, openLand }: PlayProps) {
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{plotName(p)}</p>
                       <p className="text-xs text-muted-foreground">
-                        {plotLabel(p)} · costs {money(plotCost(p))} · earns £
+                        {plotLabel(p)} · costs {money(plotCost(p))} · earns {CITY.currency}
                         {plotIncomePerDay(p).toFixed(1)}/day
                       </p>
                     </div>
@@ -878,9 +896,8 @@ function Play({ data, openLand }: PlayProps) {
             </button>
             <ol className="mt-2 space-y-3 text-sm leading-relaxed">
               <Rule title="1. Build on empty plots">
-                You start on Brentwood High Street with {money(START_MONEY)}. The streets are real
-                and every building is missing. Tap a dashed plot to build on it. Bigger plots cost
-                more.
+                You start on {CITY.startStreet} with {money(START_MONEY)}. The streets are real and
+                every building is missing. Tap a dashed plot to build on it. Bigger plots cost more.
               </Rule>
               <Rule title="2. Buildings pay you rent">
                 Every finished building pays you rent every game day, for ever, trickling in through
@@ -903,8 +920,8 @@ function Play({ data, openLand }: PlayProps) {
                           {k === "landmark"
                             ? "fixed price"
                             : k === "park"
-                              ? "£10 to £300"
-                              : `£${COST_PER_M2[k].toFixed(2)} per m²`}
+                              ? `${money(10)} to ${money(300)}`
+                              : `${CITY.currency}${COST_PER_M2[k].toFixed(2)} per m²${CITY.countStoreys && k === "home" ? ", more for tall blocks" : ""}`}
                         </td>
                         <td className="py-1">{paybackDays(k).toFixed(1)} days</td>
                       </tr>
@@ -954,12 +971,12 @@ function Play({ data, openLand }: PlayProps) {
                 Build a real club's ground, then buy the club on the Town screen. Appoint a manager
                 and sign better players before the next match. The top {FOOTBALL.promoted} go up at
                 the end of a season and the last {FOOTBALL.relegated} go down, from the local
-                leagues to the Premier League.
+                leagues to the {leagueName(1)}.
               </Rule>
               <Rule title="10. Landmarks unlock history">
-                Stars mark {LANDMARKS.length} real landmarks, from Brentwood to Romford, Ongar and
-                Billericay. Each has its own price, and building one unlocks its story in your
-                History book. A white star with a dashed edge stands on land you can buy.
+                Stars mark {LANDMARKS.length} real landmarks, {LANDMARKS_REACH[CITY.id]}. Each has
+                its own price, and building one unlocks its story in your History book. A white star
+                with a dashed edge stands on land you can buy.
               </Rule>
               <Rule title="11. The town has stories too">
                 More stories unlock when you have built {TOWN_FACTS.map((f) => f.at).join(", ")}{" "}
@@ -992,6 +1009,34 @@ function Play({ data, openLand }: PlayProps) {
             </button>
           </div>
         </div>
+      )}
+
+      {citiesOpen && (
+        <Sheet onClose={() => setCitiesOpen(false)}>
+          <h2 className="font-display text-2xl font-semibold">Choose a city</h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Each city is a game of its own, and stays saved while you play the other.
+          </p>
+          <ul className="mt-3 space-y-2">
+            {CITIES.map((c) => (
+              <li key={c.id}>
+                <button
+                  onClick={() => (c.id === CITY.id ? setCitiesOpen(false) : playCity(c.id))}
+                  aria-current={c.id === CITY.id}
+                  className={`w-full rounded-lg border-2 border-foreground p-3 text-left ${
+                    c.id === CITY.id ? "bg-accent text-accent-foreground" : "bg-card"
+                  }`}
+                >
+                  <span className="flex items-baseline justify-between gap-3">
+                    <span className="font-display text-lg font-semibold">{c.name}</span>
+                    <span className="text-xs">{c.id === CITY.id ? "Playing now" : c.country}</span>
+                  </span>
+                  <span className="mt-1 block text-sm">{c.blurb}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </Sheet>
       )}
 
       {creditsOpen && (

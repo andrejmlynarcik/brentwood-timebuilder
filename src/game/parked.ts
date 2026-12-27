@@ -1,6 +1,7 @@
 // Cars that stand in one place and never drive. streetLayer.ts draws them on open land, and
 // buildGraph() closes any stretch of road they leave no room to pass on.
 // No React, no map imports.
+import { ofCity } from "./city";
 import type { LL } from "./traffic";
 
 export interface ParkedCar {
@@ -10,7 +11,7 @@ export interface ParkedCar {
   colour: string;
 }
 
-export const PARKED: ParkedCar[] = [
+const BRENTWOOD: ParkedCar[] = [
   // The lane beside 1-11 Regent Way: across its closed end, in the bays off its left side, and
   // along its right kerb.
   { model: "estima", c: [0.294887, 51.627205], heading: 298.3, colour: "#0b0c0e" },
@@ -20,3 +21,5 @@ export const PARKED: ParkedCar[] = [
   { model: "astragtc", c: [0.295384, 51.627336], heading: 116.4, colour: "#eef0ef" },
   { model: "troc", c: [0.295466, 51.627311], heading: 116.4, colour: "#b7bcbf" },
 ];
+
+export const PARKED = ofCity({ brentwood: BRENTWOOD, bratislava: [] });
