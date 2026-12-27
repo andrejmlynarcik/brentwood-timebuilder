@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { cityFrom, withTiles, type Raw } from "./data";
 import { TUNING } from "./economy";
 import { tileIdAt, type TileId } from "./grid";
+import { NO_PHOTO_YET, repeats, twins } from "./landmarkRules";
 import { LANDMARKS, TOWN_FACTS, withLandmark } from "./landmarks";
+import { PHOTOS } from "./media";
 import { packTile } from "./packTile";
 import { plotCost } from "./rules";
 import { readSave } from "./save";
@@ -26,6 +28,16 @@ describe("landmarks", () => {
     expect(new Set(WIDER_LANDMARKS.map((l) => l.plot)).size).toBe(WIDER_LANDMARKS.length);
     const at = TOWN_FACTS.map((f) => f.at);
     expect(at).toEqual([...at].sort((a, b) => a - b));
+  });
+
+  it("are never the same place twice", () => {
+    expect(twins(LANDMARKS)).toEqual([]);
+  });
+
+  it("have a photo each, but for the older ones still waiting for theirs", () => {
+    for (const l of LANDMARKS)
+      expect(!!PHOTOS[l.id], `${l.name} needs a photo in media.ts`).toBe(!NO_PHOTO_YET.has(l.id));
+    expect(repeats(Object.values(PHOTOS).map((p) => p.page))).toEqual([]);
   });
 
   it("stand on a real plot, in the tile their place says", () => {

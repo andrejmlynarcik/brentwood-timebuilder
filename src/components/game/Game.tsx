@@ -54,6 +54,8 @@ import Saves from "./Saves";
 import Search from "./Search";
 import ShopSheet from "./ShopSheet";
 import TaxiSheet from "./TaxiSheet";
+import FarLandmarkSheet from "./FarLandmarkSheet";
+import PhotoFigure from "./PhotoFigure";
 import TileSheet from "./TileSheet";
 import Travel from "./Travel";
 import Town, { type TownTab } from "./Town";
@@ -81,7 +83,7 @@ import {
 } from "@/game/rules";
 import { MODEL_CREDITS } from "@/game/credits";
 import { COUNCIL } from "@/game/council";
-import { TUNING, canRun, linesOn, tradeOf } from "@/game/economy";
+import { TUNING, canRun, linesOn, tradeOf, type TileOffer } from "@/game/economy";
 import { FOOTBALL, clubOf, leagueName } from "@/game/football";
 import { tileCentre, tileIdAt, type TileId } from "@/game/grid";
 import { HIDDEN_HOUSES, type HiddenPlace } from "@/game/hidden";
@@ -202,6 +204,7 @@ function Play({ data, openLand, onTravel }: PlayProps) {
   const popUp = game.news.filter((n) => n.id > seenNews && n.kind !== "town").at(-1);
   const [tileId, setTileId] = useState<TileId | null>(null);
   // Only a way of looking at the map: it is not saved, and the game never hears of it.
+  const [farLandmark, setFarLandmark] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
   /** Where the map looked when the search screen was opened. Null while it is closed. */
   const [searchFrom, setSearchFrom] = useState<[number, number] | null>(null);
@@ -243,6 +246,7 @@ function Play({ data, openLand, onTravel }: PlayProps) {
     setStory(null);
     setDayOpen(false);
     setTileId(null);
+    setFarLandmark(null);
     setShopId(null);
     setRankOpen(false);
   };
@@ -264,9 +268,18 @@ function Play({ data, openLand, onTravel }: PlayProps) {
     setTileId(id);
   };
   const offer = game.offers.find((o) => o.info.id === tileId);
-  const buyLand = () => {
-    if (!offer || !game.buyTile(offer.info.id)) return;
+  /** Every landmark opens its own card, because one piece of land can hold several. */
+  const onFarLandmark = (id: string) => {
+    closeSheets();
+    setFarLandmark(id);
+  };
+  const farLm = landmarkById(farLandmark ?? undefined);
+  const farTile = farLm && tileIdAt(farLm.at);
+  const farOffer = game.offers.find((o) => o.info.id === farTile);
+  const buyLand = (offer: TileOffer) => {
+    if (!game.buyTile(offer.info.id)) return;
     setTileId(null);
+    setFarLandmark(null);
     mapRef.current?.focus(tileCentre(offer.info.id), 16);
     const lines = linesOn(new Set([...game.tiles, offer.info.id]))
       .map((r) => r.no)
@@ -423,6 +436,7 @@ function Play({ data, openLand, onTravel }: PlayProps) {
         onHiddenTap={onHiddenTap}
         onTap={onTap}
         onTileTap={onTileTap}
+        onFarLandmark={onFarLandmark}
         onRankTap={openRank}
         getClock={game.getClock}
         onInteriorChange={setInterior}
@@ -526,7 +540,7 @@ function Play({ data, openLand, onTravel }: PlayProps) {
         </div>
       </header>
 
-      {game.builtCount === 0 && !selectedPlot && !story && !dayOpen && !offer && (
+      {game.builtCount === 0 && !selectedPlot && !story && !dayOpen && !offer && !farLm && (
         <p className="panel absolute inset-x-6 top-36 z-10 mx-auto max-w-sm rounded-lg border-2 border-foreground bg-accent px-3 py-2 text-center text-sm font-medium text-accent-foreground">
           {CITY.id === "brentwood" ? "The High Street" : "The Old Town"} is yours. Tap a dashed plot
           to build on it, and every building pays you rent each day. Save up to run your own shops
@@ -732,11 +746,23 @@ function Play({ data, openLand, onTravel }: PlayProps) {
         </Sheet>
       )}
 
+      {farLm && !story && (
+        <FarLandmarkSheet
+          landmark={farLm}
+          land={farTile ? data.tiles.get(farTile)?.name : undefined}
+          offer={farOffer}
+          cash={game.money}
+          onBuy={() => farOffer && buyLand(farOffer)}
+          onLand={() => farTile && onTileTap(farTile)}
+          onClose={() => setFarLandmark(null)}
+        />
+      )}
+
       {offer && (
         <TileSheet
           offer={offer}
           cash={game.money}
-          onBuy={buyLand}
+          onBuy={() => buyLand(offer)}
           onClose={() => setTileId(null)}
         />
       )}
@@ -1395,28 +1421,5 @@ function PlotThumb({ plot }: { plot: Plot }) {
     <span className={box}>
       <Icon className="size-5 text-muted-foreground" />
     </span>
-  );
-}
-
-function PhotoFigure({ photo, alt }: { photo: Photo | undefined; alt: string }) {
-  const [failedUrl, setFailedUrl] = useState<string>();
-  if (!photo || photo.url === failedUrl) return null;
-  return (
-    <figure className="mt-3">
-      <img
-        src={photo.url}
-        alt={alt}
-        loading="lazy"
-        onError={() => setFailedUrl(photo.url)}
-        className="h-36 w-full rounded-lg border-2 border-foreground object-cover"
-      />
-      <figcaption className="mt-1 text-[11px] text-muted-foreground">
-        Photo:{" "}
-        <a href={photo.page} target="_blank" rel="noreferrer" className="underline">
-          {photo.credit}
-        </a>
-        , via Wikimedia Commons
-      </figcaption>
-    </figure>
   );
 }

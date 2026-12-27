@@ -8,7 +8,7 @@ import { loadTransport, type CityData } from "@/game/data";
 import { RANK_AT, RANK_TILE, type Taxis } from "@/game/taxis";
 import { loadFlyovers, setFlyovers } from "@/game/flyovers";
 import { tileBounds, tileIdAt, type TileId } from "@/game/grid";
-import { PLACED_LANDMARKS } from "@/game/landmarks";
+import { PLACED_LANDMARKS, landmarkById } from "@/game/landmarks";
 import { LANE_M, laneSigns, laneStreets } from "@/game/cycling";
 import type { HiddenPlace } from "@/game/hidden";
 import type { Found } from "@/game/search";
@@ -72,6 +72,8 @@ interface Props {
   onHiddenTap: (place: HiddenPlace) => void;
   onTap: (plotId: number) => void;
   onTileTap: (id: TileId) => void;
+  /** A landmark on land that is not the player's. */
+  onFarLandmark: (landmarkId: string) => void;
   onRankTap: () => void;
   /** Game days played so far, read every frame for the time of day. */
   getClock: () => number;
@@ -167,6 +169,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     onHiddenTap,
     onTap,
     onTileTap,
+    onFarLandmark,
     onRankTap,
     getClock,
     onInteriorChange,
@@ -197,6 +200,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   rankTapRef.current = onRankTap;
   const tileTapRef = useRef(onTileTap);
   tileTapRef.current = onTileTap;
+  const farLandmarkRef = useRef(onFarLandmark);
+  farLandmarkRef.current = onFarLandmark;
   /** The tiles to draw: the player's, or every one there is. */
   const allTiles = useMemo(() => new Set(data.tiles.keys()), [data.tiles]);
   const shown: ReadonlySet<TileId> = showAll ? allTiles : tiles;
@@ -816,6 +821,9 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                   (id) => !landRef.current.tiles.has(id) && plotsOf(id).some((p) => p.id === front),
                 )
               : undefined;
+          // A landmark answers with its own card, whoever owns its land.
+          const lm = its && [...plotsOf(its)].find((p) => p.id === front)?.lm;
+          if (lm) return farLandmarkRef.current(lm);
           if (its || (!isOpen(ground) && !exact.some((f) => mine(f.id)))) {
             const tile = its ?? tileIdAt(ground);
             if (tile) tileTapRef.current(tile);
@@ -858,14 +866,16 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         });
 
         const pins = [
-          ...data.oldPlots.flatMap((p) => (p.k === "landmark" ? [{ id: p.id, c: p.c }] : [])),
-          ...PLACED_LANDMARKS.map((l) => ({ id: l.plot, c: l.at })),
+          ...data.oldPlots.flatMap((p) =>
+            p.k === "landmark" && p.lm ? [{ id: p.id, c: p.c, lm: p.lm }] : [],
+          ),
+          ...PLACED_LANDMARKS.map((l) => ({ id: l.plot, c: l.at, lm: l.id })),
         ];
-        for (const { id, c } of pins) {
+        for (const { id, c, lm } of pins) {
           const pin = document.createElement("button");
           pin.type = "button";
           pin.className = "landmark-pin";
-          pin.setAttribute("aria-label", "Landmark");
+          pin.setAttribute("aria-label", landmarkById(lm)?.name ?? "Landmark");
           const star = document.createElement("span");
           star.textContent = "★";
           pin.append(star);
@@ -876,9 +886,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           holder.append(pin);
           pin.addEventListener("click", (ev) => {
             ev.stopPropagation();
-            const tile = tileIdAt(c);
             if (isOpen(c)) tapRef.current(id);
-            else if (tile) tileTapRef.current(tile);
+            else farLandmarkRef.current(lm);
           });
           markers.current.set(
             id,
