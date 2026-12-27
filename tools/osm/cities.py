@@ -12,7 +12,7 @@ CITIES = {
     "brentwood": SimpleNamespace(
         west=201_600, south=51_577_500, step=(7_200, 4_500), cols=range(-9, 37), rows=range(-13, 32),
         kx=69200, data="public/data", first_id=10_000, lines="src/game/busLines.json",
-        extra="tools/osm/extra_plots.json", merged=(),
+        extra="tools/osm/extra_plots.json", merged=(), under=(),
     ),
     "bratislava": SimpleNamespace(
         west=17_047_400, south=48_078_000, step=(6_700, 4_500), cols=range(0, 17), rows=range(0, 23),
@@ -21,6 +21,7 @@ CITIES = {
         bbox=(17.040, 48.075, 17.160, 48.180),
         districts=("Bratislava-Staré Mesto", "Bratislava-Petržalka"),
         merged=((17.1044, 48.136857), (17.104785, 48.136866)),  # the legs of the UFO, part of its model
+        under=((17.105061, 48.128784),),  # a car park below the raised Panónska cesta, taller than the road is high there
         also=((12, 13), (13, 13), (14, 12), (14, 13)),  # past the districts: the far ends of two bridges
     ),
 }

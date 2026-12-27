@@ -33,14 +33,16 @@ import {
 } from "./places";
 
 const dir = "public/data/bratislava/tiles";
+const files = readdirSync(dir)
+  .filter((f) => /^\d+_\d+\.json$/.test(f))
+  .map((f) => ({
+    tile: f.slice(0, -5),
+    data: JSON.parse(readFileSync(`${dir}/${f}`, "utf8")) as TileData,
+  }));
 const plots = new Map(
-  readdirSync(dir)
-    .filter((f) => /^\d+_\d+\.json$/.test(f))
-    .flatMap((f) => {
-      const t = JSON.parse(readFileSync(`${dir}/${f}`, "utf8")) as TileData;
-      return t.plots.map((p) => [p.id, { ...p, tile: f.slice(0, -5) }] as const);
-    }),
+  files.flatMap(({ tile, data }) => data.plots.map((p) => [p.id, { ...p, tile }] as const)),
 );
+const roads = files.flatMap((f) => f.data.roads);
 
 describe("Bratislava", () => {
   it("is the city being played here", () => {
@@ -75,6 +77,50 @@ describe("Bratislava", () => {
       expect(existsSync(`public${m.url}`), m.url).toBe(true);
       if (key.startsWith("#")) expect(plots.get(Number(key.slice(1)))?.c, key).toEqual(m.at);
     }
+  });
+
+  it("keeps main roads clear of buildings", () => {
+    // Only what really has the road below or through it.
+    const allowed = new Set([
+      1008351,
+      1008355,
+      1008356, // the UFO, and what stands under the ramps of its bridge
+      1015279, // a passage over Mamateyova
+    ]);
+    const buildings = [...plots.values()]
+      .filter((p) => p.k !== "park" && !allowed.has(p.id))
+      .map((p) => {
+        const [xs, ys] = [p.g.map((c) => c[0]), p.g.map((c) => c[1])];
+        return {
+          ...p,
+          x0: Math.min(...xs),
+          x1: Math.max(...xs),
+          y0: Math.min(...ys),
+          y1: Math.max(...ys),
+        };
+      });
+    const blocked = new Set<number>();
+    for (const [cls, line] of roads) {
+      if (cls !== 0) continue;
+      for (const [i, b] of line.slice(1).entries()) {
+        const a = line[i] as LL;
+        const near = buildings.filter(
+          (p) =>
+            p.x0 < Math.max(a[0], b[0]) &&
+            p.x1 > Math.min(a[0], b[0]) &&
+            p.y0 < Math.max(a[1], b[1]) &&
+            p.y1 > Math.min(a[1], b[1]),
+        );
+        const steps = Math.ceil(Math.hypot((b[0] - a[0]) * KX, (b[1] - a[1]) * KY) / 3);
+        for (const p of near)
+          for (let n = 0; n <= steps; n++) {
+            const t = n / steps;
+            if (isInside([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], p.g))
+              blocked.add(p.id);
+          }
+      }
+    }
+    expect([...blocked]).toEqual([]);
   });
 
   it("has every business on a plot, only one on each, and each with a model", () => {

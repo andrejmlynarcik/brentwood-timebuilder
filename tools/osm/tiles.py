@@ -418,7 +418,8 @@ for f in glob.glob(f"{OUT}/*_*.json"):
         before.setdefault((p["k"] == "park", round(p["c"][0] * 20000), round(p["c"][1] * 30000)), []).append(p)
 index = json.load(open(f"{OUT}/index.json")) if os.path.exists(f"{OUT}/index.json") else {}
 next_id = max(top + 1, index.get("nextId", 0))
-new_plots = [t for t in new_plots if tuple(t[1]["c"]) not in city.merged]  # drawn by a neighbour's model
+# Left out: what a neighbour's model draws, and what lies under a raised road and would block it.
+new_plots = [t for t in new_plots if tuple(t[1]["c"]) not in city.merged + city.under]
 kept = 0
 new_plots.sort(key=lambda t: (t[0], t[1]["k"] != "park", -t[1]["a"] if t[1]["k"] == "park" else 0, t[1]["c"]))
 waiting = []
