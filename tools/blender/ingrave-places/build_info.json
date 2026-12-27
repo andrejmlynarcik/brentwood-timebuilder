@@ -1,0 +1,140 @@
+{
+  "31808": {
+    "name": "Three Arch Bridge Community Hall",
+    "tile": "16_8",
+    "lon": 0.320744,
+    "lat": 51.614597,
+    "triangles": 1569,
+    "materials": 16,
+    "height": 5.1,
+    "min_z": 0.0,
+    "bbox": [
+      -10.38,
+      10.4,
+      -6.26,
+      6.48
+    ],
+    "plot_bbox": [
+      -10.93,
+      10.93,
+      -6.68,
+      6.67
+    ],
+    "bytes": 92880
+  },
+  "32998": {
+    "name": "St Stephen, Ingrave",
+    "tile": "17_7",
+    "lon": 0.325526,
+    "lat": 51.612167,
+    "triangles": 5502,
+    "materials": 22,
+    "height": 12.7,
+    "min_z": 0.0,
+    "bbox": [
+      -7.69,
+      8.61,
+      -16.78,
+      16.72
+    ],
+    "plot_bbox": [
+      -7.2,
+      6.92,
+      -16.91,
+      15.91
+    ],
+    "bytes": 304716
+  },
+  "33111": {
+    "name": "A&S Supermarket",
+    "tile": "17_7",
+    "lon": 0.327454,
+    "lat": 51.612024,
+    "triangles": 784,
+    "materials": 11,
+    "height": 5.4,
+    "min_z": 0.0,
+    "bbox": [
+      -10.34,
+      10.34,
+      -9.87,
+      9.87
+    ],
+    "plot_bbox": [
+      -10.52,
+      10.52,
+      -10.12,
+      10.01
+    ],
+    "bytes": 48432
+  },
+  "34793": {
+    "name": "Birches Wood",
+    "tile": "18_7",
+    "lon": 0.335132,
+    "lat": 51.61226,
+    "triangles": 12865,
+    "materials": 22,
+    "height": 13.0,
+    "min_z": 0.0,
+    "bbox": [
+      -73.91,
+      123.25,
+      -51.29,
+      76.76
+    ],
+    "plot_bbox": [
+      -73.91,
+      123.25,
+      -51.29,
+      76.76
+    ],
+    "bytes": 715000
+  },
+  "36864": {
+    "name": "Ingrave Johnstone C of E School",
+    "tile": "19_5",
+    "lon": 0.344788,
+    "lat": 51.600131,
+    "triangles": 3141,
+    "materials": 19,
+    "height": 9.5,
+    "min_z": 0.0,
+    "bbox": [
+      -29.64,
+      31.96,
+      -24.86,
+      21.57
+    ],
+    "plot_bbox": [
+      -29.69,
+      32.39,
+      -23.36,
+      22.03
+    ],
+    "bytes": 182248
+  },
+  "38687": {
+    "name": "Ingrave Common",
+    "tile": "20_4",
+    "lon": 0.347938,
+    "lat": 51.598456,
+    "triangles": 6171,
+    "materials": 17,
+    "height": 10.2,
+    "min_z": 0.0,
+    "bbox": [
+      -60.41,
+      65.12,
+      -57.85,
+      67.08
+    ],
+    "plot_bbox": [
+      -60.41,
+      65.12,
+      -57.85,
+      67.08
+    ],
+    "bytes": 340876
+  }
+}

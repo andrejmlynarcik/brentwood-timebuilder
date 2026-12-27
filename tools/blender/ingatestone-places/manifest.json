@@ -1,0 +1,82 @@
+[
+  {
+    "plot": 122975,
+    "name": "Ingatestone Junior School",
+    "file": "igp_122975.glb",
+    "at": [0.37662, 51.670585],
+    "rotation": 0,
+    "triangles": 4717,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 123060,
+    "name": "Christie Hall",
+    "file": "igp_123060.glb",
+    "at": [0.378351, 51.670571],
+    "rotation": 0,
+    "triangles": 1234,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 123287,
+    "name": "Ingatestone Infants School",
+    "file": "igp_123287.glb",
+    "at": [0.378547, 51.674094],
+    "rotation": 0,
+    "triangles": 2780,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 123769,
+    "name": "Fair Field",
+    "file": "igp_123769.glb",
+    "at": [0.386778, 51.669441],
+    "rotation": 0,
+    "triangles": 7899,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 124229,
+    "name": "The Lounge Cafe",
+    "file": "igp_124229.glb",
+    "at": [0.38732, 51.672169],
+    "rotation": 0,
+    "triangles": 1357,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 124839,
+    "name": "Stock Lane Allotments",
+    "file": "igp_124839.glb",
+    "at": [0.390338, 51.669355],
+    "rotation": 0,
+    "triangles": 15035,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 124840,
+    "name": "Ingatestone Bowling Club",
+    "file": "igp_124840.glb",
+    "at": [0.389611, 51.671479],
+    "rotation": 0,
+    "triangles": 2930,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 124940,
+    "name": "BMX Track",
+    "file": "igp_124940.glb",
+    "at": [0.392835, 51.67584],
+    "rotation": 0,
+    "triangles": 1724,
+    "source": "streetview",
+    "credit": null
+  }
+]

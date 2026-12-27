@@ -1,0 +1,72 @@
+[
+  {
+    "plot": 137350,
+    "name": "Gloucester Park",
+    "file": "bsp_137350.glb",
+    "at": [0.445757, 51.576684],
+    "rotation": 0,
+    "triangles": 11885,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 137352,
+    "name": "Jermayns Park",
+    "file": "bsp_137352.glb",
+    "at": [0.439875, 51.574081],
+    "rotation": 0,
+    "triangles": 4856,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 137353,
+    "name": "Playground",
+    "file": "bsp_137353.glb",
+    "at": [0.444704, 51.574791],
+    "rotation": 0,
+    "triangles": 3232,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 137354,
+    "name": "Small Green",
+    "file": "bsp_137354.glb",
+    "at": [0.445441, 51.577398],
+    "rotation": 0,
+    "triangles": 2084,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 137467,
+    "name": "Dhesi Supermarkets",
+    "file": "bsp_137467.glb",
+    "at": [0.441876, 51.573428],
+    "rotation": 0,
+    "triangles": 1095,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 137469,
+    "name": "Boots Pharmacy",
+    "file": "bsp_137469.glb",
+    "at": [0.441955, 51.57306],
+    "rotation": 0,
+    "triangles": 1633,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 137472,
+    "name": "St Paul's Methodist Church",
+    "file": "bsp_137472.glb",
+    "at": [0.441982, 51.573663],
+    "rotation": 0,
+    "triangles": 3069,
+    "source": "streetview",
+    "credit": null
+  }
+]

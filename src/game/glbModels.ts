@@ -7867,6 +7867,84 @@ const BRENTWOOD: Record<string, GlbModel> = {
   "#145003": { url: "/models/pt_145003.glb", at: [0.248442, 51.603859], rotation: 0 },
   // Shell Warley Hill
   "#145005": { url: "/models/pt_145005.glb", at: [0.297689, 51.607261], rotation: 0 },
+  // Outlying settlements: Ingatestone, Ingrave, Herongate, Basildon and Chipping
+  // Ongar (tiles 16_8 to 33_-1): 36 plots, files igp_/inp_/hrp_/bsp_/ogp_<plot id>.
+  // Four pub plots (33112, 38844, 40415, 41926) already have pub models from
+  // tools/blender/pubs/ (pb_*), so they are not repeated here.
+  // Plot outlines from OpenStreetMap; buildings and grounds follow Google satellite
+  // view, used as reference only (not redistributed; see tools/blender/*-places/).
+  // Three Arch Bridge Community Hall
+  "#31808": { url: "/models/inp_31808.glb", at: [0.320744, 51.614597], rotation: 0 },
+  // St Stephen's Church
+  "#32998": { url: "/models/inp_32998.glb", at: [0.325526, 51.612167], rotation: 0 },
+  // A&S Supermarket
+  "#33111": { url: "/models/inp_33111.glb", at: [0.327454, 51.612024], rotation: 0 },
+  // Birches Wood
+  "#34793": { url: "/models/inp_34793.glb", at: [0.335132, 51.61226], rotation: 0 },
+  // Ingrave Johnstone C of E School
+  "#36864": { url: "/models/inp_36864.glb", at: [0.344788, 51.600131], rotation: 0 },
+  // St Andrew's Methodist Church
+  "#38680": { url: "/models/hrp_38680.glb", at: [0.352327, 51.594977], rotation: 0 },
+  // Ingrave Common
+  "#38687": { url: "/models/inp_38687.glb", at: [0.347938, 51.598456], rotation: 0 },
+  // Herongate Store
+  "#38775": { url: "/models/hrp_38775.glb", at: [0.348842, 51.596976], rotation: 0 },
+  // Herongate Cycles
+  "#38837": { url: "/models/hrp_38837.glb", at: [0.350847, 51.596485], rotation: 0 },
+  // Herongate Athletic FC Playing Fields
+  "#40382": { url: "/models/hrp_40382.glb", at: [0.359029, 51.593554], rotation: 0 },
+  // The Green
+  "#40384": { url: "/models/hrp_40384.glb", at: [0.354183, 51.592625], rotation: 0 },
+  // Herongate Athletic FC
+  "#41510": { url: "/models/hrp_41510.glb", at: [0.360385, 51.593467], rotation: 0 },
+  // Meadow
+  "#100707": { url: "/models/ogp_100707.glb", at: [0.243137, 51.705811], rotation: 0 },
+  // Ongar Wood
+  "#100786": { url: "/models/ogp_100786.glb", at: [0.238829, 51.709205], rotation: 0 },
+  // Allotments
+  "#102964": { url: "/models/ogp_102964.glb", at: [0.247309, 51.702412], rotation: 0 },
+  // Love Lane Park
+  "#103098": { url: "/models/ogp_103098.glb", at: [0.248785, 51.707432], rotation: 0 },
+  // Playground
+  "#103107": { url: "/models/ogp_103107.glb", at: [0.250373, 51.707213], rotation: 0 },
+  // Great Stony Park
+  "#103192": { url: "/models/ogp_103192.glb", at: [0.247356, 51.711642], rotation: 0 },
+  // Herongate Wood
+  "#122638": { url: "/models/hrp_122638.glb", at: [0.378629, 51.594889], rotation: 0 },
+  // Ingatestone Junior School
+  "#122975": { url: "/models/igp_122975.glb", at: [0.37662, 51.670585], rotation: 0 },
+  // Christie Hall
+  "#123060": { url: "/models/igp_123060.glb", at: [0.378351, 51.670571], rotation: 0 },
+  // Ingatestone Infants School
+  "#123287": { url: "/models/igp_123287.glb", at: [0.378547, 51.674094], rotation: 0 },
+  // Fair Field
+  "#123769": { url: "/models/igp_123769.glb", at: [0.386778, 51.669441], rotation: 0 },
+  // The Lounge Cafe
+  "#124229": { url: "/models/igp_124229.glb", at: [0.38732, 51.672169], rotation: 0 },
+  // Stock Lane Allotments
+  "#124839": { url: "/models/igp_124839.glb", at: [0.390338, 51.669355], rotation: 0 },
+  // Ingatestone Bowling Club
+  "#124840": { url: "/models/igp_124840.glb", at: [0.389611, 51.671479], rotation: 0 },
+  // BMX Track
+  "#124940": { url: "/models/igp_124940.glb", at: [0.392835, 51.67584], rotation: 0 },
+  // Gloucester Park
+  "#137350": { url: "/models/bsp_137350.glb", at: [0.445757, 51.576684], rotation: 0 },
+  // Jermayns Park
+  "#137352": { url: "/models/bsp_137352.glb", at: [0.439875, 51.574081], rotation: 0 },
+  // Playground
+  "#137353": { url: "/models/bsp_137353.glb", at: [0.444704, 51.574791], rotation: 0 },
+  // Small Green
+  "#137354": { url: "/models/bsp_137354.glb", at: [0.445441, 51.577398], rotation: 0 },
+  // Dhesi Supermarkets
+  "#137467": { url: "/models/bsp_137467.glb", at: [0.441876, 51.573428], rotation: 0 },
+  // Boots Pharmacy
+  "#137469": { url: "/models/bsp_137469.glb", at: [0.441955, 51.57306], rotation: 0 },
+  // St Paul's Methodist Church
+  "#137472": { url: "/models/bsp_137472.glb", at: [0.441982, 51.573663], rotation: 0 },
+  // Perfect Choice
+  "#142835": { url: "/models/ogp_142835.glb", at: [0.241017, 51.71519], rotation: 0 },
+  // Londis Four Wantz
+  "#143116": { url: "/models/ogp_143116.glb", at: [0.245648, 51.713759], rotation: 0 },
 };
 export const GLB_MODELS = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_MODELS });
 

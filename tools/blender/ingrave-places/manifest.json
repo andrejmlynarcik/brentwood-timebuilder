@@ -1,0 +1,62 @@
+[
+  {
+    "plot": 31808,
+    "name": "Three Arch Bridge Community Hall",
+    "file": "inp_31808.glb",
+    "at": [0.320744, 51.614597],
+    "rotation": 0,
+    "triangles": 1569,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 32998,
+    "name": "St Stephen's Church",
+    "file": "inp_32998.glb",
+    "at": [0.325526, 51.612167],
+    "rotation": 0,
+    "triangles": 5502,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 33111,
+    "name": "A&S Supermarket",
+    "file": "inp_33111.glb",
+    "at": [0.327454, 51.612024],
+    "rotation": 0,
+    "triangles": 784,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 34793,
+    "name": "Birches Wood",
+    "file": "inp_34793.glb",
+    "at": [0.335132, 51.61226],
+    "rotation": 0,
+    "triangles": 12865,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 36864,
+    "name": "Ingrave Johnstone C of E School",
+    "file": "inp_36864.glb",
+    "at": [0.344788, 51.600131],
+    "rotation": 0,
+    "triangles": 3141,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 38687,
+    "name": "Ingrave Common",
+    "file": "inp_38687.glb",
+    "at": [0.347938, 51.598456],
+    "rotation": 0,
+    "triangles": 6171,
+    "source": "streetview",
+    "credit": null
+  }
+]

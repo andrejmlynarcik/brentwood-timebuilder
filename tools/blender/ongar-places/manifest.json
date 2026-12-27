@@ -1,0 +1,82 @@
+[
+  {
+    "plot": 100707,
+    "name": "Meadow",
+    "file": "ogp_100707.glb",
+    "at": [0.243137, 51.705811],
+    "rotation": 0,
+    "triangles": 14120,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 100786,
+    "name": "Ongar Wood",
+    "file": "ogp_100786.glb",
+    "at": [0.238829, 51.709205],
+    "rotation": 0,
+    "triangles": 11876,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 102964,
+    "name": "Allotments",
+    "file": "ogp_102964.glb",
+    "at": [0.247309, 51.702412],
+    "rotation": 0,
+    "triangles": 13545,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 103098,
+    "name": "Love Lane Park",
+    "file": "ogp_103098.glb",
+    "at": [0.248785, 51.707432],
+    "rotation": 0,
+    "triangles": 8869,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 103107,
+    "name": "Playground",
+    "file": "ogp_103107.glb",
+    "at": [0.250373, 51.707213],
+    "rotation": 0,
+    "triangles": 3032,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 103192,
+    "name": "Great Stony Park",
+    "file": "ogp_103192.glb",
+    "at": [0.247356, 51.711642],
+    "rotation": 0,
+    "triangles": 6194,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 142835,
+    "name": "Perfect Choice",
+    "file": "ogp_142835.glb",
+    "at": [0.241017, 51.71519],
+    "rotation": 0,
+    "triangles": 759,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 143116,
+    "name": "Londis Four Wantz",
+    "file": "ogp_143116.glb",
+    "at": [0.245648, 51.713759],
+    "rotation": 0,
+    "triangles": 915,
+    "source": "streetview",
+    "credit": null
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "plot": 38680,
+    "name": "St Andrew's Methodist Church",
+    "file": "hrp_38680.glb",
+    "at": [0.352327, 51.594977],
+    "rotation": 0,
+    "triangles": 1703,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 38775,
+    "name": "Herongate Store",
+    "file": "hrp_38775.glb",
+    "at": [0.348842, 51.596976],
+    "rotation": 0,
+    "triangles": 1085,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 38837,
+    "name": "Herongate Cycles",
+    "file": "hrp_38837.glb",
+    "at": [0.350847, 51.596485],
+    "rotation": 0,
+    "triangles": 793,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 40382,
+    "name": "Herongate Athletic FC Playing Fields",
+    "file": "hrp_40382.glb",
+    "at": [0.359029, 51.593554],
+    "rotation": 0,
+    "triangles": 6004,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 40384,
+    "name": "The Green",
+    "file": "hrp_40384.glb",
+    "at": [0.354183, 51.592625],
+    "rotation": 0,
+    "triangles": 2567,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 41510,
+    "name": "Herongate Athletic FC",
+    "file": "hrp_41510.glb",
+    "at": [0.360385, 51.593467],
+    "rotation": 0,
+    "triangles": 4182,
+    "source": "streetview",
+    "credit": null
+  },
+  {
+    "plot": 122638,
+    "name": "Herongate Wood",
+    "file": "hrp_122638.glb",
+    "at": [0.378629, 51.594889],
+    "rotation": 0,
+    "triangles": 14227,
+    "source": "streetview",
+    "credit": null
+  }
+]
