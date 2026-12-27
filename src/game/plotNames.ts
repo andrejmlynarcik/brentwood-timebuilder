@@ -109,7 +109,8 @@ const BRENTWOOD: Record<number, string> = {
   78981: "Core Club",
   79184: "Highwood Opticians",
   79187: "Harvester Gidea Park",
-  79193: "VA Clinic",
+  79193: "", // blank sign; VA Clinic is next door at 79195
+  79195: "VA Clinic",
   79199: "Co-op Food",
   83675: "Incoo Kebab & Chicken",
   83722: "GeTurkish",

@@ -4074,7 +4074,7 @@
  },
  {
   "plot": 83655,
-  "name": "Shop with green front, Balgores Lane, Gidea Park",
+  "name": "Gusto, Balgores Lane, Gidea Park",
   "file": "hg_83655.glb",
   "at": [
    0.204043,
@@ -4109,7 +4109,7 @@
  },
  {
   "plot": 83658,
-  "name": "Shop with shutter, Balgores Lane, Gidea Park",
+  "name": "webuyanycar, Balgores Lane, Gidea Park",
   "file": "hg_83658.glb",
   "at": [
    0.204104,
@@ -4146,7 +4146,7 @@
    ]
   ],
   "rotation": 0,
-  "triangles": 326,
+  "triangles": 366,
   "source": "outline + LIDAR, Street View viewed for reference",
   "credit": null
  },
@@ -5946,7 +5946,7 @@
    ]
   ],
   "rotation": 0,
-  "triangles": 892,
+  "triangles": 1040,
   "source": "open photos",
   "credit": "<a href=\"https://commons.wikimedia.org/wiki/File:The_Archers,_Romford_-_geograph.org.uk_-_7266264.jpg\">Photo</a> by JThomas, <a href=\"https://creativecommons.org/licenses/by-sa/2.0/\">CC BY-SA 2.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=27393275130289047\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1344388504548246\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=28022738477333948\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
  },
@@ -6175,7 +6175,7 @@
  },
  {
   "plot": 79193,
-  "name": "VA Clinic, Main Road, Gidea Park",
+  "name": "Shop next to VA Clinic, Main Road, Gidea Park",
   "file": "hg_79193.glb",
   "at": [
    0.200916,
@@ -6212,13 +6212,13 @@
    ]
   ],
   "rotation": 0,
-  "triangles": 204,
+  "triangles": 224,
   "source": "open photos",
   "credit": "<a href=\"https://www.mapillary.com/app/?pKey=991940896776555\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1493626845567084\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=3486779104830421\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
  },
  {
   "plot": 79195,
-  "name": "Shop, Main Road, Gidea Park",
+  "name": "VA Clinic, Main Road, Gidea Park",
   "file": "hg_79195.glb",
   "at": [
    0.200992,
@@ -6255,7 +6255,7 @@
    ]
   ],
   "rotation": 0,
-  "triangles": 204,
+  "triangles": 214,
   "source": "open photos",
   "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1054105597051542\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1552218156317565\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1340071177678818\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
  },
@@ -6294,7 +6294,7 @@
    ]
   ],
   "rotation": 0,
-  "triangles": 235,
+  "triangles": 203,
   "source": "open photos",
   "credit": "<a href=\"https://www.mapillary.com/app/?pKey=1013714521271746\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1529973568578913\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>; <a href=\"https://www.mapillary.com/app/?pKey=1534597718398156\">Photo</a> by IpswichEdits on Mapillary, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\">CC BY-SA 4.0</a>"
  },
