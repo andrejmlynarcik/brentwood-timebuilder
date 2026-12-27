@@ -25,7 +25,8 @@ import {
 import { smellOf } from "@/game/council";
 import { roadHeight } from "@/game/bridges";
 import { CITY } from "@/game/city";
-import { hourOf, trafficShare } from "@/game/daylight";
+import { KERB_BAY_M, type Bay } from "@/game/carParks";
+import { hourOf, parkedShare, trafficShare } from "@/game/daylight";
 import { BUS_ROUTES, type BusRoute } from "@/game/buses";
 import { tileCentre, type TileId } from "@/game/grid";
 import { FORECOURTS, carsForSale } from "@/game/forecourts";
@@ -62,6 +63,8 @@ const LIT: Record<Aspect, boolean[]> = {
 };
 const CARS = 160;
 const FOR_SALE = 200; // of each model, outside the dealerships near the view
+const IN_CAR_PARKS = 900; // cars drawn at once, those nearest the middle of the view
+const FULLNESS_STEPS = 40; // how finely the car parks fill and empty over the day
 const FLAGS = ["#c8202c", "#1d4f9f", "#e8a317", "#2f8f57", "#f3f4f4"];
 const HEAPS = 400; // of garbage bags
 const HEAPS_AT_WORST = 0.7; // share of the lamps with a heap beside them
@@ -117,6 +120,8 @@ export interface StreetLife {
   refresh: () => void;
   /** Redraws the cars for sale after a dealership has been built or come into view. */
   showForecourts: () => void;
+  /** Redraws the cars in the car parks after their bays have loaded. */
+  showCarParks: () => void;
   /** How many buses the player runs on each route. */
   setFleet: (buses: Record<string, number>) => void;
   /** The player's taxis. Until they buy the rank, other people's cabs work it. */
@@ -235,6 +240,8 @@ export function addStreet(
   isUp: (plot: number) => boolean,
   /** Says when the player's land has changed. */
   landSize: () => number,
+  /** The bays of the car parks near the view. */
+  bays: () => Bay[],
 ): StreetLife {
   const { street } = data;
   const { fixed, points } = furnish(street, []);
@@ -409,6 +416,7 @@ export function addStreet(
   // Cars and lights are 3D models, drawn by a layer that loads with three.js.
   let models: VehicleLayer | null = null;
   let carTypes: { id: string; colours: string[] }[] = [];
+  let lotTypes: { id: string; colours: string[] }[] = [];
   let cabTypes: { id: string; black: boolean; colours: string[] }[] = [];
   let stopped = false;
   interface Post {
@@ -488,6 +496,44 @@ export function addStreet(
         }),
       );
   };
+  /** Cars in the car parks in view: more by day than at night. */
+  let fullness = -1;
+  const showCarParks = () => {
+    if (!models) return;
+    fullness = Math.round(parkedShare(hourOf(getClock())) * FULLNESS_STEPS);
+    const cars = lotTypes.map((): Placed[] => []);
+    if (map.getZoom() >= 14.5) {
+      const share = fullness / FULLNESS_STEPS;
+      const view = map.getBounds();
+      const [mx, my] = [KERB_BAY_M / KX, KERB_BAY_M / KY]; // for a car half in view
+      const [w, e] = [view.getWest() - mx, view.getEast() + mx];
+      const [s, n] = [view.getSouth() - my, view.getNorth() + my];
+      const { lng, lat } = map.getCenter();
+      const far = ([x, y]: LL) => ((x - lng) * KX) ** 2 + ((y - lat) * KY) ** 2;
+      const taken = bays()
+        .filter(({ c, order }) => {
+          const [x, y] = c;
+          return order < share && x > w && x < e && y > s && y < n && isOpen(c);
+        })
+        .map((bay) => ({ bay, d: far(bay.c) }))
+        .sort((a, b) => a.d - b.d)
+        .slice(0, IN_CAR_PARKS);
+      for (const { bay } of taken) {
+        const type = bay.pick % (lotTypes.length || 1);
+        const paints = lotTypes[type]?.colours ?? [];
+        const a = (bay.heading * Math.PI) / 180;
+        const tint = paints[(bay.pick >> 5) % (paints.length || 1)] ?? "#8c949b";
+        cars[type]?.push({ c: bay.c, ux: Math.sin(a), uy: Math.cos(a), tint });
+      }
+    }
+    lotTypes.forEach((t, i) => models?.place(t.id, cars[i] ?? []));
+  };
+  // People arrive and leave all day, also when nothing else on the streets moves.
+  const comings = setInterval(() => {
+    const now = Math.round(parkedShare(hourOf(getClock())) * FULLNESS_STEPS);
+    if (now !== fullness && !document.hidden) showCarParks();
+  }, 500);
+  map.on("moveend", showCarParks);
   /** Cars for sale outside the dealerships that stand, with a flag at the end of each row. */
   let forSale = "";
   const showForecourts = (always = false) => {
@@ -555,6 +601,7 @@ export function addStreet(
         layer.addModel("troc", m.buildTroc(), PARKED.length);
         layer.addModel("astragtc", m.buildAstraGtc(), PARKED.length);
         layer.addModel("voyager", m.buildVoyager(), PARKED.length);
+        for (const t of m.LOT_CARS) layer.addModel(t.id, t.build(), IN_CAR_PARKS);
         layer.addModel("garbage", m.buildGarbage(), HEAPS);
         layer.addModel("signal", m.buildSignalPost(), allPosts.length);
         for (const lens of [0, 1, 2]) {
@@ -562,11 +609,13 @@ export function addStreet(
           layer.addModel(`halo-${lens}`, m.buildHalo(lens), allPosts.length);
         }
         carTypes = m.CAR_TYPES;
+        lotTypes = m.LOT_CARS;
         cabTypes = m.CAB_MODELS;
         models = layer;
         showPosts();
         showParked();
         showForecourts(true);
+        showCarParks();
         showLitter();
         layer.setDarkness(dark);
       },
@@ -610,6 +659,7 @@ export function addStreet(
       (map.getSource(id) as GeoJSONSource | undefined)?.setData(fc(all));
     showPosts();
     showParked();
+    showCarParks();
     if (litter) showLitter();
     showTraffic();
   };
@@ -632,6 +682,8 @@ export function addStreet(
   };
   const stop = () => {
     stopped = true;
+    clearInterval(comings);
+    map.off("moveend", showCarParks);
     cancelAnimationFrame(raf);
   };
 
@@ -704,5 +756,15 @@ export function addStreet(
     for (const [id, copies] of buses) models?.place(id, copies);
     (map.getSource("street-bus-numbers") as GeoJSONSource | undefined)?.setData(fc(numbers));
   };
-  return { start, stop, setDarkness, refresh, showForecourts, setFleet, setTaxis, setLitter };
+  return {
+    start,
+    stop,
+    setDarkness,
+    refresh,
+    showForecourts,
+    showCarParks,
+    setFleet,
+    setTaxis,
+    setLitter,
+  };
 }
