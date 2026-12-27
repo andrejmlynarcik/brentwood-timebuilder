@@ -20,6 +20,7 @@ export interface Photo {
   url: string;
   credit: string; // photographer and licence, shown wherever the photo is
   page: string; // Wikimedia Commons source page
+  focus?: "top"; // what must not be cut off where the photo is shown wide; else the middle
 }
 
 // Keyed by landmark id, or by a short key for other named buildings.
