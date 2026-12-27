@@ -9,6 +9,14 @@ Finished 26 Dec 2026. All 255 plots on the list have a model built on the game's
 - Google Street View was viewed, as a reference only, for the plots without open photos. 128 models were shaped and coloured after what it shows (images of 2024 to 2026, except 78979 and 78983: 2008). No Google image is in this folder, in the models or in the previews. The Claude app keeps its own screenshots in its session folder; they were not touched.
 - Heights and roof shapes come from Environment Agency LIDAR. If the models go into the game, show this credit once: "Contains Environment Agency information © Environment Agency and database right, Open Government Licence v3.0".
 
+## Changed later on 26 Dec 2026
+
+- 79186 The Archers, 79193, 79195 and 79196 Meteor: redrawn with the shop front on Main Road (facing about 337 degrees, north-north-west). They faced the back before.
+- 79193 and 79195: the 2026 photos show VA Clinic on 79195. 79193, next to the gap, has a blank pale sign.
+- 83655 is now Gusto (black front), 83658 webuyanycar (green front). Sign bands are blank.
+- 79188 Radhuni, 79189 Elliot Dean and 79190 Ice Man: in these files the shop front still faces the back (about 159 degrees, away from Main Road). Versions with the front on Main Road are in `alt_front_main_road/`, same names, made by `build_alt.py`. If the game already turns these three, keep the old files; if not, use the new ones.
+- The files from before are in `old_20261226/`.
+
 ## Not seen, or seen badly
 
 Not seen, or not well enough to use, in open photos or Street View (behind trees, fences or other buildings, or no pictures from the road). Outline, height and roof shape are real; walls, windows, doors, signs and colours are mostly guesses (13 plots):
@@ -79,12 +87,13 @@ Not seen, or not well enough to use, in open photos or Street View (behind trees
 | 79177 | Ped's Pizza | dark shop front with another name, not readable |
 | 79184 | Different Beauty | Highwood Opticians |
 | 79187 | The Unicorn | Harvester Gidea Park |
-| 79193 | Ellie's Finishing Touches | VA Clinic |
+| 79193 | Ellie's Finishing Touches | Shop with a blank pale sign, next to VA Clinic |
+| 79195 | Property Maintenance Essex | VA Clinic |
 | 79199 | American Golf | Co-op Food |
 | 83627 | Balgores Natural Therapy Centre | Osteopathy practice |
 | 83652 | Personal Vapour | Vape shop |
-| 83655 | UK's Cafe | Shop with green front |
-| 83658 | We Buy Any Car | Shop with shutter |
+| 83655 | UK's Cafe | Gusto |
+| 83658 | We Buy Any Car | webuyanycar |
 | 83675 | Fish Bar Balgores | Incoo Kebab & Chicken |
 | 83684 | Nurture Chiropractor | Shop, changing hands |
 | 83694 | Williams | Corner shop |
@@ -184,11 +193,11 @@ Model heights include chimneys. Listed: 3 m or more too low in the game, or abou
 | 14309 Shops | 8 m | 3.3 m |
 | 14226 Garage | 8 m | 3.4 m |
 | 84079 Small building | 8 m | 3.4 m |
-| 79193 VA Clinic | 8 m | 3.6 m |
-| 79195 Shop | 8 m | 3.6 m |
-| 79196 Meteor | 8 m | 3.6 m |
 | 79200 Long low building | 8 m | 3.6 m |
 | 78936 Garages | 8 m | 3.7 m |
+| 79193 Shop next to VA Clinic | 8 m | 4.1 m |
+| 79195 VA Clinic | 8 m | 4.1 m |
+| 79196 Meteor | 8 m | 4.1 m |
 | 78949 Garage | 8 m | 4.2 m |
 | 83729 Gidea Park Library | 8 m | 4.6 m |
 | 13585 McDonald's | 8 m | 4.7 m |
