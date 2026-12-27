@@ -305,6 +305,8 @@ export function useGame(data: CityData) {
   }, []);
 
   return {
+    /** The town as it is saved, for making a copy of it. */
+    save,
     money: save.money,
     built,
     builtCount: save.built.length,

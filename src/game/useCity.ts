@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { fetchNewer } from "./account";
 import { loadCity, withTiles, type CityData } from "./data";
 import type { TileId } from "./grid";
 import { savedTiles } from "./save";
@@ -16,7 +17,8 @@ export function useCity() {
   useEffect(() => {
     gone.current = false;
     const start = async () => {
-      const city = await loadCity();
+      // The town may have been played on another device since.
+      const [city] = await Promise.all([loadCity(), fetchNewer()]);
       const loaded = await fetchTiles(savedTiles(city), fetchPacked);
       if (gone.current) return;
       for (const [id] of loaded) asked.current.add(id);

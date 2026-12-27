@@ -20,6 +20,7 @@ import {
   Minus,
   Moon,
   Plus,
+  Save as SaveIcon,
   Search as SearchIcon,
   Ship,
   Store,
@@ -46,8 +47,10 @@ import {
   hourOf,
   type DayPart,
 } from "@/game/daylight";
+import { TownChoice } from "./AccountPanel";
 import CityMap, { type CityMapHandle } from "./CityMap";
 import Portfolio from "./Portfolio";
+import Saves from "./Saves";
 import Search from "./Search";
 import ShopSheet from "./ShopSheet";
 import TaxiSheet from "./TaxiSheet";
@@ -55,6 +58,8 @@ import TileSheet from "./TileSheet";
 import Travel from "./Travel";
 import Town, { type TownTab } from "./Town";
 import { Sheet, money, shortMoney } from "./parts";
+import { cameBack } from "@/game/account";
+import { keepBeforeReset } from "@/game/backups";
 import type { CityData } from "@/game/data";
 import { useCity } from "@/game/useCity";
 import { CITIES, CITY, type City, type CityId } from "@/game/city";
@@ -82,6 +87,7 @@ import { tileCentre, tileIdAt, type TileId } from "@/game/grid";
 import { HIDDEN_HOUSES, type HiddenPlace } from "@/game/hidden";
 import { zoomFor, type Found } from "@/game/search";
 import { RANK_AT, TAXI } from "@/game/taxis";
+import { useAccount, useAccountSync } from "@/game/useAccount";
 import { useGame } from "@/game/useGame";
 import { PHOTOS, plotBrandDomain, plotPhoto, type Photo } from "@/game/media";
 
@@ -165,11 +171,15 @@ interface PlayProps {
 function Play({ data, openLand, onTravel }: PlayProps) {
   const game = useGame(data);
   useEffect(() => openLand(game.tiles), [openLand, game.tiles]);
+  useAccountSync(game.save);
+  const account = useAccount();
+  const [chooseLater, setChooseLater] = useState(false);
   const mapRef = useRef<CityMapHandle>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [story, setStory] = useState<Story | null>(null);
   const [bookOpen, setBookOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
+  const [savesOpen, setSavesOpen] = useState(cameBack !== "no");
   const [creditsOpen, setCreditsOpen] = useState(false);
   const [citiesOpen, setCitiesOpen] = useState(false);
   const [listOpen, setListOpen] = useState(false);
@@ -452,7 +462,8 @@ function Play({ data, openLand, onTravel }: PlayProps) {
             </h1>
             <span className="flex items-center gap-2 whitespace-nowrap text-xs text-muted-foreground">
               <span>
-                {game.builtCount} / {game.openPlots.length}
+                {game.builtCount}
+                <span className="hidden min-[380px]:inline"> / {game.openPlots.length}</span>
                 <span className="hidden min-[420px]:inline"> plots</span>
               </span>
               <button
@@ -460,6 +471,14 @@ function Play({ data, openLand, onTravel }: PlayProps) {
                 className="flex items-center gap-1 font-semibold text-primary underline-offset-2 hover:underline"
               >
                 <Plane className="size-4" /> Travel
+              </button>
+              <button
+                onClick={() => setSavesOpen(true)}
+                aria-label="Save and restore"
+                className="flex items-center gap-1 font-semibold text-primary underline-offset-2 hover:underline"
+              >
+                <SaveIcon className="size-4" />
+                <span className="hidden min-[420px]:inline">Save</span>
               </button>
               <button
                 onClick={() => setRulesOpen(true)}
@@ -900,6 +919,14 @@ function Play({ data, openLand, onTravel }: PlayProps) {
         <Search from={searchFrom} isOpen={isMine} onPick={goTo} onClose={closeSearch} />
       )}
 
+      {account.other && !chooseLater && !savesOpen && (
+        <Sheet onClose={() => setChooseLater(true)}>
+          <TownChoice playing={game.save} other={account.other} />
+        </Sheet>
+      )}
+
+      {savesOpen && <Saves playing={game.save} onClose={() => setSavesOpen(false)} />}
+
       {rulesOpen && (
         <div className="absolute inset-0 z-30 overflow-y-auto bg-background p-4">
           <div className="mx-auto max-w-xl pb-10">
@@ -1032,8 +1059,11 @@ function Play({ data, openLand, onTravel }: PlayProps) {
                 . Each city is a game of its own with its own money, and this one waits for you just
                 as you leave it.
               </Rule>
+              <Rule title="16. Save and restore">
+                Your town is saved in this browser as you play. Tap Save at the top to keep a copy
+                you can go back to, or to take your towns to another phone or computer.
+              </Rule>
             </ol>
-            <p className="mt-6 text-xs text-muted-foreground">Your town is saved on this device.</p>
             <button
               onClick={() => setRulesOpen(false)}
               className="game-btn mt-4 w-full bg-accent text-accent-foreground"
@@ -1244,11 +1274,22 @@ function Play({ data, openLand, onTravel }: PlayProps) {
 
             <button
               onClick={() => {
-                if (window.confirm("Clear the whole town and start again?")) {
-                  game.reset();
-                  setSeenNews(0);
-                  setBookOpen(false);
-                }
+                if (
+                  !window.confirm(
+                    "Clear the whole town and start again? A copy of it is kept under Save.",
+                  )
+                )
+                  return;
+                if (
+                  !keepBeforeReset(game.save) &&
+                  !window.confirm(
+                    "This browser has no room to keep a copy of your town. Start again without one?",
+                  )
+                )
+                  return;
+                game.reset();
+                setSeenNews(0);
+                setBookOpen(false);
               }}
               className="mt-8 flex items-center gap-2 text-sm font-semibold text-destructive"
             >
