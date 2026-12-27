@@ -1,6 +1,6 @@
 // The saved game: its shape, a fresh start, and how older saves are brought up to date.
 // Pure TypeScript apart from localStorage: no React, no map imports.
-import { CITY } from "./city";
+import { CITY, type City } from "./city";
 import type { CityData } from "./data";
 import { COUNCIL, PARTIES, SERVICE_IDS, freshCouncil, noTeams, type CouncilState } from "./council";
 import { DEFAULT_DAY_MIN, START_CLOCK, clampDayMin } from "./daylight";
@@ -20,10 +20,6 @@ import { BUS_ROUTES } from "./buses";
 import { tileIdAt, type TileId } from "./grid";
 import { TAXI, noTaxis, type Taxis } from "./taxis";
 import { CREW_SIZES, START_MONEY, plotPeople } from "./rules";
-
-const KEY = CITY.saveKey;
-/** Saves from before land had to be bought. Read once, then left alone as a backup. */
-const OLD_KEY = CITY.oldSaveKey;
 
 export interface Save {
   money: number;
@@ -175,32 +171,46 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
   };
 }
 
-const stored = (): Partial<Save> | null => {
+/** What the browser holds for a city, as it was written. Null for a town never started. */
+export function storedTown(city: City = CITY): Partial<Save> | null {
   try {
-    const raw = localStorage.getItem(KEY) ?? (OLD_KEY ? localStorage.getItem(OLD_KEY) : null);
+    // Saves from before land had to be bought are read once, then left alone as a backup.
+    const raw =
+      localStorage.getItem(city.saveKey) ??
+      (city.oldSaveKey ? localStorage.getItem(city.oldSaveKey) : null);
     return raw ? (JSON.parse(raw) as Partial<Save>) : null;
   } catch {
     return null;
   }
-};
+}
 
 /**
  * The tiles a save needs. They must all be loaded before loadSave(), which drops buildings whose
  * plots it cannot find.
  */
 export function savedTiles(data: Pick<CityData, "plotById" | "tiles">): TileId[] {
-  const s = stored();
+  const s = storedTown();
   return s ? readSave(s, data).tiles : freshSave().tiles;
 }
 
 export function loadSave(data: Pick<CityData, "plotById" | "tiles">): Save {
-  const s = stored();
+  const s = storedTown();
   return s ? readSave(s, data) : freshSave();
 }
 
+let held = false;
+/**
+ * Stops the running game from saving itself, once another town has been put in its place: the
+ * page is about to load that one, and a last tick would write the old town over it.
+ */
+export const holdSaving = (hold: boolean): void => {
+  held = hold;
+};
+
 export function storeSave(save: Save): void {
+  if (held) return;
   try {
-    localStorage.setItem(KEY, JSON.stringify(save));
+    localStorage.setItem(CITY.saveKey, JSON.stringify(save));
   } catch {
     /* storage full or blocked: keep playing */
   }
