@@ -7305,6 +7305,380 @@ const BRENTWOOD: Record<string, GlbModel> = {
   "#145007": { url: "/models/pb_145007.glb", at: [0.245678, 51.705536], rotation: 0 },
   // Brentwood Brewing Tap Room
   "#145008": { url: "/models/pb_145008.glb", at: [0.285521, 51.628145], rotation: 0 },
+  // Car repair garages, modelled Dec 2026 (tools/blender/garages/): outlines, EA LIDAR heights and
+  // open photos where there were any.
+  // Formula One Autocentres
+  "#586": { url: "/models/gr_586.glb", at: [0.289938, 51.614922], rotation: 0 },
+  // The Garage
+  "#889": { url: "/models/gr_889.glb", at: [0.297984, 51.614091], rotation: 0 },
+  // Kwik Fit
+  "#23420": { url: "/models/gr_23420.glb", at: [0.277612, 51.612483], rotation: 0 },
+  // Triggs Garage
+  "#36371": { url: "/models/gr_36371.glb", at: [0.333634, 51.632184], rotation: 0 },
+  // Wainwright Engineering
+  "#37988": { url: "/models/gr_37988.glb", at: [0.345571, 51.629775], rotation: 0 },
+  // Going Spare
+  "#41482": { url: "/models/gr_41482.glb", at: [0.357421, 51.638143], rotation: 0 },
+  // County Repair Centre
+  "#41486": { url: "/models/gr_41486.glb", at: [0.357705, 51.637221], rotation: 0 },
+  // Mercury Car Centre
+  "#41448": { url: "/models/gr_41448.glb", at: [0.355531, 51.637476], rotation: 0 },
+  // Brentwood MOT Centre
+  "#41433": { url: "/models/gr_41433.glb", at: [0.354694, 51.637072], rotation: 0 },
+  // JSW Autoworks
+  "#41423": { url: "/models/gr_41423.glb", at: [0.353959, 51.638287], rotation: 0 },
+  // Elite MOT
+  "#116648": { url: "/models/gr_116648.glb", at: [0.31634, 51.572395], rotation: 0 },
+  // Adis Vehicle Repairs
+  "#116642": { url: "/models/gr_116642.glb", at: [0.31597, 51.57193], rotation: 0 },
+  // BEST4U Motors
+  "#117653": { url: "/models/gr_117653.glb", at: [0.320551, 51.581678], rotation: 0 },
+  // Brentwood Service & Repair Centre
+  "#117693": { url: "/models/gr_117693.glb", at: [0.320554, 51.582293], rotation: 0 },
+  // Weald Park Garage
+  "#26829": { url: "/models/gr_26829.glb", at: [0.28904, 51.632188], rotation: 0 },
+  // SGH Autoservices
+  "#23862": {
+    url: "/models/gr_23862.glb",
+    at: [0.276571, 51.639316],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1993257774539442">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // NKC Motors & Son
+  "#24988": { url: "/models/gr_24988.glb", at: [0.28102, 51.6374], rotation: 0 },
+  // Nicks Tyres
+  "#106887": { url: "/models/gr_106887.glb", at: [0.265227, 51.650828], rotation: 0 },
+  // DB Bodyworks
+  "#30676": { url: "/models/gr_30676.glb", at: [0.30838, 51.645248], rotation: 0 },
+  // W Hart Cars
+  "#118231": { url: "/models/gr_118231.glb", at: [0.328466, 51.664251], rotation: 0 },
+  // Clapgate Autos
+  "#109564": { url: "/models/gr_109564.glb", at: [0.27255, 51.679105], rotation: 0 },
+  // Hi Ho Workshop
+  "#116006": { url: "/models/gr_116006.glb", at: [0.306566, 51.670755], rotation: 0 },
+  // Blackmore Workshops
+  "#118410": { url: "/models/gr_118410.glb", at: [0.330238, 51.693297], rotation: 0 },
+  // AK Auto
+  "#145009": { url: "/models/gr_145009.glb", at: [0.247549, 51.633711], rotation: 0 },
+  // Steer Brentwood
+  "#41446": { url: "/models/gr_41446.glb", at: [0.355485, 51.637113], rotation: 0 },
+  // Highwood MOT Centre
+  "#122489": { url: "/models/gr_122489.glb", at: [0.371023, 51.705883], rotation: 0 },
+  // Speedwell Service Station
+  "#127760": {
+    url: "/models/gr_127760.glb",
+    at: [0.409296, 51.687825],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Speedwell_Service_Station,_Margaretting_-_geograph.org.uk_-_7277342.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // D & A Dennis
+  "#125129": { url: "/models/gr_125129.glb", at: [0.389082, 51.694897], rotation: 0 },
+  // T.J. Atkinson
+  "#124886": { url: "/models/gr_124886.glb", at: [0.39141, 51.670334], rotation: 0 },
+  // Disios Motor Services
+  "#139436": { url: "/models/gr_139436.glb", at: [0.450618, 51.64529], rotation: 0 },
+  // D & A Autos
+  "#145011": { url: "/models/gr_145011.glb", at: [0.370747, 51.705601], rotation: 0 },
+  // Colbalt Mechanics
+  "#143388": { url: "/models/gr_143388.glb", at: [0.370835, 51.709352], rotation: 0 },
+  // Ongar Bridge
+  "#100660": {
+    url: "/models/gr_100660.glb",
+    at: [0.243747, 51.701297],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=450107656084244">Photo</a> by Mapillary user 111015804463313 on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=888068425089488">Photo</a> by Mapillary user 111015804463313 on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Station Garage
+  "#103206": { url: "/models/gr_103206.glb", at: [0.245191, 51.708895], rotation: 0 },
+  // Crownlands Garage
+  "#112006": { url: "/models/gr_112006.glb", at: [0.282525, 51.710123], rotation: 0 },
+  // Roding Garage
+  "#92906": {
+    url: "/models/gr_92906.glb",
+    at: [0.219726, 51.678041],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=3896716157113456">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Epping Motor Company
+  "#84997": { url: "/models/gr_84997.glb", at: [0.207071, 51.675477], rotation: 0 },
+  // GS Car Care
+  "#111961": { url: "/models/gr_111961.glb", at: [0.284624, 51.705621], rotation: 0 },
+  // Ongar Prestige & 4x4
+  "#111962": { url: "/models/gr_111962.glb", at: [0.284719, 51.705338], rotation: 0 },
+  // The Garage Ongar
+  "#107154": { url: "/models/gr_107154.glb", at: [0.259896, 51.693678], rotation: 0 },
+  // PL automotive
+  "#140801": { url: "/models/gr_140801.glb", at: [0.1707, 51.67779], rotation: 0 },
+  // Kwik Fit Plus
+  "#49167": { url: "/models/gr_49167.glb", at: [0.417723, 51.629926], rotation: 0 },
+  // Philip J Bird Autoservices
+  "#47714": { url: "/models/gr_47714.glb", at: [0.413377, 51.631519], rotation: 0 },
+  // Brewster Motors
+  "#47453": { url: "/models/gr_47453.glb", at: [0.416111, 51.630608], rotation: 0 },
+  // Queens Park Tyres
+  "#48040": { url: "/models/gr_48040.glb", at: [0.413703, 51.636356], rotation: 0 },
+  // Billericay MOT Centre
+  "#48825": { url: "/models/gr_48825.glb", at: [0.418829, 51.62446], rotation: 0 },
+  // Bumps Away
+  "#46757": { url: "/models/gr_46757.glb", at: [0.416744, 51.622225], rotation: 0 },
+  // Billericay Tyres
+  "#43181": { url: "/models/gr_43181.glb", at: [0.394676, 51.626501], rotation: 0 },
+  // PG Wilkins Engineering
+  "#43178": {
+    url: "/models/gr_43178.glb",
+    at: [0.394335, 51.626739],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Garage_on_London_Road,_Shipmans_-_geograph.org.uk_-_7275499.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // P A Autos & Tyres
+  "#53931": { url: "/models/gr_53931.glb", at: [0.444024, 51.611557], rotation: 0 },
+  // B M Vehicle Maintenance
+  "#53848": { url: "/models/gr_53848.glb", at: [0.441375, 51.606799], rotation: 0 },
+  // KSW Auto Services
+  "#125975": { url: "/models/gr_125975.glb", at: [0.401553, 51.575947], rotation: 0 },
+  // Halfords Autocentre
+  "#137741": { url: "/models/gr_137741.glb", at: [0.446357, 51.581785], rotation: 0 },
+  // National Tyres and Autocare
+  "#137841": { url: "/models/gr_137841.glb", at: [0.445836, 51.582151], rotation: 0 },
+  // Upminster Panelcraft
+  "#144703": { url: "/models/gr_144703.glb", at: [0.45921, 51.587887], rotation: 0 },
+  // DGT Wheels & Tyres
+  "#133662": {
+    url: "/models/gr_133662.glb",
+    at: [0.431171, 51.588081],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://commons.wikimedia.org/wiki/File:Garage_on_Wash_Road,_Basildon_-_geograph.org.uk_-_6151719.jpg">Photo</a> by JThomas, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a>',
+  },
+  // Larkin's Tyres & MOT
+  "#135511": { url: "/models/gr_135511.glb", at: [0.438009, 51.58107], rotation: 0 },
+  // Total Vehicle Services
+  "#131752": { url: "/models/gr_131752.glb", at: [0.423156, 51.58361], rotation: 0 },
+  // L V Repairs
+  "#131697": { url: "/models/gr_131697.glb", at: [0.421208, 51.58249], rotation: 0 },
+  // Power Developments
+  "#131648": { url: "/models/gr_131648.glb", at: [0.419815, 51.582774], rotation: 0 },
+  // Advanced Service Centre
+  "#131766": { url: "/models/gr_131766.glb", at: [0.423624, 51.582926], rotation: 0 },
+  // Falcon MOT & Service Centre
+  "#130894": { url: "/models/gr_130894.glb", at: [0.421432, 51.569463], rotation: 0 },
+  // Franklin Bodywork Specialist
+  "#130898": { url: "/models/gr_130898.glb", at: [0.421796, 51.569668], rotation: 0 },
+  // Laindon Tyre Centre
+  "#130875": { url: "/models/gr_130875.glb", at: [0.420088, 51.569589], rotation: 0 },
+  // Laindon Motoring Centre
+  "#130877": { url: "/models/gr_130877.glb", at: [0.420201, 51.568664], rotation: 0 },
+  // Car Doctor
+  "#130754": { url: "/models/gr_130754.glb", at: [0.417809, 51.56926], rotation: 0 },
+  // Autocraft Engineering
+  "#145010": { url: "/models/gr_145010.glb", at: [0.424821, 51.567902], rotation: 0 },
+  // Startrite Motors
+  "#145013": { url: "/models/gr_145013.glb", at: [0.419126, 51.569675], rotation: 0 },
+  // Brentwood Road Vehicle Repairs
+  "#121704": { url: "/models/gr_121704.glb", at: [0.370003, 51.542927], rotation: 0 },
+  // Cranham Garage
+  "#107856": { url: "/models/gr_107856.glb", at: [0.267124, 51.56237], rotation: 0 },
+  // Ricks Car Care
+  "#103519": { url: "/models/gr_103519.glb", at: [0.256446, 51.538932], rotation: 0 },
+  // Motech Body Repairs
+  "#109734": { url: "/models/gr_109734.glb", at: [0.276235, 51.534065], rotation: 0 },
+  // Garry Lee Panelcraft
+  "#95766": { url: "/models/gr_95766.glb", at: [0.235636, 51.532701], rotation: 0 },
+  // Bulphan Service Station
+  "#121852": { url: "/models/gr_121852.glb", at: [0.369894, 51.552456], rotation: 0 },
+  // SAR body repair
+  "#125201": { url: "/models/gr_125201.glb", at: [0.399987, 51.549079], rotation: 0 },
+  // AP Automotive Essex
+  "#121721": { url: "/models/gr_121721.glb", at: [0.372013, 51.54272], rotation: 0 },
+  // Brook Street Body & Paint
+  "#121706": { url: "/models/gr_121706.glb", at: [0.370193, 51.542577], rotation: 0 },
+  // 123 MOT Essex Ltd
+  "#86541": { url: "/models/gr_86541.glb", at: [0.209398, 51.558191], rotation: 0 },
+  // Ray Moss Auto Services
+  "#89971": { url: "/models/gr_89971.glb", at: [0.219085, 51.552052], rotation: 0 },
+  // Ernrick Motors
+  "#76018": { url: "/models/gr_76018.glb", at: [0.197946, 51.551033], rotation: 0 },
+  // J & J Tyres
+  "#96489": { url: "/models/gr_96489.glb", at: [0.23507, 51.558923], rotation: 0 },
+  // Combined Motor Services
+  "#77263": { url: "/models/gr_77263.glb", at: [0.198329, 51.564824], rotation: 0 },
+  // Havering Auto Care
+  "#102584": { url: "/models/gr_102584.glb", at: [0.2457, 51.57693], rotation: 0 },
+  // MPK Autos
+  "#102585": { url: "/models/gr_102585.glb", at: [0.245942, 51.576898], rotation: 0 },
+  // Dennis Bros
+  "#72271": { url: "/models/gr_72271.glb", at: [0.191881, 51.570025], rotation: 0 },
+  // Colwood Motors
+  "#91060": { url: "/models/gr_91060.glb", at: [0.216989, 51.563605], rotation: 0 },
+  // Tommys Bodyshop
+  "#91036": { url: "/models/gr_91036.glb", at: [0.216695, 51.563655], rotation: 0 },
+  // Kwik Fit
+  "#15815": {
+    url: "/models/gr_15815.glb",
+    at: [0.223347, 51.586984],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1213569813426507">Photo</a> by Mapillary user 100593888855993 on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // M & D Autos
+  "#17734": { url: "/models/gr_17734.glb", at: [0.235292, 51.578048], rotation: 0 },
+  // AJ Servicing and Repairs
+  "#19787": { url: "/models/gr_19787.glb", at: [0.24395, 51.578535], rotation: 0 },
+  // H B Motors
+  "#19743": { url: "/models/gr_19743.glb", at: [0.240469, 51.58031], rotation: 0 },
+  // Arrow Tyres
+  "#145012": { url: "/models/gr_145012.glb", at: [0.188236, 51.55696], rotation: 0 },
+  // Richmond Road Garage
+  "#71861": { url: "/models/gr_71861.glb", at: [0.188497, 51.572354], rotation: 0 },
+  // Romford Auto Services
+  "#71854": { url: "/models/gr_71854.glb", at: [0.188397, 51.572008], rotation: 0 },
+  // T & S Autos
+  "#140601": { url: "/models/gr_140601.glb", at: [0.165308, 51.56945], rotation: 0 },
+  // Romford Motors
+  "#59774": {
+    url: "/models/gr_59774.glb",
+    at: [0.166147, 51.574449],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=701755425944197">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Halfords Autocentre
+  "#67536": { url: "/models/gr_67536.glb", at: [0.185412, 51.571458], rotation: 0 },
+  // RM1 Tyres
+  "#72026": { url: "/models/gr_72026.glb", at: [0.190177, 51.57182], rotation: 0 },
+  // Douglas Autos
+  "#72041": { url: "/models/gr_72041.glb", at: [0.190313, 51.571762], rotation: 0 },
+  // B E Autos
+  "#72048": { url: "/models/gr_72048.glb", at: [0.19037, 51.571662], rotation: 0 },
+  // Victoria Garage
+  "#72859": {
+    url: "/models/gr_72859.glb",
+    at: [0.191682, 51.576644],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=190218966282340">Photo</a> by essexboy on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // UK Gearbox
+  "#72725": { url: "/models/gr_72725.glb", at: [0.189155, 51.576206], rotation: 0 },
+  // Crow Lane Autos
+  "#140415": { url: "/models/gr_140415.glb", at: [0.160276, 51.568839], rotation: 0 },
+  // London Turbos
+  "#140397": { url: "/models/gr_140397.glb", at: [0.159756, 51.568681], rotation: 0 },
+  // S J Garage Services
+  "#140575": { url: "/models/gr_140575.glb", at: [0.164703, 51.570012], rotation: 0 },
+  // Car Colour Services
+  "#60166": { url: "/models/gr_60166.glb", at: [0.168451, 51.579901], rotation: 0 },
+  // Kwik Fit
+  "#63775": {
+    url: "/models/gr_63775.glb",
+    at: [0.17294, 51.574281],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1225946722063611">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Grays Autocentres
+  "#63991": {
+    url: "/models/gr_63991.glb",
+    at: [0.176423, 51.576327],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=736692202138855">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // London Road Tyres
+  "#56331": {
+    url: "/models/gr_56331.glb",
+    at: [0.161118, 51.574373],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1026751582939062">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1022659690039450">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Sungate MOT
+  "#140244": { url: "/models/gr_140244.glb", at: [0.146393, 51.595098], rotation: 0 },
+  // AM Tyres & Motor Repair
+  "#55586": {
+    url: "/models/gr_55586.glb",
+    at: [0.157136, 51.598369],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1217029136883037">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // B & D Tyres & Servicing
+  "#55591": {
+    url: "/models/gr_55591.glb",
+    at: [0.157212, 51.597866],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=576212352222758">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Wizard Car Repairs
+  "#55445": {
+    url: "/models/gr_55445.glb",
+    at: [0.152635, 51.598074],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=991641423573578">Photo</a> by IpswichEdits on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // RSK Tyres
+  "#60949": {
+    url: "/models/gr_60949.glb",
+    at: [0.16659, 51.591942],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=1776359866612027">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // Romford MOT Centre
+  "#140194": { url: "/models/gr_140194.glb", at: [0.144506, 51.593429], rotation: 0 },
+  // Romford Car Body Repairs
+  "#62412": { url: "/models/gr_62412.glb", at: [0.165606, 51.611318], rotation: 0 },
+  // BS Autos
+  "#13719": { url: "/models/gr_13719.glb", at: [0.216678, 51.591821], rotation: 0 },
+  // Vauxcentre
+  "#14099": { url: "/models/gr_14099.glb", at: [0.220542, 51.600288], rotation: 0 },
+  // J & J Tyres
+  "#14109": { url: "/models/gr_14109.glb", at: [0.221223, 51.600315], rotation: 0 },
+  // Mastertec
+  "#14021": { url: "/models/gr_14021.glb", at: [0.217487, 51.60006], rotation: 0 },
+  // Motorsporttechnik
+  "#11324": { url: "/models/gr_11324.glb", at: [0.21105, 51.590694], rotation: 0 },
+  // Gallows Corner Services
+  "#11791": {
+    url: "/models/gr_11791.glb",
+    at: [0.21494, 51.591843],
+    rotation: 0,
+    credit:
+      '<a target="_blank" rel="noreferrer" href="https://www.mapillary.com/app/?pKey=682556754780999">Photo</a> by southglos on Mapillary, <a target="_blank" rel="noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>',
+  },
+  // In Front Autos
+  "#13709": { url: "/models/gr_13709.glb", at: [0.216206, 51.592128], rotation: 0 },
+  // Williams Mercedes Specialist
+  "#13715": { url: "/models/gr_13715.glb", at: [0.216598, 51.592278], rotation: 0 },
+  // HSR Bodyworks
+  "#13726": { url: "/models/gr_13726.glb", at: [0.216911, 51.591974], rotation: 0 },
+  // Range Rover Engine Works
+  "#20111": { url: "/models/gr_20111.glb", at: [0.243606, 51.598297], rotation: 0 },
+  // Hilldene Vehicle Services
+  "#10951": { url: "/models/gr_10951.glb", at: [0.20304, 51.614577], rotation: 0 },
+  // RMD Garage & MOT
+  "#13950": { url: "/models/gr_13950.glb", at: [0.219835, 51.59817], rotation: 0 },
+  // Steer Faringdon
+  "#13951": { url: "/models/gr_13951.glb", at: [0.220169, 51.598387], rotation: 0 },
+  // Gallows Corner Motors
+  "#13705": { url: "/models/gr_13705.glb", at: [0.216008, 51.591388], rotation: 0 },
+  // GC Auto Tech
+  "#11803": { url: "/models/gr_11803.glb", at: [0.215396, 51.592075], rotation: 0 },
+  // Steer Harold Wood
+  "#19913": { url: "/models/gr_19913.glb", at: [0.239008, 51.59547], rotation: 0 },
+  // Harold Wood Audi Service Centre
+  "#19908": { url: "/models/gr_19908.glb", at: [0.238448, 51.595246], rotation: 0 },
+  // Essex Porsche Specialist
+  "#21090": { url: "/models/gr_21090.glb", at: [0.247846, 51.599596], rotation: 0 },
+  // Wymans Auto Services
+  "#11786": { url: "/models/gr_11786.glb", at: [0.214744, 51.591968], rotation: 0 },
   "#144975": { url: "/models/rw_144975.glb", at: [0.295565, 51.626935], rotation: 0 },
   // Regent Way and Ongar Road, second pass (81 plots, files rw2_<plot id>). Plot outlines;
   // houses, shops, the Hawthorn nursing home, the surgeries and St George's follow essexboy's

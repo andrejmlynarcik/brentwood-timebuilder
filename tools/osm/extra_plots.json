@@ -1667,5 +1667,170 @@
   ],
   "n": "Brentwood Brewing Tap Room",
   "why": "Brentwood Brewing Tap Room: pub missing from Overture buildings. Outline from OpenStreetMap, Dec 2026."
+ },
+ {
+  "k": "generic",
+  "h": 6.5,
+  "a": 437,
+  "c": [
+   0.247549,
+   51.633711
+  ],
+  "g": [
+   [
+    0.247616,
+    51.633582
+   ],
+   [
+    0.247766,
+    51.633716
+   ],
+   [
+    0.247481,
+    51.63384
+   ],
+   [
+    0.247331,
+    51.633706
+   ],
+   [
+    0.247616,
+    51.633582
+   ]
+  ],
+  "n": "AK Auto",
+  "why": "AK Auto: garage workshop missing from Overture buildings. Outline drawn from EA LIDAR (about 1 m), Dec 2026."
+ },
+ {
+  "k": "generic",
+  "h": 6.0,
+  "a": 333,
+  "c": [
+   0.370747,
+   51.705602
+  ],
+  "g": [
+   [
+    0.370765,
+    51.705485
+   ],
+   [
+    0.370934,
+    51.70559
+   ],
+   [
+    0.370728,
+    51.705718
+   ],
+   [
+    0.370559,
+    51.705613
+   ],
+   [
+    0.370765,
+    51.705485
+   ]
+  ],
+  "n": "D & A Autos",
+  "why": "D & A Autos: garage workshop missing from Overture buildings. Outline drawn from EA LIDAR (about 1 m), Dec 2026."
+ },
+ {
+  "k": "generic",
+  "h": 5.7,
+  "a": 214,
+  "c": [
+   0.424821,
+   51.567902
+  ],
+  "g": [
+   [
+    0.424888,
+    51.567818
+   ],
+   [
+    0.424943,
+    51.567956
+   ],
+   [
+    0.424754,
+    51.567986
+   ],
+   [
+    0.424699,
+    51.567847
+   ],
+   [
+    0.424888,
+    51.567818
+   ]
+  ],
+  "n": "Autocraft Engineering",
+  "why": "Autocraft Engineering: garage workshop missing from Overture buildings. Outline drawn from EA LIDAR (about 1 m), Dec 2026."
+ },
+ {
+  "k": "generic",
+  "h": 4.4,
+  "a": 731,
+  "c": [
+   0.419126,
+   51.569675
+  ],
+  "g": [
+   [
+    0.418704,
+    51.569707
+   ],
+   [
+    0.419533,
+    51.569757
+   ],
+   [
+    0.41954,
+    51.569641
+   ],
+   [
+    0.418721,
+    51.569594
+   ],
+   [
+    0.418704,
+    51.569707
+   ]
+  ],
+  "n": "Startrite Motors",
+  "why": "Startrite Motors: garage workshop missing from Overture buildings. Outline drawn from EA LIDAR (about 1 m), Dec 2026."
+ },
+ {
+  "k": "generic",
+  "h": 4.8,
+  "a": 283,
+  "c": [
+   0.188237,
+   51.55696
+  ],
+  "g": [
+   [
+    0.188116,
+    51.557048
+   ],
+   [
+    0.188282,
+    51.557073
+   ],
+   [
+    0.188366,
+    51.556881
+   ],
+   [
+    0.188181,
+    51.556846
+   ],
+   [
+    0.188116,
+    51.557048
+   ]
+  ],
+  "n": "Arrow Tyres",
+  "why": "Arrow Tyres: garage workshop missing from Overture buildings. Outline drawn from EA LIDAR (about 1 m), Dec 2026."
  }
 ]
