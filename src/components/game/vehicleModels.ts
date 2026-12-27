@@ -629,6 +629,75 @@ const ESTIMA: CarShape = {
 
 export const buildEstima = () => buildCar(ESTIMA);
 
+/** A big van in the manner of the Lancia Voyager (2011-2015): long, flat-sided and square-cut. */
+const VOYAGER: CarShape = {
+  length: 5.22,
+  width: 2,
+  axles: [0.98, 4.06],
+  wheel: 0.355,
+  top: [
+    [0, 0.88],
+    [0.06, 0.98],
+    [0.3, 1.04],
+    [0.7, 1.1],
+    [1.12, 1.16],
+    [1.6, 1.46],
+    [2.02, 1.68],
+    [2.4, 1.74],
+    [3.2, 1.75],
+    [4.2, 1.74],
+    [4.86, 1.7],
+    [5.06, 1.2],
+    [5.16, 1.1],
+    [5.22, 1.02],
+  ],
+  belt: [
+    [0, 0.9],
+    [0.7, 1.02],
+    [1.3, 1.07],
+    [5.0, 1.1],
+    [5.22, 1.05],
+  ],
+  screen: [1.12, 2.02],
+  rear: [4.86, 5.06],
+  windows: [
+    [1.5, 1.74],
+    [1.8, 2.62],
+    [2.7, 3.72],
+    [3.8, 4.84],
+  ],
+  sill: 0.17,
+  noseRound: 0.16,
+  roofHalf: 0.79,
+  face: ({ trim, wrap, paint, pair, one }) => {
+    // The grille: chrome bars across a dark opening in a chrome frame, the badge above it.
+    trim(CHROME, one([-0.012, 0.76, 0], [0.04, 0.27, 0.92]));
+    trim(BLACK, one([-0.02, 0.755, 0], [0.04, 0.22, 0.86]));
+    for (const y of [0.68, 0.73, 0.78, 0.83])
+      trim(CHROME, one([-0.032, y, 0], [0.03, 0.016, 0.86]));
+    trim("#27407c", one([-0.03, 0.915, 0], [0.03, 0.07, 0.07]));
+    // Square headlights that turn the corner, and a low intake with a fog lamp at each side.
+    trim(HEADLIGHT, ...pair([0.0, 0.78, 0.65], [0.05, 0.19, 0.32]));
+    trim(HEADLIGHT, ...wrap(0.03, [0.69, 0.88], 0.42, [0.76, 0.92]));
+    trim("#4b5157", ...pair([-0.024, 0.78, 0.63], [0.02, 0.11, 0.12]));
+    trim(BLACK, one([0, 0.42, 0], [0.04, 0.15, 1.16]));
+    trim(CHROME, one([-0.018, 0.51, 0], [0.03, 0.018, 1.2]));
+    trim("#d7dcdf", ...pair([-0.005, 0.42, 0.7], [0.04, 0.09, 0.12]));
+    // Tall tail lamps beside the back window, a chrome strip between them over the plate.
+    trim(TAIL, ...wrap(5.02, [0.86, 1.2], 5.22, [0.86, 1.02]));
+    trim(TAIL, ...pair([5.215, 0.93, 0.76], [0.04, 0.2, 0.16]));
+    trim(CHROME, one([5.222, 0.94, 0], [0.04, 0.03, 0.9]));
+    trim("#eef0ef", one([5.225, 0.82, 0], [0.02, 0.11, 0.5]));
+    // The rail the sliding door runs on, a chrome line along the flank, and rails on the roof.
+    trim(BLACK, ...wrap(3.74, [0.985, 1.0], 4.9, [0.995, 1.01]));
+    trim(CHROME, ...wrap(1.4, [0.5, 0.52], 3.7, [0.5, 0.52]));
+    trim("#a9afb5", ...pair([3.4, 1.765, 0.68], [2.4, 0.04, 0.04]));
+    paint(one([4.92, 1.7, 0], [0.24, 0.035, 1.3], 0.12)); // roof spoiler
+  },
+};
+
+export const buildVoyager = () => buildCar(VOYAGER);
+
 /** A small SUV in the manner of the second Honda HR-V (2015-2021): a coupe roof on black cladding. */
 const HRV: CarShape = {
   length: 4.3,

@@ -12,8 +12,12 @@ import { CLUBS, clubOf, realLevel } from "../football";
 import { tileIdAt } from "../grid";
 import { GLB_MODELS, glbModelFor } from "../glbModels";
 import { LANDMARKS, TOWN_FACTS, withLandmark } from "../landmarks";
+import { distToSegment, isInside } from "../lampPlanner";
+import { lampsIn, type PackedLamps } from "../lamps";
 import { LEAGUES } from "../leagues";
 import { PHOTOS } from "../media";
+import { PARKED } from "../parked";
+import { KX, KY, buildGraph, networkFrom, roadsNear, type LL, type RawNetwork } from "../traffic";
 import { BRATISLAVA_LANDMARKS } from "./landmarks";
 import {
   BLOCK_PUBS,
@@ -106,5 +110,49 @@ describe("photos of Bratislava", () => {
       expect(photo.url).toContain(`/places/bratislava/${id}.jpg`);
       expect(photo.credit).toMatch(/, (CC|Public)/);
     }
+  });
+});
+
+describe("cars parked in Bratislava", () => {
+  const read = (file: string) =>
+    JSON.parse(readFileSync(`public/data/bratislava/${file}`, "utf8")) as unknown;
+  const graph = buildGraph(networkFrom(read("network.json") as RawNetwork));
+  const lamps = read("lamps.json") as PackedLamps;
+
+  it.each(PARKED)("the $model stands clear of roads, buildings and lamps", ({ c, heading }) => {
+    const a = (heading * Math.PI) / 180;
+    const edge = [-2.6, 0, 2.6].flatMap((along) =>
+      [-1.1, 1.1].map((across): LL => [
+        Math.sin(a) * along + Math.cos(a) * across,
+        Math.cos(a) * along - Math.sin(a) * across,
+      ]),
+    );
+    const metres = (p: LL): LL => [(p[0] - c[0]) * KX, (p[1] - c[1]) * KY];
+    const mid: LL = [(c[0] - graph.origin[0]) * KX, (c[1] - graph.origin[1]) * KY];
+    const at = (i: number): LL => {
+      const p = graph.pos[i] as LL;
+      return [p[0] - mid[0], p[1] - mid[1]];
+    };
+    const roads = [...roadsNear(graph, mid, 40)];
+    expect(roads.length).toBeGreaterThan(0);
+    for (const [from, e] of roads)
+      for (const p of edge) expect(distToSegment(p, at(from), at(e.to))).toBeGreaterThan(1.95);
+    for (const { k, g } of plots.values())
+      if (k !== "park" && Math.hypot(...metres(g[0] as LL)) < 200)
+        for (const p of edge) expect(isInside(p, g.map(metres))).toBe(false);
+    for (const lamp of lampsIn(lamps, tileIdAt(c) as string))
+      expect(Math.hypot(...metres(lamp))).toBeGreaterThan(3.5);
+  });
+});
+
+describe("insides of Bratislava's buildings", () => {
+  it.each(["castle", "martin"])("%s keeps its inside and its doors", (name) => {
+    const file = readFileSync(`public/models/ba_${name}.glb`);
+    const { nodes, materials } = JSON.parse(
+      file.subarray(20, 20 + file.readUInt32LE(12)).toString("utf8"),
+    ) as Record<"nodes" | "materials", { name?: string }[]>;
+    expect(nodes.some((n) => n.name?.endsWith("Interior"))).toBe(true);
+    for (const door of ["EnterGlass", "ExitGlass"])
+      expect(materials.some((m) => m.name?.endsWith(`_${door}`))).toBe(true);
   });
 });

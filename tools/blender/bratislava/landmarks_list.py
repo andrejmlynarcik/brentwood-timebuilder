@@ -15,3 +15,9 @@ CORE = [
     (17.1076, 48.1455, 17.1130, 48.1490),  # Obchodná
     (17.1030, 48.1408, 17.1052, 48.1436),  # Židovská and Kapitulská under the castle
 ]
+
+# The big halls and shopping centres of Petržalka, drawn by centres.py.
+CENTRES = {
+    "incheba": 1005883, "expoarena": 1008315, "expohall": 1008314, "expoentry": 1005885, "sportmall": 1005882, "expohotel": 1005877,
+    "auparkmall": 1010760, "tescopetrzalka": 1005310, "danubia": 1003089,
+}

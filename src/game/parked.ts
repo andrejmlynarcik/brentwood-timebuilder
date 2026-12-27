@@ -22,4 +22,9 @@ const BRENTWOOD: ParkedCar[] = [
   { model: "troc", c: [0.295466, 51.627311], heading: 116.4, colour: "#b7bcbf" },
 ];
 
-export const PARKED = ofCity({ brentwood: BRENTWOOD, bratislava: [] });
+const BRATISLAVA: ParkedCar[] = [
+  // In a bay on the car park in front of Budatínska 77, nose to the building.
+  { model: "voyager", c: [17.102085, 48.100676], heading: 358.1, colour: "#14244a" },
+];
+
+export const PARKED = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA });
