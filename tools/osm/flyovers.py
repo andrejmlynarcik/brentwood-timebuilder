@@ -27,6 +27,7 @@ CLASS = {
 TRAM, PATH, RAIL = 3, 4, 5
 HALF = {0: 3.5, 1: 2.45, 2: 1.4, TRAM: 1.6, PATH: 1.2, RAIL: 2.2}  # half of the width that is drawn
 CLEAR_M = 5.4  # from one road to the other, enough for a double-decker and the deck
+DECK_M = 1.1  # from the road down to what stands under it
 STEEP = {0: 0.07, 1: 0.09, 2: 0.13, TRAM: 0.06}
 CREST_M = 400  # radius of the curve over the top and at the foot
 STEP_M = 6
@@ -37,6 +38,7 @@ FLAT_M = 0.05
 RIM_M = 1.2  # a cutting this deep has a parapet round it
 PIER_GAP_M = 18
 GAP_M2 = 250
+HIDE_M = 16  # ground kept opaque beside a covered stretch, enough for the flattest view
 
 metres = lambda g: shapely.transform(g, lambda a: (a - [W, S]) * [KX, KY])
 rows = lambda name: pq.read_table(f"{src}/{name}.parquet").to_pylist()
@@ -116,7 +118,11 @@ for i, a in enumerate(lines):
 print(len(crossings), "crossings,", len(level_with), "at one level without a junction")
 
 # --- The roads round them, cut into short steps -----------------------------------------------
-zone = unary_union([c[4].buffer(REACH_M) for c in crossings])
+tunnels = [
+    substring(l.g, *(r["between"] or (0, 1)), normalized=True)
+    for l in lines if l.cls == TRAM for r in l.s["rail_flags"] or [] if "is_tunnel" in r["values"]
+]  # below the ground all the way, also where nothing crosses them
+zone = unary_union([c[4].buffer(REACH_M) for c in crossings] + [t.buffer(REACH_M) for t in tunnels])
 shapely.prepare(zone)
 nodes, index = [], {}  # x, y of each step's end
 chains = []  # (line, nodes, places along the line)
@@ -252,6 +258,14 @@ for up, tu, low, tl, p in crossings:
 for a, ta, b, tb in level_with:
     if id(a) in at_line and id(b) in at_line:
         both(spot(a, ta) + [(i, -k) for i, k in spot(b, tb)], 0, 100)
+# A raised road passes over the houses that stand under it.
+plots = {tuple(p["c"]): p for i in tile_ids for p in json.load(open(f"{city.data}/tiles/{i[0]}_{i[1]}.json"))["plots"]} if city.below else {}
+for at, roof in city.below:
+    house = metres(Polygon(plots[at]["g"]))
+    for l, ids, places in chains:
+        for i, t in zip(ids, places):
+            if l.level(t) > 0 and i not in fixed and house.distance(Point(nodes[i])) < HALF[l.cls] + 0.5:
+                need([(i, -1)], -roof - DECK_M, 1000)
 # Tunnels on the map are below the ground all the way.
 for l, ids, places in chains:
     for i, t in zip(ids, places):
@@ -453,7 +467,7 @@ def steps(pts):
     return out
 
 
-ground = opening.buffer(MASK_M, quad_segs=2).simplify(1).difference(opening)
+ground = opening.buffer(MASK_M, quad_segs=2).union(trench.buffer(HIDE_M, quad_segs=2)).simplify(1).difference(opening)
 masks = []
 x0, y0, x1, y1 = ground.bounds if not ground.is_empty else (0, 0, 0, 0)
 for col in range(math.floor(x0 / TW), math.floor(x1 / TW) + 1):
