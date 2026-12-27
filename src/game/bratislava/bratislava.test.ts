@@ -8,6 +8,8 @@ vi.hoisted(() => {
   process.env["CITY"] = "bratislava";
 });
 import { CITY } from "../city";
+import { tradeOf } from "../economy";
+import { withFood } from "../food";
 import { CLUBS, clubOf, realLevel } from "../football";
 import { tileIdAt } from "../grid";
 import { GLB_MODELS, glbModelFor } from "../glbModels";
@@ -21,7 +23,9 @@ import { KX, KY, buildGraph, networkFrom, roadsNear, type LL, type RawNetwork } 
 import { BRATISLAVA_LANDMARKS } from "./landmarks";
 import {
   BLOCK_PUBS,
+  BRATISLAVA_BAKERIES,
   BRATISLAVA_DEALERS,
+  BRATISLAVA_DRIVES,
   BRATISLAVA_FUEL,
   BRATISLAVA_GARAGES,
   BRATISLAVA_NAMES,
@@ -75,13 +79,22 @@ describe("Bratislava", () => {
 
   it("has every business on a plot, only one on each, and each with a model", () => {
     const tables = [BRATISLAVA_PUBS, BLOCK_PUBS, BRATISLAVA_GARAGES, BRATISLAVA_DEALERS];
-    const ids = [...tables, BRATISLAVA_FUEL].flatMap((t) => Object.keys(t));
+    const food = [BRATISLAVA_DRIVES, BRATISLAVA_BAKERIES];
+    const ids = [...tables, BRATISLAVA_FUEL, ...food].flatMap((t) => Object.keys(t));
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ids) expect(GLB_MODELS[`#${id}`], id).toBeDefined();
     for (const id of [...ids, ...Object.keys(BRATISLAVA_NAMES)])
       expect(plots.has(Number(id)), id).toBe(true);
     const landmarks = new Set(BRATISLAVA_LANDMARKS.map((l) => String(l.plot)));
     expect(ids.filter((id) => landmarks.has(id))).toEqual([]);
+  });
+
+  it("has a bakery and drive-thrus that can be bought and run", () => {
+    const [bakery] = Object.keys(BRATISLAVA_BAKERIES).map((id) => withFood(plots.get(Number(id))!));
+    expect(bakery).toMatchObject({ k: "shop", n: "Petržalská pekáreň" });
+    expect(tradeOf(bakery!)).toBe("bakery");
+    for (const id of Object.keys(BRATISLAVA_DRIVES))
+      expect(tradeOf(withFood(plots.get(Number(id))!)), id).toBe("drive");
   });
 
   it("has its football clubs in a real league, with a ground to buy", () => {

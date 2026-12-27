@@ -8,7 +8,9 @@ import {
   Coins,
   Eye,
   EyeOff,
+  Croissant,
   Fuel,
+  Sandwich,
   Hammer,
   Home,
   Landmark as LandmarkIcon,
@@ -93,6 +95,7 @@ const LIST_EXTRA = {
   garage: { label: "Car repairs", has: (p: Plot) => p.garage === true },
   dealer: { label: "Car dealers", has: (p: Plot) => p.dealer === true },
   fuel: { label: "Petrol stations", has: (p: Plot) => p.fuel === true },
+  drive: { label: "Drive-thrus", has: (p: Plot) => p.drive === true },
   barber: { label: "Barbers", has: (p: Plot) => p.k === "shop" && tradeOf(p) === "barber" },
   football: { label: "Football", has: (p: Plot) => clubOf(p) !== null },
 };
@@ -105,6 +108,7 @@ const LIST_KEYS: ListKey[] = [
   "garage",
   "dealer",
   "fuel",
+  "drive",
   "football",
 ];
 const inList = (key: ListKey, p: Plot) =>
@@ -1332,7 +1336,17 @@ function PlotThumb({ plot }: { plot: Plot }) {
         />
       </span>
     );
-  const Icon = plot.garage ? Wrench : plot.dealer ? Car : plot.fuel ? Fuel : KIND_ICON[plot.k];
+  const Icon = plot.garage
+    ? Wrench
+    : plot.dealer
+      ? Car
+      : plot.fuel
+        ? Fuel
+        : plot.drive
+          ? Sandwich
+          : plot.bakery
+            ? Croissant
+            : KIND_ICON[plot.k];
   return (
     <span className={box}>
       <Icon className="size-5 text-muted-foreground" />

@@ -57,6 +57,7 @@ export const BRAND_DOMAINS: Record<string, string> = {
   Betfred: "betfred.com",
   Boots: "boots.com",
   "Caffè Nero": "caffenero.com",
+  "Burger King": "burgerking.co.uk",
   "Cancer Research UK": "cancerresearchuk.org",
   Clintons: "clintonsretail.com",
   Coral: "coral.co.uk",
@@ -106,6 +107,9 @@ export function plotPhoto(p: Pick<Plot, "lm" | "n">): Photo | undefined {
   return key ? PHOTOS[key] : undefined;
 }
 
-export function plotBrandDomain(p: Pick<Plot, "n">): string | undefined {
-  return p.n ? BRAND_DOMAINS[p.n] : undefined;
+export function plotBrandDomain(p: Pick<Plot, "n" | "drive">): string | undefined {
+  if (!p.n) return undefined;
+  // Drive-thrus are named by chain and place, as "KFC Laindon".
+  const chain = p.drive && Object.keys(BRAND_DOMAINS).find((b) => p.n?.startsWith(b));
+  return BRAND_DOMAINS[chain || p.n];
 }

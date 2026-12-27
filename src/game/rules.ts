@@ -17,6 +17,8 @@ export interface Plot {
   garage?: true; // repairs cars, see garages.ts
   dealer?: true; // sells cars, see dealers.ts
   fuel?: true; // a petrol station, see fuel.ts
+  drive?: true; // a drive-thru restaurant, see food.ts
+  bakery?: true; // see food.ts
   pub?: true; // a pub with its own model, see pubs.ts
 }
 

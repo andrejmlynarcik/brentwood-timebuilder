@@ -10,6 +10,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from landmarks_list import LANDMARKS  # noqa: E402
 
 shapes = json.load(open("tools/blender/bratislava/shapes.json"))
+for f in glob.glob("public/data/bratislava/tiles/*_*.json"):  # those of tools/blender/food/ have no shape there
+    for p in json.load(open(f))["plots"]:
+        shapes.setdefault(str(p["id"]), p)
 rows = []
 for f in sorted(glob.glob("public/models/ba_*.glb")):
     name = os.path.basename(f)[3:-4]
