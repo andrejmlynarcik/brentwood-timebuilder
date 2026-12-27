@@ -110,7 +110,8 @@ interface Adders {
   ) => THREE.BufferGeometry[];
 }
 
-function buildCar(c: CarShape): Model {
+/** `plainly` leaves out what cannot be seen from a car park away: see buildLotCars. */
+function buildCar(c: CarShape, plainly = false): Model {
   const half = c.length / 2;
   const w = c.width / 2;
   const tris = { paint: [] as number[], glass: [] as number[], dark: [] as number[] };
@@ -130,7 +131,14 @@ function buildCar(c: CarShape): Model {
   ]);
   for (const line of [c.top, c.belt]) for (const [x] of line) cuts.add(x);
   for (const x of [...c.screen, ...c.rear, ...c.windows.flat()]) cuts.add(x);
-  const xs = [...cuts].sort((a, b) => a - b);
+  let xs = [...cuts].sort((a, b) => a - b);
+  if (plainly) {
+    // Slices closer together than this are smoothed into one, but not where glass begins or ends.
+    const kept = new Set([0, c.length, ...c.screen, ...c.rear, ...c.windows.flat()]);
+    xs = xs.filter(
+      (x, i) => kept.has(x) || (i % 2 === 0 && ![...kept].some((k) => Math.abs(k - x) < 0.2)),
+    );
+  }
   const narrow: Line = [
     [0, 1 - c.noseRound],
     [0.05, 1 - c.noseRound * 0.62],
@@ -234,6 +242,18 @@ function buildCar(c: CarShape): Model {
           .translate(-X, -r * 0.94, 0)
           .rotateZ(Math.PI)
           .translate(X, r * 0.94, 0);
+      if (plainly) {
+        trim.push(
+          coloured(disc(r, 0.2, 0.012, 10), TYRE),
+          coloured(
+            new THREE.CircleGeometry(r * 0.68, 8)
+              .rotateY(side > 0 ? 0 : Math.PI)
+              .translate(X, r, face + side * 0.026),
+            "#8d9398",
+          ),
+        );
+        continue;
+      }
       trim.push(
         coloured(arch, c.cladding ? "#2a2c2e" : BLACK),
         coloured(disc(r, 0.2, 0.012), TYRE),
@@ -308,8 +328,8 @@ function buildCar(c: CarShape): Model {
     {
       paint: mergeGeometries(paint),
       glass: skin(tris.glass),
-      trim: mergeGeometries(trim),
-      ...(lamps.length ? { lamps: mergeGeometries(lamps), beams: beam(half) } : {}), // else parked
+      trim: mergeGeometries(plainly ? [...trim, ...lamps] : trim),
+      ...(lamps.length && !plainly ? { lamps: mergeGeometries(lamps), beams: beam(half) } : {}), // else parked
     },
     CAR_SCALE,
   );
@@ -1122,6 +1142,26 @@ export const CAR_TYPES: CarType[] = [
     id: "toyota",
     build: () => buildCar(TOYOTA),
     colours: ["#d9dcdc", "#7e2a2c", "#5d6a5b", "#2f4a66", "#3a3d40"],
+  },
+];
+
+/** The same cars with their lights off and far fewer triangles, to fill the car parks with. */
+const PALE = "#eef0ef";
+export const LOT_CARS: CarType[] = [
+  ...[FORD, SKODA, TESLA, TOYOTA].map((shape, i) => ({
+    id: `lot-${CAR_TYPES[i]?.id}`,
+    build: () => buildCar(shape, true),
+    colours: CAR_TYPES[i]?.colours ?? [],
+  })),
+  {
+    id: "lot-a1",
+    build: () => buildCar(A1, true),
+    colours: [PALE, "#16181a", "#a3a9ae", "#b3202a", "#3f6fa8"],
+  },
+  {
+    id: "lot-troc",
+    build: () => buildCar(TROC, true),
+    colours: ["#6d757b", PALE, "#1f3f66", "#202224", "#b7bcbf"],
   },
 ];
 

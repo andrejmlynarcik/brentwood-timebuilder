@@ -11,6 +11,7 @@ import { LANE_M, laneSigns, laneStreets } from "@/game/cycling";
 import type { HiddenPlace } from "@/game/hidden";
 import type { Found } from "@/game/search";
 import type { DrawnPlot } from "@/game/rules";
+import { carParksIn, loadCarParks, type CarParkFile, type CarParks } from "@/game/carParks";
 import { lampsIn } from "@/game/lamps";
 import { unpackTile } from "@/game/packTile";
 import { previewLand } from "@/game/previewLand";
@@ -390,6 +391,13 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
             unpacked.set(id, tile);
             return tile;
           });
+        let carParks: CarParkFile = {};
+        const bayed = new Map<TileId, CarParks>(); // the drawn ones only
+        const carParksOf = (id: TileId): CarParks => {
+          const held = bayed.get(id) ?? carParksIn(carParks, id);
+          bayed.set(id, held);
+          return held;
+        };
         const plotsOf = (id: TileId): DrawnPlot[] => [
           ...(oldPlots.get(id) ?? []),
           ...landOf([id]).flatMap((t) => t.plots),
@@ -420,6 +428,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           if (now) ground = now;
           for (const id of unpacked.keys())
             if (!ground.has(id) && !near.has(id)) unpacked.delete(id);
+          for (const id of bayed.keys()) if (!ground.has(id) && !near.has(id)) bayed.delete(id);
           return now !== null;
         };
         lookNear();
@@ -509,6 +518,20 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
             ),
           ]);
         };
+        const carParkFeatures = () =>
+          fc(
+            [...ground]
+              .flatMap((id) => carParksOf(id).areas)
+              .map((g) => ({ type: "Feature", properties: {}, geometry: poly(g) })),
+          );
+        const bayFeatures = () =>
+          fc(
+            [...near].map((id) => ({
+              type: "Feature",
+              properties: {},
+              geometry: { type: "MultiLineString", coordinates: carParksOf(id).lines },
+            })),
+          );
         const railFeatures = () =>
           fc([...data.rail, ...open().flatMap((t) => t.rail)].map((l) => line(l)));
 
@@ -538,6 +561,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
               roads: { type: "geojson", data: roadFeatures() },
               rail: { type: "geojson", data: railFeatures() },
               lanes: { type: "geojson", data: laneFeatures() },
+              "car-parks": { type: "geojson", data: carParkFeatures() },
+              "car-park-bays": { type: "geojson", data: bayFeatures() },
             },
             layers: [
               { id: "bg", type: "background", paint: { "background-color": C.paper } },
@@ -557,6 +582,19 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 },
               },
               { id: "water", type: "fill", source: "water", paint: { "fill-color": C.water } },
+              {
+                id: "car-parks",
+                type: "fill",
+                source: "car-parks",
+                paint: { "fill-color": C.carPark },
+              },
+              {
+                id: "car-park-bays",
+                type: "line",
+                source: "car-park-bays",
+                minzoom: 16,
+                paint: { "line-color": C.bay, "line-width": roadWidth(0.12 * UNITS_PER_M) },
+              },
               {
                 id: "paths",
                 type: "line",
@@ -859,7 +897,15 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
               () => near,
               (id) => applied.current.has(id),
               () => landRef.current.tiles.size,
+              () => [...near].flatMap((id) => carParksOf(id).bays),
             );
+            void loadCarParks().then((file) => {
+              if (cancelled) return;
+              carParks = file;
+              bayed.clear();
+              drawCarParks();
+              street?.showCarParks();
+            });
             void transport.then((t) => t && street?.start(t));
             street.setFleet(fleetRef.current.buses);
             street.setTaxis(fleetRef.current.taxis);
@@ -995,7 +1041,12 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         };
         const drawLanes = () => set("lanes", laneFeatures());
         redrawLanes.current = drawLanes;
+        const drawCarParks = () => {
+          set("car-parks", carParkFeatures());
+          set("car-park-bays", bayFeatures());
+        };
         const drawNear = () => {
+          set("car-park-bays", bayFeatures());
           set("plots", fc(plotFeatures()));
           syncBuilt.current();
           showHouses();
@@ -1006,6 +1057,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         };
         const drawGround = () => {
           set("water", waterFeatures());
+          set("car-parks", carParkFeatures());
           set("roads", roadFeatures());
           set("rail", railFeatures());
         };

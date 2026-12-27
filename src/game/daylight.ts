@@ -78,6 +78,24 @@ export function trafficShare(hour: number): number {
   );
 }
 
+/** Share of the bays in car parks with a car in them: busy through the day, a few left at night. */
+export function parkedShare(hour: number): number {
+  return curve(
+    [
+      [0, 0.14],
+      [5.5, 0.14],
+      [8, 0.6],
+      [10, 0.88],
+      [15, 0.92],
+      [17, 0.8],
+      [19, 0.5],
+      [22, 0.22],
+      [24, 0.14],
+    ],
+    hour,
+  );
+}
+
 /** Share of buildings with their lights on: most in the evening, few in the small hours. */
 export function litShare(hour: number): number {
   return curve(
