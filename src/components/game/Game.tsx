@@ -18,6 +18,7 @@ import {
   Moon,
   Plus,
   Search as SearchIcon,
+  Ship,
   Store,
   Sun,
   Sunrise,
@@ -1298,7 +1299,15 @@ function PlotThumb({ plot }: { plot: Plot }) {
         />
       </span>
     );
-  const Icon = plot.garage ? Wrench : plot.dealer ? Car : plot.fuel ? Fuel : KIND_ICON[plot.k];
+  const Icon = plot.garage
+    ? Wrench
+    : plot.dealer
+      ? Car
+      : plot.fuel
+        ? Fuel
+        : plot.boat
+          ? Ship
+          : KIND_ICON[plot.k];
   return (
     <span className={box}>
       <Icon className="size-5 text-muted-foreground" />

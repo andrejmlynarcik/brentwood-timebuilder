@@ -21,3 +21,6 @@ CENTRES = {
     "incheba": 1005883, "expoarena": 1008315, "expohall": 1008314, "expoentry": 1005885, "sportmall": 1005882, "expohotel": 1005877,
     "auparkmall": 1010760, "tescopetrzalka": 1005310, "danubia": 1003089,
 }
+
+# Boats moored on the Danube, which the map draws as buildings in the river. Drawn by boats.py.
+BOATS = (1003845, 1005898, 1005914, 1005917, 1008361, 1008375, 1008377, 1010784, 1015755)

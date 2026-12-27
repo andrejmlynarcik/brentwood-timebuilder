@@ -2,6 +2,7 @@ import { forwardRef, memo, useEffect, useImperativeHandle, useMemo, useRef, useS
 import type { CameraOptions, GeoJSONSource, Map as MlMap, Marker } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
+import { BRIDGES, onGround } from "@/game/bridges";
 import { CITY } from "@/game/city";
 import { loadTransport, type CityData } from "@/game/data";
 import { RANK_AT, RANK_TILE, type Taxis } from "@/game/taxis";
@@ -18,6 +19,7 @@ import { pickGround, pickTiles, tilesAtZoom, type TileData } from "@/game/tileLo
 import { LAST_TOWN_ID, glbModelFor } from "@/game/glbModels";
 import { tapParts } from "./houses/build";
 import type { HouseLayer } from "./houses/houseLayer";
+import type { BridgeLayer } from "./bridgeLayer";
 import type { GlbLayer } from "./glbLayer";
 import { addStreet, type StreetLife } from "./streetLayer";
 import type { TrainLife } from "./trainLayer";
@@ -285,6 +287,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     let trains: TrainLife | null = null;
     let day: Daylight | null = null;
     let houses: HouseLayer | null = null;
+    let bridges: BridgeLayer | null = null;
     let lit = 0;
     const data = dataRef.current; // the old town, which never changes
     void loadMapLibrary().then(
@@ -314,8 +317,9 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           ring: p.g,
           b: 0,
           // The ground under a petrol station's canopy, so that its pumps don't sink in.
-          t: p.fuel ? 0.12 : 0.6,
-          col: p.fuel ? "#b8b6ac" : "#cfc6b0",
+          // The water round a boat is kept as low, and the colour of a shadow on the river.
+          t: p.boat ? 0.02 : p.fuel ? 0.12 : 0.6,
+          col: p.fuel ? "#b8b6ac" : p.boat ? "#8db4c9" : "#cfc6b0",
           body: 1 as const,
         });
         // houseLayer.ts draws every other building. This layer holds plain solids hidden inside
@@ -492,12 +496,18 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         const roadFeatures = () =>
           fc([
             ...data.roads.map((r) => line(r.line, { c: r.cls })),
-            ...open().flatMap((t) => t.roads.map(([c, l]) => line(l, { c }))),
+            ...open().flatMap((t) =>
+              t.roads.flatMap(([c, l]) => onGround(l).map((part) => line(part, { c }))),
+            ),
           ]);
         /** The lanes on the ground drawn now, and the bicycles painted on those near the view. */
         const laneFeatures = () => {
           const streets = (id: TileId) =>
-            lanesRef.current.has(id) ? laneStreets(dataRef.current, id) : [];
+            lanesRef.current.has(id)
+              ? laneStreets(dataRef.current, id).flatMap((s) =>
+                  onGround(s.line).map((part) => ({ ...s, line: part })),
+                )
+              : [];
           return fc([
             ...[...ground].flatMap(streets).map((s) => line(s.line, { c: s.cls })),
             ...[...near].flatMap((id) =>
@@ -510,7 +520,9 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           ]);
         };
         const railFeatures = () =>
-          fc([...data.rail, ...open().flatMap((t) => t.rail)].map((l) => line(l)));
+          fc(
+            [...data.rail, ...open().flatMap((t) => t.rail.flatMap(onGround))].map((l) => line(l)),
+          );
 
         map = new ml.Map({
           container: el.current,
@@ -875,6 +887,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 trains?.setDarkness(d);
                 glbRef.current?.setDarkness(d);
                 houses?.setDarkness(d);
+                bridges?.setDarkness(d);
                 darkRef.current = d;
               },
               onLit: (share) => {
@@ -926,6 +939,20 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 showHouses();
               })
               .catch(() => undefined); // the plain solids stand in if three.js fails to load
+          });
+        }
+
+        if (BRIDGES.length) {
+          const m = map;
+          m.once("load", () => {
+            void import("./bridgeLayer")
+              .then(({ createBridgeLayer }) => {
+                if (cancelled) return;
+                bridges = createBridgeLayer(m, ml.MercatorCoordinate, isShown);
+                m.addLayer(bridges, "plot-lines");
+                bridges.setDarkness(darkRef.current);
+              })
+              .catch(() => undefined); // roads end at the river if three.js fails to load
           });
         }
 
@@ -1024,6 +1051,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           drawNear();
           drawGround();
           trains?.refresh();
+          bridges?.refresh();
           for (const [id, mk] of markers.current) {
             const { lng, lat } = mk.getLngLat();
             const mine = isOpen([lng, lat]);

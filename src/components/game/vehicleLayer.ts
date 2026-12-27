@@ -12,6 +12,8 @@ export interface Placed {
   c: LL; // lon, lat
   ux: number; // unit heading, east
   uy: number; // unit heading, north
+  z?: number; // metres above the ground, on a bridge
+  climb?: number; // metres up for each metre forward
   tint?: string; // colour of the painted parts
 }
 
@@ -68,6 +70,7 @@ export function createVehicleLayer(
   const camera = new THREE.Camera();
   const mvp = new THREE.Matrix4();
   const at = new THREE.Matrix4();
+  const nose = new THREE.Matrix4();
   const colour = new THREE.Color();
   let renderer: THREE.WebGLRenderer | null = null;
 
@@ -118,9 +121,11 @@ export function createVehicleLayer(
       if (!entry) return;
       const n = Math.min(copies.length, entry.max);
       for (let i = 0; i < n; i++) {
-        const { c, ux, uy, tint } = copies[i] as Placed;
+        const { c, ux, uy, z = 0, climb = 0, tint } = copies[i] as Placed;
         const p = Mercator.fromLngLat(c, 0);
-        at.makeRotationY(Math.atan2(uy, ux)).setPosition((p.x - o.x) / s, 0, (p.y - o.y) / s);
+        at.makeRotationY(Math.atan2(uy, ux));
+        if (climb) at.multiply(nose.makeRotationZ(Math.atan(climb)));
+        at.setPosition((p.x - o.x) / s, z, (p.y - o.y) / s);
         if (tint) colour.set(tint);
         for (const m of entry.meshes) {
           m.setMatrixAt(i, at);

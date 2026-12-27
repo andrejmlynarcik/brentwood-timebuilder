@@ -11,7 +11,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kit import HERE, House, axes, export, lonlat, parts_of, render, tidy  # noqa: E402
-from landmarks_list import LANDMARKS  # noqa: E402
+from landmarks_list import BOATS, LANDMARKS  # noqa: E402
 from mathutils import Vector  # noqa: E402
 from shapely import STRtree  # noqa: E402
 from shapely.geometry import LineString, Point, Polygon  # noqa: E402
@@ -239,7 +239,7 @@ def tidy_outer(poly):
 def todo():
     """Not the landmarks, nor the big office and shopping blocks, which the game draws itself."""
     big = lambda b: Polygon(*b["g"][:1]).area * 74280 * 110540 > 2300 and b["h"] > 17
-    return [i for i, b in SHAPES.items() if int(i) not in LANDMARKS.values() and "trade" not in b and (not big(b) or any(q[1] == "pub" for q in b.get("shops", [])))]
+    return [i for i, b in SHAPES.items() if int(i) not in (*LANDMARKS.values(), *BOATS) and "trade" not in b and (not big(b) or any(q[1] == "pub" for q in b.get("shops", [])))]
 
 
 def main():

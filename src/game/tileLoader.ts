@@ -7,6 +7,7 @@ import { withFuel } from "./fuel";
 import { withGarage } from "./garages";
 import { withLandmark } from "./landmarks";
 import { packTile } from "./packTile";
+import { withBoat } from "./boats";
 import { withName } from "./plotNames";
 import { withPub } from "./pubs";
 import type { DrawnPlot } from "./rules";
@@ -77,7 +78,7 @@ export async function fetchTile(id: TileId): Promise<TileData> {
   return {
     ...tile,
     plots: tile.plots.map((p) =>
-      withLandmark(withFuel(withDealer(withGarage(withPub(withName(p)))))),
+      withLandmark(withFuel(withDealer(withGarage(withBoat(withPub(withName(p))))))),
     ),
   };
 }

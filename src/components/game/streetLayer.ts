@@ -23,6 +23,7 @@ import {
   type Traffic,
 } from "@/game/traffic";
 import { smellOf } from "@/game/council";
+import { roadHeight } from "@/game/bridges";
 import { CITY } from "@/game/city";
 import { hourOf, trafficShare } from "@/game/daylight";
 import { BUS_ROUTES, type BusRoute } from "@/game/buses";
@@ -207,6 +208,13 @@ function furnishTile(t: TileData) {
   }
   return done;
 }
+
+/** Lifts something on a road of this class onto the bridge it is crossing, if it is on one. */
+const lifted = (p: Pose, cls: number): Pose & { z: number; climb: number } => ({
+  ...p,
+  ...roadHeight(p.c, p.ux, p.uy, cls),
+});
+const LABEL_MAX_M = 2; // labels are drawn on the ground, so one far below its bus is left out
 
 const lonLat = (origin: LL, m: LL): LL => [origin[0] + m[0] / KX, origin[1] + m[1] / KY];
 
@@ -650,7 +658,7 @@ export function addStreet(
     const cars = carTypes.map((): Placed[] => []);
     for (const v of activeVehicles(sim, share)) {
       if (v.kind === "cab") continue; // drawn below, with those at the rank
-      const p = vehiclePose(sim, v);
+      const p = lifted(vehiclePose(sim, v), v.cls);
       if (!isOpen(p.c)) continue;
       if (v.kind === "car") {
         const type = v.tint % (carTypes.length || 1);
@@ -665,13 +673,18 @@ export function addStreet(
       if (!route) continue;
       const col = BUS_COLOURS[route.operator];
       if (route.tram) {
-        const [front, middle, rear] = tramPoses(sim, v) as [Pose, Pose, Pose];
+        const [front, middle, rear] = tramPoses(sim, v).map((q) => lifted(q, v.cls)) as [
+          typeof p,
+          typeof p,
+          typeof p,
+        ];
         buses.get("tram-middle")?.push({ ...middle, tint: col });
         buses.get("tram-end")?.push(
           { ...front, tint: col },
-          { c: rear.c, ux: -rear.ux, uy: -rear.uy, tint: col }, // it could drive the other way
+          { ...rear, ux: -rear.ux, uy: -rear.uy, climb: -rear.climb, tint: col }, // it could drive the other way
         );
       } else buses.get(busModel(route.doubleDecker))?.push({ ...p, tint: col });
+      if (p.z > LABEL_MAX_M) continue;
       numbers.push({
         type: "Feature",
         properties: { n: route.no, col },
@@ -682,7 +695,9 @@ export function addStreet(
     for (const { id, black, colours } of cabTypes) {
       const cabs = (sim.rank?.cabs ?? []).flatMap((c) => {
         const p = c.black === black && sim ? vehiclePose(sim, c.vehicle) : null;
-        return p && isOpen(p.c) ? [{ ...p, tint: colours[c.vehicle.tint % colours.length] }] : [];
+        return p && isOpen(p.c)
+          ? [{ ...lifted(p, c.vehicle.cls), tint: colours[c.vehicle.tint % colours.length] }]
+          : [];
       });
       models?.place(id, cabs as Placed[]);
     }

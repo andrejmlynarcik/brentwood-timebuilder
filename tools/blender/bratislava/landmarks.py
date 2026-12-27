@@ -759,10 +759,8 @@ def station(h, s):
 
 # ------------------------------------------------------------------------------ the twentieth century and after
 def ufo(h, s):
-    """The saucer, the lift and stair legs down to the ground, and the stays of the bridge. The bridge runs
-    north over the river."""
-    along = Vector((-0.06, 1.0)).normalized()
-    side = Vector((along.y, -along.x))
+    """The saucer on top of Most SNP. Its two legs and the stays belong to the bridge, which stands before
+    anyone builds this: see pylon() in src/components/game/bridgeModel.ts."""
     z = 84.0
     h.turned("White", 0, 0, [(3.5, z - 2.2), (6.5, z - 1.6), (12.2, z + 1.5), (13.0, z + 2.1)], 32)
     h.turned("Glass", 0, 0, [(13.0, z + 2.1), (12.3, z + 5.0)], 32)
@@ -773,18 +771,6 @@ def ufo(h, s):
         p = (12.66 * math.cos(a), 12.66 * math.sin(a))
         h.block("White", p, Vector((math.cos(a), math.sin(a))), 0.25, 0.25, z + 2.1, z + 5.1)
     h.turned("Iron", 0, 0, [(0.5, z + 7), (0.2, z + 14)], 6)
-    for k, foot in ((-1, (-13.7, -1.0)), (1, (14.9, 0.0))):
-        lo = square(*foot, 2.0, along)
-        hi = square(side.x * k * 4.6, side.y * k * 4.6, 1.5, along)
-        h.loft("Leg", [(*p, 0) for p in lo], [(*p, z - 1.6) for p in hi])
-    h.block("Leg", (0, 0), side, 14, 2.6, z - 10, z - 7.4)
-    ties = [(along * d + side * e, 1.6) for d in (62, 135, 215) for e in (-1.2, 1.2)] + [(-along * 78 + side * e, 0.8) for e in (-1.6, -0.5, 0.5, 1.6)]
-    for to, tz in ties:
-        a, b = Vector((to.x * 0.012, to.y * 0.012, z - 3)), Vector((to.x, to.y, tz))
-        d = (b - a).normalized()
-        x = d.cross(Vector((0, 0, 1))).normalized() * 0.22
-        y = d.cross(x).normalized() * 0.22
-        h.loft("Iron", [tuple(a + q) for q in (x, y, -x, -y)], [tuple(b + q) for q in (x, y, -x, -y)])
 
 
 def newtheatre(h, s):
@@ -1015,7 +1001,7 @@ COLOURS = {
     "bluechurch": dict(Wall="b9d7ea", Trim="f4f8fa", Tile="4f8fc0", Plinth="d5e4ee"),
     "theatre": dict(Wall="e9e0cb", Trim="f8f3e6", Slate="6f7f7a", Copper="7aa896", Plinth="b8afa0"),
     "president": dict(Wall="f4efe2", Trim="fffdf6", Roof="8f5a46", Plinth="cfc6b4", Flagw="f4f4f4", Flagb="2d4f9e", Flagr="c4262e"),
-    "ufo": dict(Leg="d9dbdc", White="eceeee", Iron="8b9196", Glass="33505c"),
+    "ufo": dict(White="eceeee", Iron="8b9196", Glass="33505c"),
     "newtheatre": dict(Wall="ddd2bd", Trim="c3b69e", Glass="46606c"),
     "slavin": dict(Wall="e6dfcf", Trim="f2ede0", Stone="d2c8b4", Copper="55524a"),
     "reduta": dict(Wall="e6d3ac", Trim="f8f1df", Slate="5f6b66", Plinth="a79d8e"),

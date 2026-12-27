@@ -8,6 +8,7 @@ import { CITY, ofCity } from "../../src/game/city";
 import { withDealer } from "../../src/game/dealers";
 import { withFuel } from "../../src/game/fuel";
 import { withGarage } from "../../src/game/garages";
+import { withBoat } from "../../src/game/boats";
 import { withPub } from "../../src/game/pubs";
 import { tileColRow, tileIdAt } from "../../src/game/grid";
 import { landmarkById, withLandmark } from "../../src/game/landmarks";
@@ -99,7 +100,9 @@ const tiles = files.map((id): TileInfo => {
   addRoads(file.roads, id);
   const plots = [
     ...(basePlots.get(id) ?? []),
-    ...file.plots.map((p) => withLandmark(withFuel(withDealer(withGarage(withPub(withName(p))))))),
+    ...file.plots.map((p) =>
+      withLandmark(withFuel(withDealer(withGarage(withBoat(withPub(withName(p))))))),
+    ),
   ];
   const count = (k: Plot["k"]) => plots.filter((p) => p.k === k).length;
   const sum = (f: (p: Plot) => number) => plots.reduce((n, p) => n + f(p), 0);
