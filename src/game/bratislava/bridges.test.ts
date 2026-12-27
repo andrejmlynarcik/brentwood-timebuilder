@@ -77,6 +77,7 @@ describe("the bridges over the Danube", () => {
     );
     const snp = BRIDGES.find((b) => b.id === "snp")!;
     const plots = [...tiles.values()].flatMap((t) => t.plots);
+    const NEAR_M = 150; // further than either house reaches
     for (const id of [1008351, 1008356]) {
       const plot = plots.find((p) => p.id === id)!;
       const m = new Mesh();
@@ -85,6 +86,21 @@ describe("the bridges over the Danube", () => {
       const corner = (i: number) =>
         [0, 1, 2].map((k) => (pos[(index[i] ?? 0) * 4 + k] ?? 0) / UNIT);
       const [x0, y0] = [(plot.c[0] - FLYOVER_ORIGIN[0]) * KX, (plot.c[1] - FLYOVER_ORIGIN[1]) * KY];
+      // Only the main roads near the house: looking at all of them for every point takes seconds.
+      const near = roads.flatMap(({ cls, pts }) =>
+        cls === 0
+          ? pts
+              .slice(1)
+              .map((q, j) => [pts[j]!, q] as const)
+              .filter(([p, q]) =>
+                [0, 1].every(
+                  (k) =>
+                    Math.min(p[k]!, q[k]!) < [x0, y0][k]! + NEAR_M &&
+                    Math.max(p[k]!, q[k]!) > [x0, y0][k]! - NEAR_M,
+                ),
+              )
+          : [],
+      );
       let least = Infinity;
       let under = 0;
       const clear = (z: number, deck: number, thick: number) => {
@@ -104,14 +120,12 @@ describe("the bridges over the Danube", () => {
               const n = r.way.nearest([x, y]);
               if (n.d < 3.2 && n.s < r.down) clear(z, r.height(n.s), 0.9);
             }
-            for (const { cls, pts } of roads)
-              for (const [j, q] of cls === 0 ? pts.slice(1).entries() : []) {
-                const p = pts[j]!;
-                const [dx, dy] = [q[0] - p[0], q[1] - p[1]];
-                const t = ((x - p[0]) * dx + (y - p[1]) * dy) / (dx * dx + dy * dy || 1);
-                const off = Math.abs((x - p[0]) * dy - (y - p[1]) * dx) / (Math.hypot(dx, dy) || 1);
-                if (t >= 0 && t <= 1 && off < 3.5) clear(z, p[2] + (q[2] - p[2]) * t, 0.8);
-              }
+            for (const [p, q] of near) {
+              const [dx, dy] = [q[0] - p[0], q[1] - p[1]];
+              const t = ((x - p[0]) * dx + (y - p[1]) * dy) / (dx * dx + dy * dy || 1);
+              const off = Math.abs((x - p[0]) * dy - (y - p[1]) * dx) / (Math.hypot(dx, dy) || 1);
+              if (t >= 0 && t <= 1 && off < 3.5) clear(z, p[2] + (q[2] - p[2]) * t, 0.8);
+            }
           }
       }
       expect(under, String(id)).toBeGreaterThan(0);

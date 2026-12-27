@@ -38,6 +38,7 @@ FLAT_M = 0.05
 RIM_M = 1.2  # a cutting this deep has a parapet round it
 PIER_GAP_M = 18
 GAP_M2 = 250
+HIDE_M = 16  # ground kept opaque beside a covered stretch, enough for the flattest view
 
 metres = lambda g: shapely.transform(g, lambda a: (a - [W, S]) * [KX, KY])
 rows = lambda name: pq.read_table(f"{src}/{name}.parquet").to_pylist()
@@ -117,7 +118,11 @@ for i, a in enumerate(lines):
 print(len(crossings), "crossings,", len(level_with), "at one level without a junction")
 
 # --- The roads round them, cut into short steps -----------------------------------------------
-zone = unary_union([c[4].buffer(REACH_M) for c in crossings])
+tunnels = [
+    substring(l.g, *(r["between"] or (0, 1)), normalized=True)
+    for l in lines if l.cls == TRAM for r in l.s["rail_flags"] or [] if "is_tunnel" in r["values"]
+]  # below the ground all the way, also where nothing crosses them
+zone = unary_union([c[4].buffer(REACH_M) for c in crossings] + [t.buffer(REACH_M) for t in tunnels])
 shapely.prepare(zone)
 nodes, index = [], {}  # x, y of each step's end
 chains = []  # (line, nodes, places along the line)
@@ -462,7 +467,7 @@ def steps(pts):
     return out
 
 
-ground = opening.buffer(MASK_M, quad_segs=2).simplify(1).difference(opening)
+ground = opening.buffer(MASK_M, quad_segs=2).union(trench.buffer(HIDE_M, quad_segs=2)).simplify(1).difference(opening)
 masks = []
 x0, y0, x1, y1 = ground.bounds if not ground.is_empty else (0, 0, 0, 0)
 for col in range(math.floor(x0 / TW), math.floor(x1 / TW) + 1):
