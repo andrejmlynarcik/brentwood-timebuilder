@@ -18,7 +18,7 @@ import {
   type Part,
   type Standing,
 } from "./council";
-import { CITY } from "./city";
+import { CITY, ofCity } from "./city";
 import { CYCLING } from "./cycling";
 import type { CityData } from "./data";
 import { footballPoints, runClub, type Club, type ClubReport } from "./football";
@@ -405,6 +405,23 @@ const owns = (tiles: ReadonlySet<TileId>, c: [number, number]) => {
 export function openStops(route: BusRoute, tiles: ReadonlySet<TileId>): number {
   return tilesOfStops(route).filter((t) => tiles.has(t)).length;
 }
+/** Open stops for each vehicle the city itself runs on a line. In Brentwood it runs none. */
+const CITY_RUNS = ofCity<{ bus: number; tram: number } | null>({
+  brentwood: null,
+  bratislava: { bus: 6, tram: 3 },
+});
+/** How many vehicles are out on each line: the city's own, and those the player has bought. */
+export const vehiclesOut = (
+  bought: Record<string, number>,
+  tiles: ReadonlySet<TileId>,
+): Record<string, number> =>
+  Object.fromEntries(
+    BUS_ROUTES.map((r) => {
+      const every = CITY_RUNS?.[r.tram ? "tram" : "bus"];
+      const city = every ? Math.ceil(openStops(r, tiles) / every) : 0;
+      return [r.no, Math.min(r.buses, city + (bought[r.no] ?? 0))];
+    }),
+  );
 /** The bus lines with enough stops on this land to be bought. */
 export const linesOn = (tiles: ReadonlySet<TileId>): BusRoute[] =>
   BUS_ROUTES.filter((r) => openStops(r, tiles) >= TUNING.bus.minStops);

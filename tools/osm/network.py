@@ -477,11 +477,14 @@ for row in open("tools/osm/bus_lines.txt") if BRENTWOOD else []:
 for t in [] if BRENTWOOD else told["lines"]:
     # The longest stretch on the map each way, and enough vehicles for one every ten minutes or so.
     ways_ = [max(trips_of(w["stops"]), key=len, default=[]) for w in t["ways"]]
-    trips = []
+    trips, firsts, lasts = [], set(), set()
     for w in sorted(ways_, key=lambda x: -len(x)):
-        there = {stops[c][0] for c in w if c}
-        if len(w) > 3 and len(trips) < 2 and not any(w[-1] == x[-1] or w[0] == x[0] != "" for x in trips):
+        there = [stops[c][0] for c in w if c]
+        # A trip that starts or ends (on this map) where a longer one does is only a variant of it.
+        if len(w) > 3 and len(trips) < 2 and there[0] not in firsts and there[-1] not in lasts:
             trips.append(w)
+            firsts.add(there[0])
+            lasts.add(there[-1])
     if not trips:
         continue
     far = max(t["ways"], key=lambda w: len(w["stops"]))

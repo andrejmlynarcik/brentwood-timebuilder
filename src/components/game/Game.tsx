@@ -999,6 +999,8 @@ function Play({ data, openLand, onTravel }: PlayProps) {
                 buying it. Tap Search to go straight to any street, town, shop, pub or landmark.
               </Rule>
               <Rule title="6. Buses, trains and taxis">
+                {CITY.id === "bratislava" &&
+                  "The city's own trams, trolleybuses and buses run on your land from the start. "}
                 When your portfolio is worth {money(TUNING.bus.unlockWorth)} you can buy buses for
                 the real bus lines that call on your land, and opening more of the map brings more
                 of them. They earn more the more of their stops are on your land. Trains unlock at{" "}

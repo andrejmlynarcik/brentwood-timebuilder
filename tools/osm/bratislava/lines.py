@@ -32,7 +32,8 @@ def get(path):
     return json.load(open(file))["elements"]
 
 
-places, hubs = {}, {}
+# Vodná veža has no poles in the data, only the points on the track where line 4 stops.
+places, hubs = {}, {"Vodná veža": ["11802463536", "11802463537"]}
 for i in pq.read_table(f"{src}/infrastructure.parquet").to_pylist():
     ref = i["sources"][0]["record_id"].split("@")[0]
     at = wkb.loads(i["geometry"]).centroid
