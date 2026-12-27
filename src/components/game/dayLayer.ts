@@ -18,6 +18,8 @@ export const DAY = {
   lane: "#3f9a68",
   laneEdge: "#fffaf0",
   path: "#b3a482",
+  carPark: "#d3cdbf",
+  bay: "#fffdf6",
   rail: "#4a4640",
   ink: "#3a342a",
   landmarkEmpty: "#f3da86",
@@ -38,6 +40,8 @@ const NIGHT: Palette = {
   lane: "#1f5a40",
   laneEdge: "#6b748c",
   path: "#4a5268",
+  carPark: "#2b3246",
+  bay: "#6b748c",
   rail: "#0c0f16",
   ink: "#dde1ee",
   landmarkEmpty: "#6d6030",
@@ -133,6 +137,8 @@ export function startDaylight(map: MlMap, o: Options): Daylight {
     set("parks", "fill-outline-color", c.plotLine);
     set("water", "fill-color", c.water);
     set("paths", "line-color", c.path);
+    set("car-parks", "fill-color", c.carPark);
+    set("car-park-bays", "line-color", c.bay);
     for (const cls of [0, 1, 2]) {
       set(`road-edge-${cls}`, "line-color", c.roadEdge);
       set(`road-${cls}`, "line-color", c.road);
