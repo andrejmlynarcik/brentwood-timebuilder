@@ -1199,6 +1199,358 @@ def column(h, s):
         limb(h, "White", [(0, -0.05, 14.72, 0.07), (0.28 * k, -0.05, 14.88, 0.02)], 5)
 
 
+def one(g):
+    return max(getattr(g, "geoms", [g]), key=lambda q: q.area)
+
+
+def cap(h, mat, poly, z, up=True):
+    """Flat face covering a polygon or multipolygon at height z, facing up or down."""
+    from shapely import constrained_delaunay_triangles
+
+    for part in getattr(poly, "geoms", [poly]):
+        if part.geom_type != "Polygon" or part.area < 0.2:
+            continue
+        for t in constrained_delaunay_triangles(part).geoms:
+            h.face(mat, [(*p[:2], z) for p in t.exterior.coords[:-1]], (0, 0, 1 if up else -1))
+
+
+def trays(h, poly, core, bands, z0=0.0, z1=None, inset_d=0.4, lip="Red", lip_h=0.26, top=None):
+    """A glazed core standing inside stacked panel bands that project past it: the bands are
+    (bottom, top, material). The last band's top is `top` or its own material."""
+    inner = tidy(poly.buffer(-inset_d, join_style="mitre", mitre_limit=2.5), 0.2)
+    z1 = max(b[1] for b in bands) if z1 is None else z1
+    h.solid_block(core, inner, z0, z1, top=core)
+    for i, (zb, zt, mat) in enumerate(bands):
+        h.solid_block(mat, poly, zb, zt, top=(top or mat) if i == len(bands) - 1 else mat)
+        cap(h, lip or mat, poly, zb, up=False)
+        if lip:
+            for w in h.walls(poly):
+                w.rect(lip, 0, w.len, zb, zb + lip_h, 0.0, 0.12)
+
+
+def ribbons(h, poly, levels, glass="Glass", mull=2.6, ends=0.5, mat="Panel", skip=(), bars=True):
+    """Horizontal bands of glazing on every wall of an outline. levels: (bottom, top) or (bottom, top, material)."""
+    for w in h.walls(poly):
+        if w.len < 1.6:
+            continue
+        mid = w.p(w.len / 2, 0, 0)
+        if any(math.dist((mid[0], mid[1]), q[:2]) < q[2] for q in skip):
+            continue
+        a, b = ends, w.len - ends
+        if b - a < 1.0:
+            a, b = 0.12, w.len - 0.12
+        for lv in levels:
+            z0, z1 = lv[0], lv[1]
+            m = lv[2] if len(lv) > 2 else mat
+            h.pane(glass, w, a, b, z0, z1, 0.035)
+            h.pane("Dark", w, a, b, z1, z1 + 0.14, 0.055)
+            if bars:
+                n = max(1, round((b - a) / mull))
+                for k in range(1, n):
+                    x = a + (b - a) * k / n
+                    h.pane(m, w, x - 0.06, x + 0.06, z0, z1, 0.075)
+
+
+def parapet(h, mat, poly, z0, z1, thick=0.3):
+    """A wall running round an outline (courtyards included) from z0 to z1, with its top face."""
+    r = poly.difference(tidy(poly.buffer(-thick, join_style="mitre", mitre_limit=2.0), 0.05))
+    h.shell(mat, r, z0, z1)
+    cap(h, mat, r, z1, up=True)
+
+
+def balustrade(h, w, s, z, half, high=0.66, mat="Trim", d=0.2, pillars=7):
+    """A stone balustrade in front of a window."""
+    w.rect(mat, s - half, s + half, z, z + 0.12, 0, d)
+    w.rect(mat, s - half, s + half, z + high - 0.12, z + high, 0, d)
+    for k in range(pillars):
+        x = s - half + (k + 0.5) * 2 * half / pillars
+        w.rect(mat, x - 0.055, x + 0.055, z + 0.12, z + high - 0.12, 0, d * 0.8)
+    for x in (s - half, s + half):
+        w.rect(mat, x - 0.12, x + 0.12, z, z + high, 0, d * 1.05)
+
+
+def sng(h, s):
+    """The Slovak National Gallery: the 1970s Dedeček extension rebuilt (2022): the tall white-panelled
+    block of flats of floors over a glazed ground floor, the low white wings around the courtyard, and
+    the grey bridge over the river with its red underside and white-framed blue artwork."""
+    river = tidy(next(g for g, p in s.parts if p.get("floor") == 1), 0.12)
+    north = tidy(next(g for g, p in s.parts if p.get("floors") == 7), 0.12)
+    ring_ = tidy(next(g for g, p in s.parts if p.get("floors") == 3), 0.12)
+
+    # ---- the 7-storey block: white ribbed panels on a dark glazed core, red soffits, rooftop pergola
+    g0, fh, nb = 4.4, 3.45, 6
+    bands = [(g0 + i * fh + 0.25, g0 + i * fh + 2.6, "Panel") for i in range(nb)]
+    top = bands[-1][1]  # 24.25
+    trays(h, north, "Glass", bands, 0.0, top, inset_d=0.55, lip="Red", top="Steel")
+    parapet(h, "Panel", north, top, top + 0.8)
+    for w in h.walls(north):
+        if w.len > 3:
+            for x in spots(w.len, 6.6, 1.4):
+                q = w.p(x, 0, 0.28)
+                h.block("Trim", (q[0], q[1]), w.a, 0.52, 0.52, 0, g0 - 0.1)
+    # the open white crown of the roof terrace
+    crown = tidy(north.buffer(-2.0, join_style="mitre", mitre_limit=2.0), 0.4)
+    for w in h.walls(crown):
+        if w.len < 3:
+            continue
+        w.rect("White", 0, w.len, top + 3.0, top + 3.7, 0, 0.42)
+        for x in [0.25, w.len - 0.25] + spots(w.len, 5.2, 0.8):
+            w.rect("White", x - 0.22, x + 0.22, top + 0.75, top + 3.05, 0, 0.42)
+    # the red corner with its cantilevered white and red boxes, facing the courtyard
+    corner = min(h.walls(north), key=lambda w: math.dist(w.p(w.len / 2, 0, 0)[:2], (17.7, 25.3)))
+    for zb, zt, _ in bands:
+        corner.rect("Red", 0, corner.len, zb, zt, 0.0, 0.1)
+    for s0, z0, wd, ht, dp, m in ((2.2, 4.9, 3.4, 2.5, 1.35, "White"), (6.5, 4.9, 2.3, 2.5, 1.05, "Red"),
+                                  (1.0, 8.7, 3.0, 2.5, 1.2, "Red"), (5.2, 8.7, 3.6, 2.5, 1.45, "White"),
+                                  (2.6, 12.5, 3.5, 2.5, 1.4, "White"), (6.8, 12.5, 2.4, 2.5, 1.1, "Red"),
+                                  (1.2, 16.2, 2.8, 2.5, 1.15, "Red"), (5.0, 16.2, 3.7, 2.6, 1.45, "White"),
+                                  (2.5, 20.0, 3.3, 2.4, 1.3, "White")):
+        corner.poly(m, [(s0, z0), (s0 + wd, z0), (s0 + wd, z0 + ht), (s0, z0 + ht)], 0.0, dp)
+
+    # the tall red wall with white diagonal stripes over the north-east corner of the courtyard
+    sw = h.wall((5.6, 19.55), (17.8, 20.95))
+    sw.poly("Red", [(0, 4.2), (sw.len, 4.2), (sw.len, 23.6), (0, 13.2)], 0.0, 0.22)
+    region = Polygon([(0, 4.2), (sw.len, 4.2), (sw.len, 23.6), (0, 13.2)])
+    for k in range(-10, 22):
+        q = Polygon([(k * 1.55, 0), (k * 1.55 + 0.42, 0), (k * 1.55 + 0.42 + 10.4, 14.8), (k * 1.55 + 10.4, 14.8)])
+        piece = region.intersection(q)
+        for part in getattr(piece, "geoms", [piece]):
+            if part.geom_type == "Polygon" and part.area > 0.08:
+                sw.poly("White", [tuple(c) for c in part.exterior.coords[:-1]], 0.22, 0.27)
+
+    # ---- the low wings round the courtyard: white metal panels, ribbon windows, red soffits
+    wb = [(4.2, 6.4, "Panel"), (7.6, 10.9, "Panel")]
+    trays(h, ring_, "Glass", wb, 0.0, 10.9, inset_d=0.38, lip="Red", top="Steel")
+    parapet(h, "Panel", ring_, 10.9, 11.5, 0.26)
+    for w in h.walls(ring_):
+        if w.len > 3:
+            for x in spots(w.len, 6.2, 1.2):
+                q = w.p(x, 0, 0.2)
+                h.block("Trim", (q[0], q[1]), w.a, 0.44, 0.44, 0, 4.2)
+    # the north wing's single-pitch white wall rising toward Esterházy palace
+    wedge = Polygon([(17.8, 15.3), (52.5, 15.3), (52.5, 24.4), (49.7, 24.4), (17.8, 20.6)])
+    wedge = wedge.buffer(0.02)
+
+    def zt(x):
+        return 11.2 + (x - 17.8) * (21.6 - 11.2) / 34.7
+
+    wb_ = [(x, y, 10.7) for x, y in wedge.exterior.coords[:-1]]
+    wt_ = [(x, y, zt(x)) for x, y, _ in wb_]
+    h.loft("Panel", wb_, wt_)
+    # roof face of the wedge as one sloped quad
+    h.face("Steel", [(17.8, 15.3, zt(17.8) + 0.08), (52.5, 15.3, zt(52.5) + 0.08), (52.5, 24.4, zt(52.5) + 0.08),
+                     (49.7, 24.4, zt(49.7) + 0.08), (17.8, 20.6, zt(17.8) + 0.08)], (0, 0, 1))
+    for a, b in (((17.8, 20.6), (49.7, 24.4)), ((49.7, 24.4), (52.5, 24.4))):
+        ww = h.wall(a, b)
+        # a long ribbon window high on the sloping wall, and a red datum under it
+        hi0, hi1 = max(13.2, zt(a[0]) - 2.6), max(13.2, zt(b[0]) - 2.6)
+        ww.poly("Glass", [(0.4, hi0), (ww.len - 0.4, hi1), (ww.len - 0.4, hi1 + 1.55), (0.4, hi0 + 1.55)], 0.03, 0.1)
+        ww.poly("Red", [(0.0, hi0 - 0.1), (ww.len, hi1 - 0.1), (ww.len, hi1 + 0.16), (0.0, hi0 + 0.16)], 0.0, 0.14)
+        for k in range(1, 9):
+            x = ww.len * k / 9
+            zc = hi0 + (hi1 - hi0) * k / 9
+            ww.poly("Panel", [(x - 0.07, zc), (x + 0.07, zc), (x + 0.07, zc + 1.55), (x - 0.07, zc + 1.55)], 0.0, 0.13)
+
+    # ---- the river wing: glazed podium under the long grey bridge, red soffit, white columns
+    ys = lambda x: -47.1 + (x + 14.0) * 0.05668
+
+    lower = one(river.intersection(Polygon([(-100, ys(-100) + 5.9), (120, ys(120) + 5.9), (120, 45), (-100, 45)])))
+    if lower.area > 15:
+        lower = tidy(lower, 0.15)
+        h.solid_block("Glass", lower, 0, 7.1, top="Steel")
+        ribbons(h, lower, [(1.0, 3.0), (4.1, 6.1)], glass="Glass", mull=2.3, ends=0.3, mat="Iron", bars=True)
+        for w in h.walls(lower):
+            if w.len > 3:
+                for x in spots(w.len, 5.6, 0.8):
+                    q = w.p(x, 0, 0.34)
+                    h.block("White", (q[0], q[1]), w.a, 0.46, 0.46, 0, 7.1)
+    x0, x1 = -14.0, 60.1
+    box = tidy(river, 0.12)
+    h.solid_block("Box", box, 12.0, 16.6, top="Steel")
+    # the box's inner (north) face gets a band of windows over the courtyard
+    for w in h.walls(box):
+        if w.n.y > 0.6 and w.len > 8:
+            for x in spots(w.len, 3.6, 1.0):
+                h.pane("Glass", w, x - 1.2, x + 1.2, 13.1, 15.6, 0.045)
+                h.pane("Dark", w, x - 1.3, x + 1.3, 15.6, 15.78, 0.06)
+    # red soffit: from the outer edge of the box down and inward to the canopy
+    out = (0, -1, -0.5)
+    h.face("RedDark", [(x0, ys(x0), 12.0), (x1, ys(x1), 12.0), (x1, ys(x1) + 4.3, 10.25), (x0, ys(x0) + 4.3, 10.25)], out)
+    h.face("Red", [(x0, ys(x0) - 0.02, 12.12), (x1, ys(x1) - 0.02, 12.12), (x1, ys(x1) + 2.6, 11.0), (x0, ys(x0) + 2.6, 11.0)], out)
+    # the grey sloping canopy under it, overhanging the podium
+    h.face("Canopy", [(x0, ys(x0) - 0.9, 6.95), (x1, ys(x1) - 0.9, 6.95), (x1, ys(x1) + 4.4, 10.45), (x0, ys(x0) + 4.4, 10.45)], (0, -1, 0.45))
+    h.face("Canopy", [(x1, ys(x1) - 0.9, 6.95), (x0, ys(x0) - 0.9, 6.95), (x0, ys(x0) - 0.9, 6.55), (x1, ys(x1) - 0.9, 6.55)], (0, -1, 0))
+    h.face("Steel", [(x0, ys(x0) - 0.9, 6.95), (x1, ys(x1) - 0.9, 6.95), (x1, ys(x1) + 4.4, 10.45), (x0, ys(x0) + 4.4, 10.45)], (0, 0, 1))
+    for x in (x0, x1):
+        h.face("Canopy", [(x, ys(x) - 0.9, 6.55), (x, ys(x) - 0.9, 6.95), (x, ys(x) + 4.4, 10.45), (x, ys(x) + 2.5, 8.3)], (1 if x > 0 else -1, 0, 0))
+    # the white frame and blue artwork at the west end
+    wW = h.wall((-14.5, -40.3), (-14.0, -47.1))
+    wW.rect("White", 0.55, wW.len - 0.55, 12.35, 16.25, 0.0, 0.09)
+    wW.rect("Art", 1.15, wW.len - 1.15, 12.95, 15.75, 0.09, 0.13)
+    wW.rect("Art2", 1.9, wW.len - 2.1, 13.5, 15.35, 0.13, 0.15)
+    wW.rect("Art", 2.6, wW.len - 2.9, 13.9, 15.0, 0.15, 0.17)
+    # saw-tooth cresting along the river edge
+    for i in range(30):
+        x = -12.6 + i * 2.45
+        y0 = ys(x) + 0.05
+        a, b = x - 0.07, x + 0.07
+        h.solid("Box", [(a, y0, 16.6), (b, y0, 16.6), (a, y0, 17.6), (b, y0, 17.6), (a, y0 + 1.15, 16.6), (b, y0 + 1.15, 16.6)],
+                [(0, 1, 2), (1, 3, 2), (0, 2, 4), (1, 5, 3), (2, 3, 5, 4)])
+
+    # ---- courtyard: the terracotta screen wall and a low pavilion
+    tw = h.wall((2.0, -21.4), (24.0, -20.2))
+    tw.rect("Pave", -0.3, tw.len + 0.3, 0, 0.75, 0, 0.38)
+    tw.rect("Tile", 0, tw.len, 0.75, 3.35, 0, 0.28)
+    tw.rect("Pave", -0.15, tw.len + 0.15, 3.35, 3.52, 0, 0.36)
+    for j in range(5):
+        for i in range(20):
+            x = 0.9 + i * 1.1
+            h.pane("Dark", tw, x - 0.36, x + 0.36, 1.02 + j * 0.47, 1.34 + j * 0.47, 0.3)
+    h.solid_block("Canopy", Polygon([(24.5, -21.2), (33.5, -20.7), (33.8, -16.5), (24.8, -17.0)]), 0, 3.2, top="Steel")
+    h.solid_block("Glass", tidy(Polygon([(24.5, -21.2), (33.5, -20.7), (33.8, -16.5), (24.8, -17.0)]).buffer(-0.4)), 3.2, 4.3, top="Steel")
+
+
+def esterhazy(h, s):
+    """Esterházy palace: pale green classicist palace, rusticated arched ground floor, the gallery's
+    name on the frieze, pedimented windows and a hipped red-brown roof."""
+    p = tidy(s.poly, 0.2)
+    e = 19.3
+    h.shell("Wall", p, 0, e)
+
+    def outer(w):
+        q = w.p(w.len / 2, 0, 0.2)
+        return p.exterior.buffer(0.6).contains(Point(q[0], q[1]))
+
+    for w in h.walls(p):
+        inn = not outer(w)
+        if inn:
+            for x in spots(w.len, 3.4, 0.8):
+                h.opening(w, x, 4.2 + 3.6, 1.2, 1.9, "Trim", "flat")
+                h.opening(w, x, 8.0 + 3.6, 1.2, 1.9, "Trim", "flat")
+            continue
+        nb = max(1, round(w.len / (4.0 if w.n.x > 0.5 or w.n.y < -0.5 else 4.2)))
+        bay = w.len / nb
+        # rusticated ground floor
+        w.rect("Stone", 0, w.len, 0, 5.45, 0.0, 0.06)
+        for i in range(9):
+            w.rect("Groove", 0, w.len, 0.62 + i * 0.58, 0.69 + i * 0.58, 0.0, 0.085)
+        for i in range(nb + 1):
+            x = i * bay
+            w.rect("Groove", x - 0.035, x + 0.035, 0.62, 5.45, 0.0, 0.085)
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            if 1.7 < bay < 6:
+                h.opening(w, s0, 0.95, 2.15, 3.85, "Trim", "round", glass="Glass", bars=True)
+        # frieze with the gallery's name
+        w.rect("Trim", 0, w.len, 5.45, 6.35, 0.0, 0.16)
+        w.rect("Trim", 0, w.len, 6.35, 6.55, 0.0, 0.26)
+        if w.n.y < -0.5 or w.n.x > 0.5:
+            h.text(w, w.len / 2, 5.55, 0.5, "SLOVENSKÁ NÁRODNÁ GALÉRIA" if w.n.y < -0.5 and w.len < 27 else "SLOVENSKÁ NÁRODNÁ GALÉRIA", "Letters", 0.19, w.len - 1.6)
+        # corner quoins and the pilaster strips between the bays
+        for x in (0.0, w.len):
+            for k in range(9):
+                w.rect("Trim", x - (0.42 if x else -0.0), x + (0.0 if x else 0.42), 5.5 + 0.0, 6.55, 0, 0.12)
+        for i in range(1, nb):
+            w.rect("Quoin", i * bay - 0.28, i * bay + 0.28, 6.55, e - 1.5, 0.0, 0.09)
+        # first floor: tall windows, balustrades and alternating pediments
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            h.opening(w, s0, 7.45, 1.85, 3.15, "Trim", "flat", head="gable" if i % 2 else "bow")
+            if w.len > 12:
+                balustrade(h, w, s0, 6.72, 1.12)
+        # second floor and third floor
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            h.opening(w, s0, 12.0, 1.55, 2.45, "Trim", "flat", head="ledge")
+            h.opening(w, s0, 15.45, 1.35, 1.85, "Trim", "flat")
+        # dentilled cornice
+        w.rect("Trim", 0, w.len, e - 1.5, e - 0.95, 0.0, 0.35)
+        for x in spots(w.len, 0.86, 0.3):
+            w.rect("Trim", x - 0.23, x + 0.23, e - 1.12, e - 0.6, 0.0, 0.62)
+        h.cornice(w, e, 1.25, 0.85)
+    h.roof("RoofTile", tidy(p.buffer(-1.1, join_style="mitre"), 0.3), e, 0.72, eaves=0.65, most=5.2, wall="Wall")
+    for n in ((0, -1, 0), (1, 0, 0), (0, 1, 0)):
+        w = facing(h, p, n[0], n[1], 10)
+        for x in spots(w.len, 4.6, 1.5):
+            h.dormer(w, x, e + 0.55, 1.25, 1.15, 0.85, 1.7, mat="RoofTile")
+    # main door and its iron balcony on the east front
+    w = facing(h, p, 1, 0, 10)
+    m = w.len / 2
+    h.door(w, m, 2.3, 4.5)
+    w.rect("Trim", m - 1.9, m + 1.9, 6.35, 6.6, 0.0, 1.25)
+    for k in range(1, 14):
+        x = m - 1.85 + k * 3.7 / 14
+        w.rect("Iron", x - 0.025, x + 0.025, 6.6, 7.35, 1.05, 1.11)
+    w.rect("Iron", m - 1.9, m + 1.9, 7.32, 7.38, 1.02, 1.13)
+    for at in ((3.0, 8.0), (-4.0, 2.0), (6.0, -6.0)):
+        x, y = p.centroid.x + at[0], p.centroid.y + at[1]
+        h.chimney(x, y, e + 1.0, e + 4.2, "Wall", 0.7, 1.2)
+
+
+def dessewffy(h, s):
+    """Dessewffy palace: grey ashlar classical palace of 1870, banded ground floor, a heavy columned
+    and pedimented portal, pedimented windows and a deep modillion cornice."""
+    p = tidy(s.poly, 0.2)
+    e = 17.3
+    h.shell("Wall", p, 0, e)
+    for w in h.walls(p):
+        nb = max(1, round(w.len / 3.8))
+        bay = w.len / nb
+        mid = round(nb / 2 - 0.5)
+        # ground floor: banded grey stone
+        w.rect("Base", 0, w.len, 0, 5.7, 0.0, 0.06)
+        for i in range(7):
+            w.rect("Groove", 0, w.len, 0.8 + i * 0.68, 0.88 + i * 0.68, 0.0, 0.09)
+        for i in range(nb * 2 + 1):
+            w.rect("Groove", i * bay / 2 - 0.03, i * bay / 2 + 0.03, 0.88, 5.7, 0.0, 0.09)
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            if i != mid or not (w.n.x > 0.5):
+                h.opening(w, s0, 1.55, 1.6, 2.55, "Trim", "flat", glass="Glass")
+                w.rect("Trim", s0 - 1.05, s0 + 1.05, 4.35, 4.6, 0.0, 0.22)
+                w.rect("Trim", s0 - 1.15, s0 + 1.15, 0.95, 1.15, 0.0, 0.22)
+        # band with a row of small dentils above the ground floor
+        w.rect("Trim", 0, w.len, 5.7, 6.35, 0.0, 0.2)
+        w.rect("Trim", 0, w.len, 6.35, 6.62, 0.0, 0.32)
+        for x in spots(w.len, 0.62, 0.2):
+            w.rect("Trim", x - 0.16, x + 0.16, 5.95, 6.35, 0.0, 0.3)
+        # first floor: tall pedimented windows on brackets
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            h.opening(w, s0, 7.55, 1.7, 3.15, "Trim", "flat", head="gable" if i % 2 else "bow")
+            w.rect("Trim", s0 - 1.2, s0 + 1.2, 6.75, 7.12, 0.0, 0.26)
+            for x in (s0 - 1.0, s0 + 1.0):
+                w.rect("Trim", x - 0.16, x + 0.16, 7.1, 7.55, 0.0, 0.18)
+            # pilaster strips between the bays
+            if i:
+                x = i * bay
+                w.rect("Quoin", x - 0.3, x + 0.3, 6.62, e - 1.7, 0.0, 0.1)
+        # second floor: smaller framed windows
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            h.opening(w, s0, 12.1, 1.55, 2.3, "Trim", "flat", head="ledge")
+        # deep modillion cornice
+        w.rect("Trim", 0, w.len, e - 1.7, e - 1.2, 0.0, 0.42)
+        for x in spots(w.len, 0.82, 0.3):
+            w.rect("Trim", x - 0.22, x + 0.22, e - 1.28, e - 0.62, 0.0, 0.78)
+        h.cornice(w, e, 1.35, 1.0)
+    # entrance: a columned porch with a pediment on the east front
+    w = facing(h, p, 1, 0, 10)
+    m = w.len / 2
+    w.poly("Trim", [(m - 2.7, 0), (m - 1.45, 0), (m - 1.45, 4.75), (m - 2.7, 4.75)], 0.0, 0.55)
+    w.poly("Trim", [(m + 1.45, 0), (m + 2.7, 0), (m + 2.7, 4.75), (m + 1.45, 4.75)], 0.0, 0.55)
+    w.poly("Trim", [(m - 3.1, 4.75), (m + 3.1, 4.75), (m + 3.1, 5.65), (m - 3.1, 5.65)], 0.0, 0.8)
+    w.poly("Trim", [(m - 3.35, 5.65), (m + 3.35, 5.65), (m, 7.5)], 0.0, 0.8)
+    for x in (m - 2.08, m + 2.08):
+        q = w.p(x, 0, 0.64)
+        h.column(q[0], q[1], 0.4, 0, 4.75, "Trim")
+    h.opening(w, m, 0.45, 2.3, 4.0, "Trim", "round", glass="Wood", bars=True)
+    # low roof
+    h.roof("Roof", tidy(p.buffer(-0.9, join_style="mitre"), 0.3), e, 0.5, eaves=0.55, most=4.2, wall="Wall")
+    for at in ((5.0, 6.0), (-5.0, -2.0), (0.0, 8.0)):
+        h.chimney(p.centroid.x + at[0], p.centroid.y + at[1], e + 0.8, e + 3.4, "Base", 0.65, 1.1)
+
+
 COLOURS = {
     "castle": dict(Wall="f2efe6", Trim="e2ddcf", Stone="c9b99a", Tile="b0563a", Rock="7f8566", Gold="d8a93a"),
     "martin": dict(Wall="efe8da", Trim="d8cfbb", Stone="c4b89f", Tower="ebe3d2", Slate="b0533a", Copper="76a893"),
@@ -1232,6 +1584,12 @@ COLOURS = {
     "gothictower": dict(Stone="b3a588", Trim="cabd9f"),
     "cumil": dict(Bronze="7a5b38", Fold="96754a"),
     "column": dict(Stone="d9d0bd", Cloud="e9e4d8"),
+    "sng": dict(Panel="dcd8cc", White="f3f0e8", Box="b4babd", Canopy="8b9296", Steel="a4a9ab", Frame="f1eee6", Trim="e6e2d8",
+                Red="ad2f3b", RedDark="6f232b", Glass="22323b", Art="2c68ad", Art2="7fb0d8", Tile="b7593c", Pave="c5bfb2"),
+    "esterhazy": dict(Wall="bdc8a3", Trim="eef0e2", Stone="a8b38f", Groove="8b987b", Quoin="c9d1b6",
+                      RoofTile="8a5140", Letters="3d4438", Plinth="9aa18c"),
+    "dessewffy": dict(Wall="d3d5d2", Trim="f0f1ee", Base="a9adb0", Groove="8a8f93", Quoin="c2c5c4",
+                      Roof="5f6a6e", Glass="33454e"),
 }
 
 
