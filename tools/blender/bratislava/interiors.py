@@ -1,8 +1,9 @@
-"""The insides of Bratislava Castle and St Martin's Cathedral, as cutaways seen from the south. Each file
-holds the outside from landmarks.py, now with a glowing door, and a second node "…Interior".
-Compress these two with `gltf-transform meshopt` only: `optimize` merges the nodes and drops the
+"""The insides of Bratislava Castle, St Martin's Cathedral, Reduta and the Slovak National Museum,
+as cutaways seen from the south. Each file holds the outside from landmarks.py, now with a glowing
+door, and a second node "…Interior".
+Compress these with `gltf-transform meshopt` only: `optimize` merges the nodes and drops the
 material names that the game looks for. Sources are in INTERIORS.md.
-Usage: python interiors.py <out folder> [castle|martin] [--render]
+Usage: python interiors.py <out folder> [castle|martin|reduta|museum] [--render]
 """
 import math
 import os
@@ -14,7 +15,7 @@ sys.path[:0] = [HERE, os.path.join(HERE, "..", "interiors"), os.path.join(HERE, 
 import bpy  # noqa: E402
 from int_core import M, Wall, arc, arch_ring, disc, over_arch, pi, pipes, reveal, sheet, window  # noqa: E402
 from kit import House, rgb  # noqa: E402
-from landmarks import COLOURS, Site, castle as castle_out, martin as martin_out  # noqa: E402
+from landmarks import COLOURS, Site, castle as castle_out, martin as martin_out, reduta as reduta_out, museum as museum_out  # noqa: E402
 from mathutils import Vector  # noqa: E402
 
 GLOWS = {
@@ -25,6 +26,8 @@ GLOWS = {
 VIEWS = {
     "castle": dict(eye=(0, -38, 16.5), target=(0, 6, 6.6), yaw=-4),
     "martin": dict(eye=(-20, -50, 34), target=(7.5, -3, 1), yaw=16),
+    "reduta": dict(eye=(0, -27, 13.5), target=(0, 7.5, 5.2), yaw=-6),
+    "museum": dict(eye=(0, -35, 15.5), target=(0, 6, 5.7), yaw=0),
 }
 
 
@@ -719,11 +722,669 @@ MARTIN = mats(
 )
 
 
+# ------------------------------------------------------------------------------ reduta and the museum
+def arched_mirror(f, s, w, z0, spring, d=0.12, frame="Gold", t=0.15):
+    """A tall arched mirror on a wall plane."""
+    L = arc(s, w, spring, 12)
+    sheet(f, "Mirror", [(s - w / 2, z0), (s + w / 2, z0), *L[::-1]], d)
+    arch_ring(f, frame, L, t, max(0.0, d - 0.06), d + 0.06)
+    f.rect(frame, s - w / 2 - t, s - w / 2, z0 - t, spring, 0, d + 0.06)
+    f.rect(frame, s + w / 2, s + w / 2 + t, z0 - t, spring, 0, d + 0.06)
+    f.rect(frame, s - w / 2 - t, s + w / 2 + t, z0 - t, z0, 0, d + 0.08)
+    gilt(f, s - w / 2 + 0.12, s + w / 2 - 0.12, z0 + 0.12, spring - 0.04, d + 0.006, 0.045)
+
+
+def grand_piano(b, px, py, pz):
+    """A concert grand with its keyboard to the west (-x)."""
+    shape = [(-0.9, -0.75), (0.3, -0.75), (1.2, -0.5), (1.5, 0), (1.0, 0.35), (0.4, 0.5), (-0.1, 0.75), (-0.9, 0.75)]
+    b.prism("Black", [(px + x, py + y) for x, y in shape], pz + 0.65, pz + 0.98)
+    b.box("White", px - 1.1, px - 0.9, py - 0.7, py + 0.7, pz + 0.66, pz + 0.76)
+    b.solid("Black", [(px - 0.9, py + 0.75, pz + 1.0), (px - 0.1, py + 0.75, pz + 1.0), (px + 1.2, py + 0.5, pz + 1.0), (px + 1.0, py - 0.1, pz + 1.9), (px - 0.9, py - 0.1, pz + 2.0)], [(0, 1, 2, 3, 4)], True)
+    for q in ((px - 0.7, py - 0.55), (px - 0.7, py + 0.55), (px + 1.1, py)):
+        b.cyl("Black", *q, 0.06, pz, pz + 0.65, n=6)
+    b.box("Black", px - 1.75, px - 1.4, py - 0.35, py + 0.35, pz + 0.4, pz + 0.5)
+    for q in (py - 0.45, py - 0.15, py + 0.15, py + 0.45):
+        b.box("Black", px - 0.34, px - 0.29, q - 0.02, q + 0.02, pz + 0.09, pz + 0.4)
+    b.box("Gold", px - 0.62, px - 0.57, py - 0.55, py + 0.55, pz + 0.09, pz + 0.13)
+
+
+def harp(b, x, y, z):
+    """A gilded concert harp: pedestal, pillar, curved neck and strings."""
+    b.box("Gold", x - 0.36, x + 0.66, y - 0.2, y + 0.2, z, z + 0.09)
+    b.box("Oak3", x - 0.26, x + 0.56, y - 0.14, y + 0.14, z + 0.09, z + 0.2)
+    lathe(b, "Gold", x - 0.3, y, [(0.08, z), (0.055, z + 0.5), (0.075, z + 1.3), (0.115, z + 1.72), (0.06, z + 1.96)], 6)
+    b.solid("Gold", [(x - 0.34, y - 0.06, z + 1.78), (x - 0.28, y - 0.06, z + 1.9), (x + 0.55, y - 0.06, z + 1.66), (x + 0.62, y - 0.06, z + 1.56),
+                     (x - 0.34, y + 0.06, z + 1.78), (x - 0.28, y + 0.06, z + 1.9), (x + 0.55, y + 0.06, z + 1.66), (x + 0.62, y + 0.06, z + 1.56)], [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)], True)
+    for k in range(8):
+        q = x - 0.12 + k * 0.088
+        b.box("Steel", q - 0.007, q + 0.007, y - 0.007, y + 0.007, z + 0.2, z + 1.76 - k * 0.021)
+
+
+def music_stand(b, x, y, z):
+    b.cyl("Iron", x, y, 0.025, z + 0.05, z + 1.06, n=5)
+    b.box("Iron", x - 0.14, x + 0.14, y - 0.14, y + 0.14, z, z + 0.05)
+    b.box("Iron", x - 0.28, x + 0.28, y - 0.025, y + 0.025, z + 1.02, z + 1.34)
+    b.box("Paper", x - 0.24, x + 0.24, y - 0.045, y - 0.025, z + 1.06, z + 1.3)
+
+
+def plant(b, x, y, z, h=1.5, pot="White"):
+    """A bay tree in a pot."""
+    lathe(b, pot, x, y, [(0.26, z), (0.3, z + 0.1), (0.3, z + 0.42), (0.36, z + 0.5)], 8)
+    b.cyl("Oak3", x, y, 0.045, z + 0.5, z + h * 0.55, n=5)
+    lathe(b, "Green2", x, y, [(0.12, z + h * 0.45), (0.42, z + h * 0.62), (0.2, z + h * 0.78), (0.36, z + h * 0.9), (0.14, z + h), (0.02, z + h * 1.04)], 7)
+
+
+RED_PANES = ("PaneBlue", "PaneRed", "PaneGold", "PaneGreen", "PaneBlue", "PaneWhite", "PaneRed")
+def reduta_in(b):
+    """The Reduta concert hall: parquet, red velvet seats, the stage and the gilded Rieger-Kloss organ."""
+    W, D, TOP, SIDE = 13.0, 22.0, 17.6, 10.8
+    b.box("Base", -W - 0.6, W + 0.6, -0.8, D + 0.6, -0.8, -0.02)
+    floor(b, -W, W, 0, D, 0.0, "Oak", "Oak2", 1.4)
+    for x in (-W - 0.5, W):
+        b.box("Wall", x, x + 0.5, 0, D, 0, SIDE)
+
+    # ---- the back wall: the organ in its arched recess, between stained-glass windows and mirrors
+    back = Wall(b, (-W, D), (W, D))
+    back.rect("Wall", 0, back.len, 0, TOP, -0.6, 0)
+    back.rect("White", 0, back.len, 0, 1.3, 0, 0.14)
+    back.rect("Gold", 0, back.len, 1.3, 1.4, 0, 0.17)
+    m = W
+    ab = arc(m, 9.6, 12.6, 16)
+    sheet(back, "Recess", [(m - 4.8, 1.4), (m + 4.8, 1.4), *ab[::-1]], 0.04)
+    arch_ring(back, "Gold", ab, 0.34, 0, 0.22)
+    for k in (-1, 1):
+        s = m + k * 5.28
+        back.rect("White", s - 0.36, s + 0.36, 0, 14.2, 0, 0.34)
+        gilt(back, s - 0.2, s + 0.2, 1.6, 13.6, 0.35, 0.06)
+        back.rect("Gold", s - 0.46, s + 0.46, 14.05, 14.38, 0, 0.44)
+        rocaille(back, s, 15.0, 0.56, 0.42)
+    for a, c in ((0.0, m - 5.7), (m + 5.7, back.len)):
+        back.rect("White", a, c, 11.0, 11.55, 0, 0.3)
+        back.rect("Gold", a, c, 11.55, 11.67, 0, 0.36)
+    for k in (-1, 1):
+        s = m + k * 9.45
+        window(back, s, 2.2, 4.3, 9.4, "Gold", "PaneWhite", 10, 0, 0.26, 0.12, None, RED_PANES, 12)
+        disc(back, "Gold", s, 10.72, 0.16, 0.14, 8)
+        arched_mirror(back, m + k * 11.95, 1.3, 1.9, 5.6, 0.12)
+        rocaille(back, m + k * 11.95, 6.72, 0.5, 0.34)
+    # the organ: white and gold case, gilded pipes in three towers
+    ob = 6.15
+    back.rect("White", m - 4.98, m + 4.98, ob, ob + 1.15, 0, 1.0)
+    back.rect("Gold", m - 4.98, m + 4.98, ob + 1.15, ob + 1.28, 0, 1.06)
+    for sx in (-3.56, 0.0, 3.56):
+        gilt(back, m + sx - 0.9, m + sx + 0.9, ob + 0.24, ob + 0.9, 1.06, 0.06)
+    for a, c, hi, lo, n in ((-4.5, -2.5, 13.9, 10.8, 8), (-1.8, 1.8, 15.75, 12.9, 11), (2.5, 4.5, 13.9, 10.8, 8)):
+        pipes(back, "PipeGilt", m + a, m + c, ob + 1.3, n, hi, lo, 0.82)
+        back.rect("White", m + a - 0.16, m + c + 0.16, hi + 0.05, hi + 0.42, 0, 1.02)
+        back.rect("Gold", m + a - 0.16, m + c + 0.16, hi + 0.42, hi + 0.53, 0, 1.1)
+        back.rect("Gold", m + a - 0.02, m + c + 0.02, ob + 1.3, ob + 1.42, 0, 0.92)
+        px, py, _ = back.p(m + (a + c) / 2, hi + 0.53, 0.5)
+        b.cone("Gold", [(px + 0.13 * math.cos(2 * pi * j / 4), py, hi + 0.53) for j in range(4)], (px, py, hi + 1.08))
+    for a, c in ((-4.98, -4.5), (-2.5, -1.8), (1.8, 2.5), (4.5, 4.98)):
+        back.rect("White", m + a, m + c, ob + 1.28, 14.2, 0, 1.08)
+        gilt(back, m + a + 0.09, m + c - 0.09, ob + 1.55, 13.85, 1.09, 0.05)
+        back.rect("Gold", m + a - 0.05, m + c + 0.05, 14.2, 14.44, 0, 1.14)
+    rocaille(back, m, 16.78, 0.5, 0.62)
+    for k in (-1, 0, 1):
+        arched_mirror(back, m + k * 3.05, 2.0, 1.9, 4.5, 0.1)
+        disc(back, "Gold", m + k * 3.05, 5.86, 0.15, 0.2, 8)
+
+    # ---- the side walls: white pilasters, mirrors, stained glass and wall lights
+    left = Wall(b, (-W, 0), (-W, D))
+    right = Wall(b, (W, D), (W, 0))
+    for g in (left, right):
+        g.rect("White", 0, D, 0, 1.3, 0, 0.12)
+        g.rect("Gold", 0, D, 1.3, 1.4, 0, 0.15)
+        g.rect("White", 0, D, 10.15, SIDE, 0, 0.24)
+        g.rect("Gold", 0, D, 10.06, 10.16, 0, 0.29)
+        for q in (1.3, 6.2, 11.1, 16.0, 20.7):
+            g.rect("White", q - 0.34, q + 0.34, 1.4, 10.06, 0, 0.2)
+            g.rect("Gold", q - 0.42, q + 0.42, 9.86, 10.06, 0, 0.29)
+            g.rect("Gold", q - 0.4, q + 0.4, 1.4, 1.58, 0, 0.26)
+            gilt(g, q - 0.2, q + 0.2, 2.0, 9.4, 0.21, 0.05)
+        for q in (3.75, 13.55):
+            arched_mirror(g, q, 2.1, 1.9, 5.8, 0.14)
+            rocaille(g, q, 7.7, 0.55, 0.36)
+            disc(g, "Lamp", q, 4.55, 0.13, 0.3, 8)
+        for q in (8.65, 18.35):
+            window(g, q, 2.1, 3.3, 7.9, "Gold", "PaneWhite", 10, 0, 0.24, 0.12, None, RED_PANES, 12)
+    # ---- the stage, with its gilded front, the grand piano, harp and players
+    sx0, sx1, sy0, sz = -9.6, 9.6, 15.1, 0.94
+    b.box("Oak3", sx0, sx1, sy0, D - 0.05, 0, sz - 0.08)
+    b.box("Stage", sx0 - 0.05, sx1 + 0.05, sy0 - 0.06, D - 0.02, sz - 0.08, sz)
+    b.box("Gold", sx0 - 0.07, sx1 + 0.07, sy0 - 0.09, sy0 - 0.04, sz - 0.16, sz + 0.02)
+    for cx in (-8.4, -5.6, 5.6, 8.4):
+        b.box("White", cx - 1.15, cx + 1.15, sy0 - 0.05, sy0 - 0.01, 0.14, sz - 0.22)
+        b.box("Gold", cx - 1.25, cx + 1.25, sy0 - 0.06, sy0 - 0.02, sz - 0.22, sz - 0.14)
+        b.box("Gold", cx - 1.25, cx + 1.25, sy0 - 0.06, sy0 - 0.02, 0.06, 0.14)
+    for i in range(3):
+        b.box("Oak3", -2.35, 2.35, 14.1 + i * 0.34, sy0 + 0.05, 0, (i + 1) * 0.31)
+        b.box("Carpet", -1.15, 1.15, 14.05 + i * 0.34, sy0 + 0.05, 0, (i + 1) * 0.31 + 0.012)
+    b.box("Oak3", -0.5, 0.5, 15.6, 16.6, sz, sz + 0.2)
+    person(b, 0, 16.1, sz + 0.2, "Black", high=1.78)
+    grand_piano(b, -4.0, 18.4, sz)
+    b.chair(-5.95, 18.4, 0, "Oak3", "Red")
+    person(b, -5.8, 18.4, sz, "Ink", high=1.62)
+    harp(b, 3.9, 18.25, sz)
+    b.chair(4.75, 18.25, 2, "Oak3", "Red")
+    person(b, 4.7, 18.25, sz, "Black", high=1.6)
+    for x, y, robe in ((-1.7, 18.75, "Black"), (-0.35, 17.95, "Ink"), (0.95, 18.8, "Black"), (2.0, 17.75, "Red2")):
+        b.chair(x, y, 3, "Oak3", "Red")
+        person(b, x, y - 0.04, sz, robe, high=1.62)
+        music_stand(b, x, y - 0.62, sz)
+    for k in (-1, 1):
+        x = k * 8.85
+        lathe(b, "Gold", x, 15.65, [(0.24, sz), (0.19, sz + 0.1), (0.07, sz + 0.35), (0.09, sz + 1.0), (0.22, sz + 1.15), (0.26, sz + 1.25), (0.04, sz + 1.32)], 8)
+        lathe(b, "Lamp", x, 15.65, [(0.14, sz + 1.32), (0.26, sz + 1.5), (0.22, sz + 1.72), (0.03, sz + 1.84)], 8)
+
+    # ---- red velvet seating in two centre blocks and two outer blocks
+    xs = [k * (1.23 + 0.64 * i) for i in range(5) for k in (-1, 1)] + [k * (5.25 + 0.64 * i) for i in range(7) for k in (-1, 1)]
+    for r in range(11):
+        for x in xs:
+            b.chair(x, 2.75 + r * 1.08, 1, "Oak3", "Red")
+    b.quad("Carpet", [(-0.85, 0, 0.012), (0.85, 0, 0.012), (0.85, 14.1, 0.012), (-0.85, 14.1, 0.012)])
+    for k in (-1, 1):
+        for a, c in ((4.15, 4.94), (10.5, 11.75)):
+            b.quad("Carpet", [(k * a, 0, 0.012), (k * c, 0, 0.012), (k * c, 14.1, 0.012), (k * a, 14.1, 0.012)])
+
+    # ---- lights, entrance, poster and potted trees
+    chandelier(b, 0, 6.4, 10.6, 1.5, 4.4, 10)
+    chandelier(b, 0, 11.3, 10.2, 1.3, 4.6, 8)
+    for k in (-1, 1):
+        chandelier(b, k * 6.3, 17.3, 9.3, 0.72, 4.6, 6)
+        plant(b, k * 8.6, 1.1, 0, 1.7)
+        x = k * 1.95
+        lathe(b, "Gold", x, 0.35, [(0.26, 0), (0.2, 0.08), (0.09, 0.3), (0.07, 1.0), (0.16, 1.25), (0.2, 1.34), (0.06, 1.42)], 8)
+        lathe(b, "Lamp", x, 0.35, [(0.11, 1.42), (0.24, 1.6), (0.22, 1.82), (0.04, 1.95)], 8)
+    b.doorway(0, -0.45, "u", 1.8, 3.4)
+    ps = Wall(b, (-9.45, 1.55), (-7.15, 1.55))
+    for s in (0.3, 2.0):
+        ps.rect("Oak3", s - 0.06, s + 0.06, 0, 2.3, 0, 0.07)
+    ps.rect("Gold", 0.1, 2.2, 0.75, 2.35, 0.02, 0.11)
+    sheet(ps, "Poster", [(0.22, 0.87), (2.08, 0.87), (2.08, 2.23), (0.22, 2.23)], 0.12)
+    for i, w in enumerate((1.3, 0.95, 1.1)):
+        ps.rect("Red2", 0.42, 0.42 + w, 1.95 - i * 0.28, 2.07 - i * 0.28, 0.12, 0.135)
+    ps.rect("Ink", 0.42, 1.2, 1.18, 1.25, 0.12, 0.135)
+    ps.rect("Ink", 0.42, 1.0, 1.0, 1.06, 0.12, 0.135)
+    b.box("Oak3", -9.32, -8.92, 1.45, 1.65, 0, 0.06)
+    b.box("Oak3", -7.68, -7.28, 1.45, 1.65, 0, 0.06)
+
+
+REDUTA = mats(
+    Wall="e9d6ae", White="fbf6ea", Gold=("d9a63a", 0.15, 0.35, 0.55), Oak="b47c48", Oak2="9c6736", Oak3="5a3820", Stage=("bb8c56", 0, 0.55, 0),
+    Carpet="8f1c24", Red="a92330", Red2="9c2430", Black="1b1a1c", Ink="3a302a", Iron="3a3d40", Steel=("b9c0c4", 0, 0.3, 0.75),
+    PipeGilt=("e7b94e", 0, 0.28, 0.8), Mirror=("b9ccd6", 0.22, 0.1, 0.3), Recess="2a4450", PaneBlue=("2f62c8", 0.55), PaneRed=("c4283a", 0.55),
+    PaneGold=("eab03a", 0.55), PaneGreen=("2f9a52", 0.5), PaneWhite=("e6ecd8", 0.5), Crystal=("f2e6c4", 0.4), Flame=("ffd27a", 1.0),
+    Lamp=("fff0c8", 0.9), Skin="d8ad8a", Paper="f4ecd8", Poster="e9dcc0", Green2="2f5a3a", Base="6d6152",
+)
+def bone(b, mat, p0, p1, r0, r1, n=6):
+    """A tapered round limb between two points."""
+    A, C = Vector(p0), Vector(p1)
+    d = C - A
+    if d.length < 1e-6:
+        return
+    d.normalize()
+    ref = Vector((0, 0, 1)) if abs(d.z) < 0.9 else Vector((1, 0, 0))
+    u = d.cross(ref).normalized()
+    v = d.cross(u).normalized()
+    ring = lambda c, r: [tuple(c + (u * math.cos(2 * pi * k / n) + v * math.sin(2 * pi * k / n)) * r) for k in range(n)]
+    b.solid(mat, ring(A, r0) + ring(C, r1), [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)] + [tuple(range(n)), tuple(range(n, 2 * n))], True)
+
+
+def loft_rings(b, mat, rings):
+    """A closed body through a list of rings of equal point count."""
+    n = len(rings[0])
+    verts = [p for r in rings for p in r]
+    faces = [tuple(range(n)), tuple(range(len(verts) - n, len(verts)))]
+    for j in range(len(rings) - 1):
+        a = j * n
+        for k in range(n):
+            faces.append((a + k, a + (k + 1) % n, a + n + (k + 1) % n, a + n + k))
+    b.solid(mat, verts, faces, True)
+
+
+def fin(b, mat, pts, c, thick=0.05, plane="xz"):
+    """A thin fin: polygon pts in the xz plane about y=c, or in xy about z=c."""
+    if plane == "xz":
+        a = [(p[0], c - thick / 2, p[1]) for p in pts]
+        d = [(p[0], c + thick / 2, p[1]) for p in pts]
+    else:
+        a = [(p[0], p[1], c - thick / 2) for p in pts]
+        d = [(p[0], p[1], c + thick / 2) for p in pts]
+    n = len(pts)
+    b.solid(mat, a + d, [tuple(range(n)), tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)], True)
+
+
+def rail(b, mat, x, y0, z0, y1, z1, w=0.18, t=0.12):
+    """A sloping handrail or stringer running along y in the plane x."""
+    dy, dz = y1 - y0, z1 - z0
+    L = math.hypot(dy, dz)
+    ny, nz = -dz / L * t / 2, dy / L * t / 2
+    sec = lambda y, z: [(x - w / 2, y - ny, z - nz), (x + w / 2, y - ny, z - nz), (x + w / 2, y + ny, z + nz), (x - w / 2, y + ny, z + nz)]
+    b.solid(mat, sec(y0, z0) + sec(y1, z1), [(i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i) for i in range(4)] + [(0, 1, 2, 3), (4, 5, 6, 7)], True)
+
+
+def crystal(b, mat, x, y, z, r, h, cx=0.0, cy=0.0):
+    """A hexagonal crystal standing on z, its point leaning to (cx, cy)."""
+    b.cyl(mat, x, y, r * 0.8, z, z + h * 0.68, r, 6)
+    b.cone(mat, [(*p, z + h * 0.68) for p in b.ngon(6, r, x, y)], (x + cx, y + cy, z + h))
+
+
+def cluster(b, x, y, z, r, h, mats, seed=1, count=9):
+    """A cluster of crystals growing from a rock base."""
+    rng = random.Random(seed)
+    lathe(b, "Rock", x, y, [(r * 1.05, z), (r * 1.0, z + 0.06 * h), (r * 0.72, z + 0.14 * h)], 9)
+    for i in range(count):
+        a = 2 * pi * i / count + rng.uniform(-0.3, 0.3)
+        d = 0.0 if i == 0 else r * 0.62 * rng.uniform(0.3, 0.9)
+        cr = r * rng.uniform(0.24, 0.4) * (1.2 if i == 0 else 1.0)
+        ch = h * rng.uniform(0.45, 0.85) * (1.3 if i == 0 else 1.0)
+        crystal(b, mats[i % len(mats)], x + d * math.cos(a), y + d * math.sin(a), z + 0.06 * h, cr, ch, -0.3 * d * math.cos(a), -0.3 * d * math.sin(a))
+
+
+def minerals_table(b, x, y, z, w=2.3, deep=1.0, high=1.55, seed=2):
+    """A low glass case of small colourful minerals on two steps."""
+    case(b, x, y, z, w, high, deep)
+    cols = ("Amethyst", "Emerald", "Azurite", "Quartz", "Amber", "Sulphur", "Jewel", "Pearl")
+    rng = random.Random(seed)
+    for row, (yy, n) in enumerate(((y - 0.22, 5), (y + 0.14, 4))):
+        b.box("White", x - w / 2 + 0.1, x + w / 2 - 0.1, yy - 0.12, yy + 0.14, z + 0.95 + row * 0.12, z + 0.99 + row * 0.12)
+        for i in range(n):
+            px = x - (n - 1) * 0.19 / 2 + i * 0.19 + rng.uniform(-0.02, 0.02)
+            crystal(b, cols[(row * 4 + i + seed) % len(cols)], px, yy, z + 0.99 + row * 0.12, rng.uniform(0.045, 0.07), rng.uniform(0.13, 0.22), rng.uniform(-0.03, 0.03))
+    b.box("Gold", x - w / 2 + 0.25, x + w / 2 - 0.25, y - deep / 2 - 0.015, y - deep / 2 + 0.005, z + 0.6, z + 0.74)
+
+
+def column(b, x, y, top, r=0.62):
+    """A tall marble column with base, gilded capital and abacus."""
+    b.box("Stone", x - r - 0.32, x + r + 0.32, y - r - 0.32, y + r + 0.32, 0, 0.28)
+    lathe(b, "White", x, y, [(r + 0.28, 0.28), (r + 0.24, 0.44), (r + 0.06, 0.56), (r, 0.68)], 12)
+    b.cyl("Column", x, y, r, 0.68, top - 0.55, r * 0.86, 16)
+    lathe(b, "White", x, y, [(r * 0.86, top - 0.55), (r * 0.95, top - 0.36), (r * 0.9, top - 0.25)], 12)
+    lathe(b, "Gold", x, y, [(r * 0.9, top - 0.25), (r * 1.08, top - 0.12), (r * 1.14, top)], 12)
+    b.box("White", x - r - 0.22, x + r + 0.22, y - r - 0.22, y + r + 0.22, top, top + 0.24)
+def sturgeon(b, x, y, z, L, mat="Sturgeon", belly="Belly"):
+    """A beluga sturgeon (vyza) of length L, head to the west, in a dry glass tank."""
+    x0 = x - L / 2
+    stations = ((0.0, 0.025), (0.06, 0.11), (0.14, 0.255), (0.28, 0.42), (0.45, 0.5), (0.62, 0.4), (0.78, 0.22), (0.9, 0.115), (1.0, 0.055))
+    n = 8
+    rings = []
+    for t, r in stations:
+        rings.append([(x0 + t * L, y + r * 0.86 * math.cos(2 * pi * k / n), z + r * 1.04 * math.sin(2 * pi * k / n)) for k in range(n)])
+    loft_rings(b, mat, rings)
+    xt = x0 + L
+    # tail fin, longer above than below
+    fin(b, mat, [(xt - 0.12, z + 0.0), (xt - 0.05, z + 0.09), (xt + 0.62, z + 0.72), (xt + 0.38, z + 0.30), (xt + 0.16, z + 0.04), (xt + 0.2, z - 0.02)], y, 0.055)
+    fin(b, mat, [(xt - 0.12, z - 0.0), (xt - 0.05, z - 0.09), (xt + 0.46, z - 0.5), (xt + 0.3, z - 0.22), (xt + 0.16, z - 0.04)], y, 0.05)
+    # dorsal, anal and paired pectoral fins
+    xd = x0 + 0.68 * L
+    fin(b, mat, [(xd - 0.42, z + 0.32), (xd + 0.16, z + 0.34), (xd + 0.26, z + 0.62), (xd - 0.2, z + 0.5)], y, 0.05)
+    xa = x0 + 0.8 * L
+    fin(b, mat, [(xa - 0.32, z - 0.2), (xa + 0.08, z - 0.16), (xa + 0.16, z - 0.46), (xa - 0.18, z - 0.36)], y, 0.045)
+    xp = x0 + 0.22 * L
+    for k in (-1, 1):
+        fin(b, mat, [(xp - 0.22, y + k * 0.3), (xp - 0.82, y + k * 0.98), (xp - 0.42, y + k * 1.0), (xp + 0.14, y + k * 0.36)], z - 0.08, 0.05, "xy")
+    # pale bony scutes along the back and flanks, eye, and four barbels
+    for t, r in stations[2:8]:
+        for k in (-1, 0, 1):
+            qx = x0 + t * L
+            if k == 0:
+                b.box("Scute", qx - 0.06, qx + 0.06, y - 0.03, y + 0.03, z + r * 1.04 - 0.01, z + r * 1.04 + 0.05)
+            else:
+                yy = y + k * r * 0.86
+                b.box("Scute", qx - 0.06, qx + 0.06, yy - 0.03 * k, yy + 0.03 * k, z - 0.02, z + 0.12)
+    for k in (-1, 1):
+        b.box("Ink", x0 + 0.085 * L - 0.03, x0 + 0.085 * L + 0.03, y + k * 0.12 - 0.015, y + k * 0.12 + 0.015, z + 0.02, z + 0.065)
+        for dx, dy in ((0.5, 0.06), (0.42, 0.02)):
+            b.box(mat, x0 + dx - 0.012, x0 + dx + 0.012, y + k * dy - 0.012, y + k * dy + 0.012, z - 0.36, z - 0.12)
+
+
+def tank(b, x0, x1, y0, y1, z0, h, label=True):
+    """A glass display tank: dark plinth, iron frame and a blue back panel."""
+    b.box("Plinth", x0, x1, y0, y1, 0, z0 - 0.1)
+    b.box("Stone", x0 - 0.09, x1 + 0.09, y0 - 0.09, y1 + 0.09, z0 - 0.1, z0)
+    for xx in (x0 + 0.06, x1 - 0.06):
+        for yy in (y0 + 0.06, y1 - 0.06):
+            b.box("Iron", xx - 0.05, xx + 0.05, yy - 0.05, yy + 0.05, z0, z0 + h)
+    for xx0, xx1, yy0, yy1 in ((x0, x1, y0, y0 + 0.05), (x0, x1, y1 - 0.05, y1), (x0, x0 + 0.05, y0, y1), (x1 - 0.05, x1, y0, y1)):
+        b.box("Iron", xx0, xx1, yy0, yy1, z0 + h - 0.12, z0 + h)
+    b.quad("Tank", [(x0 + 0.05, y1 - 0.07, z0), (x1 - 0.05, y1 - 0.07, z0), (x1 - 0.05, y1 - 0.07, z0 + h - 0.12), (x0 + 0.05, y1 - 0.07, z0 + h - 0.12)])
+    if label:
+        b.box("Gold", x0 + 0.55, x0 + 1.95, y0 - 0.035, y0 - 0.005, 0.32, 0.72)
+        b.box("Ink", x0 + 0.75, x0 + 1.75, y0 - 0.045, y0 - 0.03, 0.54, 0.61)
+        b.box("Ink", x0 + 0.75, x0 + 1.45, y0 - 0.045, y0 - 0.03, 0.42, 0.47)
+
+
+def mammoth(b, x, y, z, s=0.95):
+    """A mounted woolly mammoth skeleton facing west (-x); x, y is the middle of its back, z the feet."""
+    B, I = "Bone", "Ivory"
+    hx = x - 1.85 * s
+    spine = [(x + 2.0 * s, z + 1.95 * s), (x + 1.1 * s, z + 2.3 * s), (x + 0.1 * s, z + 2.52 * s), (x - 0.9 * s, z + 2.55 * s), (hx + 0.55 * s, z + 2.4 * s)]
+    for (xa, za), (xb, zb) in zip(spine, spine[1:]):
+        bone(b, B, (xa, y, za), (xb, y, zb), 0.17 * s, 0.15 * s, 6)
+    bone(b, B, (x + 1.75 * s, y, z + 1.95 * s), (x + 2.1 * s, y, z + 1.55 * s), 0.2 * s, 0.11 * s, 6)
+    bone(b, B, (x + 2.1 * s, y, z + 1.75 * s), (x + 2.55 * s, y, z + 1.1 * s), 0.055 * s, 0.03 * s, 5)
+    # skull with its high dome and the trunk base
+    bone(b, B, (hx + 0.75 * s, y, z + 2.38 * s), (hx + 0.15 * s, y, z + 2.62 * s), 0.24 * s, 0.42 * s, 8)
+    bone(b, B, (hx + 0.15 * s, y, z + 2.62 * s), (hx - 0.38 * s, y, z + 2.5 * s), 0.42 * s, 0.34 * s, 8)
+    bone(b, B, (hx - 0.38 * s, y, z + 2.42 * s), (hx - 0.62 * s, y, z + 1.92 * s), 0.3 * s, 0.2 * s, 7)
+    bone(b, B, (hx - 0.62 * s, y, z + 1.92 * s), (hx - 0.66 * s, y, z + 1.42 * s), 0.2 * s, 0.14 * s, 7)
+    for k in (-1, 1):
+        b.box("Ink", hx - 0.14 * s, hx - 0.04 * s, y + k * 0.36 * s - 0.03 * s, y + k * 0.36 * s + 0.03 * s, z + 2.32 * s, z + 2.46 * s)
+        path = [(hx - 0.48 * s, y + k * 0.26 * s, z + 1.72 * s), (hx - 1.05 * s, y + k * 0.56 * s, z + 1.32 * s), (hx - 1.78 * s, y + k * 0.66 * s, z + 1.28 * s),
+                (hx - 2.35 * s, y + k * 0.52 * s, z + 1.7 * s), (hx - 2.62 * s, y + k * 0.34 * s, z + 2.3 * s), (hx - 2.5 * s, y + k * 0.2 * s, z + 2.72 * s)]
+        for i, (p, q) in enumerate(zip(path, path[1:])):
+            bone(b, I, p, q, (0.16, 0.15, 0.13, 0.11, 0.08)[i] * s, (0.15, 0.13, 0.11, 0.08, 0.035)[i] * s, 7)
+    for i in range(8):
+        xr = x - 0.85 * s + i * 0.36 * s
+        zt = z + (2.38 - 0.03 * abs(i - 2)) * s
+        for k in (-1, 1):
+            pts = [(xr, y + k * 0.12 * s, zt), (xr, y + k * 0.58 * s, zt - 0.3 * s), (xr, y + k * 0.72 * s, zt - 0.95 * s), (xr, y + k * 0.52 * s, zt - 1.45 * s), (xr, y + k * 0.2 * s, zt - 1.62 * s)]
+            for j, (p, q) in enumerate(zip(pts, pts[1:])):
+                bone(b, B, p, q, (0.085 - 0.008 * j) * s, (0.078 - 0.008 * j) * s, 5)
+    for k in (-1, 1):
+        bone(b, B, (x - 0.8 * s, y + k * 0.5 * s, z + 2.3 * s), (x - 0.55 * s, y + k * 0.66 * s, z + 1.65 * s), 0.16 * s, 0.11 * s, 5)
+        for xl, top, knee, foot, bend in ((-0.72, 2.05, 1.3, 0.3, 0.08), (1.25, 1.95, 1.15, 0.3, -0.06)):
+            px = x + xl * s
+            yl = y + k * 0.46 * s
+            bone(b, B, (px, yl, z + top * s), (px + bend * s, yl, z + knee * s), 0.2 * s, 0.13 * s, 6)
+            bone(b, B, (px + bend * s, yl, z + knee * s), (px, yl, z + 0.16 * s), 0.13 * s, 0.105 * s, 6)
+            b.box(B, px - 0.24 * s, px + 0.28 * s, yl - 0.2 * s, yl + 0.2 * s, z, z + 0.16 * s)
+def bear(b, x, y, z, s=1.0, d=1):
+    """A brown bear on all fours, head towards +x (d=1) or -x (d=-1)."""
+    F, F2, N = "Fur", "Fur2", "Black"
+    X = lambda u: x + d * u * s
+    bone(b, F, (X(0.95), y, z + 0.92 * s), (X(0.3), y, z + 1.02 * s), 0.44 * s, 0.56 * s, 8)
+    bone(b, F, (X(0.3), y, z + 1.02 * s), (X(-0.45), y, z + 1.05 * s), 0.56 * s, 0.5 * s, 8)
+    bone(b, F, (X(-0.45), y, z + 1.05 * s), (X(-0.78), y, z + 1.22 * s), 0.42 * s, 0.3 * s, 8)
+    bone(b, F, (X(-0.78), y, z + 1.24 * s), (X(-1.22), y, z + 1.22 * s), 0.3 * s, 0.2 * s, 8)
+    bone(b, F2, (X(-1.2), y, z + 1.24 * s), (X(-1.42), y, z + 1.14 * s), 0.18 * s, 0.08 * s, 7)
+    b.box(N, min(X(-1.48), X(-1.4)), max(X(-1.48), X(-1.4)), y - 0.07 * s, y + 0.07 * s, z + 1.12 * s, z + 1.2 * s)
+    for k in (-1, 1):
+        b.cyl(F2, X(-0.88), y + k * 0.25 * s, 0.1 * s, z + 1.44 * s, z + 1.6 * s, 0.05 * s, 6)
+        for xl, r in ((X(-0.45), 0.2 * s), (X(0.7), 0.23 * s)):
+            bone(b, F, (xl, y + k * 0.32 * s, z + 0.72 * s), (xl, y + k * 0.34 * s, z + 0.06 * s), r, r * 0.85, 7)
+            b.box(F2, xl - 0.2 * s, xl + 0.18 * s, y + k * 0.34 * s - 0.15 * s, y + k * 0.34 * s + 0.15 * s, z, z + 0.11 * s)
+
+
+def stag(b, x, y, z, s=1.0, d=1, antlers=True):
+    """A red deer stag standing, antlers lifted, head towards +x (d=1) or -x (d=-1)."""
+    F, F2, B = "Fur2", "Fur", "Bone"
+    X = lambda u: x + d * u * s
+    bone(b, F, (X(0.62), y, z + 0.92 * s), (X(-0.55), y, z + 0.98 * s), 0.3 * s, 0.27 * s, 8)
+    bone(b, F, (X(-0.5), y, z + 0.98 * s), (X(-0.78), y, z + 1.42 * s), 0.2 * s, 0.14 * s, 7)
+    bone(b, F, (X(-0.82), y, z + 1.5 * s), (X(-1.12), y, z + 1.34 * s), 0.17 * s, 0.09 * s, 7)
+    b.box("Black", min(X(-1.14), X(-1.08)), max(X(-1.14), X(-1.08)), y - 0.06 * s, y + 0.06 * s, z + 1.36 * s, z + 1.42 * s)
+    for k in (-1, 1):
+        for xl in (X(-0.42), X(0.52)):
+            bone(b, F2, (xl, y + k * 0.14 * s, z + 0.84 * s), (xl, y + k * 0.15 * s, z + 0.4 * s), 0.075 * s, 0.05 * s, 5)
+            bone(b, F2, (xl, y + k * 0.15 * s, z + 0.4 * s), (xl, y + k * 0.15 * s, z), 0.05 * s, 0.04 * s, 5)
+        if antlers:
+            bone(b, B, (X(-0.86), y + k * 0.09 * s, z + 1.62 * s), (X(-0.82), y + k * 0.28 * s, z + 2.12 * s), 0.035 * s, 0.028 * s, 5)
+            bone(b, B, (X(-0.82), y + k * 0.28 * s, z + 2.12 * s), (X(-1.12), y + k * 0.42 * s, z + 2.4 * s), 0.028 * s, 0.02 * s, 5)
+            bone(b, B, (X(-0.84), y + k * 0.24 * s, z + 2.05 * s), (X(-1.18), y + k * 0.18 * s, z + 2.18 * s), 0.025 * s, 0.018 * s, 5)
+            bone(b, B, (X(-0.82), y + k * 0.28 * s, z + 2.12 * s), (X(-0.5), y + k * 0.36 * s, z + 2.34 * s), 0.025 * s, 0.018 * s, 5)
+
+
+def chamois(b, x, y, z, s=0.85, d=-1):
+    """A small chamois standing on a rock, head towards +x (d=1) or -x (d=-1)."""
+    F, F2, B, N = "Fur", "Fur2", "Bone", "Black"
+    X = lambda u: x + d * u * s
+    bone(b, F, (X(-0.35), y, z + 0.72 * s), (X(0.38), y, z + 0.76 * s), 0.2 * s, 0.18 * s, 7)
+    bone(b, F, (X(0.36), y, z + 0.78 * s), (X(0.5), y, z + 1.12 * s), 0.13 * s, 0.09 * s, 6)
+    bone(b, F, (X(0.5), y, z + 1.14 * s), (X(0.68), y, z + 1.06 * s), 0.1 * s, 0.055 * s, 6)
+    bone(b, F, (X(-0.4), y, z + 0.74 * s), (X(-0.56), y, z + 0.92 * s), 0.07 * s, 0.04 * s, 5)
+    for k in (-1, 1):
+        for xl in (X(-0.24), X(0.3)):
+            bone(b, F2, (xl, y + k * 0.1 * s, z + 0.66 * s), (xl, y + k * 0.1 * s, z), 0.05 * s, 0.035 * s, 5)
+        bone(b, B, (X(0.54), y + k * 0.05 * s, z + 1.2 * s), (X(0.5), y + k * 0.1 * s, z + 1.45 * s), 0.02 * s, 0.012 * s, 4)
+        bone(b, B, (X(0.5), y + k * 0.1 * s, z + 1.45 * s), (X(0.56), y + k * 0.14 * s, z + 1.56 * s), 0.012 * s, 0.008 * s, 4)
+    b.box(N, X(0.66) - 0.025 * s, X(0.66) + 0.025 * s, y - 0.06 * s, y + 0.06 * s, z + 1.03 * s, z + 1.09 * s)
+
+
+def fir(b, x, y, z, H, r=None):
+    """A low-poly fir tree of total height H."""
+    r = r or H * 0.26
+    b.cyl("Trunk", x, y, 0.07 + 0.02 * H, z, z + H * 0.3, n=6)
+    for i in range(3):
+        zz = z + H * (0.18 + i * 0.19)
+        rr = r * (1.0 - i * 0.24)
+        b.cone("Fir" if i % 2 else "Fir2", [(*p, zz) for p in b.ngon(8, rr, x, y)], (x, y, z + H * (0.56 + 0.22 * i)))
+
+
+def ammonite(f, s, z, r, mat="Ammonite", d=0.06, turns=1.7, steps=22):
+    """A coiled ammonite fossil lying flat on a wall plane."""
+    r0 = lambda t: r * (0.04 + 0.72 * t)
+    wd = lambda t: r * (0.07 + 0.24 * t)
+    for k in range(steps):
+        t0, t1 = k / steps, (k + 1) / steps
+        a0, a1 = 2 * pi * turns * t0, 2 * pi * turns * t1
+        pts = [(r0(t0), a0), (r0(t0) + wd(t0), a0), (r0(t1) + wd(t1), a1), (r0(t1), a1)]
+        f.slab(mat, [(s + rr * math.cos(a), z + rr * math.sin(a)) for rr, a in pts], d, d + 0.04)
+MUSEUM_PANES = ("PaneBlue", "PaneWhite", "PaneGold", "PaneGreen", "PaneBlue", "PaneRed", "PaneWhite")
+
+
+def museum_in(b):
+    """The Natural History Museum hall: marble floor, columns, the grand staircase and gallery, minerals,
+    a woolly mammoth skeleton, a giant beluga sturgeon in its tank, and two dioramas under the gallery."""
+    W, D, TOP, SIDE = 17.0, 20.0, 16.2, 12.4
+    b.box("Base", -W - 0.6, W + 0.6, -0.8, D + 0.6, -0.8, -0.02)
+    floor(b, -W, W, 0, D, 0.0, "TileA", "TileB", 1.6)
+    for x in (-W - 0.5, W):
+        b.box("Wall", x, x + 0.5, 0, D, 0, SIDE)
+
+    # ---- back wall: three windows and the gilded medallion above the entablature
+    back = Wall(b, (-W, D), (W, D))
+    back.rect("Wall", 0, back.len, 0, TOP, -0.6, 0)
+    back.rect("Stone", 0, back.len, 0, 0.9, 0, 0.12)
+    back.rect("White", 0, back.len, 15.82, TOP, 0, 0.32)
+    back.rect("Gold", 0, back.len, 15.7, 15.82, 0, 0.38)
+    m = W
+    window(back, m, 5.0, 6.4, 9.4, "Gold", "PaneWhite", 14, 0, 0.34, 0.14, None, MUSEUM_PANES, 11)
+    back.rect("Gold", m - 0.06, m + 0.06, 6.4, 11.9, 0.05, 0.16)
+    back.rect("Gold", m - 2.5, m + 2.5, 9.34, 9.46, 0.05, 0.16)
+    for k in (-1, 1):
+        window(back, m + k * 8.4, 2.8, 6.3, 9.3, "Gold", "PaneWhite", 12, 0, 0.26, 0.13, None, MUSEUM_PANES, 10)
+        back.rect("Gold", m + k * 8.4 - 0.05, m + k * 8.4 + 0.05, 6.3, 10.7, 0.05, 0.15)
+        window(back, m + k * 13.6, 2.2, 6.6, 9.2, "Gold", "PaneWhite", 10, 0, 0.24, 0.12, None, MUSEUM_PANES, 9)
+        for px in (k * 3.55,):
+            back.rect("White", m + px - 0.32, m + px + 0.32, 4.04, 15.3, 0, 0.22)
+            back.rect("Gold", m + px - 0.42, m + px + 0.42, 14.98, 15.14, 0, 0.3)
+            back.rect("Gold", m + px - 0.38, m + px + 0.38, 4.14, 4.3, 0, 0.28)
+    disc(back, "Gold", m, 15.1, 0.7, 0.08, 16)
+    disc(back, "White", m, 15.1, 0.57, 0.11, 16)
+    disc(back, "Gold", m, 15.1, 0.25, 0.14, 8)
+
+    # ---- side walls: pilasters, tall windows, cornice
+    left = Wall(b, (-W, 0), (-W, D))
+    right = Wall(b, (W, D), (W, 0))
+    for g, flip in ((left, True), (right, False)):
+        sy = (lambda y: y) if flip else (lambda y: D - y)
+        g.rect("Stone", 0, D, 0, 1.05, 0, 0.12)
+        g.rect("White", 0, D, 1.05, 1.38, 0, 0.09)
+        g.rect("Gold", 0, D, 1.38, 1.46, 0, 0.12)
+        g.rect("White", 0, D, 11.78, SIDE, 0, 0.26)
+        g.rect("Gold", 0, D, 11.66, 11.78, 0, 0.32)
+        for y in (1.6, 9.1, 16.4):
+            q = sy(y)
+            g.rect("White", q - 0.36, q + 0.36, 1.46, 11.66, 0, 0.2)
+            g.rect("Gold", q - 0.44, q + 0.44, 11.44, 11.66, 0, 0.29)
+            g.rect("Gold", q - 0.42, q + 0.42, 1.46, 1.62, 0, 0.26)
+            gilt(g, q - 0.2, q + 0.2, 2.1, 10.8, 0.21, 0.05)
+        for y in (5.4, 12.2):
+            window(g, sy(y), 2.6, 3.6, 7.6, "Gold", "PaneWhite", 12, 0, 0.28, 0.13, None, MUSEUM_PANES, 11)
+            q = sy(y)
+            g.rect("Gold", q - 0.05, q + 0.05, 3.6, 8.9, 0.05, 0.16)
+        arched_mirror(g, sy(18.0), 1.5, 1.7, 2.8, 0.14)
+        disc(g, "Gold", sy(18.0), 3.25, 0.2, 0.2, 8)
+
+    # ---- four tall columns and their entablature
+    for cx in (-10.7, -4.9, 4.9, 10.7):
+        column(b, cx, 8.3, 13.1)
+    b.box("Stone", -11.95, 11.95, 7.68, 8.92, 13.34, 14.4)
+    ef = Wall(b, (-11.95, 7.68), (11.95, 7.68))
+    ef.rect("Gold", 0, ef.len, 13.36, 13.47, 0, 0.08)
+    ef.rect("White", 0, ef.len, 14.02, 14.3, 0, 0.12)
+    for i in range(19):
+        s = 0.55 + i * 1.28
+        ef.rect("White", s - 0.14, s + 0.14, 13.56, 13.98, 0, 0.07)
+    b.box("White", -12.25, 12.25, 7.58, 9.02, 14.4, 14.78)
+    b.box("Gold", -12.3, 12.3, 7.52, 7.58, 14.4, 14.52)
+    for i in range(28):
+        dx = -11.8 + i * 0.875
+        b.box("White", dx - 0.1, dx + 0.1, 7.42, 7.6, 14.52, 14.72)
+
+    # ---- the gallery over the middle of the hall (the side bays stay open to the back wall) and the staircase
+    GW = 11.6
+    b.box("Stone", -GW, GW, 14.04, D, 3.6, 4.04)
+    b.box("White", -GW, GW, 13.98, 14.04, 3.52, 4.12)
+    b.box("Gold", -GW, GW, 13.93, 13.99, 4.0, 4.12)
+    for k in (-1, 1):
+        b.box("White", k * GW - 0.05, k * GW + 0.05, 13.98, D, 3.52, 4.12)
+    b.quad("TileA", [(-GW, 14.04, 4.046), (GW, 14.04, 4.046), (GW, D - 0.01, 4.046), (-GW, D - 0.01, 4.046)])
+    n = 16
+    for i in range(n):
+        y0 = 9.6 + i * 0.28
+        z1 = (i + 1) * 0.2525
+        b.box("TileA" if i % 2 else "TileB", -3.3, 3.3, y0, y0 + 0.3, 0, z1)
+        b.box("Carpet", -1.15, 1.15, y0 - 0.01, y0 + 0.3, 0, z1 + 0.012)
+    for k in (-1, 1):
+        x = k * 3.28
+        rail(b, "White", x, 9.45, 0.42, 14.12, 4.62, 0.44, 0.36)
+        rail(b, "Gold", x, 9.45, 0.64, 14.12, 4.84, 0.5, 0.08)
+        b.box("White", x - 0.34, x + 0.34, 9.0, 9.68, 0, 1.35)
+        b.box("Stone", x - 0.42, x + 0.42, 8.92, 9.76, 0, 0.25)
+        b.box("Gold", x - 0.4, x + 0.4, 8.94, 9.74, 1.35, 1.45)
+        lathe(b, "Gold", x, 9.34, [(0.16, 1.45), (0.24, 1.52), (0.1, 1.62), (0.12, 1.7), (0.22, 1.76)], 8)
+        lathe(b, "Lamp", x, 9.34, [(0.14, 1.76), (0.28, 1.96), (0.24, 2.2), (0.03, 2.34)], 8)
+        px = k * 3.62
+        b.box("White", px - 0.32, px + 0.32, 14.06, 14.7, 4.04, 5.3)
+        b.box("Gold", px - 0.37, px + 0.37, 14.01, 14.75, 5.3, 5.4)
+        lathe(b, "Gold", px, 14.38, [(0.15, 5.4), (0.23, 5.5), (0.09, 5.62), (0.12, 5.72), (0.22, 5.8)], 8)
+        lathe(b, "Lamp", px, 14.38, [(0.14, 5.8), (0.29, 6.02), (0.25, 6.28), (0.03, 6.42)], 8)
+        a, c = sorted((k * 3.92, k * (GW - 0.08)))
+        b.box("White", a, c, 14.15, 14.33, 4.04, 4.17)
+        b.box("White", a, c, 14.12, 14.36, 4.93, 5.05)
+        b.box("Gold", a, c, 14.1, 14.14, 4.9, 4.94)
+        cnt = int((c - a - 0.3) / 0.46)
+        step = (c - a) / (cnt + 1)
+        for i in range(cnt):
+            lathe(b, "White", a + step * (i + 1), 14.24, [(0.075, 4.17), (0.13, 4.42), (0.055, 4.72), (0.085, 4.93)], 6)
+    b.quad("Carpet", [(-1.15, 0, 0.012), (1.15, 0, 0.012), (1.15, 9.6, 0.012), (-1.15, 9.6, 0.012)])
+    # ---- back-left open bay: a Carpathian forest diorama with a bear, a stag and a chamois
+    wl = Wall(b, (-16.6, 19.55), (-11.85, 19.55))
+    wl.rect("Sky", 0, wl.len, 0.7, 4.45, 0, 0.02)
+    wl.poly("Mountain", [(0, 2.9), (0.7, 3.8), (1.35, 3.3), (2.3, 4.15), (3.2, 3.45), (4.0, 3.9), (4.75, 3.2), (4.75, 2.2), (0, 2.2)], 0.02, 0.04)
+    for a, c, e in ((0.45, 3.58, 0.95), (2.02, 3.92, 2.58), (3.74, 3.78, 4.24)):
+        wl.slab("Snow", [(a, c - 0.2), ((a + e) / 2, c + 0.14), (e, c - 0.24), ((a + e) / 2, c - 0.06)], 0.04, 0.06)
+    wl.poly("Hill", [(0, 2.6), (0.9, 3.05), (1.8, 2.65), (2.7, 3.15), (3.6, 2.7), (4.75, 3.0), (4.75, 1.7), (0, 1.7)], 0.04, 0.06)
+    wl.poly("Hill2", [(0, 2.1), (1.0, 2.45), (2.1, 2.0), (3.2, 2.4), (4.2, 2.05), (4.75, 2.25), (4.75, 1.2), (0, 1.2)], 0.06, 0.08)
+    b.box("Oak3", -16.8, -11.65, 19.48, 19.72, 4.45, 4.74)
+    for x in (-16.86, -11.86):
+        b.box("Oak3", x - 0.12, x + 0.12, 19.46, 19.74, 0, 4.74)
+    b.box("Rock", -16.6, -11.85, 15.1, 19.55, 0, 0.68)
+    b.box("Hill2", -16.55, -11.9, 15.15, 19.5, 0.68, 0.78)
+    b.box("Rock", -16.35, -15.05, 17.45, 18.95, 0.78, 1.55)
+    b.box("Rock2", -16.2, -15.45, 17.75, 18.6, 1.55, 1.98)
+    fir(b, -16.3, 19.0, 0.78, 3.45, 0.78)
+    fir(b, -12.15, 19.05, 0.78, 3.1, 0.68)
+    fir(b, -15.35, 19.2, 0.78, 2.5, 0.52)
+    bear(b, -14.65, 17.35, 0.78, 0.8, 1)
+    stag(b, -12.85, 16.45, 0.78, 0.84, -1)
+    chamois(b, -15.88, 18.2, 1.98, 0.62, 1)
+    b.box("Gold", -16.55, -16.2, 14.62, 14.66, 0.95, 1.3)
+    b.box("Oak3", -16.42, -16.34, 14.64, 14.7, 0, 0.95)
+
+    # ---- back-right open bay: the rock strata of the "Story of Life on Earth", with fossils in the layers
+    wr = Wall(b, (11.85, 19.55), (16.6, 19.55))
+    wr.rect("Stone", 0, wr.len, 0.7, 4.45, 0, 0.02)
+    cols = ("Strata5", "Strata3", "Strata1", "Strata4", "Strata2", "Strata5")
+    for j, col in enumerate(cols):
+        zb = 0.8 + j * 0.6
+        zt = zb + 0.6
+        xs = [0.05 + 4.65 * i / 8 for i in range(9)]
+        top = [(s, zt + 0.075 * math.sin(s * 1.9 + j * 1.4)) for s in xs]
+        bot = [(s, zb + 0.075 * math.sin(s * 1.9 + (j - 1) * 1.4)) for s in xs[::-1]]
+        wr.poly(col, top + bot, 0.02 + 0.004 * j, 0.045 + 0.004 * j)
+    b.box("Oak3", 11.65, 16.8, 19.48, 19.72, 4.42, 4.72)
+    for x in (11.72, 16.72):
+        b.box("Oak3", x - 0.12, x + 0.12, 19.46, 19.74, 0, 4.72)
+    ammonite(wr, 1.55, 3.15, 0.8, "Ammonite", 0.1, 1.65, 24)
+    ammonite(wr, 3.0, 1.55, 0.42, "Ammonite", 0.1, 1.5, 16)
+    sheet(wr, "Fossil", [(2.35, 3.38), (4.05, 3.44), (4.05, 3.49), (2.35, 3.43)], 0.12)
+    for i in range(6):
+        q = 2.52 + i * 0.22
+        sheet(wr, "Fossil", [(q, 3.42), (q + 0.045, 3.42), (q - 0.02, 3.7), (q - 0.065, 3.7)], 0.125)
+        sheet(wr, "Fossil", [(q, 3.41), (q + 0.045, 3.41), (q - 0.02, 3.16), (q - 0.065, 3.16)], 0.125)
+    sheet(wr, "Fossil", [(4.02, 3.46), (4.42, 3.72), (4.28, 3.47), (4.42, 3.2)], 0.12)
+    disc(wr, "Ink", 2.45, 3.45, 0.045, 0.13, 8)
+    b.box("Plinth", 11.95, 16.5, 16.5, 19.4, 0, 0.5)
+    case(b, 14.2, 17.5, 0.5, 1.3, 1.8, 1.0)
+    cluster(b, 14.2, 17.5, 1.45, 0.32, 0.58, ("Amber", "Sulphur", "Quartz"), 11, 7)
+    b.box("Gold", 12.2, 13.5, 16.45, 16.48, 0.14, 0.38)
+
+    # ---- upper gallery: glass cases and visitors behind the balustrade
+    for x, y, mats_, seed in ((-8.9, 17.0, ("Amethyst", "Amethyst2", "Quartz"), 21), (-5.9, 17.5, ("Emerald", "Azurite"), 23),
+                              (8.8, 17.0, ("Quartz", "Crystal", "Amber"), 25), (5.9, 17.6, ("Azurite", "Amethyst"), 27)):
+        case(b, x, y, 4.046, 1.5, 2.05, 1.0)
+        cluster(b, x, y, 5.0, 0.34, 0.82, mats_, seed, 8)
+    for x, y, robe in ((-7.2, 15.35, "Red2"), (7.0, 15.3, "Blue"), (9.8, 15.9, "Green")):
+        person(b, x, y, 4.046, robe, high=1.72)
+    # ---- ground floor, west side: the mineral cases of "The Miracle of Nature"
+    for x, y, w, high, deep, mats_, seed, r, h in ((-12.5, 4.4, 1.9, 2.6, 1.15, ("Amethyst", "Amethyst2", "Quartz"), 3, 0.5, 1.1),
+                                                   (-14.9, 7.3, 1.5, 2.3, 1.05, ("Sulphur", "Amber", "Quartz"), 5, 0.4, 0.9),
+                                                   (-9.7, 6.6, 1.7, 2.4, 1.05, ("Emerald", "Azurite", "Quartz"), 7, 0.45, 0.95),
+                                                   (-16.1, 10.2, 1.2, 2.5, 0.9, ("Azurite", "Emerald"), 9, 0.3, 1.0)):
+        case(b, x, y, 0, w, high, deep)
+        cluster(b, x, y, 0.95, r, h, mats_, seed)
+        b.box("Gold", x - 0.5, x + 0.5, y - deep / 2 - 0.015, y - deep / 2 + 0.005, 0.62, 0.76)
+    minerals_table(b, -8.1, 3.6, 0, 2.4, 1.0, 1.55, 2)
+
+    # ---- ground floor, east side: the 6.7 m beluga sturgeon in its tank, and the woolly mammoth
+    tank(b, 5.3, 13.5, 3.5, 6.1, 0.95, 2.3)
+    sturgeon(b, 9.4, 4.8, 2.1, 6.7)
+    for x in (7.35, 10.95):
+        b.box("Iron", x - 0.07, x + 0.07, 4.73, 4.87, 0.95, 1.82)
+    b.box("Plinth", 5.8, 13.0, 9.5, 13.0, 0, 0.6)
+    b.box("Stone", 5.7, 13.1, 9.4, 13.1, 0.6, 0.74)
+    mammoth(b, 10.2, 11.25, 0.74, 1.0)
+    b.box("Gold", 6.25, 7.75, 9.47, 9.5, 0.24, 0.56)
+    b.box("Ink", 6.45, 7.55, 9.455, 9.47, 0.38, 0.43)
+    b.box("Ink", 6.45, 7.3, 9.455, 9.47, 0.29, 0.33)
+
+    # ---- entrance, lights, plants and visitors
+    b.doorway(0, -0.45, "u", 2.0, 3.8)
+    for k in (-1, 1):
+        x = k * 2.1
+        lathe(b, "Gold", x, 0.45, [(0.3, 0), (0.23, 0.09), (0.1, 0.34), (0.08, 1.05), (0.18, 1.32), (0.23, 1.42), (0.06, 1.5)], 8)
+        lathe(b, "Lamp", x, 0.45, [(0.12, 1.5), (0.27, 1.7), (0.24, 1.96), (0.04, 2.1)], 8)
+        plant(b, k * 10.6, 1.2, 0, 2.0)
+    for x, y, robe, high in ((-10.7, 5.25, "Blue", 1.72), (-10.1, 5.4, "Red2", 1.68),
+                             (8.35, 2.8, "Green", 1.72), (9.15, 2.65, "Ink", 1.78), (9.95, 2.88, "Blue", 1.12),
+                             (8.1, 8.85, "Red2", 1.7), (2.6, 7.4, "Blue", 1.72), (-2.3, 8.5, "Green", 1.68),
+                             (-13.8, 14.05, "Ink", 1.74), (14.6, 15.65, "Blue", 1.7)):
+        person(b, x, y, 0, robe, high=high)
+
+
+MUSEUM = mats(
+    Wall="e6d6b0", White="f8f3e6", Stone="c9b792", Column=("e9dfc8", 0, 0.55, 0), TileA="ddd0b8", TileB="b79d86", Base="6d6152", Carpet="8f1c24",
+    Gold=("d9a63a", 0.15, 0.35, 0.55), Oak3="5a3820", Plinth="45423c", Iron="3a3d40", Tank=("6fa0b4", 0.22, 0.15, 0.2), Lamp=("fff0c8", 0.9),
+    Mirror=("b9ccd6", 0.22, 0.1, 0.3),
+    Amethyst=("9b59c8", 0.25, 0.2, 0), Amethyst2=("7a4bb0", 0.2, 0.25, 0), Emerald=("2fa36b", 0.2, 0.25, 0), Azurite=("2f5fc0", 0.2, 0.25, 0),
+    Quartz=("f2ead4", 0.25, 0.15, 0), Crystal=("e8f1f5", 0.35), Amber=("d98a2b", 0.25, 0.2, 0), Sulphur=("e8c53a", 0.2, 0.3, 0),
+    Jewel=("c4163a", 0.3), Pearl="f3efe6", Rock="8f8676", Rock2="77705f", Snow=("f4f6f8", 0.1, 0.7, 0),
+    Fur="6b4a2f", Fur2="a4794a", Bone="e3d4ad", Ivory=("f2e6c2", 0.1, 0.42, 0), Trunk="5a3d28", Fir="2f5d43", Fir2="244a35",
+    Sky=("b9d6e8", 0.45), Mountain="9fb2bc", Hill="6f9a6a", Hill2="4f7a55",
+    Strata1="b98a5a", Strata2="a67a52", Strata3="d9c295", Strata4="8f6a4a", Strata5="c9a878", Ammonite=("c8b48a", 0, 0.6, 0), Fossil=("f4ead0", 0.05),
+    Sturgeon=("5f6d68", 0, 0.4, 0.1), Scute=("d9d3b8", 0.05), Ink="3a302a", Black="1b1a1c",
+    PaneBlue=("2f62c8", 0.55), PaneRed=("c4283a", 0.55), PaneGold=("eab03a", 0.55), PaneGreen=("2f9a52", 0.5), PaneWhite=("e6ecd8", 0.5),
+    Skin="d8ad8a", Red2="9c2430", Green="3b6b48", Green2="2f5a3a", Blue="2d4f9e",
+)
 # ------------------------------------------------------------------------------ both together
 def outside(name):
     s = Site(name)
     h = House(**COLOURS[name], EnterGlow="ffd070", EnterGlass="4ab0ff")
-    {"castle": castle_out, "martin": martin_out}[name](h, s)
+    {"castle": castle_out, "martin": martin_out, "reduta": reduta_out, "museum": museum_out}[name](h, s)
     doors(name, h, s)
     ob = h.finish(name, "BA_", (s.c[1], s.c[0]))
     for i, mat in enumerate(ob.data.materials):
@@ -742,6 +1403,14 @@ def doors(name, h, s):
     if name == "castle":
         w = facing(h, s.poly, -0.3, -1, 20)
         spots = [(w, w.len / 2, 5.5, 1.6, 3.4, 0.6, "round")]
+    elif name == "reduta":
+        from kit import tidy
+
+        w = facing(h, tidy(s.poly, 0.5), -1, -0.2, 8)
+        spots = [(w, w.len / 2, 0, 1.2, 3.4, 0.26, "round")]  # the portico door: 2.4 m wide, 4.6 m high, round-headed
+    elif name == "museum":
+        w = h.wall((-44.9, 4.2), (-43.6, -12.6))
+        spots = [(w, w.len / 2, 0.8, 1.3, 3.6, 2.12, "rect")]  # the glass entrance in the porch: 2.6 m wide, 3.6 m high
     else:
         from shapely.geometry import Polygon
 
@@ -749,6 +1418,11 @@ def doors(name, h, s):
         near = lambda x, y: min(ws, key=lambda w: math.dist(w.p(w.len / 2, 0, 0)[:2], (x, y)))
         spots = [(w, w.len / 2, 0, 1.1, 2.6, 0.75, "pointed") for w in (near(-6, -16.8), near(-22, 7.7))]
     for w, s0, z, r, spring, d, kind in spots:
+        if kind == "rect":
+            box = lambda e: [(s0 - r - e, z), (s0 + r + e, z), (s0 + r + e, z + spring + e), (s0 - r - e, z + spring + e)]
+            h.shape("EnterGlow", w, box(0.26), d)
+            h.shape("EnterGlass", w, box(0.0), d + 0.05)
+            continue
         ring = lambda r: [(s0 - r, z), (s0 + r, z), *h.arc(s0, r, z + spring, r, kind)]
         h.shape("EnterGlow", w, ring(r + 0.35), d)
         h.shape("EnterGlass", w, ring(r), d + 0.05)
@@ -760,8 +1434,8 @@ def main():
         bpy.ops.wm.read_factory_settings(use_empty=True)
         ext = outside(name)
         view = VIEWS[name]
-        b = M(CASTLE if name == "castle" else MARTIN)
-        (castle_in if name == "castle" else martin_in)(b)
+        b = M({"castle": CASTLE, "martin": MARTIN, "reduta": REDUTA, "museum": MUSEUM}[name])
+        {"castle": castle_in, "martin": martin_in, "reduta": reduta_in, "museum": museum_in}[name](b)
         inn = b.make("BAI_", name.capitalize() + "Interior", 0.0, view["yaw"])
         for ob in (ext, inn):
             ob.data.calc_loop_triangles()

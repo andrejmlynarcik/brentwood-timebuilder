@@ -236,7 +236,7 @@ describe("cars parked in Bratislava", () => {
 });
 
 describe("insides of Bratislava's buildings", () => {
-  it.each(["castle", "martin"])("%s keeps its inside and its doors", (name) => {
+  it.each(["castle", "martin", "reduta", "museum"])("%s keeps its inside and its doors", (name) => {
     const file = readFileSync(`public/models/ba_${name}.glb`);
     const { nodes, materials } = JSON.parse(
       file.subarray(20, 20 + file.readUInt32LE(12)).toString("utf8"),

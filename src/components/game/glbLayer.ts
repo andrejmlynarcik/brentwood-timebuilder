@@ -48,6 +48,8 @@ export const INTERIOR_VIEWS: Record<
   212: { eye: [0, 31.5, 21.5], target: [0, 0.8, 2.6], yaw: 30.2 }, // Brentwood Cathedral
   1006174: { eye: [0, -38, 16.5], target: [0, 6, 6.6], yaw: -4, whole: true }, // Bratislava Castle
   1008519: { eye: [-20, -50, 34], target: [7.5, -3, 1], yaw: 16, whole: true }, // St Martin's Cathedral
+  1010794: { eye: [0, -27, 13.5], target: [0, 7.5, 5.2], yaw: -6, whole: true }, // Reduta
+  1010813: { eye: [0, -35, 15.5], target: [0, 6, 5.7], yaw: 0, whole: true }, // Slovak National Museum
 };
 
 const INTERIOR_BG = 0x232a30;
