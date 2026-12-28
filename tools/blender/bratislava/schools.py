@@ -1,8 +1,9 @@
-"""The schools of Petržalka, all in the look of the one at Budatínska 61 (1007678), which Andrej picked as
-the standard: pale green panels with bands of white windows, dark green blind ends, brick-red feet and dark
-flat roofs. It was drawn from photos (Wikimedia Commons, imhd.sk, mapy.com, skoly.sk). Half of the schools
-stand on its plan, turned or mirrored: the plan is laid over each outline to find which part is which, and
-that part is then drawn as it is there. The others get the same walls and roofs on their own outline.
+"""The schools and nurseries of Petržalka, all in the look of the school at Budatínska 61 (1007678), which
+Andrej picked as the standard: pale green panels with bands of white windows, dark green blind ends,
+brick-red feet and dark flat roofs. It was drawn from photos (Wikimedia Commons, imhd.sk, mapy.com,
+skoly.sk). Many schools stand on its plan, turned or mirrored: the plan is laid over each outline to find
+which part is which, and that part is then drawn as it is there. The others get the same walls and roofs
+on their own outline.
 Usage: python schools.py <out folder> [ids…] [--render] [--turn=<degrees>]
 """
 import math
@@ -309,7 +310,8 @@ def own_plan(h, s, name):
         walls += [(w, z) for w in outer(h, p) if whole.exterior.distance(middle(w)) < 0.6]
     front = [q for q in walls if whole.convex_hull.exterior.distance(middle(q[0])) < 2] or walls  # not in a recess
     if name:
-        entrance(h, max(front, key=lambda q: q[0].len)[0], name)
+        w, z = max(front, key=lambda q: q[0].len)
+        entrance(h, w, name, floor=min(1.4, max(0.3, z - 4.3)))  # low enough for the canopy to stay under the roof
 
 
 def middle(w):

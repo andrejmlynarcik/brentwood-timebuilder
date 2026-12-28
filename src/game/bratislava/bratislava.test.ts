@@ -153,12 +153,12 @@ describe("Bratislava", () => {
     expect(ids.filter((id) => landmarks.has(id))).toEqual([]);
   });
 
-  it("has a model for every school in Petržalka", () => {
+  it("has a model for every school and nursery in Petržalka", () => {
     const schools = [...plots.values()].filter(
       (p) =>
         p.k !== "park" &&
         p.c[1] < 48.1325 &&
-        /základná škol|\bzš |gymnázi|spojená škola|stredná|akadémia (dudova|imricha)/i.test(
+        /materská škol|škôlka|základná škol|\bzš |gymnázi|spojená škola|stredná|akadémia (dudova|imricha)/i.test(
           BRATISLAVA_NAMES[p.id] ?? p.n ?? "",
         ),
     );
