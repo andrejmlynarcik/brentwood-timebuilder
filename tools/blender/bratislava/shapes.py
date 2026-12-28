@@ -12,7 +12,7 @@ from shapely import STRtree, wkb
 from shapely.geometry import Point, Polygon, box
 
 src = sys.argv[1]
-from landmarks_list import BOATS, CENTRES, CORE, LAKE, LANDMARKS  # noqa: E402
+from landmarks_list import BOATS, CENTRES, CORE, LAKE, LANDMARKS, SCHOOLS  # noqa: E402
 
 plots = {}
 for f in glob.glob("public/data/bratislava/tiles/*_*.json"):
@@ -83,7 +83,7 @@ pubs = {**table("BRATISLAVA_PUBS"), **table("BLOCK_PUBS")}
 trades = {"garage": table("BRATISLAVA_GARAGES"), "dealer": table("BRATISLAVA_DEALERS"), "fuel": table("BRATISLAVA_FUEL")}
 for i in pubs:
     out.setdefault(str(i), shape(plots[i]))
-for i in (*CENTRES.values(), *BOATS, *LAKE.values()):
+for i in (*CENTRES.values(), *BOATS, *LAKE.values(), *SCHOOLS):
     out[str(i)] = shape(plots[i])
 for trade, found in trades.items():
     for i, name in found.items():

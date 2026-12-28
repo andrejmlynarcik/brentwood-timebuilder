@@ -613,61 +613,73 @@ def kiosk(name, wall="Dark", board="Timber", deck=False, letters="White", z=2.9)
 
 
 # ------------------------------------------------------------------------------ the university
-def university(h, s):
-    P = [part(s, i) for i in range(8)]
-    whole = plan(s)
-    h.shell("Vent", whole, 0, 3.2)
-    h.lid("Flat", whole, 3.2)
+# The schools of Petržalka have the same look (schools.py), so its pieces are drawn one by one.
+UNI = {"tower": 0, "link": 1, "low": 2, "middle": 3, "hall": 4, "link2": 5, "wing": 6, "gate": 7}  # its parts in shapes.json
 
-    def metal(poly, z0, z, windows=()):
-        """White metal panels in a fine grid."""
-        h.shell("White", poly, z0, z)
-        for w in outer(h, poly):
-            for k in range(1, round((z - z0) / 1.5)):
-                h.pane("Seam", w, 0, w.len, z0 + k * 1.5 - 0.03, z0 + k * 1.5 + 0.03, 0.03)
-            for q in range(1, round(w.len / 3)):
-                h.pane("Seam", w, q * w.len / round(w.len / 3) - 0.03, q * w.len / round(w.len / 3) + 0.03, z0, z, 0.03)
-            if any(looks(w, *d) for d in windows):
-                ribbon(h, w, z0, round((z - z0) / 3.6), 3.6, 1.0, 1.7, 2.6, 1.2, "Glass", "Dark")
-        roof(h, poly, z, 0.4)
 
-    def louvres(poly, z):
-        curtain(h, poly, 0, z, 3.6, "Glass", "Seam", 2.6, 0.4)
-        for w in outer(h, poly):
-            if w.len > 5:
-                for k in range(1, int(z / 0.9)):
-                    h.pane("Seam", w, 0.2, w.len - 0.2, k * 0.9, k * 0.9 + 0.12, 0.22)
-        roof(h, poly, z, 0.4)
+def metal(h, poly, z0, z, windows=()):
+    """White metal panels in a fine grid, with bands of windows on the sides given as directions."""
+    h.shell("White", poly, z0, z)
+    for w in outer(h, poly):
+        for k in range(1, round((z - z0) / 1.5)):
+            h.pane("Seam", w, 0, w.len, z0 + k * 1.5 - 0.03, z0 + k * 1.5 + 0.03, 0.03)
+        for q in range(1, round(w.len / 3)):
+            h.pane("Seam", w, q * w.len / round(w.len / 3) - 0.03, q * w.len / round(w.len / 3) + 0.03, z0, z, 0.03)
+        if any(looks(w, *d) for d in windows):
+            ribbon(h, w, z0, round((z - z0) / 3.6), 3.6, 1.0, 1.7, 2.6, 1.2, "Glass", "Dark")
+    roof(h, poly, z, 0.4)
 
-    louvres(P[2], 8.4)
-    louvres(P[4], 8.0)
-    metal(P[0], 0, 14.4, ((1, 0), (-1, 0)))
-    metal(P[3], 0, 14.0, ((-1, 0),))
-    # the entrance: a white box standing on columns over the steps, the school's name high on it
-    gate = tidy(P[7].buffer(-2, join_style="mitre").buffer(2, join_style="mitre"))  # without a small jut in the middle
-    metal(gate, 4.4, 13.2, ((-1, 0),))
+
+def louvres(h, poly, z):
+    curtain(h, poly, 0, z, 3.6, "Glass", "Seam", 2.6, 0.4)
+    for w in outer(h, poly):
+        if w.len > 5:
+            for k in range(1, int(z / 0.9)):
+                h.pane("Seam", w, 0.2, w.len - 0.2, k * 0.9, k * 0.9 + 0.12, 0.22)
+    roof(h, poly, z, 0.4)
+
+
+def entrance(h, poly, side, front, name):
+    """A white box standing on columns over the steps, the school's name high on it."""
+    gate = tidy(poly.buffer(-2, join_style="mitre").buffer(2, join_style="mitre"))  # without a small jut in the middle
+    metal(h, gate, 4.4, 13.2, (side,))
     h.shell("Shop", tidy(gate.buffer(-3, join_style="mitre")), 0, 4.4)
-    w = longest(h, gate, 0, 1)
+    w = longest(h, gate, *front)
     steps(h, w, 1.5, w.len - 1.5, 0.9, 2.6)
     for r in outer(h, gate):
         for q in spots(r.len, 5.5, 0.5):
             r.rect("Vent", q - 0.22, q + 0.22, 0, 4.4, -0.7, -0.25)
-    h.text(w, w.len / 2, 10.9, 0.95, "PANEURÓPSKA VYSOKÁ ŠKOLA", "Dark", 0.12, w.len - 1.6)
-    # the wing across the forecourt: dark glass behind slats, and a red wall that leans back
-    wing = P[6]
+    if name:
+        h.text(w, w.len / 2, 10.9, 0.95, name, "Dark", 0.12, w.len - 1.6)
+
+
+def red_wing(h, wing, side, front):
+    """The wing across the forecourt: dark glass behind slats, and a red wall that leans back."""
     curtain(h, wing, 0, 11.2, 3.7, "Glass", "Dark", 2.2, 0.35)
     roof(h, wing, 11.2, 0.5)
     for w in outer(h, wing):
         if w.len > 20:
             for k in range(1, 12):
                 h.pane("Seam", w, 0.3, w.len - 0.3, k * 0.92, k * 0.92 + 0.12, 0.25)
-        if looks(w, 0, 1) and w.len > 6:
+        if looks(w, *front) and w.len > 6:
             w.slab("Red", [(0, 0), (w.len, 0), (w.len - 1.2, 12.6), (1.6, 11.4)], 0, 0.6)
-    west = longest(h, wing, -1, 0)
-    west.slab("Red", [(west.len * 0.1, 0), (west.len * 0.36, 0), (west.len * 0.33, 12.4), (west.len * 0.13, 11.4)], 0.2, 1.5)
-    c, u, long, wide = axes(P[2])
-    plant(h, P[0], 14.4, 2, 8)
-    plant(h, P[2], 8.4, 8, 10, 0, 6)
+    w = longest(h, wing, *side)
+    w.slab("Red", [(w.len * 0.1, 0), (w.len * 0.36, 0), (w.len * 0.33, 12.4), (w.len * 0.13, 11.4)], 0.2, 1.5)
+
+
+def university(h, s):
+    P = {name: part(s, i) for name, i in UNI.items()}
+    whole = plan(s)
+    h.shell("Vent", whole, 0, 3.2)
+    h.lid("Flat", whole, 3.2)
+    louvres(h, P["low"], 8.4)
+    louvres(h, P["hall"], 8.0)
+    metal(h, P["tower"], 0, 14.4, SUN)
+    metal(h, P["middle"], 0, 14.0, ((-1, 0),))
+    entrance(h, P["gate"], (-1, 0), (0, 1), "PANEURÓPSKA VYSOKÁ ŠKOLA")
+    red_wing(h, P["wing"], (-1, 0), (0, 1))
+    plant(h, P["tower"], 14.4, 2, 8)
+    plant(h, P["low"], 8.4, 8, 10, 0, 6)
 
 
 # ------------------------------------------------------------------------------ the flats on Antolská
