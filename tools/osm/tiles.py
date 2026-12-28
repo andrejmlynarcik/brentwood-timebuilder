@@ -69,6 +69,7 @@ def m_point(lon, lat):
 TW, TH = DX * KX, DY * KY
 if SLOVAK:
     district = {name_of(d): geom(d) for d in layer("division_area") if name_of(d) in city.districts}
+    assert len(district) == len(city.districts), f"not on the map: {set(city.districts) - set(district)}"
     hull = unary_union(list(district.values()))
 else:
     hull = MultiPoint([m_point(*p) for p in PERIMETER]).convex_hull.buffer(REACH_M).union(m_point(*MIDDLE).buffer(RADIUS_M))
@@ -350,7 +351,8 @@ for b in layer("building"):
             kind = says(name) or kind
         h = heights.of(b, g, kind) if SLOVAK else max(HEIGHT[kind], min(40, b["height"] or 0))
         look = SLOVAK and slovak.style(
-            b, lonlat(c.x, c.y), area, h, kind, old_town.contains(c), district[city.districts[1]].contains(c)
+            b, lonlat(c.x, c.y), area, h, kind, old_town.contains(c), district[city.districts[1]].contains(c),
+            any(district[d].contains(c) for d in city.districts[2:]),
         )
         g = g.simplify(0.3)
         plot = {"k": kind, "h": round(h, 1), "a": round(area), "c": lonlat(c.x, c.y), "g": ring(Polygon(g.exterior))}

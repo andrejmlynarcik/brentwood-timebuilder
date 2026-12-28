@@ -1,6 +1,6 @@
-"""Downloads the raw map around Brentwood from Overture Maps (open data, built largely from
+"""Downloads the raw map around a city from Overture Maps (open data, built largely from
 OpenStreetMap) as one parquet file per layer, for tiles.py to turn into game tiles.
-Usage: pip install pyarrow && python3 tools/osm/overture_download.py <folder>
+Usage: pip install pyarrow && python3 tools/osm/overture_download.py <folder>   (CITY=bratislava for Bratislava)
 Reads the public bucket directly; takes about half a minute.
 """
 import os, sys
@@ -10,12 +10,12 @@ import pyarrow.compute as pc
 import pyarrow.dataset as ds
 import pyarrow.fs as fs
 import pyarrow.parquet as pq
+from cities import city
 
 RELEASE = "2026-12-16.0"  # list them at https://overturemaps-us-west-2.s3.amazonaws.com/?prefix=release/&delimiter=/
-BBOX = (0.1368, 51.5190, 0.4680, 51.7215)
 LAYERS = [
-    "transportation/segment", "transportation/connector", "buildings/building", "places/place", "base/water", "base/land_use",
-    "base/land", "base/infrastructure", "divisions/division",
+    "transportation/segment", "transportation/connector", "buildings/building", "buildings/building_part", "places/place",
+    "base/water", "base/land_use", "base/land", "base/infrastructure", "divisions/division", "divisions/division_area",
 ]
 
 out = sys.argv[1]
@@ -32,7 +32,7 @@ def fetch(layer):
     theme, kind = layer.split("/")
     path = f"overturemaps-us-west-2/release/{RELEASE}/theme={theme}/type={kind}/"
     side = lambda k: pc.field("bbox", k)
-    w, s, e, n = BBOX
+    w, s, e, n = city.bbox
     table = ds.dataset(path, filesystem=bucket, format="parquet").to_table(
         filter=(side("xmin") < e) & (side("xmax") > w) & (side("ymin") < n) & (side("ymax") > s)
     )

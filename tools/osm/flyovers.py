@@ -9,11 +9,13 @@ steep, and roads that meet still meet. Railways stay on the ground. The answer i
 place and an underpass in the next, whichever takes less. src/game/flyovers.ts reads the file.
 """
 import collections, json, math, subprocess, sys, tempfile
+from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import pyarrow.parquet as pq
 import shapely
 from scipy.optimize import linprog
 from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from shapely import STRtree, wkb
 from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import substring, unary_union
@@ -296,13 +298,38 @@ for i, s in zip(*seg_tree.query(points, predicate="dwithin", distance=4.5)):
     beside += 1
 print(beside, "places where roads run side by side")
 
-A = coo_matrix((vals, (rows_, cols_)), shape=(len(limit), extra)).tocsr()
 bounds = [(max(0, fixed[i]), max(0, fixed[i])) if i in fixed else (0, 14) for i in range(N)]
 bounds += [(0, 0) if i in fixed else (0, 9) for i in range(N)] + [(0, None)] * (extra - 2 * N)
-print("solving", A.shape)
-found = linprog(cost, A_ub=A, b_ub=limit, bounds=bounds, method="highs-ipm")
-assert found.status == 0, found.message
-z = found.x[:N] - found.x[N:2 * N]
+rows_, cols_, vals, limit, cost = map(np.array, (rows_, cols_, vals, limit, cost))
+level_ = np.array([b[0] for b in bounds], float)  # what is fixed keeps this, and so does what no rule touches
+free = np.array([b[0] != b[1] for b in bounds])
+moving = free[cols_]
+limit = limit - np.bincount(rows_[~moving], vals[~moving] * level_[cols_[~moving]], len(limit))
+rows_, cols_, vals = rows_[moving], cols_[moving], vals[moving]
+# Crossings that share no road have nothing to do with each other: each group is solved by itself,
+# which takes seconds where all of them at once take many minutes.
+R = len(limit)
+_, group = connected_components(coo_matrix((np.ones(len(rows_)), (rows_, R + cols_)), shape=(R + extra, R + extra)), directed=False)
+order = np.argsort(group[rows_], kind="stable")
+groups = np.split(order, np.flatnonzero(np.diff(group[rows_][order])) + 1)
+# Most groups are a road that nothing crosses. It stays as it is, because moving it only costs.
+groups = [at for at in groups if (limit[rows_[at]] < 0).any()]
+
+
+def solve(at):
+    rs, r = np.unique(rows_[at], return_inverse=True)
+    cs, c = np.unique(cols_[at], return_inverse=True)
+    A = coo_matrix((vals[at], (r, c)), shape=(len(rs), len(cs))).tocsr()
+    found = linprog(cost[cs], A_ub=A, b_ub=limit[rs], bounds=[bounds[i] for i in cs], method="highs-ipm")
+    assert found.status == 0, found.message
+    return cs, found.x
+
+
+print("solving", (R, extra), "in", len(groups), "groups, the largest with", max(map(len, groups)), "terms")
+with ThreadPoolExecutor(4) as pool:
+    for cs, x in pool.map(solve, sorted(groups, key=len, reverse=True)):
+        level_[cs] = x
+z = level_[:N] - level_[N:2 * N]
 short = []
 for (up, tu, low, tl, p), terms in zip(crossings, gaps):
     gap = -sum(z[i] * k for i, k in terms)
