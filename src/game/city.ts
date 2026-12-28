@@ -93,7 +93,7 @@ const BRATISLAVA: City = {
     stepLon: 6_700,
     stepLat: 4_500,
     first: [0, 0],
-    last: [16, 22],
+    last: [19, 22],
   },
   startTiles: ["8_14", "9_14"],
   centre: [17.1081, 48.1434],
