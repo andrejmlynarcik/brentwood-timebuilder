@@ -8,6 +8,8 @@ LANDMARKS = {
     "franciscan": 1010841, "clarissine": 1008547, "carlton": 1010860, "parliament": 1006073,
     "aupark": 1008319, "eurovea": 1014262, "synagogue": 1011236, "gothictower": 1010768,
     "sng": 1010779, "esterhazy": 1010787, "dessewffy": 1010788,
+    "devin": 1008370, "parkinn": 1008360, "avance": 1010798, "ministry": 1010796, "municipal": 1010800,
+    "razus1": 1010777, "razus2": 1010778,
     "fountain": 1015784, "cumil": 1015785, "column": 1015783, "ganymede": 1015786,
 }
 CORE = [

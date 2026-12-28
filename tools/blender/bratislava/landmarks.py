@@ -64,6 +64,12 @@ def facing(h, poly, dx, dy, least=5):
     return max((w for w in h.walls(Polygon(poly.exterior)) if w.n.dot(n) > 0.8 and w.len > least), key=lambda w: w.len)
 
 
+def outer_wall(poly, w):
+    """True for a wall on the outside of a ring building, false for a courtyard wall."""
+    q = w.p(w.len / 2, 0, 0)
+    return w.n.x * (poly.centroid.x - q[0]) + w.n.y * (poly.centroid.y - q[1]) < 0
+
+
 def frame(w):
     """East, north and the direction of a wall, for blocks placed along it."""
     return w.a
@@ -986,33 +992,170 @@ def bank(h, s):
 
 
 def euroveatower(h, s):
-    ring = tidy_ring(s.poly.exterior.coords, 0.05)
-    p = Polygon(ring)
-    c = p.centroid
+    """Eurovea Tower: a 168 m glass tower on a chamfered plan with floor-edge bands, slender white
+    fins, a two-storey glazed shopping base and a finned crown."""
     from shapely import affinity
 
-    steps = [(0, 1.0), (30, 1.0), (62, 0.99), (95, 0.97), (128, 0.95), (168, 0.93)]
-    for (z0, k0), (z1, k1) in zip(steps, steps[1:]):
-        g = affinity.scale(p, (k0 + k1) / 2, (k0 + k1) / 2, origin=c)
-        curtain(h, g, z0, z1, 3.36, "Glass", "Trim", 0, 0.95, 0.3)
-        h.lid("Trim", g, z1)
-    top = affinity.scale(p, 0.8, 0.8, origin=c)
-    h.solid_block("Wall", top, 168, 172, "Flat")
+    p = tidy(Polygon(tidy_ring(s.poly.exterior.coords, 0.05)), 0.3)
+    c = p.centroid
+    H = 168.0
+    pod = tidy(p.buffer(2.6, join_style="mitre", mitre_limit=2.0), 0.3)
+    h.solid_block("Trim", pod, 0.0, 11.0, top="Roof")
+    ribbons(h, pod, [(0.5, 4.3, "Panel"), (5.3, 9.7, "Panel")], glass="Glass", mull=2.8, ends=0.4, mat="Steel")
+    for w in h.walls(pod):
+        if w.len < 4:
+            continue
+        w.rect("Trim", 0, w.len, 4.3, 4.75, 0.0, 0.2)
+        if w.len > 7:
+            for x in spots(w.len, 8.0, 2.0):
+                q = w.p(x, 0, 0.35)
+                h.block("Trim", (q[0], q[1]), w.a, 0.8, 0.6, 0, 4.3)
+    for w in sorted(h.walls(pod), key=lambda w: -w.len)[:3]:
+        if w.len > 14:
+            h.text(w, w.len / 2, 4.85, 0.62, "EUROVEA TOWER", "Letters", 0.16, w.len - 4.0)
+
+    def g_at(z):
+        k = 1.0 - 0.06 * (z / H)
+        return affinity.scale(p, k, k, origin=c)
+
+    # glass shaft, tapering in three lofted lengths
+    for z0, z1 in ((0, 62), (62, 124), (124, H)):
+        a = [(*q, z0) for q in g_at(z0).exterior.coords[:-1]]
+        b = [(*q, z1) for q in g_at(z1).exterior.coords[:-1]]
+        # loft the side walls between the matching rings
+        n = len(a)
+        h.solid("Glass", a + b, [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)])
+    cap(h, "Trim", g_at(H), H, up=True)
+    # floor-edge slabs every storey
+    for i in range(1, 46):
+        z = i * (H / 46.0)
+        g = g_at(z)
+        h.ring("Trim", list(g.exterior.coords[:-1]), 0.0, -0.17, z, z + 0.3)
+    # slender white fins up the whole shaft
+    wg = [tuple(q) for q in g_at(88).exterior.coords[:-1]]
+    for i in range(len(wg)):
+        w = h.wall(wg[i], wg[(i + 1) % len(wg)])
+        if w.len < 2:
+            continue
+        for k, x in enumerate(spots(w.len, 3.1, 0.9)):
+            w.rect("Trim", x - 0.12, x + 0.12, 11.0, 164.0 if k % 3 else H, 0.0, 0.36)
+    # the open crown: fins rising above the roof, taller at the corners
+    wt = [tuple(q) for q in g_at(164).exterior.coords[:-1]]
+    for i in range(len(wt)):
+        w = h.wall(wt[i], wt[(i + 1) % len(wt)])
+        if w.len < 2:
+            continue
+        n = max(1, round(w.len / 2.6))
+        for k in range(n + 1):
+            x = w.len * k / n
+            hi = H + 5.5 - 2.2 * abs(k / n - 0.5) * 2 if i % 2 == 0 else H + 4.2 - 1.8 * abs(k / n - 0.5) * 2
+            w.rect("Trim", max(0.0, x - 0.16), min(w.len, x + 0.16), 160.0, hi, 0.0, 0.4)
+    h.ring("Trim", list(g_at(H + 0.1).exterior.coords[:-1]), 0.0, 0.45, H, H + 0.6)
+    inner = tidy(g_at(H + 0.6).buffer(-2.4, join_style="mitre"), 0.5)
+    h.solid_block("Steel", inner, H + 0.6, H + 3.0, top="Trim")
 
 
 def eurovea(h, s):
-    body = tidy(s.poly, 1.0)
-    curtain(h, body, 0, 18, 4.5, "Glass", "Wall", 6, 1.5, 0.2)
-    h.lid("Flat", body, 18)
-    for w in h.walls(body):
-        h.pane("Trim", w, 0, w.len, 17.4, 18.9, 0.25)
+    """Eurovea: the long riverfront shopping mall with glazed shopfronts, stone fascia and sedum
+    roofs, under white curved apartment and office blocks with ribbon windows, white balconies and
+    roof terraces, and the sinuous glass atrium roof along the promenade."""
+    lows, highs = [], []
     for g, p in s.parts:
-        if g.area > 350:
-            inner = tidy(g.buffer(-3, join_style="mitre"), 1.0)
-            curtain(h, inner, 18, 25, 3.5, "Glass", "Trim", 4, 1.2)
-            h.lid("Flat", inner, 25)
-    for w in sorted((w for w in h.walls(body)), key=lambda w: -w.len)[:5]:
-        h.text(w, w.len / 2, 13.2, 2.6, "eurovea", "Letters", 0.4, w.len - 4)
+        g = tidy(g, 0.14)
+        if g.area < 45:
+            continue
+        fl = p.get("floors") or 3
+        (highs if fl >= 4 else lows).append((g, fl))
+    # --- the mall podium, part by part
+    pod_roofs, fronts = [], []
+    for g, fl in lows:
+        z = {1: 7.7, 2: 10.4, 3: 13.2}.get(fl, 10.4)
+        h.solid_block("Base", g, 0.0, z, top="Roof")
+        lv = [(0.45, 4.0)]
+        if z >= 10.4:
+            lv.append((5.35, 8.15))
+        if z >= 13.0:
+            lv.append((9.1, 11.6))
+        ribbons(h, g, lv, glass="Glass", mull=3.3, ends=0.55, mat="Steel")
+        for w in h.walls(g):
+            if w.len < 2.5:
+                continue
+            w.rect("Trim", 0, w.len, 4.0, 4.6, 0.0, 0.18)
+            if z >= 10.4:
+                w.rect("Trim", 0, w.len, z - 1.05, z - 0.6, 0.0, 0.24)
+            mid = w.p(w.len / 2, 0, 0)
+            if w.n.y < -0.55 and w.len > 13 and mid[1] < -14:
+                fronts.append((w, z))
+        parapet(h, "Trim", g, z, z + 0.8, 0.32)
+        inner = eroded(g, 1.5, 0.35)
+        if inner is not None and inner.area > 80:
+            h.lid("Roof", inner, z + 0.1)
+            pod_roofs.append((inner, z + 0.1))
+    for w, z in sorted(fronts, key=lambda t: -t[0].len)[:5]:
+        h.text(w, w.len / 2, 5.55, 1.15, "EUROVEA", "Letters", 0.22, min(w.len - 4.0, 13.0))
+
+    # --- the white blocks above: glass cores between corrugated white panel bands
+    for g, fl in highs:
+        fh = 3.15
+        n = min(fl, 15)
+        top = n * fh
+        bands = [(i * fh + 1.72, (i + 1) * fh, "Panel") for i in range(n)]
+        trays(h, g, "Glass", bands, 0.0, top + 0.3, inset_d=0.45, lip="Trim", lip_h=0.2, top="Roof")
+        for w in h.walls(g):
+            if w.len < 6.5:
+                continue
+            for i in range(0, n, 3 if n > 5 else 2):
+                zb = i * fh + 1.72 + (1.72 if i == 0 else 0.0)
+                if zb + 1.1 > top:
+                    continue
+                for x in spots(w.len, 9.2, 2.8):
+                    w.rect("Trim", x - 1.4, x + 1.4, zb - 0.16, zb + 0.04, 0.0, 1.0)
+                    w.rect("Rail", x - 1.34, x + 1.34, zb + 0.04, zb + 1.06, 0.95, 1.02)
+        # roof terrace: sedum, white parapet and a set-back glazed penthouse
+        inner = eroded(g, 3.8, 0.5)
+        if inner is not None and inner.area > 150:
+            h.solid_block("Panel", inner, top + 0.3, top + 3.0, top="Roof")
+            ribbons(h, inner, [(top + 1.0, top + 2.55)], glass="Glass", mull=2.4, ends=0.3, mat="Steel")
+            parapet(h, "Trim", inner, top + 3.0, top + 3.45, 0.32)
+
+    # --- the sinuous glass atrium along the promenade roof
+    steps = 44
+    x0, x1 = -224.0, -76.0
+    half, rise, base = 3.2, 2.4, 10.5
+
+    def y_at(x):
+        return -2.2 + 5.2 * math.sin((x - x0) / 11.5)
+
+    def arch(x, extra=0.0):
+        yc = y_at(x)
+        out = []
+        for j in range(7):
+            t = -1.0 + j / 3.0
+            yy = yc + (half + extra) * t
+            zz = base + (rise + extra) * max(0.0, 1.0 - t * t) ** 0.5
+            out.append((x, yy, zz))
+        return out
+
+    prev = None
+    for k in range(steps + 1):
+        x = x0 + (x1 - x0) * k / steps
+        sect = arch(x)
+        if prev is not None:
+            for j in range(6):
+                h.face("Aqua", [prev[j], prev[j + 1], sect[j + 1], sect[j]], (0, 0, 1))
+        else:
+            h.face("Aqua", sect, (-1, 0, 0))
+        if k == steps:
+            h.face("Aqua", sect, (1, 0, 0))
+        prev = sect
+    # white steel ribs arching over the glass every few metres
+    for k in range(0, steps + 1, 4):
+        x = x0 + (x1 - x0) * k / steps
+        r = arch(x, 0.14)
+        for j in range(6):
+            a, b = r[j], r[j + 1]
+            h.face("Trim", [(a[0] - 0.11, a[1], a[2]), (b[0] - 0.11, b[1], b[2]), (b[0] + 0.11, b[1], b[2]), (a[0] + 0.11, a[1], a[2])],
+                   (0, 0, 1))
 
 
 def aupark(h, s):
@@ -1214,6 +1357,17 @@ def cap(h, mat, poly, z, up=True):
             h.face(mat, [(*p[:2], z) for p in t.exterior.coords[:-1]], (0, 0, 1 if up else -1))
 
 
+def eroded(poly, d, least=0.3, mitre=True):
+    """poly shrunk by d, tidied, or None if nothing sizeable is left."""
+    r = poly.buffer(-d, join_style="mitre", mitre_limit=2.0) if mitre else poly.buffer(-d)
+    if r.is_empty or r.area < least or r.geom_type != "Polygon":
+        return None
+    try:
+        return tidy(r, least)
+    except ValueError:
+        return None
+
+
 def trays(h, poly, core, bands, z0=0.0, z1=None, inset_d=0.4, lip="Red", lip_h=0.26, top=None):
     """A glazed core standing inside stacked panel bands that project past it: the bands are
     (bottom, top, material). The last band's top is `top` or its own material."""
@@ -1254,8 +1408,11 @@ def ribbons(h, poly, levels, glass="Glass", mull=2.6, ends=0.5, mat="Panel", ski
 def parapet(h, mat, poly, z0, z1, thick=0.3):
     """A wall running round an outline (courtyards included) from z0 to z1, with its top face."""
     r = poly.difference(tidy(poly.buffer(-thick, join_style="mitre", mitre_limit=2.0), 0.05))
-    h.shell(mat, r, z0, z1)
-    cap(h, mat, r, z1, up=True)
+    for part in getattr(r, "geoms", [r]):
+        if part.geom_type != "Polygon" or part.area < 0.04:
+            continue
+        h.shell(mat, part, z0, z1)
+        cap(h, mat, part, z1, up=True)
 
 
 def balustrade(h, w, s, z, half, high=0.66, mat="Trim", d=0.2, pillars=7):
@@ -1551,6 +1708,337 @@ def dessewffy(h, s):
         h.chimney(p.centroid.x + at[0], p.centroid.y + at[1], e + 0.8, e + 3.4, "Base", 0.65, 1.1)
 
 
+def pitch(h, mat, pts, z0, inset, rise):
+    """A hipped or pavilion roof over a ring: its sides lean in to a flat top plate."""
+    from shapely import affinity
+
+    p = Polygon(pts)
+    c = p.centroid
+    r = math.sqrt(max(p.area, 1.0) / math.pi)
+    k = max(0.15, 1.0 - inset / r)
+    q = affinity.scale(p, k, k, origin=c)
+    a = list(p.exterior.coords[:-1])
+    b = list(q.exterior.coords[:-1])
+    n = len(a)
+    va = [(x, y, z0) for x, y in a]
+    vb = [(x, y, z0 + rise) for x, y in b]
+    faces = [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
+    faces.append(tuple(range(n, 2 * n)))
+    h.solid(mat, va + vb, faces)
+
+
+def devin(h, s):
+    """Hotel Devín: the cream 1950s hotel on the embankment, its upper floors in a grid of loggias
+    with brown railings, a set-back top terrace under a deep flat roof and the roof sign."""
+    p = tidy(s.poly, 0.15)
+    e = 23.6
+    h.shell("Wall", p, 0, e)
+    for w in h.walls(p):
+        if w.len < 5:
+            continue
+        nb = max(2, round(w.len / 3.9))
+        bay = w.len / nb
+        # ground floor: terrazzo plinth, tall glazed bays between stone piers, fascia over
+        w.rect("Base", 0, w.len, 0.0, 0.85, 0.0, 0.1)
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            h.opening(w, s0, 0.95, bay * 0.7, 3.1, "Trim", "flat", glass="Glass", bars=True)
+        for i in range(nb + 1):
+            x = i * bay
+            w.rect("Trim", max(0.0, x - 0.34), min(w.len, x + 0.34), 0.0, 4.45, 0.0, 0.18)
+        w.rect("Trim", 0, w.len, 4.45, 4.98, 0.0, 0.3)
+        w.rect("Dark", 0, w.len, 4.39, 4.45, 0.0, 0.22)
+        river = w.n.y < -0.45 or w.n.x < -0.7
+        # floors 1-5: windows and (on the river and west sides) recessed loggias
+        for f in range(5):
+            z0 = 5.35 + f * 3.05
+            for i in range(nb):
+                s0 = (i + 0.5) * bay
+                h.opening(w, s0, z0, 1.55, 2.0, "Trim", "flat", glass="Glass")
+                if river and i % 2 == 0:
+                    w.rect("Dark", s0 - 1.15, s0 + 1.15, z0 - 0.28, z0 + 2.08, 0.0, 0.05)
+                elif river or (i % 2 == 1 and w.len > 28):
+                    w.rect("Rail", s0 - 1.12, s0 + 1.12, z0 - 0.12, z0 + 0.72, 0.0, 0.2)
+                    w.rect("Trim", s0 - 1.24, s0 + 1.24, z0 - 0.3, z0 - 0.12, 0.0, 0.34)
+            if w.len > 18:
+                w.rect("Trim", 0, w.len, z0 - 0.5, z0 - 0.36, 0.0, 0.09)
+        # sixth floor: set-back glazed terrace behind a parapet and posts
+        zt = 5.35 + 5 * 3.05
+        w.rect("Dark", 0.15, w.len - 0.15, zt + 0.05, e - 0.62, 0.0, 0.03)
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            w.rect("Glass", s0 - 1.55, s0 + 1.55, zt + 0.1, e - 0.72, 0.03, 0.06)
+        w.rect("Trim", 0, w.len, zt - 0.46, zt - 0.02, 0.0, 0.26)
+        for i in range(nb * 2 + 1):
+            x = w.len * i / (nb * 2)
+            w.rect("Trim", max(0.0, x - 0.11), min(w.len, x + 0.11), e - 0.7, e - 0.34, 0.0, 0.2)
+        # the deep flat roof slab with its shadow line
+        w.rect("Dark", 0, w.len, e - 0.42, e - 0.32, 0.0, 0.72)
+        w.rect("Trim", 0, w.len, e - 0.32, e + 0.22, 0.0, 0.95)
+    h.lid("Roof", p, e + 0.22)
+    top = eroded(p, 6.0, 0.6)
+    if top is not None:
+        h.solid_block("Wall", top, e + 0.22, e + 2.7, top="Roof")
+    for w in sorted(h.walls(p), key=lambda w: -w.len)[:2]:
+        if w.len < 24:
+            continue
+        s0 = w.len / 2
+        for dx in (-8.2, -4.0, 4.0, 8.2):
+            w.rect("Dark", s0 + dx - 0.07, s0 + dx + 0.07, e + 0.22, e + 1.7, 0.35, 0.43)
+            w.rect("Dark", s0 + dx - 0.07, s0 + dx + 0.07, e + 1.0, e + 1.08, 0.2, 0.5)
+        h.text(w, s0, e + 0.52, 1.35, "HOTEL DEVÍN", "Sign", 0.3, 14.2)
+
+
+def parkinn(h, s):
+    """Park Inn by Radisson Danube: the 1992 five-storey postmodern hotel on Rybné námestie, a
+    cream block with white window surrounds and balconies under a dark steep metal pavilion roof
+    with dormers and the green hotel sign."""
+    p = tidy(s.poly, 0.15)
+    e = 18.5
+    h.shell("Wall", p, 0, e)
+    outer = []
+    for w in h.walls(p):
+        if w.len < 4:
+            continue
+        nb = max(2, round(w.len / 3.8))
+        bay = w.len / nb
+        is_outer = outer_wall(p, w)
+        if is_outer:
+            outer.append(w)
+        # stone base, glazed ground floor with a canopy band
+        w.rect("Base", 0, w.len, 0.0, 1.0, 0.0, 0.1)
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            h.opening(w, s0, 1.0, bay * 0.66, 3.05, "Trim", "flat", glass="Glass", bars=True)
+        w.rect("Trim", 0, w.len, 4.15, 4.75, 0.0, 0.3)
+        w.rect("Dark", 0, w.len, 4.08, 4.15, 0.0, 0.24)
+        # four upper floors: white-framed windows, string courses, balconies on the outer faces
+        for f in range(4):
+            z0 = 5.5 + f * 3.05
+            for i in range(nb):
+                s0 = (i + 0.5) * bay
+                h.opening(w, s0, z0, 1.55, 2.05, "Trim", "flat", glass="Glass")
+                if is_outer and i % 2 == 1:
+                    w.rect("Trim", s0 - 1.0, s0 + 1.0, z0 - 0.32, z0 - 0.14, 0.0, 0.85)
+                    w.rect("Rail", s0 - 0.95, s0 + 0.95, z0 - 0.14, z0 + 0.72, 0.78, 0.86)
+            if f < 3:
+                w.rect("Trim", 0, w.len, z0 + 2.75, z0 + 2.95, 0.0, 0.12)
+        h.cornice(w, e, 0.55, 0.62)
+    # steep dark pavilion roof over each ring, with a white band and dormers
+    h.ring("Trim", tidy_ring(p.exterior.coords, 0.1), 0.0, -0.35, e, e + 0.55)
+    for r in [tidy_ring(p.exterior.coords, 0.1)]:
+        pitch(h, "Roof", list(r), e + 0.55, 4.6, 3.6)
+    for poly in p.interiors:
+        pitch(h, "Roof", list(poly.coords)[:-1], e + 0.55, 2.1, 2.9)
+    for w in sorted(h.walls(p), key=lambda w: -w.len)[:4]:
+        if w.len < 16:
+            continue
+        for x in spots(w.len, 4.2, 2.2)[:8]:
+            h.dormer(w, x, e + 0.9, 1.15, 1.1, 1.15, 2.3, mat="Roof", wall="Trim")
+    for w in sorted(outer, key=lambda q: -q.len)[:2]:
+        if w.len < 22:
+            continue
+        s0 = w.len / 2
+        for dx in (-3.4, 3.4):
+            w.rect("Dark", s0 + dx - 0.06, s0 + dx + 0.06, e + 3.9, e + 5.5, 0.3, 0.38)
+        h.text(w, s0, e + 4.25, 1.15, "PARK INN", "Sign", 0.26, 9.2)
+
+
+def avance(h, s):
+    """Hotel Avance: the small contemporary hotel near Medená, a pale block with stone bands,
+    ribbon windows, glass balconies and a recessed top floor."""
+    p = tidy(s.poly, 0.15)
+    e = 13.4
+    h.shell("Glass", p, 0, e)
+    bands = [(3.55, 4.35, "Wall"), (6.85, 7.65, "Wall"), (10.15, 10.95, "Wall"), (e, e + 0.55, "Trim")]
+    for zb, zt, mat in bands:
+        h.solid_block(mat, p, zb, zt, top=mat)
+        cap(h, mat, p, zb, up=False)
+    cap(h, "Roof", p, e + 0.56, up=True)
+    for w in h.walls(p):
+        if w.len < 3:
+            continue
+        nb = max(2, round(w.len / 3.3))
+        bay = w.len / nb
+        # stone piers and a dark plinth
+        w.rect("Base", 0, w.len, 0.0, 0.75, 0.0, 0.07)
+        for i in range(nb + 1):
+            x = i * bay
+            w.rect("Stone", max(0.0, x - 0.3), min(w.len, x + 0.3), 0.75, 3.55, 0.0, 0.12)
+        for f in range(4):
+            z0 = 0.95 + f * 3.3
+            for i in range(nb):
+                s0 = (i + 0.5) * bay
+                if f == 0 and (i == nb // 2 or w.n.y < -0.5):
+                    h.opening(w, s0, 0.85, 1.55, 2.5, "Stone", "flat", glass="Glass", bars=True)
+                elif f > 0:
+                    # glass balcony with a white slab
+                    w.rect("Rail", s0 - 1.15, s0 + 1.15, z0, z0 + 1.02, 0.42, 0.48)
+                    w.rect("Trim", s0 - 1.2, s0 + 1.2, z0 - 0.14, z0 + 0.02, 0.0, 0.52)
+        w.rect("Trim", 0, w.len, e + 0.0, e + 0.56, 0.0, 0.3)
+    w = max(h.walls(Polygon(p.exterior)), key=lambda w: w.len)
+    m = w.len / 2
+    w.rect("Trim", m - 2.0, m + 2.0, 3.0, 3.35, 0.0, 1.5)
+    h.text(w, m, 4.45, 0.62, "HOTEL AVANCE", "Letters", 0.14, w.len - 3.0)
+    inner = eroded(p, 2.4, 0.4)
+    if inner is not None and inner.area > 40:
+        h.solid_block("Glass", inner, e + 0.55, e + 2.5, top="Roof")
+        cap(h, "Trim", inner.buffer(0.3), e + 2.5, up=True)
+
+
+def ministry(h, s):
+    """Ministry of the Environment: the four-storey grey-cream neoclassical palace on Námestie
+    Ľudovíta Štúra, arched ground floor, pilasters and pedimented windows under a green-grey
+    hipped roof."""
+    p = tidy(s.poly, 0.2)
+    e = 14.6
+    h.shell("Wall", p, 0, e)
+    for w in h.walls(p):
+        if w.len < 4:
+            continue
+        nb = max(2, round(w.len / 4.1))
+        bay = w.len / nb
+        w.rect("Base", 0, w.len, 0.0, 0.55, 0.0, 0.1)
+        w.rect("Stone", 0, w.len, 0.55, 4.45, 0.0, 0.07)
+        for k in range(6):
+            w.rect("Groove", 0, w.len, 0.9 + k * 0.58, 0.97 + k * 0.58, 0.0, 0.1)
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            h.opening(w, s0, 1.15, 1.75, 2.95, "Trim", "round", glass="Glass", bars=True)
+        w.rect("Trim", 0, w.len, 4.45, 5.3, 0.0, 0.2)
+        w.rect("Trim", 0, w.len, 5.3, 5.5, 0.0, 0.3)
+        for i in range(1, nb):
+            w.rect("Quoin", i * bay - 0.28, i * bay + 0.28, 5.5, e - 1.35, 0.0, 0.12)
+        for x in (0.0, w.len):
+            w.rect("Quoin", max(0.0, x - 0.45), min(w.len, x + 0.45), 5.5, e - 1.35, 0.0, 0.16)
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            h.opening(w, s0, 6.45, 1.55, 2.6, "Trim", "flat", head="gable" if i % 2 else "bow", glass="Glass")
+            w.rect("Trim", s0 - 1.05, s0 + 1.05, 6.0, 6.28, 0.0, 0.2)
+            h.opening(w, s0, 10.45, 1.35, 1.95, "Trim", "flat", head="ledge", glass="Glass")
+        w.rect("Trim", 0, w.len, e - 1.35, e - 0.9, 0.0, 0.3)
+        for x in spots(w.len, 0.84, 0.3):
+            w.rect("Trim", x - 0.2, x + 0.2, e - 1.0, e - 0.55, 0.0, 0.55)
+        h.cornice(w, e, 0.75, 0.72)
+    h.roof("Roof", p, e, 0.72, eaves=0.55, most=5.0, wall="Wall", top="Roof")
+    for n in ((0, -1), (1, 0), (0, 1)):
+        w = facing(h, p, n[0], n[1], 10)
+        if w.len > 15:
+            for x in spots(w.len, 4.8, 1.8):
+                h.dormer(w, x, e + 0.65, 1.0, 1.05, 0.85, 1.7, mat="Roof", wall="Trim")
+    w = facing(h, p, 0, -1, 10)
+    m = w.len / 2
+    h.door(w, m, 2.1, 3.9, "Trim", arch=True, mat="Wood")
+    w.rect("Trim", m - 2.3, m + 2.3, 4.45, 4.75, 0.0, 0.5)
+    for k in range(1, 8):
+        x = m - 2.2 + k * 4.4 / 8
+        w.rect("Quoin", x - 0.2, x + 0.2, 4.75, 5.3, 0.0, 0.3)
+    for w2 in sorted((q for q in h.walls(p) if q.len > 18), key=lambda q: -q.len)[:2]:
+        if w2.len > 22:
+            h.text(w2, w2.len / 2, 4.72, 0.4, "MINISTERSTVO ŽIVOTNÉHO PROSTREDIA", "Letters", 0.14, w2.len - 3.0)
+
+
+def municipal(h, s):
+    """Miestny úrad Staré Mesto: the three-storey civic house east of the gallery, cream walls over
+    a rusticated base, deep white cornice and a low red-brown hipped roof."""
+    p = tidy(s.poly, 0.2)
+    e = 11.4
+    h.shell("Wall", p, 0, e)
+    for w in h.walls(p):
+        if w.len < 4:
+            continue
+        nb = max(2, round(w.len / 3.9))
+        bay = w.len / nb
+        w.rect("Stone", 0, w.len, 0.0, 4.5, 0.0, 0.07)
+        for k in range(6):
+            w.rect("Groove", 0, w.len, 0.7 + k * 0.63, 0.77 + k * 0.63, 0.0, 0.1)
+        w.rect("Base", 0, w.len, 0.0, 0.7, 0.0, 0.11)
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            h.opening(w, s0, 1.05, 1.65, 2.75, "Trim", "round", glass="Glass", bars=True)
+        w.rect("Trim", 0, w.len, 4.5, 5.05, 0.0, 0.18)
+        w.rect("Trim", 0, w.len, 5.05, 5.22, 0.0, 0.28)
+        for i in range(1, nb):
+            w.rect("Quoin", i * bay - 0.26, i * bay + 0.26, 5.22, e - 1.1, 0.0, 0.1)
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            h.opening(w, s0, 6.05, 1.55, 2.15, "Trim", "flat", head="gable" if i % 2 else "bow", glass="Glass")
+            w.rect("Trim", s0 - 1.05, s0 + 1.05, 5.7, 5.95, 0.0, 0.2)
+            h.opening(w, s0, 9.05, 1.35, 1.55, "Trim", "flat", head="ledge", glass="Glass")
+        w.rect("Trim", 0, w.len, e - 0.8, e - 0.45, 0.0, 0.24)
+        for x in spots(w.len, 0.82, 0.3):
+            w.rect("Trim", x - 0.19, x + 0.19, e - 0.6, e - 0.25, 0.0, 0.48)
+        h.cornice(w, e, 0.55, 0.62)
+    h.roof("Tile", p, e, 0.72, eaves=0.5, most=4.2, wall="Wall", top="Tile")
+    w = facing(h, p, 0, -1, 10)
+    m = w.len / 2
+    h.door(w, m, 2.2, 3.5, "Trim", arch=True, mat="Wood")
+    w.rect("Trim", m - 2.6, m + 2.6, 4.5, 5.35, 0.0, 0.32)
+    h.text(w, m, 4.72, 0.48, "MIESTNY ÚRAD", "Letters", 0.16, 4.6)
+    for n in ((0, -1), (1, 0)):
+        w = facing(h, p, n[0], n[1], 10)
+        if w.len > 16:
+            for x in spots(w.len, 4.6, 1.8):
+                h.dormer(w, x, e + 0.6, 1.05, 1.05, 0.85, 1.7, mat="Tile", wall="Trim")
+
+
+def _razus(h, s, e=16.4):
+    """The apartment houses west of the gallery on Rázusovo nábrežie: five-storey interwar blocks
+    with cream walls, string courses, loggias with brown railings and shops on the ground floor."""
+    p = tidy(s.poly, 0.12)
+    h.shell("Wall", p, 0, e)
+    for w in h.walls(p):
+        if w.len < 4:
+            continue
+        nb = max(2, round(w.len / 3.5))
+        bay = w.len / nb
+        w.rect("Base", 0, w.len, 0.0, 4.05, 0.0, 0.08)
+        for i in range(nb):
+            s0 = (i + 0.5) * bay
+            if w.n.y < -0.5 or w.len < 12:
+                # shopfront or caffe front with awning
+                h.opening(w, s0, 0.55, bay * 0.68, 2.75, "Trim", "flat", glass="Glass", bars=True)
+            else:
+                h.opening(w, s0, 0.8, 1.35, 2.3, "Trim", "flat", glass="Glass", bars=True)
+        w.rect("Trim", 0, w.len, 4.0, 4.5, 0.0, 0.2)
+        w.rect("Dark", 0, w.len, 3.94, 4.0, 0.0, 0.14)
+        for i in range(1, nb):
+            w.rect("Trim", i * bay - 0.32, i * bay + 0.32, 4.5, e - 1.1, 0.0, 0.12)
+        for f in range(4):
+            z0 = 5.3 + f * 2.75
+            for i in range(nb):
+                s0 = (i + 0.5) * bay
+                h.opening(w, s0, z0, 1.3, 1.95, "Trim", "flat", glass="Glass")
+                w.rect("Trim", s0 - 0.9, s0 + 0.9, z0 - 0.22, z0 - 0.06, 0.0, 0.14)
+                if (w.n.y < -0.5 or w.len > 16) and i % 2 == 0:
+                    w.rect("Rail", s0 - 1.0, s0 + 1.0, z0 - 0.08, z0 + 0.62, 0.0, 0.4)
+                    w.rect("Trim", s0 - 1.1, s0 + 1.1, z0 - 0.16, z0 - 0.02, 0.0, 0.46)
+        # continuous small cornice under the attic and a plain parapet with coping
+        w.rect("Trim", 0, w.len, e - 1.1, e - 0.82, 0.0, 0.16)
+        w.rect("Trim", 0, w.len, e - 0.32, e - 0.1, 0.0, 0.2)
+    parapet(h, "Trim", p, e - 0.32, e + 0.32, 0.26)
+    cap(h, "Roof", p, e + 0.05, up=True)
+    inner = eroded(p, 3.0, 0.4)
+    if inner is not None and inner.area > 45:
+        h.solid_block("Wall", inner, e + 0.32, e + 2.55, top="Roof")
+        for w in h.walls(inner):
+            if w.len > 4:
+                for x in spots(w.len, 3.2, 1.0):
+                    h.pane("Glass", w, x - 0.7, x + 0.7, e + 0.9, e + 2.0, 0.035)
+    for w in sorted(h.walls(p), key=lambda w: -w.len)[:2]:
+        if w.len < 12:
+            continue
+        h.text(w, w.len / 2, 4.12, 0.42, "CAFÉ MÚZEUM" if w.len > 18 else "GALÉRIA", "Sign", 0.12, min(w.len - 3.0, 9.0))
+
+
+def razus1(h, s):
+    _razus(h, s)
+
+
+def razus2(h, s):
+    _razus(h, s)
+
+
 COLOURS = {
     "castle": dict(Wall="f2efe6", Trim="e2ddcf", Stone="c9b99a", Tile="b0563a", Rock="7f8566", Gold="d8a93a"),
     "martin": dict(Wall="efe8da", Trim="d8cfbb", Stone="c4b89f", Tower="ebe3d2", Slate="b0533a", Copper="76a893"),
@@ -1569,7 +2057,7 @@ COLOURS = {
     "station": dict(Wall="ecdcb4", Trim="fbf6e8", Tile="9c4f3a", Plinth="b8afa0", Board="2a5d9e", Hall="cfc9ae", Rib="a9a48b"),
     "bank": dict(Wall="d9d3c6", Trim="e8e3d8", Glass="3f6675"),
     "market": dict(Wall="e8d3a0", Trim="f8f2e2", Tin="8f9a96", Plinth="a79d8e"),
-    "euroveatower": dict(Wall="d8dadb", Trim="f2f2f0", Glass="46687a"),
+    "euroveatower": dict(Wall="d8dadb", Trim="f2f2f0", Glass="46687a", Panel="dfe1e0", Steel="8f989c", Roof="8a9691", Letters="ffffff"),
     "trinity": dict(Wall="ecd6ae", Trim="fbf5e6", Copper="7fb09c", Tile="9c4f3a", Plinth="b8afa0"),
     "jesuit": dict(Wall="f1eee6", Trim="d9d4c8", Stone="b5b0a4", Tile="93493a", Plinth="b8afa0", Wood="6d2a22"),
     "franciscan": dict(Wall="efe2c2", Trim="fbf7ec", Tile="9c4f3a", Plinth="b8afa0", Stone="c9bfa9", Copper="7fb09c"),
@@ -1577,7 +2065,8 @@ COLOURS = {
     "carlton": dict(Wall="efe3c6", Trim="fbf7ec", Slate="59605f", Plinth="b8afa0"),
     "parliament": dict(Wall="ece7dc", Trim="d8d2c5", Glass="3f5560", Flagw="f4f4f4", Flagb="2d4f9e", Flagr="c4262e"),
     "aupark": dict(Wall="d8dadb", Trim="b9c3c9", Glass="41677c"),
-    "eurovea": dict(Wall="e8e4da", Trim="f2f0ea", Glass="4b6a78", Letters="ffffff"),
+    "eurovea": dict(Wall="e8e4da", Trim="f2f0ea", Glass="4b6a78", Letters="ffffff", Base="d6cdbb", Panel="ece8de", Steel="9aa2a4",
+                  Roof="7f8b74", Rail="a9c6cf", Aqua="9fc4cf", RoofSteel="8a9691"),
     "synagogue": dict(Wall="d9c8a6", Trim="c9bda6", Plinth="6f675b", Pillar="a08e72", Red="a4472f"),
     "fountain": dict(Stone="bdb29c", Shop="5f93a6"),
     "ganymede": dict(Stone="d5ccb8", Shop="5f93a6", Copper="55685c"),
@@ -1590,6 +2079,20 @@ COLOURS = {
                       RoofTile="8a5140", Letters="3d4438", Plinth="9aa18c"),
     "dessewffy": dict(Wall="d3d5d2", Trim="f0f1ee", Base="a9adb0", Groove="8a8f93", Quoin="c2c5c4",
                       Roof="5f6a6e", Glass="33454e"),
+    "devin": dict(Wall="e7ddc6", Trim="f3efe3", Base="c5b99f", Stone="d8cfb8", Glass="33474f", Frame="f1ede2",
+                  Rail="6b4b3b", Roof="8c9190", Sign="1c3a63", Dark="2f3a3f", Pave="c9c1ae"),
+    "parkinn": dict(Wall="ece4d2", Trim="f6f2e7", Base="c3b9a6", Stone="d6cdb9", Glass="3a5463", Frame="f3efe4",
+                    Rail="d9d4c6", Roof="67717a", Sign="3d8a3f", Dark="34414a"),
+    "avance": dict(Wall="e4dcc9", Trim="f5f1e6", Base="b9ae98", Stone="cfc5ae", Glass="3b5666", Rail="a9c6cf",
+                   Roof="8b9392", Letters="2c3a42"),
+    "ministry": dict(Wall="d9d5c8", Trim="f2efe6", Base="b5b1a3", Stone="c3bfb1", Groove="a09c8e", Quoin="e6e3d9",
+                     Glass="34464e", Roof="5d6d68", Wood="5b4330", Letters="3a3f3c"),
+    "municipal": dict(Wall="e8d9b8", Trim="f4eee0", Base="b8ac93", Stone="d3c5a8", Groove="ac9f87", Quoin="f0e8d4",
+                      Glass="34464e", Tile="9a5a3f", Wood="5b4330", Letters="3a3f3c"),
+    "razus1": dict(Wall="e2d8bd", Trim="f3f0e7", Base="c0b59e", Glass="3a4d58", Rail="6c5746", Roof="8b908e",
+                   Sign="27384a", Dark="333d42"),
+    "razus2": dict(Wall="e9e1cc", Trim="f5f2ea", Base="c6bca6", Glass="3a4d58", Rail="6c5746", Roof="8b908e",
+                   Sign="27384a", Dark="333d42"),
 }
 
 
