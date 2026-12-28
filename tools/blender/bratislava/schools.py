@@ -342,6 +342,12 @@ def nursery(h, s, name):
     front = max(h.walls(whole), key=lambda w: w.len)
     entrance(h, front, name, wide=6.8, floor=1.0)
 
+NURSERIES = {
+    1005822, 1010154, 1007602, 1010585, 1007911, 1008088, 1007798, 1007903,
+    1010726, 1008293, 1007588, 1011953, 1008266, 1014201, 1012367, 1010504,
+    1015389, 1013925, 1013968, 1012371, 1012050, 1010399, 1013607, 1011865,
+}
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     for i in map(int, args[1:] or SCHOOLS):
@@ -350,7 +356,7 @@ def main():
         over = lay_over(plan(s)) if s.get("parts") else (0,)
         print("#", i, SCHOOLS[i], round(over[0], 2))
         h = House(**COLOURS)
-        if i == 1007798:
+        if i in NURSERIES:
             nursery(h, s, SCHOOLS[i])
         elif over[0] > SAME_PLAN:
             standard(h, s, SCHOOLS[i], over)
