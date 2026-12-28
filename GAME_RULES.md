@@ -35,7 +35,7 @@ Written on 28 December 2026. Figures are copies of the code on that day.
 
 The player rebuilds a real place on its real map. They start on one main street, build on real plots, earn rent, run businesses, buy more land tile by tile, and unlock true stories about the landmarks. Later come buses, trains, a council, elections and football clubs.
 
-- There are two cities: **Brentwood** (Essex, with everything from Romford to Billericay) and **Bratislava** (Old Town and Petržalka). They share all the code and rules, but each has its own map, money and saved town.
+- There are two cities: **Brentwood** (Essex, with everything from Romford to Billericay) and **Bratislava** (Old Town, Petržalka, Nové Mesto with Koliba, and Ružinov with Nivy, as far east as the edge of its grid). They share all the code and rules, but each has its own map, money and saved town.
 - The map is made ahead of time from open data. The game never asks a map service for data while it runs.
 - It is a web app: TypeScript, React, TanStack Start, Vite, MapLibre for the map and three.js for 3D. Vercel hosts the live site. The project is also connected to Lovable.
 
@@ -257,7 +257,7 @@ Bratislava's lists are all in `src/game/bratislava/places.ts` and `leagues.ts`; 
 
 1. Widen the box in **every** place that holds it: `grid` in `src/game/city.ts`, and `cols`, `rows`, `bbox` and `districts` in `tools/osm/cities.py`. For Brentwood also the perimeter in `tools/osm/tiles.py`.
 2. Only add columns and rows. Never move the grid's `west`, `south` or steps, or every saved town ends up on the wrong land. **[Tech]**
-3. In `tools/osm/overture_download.py` set `BBOX` to the area. It holds Brentwood's box, and does not read `cities.py`. Set `RELEASE` too, because only the two latest Overture releases stay online.
+3. In `tools/osm/overture_download.py` set `RELEASE`, because only the two latest Overture releases stay online. The box comes from `bbox` in `cities.py`. Write each district as the map data calls it (`division_area`), or `tiles.py` stops.
 4. Download, then run the whole rebuild in section 13, in order.
 5. Check the result:
    - The new land touches the old without a gap. A player can only buy tiles next to land they own.
@@ -404,11 +404,13 @@ Run from the root of the repo. For Bratislava, first `export CITY=bratislava`. C
 **The whole map**, in this order. `<folder>` is where the Overture download goes, outside the repo.
 
 ```sh
-python3 tools/osm/overture_download.py <folder>     # set BBOX and RELEASE in it first
+python3 tools/osm/overture_download.py <folder>     # set RELEASE in it first
 python3 tools/osm/tiles.py <folder>
 bun tools/osm/index.ts
+python3 tools/osm/bratislava/lines.py <folder> <folder for replies>   # Bratislava only, when the map has grown
 python3 tools/osm/network.py <folder>
 bun tools/osm/drives.ts
+bun tools/osm/index.ts                              # again: it counts the stops of the new lines
 python3 tools/osm/bratislava/bridges.py <folder>    # Bratislava only
 python3 tools/osm/flyovers.py <folder>
 bun tools/osm/lamps.ts
@@ -446,7 +448,7 @@ A new `hidden.ts` run moves the hidden houses of saved towns. What was found sta
 - [ ] `AGENTS.md` and this file say what is true now
 - [ ] Everything is in one push, on a branch, with a pull request that says what is guessed or left out
 
-Passing tests are not enough. They don't check the tiles of new Bratislava districts for missing ids or invented shapes, which is how the first problem below got through.
+Passing tests are not enough. They only catch what somebody thought of, so look at the map itself.
 
 ## 15. Known problems and open decisions
 
@@ -454,7 +456,8 @@ Checked on 28 December 2026. Remove a line when it is settled.
 
 ### Problems
 
-- **Bratislava's eastern tiles (columns 17 to 19: Nivy, Ružinov, Koliba) are not real map data yet.** All 8,706 buildings on them are the same 300 m² box, and none has an `id`. Of the 6,675 roads, 6,656 are separate short dashes that don't join. Columns 15 and 16 don't exist, so players can't buy their way there; the tiles only appear through "Show all land". `register.py` stops with an error on the missing ids. The fix is a rebuild from Overture (section 8). Don't model or list anything on those tiles before that, because the ids will change.
+- Nové Mesto and Ružinov have their real map, but not yet what section 8 asks of a new district: landmarks, modelled streets, pubs, garages, dealerships, petrol stations, football clubs (SK Slovan and Inter play there) and the bus lines that never reach the Old Town or Petržalka.
+- Ružinov's far east (the airport, and the rest of Trnávka and Prievoz) and the woods north of Koliba lie past the edge of the grid.
 - 51 older landmarks round Brentwood have no photo.
 - Slovak names of schools and hospitals don't count for the council.
 - Hand-made models don't light their windows at night.

@@ -3,7 +3,7 @@ and what its name says about it."""
 import re, statistics
 from shapely import STRtree
 
-# The parts of the two districts, by name, for the map tiles nearest to them.
+# The parts of the districts, by name, for the map tiles nearest to them.
 AREAS = [
     ("Staré Mesto", 17.1085, 48.1437), ("Hrad", 17.1000, 48.1420), ("Vydrica", 17.0975, 48.1405),
     ("Obchodná", 17.1125, 48.1485), ("Dunajská", 17.1190, 48.1455), ("Eurovea", 17.1230, 48.1410),
@@ -17,6 +17,16 @@ AREAS = [
     ("Janíkov dvor", 17.1040, 48.0915), ("Slnečnice", 17.1140, 48.0910), ("Kopčany", 17.0875, 48.1133),
     ("Matadorka", 17.0936, 48.1200), ("Stará Petržalka", 17.0895, 48.1260), ("Kapitulský dvor", 17.0790, 48.1236),
     ("Antolská", 17.1240, 48.1010),
+    # Ružinov
+    ("Nivy", 17.1314, 48.1500), ("Mlynské nivy", 17.1413, 48.1445), ("Ružová dolina", 17.1425, 48.1514),
+    ("Starý Ružinov", 17.1382, 48.1562), ("Štrkovec", 17.1491, 48.1604), ("Trávniky", 17.1576, 48.1535),
+    ("Ružinov", 17.1645, 48.1493), ("Ostredky", 17.1686, 48.1603), ("Pošeň", 17.1715, 48.1530),
+    ("Trnávka", 17.1668, 48.1695), ("Prievoz", 17.1679, 48.1430), ("Pálenisko", 17.1542, 48.1348),
+    ("Vlčie hrdlo", 17.1754, 48.1290), ("Vlčie hrdlo", 17.1580, 48.1080),
+    # Nové Mesto
+    ("Kramáre", 17.0900, 48.1679), ("Ahoj", 17.1139, 48.1775), ("Vtáčnik", 17.1180, 48.1683),
+    ("Slovany", 17.1299, 48.1729), ("Zátišie", 17.1372, 48.1743), ("Ľudová štvrť", 17.1347, 48.1694),
+    ("Tehelné pole", 17.1322, 48.1615), ("Pasienky", 17.1439, 48.1663), ("Mierová kolónia", 17.1584, 48.1749),
 ]
 
 SAYS = [
@@ -84,7 +94,7 @@ class Heights:
         return 7.5 if g.area < 400 else 9
 
 
-def style(b, c, area, h, kind, old_town, petrzalka):
+def style(b, c, area, h, kind, old_town, petrzalka, outer):
     """One letter for what an ordinary building looks like: p panel block, t tenement of the 19th
     and early 20th century, o the walled town, f plain flat-roofed block, m new flats, g glass
     offices, v villa. The letters are read by src/components/game/houses/slovak.ts."""
@@ -106,6 +116,8 @@ def style(b, c, area, h, kind, old_town, petrzalka):
         return "v" if area < 260 and floors < 3.6 and kind == "home" else "f"
     if floors > 7.5:
         return "p" if cls in ("apartments", "residential", "dormitory") else "f"
+    if outer:  # Nové Mesto and Ružinov: family houses between plain blocks of the 1950s and later
+        return "v" if area < 480 and floors < 4.6 and kind == "home" else "f"
     west = c[0] < 17.1035 or c[1] > 48.1560
     if west:
         return "v" if area < 480 and floors < 4.6 else "f" if floors < 7.5 and area > 700 else "t"

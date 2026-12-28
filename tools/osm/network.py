@@ -500,7 +500,7 @@ for l in lines:
         joined = False
         for a in l["trips"]:
             # A tram that changes ends at a terminus cannot be driven round, so it starts afresh.
-            turns = l.get("tram") and a[-1] and stops[a[-1]][0] == "Južné mesto"
+            turns = l.get("tram") and a[-1] and stops[a[-1]][0] in ("Južné mesto", "Astronomická")
             b = next((b for b in l["trips"] if b is not a and close(a[-1], b[0]) and not turns), None)
             if b:
                 l["trips"].remove(b)

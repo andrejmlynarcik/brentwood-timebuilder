@@ -7,7 +7,7 @@ vi.hoisted(() => {
 
 import { buildStock } from "@/components/game/mhdModels";
 import { allDrives } from "../busPlanner";
-import { BUS_ROUTES, busPlans, typesOn } from "../buses";
+import { BUS_ROUTES, BUS_STOPS, busPlans, typesOn } from "../buses";
 import { CITY } from "../city";
 import { vehiclesOut } from "../economy";
 import {
@@ -39,8 +39,13 @@ describe("lines", () => {
 
   it("include every tram line, and run both ways", () => {
     expect(BUS_ROUTES.filter((r) => r.tram).map((r) => r.no)).toEqual(["1", "3", "4", "9"]);
-    for (const no of ["4", "9", "39", "42", "44", "47"])
-      expect(BUS_ROUTES.find((r) => r.no === no)?.trips.length, no).toBeGreaterThan(1);
+    for (const no of ["4", "9", "39", "42", "44", "47"]) {
+      const trips = BUS_ROUTES.find((r) => r.no === no)?.trips ?? [];
+      // One that turns round on the map comes back on the same trip, past the stops it began with.
+      const names = (trips[0] ?? []).filter(Boolean).map((c) => BUS_STOPS.get(c)?.name);
+      const back = names.length > 10 && names[0] === names[names.length - 1];
+      expect(trips.length > 1 || back, no).toBe(true);
+    }
   });
 });
 

@@ -11,7 +11,7 @@ import { CITY } from "../city";
 import { tradeOf } from "../economy";
 import { withFood } from "../food";
 import { CLUBS, clubOf, realLevel } from "../football";
-import { tileIdAt } from "../grid";
+import { neighbours, tileIdAt } from "../grid";
 import { GLB_MODELS, glbModelFor } from "../glbModels";
 import { LANDMARKS, TOWN_FACTS, withLandmark } from "../landmarks";
 import { distToSegment, isInside } from "../lampPlanner";
@@ -50,6 +50,21 @@ describe("Bratislava", () => {
   it("is the city being played here", () => {
     expect(CITY.id).toBe("bratislava");
     expect(CITY.startTiles.every((t) => existsSync(`${dir}/${t}.json`))).toBe(true);
+  });
+
+  it("has real buildings on every tile, each with its own id, and land that can all be reached", () => {
+    const all = files.flatMap((f) => f.data.plots);
+    expect(all.filter((p) => !(p.id >= 1_000_000))).toEqual([]);
+    expect(plots.size).toBe(all.length);
+    for (const { tile, data } of files) {
+      const homes = data.plots.filter((p) => p.k !== "park" && p.k !== "small");
+      const shapes = new Set(homes.map((p) => `${p.a} ${p.g.length}`));
+      if (homes.length > 20) expect(shapes.size, tile).toBeGreaterThan(homes.length / 5);
+    }
+    const left = new Set(files.map((f) => f.tile));
+    const next = [...CITY.startTiles];
+    for (let t = next.pop(); t; t = next.pop()) if (left.delete(t)) next.push(...neighbours(t));
+    expect([...left]).toEqual([]);
   });
 
   it("has its landmarks on real plots, each with a model and a story of its own", () => {
@@ -100,7 +115,9 @@ describe("Bratislava", () => {
     // landmark models by landmark id (withLandmark sets lm), every other one by "#<plot id>".
     const landmarkPlot = new Map(BRATISLAVA_LANDMARKS.map((l) => [l.id, l.plot]));
     for (const [key, m] of Object.entries(BRATISLAVA_MODELS)) {
-      const plot = plots.get(key.startsWith("#") ? Number(key.slice(1)) : (landmarkPlot.get(key) ?? -1));
+      const plot = plots.get(
+        key.startsWith("#") ? Number(key.slice(1)) : (landmarkPlot.get(key) ?? -1),
+      );
       expect(plot, key).toBeDefined();
       expect(glbModelFor(withLandmark(plot!)), key).toBe(m);
     }
@@ -126,17 +143,30 @@ describe("Bratislava", () => {
           y1: Math.max(...ys),
         };
       });
+    // Sorted into squares of about 80 m, because every road against every building takes too long.
+    const cell = (v: number) => Math.floor(v * 1000);
+    const squares = new Map<string, typeof buildings>();
+    const covered = (x0: number, x1: number, y0: number, y1: number) => {
+      const keys: string[] = [];
+      for (let x = cell(x0); x <= cell(x1); x++)
+        for (let y = cell(y0); y <= cell(y1); y++) keys.push(`${x} ${y}`);
+      return keys;
+    };
+    for (const p of buildings)
+      for (const k of covered(p.x0, p.x1, p.y0, p.y1))
+        squares.set(k, [...(squares.get(k) ?? []), p]);
     const blocked = new Set<number>();
     for (const [cls, line] of roads) {
       if (cls !== 0) continue;
       for (const [i, b] of line.slice(1).entries()) {
         const a = line[i] as LL;
-        const near = buildings.filter(
-          (p) =>
-            p.x0 < Math.max(a[0], b[0]) &&
-            p.x1 > Math.min(a[0], b[0]) &&
-            p.y0 < Math.max(a[1], b[1]) &&
-            p.y1 > Math.min(a[1], b[1]),
+        const near = new Set(
+          covered(
+            Math.min(a[0], b[0]),
+            Math.max(a[0], b[0]),
+            Math.min(a[1], b[1]),
+            Math.max(a[1], b[1]),
+          ).flatMap((k) => squares.get(k) ?? []),
         );
         const steps = Math.ceil(Math.hypot((b[0] - a[0]) * KX, (b[1] - a[1]) * KY) / 3);
         for (const p of near)
