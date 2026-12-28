@@ -22,6 +22,7 @@ import { PARKED } from "../parked";
 import { KX, KY, buildGraph, networkFrom, roadsNear, type LL, type RawNetwork } from "../traffic";
 import { repeats, twins } from "../landmarkRules";
 import { BRATISLAVA_LANDMARKS } from "./landmarks";
+import { BRATISLAVA_MODELS } from "./models";
 import {
   BLOCK_PUBS,
   BRATISLAVA_BAKERIES,
@@ -94,6 +95,14 @@ describe("Bratislava", () => {
     for (const [key, m] of Object.entries(GLB_MODELS)) {
       expect(existsSync(`public${m.url}`), m.url).toBe(true);
       if (key.startsWith("#")) expect(plots.get(Number(key.slice(1)))?.c, key).toEqual(m.at);
+    }
+    // Every model must be reachable from the plot it stands on, or the game never shows it:
+    // landmark models by landmark id (withLandmark sets lm), every other one by "#<plot id>".
+    const landmarkPlot = new Map(BRATISLAVA_LANDMARKS.map((l) => [l.id, l.plot]));
+    for (const [key, m] of Object.entries(BRATISLAVA_MODELS)) {
+      const plot = plots.get(key.startsWith("#") ? Number(key.slice(1)) : (landmarkPlot.get(key) ?? -1));
+      expect(plot, key).toBeDefined();
+      expect(glbModelFor(withLandmark(plot!)), key).toBe(m);
     }
   });
 
