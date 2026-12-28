@@ -318,6 +318,30 @@ def middle(w):
     return Point(w.p(w.len / 2, 0, 0)[:2])
 
 
+def nursery(h, s, name):
+    """A smaller Petržalka nursery: a low, flat-roofed courtyard kindergarten, with brick-red
+    ground band, pale classroom walls, deep green end walls and a white entrance canopy."""
+    from shapely import affinity
+    whole = plan(s)
+    h.shell("Mint", whole, 0.0, 4.8)
+    for w in outer(h, whole):
+        h.pane("Brick", w, 0, w.len, 0.0, 0.9, 0.04)
+        h.pane("Mint", w, 0, w.len, 0.9, 4.35, 0.05)
+        n = max(2, round(w.len / 2.8))
+        bay = w.len / n
+        for i in range(n):
+            a = i * bay + 0.22
+            b = (i + 1) * bay - 0.22
+            h.pane("Frame", w, a, b, 1.25, 3.75, 0.07)
+            h.pane("Glass", w, a + 0.14, b - 0.14, 1.38, 2.42, 0.09)
+            h.pane("Glass", w, a + 0.14, b - 0.14, 2.52, 3.62, 0.09)
+            h.pane("Pier", w, max(0, i * bay - 0.12), min(w.len, i * bay + 0.12), 1.18, 3.82, 0.075)
+    roof(h, whole, 4.8, 0.25)
+    plant(h, whole, 4.8, 2, 5)
+    # Entrance facing the public street is drawn as a deep white canopy over child-height doors.
+    front = max(h.walls(whole), key=lambda w: w.len)
+    entrance(h, front, name, wide=6.8, floor=1.0)
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     for i in map(int, args[1:] or SCHOOLS):
@@ -326,7 +350,9 @@ def main():
         over = lay_over(plan(s)) if s.get("parts") else (0,)
         print("#", i, SCHOOLS[i], round(over[0], 2))
         h = House(**COLOURS)
-        if over[0] > SAME_PLAN:
+        if i == 1007798:
+            nursery(h, s, SCHOOLS[i])
+        elif over[0] > SAME_PLAN:
             standard(h, s, SCHOOLS[i], over)
         else:
             own_plan(h, s, SCHOOLS[i])
