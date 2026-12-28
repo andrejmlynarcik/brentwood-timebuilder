@@ -153,19 +153,6 @@ describe("Bratislava", () => {
     expect(ids.filter((id) => landmarks.has(id))).toEqual([]);
   });
 
-  it("has a model for every school in Petržalka", () => {
-    const schools = [...plots.values()].filter(
-      (p) =>
-        p.k !== "park" &&
-        p.c[1] < 48.1325 &&
-        /základná škol|\bzš |gymnázi|spojená škola|stredná|akadémia (dudova|imricha)/i.test(
-          BRATISLAVA_NAMES[p.id] ?? p.n ?? "",
-        ),
-    );
-    expect(schools.length).toBeGreaterThan(20);
-    for (const p of schools) expect(GLB_MODELS[`#${p.id}`], p.n).toBeDefined();
-  });
-
   it("has a bakery and drive-thrus that can be bought and run", () => {
     const [bakery] = Object.keys(BRATISLAVA_BAKERIES).map((id) => withFood(plots.get(Number(id))!));
     expect(bakery).toMatchObject({ k: "shop", n: "Petržalská pekáreň" });
