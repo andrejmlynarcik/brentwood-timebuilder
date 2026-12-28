@@ -849,7 +849,7 @@ def reduta_in(b):
         for q in (8.65, 18.35):
             window(g, q, 2.1, 3.3, 7.9, "Gold", "PaneWhite", 10, 0, 0.24, 0.12, None, RED_PANES, 12)
     # ---- the stage, with its gilded front, the grand piano, harp and players
-    sx0, sx1, sy0, sz = -9.6, 9.6, 15.1, 0.94
+    sx0, sx1, sy0, sz = -9.9, 9.9, 14.3, 1.02
     b.box("Oak3", sx0, sx1, sy0, D - 0.05, 0, sz - 0.08)
     b.box("Stage", sx0 - 0.05, sx1 + 0.05, sy0 - 0.06, D - 0.02, sz - 0.08, sz)
     b.box("Gold", sx0 - 0.07, sx1 + 0.07, sy0 - 0.09, sy0 - 0.04, sz - 0.16, sz + 0.02)
@@ -877,11 +877,30 @@ def reduta_in(b):
         lathe(b, "Gold", x, 15.65, [(0.24, sz), (0.19, sz + 0.1), (0.07, sz + 0.35), (0.09, sz + 1.0), (0.22, sz + 1.15), (0.26, sz + 1.25), (0.04, sz + 1.32)], 8)
         lathe(b, "Lamp", x, 15.65, [(0.14, sz + 1.32), (0.26, sz + 1.5), (0.22, sz + 1.72), (0.03, sz + 1.84)], 8)
 
-    # ---- red velvet seating in two centre blocks and two outer blocks
+    # ---- red velvet seating: 708 seats, two shallow side galleries and a raised rear balcony
+    # Main stalls fan slightly toward the stage; the side aisles stay clear and the rear bank rises.
     xs = [k * (1.23 + 0.64 * i) for i in range(5) for k in (-1, 1)] + [k * (5.25 + 0.64 * i) for i in range(7) for k in (-1, 1)]
     for r in range(11):
+        y = 2.75 + r * 1.08
+        fan = 0.045 * (r - 5)
         for x in xs:
-            b.chair(x, 2.75 + r * 1.08, 1, "Oak3", "Red")
+            b.chair(x + fan * (-1 if x < 0 else 1), y, 1, "Oak3", "Red")
+    # curved side-gallery rows on each wall, with a lighter balustrade at the front.
+    for k in (-1, 1):
+        for r in range(4):
+            y = 3.2 + r * 1.18
+            for j in range(7):
+                x = k * (9.8 - j * 0.62)
+                b.chair(x, y + j * 0.06, 3 if k > 0 else 1, "Oak3", "Red")
+        b.box("Gold", k * 11.4 - 0.12, k * 11.4 + 0.12, 2.8, 8.9, 4.1, 4.48)
+    # rear balcony: stepped red seats beneath the organ gallery, with a gold rail and balustrade.
+    for r in range(4):
+        z = 5.15 + r * 0.62
+        y = 20.25 - r * 0.62
+        for j in range(9):
+            x = -5.2 + j * 1.3
+            b.chair(x, y, 1, "Oak3", "Red")
+    b.box("Gold", -6.1, 6.1, 19.55, 19.72, 5.3, 5.62)
     b.quad("Carpet", [(-0.85, 0, 0.012), (0.85, 0, 0.012), (0.85, 14.1, 0.012), (-0.85, 14.1, 0.012)])
     for k in (-1, 1):
         for a, c in ((4.15, 4.94), (10.5, 11.75)):
@@ -896,7 +915,7 @@ def reduta_in(b):
         x = k * 1.95
         lathe(b, "Gold", x, 0.35, [(0.26, 0), (0.2, 0.08), (0.09, 0.3), (0.07, 1.0), (0.16, 1.25), (0.2, 1.34), (0.06, 1.42)], 8)
         lathe(b, "Lamp", x, 0.35, [(0.11, 1.42), (0.24, 1.6), (0.22, 1.82), (0.04, 1.95)], 8)
-    b.doorway(0, -0.45, "u", 1.8, 3.4)
+    b.doorway(0, -0.45, "u", 2.0, 3.6)
     ps = Wall(b, (-9.45, 1.55), (-7.15, 1.55))
     for s in (0.3, 2.0):
         ps.rect("Oak3", s - 0.06, s + 0.06, 0, 2.3, 0, 0.07)
@@ -908,6 +927,14 @@ def reduta_in(b):
     ps.rect("Ink", 0.42, 1.0, 1.0, 1.06, 0.12, 0.135)
     b.box("Oak3", -9.32, -8.92, 1.45, 1.65, 0, 0.06)
     b.box("Oak3", -7.68, -7.28, 1.45, 1.65, 0, 0.06)
+
+    # The proscenium arch and two shallow opera boxes give the hall a recognisable historic front.
+    for k in (-1, 1):
+        g = left if k < 0 else right
+        g.rect("Gold", 9.55, 11.05, 5.4, 5.72, 0, 0.28)
+        g.rect("White", 9.65, 10.95, 2.8, 5.35, 0, 0.24)
+        for z in (3.0, 5.4):
+            b.box("Gold", k * 10.0 - 0.18, k * 10.0 + 0.18, 10.6, 13.2, z, z + 0.22)
 
 
 REDUTA = mats(
