@@ -1373,7 +1373,9 @@ def trays(h, poly, core, bands, z0=0.0, z1=None, inset_d=0.4, lip="Red", lip_h=0
     (bottom, top, material). The last band's top is `top` or its own material."""
     inner = tidy(poly.buffer(-inset_d, join_style="mitre", mitre_limit=2.5), 0.2)
     z1 = max(b[1] for b in bands) if z1 is None else z1
-    h.solid_block(core, inner, z0, z1, top=core)
+    # The core stops just under the top band: its own lid level with the top band's cap would
+    # z-fight with it across the whole roof.
+    h.solid_block(core, inner, z0, z1 - 0.2, top=core)
     for i, (zb, zt, mat) in enumerate(bands):
         h.solid_block(mat, poly, zb, zt, top=(top or mat) if i == len(bands) - 1 else mat)
         cap(h, lip or mat, poly, zb, up=False)
