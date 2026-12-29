@@ -338,6 +338,7 @@ export const BRATISLAVA_DRIVES: Record<number, string> = {
   1005311: "McDonald's Budatínska",
   1005856: "McDonald's Einpark",
   1012458: "KFC Relaxx",
+  1041961: "McDonald's Avion",
 };
 
 /** Pekáreň Petržalka, the big bakery at Budatínska 36: its shop and offices. The hall behind it,

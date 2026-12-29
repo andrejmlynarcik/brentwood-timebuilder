@@ -11,6 +11,11 @@ LANDMARKS = {
     "devin": 1008370, "parkinn": 1008360, "avance": 1010798, "ministry": 1010796, "municipal": 1010800,
     "razus1": 1010777, "razus2": 1010778,
     "fountain": 1015784, "cumil": 1015785, "column": 1015783, "ganymede": 1015786,
+    # East districts: Nivy, Ružinov, Koliba
+    "nivy": 1021598, "nivytower": 1021653, "polus": 1025820, "r1": 1031729,
+    "avion": 1041968,
+    # Stadiums in Ružinov
+    "dzurilla": 1028775,
 }
 CORE = [
     (17.1055, 48.1402, 17.1106, 48.1424),  # Hviezdoslavovo námestie and the streets to the river
