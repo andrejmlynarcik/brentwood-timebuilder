@@ -106,6 +106,8 @@ Two helper repositories are used while developing. Nothing from either goes into
 
 ## 4. Buildings and 3D models
 
+New to this? [MODELLING_GUIDE.md](MODELLING_GUIDE.md) goes through it step by step, with a building to practise on.
+
 ### Which look a building gets
 
 1. A hand-made model, if one is registered for its plot.
