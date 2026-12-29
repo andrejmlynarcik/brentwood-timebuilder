@@ -34,6 +34,7 @@ use the editor.
 ## Game architecture
 
 - `GAME_RULES.md` holds the rules for adding to the game: what Andrej wants in every town, how to expand the map, the simulator's figures, and what to rebuild after each change. Read it first, and keep it true. Why: Andrej builds the game with several tools, and they need one shared set of rules.
+- `MODELLING_GUIDE.md` teaches how to model a detailed building, from finding photos to seeing it in the game, with `tools/blender/example_building.py` as the building to practise on. Read it before drawing a model, and correct it when a step changes. Why: Andrej asked for instructions that someone who has never done it can follow.
 - Game rules, costs and history text live in `src/game/*` as plain TypeScript with no React or map imports; the map and UI only draw that state. Why: rules stay testable and tunable without touching rendering.
 - City geometry is a pre-processed OpenStreetMap extract in `public/data/`, fetched at runtime; plot ids are array indexes, so regenerating the file invalidates saved games (bump the storage key). Why: no live map API calls and stable saves.
 - MapLibre is imported dynamically inside an effect on an `ssr: false` route, and built status is pushed through feature-state. Why: the library is browser-only and feature-state avoids re-uploading all plots per tap.
