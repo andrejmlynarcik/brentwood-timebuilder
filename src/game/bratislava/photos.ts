@@ -31,6 +31,12 @@ import cumil from "@/assets/places/bratislava/cumil.jpg";
 import column from "@/assets/places/bratislava/column.jpg";
 import ganymede from "@/assets/places/bratislava/ganymede.jpg";
 import gothictower from "@/assets/places/bratislava/gothictower.jpg";
+import nivy from "@/assets/places/bratislava/nivy.jpg";
+import nivytower from "@/assets/places/bratislava/nivytower.jpg";
+import polus from "@/assets/places/bratislava/polus.jpg";
+import r1 from "@/assets/places/bratislava/r1.jpg";
+import avion from "@/assets/places/bratislava/avion.jpg";
+import dzurilla from "@/assets/places/bratislava/dzurilla.jpg";
 import type { Photo } from "../media";
 
 export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
@@ -204,6 +210,42 @@ export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
     url: gothictower,
     credit: "Jozef Kotulič, CC BY-SA 3.0",
     page: "https://commons.wikimedia.org/wiki/File:Slovakia_Bratislava_947.jpg",
+    focus: "top",
+  },
+  nivy: {
+    url: nivy,
+    credit: "Pavol Šveda, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Nivy_centrum_Bratislava.jpg",
+    focus: "top",
+  },
+  nivytower: {
+    url: nivytower,
+    credit: "Pavol Šveda, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Nivy_Tower_Bratislava.jpg",
+    focus: "top",
+  },
+  polus: {
+    url: polus,
+    credit: "Pavol Šveda, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Polus_Bratislava.jpg",
+    focus: "top",
+  },
+  r1: {
+    url: r1,
+    credit: "Pavol Šveda, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:R1_centrum_Bratislava.jpg",
+    focus: "top",
+  },
+  avion: {
+    url: avion,
+    credit: "Pavol Šveda, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Avion_Shopping_Park_Bratislava.jpg",
+    focus: "top",
+  },
+  dzurilla: {
+    url: dzurilla,
+    credit: "Peter Zelizňák, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:Bratislava_Ruzinov_Zimny_stadion.jpg",
     focus: "top",
   },
 };

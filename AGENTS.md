@@ -1,35 +1,12 @@
-<!-- LOVABLE:BEGIN -->
+## Deployment & MCP rules
 
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-
-## What Lovable manages
-
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
-
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-
-<!-- LOVABLE:END -->
+- **Hosting & database:** The live site is hosted on Vercel, and online accounts use the game's own Supabase project (`tools/account/schema.sql`, credentials in `.env`). Do not put secret values in the repo, and keep `VITE_` / browser code free of private keys.
+- **Never take screenshots or renders via MCP.** Do not call viewport screenshot, render-to-image, or image-capture MCP tools unless Andrej explicitly asks for an image—some API providers (such as NVIDIA NIM) fail on image attachments, and screenshots burn free-tier token limits.
+- **Verify Blender geometry through Python data only.** After running a `bpy` script via Blender MCP, run a short inspection snippet and report:
+  1. Each object's world-space bounding box (`min_x..max_x`, `min_y..max_y`, `min_z..max_z`) and overall dimensions (`X, Y, Z`) in metres.
+  2. Confirmation that joined parts meet cleanly with no unintended gaps, floating pieces, or ground clipping (`min_z >= 0` unless recessed).
+  3. Vertex/polygon count and confirmation of outward normals (`bmesh.ops.recalc_face_normals`).
+- **Follow the project's GLB pipeline.** Before building or exporting a model, read `MODELLING_GUIDE.md` and check whether the target needs meshopt compression (`gltf-transform optimize --compress meshopt`, or `gltf-transform meshopt` for Bratislava interiors so `*Interior` nodes and door materials are preserved) and whether `tools/signs/signs.py`, `lamps.ts`, `hidden.ts`, `forecourts.ts`, or `carparks.ts` must be rerun afterward.
 
 ## Game architecture
 
@@ -44,7 +21,7 @@ use the editor.
 - Names on shop fronts are part of the GLBs, not map labels: one building often holds many shops. Some batches have the letters from Blender; the others get them from `tools/signs/` (a JSON of names and positions per model, `signs.py` adds them as one mesh called "Signs" and can be rerun). Give new shop models names one way or the other, and run `signs.py` again after replacing a GLB that is listed there, because `gltf-transform optimize` removes them. Why: Andrej wants every high street to show its shops like Brentwood's.
 - Ornaments hung on a GLB building, such as the light-up bows at 28 Regent Way, are listed in `src/game/decorations.ts` by plot id and a place in the building's own metres; `bowModel.ts` builds the bow and `glbLayer.ts` hangs it once the building has loaded, dark by day and glowing at night. Why: they need lights that follow the game clock, and a building's GLB can be rebuilt without losing them.
 - Elizabeth line trains are separate from road traffic: `src/game/trains.ts` holds the timetable, braking and car positions on the real tracks between Romford, Gidea Park, Harold Wood, Brentwood and Shenfield, where trains turn round in platform 5 (which platform is which is in `network.py`), and `trainLayer.ts` draws `public/models/class345.glb` as instanced meshes in its own three.js layer. Trains skip the stretches on land the player hasn't opened. The mapped tracks are eased apart at load because they run too close to the platforms for a full-width train. Why: a nine-car train is too detailed for extrusions, and instancing keeps it to a few draw calls.
-- Photos and brand-logo domains for plots live in `src/game/media.ts`; photos are JPEGs in `src/assets/places/`, imported there with their credit beside them, logos are fetched from Logo.dev in the browser with the publishable key. Why: photo licences need attribution wherever shown, logos must fall back to an icon when missing, and Lovable's own asset links (`/__l5e/...`) do not work on the live site, which Vercel hosts.
+- Photos and brand-logo domains for plots live in `src/game/media.ts`; photos are JPEGs in `src/assets/places/`, imported there with their credit beside them, logos are fetched from Logo.dev in the browser with the publishable key. Why: photo licences need attribution wherever shown, logos must fall back to an icon when missing, and asset links must work cleanly on the live Vercel site.
 - Street furniture (bus stops, platforms) of the old town lives in `public/data/brentwood-street.json`, built by `tools/osm/street.py`. Everything that moves runs on `public/data/network.json`, which covers the whole map: roads, signals, bus drives and railway. Build it with `tools/osm/network.py` and then `bun tools/osm/drives.ts`, always both, because the second adds the drives to the first one's file. Some roads are for buses only, and cars keep off them. Movement rules are in `src/game/traffic.ts` and `streetLayer.ts` only draws them; cars are kept on open land near the view, however much the player owns. Why: a phone cannot run cars in every town, and plot ids in the main file stay untouched.
 - Street lamps of the whole map are in `public/data/lamps.json`, placed ahead of time by `src/game/lampPlanner.ts`: spacing by road class and by how built up a street is (`LAMP_GAP_M`), on alternate sides, clear of buildings, GLB models, parks, water, rails and other roads (`CLEAR_M`). Rerun `bun tools/osm/lamps.ts` after `tiles.py` or `network.py`, and after adding a GLB model. Why: a lamp has to be checked against everything round it, across tile edges, which is too slow on a phone.
 - Real bus lines are listed in `tools/osm/bus_lines.txt` as real stop codes per direction, with the sources and what is left out; `network.py` turns them into `src/game/busLines.json`, and `src/game/busPlanner.ts` works out the drives offline, because that takes seconds. `src/game/buses.ts` runs them, and a bus skips the parts of its line on land that isn't open. A line can be bought once a stop of it is on the player's land (`linesOn` in `economy.ts`). `busModels.ts` holds the 3D models: every London double-decker is a New Routemaster. Both it and `mhdModels.ts` shape their bodies with `shell.ts`. Why: a timetable change is an edit to a stop list, not to geometry.
@@ -71,7 +48,7 @@ use the editor.
 - Search looks through `public/data/search.json`, a list of every street, town, station, landmark, park and named building, so places on tiles that are not loaded can be found. `src/game/searchPlanner.ts` works it out offline and `src/game/search.ts` matches what is typed; `CityMap` paints a street that was found with a filter on its `road-names` source. Rerun `bun tools/osm/search.ts` after `tiles.py`, and after changing `plotNames.ts`, the landmarks or `tools/signs/`. Shops whose names are only inside a Blender model are listed by hand in `tools/osm/extra_names.json`. Never list the hidden houses. Why: a phone cannot load 1,600 tiles to find a name.
 - Saves are read by `readSave()` in `src/game/save.ts`, which accepts any older shape and drops what no longer fits; land under a finished building always counts as owned. The old `build-brentwood-v1` save is read once and left in place. Why: a player must never lose a town to an update.
 - Copies of a town are in `src/game/backups.ts` and its screen is `Saves.tsx`: named copies in the browser, one storage key each, and a file with the towns of every city that carries them to another device (checksummed, so a damaged one is refused). Anything that replaces a town goes through `restoreTowns()` or `keepBeforeReset()`, which first keep a copy of it, the latest `AUTO_KEPT` per city; if there is no room for one, nothing is restored. After restoring the city being played, `holdSaving()` stops the running game from writing over it until the page has loaded again, which is needed anyway because the land of the restored town has to load first. Why: a player must never lose a town by going back to another one.
-- The online account is in `src/game/account.ts` (what is sent and fetched) and `useAccount.ts` (when): Google sign-in through a Supabase project of the game's own, not Lovable's, whose tables and rules are in `tools/account/schema.sql`; its address and publishable key are in `.env`. The browser's save stays the one the game runs on, and every save in the account has a version, so a device can only write over the version it knows. If both towns were really played (`hasOwnPlay()`), the player chooses, and the other town is kept as a copy. Only the page being looked at saves. The sign-in button appears by itself once Google is switched on in Supabase. A new city also has to be added to the `city` check in the database. Why: two devices must never silently overwrite each other's town.
+- The online account is in `src/game/account.ts` (what is sent and fetched) and `useAccount.ts` (when): Google sign-in through a Supabase project of the game's own, whose tables and rules are in `tools/account/schema.sql`; its address and publishable key are in `.env`. The browser's save stays the one the game runs on, and every save in the account has a version, so a device can only write over the version it knows. If both towns were really played (`hasOwnPlay()`), the player chooses, and the other town is kept as a copy. Only the page being looked at saves. The sign-in button appears by itself once Google is switched on in Supabase. A new city also has to be added to the `city` check in the database. Why: two devices must never silently overwrite each other's town.
 - The game holds more than one city: `src/game/city.ts` lists them (`CITIES`), and the page loads one at a time, picked by `?city=` or the last choice. Anything that differs between cities is chosen with `ofCity({ brentwood, bratislava })`, and each city has its own save and its own folder of map data (`public/data/bratislava/`; Brentwood keeps the plain `public/data/`). Never look up a landmark by id across cities: both have a "townhall", a "station" and a "theatre". Why: one city's saved games, prices and names stay untouched when another changes.
 - Players go from one city to another by a trip between their airports (`airport` in `city.ts`). `Travel.tsx` runs it in place of the map: it opens the other city when the scene calls `onEnd` or the player taps Skip, and only once. `TravelScene.tsx` is all there is to see on the way, now a still card. An animation goes in that file alone: it gets the cities as `from` and `to` (it has to work in both directions), calls `onEnd` when it finishes, stops its timers when unmounted, and shows a still picture to players who ask for reduced motion. Why: the scene can be replaced without touching how cities are saved or loaded. A `?city=` address skips the trip.
 - Bratislava's own lists are in `src/game/bratislava/`: landmarks, town facts, leagues, photos, and `places.ts` with its names, pubs, garages, dealers and petrol stations by plot id (ids start at 1,000,000 so they never meet Brentwood's). `BLOCK_PUBS` are pubs on the ground floor of a block of flats, where the building stays homes. Tests for it set `CITY` before importing anything, see `bratislava.test.ts`.

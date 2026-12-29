@@ -8,5 +8,6 @@
   "1005856": { "city": "bratislava", "brand": "mcdonalds" },
   "1012458": { "city": "bratislava", "brand": "relaxx", "kind": "leisure" },
   "1005180": { "city": "bratislava", "brand": "bakery", "kind": "bakery" },
-  "1005179": { "city": "bratislava", "brand": "hall", "kind": "hall", "front": 1005180 }
+  "1005179": { "city": "bratislava", "brand": "hall", "kind": "hall", "front": 1005180 },
+  "1041961": { "city": "bratislava", "brand": "mcdonalds" }
 }
