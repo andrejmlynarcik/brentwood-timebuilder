@@ -10,7 +10,7 @@ logo.
 
 | Plot | Brand | Name | Place | Model | Tris | Height |
 |------|-------|------|-------|-------|------|--------|
-| 1041961 | McDonald's | McDonald's Avion | Ružinov | `ba_1041961.glb` | 2,113 | 7.55 m |
+| 1041961 | McDonald's | McDonald's Avion | Ružinov | `ba_1041961.glb` | 2,115 | 7.91 m |
 
 ## How it is drawn
 
@@ -26,17 +26,21 @@ The model (`public/models/ba_1041961.glb`, raw export compressed with
 `src/game/bratislava/models.ts` as `#1041961` and is drawn through
 `GLB_MODELS` instead of the generic building. Its details:
 
-- **Body** — cream walls 4.55 m high on the real plot outline, dark plinth, and a
-  fascia band in McDonald's yellow, red and charcoal wrapping the walls.
+- **Body** — red-brown brick walls 4.55 m high on the real plot outline, a dark
+  plinth and a charcoal sill band, as in the street photos of this branch.
+- **Roof** — a dark slate-coloured sloped band from the eave up to a flat top
+  (eave at 4.55 m, top at 6.3 m), with two grey HVAC units on the flat part.
+  White "McDonald's" letters stand on the roof edge facing the customer side
+  and the drive-thru lane.
 - **Drive-thru side (south-west)** — two hand-out bays projecting from the
-  wall, each with a slide-up glazed window, a dark LED-style ledge, red trim,
-  white "DRIVE-THRU" lettering on the fascia and a small "McDonald's" wordmark.
+  wall, each with a slide-up glazed window, a dark ledge and steel trim, three
+  plain windows, white "DRIVE-THRU" and a small "McDonald's" wordmark on the
+  brick.
 - **Customer side (north-east)** — a glazed shopfront and a projecting glass
-  vestibule with mullions and doors, under a red canopy with a yellow front
-  edge and a red fascia board carrying "McDonald's" in white.
-- **Ends** — a shop window with yellow and red fascia trim on the south-east
-  end; a window, service door and bollards on the north-west end.
-- **Roof** — two grey HVAC units and a dark edge cap.
+  vestibule with mullions and doors, under a dark canopy with a steel front
+  edge.
+- **Ends** — a shop window on the south-east end; a window, service door and
+  yellow bollards on the north-west end.
 - **Forecourt signs** — a tall double-sided pylon sign north-west of the
   building at local (−25.2, 13.0) m: red top panel with "McDonald's", yellow
   band with "DRIVE-THRU" in charcoal, and two charcoal menu strips on the
