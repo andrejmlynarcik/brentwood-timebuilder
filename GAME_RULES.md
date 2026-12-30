@@ -185,6 +185,7 @@ A landmark needs all of these, in every city **[Andrej]**:
 - Every vehicle obeys the lights and queues through `limits()` in `traffic.ts`. A new kind of vehicle needs no light rules of its own. **[Tech]**
 - Traffic follows the hour: busiest at 08:00 and 17:00, nearly empty at night (`src/game/daylight.ts`). **[Choice]**
 - Cars drive only on land that is shown, near the view. **[Tech]**
+- **People walk the streets in every town.** Pedestrians walk the pavements of every mapped road in both cities and in every new district or expansion (`src/game/people.ts`, drawn by `streetLayer.ts`): they keep to one side of the road, walk at walking pace, turn at junctions, never use bus-only stretches, and are fewer at night. Every new town, district or expansion must have them as soon as it has streets. **[Andrej]**
 - Cars resemble real makes such as Ford, Skoda, Tesla and Toyota by shape only, without badges. **[Andrej]**
 - No main road runs through a building. A test checks Bratislava. If the map has such a building, find out why: the usual answers are a raised road, a passage or a mistake in the map.
 
@@ -239,6 +240,7 @@ Tick all of these before calling a town finished.
 - [ ] Real bus, tram and train lines through it **[Andrej]**
 - [ ] Landmarks that follow section 5 **[Andrej]**
 - [ ] Schools, police, fire, ambulance and hospital buildings under a name the council recognises (section 9)
+- [ ] Pedestrians walking its streets (`src/game/people.ts`) **[Andrej]**
 - [ ] Lamps, car parks, hidden houses, flyovers and search rebuilt (section 13)
 
 ### Checking a business is real
