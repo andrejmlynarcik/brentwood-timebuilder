@@ -578,8 +578,10 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           pitch: 52,
           bearing: -18,
           minZoom: 13.6,
-          maxZoom: 19.5,
-          maxPitch: 65,
+          // 22.5 zooms to about 2 cm a pixel, so a car can be looked at as if from a metre away.
+          maxZoom: 22.5,
+          // 85 degrees lets the camera drop almost to ground level and look along the street.
+          maxPitch: 85,
           maxBounds: landBounds([
             ...landRef.current.tiles,
             ...landRef.current.forSale.map((t) => t.id),
@@ -809,7 +811,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           },
         });
         mapRef.current = map;
-        map.touchPitch.disable();
+        map.touchPitch.enable();
         map.on("styleimagemissing", ({ id }) => {
           const image = id === "bicycle" && bicycle();
           if (image && !map?.hasImage(id)) map?.addImage(id, image);
