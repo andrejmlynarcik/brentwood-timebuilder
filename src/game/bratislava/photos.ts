@@ -37,6 +37,7 @@ import polus from "@/assets/places/bratislava/polus.jpg";
 import r1 from "@/assets/places/bratislava/r1.jpg";
 import avion from "@/assets/places/bratislava/avion.jpg";
 import dzurilla from "@/assets/places/bratislava/dzurilla.jpg";
+import nepela from "@/assets/places/bratislava/nepela.jpg";
 import type { Photo } from "../media";
 
 export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
@@ -246,6 +247,12 @@ export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
     url: dzurilla,
     credit: "Peter Zelizňák (photo), CC BY-SA 3.0",
     page: "https://commons.wikimedia.org/wiki/File:Bratislava_Ruzinov_Zimny_stadion.jpg",
+    focus: "top",
+  },
+  nepela: {
+    url: nepela,
+    credit: "Milan Csaplár, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Ondrej_nepela_arena_2019_1.jpg",
     focus: "top",
   },
 };

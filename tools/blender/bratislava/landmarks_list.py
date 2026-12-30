@@ -14,8 +14,8 @@ LANDMARKS = {
     # East districts: Nivy, Ružinov, Koliba
     "nivy": 1021598, "nivytower": 1021653, "polus": 1025820, "r1": 1031729,
     "avion": 1041968,
-    # Stadiums in Ružinov
-    "dzurilla": 1028775,
+    # Stadiums in Ružinov and Nové Mesto
+    "dzurilla": 1028775, "nepela": 1025046,
 }
 CORE = [
     (17.1055, 48.1402, 17.1106, 48.1424),  # Hviezdoslavovo námestie and the streets to the river

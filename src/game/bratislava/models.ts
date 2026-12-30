@@ -854,6 +854,7 @@ export const BRATISLAVA_MODELS: Record<string, GlbModel> = {
   "#1010796": at("ministry", 17.110536, 48.140386),
   "#1010800": at("municipal", 17.111059, 48.14033),
   "museum": at("museum", 17.113471, 48.140246),
+  "nepela": at("nepela", 17.135905, 48.160057),
   "newtheatre": at("newtheatre", 17.123501, 48.141284),
   "nivy": at("nivy", 17.128648, 48.14686),
   "nivytower": at("nivytower", 17.130034, 48.146214),

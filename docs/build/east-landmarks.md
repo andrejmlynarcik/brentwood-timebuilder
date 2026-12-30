@@ -29,6 +29,7 @@ and registered with `python tools/blender/bratislava/register.py`, which writes
 | r1 | 1031729 | R1 centrum | Nové Mesto | `ba_r1.glb` | 1,244 | `r1.jpg` |
 | avion | 1041968 | Avion Shopping Park | Ružinov | `ba_avion.glb` | 2,525 | `avion.jpg` |
 | dzurilla | 1028775 | Zimný štadión Vladimíra Dzurillu | Ružinov | `ba_dzurilla.glb` | 983 | `dzurilla.jpg` |
+| nepela | 1025046 | Zimný štadión Ondreja Nepelu | Nové Mesto | `ba_nepela.glb` | 1,560 | `nepela.jpg` |
 
 McDonald's Avion (plot 1041961, `ba_1041961.glb`, 2,113 tris) is a drive-thru
 rather than a landmark; see `east-drive-thrus.md`.
@@ -83,15 +84,18 @@ by image comparison before crediting.
 - `dzurilla.jpg` — Peter Zelizňák (photo), CC BY-SA 3.0. Wikimedia Commons,
   `File:Bratislava_Ruzinov_Zimny_stadion.jpg` (9 May 2009); the sculpture is by
   Jozef Barinka.
+- `nepela.jpg` — Milan Csaplár, CC BY-SA 4.0. Wikimedia Commons,
+  `File:Ondrej_nepela_arena_2019_1.jpg` (7 May 2019, 3861×2354, scaled to
+  1200×731).
 
 ## Models
 
-All seven models are plain PBR colours with no picture textures and no drawn
+All eight models are plain PBR colours with no picture textures and no drawn
 logos; brands are lettering built from Blender's FONT curve together with the
 brand's colours. Heights are in metres above ground (z = 0).
 
 - **Nivy** (`ba_nivy.glb`, top 15.98 m) — limestone body on the real plot
-  outline (about 345 × 177 m, the largest of the seven), with plinth, stone seam band at 7.8 m, steel parapet band and
+  outline (about 345 × 177 m, the largest of the eight), with plinth, stone seam band at 7.8 m, steel parapet band and
   vertical panel joints. The south side has shopfront glazing with steel
   mullions under five steel-and-glass canopy bays on the longest south walls;
   the other long walls have dark ribbon glazing with loading doors. A 30 m wide,
@@ -134,6 +138,8 @@ brand's colours. Heights are in metres above ground (z = 0).
   `east-malls.md` for the layout.
 - **Zimný štadión Vladimíra Dzurillu** (`ba_dzurilla.glb`, top 14.35 m) — see
   `east-stadiums.md`.
+- **Zimný štadión Ondreja Nepelu** (`ba_nepela.glb`, top 22.6 m) — see
+  `east-stadiums.md`.
 
 ## Guesses
 
@@ -155,7 +161,7 @@ brand's colours. Heights are in metres above ground (z = 0).
   views and the centre's own site), so its one-storey home/design-centre look,
   four glazed bays, charcoal portal, flag line and roof sign follow the site's
   description of one-storey shops and the street photo; they are the least
-  photo-verified of the seven models.
+  photo-verified of the eight models.
 - Avion's rotunda is built from the dusk plaza photo (jose1711, 2018); the
   rest of the long plot, its rear and service sides, and the "AVION" and
   "SPORTS DIRECT" boards follow the Avion site plan and shop list rather than a

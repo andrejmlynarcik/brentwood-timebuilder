@@ -461,4 +461,16 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 10,
     fact: "Zimný štadión Vladimíra Dzurillu on Ružinovská in Ružinov, by Štrkovec lake, stands where an open ice rink opened on 14 December 1940. The present arena opened in 1979 with about 3,500 seats and has held the name of Olympic gold-medal goaltender Vladimír Dzurilla since 1986. It has been home to HK Ružinov 99, has Slovakia's only curling hall, and the statue of Dzurilla stands before it.",
   },
+  // Wikipedia (Ondrej Nepela Arena) and bratislava.sk, checked December 2026
+  {
+    id: "nepela",
+    plot: 1025046,
+    name: "Zimný štadión Ondreja Nepelu",
+    place: "Nové Mesto",
+    at: [17.135905, 48.160057],
+    era: "2011",
+    cost: 5000,
+    height: 20,
+    fact: "Zimný štadión Ondreja Nepelu on Odbojárov in Nové Mesto began in December 1940 as Bratislava's first public artificial ice rink. Almost entirely rebuilt between 2009 and 2011 for the IIHF World Championship, it holds 10,055 spectators and is the home arena of HC Slovan Bratislava. It has been named since 1995 after Ondrej Nepela, the 1972 Olympic figure-skating champion.",
+  },
 ];

@@ -17,7 +17,7 @@ logo.
 Brentwood's drive-thrus are drawn by `tools/blender/food/build_food.py` from
 `tools/blender/food/sites.json`. The Bratislava branch is not: it is built by
 `tools/blender/bratislava/east.py` (`build_mcd()`), the same script as the
-seven east landmarks, using the plot's real outline. `build_food.py` is not
+eight east landmarks, using the plot's real outline. `build_food.py` is not
 run for this branch; its entry in `tools/blender/food/sites.json` is left over
 from the first draft and has no effect on the Bratislava model.
 
