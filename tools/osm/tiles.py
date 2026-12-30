@@ -68,7 +68,7 @@ def m_point(lon, lat):
 
 TW, TH = DX * KX, DY * KY
 if SLOVAK:
-    district = {name_of(d): geom(d) for d in layer("division_area") if name_of(d) in city.districts}
+    district = {name_of(d): geom(d) for d in layer("division_area") if name_of(d) in city.districts and d.get("subtype") == "localadmin"}
     assert len(district) == len(city.districts), f"not on the map: {set(city.districts) - set(district)}"
     hull = unary_union(list(district.values()))
 else:

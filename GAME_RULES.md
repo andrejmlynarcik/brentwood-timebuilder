@@ -35,7 +35,7 @@ Written on 28 December 2026. Figures are copies of the code on that day.
 
 The player rebuilds a real place on its real map. They start on one main street, build on real plots, earn rent, run businesses, buy more land tile by tile, and unlock true stories about the landmarks. Later come buses, trains, a council, elections and football clubs.
 
-- There are two cities: **Brentwood** (Essex, with everything from Romford to Billericay) and **Bratislava** (Old Town, Petržalka, Nové Mesto with Koliba, and Ružinov with Nivy, as far east as the edge of its grid). They share all the code and rules, but each has its own map, money and saved town.
+- There are two cities: **Brentwood** (Essex, with everything from Romford to Billericay) and **Bratislava** (Old Town, Petržalka, Nové Mesto with Koliba, Ružinov with Nivy as far east as the edge of its grid, and the west boroughs of Karlova Ves, Dúbravka and Devín). They share all the code and rules, but each has its own map, money and saved town.
 - The map is made ahead of time from open data. The game never asks a map service for data while it runs.
 - It is a web app: TypeScript, React, TanStack Start, Vite, MapLibre for the map and three.js for 3D. Vercel hosts the live site. The project is also connected to Lovable.
 
@@ -462,6 +462,7 @@ Checked on 28 December 2026. Remove a line when it is settled.
 ### Problems
 
 - Nové Mesto and Ružinov have their real map, but not yet what section 8 asks of a new district: landmarks, modelled streets, pubs, garages, dealerships, petrol stations, football clubs (SK Slovan and Inter play there) and the bus lines that never reach the Old Town or Petržalka.
+- Karlova Ves, Dúbravka and Devín have their real map, five landmarks, neighbourhood looks and 15 new bus lines, but not yet what section 8 asks of a new district: hand-modelled shops and high street, pubs, garages, dealerships, petrol stations and football grounds; bus line 36 and the exact vehicle types of the new lines remain to be checked (see docs/build/west.md).
 - Ružinov's far east (the airport, and the rest of Trnávka and Prievoz) and the woods north of Koliba lie past the edge of the grid.
 - 51 older landmarks round Brentwood have no photo.
 - Slovak names of schools and hospitals don't count for the council.

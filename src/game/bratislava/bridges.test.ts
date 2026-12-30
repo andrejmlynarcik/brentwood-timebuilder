@@ -23,7 +23,7 @@ import { KX, KY, type LL } from "../traffic";
 const dir = "public/data/bratislava/tiles";
 const tiles = new Map(
   readdirSync(dir)
-    .filter((f) => /^\d+_\d+\.json$/.test(f))
+    .filter((f) => /^-?\d+_\d+\.json$/.test(f))
     .map((f) => [
       f.slice(0, -5),
       JSON.parse(readFileSync(`${dir}/${f}`, "utf8")) as TileData & { plots: DrawnPlot[] },

@@ -20,6 +20,8 @@ LANDMARKS = {
     "mileticova": 1024717,
     # Fontána Družba on Námestie slobody
     "druzba": 1042530,
+    # West districts: Devín, Karlova Ves and Dúbravka
+    "devincastle": 1042534, "botanicka": 1053833, "zoo": 1000620, "kozma": 1045479, "duchsvaty": 1048442,
 }
 CORE = [
     (17.1055, 48.1402, 17.1106, 48.1424),  # Hviezdoslavovo námestie and the streets to the river

@@ -421,8 +421,6 @@ if not BRENTWOOD:
     stops = {
         c: (name or "Zastávka", lon, lat) for c, (name, lon, lat) in told["stops"].items()
         if well_inside.contains(Point((lon - W) * KX, (lat - S) * KY))
-        # The roads by Patrónka and Hroboňova only join the rest beyond the edge of the map.
-        and not (lon < 17.0915 and lat > 48.1595)
     }
 
 # A stop in a street that only joins the rest beyond the map cannot be served.
@@ -500,7 +498,7 @@ for l in lines:
         joined = False
         for a in l["trips"]:
             # A tram that changes ends at a terminus cannot be driven round, so it starts afresh.
-            turns = l.get("tram") and a[-1] and stops[a[-1]][0] in ("Južné mesto", "Astronomická")
+            turns = a[-1] and ((l.get("tram") and stops[a[-1]][0] in ("Južné mesto", "Astronomická", "Pri kríži", "Kútiky")) or (l["no"] == "47" and stops[a[-1]][0] in ("Červený most", "Zimný štadión")))
             b = next((b for b in l["trips"] if b is not a and close(a[-1], b[0]) and not turns), None)
             if b:
                 l["trips"].remove(b)

@@ -1,7 +1,9 @@
 // The vehicles of Bratislava's public transport (DPB) and the lines each type works.
 // Which type runs where: the daily vehicle records of imhd.sk for Tuesday 15 and Sunday 27 December
 // 2026, commonest first; a few odd stand-ins are left out. Sizes: imhd.sk and the makers; where
-// a bus bends between its parts is measured off photos.
+// a bus bends between its parts is measured off photos. The west-district lines added with the
+// Karlova Ves, Dúbravka and Devín map (20, 21, 23, 25, 26, 29, 30, 32, 35, 43, 45, 63, 129 and 192)
+// use the common DPB types for their kind, pending their own daily records; see docs/build/west.md.
 
 export interface Stock {
   name: string;
@@ -38,16 +40,28 @@ export const LINE_STOCK: Record<string, StockId[]> = {
   "3": ["t30", "t30", "t6a5"],
   "4": ["t29", "t3p", "t29", "t6a5"],
   "9": ["t29", "t30", "t6a5"],
+  "20": ["ns18", "nb18"],
+  "21": ["ns18", "kent18"],
+  "23": ["ns18", "nb18"],
+  "25": ["urbanway", "ns12"],
+  "26": ["ns12", "ns18"],
+  "29": ["ns18", "nb18"],
+  "30": ["ns18", "kent18"],
   "31": ["ns18"],
+  "32": ["tr27", "tr31"],
+  "35": ["ns12", "ns18"],
   "37": ["kent18", "ns18"],
   "39": ["ns18"],
   "40": ["tr27"],
   "42": ["tr31"],
+  "43": ["ns12"],
   "44": ["tns12"],
+  "45": ["tr27", "tr31"],
   "47": ["tr31", "tr30"],
   "50": ["ns18", "nb18"],
   "60": ["tr30"],
   "61": ["tr27"],
+  "63": ["ns18"],
   "70": ["ns18", "kent18"],
   "71": ["trollino24", "tr31"],
   "72": ["tr31"],
@@ -64,5 +78,7 @@ export const LINE_STOCK: Record<string, StockId[]> = {
   "94": ["urbanway", "ns12"],
   "98": ["ns18", "nb18"],
   "99": ["urbanway", "ns12"],
+  "129": ["ns18", "nb18"],
   "147": ["rosero"],
+  "192": ["rosero", "ns12"],
 };

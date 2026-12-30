@@ -12,13 +12,16 @@ API = "https://www.openstreetmap.org/api/0.6"
 # Lines that run in the Old Town or in Petržalka by day; night lines and those that only end at
 # its edge are left out.
 TRAMS = {"1", "3", "4", "9"}
-BUSES = set("31 37 39 40 42 44 47 50 60 61 70 71 72 78 80 83 84 87 88 90 91 92 93 94 95 98 99 147".split())
+BUSES = set("20 21 23 25 26 29 30 31 32 35 36 37 39 40 42 43 44 45 47 50 60 61 63 70 71 72 78 80 83 84 87 88 90 91 92 93 94 95 98 99 129 147 192".split())
 # Stops that between them see every one of those lines.
 HUBS = {
     "Hlavná stanica", "Hodžovo nám.", "Zochova", "Most SNP", "Poštová", "Farského", "Jungmannova", "Centrum",
     "Jasovská", "Antolská", "Južné mesto", "Šafárikovo nám.", "Nové SND", "Kapitulský dvor", "Ovsište",
     "Kopčany, sídlisko", "Vlastenecké nám.", "Blumentál", "Autobusová stanica", "Račianske mýto", "Chatam Sófer",
     "Búdková", "Slavín", "Holíčska", "Americké nám.", "Pod stanicou",
+    # West districts: Karlova Ves, Dúbravka and Devín
+    "Patrónka", "Zoo", "Hrad Devín", "Pri kríži", "Kútiky", "OC Bory", "Dlhé diely", "Dúbravská cesta",
+    "Slovanské nábr.", "Švantnerova", "Televízia",
 }
 
 

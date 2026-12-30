@@ -15,15 +15,18 @@ CITIES = {
         extra="tools/osm/extra_plots.json", bbox=(0.1368, 51.5190, 0.4680, 51.7215), merged=(), under=(), below=(),
     ),
     "bratislava": SimpleNamespace(
-        west=17_047_400, south=48_078_000, step=(6_700, 4_500), cols=range(0, 20), rows=range(0, 23),
+        west=17_047_400, south=48_078_000, step=(6_700, 4_500), cols=range(-11, 20), rows=range(0, 29),
         kx=74280, data="public/data/bratislava", first_id=1_000_000,  # so that no id means two plots
         lines="src/game/bratislava/busLines.json", extra="tools/osm/bratislava/extra_plots.json",
-        bbox=(17.040, 48.075, 17.181, 48.180),
-        districts=("Bratislava-Staré Mesto", "Bratislava-Petržalka", "Nové Mesto", "Bratislava-Ružinov"),  # as the map data calls them
+        bbox=(16.970, 48.075, 17.181, 48.210),
+        districts=("Bratislava-Staré Mesto", "Bratislava-Petržalka", "Nové Mesto", "Bratislava-Ružinov",
+                   "Bratislava-Karlova Ves", "Bratislava-Dúbravka", "Devín"),  # as the map data calls them
         merged=((17.1044, 48.136857), (17.104785, 48.136866)),  # the legs of the UFO, part of its model
         under=((17.105061, 48.128784),),  # a car park below the raised Panónska cesta, taller than the road is high there
         below=(((17.104019, 48.140676), 6.7),),  # houses that a raised road has to clear, with the height of their roofs
         also=((12, 13), (13, 13), (14, 12), (14, 13)),  # past the districts: the far ends of two bridges
+        # Crossings the Overture lines do not meet at on the ground but the game draws crossing: (lon, lat)
+        flyover_extra=((17.0393359, 48.1949441),),  # Agátová over the sunken service road in Dúbravka
     ),
 }
 city = CITIES[NAME]

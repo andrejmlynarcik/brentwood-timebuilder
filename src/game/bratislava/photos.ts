@@ -40,6 +40,11 @@ import dzurilla from "@/assets/places/bratislava/dzurilla.jpg";
 import nepela from "@/assets/places/bratislava/nepela.jpg";
 import mileticova from "@/assets/places/bratislava/mileticova.jpg";
 import druzba from "@/assets/places/bratislava/druzba.jpg";
+import devincastle from "@/assets/places/bratislava/devincastle.jpg";
+import botanicka from "@/assets/places/bratislava/botanicka.jpg";
+import zoo from "@/assets/places/bratislava/zoo.jpg";
+import kozma from "@/assets/places/bratislava/kozma.jpg";
+import duchsvaty from "@/assets/places/bratislava/duchsvaty.jpg";
 import type { Photo } from "../media";
 
 export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
@@ -267,6 +272,36 @@ export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
     url: druzba,
     credit: "Roman Paholík, CC BY-SA 3.0",
     page: "https://commons.wikimedia.org/wiki/File:BA_downtown_20.jpg",
+    focus: "top",
+  },
+  devincastle: {
+    url: devincastle,
+    credit: "Lure, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:Dev%C3%ADnsky_hrad01.jpg",
+    focus: "top",
+  },
+  botanicka: {
+    url: botanicka,
+    credit: "Pelex, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Botanic_Garden_of_Comenius_University.jpg",
+    focus: "top",
+  },
+  zoo: {
+    url: zoo,
+    credit: "Matus.ant, CC BY 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Bratislava_ZOO_-_Entrance.jpg",
+    focus: "top",
+  },
+  kozma: {
+    url: kozma,
+    credit: "Pascal23, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:SG1L6527.jpg",
+    focus: "top",
+  },
+  duchsvaty: {
+    url: duchsvaty,
+    credit: "Digital nick~commonswiki, Public domain",
+    page: "https://commons.wikimedia.org/wiki/File:Kostol_ducha_sv.jpg",
     focus: "top",
   },
 };

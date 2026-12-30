@@ -18,7 +18,7 @@ from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 from shapely import STRtree, wkb
 from shapely.geometry import LineString, Point, Polygon, box
-from shapely.ops import substring, unary_union
+from shapely.ops import nearest_points, substring, unary_union
 from cities import DX, DY, KX, KY, S, W, city
 
 src = sys.argv[1]
@@ -257,6 +257,25 @@ for up, tu, low, tl, p in crossings:
     terms = ([(i, -k) for i, k in spot(up, tu)] if moves(up) else []) + (spot(low, tl) if moves(low) else [])
     gaps.append(terms)
     need(terms, -CLEAR_M, 1000)
+# Crossings the Overture lines do not meet at, added by hand in cities.py: the highest and the
+# lowest chain near the place must clear each other where they come closest.
+for lon, lat in getattr(city, "flyover_extra", ()):
+    p = Point((lon - W) * KX, (lat - S) * KY)
+    cands = []
+    for l, ids, places in chains:
+        d = l.g.distance(p)
+        if d < 30:
+            q = l.g.project(p, normalized=True)
+            cands.append((l.level(q), d, l, q))
+    if len(cands) >= 2:
+        hi = max(cands, key=lambda c: (c[0], -c[1]))
+        lo = min(cands, key=lambda c: (c[0], c[1]))
+        if hi[2] is not lo[2] and hi[0] > lo[0]:
+            a_pt, b_pt = nearest_points(hi[2].g, lo[2].g)
+            if a_pt.distance(b_pt) < 12:
+                terms = spot(hi[2], hi[2].g.project(a_pt, normalized=True)) + [(i, -k) for i, k in spot(lo[2], lo[2].g.project(b_pt, normalized=True))]
+                gaps.append(terms)
+                need(terms, -CLEAR_M - 2.6)  # the drawn crossing can sit a few metres from where the lines come closest
 for a, ta, b, tb in level_with:
     if id(a) in at_line and id(b) in at_line:
         both(spot(a, ta) + [(i, -k) for i, k in spot(b, tb)], 0, 100)
