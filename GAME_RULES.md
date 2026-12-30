@@ -186,6 +186,7 @@ A landmark needs all of these, in every city **[Andrej]**:
 - Traffic follows the hour: busiest at 08:00 and 17:00, nearly empty at night (`src/game/daylight.ts`). **[Choice]**
 - Cars drive only on land that is shown, near the view. **[Tech]**
 - **People walk the streets in every town.** Pedestrians walk the pavements of every mapped road in both cities and in every new district or expansion (`src/game/people.ts`, drawn by `streetLayer.ts`): they keep to one side of the road, walk at walking pace, turn at junctions, never use bus-only stretches, and are fewer at night. Every new town, district or expansion must have them as soon as it has streets. **[Andrej]**
+- **Public transport stops are modelled in every city and district.** One generic stop model (`buildStop` in `vehicleModels.ts`: a small glass shelter with roof, bench, route board, bin and blue stop sign) is copied to every bus, trolleybus and tram stop of every line on shown land, set along its street; no stop gets a bespoke model. **[Andrej]**
 - Cars resemble real makes such as Ford, Skoda, Tesla and Toyota by shape only, without badges. **[Andrej]**
 - No main road runs through a building. A test checks Bratislava. If the map has such a building, find out why: the usual answers are a raised road, a passage or a mistake in the map.
 

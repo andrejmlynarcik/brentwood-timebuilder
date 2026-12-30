@@ -16,6 +16,7 @@ import {
   stepTraffic,
   partPoses,
   vehiclePose,
+  roadsNear,
   type LL,
   type Pose,
   type RawNetwork,
@@ -29,7 +30,7 @@ import { roadHeight } from "@/game/bridges";
 import { CITY } from "@/game/city";
 import { KERB_BAY_M, type Bay } from "@/game/carParks";
 import { hourOf, parkedShare, trafficShare } from "@/game/daylight";
-import { BUS_ROUTES, typesOn, type BusRoute } from "@/game/buses";
+import { BUS_ROUTES, BUS_STOPS, typesOn, type BusRoute } from "@/game/buses";
 import { tileCentre, type TileId } from "@/game/grid";
 import { FORECOURTS, carsForSale } from "@/game/forecourts";
 import { PARKED } from "@/game/parked";
@@ -168,7 +169,6 @@ function furnish(street: StreetData, lamps: LL[]) {
     });
   }
   for (const s of street.stops) {
-    fixed.push(box(s.c, 0.12, 0, 2.6, POLE), box(s.c, 0.4, 2.6, 3.2, BUS));
     points.push({
       type: "Feature",
       properties: { k: "stop", n: s.name },
@@ -575,12 +575,53 @@ export function addStreet(
     }
     lists.forEach((list, f) => models?.place(`walker-${f}`, list));
   };
+  /** One generic shelter at every bus, trolleybus and tram stop near the view, on open land. */
+  const showStops = () => {
+    if (!models || !sim) return;
+    const view = map.getBounds();
+    const [mx, my] = [45 / KX, 45 / KY];
+    const [w, e] = [view.getWest() - mx, view.getEast() + mx];
+    const [s, n] = [view.getSouth() - my, view.getNorth() + my];
+    const { graph } = sim;
+    const seen = new Set<string>();
+    const list: Placed[] = [];
+    for (const stop of BUS_STOPS.values()) {
+      const c = stop.c;
+      if (c[0] < w || c[0] > e || c[1] < s || c[1] > n || !isOpen(c)) continue;
+      // Tram and bus platforms of one stop often share a place; keep one shelter for them.
+      const key = `${Math.round(c[0] * 1e5)}_${Math.round(c[1] * 1e5)}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const x = (c[0] - graph.origin[0]) * KX;
+      const y = (c[1] - graph.origin[1]) * KY;
+      let [ux, uy] = [1, 0];
+      let best = Infinity;
+      for (const [from, edge] of roadsNear(graph, [x, y], 25)) {
+        const p = graph.pos[from] as LL;
+        const q = graph.pos[edge.to] as LL;
+        const [dx, dy] = [q[0] - p[0], q[1] - p[1]];
+        const len = Math.hypot(dx, dy);
+        if (len < 0.5) continue;
+        const f = Math.max(0, Math.min(1, ((x - p[0]) * dx + (y - p[1]) * dy) / (len * len)));
+        const d = Math.hypot(p[0] + dx * f - x, p[1] + dy * f - y);
+        if (d < best) {
+          best = d;
+          ux = dx / len;
+          uy = dy / len;
+        }
+      }
+      // The same blue stop sign in both cities, set along the street it serves.
+      list.push({ c, ux, uy, tint: "#2f6fb2" });
+    }
+    models.place("stop", list);
+  };
   // People arrive and leave all day, also when nothing else on the streets moves.
   const comings = setInterval(() => {
     const now = Math.round(parkedShare(hourOf(getClock())) * FULLNESS_STEPS);
     if (now !== fullness && !document.hidden) showCarParks();
   }, 500);
   map.on("moveend", showCarParks);
+  map.on("moveend", showStops);
   /** Cars for sale outside the dealerships that stand, with a flag at the end of each row. */
   let forSale = "";
   const showForecourts = (always = false) => {
@@ -658,6 +699,7 @@ export function addStreet(
       for (const t of m.LOT_CARS) layer.addModel(t.id, t.build(), IN_CAR_PARKS);
       layer.addModel("garbage", m.buildGarbage(), HEAPS);
       layer.addModel("signal", m.buildSignalPost(), allPosts.length);
+      layer.addModel("stop", m.buildStop(), BUS_STOPS.size);
       for (const lens of [0, 1, 2]) {
         layer.addModel(`lens-${lens}`, m.buildLens(lens), allPosts.length);
         layer.addModel(`halo-${lens}`, m.buildHalo(lens), allPosts.length);
@@ -669,6 +711,7 @@ export function addStreet(
       showPosts();
       showParked();
       showPeople();
+      showStops();
       showForecourts(true);
       showCarParks();
       showLitter();
@@ -720,6 +763,7 @@ export function addStreet(
     showParked();
     showCarParks();
     showPeople();
+    showStops();
     if (litter) showLitter();
     showTraffic();
   };
@@ -751,6 +795,7 @@ export function addStreet(
     stopped = true;
     clearInterval(comings);
     map.off("moveend", showCarParks);
+    map.off("moveend", showStops);
     cancelAnimationFrame(raf);
   };
 

@@ -45,6 +45,7 @@ import botanicka from "@/assets/places/bratislava/botanicka.jpg";
 import zoo from "@/assets/places/bratislava/zoo.jpg";
 import kozma from "@/assets/places/bratislava/kozma.jpg";
 import duchsvaty from "@/assets/places/bratislava/duchsvaty.jpg";
+import kostolluky from "@/assets/places/bratislava/kostolluky.jpg";
 import type { Photo } from "../media";
 
 export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
@@ -302,6 +303,12 @@ export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
     url: duchsvaty,
     credit: "Digital nick~commonswiki, Public domain",
     page: "https://commons.wikimedia.org/wiki/File:Kostol_ducha_sv.jpg",
+    focus: "top",
+  },
+  kostolluky: {
+    url: kostolluky,
+    credit: "Wizzard, Public domain",
+    page: "https://commons.wikimedia.org/wiki/File:Kostol_Sedembolestnej_Panny_M%C3%A1rie_Petr%C5%BEalka_1.jpg",
     focus: "top",
   },
 };

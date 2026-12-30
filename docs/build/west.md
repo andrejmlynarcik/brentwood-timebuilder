@@ -34,10 +34,11 @@ negative columns and northern rows, so old tiles and saved games keep their ids.
   trolleybus 47 runs its two directions separately (its trip joining had dropped the return leg).
 - `src/game/buses.ts` (`startBuses`): Bratislava's lines set off a little apart (phase by line
   number), so two lines that share tracks (here tram 4 and tram 9) no longer start on the same spot.
-- Rebuilt car parks with the wider Overture extract moved the reserved bay in front of Strečnianska
-  18 by 6.4 m east (row 3, bay 0 of tile `8_5` is still the top-left corner bay); its row now has
-  two other bays instead of three. `src/game/parked.ts` and `reservedBays.test.ts` follow the new
-  bay, and the red Yaris Cross stands in it.
+- Rebuilt car parks with the wider Overture extract first moved the reserved bay in front of
+  Strečnianska 18 by 6.4 m east; after the west shops, businesses and forecourts were added and
+  `carparks.ts` ran again, the bay returned to its original place (row 3, bay 0 of tile `8_5` at
+  17.102669, 48.104488), with two ordinary bays left in its row. `src/game/parked.ts` and
+  `reservedBays.test.ts` follow that bay, and the red Yaris Cross stands in it.
 
 ## Ordinary buildings (area looks)
 
