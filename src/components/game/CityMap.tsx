@@ -812,6 +812,14 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         });
         mapRef.current = map;
         map.touchPitch.enable();
+        // Street names are drawn over the 3D buildings when the map is tilted, so they only show on
+        // the flat map; on a tilted view (where they would float across facades) they are hidden.
+        const showRoadNames = () => {
+          if (!map?.getLayer("road-names")) return;
+          map.setLayoutProperty("road-names", "visibility", map.getPitch() > 22 ? "none" : "visible");
+        };
+        map.on("pitch", showRoadNames);
+        map.on("load", showRoadNames);
         map.on("styleimagemissing", ({ id }) => {
           const image = id === "bicycle" && bicycle();
           if (image && !map?.hasImage(id)) map?.addImage(id, image);
