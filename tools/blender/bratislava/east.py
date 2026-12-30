@@ -73,6 +73,8 @@ PALETTE = {
     "Brown": ("8a5a3c", 0.70, 0.00), "Bronze": ("6f5a44", 0.60, 0.40), "Green": ("4f7a4a", 0.80, 0.00),
     "Panel": ("394d62", 0.70, 0.10), "PanelDk": ("273544", 0.70, 0.10), "ArenaStripe": ("1e5aa8", 0.55, 0.10),
     "Menu": ("f3ead6", 0.60, 0.00), "MenuRed": ("c9272e", 0.55, 0.00), "MenuGreen": ("3a9a55", 0.55, 0.00),
+    "GlassArena": ("465a67", 0.10, 0.45), "Grass": ("6f9a4e", 0.95, 0.00), "Tree": ("4c7a3c", 0.95, 0.00),
+    "Track": ("b5533c", 0.90, 0.00),
     "Wood": ("b58b5a", 0.75, 0.00), "WoodDk": ("8a6640", 0.75, 0.00),
 }
 GLOW = {
@@ -502,7 +504,7 @@ def build_nivy():
             w.quad("Steel", a, b, 5.3, 5.7, 0.13)
             w.quad("Steel", a, b, 3.55, 3.67, 0.115)
             h.mullions(w, a, b, 1.2, 5.3, 2.7, "Steel", 0.055, 0.11)
-            if w.len >= 24:
+            if w.len >= 24 and w.p(w.len / 2, 0, 0)[0] < -90:
                 canopy_bay(h, w, 11.9, 15.1, 13.1, 12.2)
         elif w.len >= 14:
             a, b = 0.8, w.len - 0.8
@@ -518,12 +520,57 @@ def build_nivy():
                     w.quad("Yellow", s - 1.98, s - 1.84, 0.1, 1.1, 0.11)
                     w.quad("Yellow", s + 1.84, s + 1.98, 0.1, 1.1, 0.11)
 
-    # roof parapet, white barrel roof halls over the east wing, plant
+    # roof parapet and the public park: lawn, the 550 m running loop and trees along it
     h.ring("Frame", ring, H, ROOF, 0.08, 0.55)
-    for cy in (-50.0, -40.0, -30.0):
-        barrel_vault(h, 144.0, cy, 24.0, 7.4, H, 2.3, "RoofWhite", along_x=True, bays=3, seg=6, capmat="RoofWhite", ribs=0.25)
-    h.roof_plant(ring, H, seed=11, vents=9, lights=5, solar=8,
-                 clear=[(144, -50, 10), (144, -40, 10), (144, -30, 10)], margin=7.0)
+    h.face("Roof", [(x, y, H + 0.12) for x, y in offset(ring, -0.6)], (0, 0, 1))
+    c, tilt = Vector((-20.0, 4.0)), Vector((0.989, -0.15))
+    side = Vector((-tilt.y, tilt.x))
+
+    def loop(a, b, n=40):
+        pts = [c + tilt * (a * math.cos(math.tau * i / n)) + side * (b * math.sin(math.tau * i / n)) for i in range(n)]
+        return [(p.x, p.y) for p in pts]
+
+    def band(mat, outer, inner, z):
+        for i in range(len(outer)):
+            j = (i + 1) % len(outer)
+            h.face(mat, [(*outer[i], z), (*outer[j], z), (*inner[j], z), (*inner[i], z)], (0, 0, 1))
+
+    band("Grass", loop(126, 49), loop(92, 24), H + 0.24)
+    band("Track", loop(116.5, 41.5), loop(113.5, 38.5), H + 0.36)
+    rnd = random.Random(7)
+    for i in range(48):
+        t = math.tau * (i + rnd.uniform(-0.3, 0.3)) / 48
+        a, b = rnd.choice(((121, 45), (105, 33), (98, 28)))
+        p = c + tilt * (a * math.cos(t)) + side * (b * math.sin(t))
+        r, top = rnd.uniform(1.5, 2.3), rnd.uniform(4.2, 6.2)
+        rim = [(p.x + r * math.cos(k * math.pi / 2), p.y + r * math.sin(k * math.pi / 2), H + top * 0.5) for k in range(4)]
+        for k in range(4):
+            q0, q1 = rim[k], rim[(k + 1) % 4]
+            out = (q0[0] + q1[0] - 2 * p.x, q0[1] + q1[1] - 2 * p.y, 0)
+            h.face("Tree", [q0, q1, (p.x, p.y, H + top)], out)
+            h.face("Tree", [q0, q1, (p.x, p.y, H + 0.9)], out)
+    h.roof_plant(ring, H, seed=11, vents=7, lights=0, solar=0, clear=[(-20 + k * 24, 4 - k * 3.6, 34) for k in range(-4, 5)], margin=5.0)
+
+    # three white rounded pods with a ribbon window, bulging out over Mlynske nivy
+    prof = [(-9.0, H), (-8.0, 16.3), (0.5, 16.3), (4.2, 14.2), (5.6, 11.6), (5.6, 8.9), (4.2, 7.3), (0.0, 6.6)]
+    for x0, x1 in ((-90, -64), (-34, -10), (33, 76)):
+        w = max((q for q in h.ring_walls(ring) if q.n.y < -0.9 and x0 < q.p(q.len / 2, 0, 0)[0] < x1), key=lambda q: q.len)
+        L = min(26.0, max(w.len, 20.0))
+        s0 = (w.len - L) / 2
+        cuts = [(0.0, 0.45), (1.6, 0.82), (4.0, 1.0), (L - 4.0, 1.0), (L - 1.6, 0.82), (L, 0.45)]
+
+        def at(cut, k):
+            ds, f = cut
+            d, z = prof[k]
+            return w.p(s0 + ds, 11.0 + (z - 11.0) * (0.5 + f / 2), d * f)
+
+        for a, b in zip(cuts, cuts[1:]):
+            for k in range(len(prof) - 1):
+                d, z = prof[k][0] + prof[k + 1][0], (prof[k][1] + prof[k + 1][1]) / 2 - 11.4
+                out = (w.n.x * max(d, 0), w.n.y * max(d, 0), z * 2) if k else (-w.n.x, -w.n.y, 0.2)
+                h.face("GlassDk" if k == 4 else "RoofWhite", [at(a, k), at(b, k), at(b, k + 1), at(a, k + 1)], out)
+        for cut_, sgn in ((cuts[0], -1), (cuts[-1], 1)):
+            h.face("RoofWhite", [at(cut_, k) for k in range(len(prof))], (w.a.x * sgn, w.a.y * sgn, 0))
 
     # dark grey entrance portal with "nivy" on the 51 m south wall
     w = max((q for q in h.ring_walls(ring) if q.n.y < -0.9 and 40 < q.len < 60), key=lambda q: q.len)
@@ -1072,21 +1119,19 @@ def build_dzurilla():
     for sp in (p0 + 1.2, sc, p1 - 1.2):
         h.beam("SteelDk", w_east.p(sp, 0.1, dep + 1.15), w_east.p(sp, 7.4, dep + 1.15), 0.20, 0.20)
 
-    # --- abstract steel hockey-player statue on a dark plinth in the east forecourt
+    # --- Jozef Barinka's steel sculpture: a blade that curls up from its foot to a long thin tip
     base = Vector((w_east.p(sc + 16.0, 0, 10.6)[0], w_east.p(sc + 16.0, 0, 10.6)[1]))
-    h.block("Plinth", base, e, 1.7, 1.7, 0.0, 0.35)
-    h.block("Charcoal", base, e, 1.25, 1.25, 0.35, 1.05)
-    ux, uy = e.x, e.y
-    def sb(dx, dy, z):
-        return (base.x + ux * dx + m.x * dy, base.y + uy * dx + m.y * dy, z)
-    for dx in (-0.28, 0.28):
-        h.beam("Bronze", sb(dx, -0.1, 1.05), sb(dx * 1.25, 0.12, 2.05), 0.26, 0.26)
-    h.beam("Bronze", sb(0, 0.08, 1.95), sb(0, -0.22, 3.05), 0.42, 0.36)
-    h.beam("Bronze", sb(0, -0.18, 2.92), sb(0.62, -0.52, 3.42), 0.24, 0.24)
-    h.beam("Bronze", sb(0, -0.22, 2.92), sb(-0.55, 0.2, 3.05), 0.24, 0.24)
-    h.beam("Bronze", sb(0, -0.32, 3.22), sb(0, -0.38, 3.6), 0.42, 0.42)
-    stick = sb(0.68, -0.56, 3.4)
-    h.beam("SteelDk", (stick[0], stick[1], 1.1), (stick[0] + ux * 0.75 + m.x * 0.25, stick[1] + uy * 0.75 + m.y * 0.25, 3.62), 0.09, 0.09)
+    h.block("Plinth", base, e, 2.2, 2.2, 0.0, 0.35)
+    h.block("Charcoal", base, e, 1.2, 1.2, 0.35, 1.05)
+
+    def sb(q, z):
+        return (base.x + m.x * q, base.y + m.y * q, z)
+
+    curve = [(0.0, 1.0), (0.45, 1.9), (0.95, 2.7), (1.1, 3.6), (0.75, 4.5), (0.0, 5.3), (-0.8, 6.2), (-1.5, 7.3)]
+    for i, ((q0, z0), (q1, z1)) in enumerate(zip(curve, curve[1:])):
+        h.beam("SteelDk", sb(q0, z0), sb(q1, z1), 0.78 - i * 0.1, 0.34 - i * 0.035)
+    h.beam("Steel", sb(-0.9, 1.7), sb(0.9, 2.5), 0.5, 0.12)
+    h.beam("Steel", sb(0.3, 1.5), sb(1.5, 2.3), 0.4, 0.12)
 
     return h.export("ba_dzurilla", P["c"])
 
@@ -1249,9 +1294,9 @@ def build_nepela():
     H, TOP = 20.2, 20.75
 
     # glass-and-steel body on the real 120 x 87 m plot outline, flat roof with a light coping
-    h.prism("GlassBlue", ring, 0, H)
+    h.prism("GlassArena", ring, 0, H)
     roof_in = offset(ring, -0.55)
-    h.face("Roof", [(x, y, H + 0.025) for x, y in roof_in], (0, 0, 1))
+    h.face("Roof", [(x, y, H + 0.12) for x, y in roof_in], (0, 0, 1))
     h.ring("Frame", ring, H, TOP, 0.0, 0.55)
     h.band_faces("Plinth", ring, 0, 0.55, 0.07)
     h.band_faces("SteelDk", ring, 10.45, 10.58, 0.065)
@@ -1282,7 +1327,7 @@ def build_nepela():
         w.quad("GlassDk", 0.35, w.len - 0.35, 0.55, 4.50, 0.085)
         h.mullions(w, 0.35, w.len - 0.35, 0.55, 4.50, step=3.8, mat="Portal", t=0.07, d=0.115)
         w.quad("Charcoal", 0.2, w.len - 0.2, 4.50, 5.68, 0.105)
-        h.mullions(w, 0.3, w.len - 0.3, 5.68, H - 0.35, step=4.8, mat="Mullion", t=0.065, d=0.075)
+        h.mullions(w, 0.3, w.len - 0.3, 5.68, H - 0.35, step=4.8, mat="SteelDk", t=0.05, d=0.075)
     # service doors on the two longest rear walls
     for w in sorted(nw_walls, key=lambda q: -q.len)[:2]:
         sc = w.len * 0.5
@@ -1303,13 +1348,13 @@ def build_nepela():
         h.mullions(w, 0.4, w.len - 0.4, 0.55, 4.50, step=3.4, mat="Portal", t=0.07, d=0.115)
         w.quad("Charcoal", 0.2, w.len - 0.2, 4.50, 5.68, 0.11)
         w.quad("Red", 0.15, w.len - 0.15, 5.55, 6.0, 0.15)
-        h.mullions(w, 0.3, w.len - 0.3, 6.02, H - 0.35, step=4.6, mat="Mullion", t=0.065, d=0.075)
+        h.mullions(w, 0.3, w.len - 0.3, 6.02, H - 0.35, step=3.0, mat="SteelDk", t=0.05, d=0.075)
+        w.quad("Dark", w.len - 1.5, w.len - 0.1, 6.02, H + 0.3, 0.17)
 
     big_se = [w for w in glass_se if w.len > 8]
     if len(big_se) >= 1:
         w = big_se[0]
         w.rect("Charcoal", 3.0, 31.0, 4.64, 5.55, 0.12, 0.34)
-        h.text(w, 17.0, 4.80, 0.58, "NEPELA", "Letters", 0.375, most=13.0)
         w.quad("Dark", 14.2, 19.8, 0.15, 3.25, 0.12)
         w.quad("Portal", 14.2, 14.36, 0.15, 3.25, 0.135)
         w.quad("Portal", 19.64, 19.8, 0.15, 3.25, 0.135)
@@ -1365,11 +1410,11 @@ def build_nepela():
     w_sw.quad("Blue", 11.2, 13.6, 0.95, 3.55, 0.125)
     w_sw.quad("White", 16.5, 19.5, 1.0, 3.4, 0.125)
     w_sw.quad("FlagBlue", 23.0, 26.0, 1.0, 3.4, 0.125)
-    # red fascia band across the front
-    w_sw.quad("Red", 0.4, L - 0.4, 4.88, 6.10, 0.14)
-    # red base wedges either side of the main doors
-    w_sw.poly("Red", [(72.9, 0.55), (87.7, 0.55), (87.7, 6.10), (75.5, 6.10)], 0.16)
-    w_sw.poly("Red", [(46.5, 0.55), (53.8, 0.55), (53.8, 6.10), (49.5, 6.10)], 0.16)
+    # the glass stops at a slanting edge; below it a dark recess, cut by red planes towards the corner
+    w_sw.quad("Charcoal", 0.4, L - 0.4, 4.88, 6.4, 0.14)
+    w_sw.poly("Red", [(44.0, 4.9), (52.0, 4.9), (L - 0.4, 6.5), (L - 0.4, 7.5), (56.0, 6.0)], 0.17)
+    w_sw.poly("Red", [(75.4, 0.55), (79.4, 0.55), (84.6, 6.3), (80.6, 6.0)], 0.18)
+    w_sw.poly("Red", [(44.6, 0.55), (47.6, 0.55), (51.8, 4.9), (48.8, 4.9)], 0.18)
     # main entrance portal, doors and transom
     w_sw.rect("Portal", 54.0, 72.0, 0.15, 4.86, 0.0, 0.34)
     w_sw.quad("ShopCool", 55.1, 70.9, 0.45, 3.40, 0.355)
@@ -1380,26 +1425,24 @@ def build_nepela():
     w_sw.quad("Portal", 55.1, 70.9, 3.40, 3.62, 0.37)
     w_sw.rect("Red", 52.6, 54.0, 0.2, 4.86, 0.05, 0.38)
     w_sw.rect("Red", 72.0, 73.4, 0.2, 4.86, 0.05, 0.38)
-    # entrance canopy and the dark sign board with TIPOS ARENA
+    # entrance canopy and the dark sign board with the name, as in the 2019 photo
     _wall_canopy(h, w_sw, "Charcoal", 52.4, 73.6, 4.48, 4.76, 2.6, "Red")
     w_sw.rect("Charcoal", 50.8, 75.2, 4.86, 6.22, 0.05, 0.48)
     w_sw.quad("Red", 50.8, 75.2, 6.22, 6.40, 0.455)
-    h.text(w_sw, 63.0, 5.02, 0.80, "TIPOS ARENA", "Letters", 0.52, most=20.5)
-    # white faceted frame: top beam, leaning posts, zigzag belt and diagonal facets
-    FR, FD = "Frame", 0.22
-    w_sw.quad(FR, 0.3, L - 0.3, 19.15, 19.75, FD)
-    for a, b in [((0.9, 0.35), (2.4, 19.2)), ((20.4, 0.35), (21.9, 19.2)),
-                 ((41.6, 0.35), (42.9, 19.2)), ((76.2, 0.35), (77.8, 19.2)),
-                 ((86.8, 0.35), (85.6, 19.2))]:
-        _stripe(h, w_sw, FR, a, b, 0.62, FD)
-    zig = [(2.4, 8.4), (21.9, 6.5), (42.9, 10.2), (58.0, 7.0), (77.8, 9.4), (85.6, 6.4)]
-    for a, b in zip(zig, zig[1:]):
-        _stripe(h, w_sw, FR, a, b, 0.58, FD)
-    for a, b in [((2.4, 19.2), (10.5, 7.61)), ((21.9, 19.2), (33.2, 8.45)),
-                 ((77.8, 19.2), (67.4, 8.14))]:
-        _stripe(h, w_sw, FR, a, b, 0.50, FD)
-    # thin dark mullions behind the frame
-    h.mullions(w_sw, 0.7, L - 0.7, 6.3, 19.05, step=4.6, mat="Mullion", t=0.065, d=0.075)
+    h.text(w_sw, 63.0, 5.12, 0.80, "ZIMNÝ ŠTADIÓN ONDREJA NEPELU", "Letters", 0.52, most=23.0)
+    # white frame: two rows of tilted panes between a top beam, a broken middle line and the lower edge
+    FR, FD = "Frame", 0.24
+    top = [(0.4 + (L - 0.8) * i / 9, 19.4) for i in range(10)]
+    mid = [(0.4, 12.6), (8.6, 12.0), (19.4, 12.4), (28.0, 11.2), (39.6, 11.8), (47.4, 10.4), (60.0, 11.0), (68.0, 10.2), (L - 0.4, 13.0)]
+    low = [(0.4, 7.0), (11.0, 6.4), (17.6, 6.7), (30.4, 6.3), (37.6, 6.6), (50.0, 5.9), (57.6, 6.2), (70.6, 6.6), (L - 0.4, 8.0)]
+    for line, wide in ((top, 0.75), (mid, 0.6), (low, 0.7)):
+        for a, b in zip(line, line[1:]):
+            _stripe(h, w_sw, FR, a, b, wide, FD)
+    for i, (a, b) in enumerate(zip(mid, low)):
+        up = (a[0] + (0 if i in (0, 8) else (-1.8, 1.8)[i % 2]), 19.4)
+        _stripe(h, w_sw, FR, a, up, 0.55, FD)
+        _stripe(h, w_sw, FR, b, a, 0.55, FD)
+    h.mullions(w_sw, 0.7, L - 0.7, 6.4, 19.05, step=3.0, mat="SteelDk", t=0.045, d=0.075)
 
     # --- roof: four big air-handling units, a row of glazed rooflights and small extracts
     def local(p, q):

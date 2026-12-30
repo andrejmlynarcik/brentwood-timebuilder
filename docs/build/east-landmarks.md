@@ -23,13 +23,13 @@ and registered with `python tools/blender/bratislava/register.py`, which writes
 
 | Id | Plot | Name | Place | Model | Tris | Photo |
 |----|------|------|-------|-------|------|-------|
-| nivy | 1021598 | Nivy centrum | Ružinov | `ba_nivy.glb` | 3,421 | `nivy.jpg` |
+| nivy | 1021598 | Nivy centrum | Ružinov | `ba_nivy.glb` | 3,406 | `nivy.jpg` |
 | nivytower | 1021653 | Nivy Tower | Ružinov | `ba_nivytower.glb` | 1,072 | `nivytower.jpg` |
 | polus | 1025820 | Polus | Nové Mesto | `ba_polus.glb` | 1,454 | `polus.jpg` |
 | r1 | 1031729 | R1 centrum | Nové Mesto | `ba_r1.glb` | 1,244 | `r1.jpg` |
 | avion | 1041968 | Avion Shopping Park | Ružinov | `ba_avion.glb` | 2,525 | `avion.jpg` |
-| dzurilla | 1028775 | Zimný štadión Vladimíra Dzurillu | Ružinov | `ba_dzurilla.glb` | 983 | `dzurilla.jpg` |
-| nepela | 1025046 | Zimný štadión Ondreja Nepelu | Nové Mesto | `ba_nepela.glb` | 1,560 | `nepela.jpg` |
+| dzurilla | 1028775 | Zimný štadión Vladimíra Dzurillu | Ružinov | `ba_dzurilla.glb` | 1,100 | `dzurilla.jpg` |
+| nepela | 1025046 | Zimný štadión Ondreja Nepelu | Nové Mesto | `ba_nepela.glb` | 1,765 | `nepela.jpg` |
 
 McDonald's Avion (plot 1041961, `ba_1041961.glb`, 2,113 tris) is a drive-thru
 rather than a landmark; see `east-drive-thrus.md`.
@@ -94,15 +94,17 @@ All eight models are plain PBR colours with no picture textures and no drawn
 logos; brands are lettering built from Blender's FONT curve together with the
 brand's colours. Heights are in metres above ground (z = 0).
 
-- **Nivy** (`ba_nivy.glb`, top 15.98 m) — limestone body on the real plot
+- **Nivy** (`ba_nivy.glb`, top 19.75 m with the trees) — limestone body on the real plot
   outline (about 345 × 177 m, the largest of the eight), with plinth, stone seam band at 7.8 m, steel parapet band and
   vertical panel joints. The south side has shopfront glazing with steel
-  mullions under five steel-and-glass canopy bays on the longest south walls;
+  mullions under steel-and-glass canopy bays at the west end;
   the other long walls have dark ribbon glazing with loading doors. A 30 m wide,
   8.4 m high dark portal on the 51 m south wall carries white "nivy" lettering,
   six small tenant colour plaques and a blue "P" parking sign. Three white
-  barrel-roofed halls (24 × 7.4 m, rise 2.3 m) stand over the east wing, and
-  roof plant, vents, rooflights and solar panels fill the rest of the roof.
+  rounded pods with ribbon windows bulge out over Mlynské nivy, as in the card
+  photo. The roof carries the public park: a ring of lawn with trees and the
+  550 m running loop (hbreavis.com, yimba.sk; the real park has 134 trees, the
+  model 48).
 - **Nivy Tower** (`ba_nivytower.glb`, top 126.40 m) — a 13.2 m glazed podium
   with warm shopfronts, cool upper glazing, mullions and four white floor
   bands. The tower shaft is inset 6 m from the plot edge: blue curtain wall with
@@ -148,7 +150,7 @@ brand's colours. Heights are in metres above ground (z = 0).
   portals, atrium, rotunda, flags, signs and fascia cubes listed above; the
   position of roof plant; the number and spacing of mullions and seams; and the
   colour shades in `PALETTE` (typical close matches, not sampled).
-- Nivy's three roof halls, the tenant plaques and the "P" sign are read from
+- Nivy's three pods, the exact line of the running loop, the tenant plaques and the "P" sign are read from
   the kiosk-like roof forms and the frontage in the photo; their exact
   dimensions are guessed. The cinema in the old placeholder story was removed
   because no source lists one at Nivy.
