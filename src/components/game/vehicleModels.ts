@@ -321,8 +321,28 @@ function buildCar(c: CarShape, plainly = false): Model {
   add.paint(
     ...add.pair([mirrorAt, valueAt(c.belt, mirrorAt) + 0.05, w + 0.015], [0.12, 0.13, 0.26]),
   );
-  add.trim(PLATE_FRONT, add.one([-0.012, c.sill + 0.24, 0], [0.02, 0.11, 0.52]));
-  add.trim(PLATE_REAR, add.one([c.length + 0.012, c.sill + 0.42, 0], [0.02, 0.11, 0.52]));
+  if (CITY.id === "bratislava") {
+    // Slovak plates: white at both ends, a blue band on the left and black characters, BA 123XY.
+    const white = "#f4f5f1",
+      blue = "#1a4fa3",
+      ink = "#16181a";
+    for (const [x, nx, z0] of [
+      [-0.012, 1, c.sill + 0.24],
+      [c.length + 0.012, -1, c.sill + 0.42],
+    ] as const) {
+      add.trim(white, add.one([x, z0, 0], [0.02, 0.11, 0.52]));
+      const X = half - x + nx * 0.013; // just proud of the plate face
+      const z = (s: number) => (nx > 0 ? 0.26 - s : -0.26 + s); // the plate's left edge as seen from outside
+      add.trim(blue, block([X, z0, z(0.03)], [0.008, 0.098, 0.045]));
+      for (let i = 0; i < 7; i++) {
+        const s = 0.09 + i * 0.054 + (i >= 2 ? 0.014 : 0) + (i >= 5 ? 0.014 : 0);
+        add.trim(ink, block([X + nx * 0.003, z0, z(s)], [0.01, 0.066, 0.03]));
+      }
+    }
+  } else {
+    add.trim(PLATE_FRONT, add.one([-0.012, c.sill + 0.24, 0], [0.02, 0.11, 0.52]));
+    add.trim(PLATE_REAR, add.one([c.length + 0.012, c.sill + 0.42, 0], [0.02, 0.11, 0.52]));
+  }
 
   return grown(
     {
