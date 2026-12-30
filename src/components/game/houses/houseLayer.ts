@@ -118,7 +118,7 @@ void main() {
   float ground = shop ? 3.3 : 2.7;
   if (slovak) {
     bool town = win == ${WIN.tall} || win == ${WIN.shopTall};
-    rise = town ? 3.5 : win == ${WIN.panel} ? 2.8 : win == ${WIN.curtain} ? 3.6 : 3.2;
+    rise = town ? 3.5 : win == ${WIN.panel} || win == ${WIN.balcony} ? 2.8 : win == ${WIN.curtain} ? 3.6 : 3.2;
     ground = town ? 4.0 : rise;
   }
   bool upper = p.y > ground;
@@ -245,6 +245,15 @@ void main() {
             c = mix(c, white * 0.92, slab);
             m *= 1.0 - max(rail * 0.5, slab);
           }
+        } else if (win == ${WIN.balcony} && s > 0.0 && mod(i + floor(seed * 0.5), 3.0) < 1.0) {
+          vec2 mid = vec2(0.0, 1.35);
+          c = mix(c, vCol * 0.5, inBox(q, mid, vec2(w - 0.08, 1.3)));
+          m = inBox(q, mid, vec2(w - 0.5, 1.1)) * (1.0 - lines(x, w - 0.5, 0.07));
+          c = mix(c, glass, m);
+          float rail = inBox(q, vec2(0.0, 0.58), vec2(w - 0.08, 0.5));
+          c = mix(c, vCol2 * (1.0 - 0.18 * lines(x, 0.3, 0.05) * fine(0.3)), rail);
+          c = mix(c, white * 0.85, inBox(q, vec2(0.0, 0.05), vec2(w - 0.02, 0.07)));
+          m *= 1.0 - rail;
         } else {
           vec2 h = vec2(min(0.95, w - 0.3), 0.78);
           vec2 mid = vec2(0.0, 1.7);
