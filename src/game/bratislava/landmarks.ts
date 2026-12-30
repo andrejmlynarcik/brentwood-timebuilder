@@ -389,19 +389,19 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 13,
     fact: "The top of the Franciscan church tower. An earthquake damaged it in 1897, so a copy went up on the church and the old stones came to this park. The park dates from 1774 to 1776 and is one of the oldest public parks in Europe.",
   },
-  // centre's own site, checked December 2026
+  // Wikipedia (Nivy Station), idsbk.sk and Nivy's own site, checked December 2026
   {
     id: "nivy",
     plot: 1021598,
     name: "Nivy centrum",
     place: "Ružinov",
     at: [17.128648, 48.14686],
-    era: "2024",
+    era: "2021",
     cost: 5000,
     height: 14,
-    fact: "A shopping centre on Einsteinova in Ružinov, beside Nivy Tower, opened in 2024. Shops, a food court and a cinema serve the new Nivy district. One of the newest centres in Bratislava.",
+    fact: "Nivy centrum, or Stanica Nivy, opened on 30 September 2021 on Mlynské nivy in Ružinov, on the site of the old central bus station. The bus terminal sits beneath a shopping centre and market, and a public park with a running track covers the roof. Nivy Tower rises at the edge of the complex.",
   },
-  // developer's site, checked December 2026
+  // OKF and Saint-Gobain project pages, and Wikipedia (Nivy Station), checked December 2026
   {
     id: "nivytower",
     plot: 1021653,
@@ -411,45 +411,45 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     era: "2021",
     cost: 4000,
     height: 125,
-    fact: "Finished in 2021, Nivy Tower is 125 metres tall and one of Bratislava's tallest buildings. It holds offices and a viewing terrace near the top, above the Nivy centrum shops.",
+    fact: "Nivy Tower opened in 2021 at the edge of the Nivy bus station and mall. Its 29 floors stand 125 metres tall, making it the second tallest building in Slovakia, and the 29th floor holds a restaurant and a terrace overlooking the city.",
   },
-  // centre history, checked December 2026
+  // Wikipedia (Polus shopping mall), Cinema Treasures and Forbes, checked December 2026
   {
     id: "polus",
     plot: 1025820,
     name: "Polus",
-    place: "Ružinov",
+    place: "Nové Mesto",
     at: [17.13987, 48.168526],
-    era: "2001",
+    era: "2000",
     cost: 4500,
     height: 7,
-    fact: "Polus opened in 2001 at the edge of Ružinov by the D2 motorway, one of Bratislava's first big hypermarket-centre combos. It grew into a retail park with a cinema, gym and many shops.",
+    fact: "Polus opened on 22 November 2000 on Vajnorská in Nové Mesto as Slovakia's first modern shopping mall, with a Carrefour hypermarket and the country's first multiplex cinema. It was renamed VIVO! in 2019 and took back the Polus name in April 2026. The 80- and 100-metre Millennium Towers stand beside it.",
   },
-  // centre's own site, checked December 2026
+  // R1 centrum's own site, checked December 2026
   {
     id: "r1",
     plot: 1031729,
     name: "R1 centrum",
-    place: "Ružinov",
+    place: "Nové Mesto",
     at: [17.155895, 48.169586],
-    era: "2010s",
+    era: "21st century",
     cost: 3000,
     height: 5,
-    fact: "R1 centrum is a retail park on the eastern edge of Ružinov, built in the 2010s. Several large units stand around shared parking, served by the D1 motorway.",
+    fact: "R1 centrum on Rožňavská in Nové Mesto is Bratislava's largest home and design centre, not a fashion mall. More than 50 specialist shops and showrooms for building, renovating and furnishing share one-storey blocks around more than 400 parking spaces, so most shoppers park at the door of the store they came for.",
   },
-  // centre's own site, checked December 2026
+  // Avion's own site (Fakty a čísla) and Wikipedia, checked December 2026
   {
     id: "avion",
     plot: 1041968,
     name: "Avion Shopping Park",
     place: "Ružinov",
     at: [17.181151, 48.165269],
-    era: "2008",
+    era: "2002",
     cost: 5000,
     height: 7,
-    fact: "Avion Shopping Park opened in 2008 on Púčovská, Ružinov, at the D1 / D2 junction. Anchored by Kaufland, with H&M, a McDonald's drive-thru and many other shops beside shared parking.",
+    fact: "Avion Shopping Park opened its first phase in April 2002 on Ivanská cesta in Ružinov, beside IKEA, with further phases in 2007 and 2008. It is the largest shopping centre in Slovakia, with Kaufland, H&M, Zara and Next among its stores and a McDonald's drive-thru.",
   },
-  // Wikimedia Commons, Peter Zelizňák, photo of 9 May 2009; club and city sources, checked December 2026
+  // Wikipedia, Ružinov borough and rskruzinov.sk, and Aktuality's history, checked December 2026
   {
     id: "dzurilla",
     plot: 1028775,
@@ -459,6 +459,6 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     era: "1940",
     cost: 3000,
     height: 10,
-    fact: "Vladimír Dzurilla ice stadium on Štedrá street in Ružinov, named after the Olympic gold-medal goaltender. Home ice for HC Slovan Bratislava's junior teams and a public skating rink. The statue of Dzurilla stands in front of the stadium.",
+    fact: "Zimný štadión Vladimíra Dzurillu on Ružinovská in Ružinov, by Štrkovec lake, stands where an open ice rink opened on 14 December 1940. The present arena opened in 1979 with about 3,500 seats and has held the name of Olympic gold-medal goaltender Vladimír Dzurilla since 1986. It has been home to HK Ružinov 99, has Slovakia's only curling hall, and the statue of Dzurilla stands before it.",
   },
 ];
