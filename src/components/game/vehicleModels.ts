@@ -562,6 +562,99 @@ const TOYOTA: CarShape = {
 };
 
 /**
+ * A small hybrid crossover in the manner of the Toyota Yaris Cross (XP210, from 2020): a rounded
+ * nose with slim swept-back headlights under a black upper grille, a large trapezoid lower grille,
+ * dark wheel-arch cladding and sills, a rising beltline and slim tail lamps joined by a black strip.
+ */
+const YARIS_CROSS: CarShape = {
+  length: 4.18,
+  width: 1.765,
+  axles: [0.86, 3.42],
+  wheel: 0.335,
+  top: [
+    [0, 0.8],
+    [0.07, 0.9],
+    [0.28, 0.99],
+    [0.82, 1.06],
+    [1.28, 1.22],
+    [1.72, 1.5],
+    [2.02, 1.56],
+    [2.9, 1.58],
+    [3.42, 1.55],
+    [3.82, 1.32],
+    [4.06, 1.04],
+    [4.14, 0.98],
+    [4.18, 0.9],
+  ],
+  belt: [
+    [0, 0.86],
+    [0.8, 0.99],
+    [1.3, 1.04],
+    [3.1, 1.12],
+    [4.0, 1.08],
+    [4.18, 1.0],
+  ],
+  screen: [0.82, 1.72],
+  rear: [3.42, 3.86],
+  windows: [
+    [1.15, 1.95],
+    [2.03, 2.88],
+    [2.96, 3.4],
+  ],
+  sill: 0.21,
+  noseRound: 0.22,
+  roofHalf: 0.76,
+  cladding: true,
+  face: ({ trim, wrap, pair, one, paint }) => {
+    // A slim black upper grille with a chrome bar and the badge, above a wide trapezoid lower grille.
+    trim(BLACK, one([-0.004, 0.8, 0], [0.03, 0.1, 0.86]));
+    trim("#8d9398", one([-0.012, 0.8, 0], [0.03, 0.03, 0.9]));
+    trim("#c7ccd0", one([-0.022, 0.8, 0], [0.03, 0.06, 0.075]));
+    trim(
+      BLACK,
+      one([-0.004, 0.6, 0], [0.03, 0.2, 0.72]),
+      one([-0.004, 0.4, 0], [0.03, 0.14, 0.52]),
+    );
+    trim("#3b4046", one([-0.014, 0.3, 0], [0.03, 0.035, 0.58]));
+    // Slim headlights sweeping back into the wings, with a pale daytime strip under them.
+    trim(
+      HEADLIGHT,
+      ...wrap(0, [0.8, 0.89], 0.36, [0.9, 0.98]),
+      ...pair([-0.004, 0.85, 0.65], [0.035, 0.085, 0.17]),
+    );
+    trim("#cfe2ee", ...wrap(0.02, [0.79, 0.815], 0.34, [0.8, 0.84]));
+    // Dark lamp housings low on the corners of the bumper, and the dark lower lip.
+    trim("#4b5157", ...wrap(0.06, [0.34, 0.46], 0.24, [0.32, 0.42]));
+    trim("#2a2c2e", ...pair([0.0, 0.3, 0.5], [0.05, 0.1, 0.2]));
+    // Tail lamps, the black strip between them, the tailgate handle and the dark rear bumper.
+    trim(
+      TAIL,
+      ...wrap(3.92, [0.95, 1.06], 4.18, [0.86, 0.97]),
+      ...pair([4.182, 0.95, 0.6], [0.035, 0.085, 0.26]),
+    );
+    trim(BLACK, one([4.184, 0.99, 0], [0.035, 0.045, 1.1]));
+    trim("#7d0f16", ...pair([4.192, 0.95, 0.6], [0.012, 0.03, 0.2]));
+    trim(
+      "#2a2c2e",
+      one([4.16, 0.38, 0], [0.05, 0.2, 1.42]),
+      ...pair([4.17, 0.28, 0.44], [0.04, 0.07, 0.2]),
+    );
+    trim("#8d9398", one([4.19, 0.5, 0], [0.025, 0.04, 0.5]));
+    // Roof rails in silver, a small roof spoiler, chrome door handles, a crease along the flank.
+    trim("#a9afb5", ...pair([2.55, 1.545, 0.62], [1.5, 0.04, 0.035]));
+    paint(one([3.58, 1.505, 0], [0.24, 0.035, 1.18], 0.12));
+    trim(
+      CHROME,
+      ...wrap(1.95, [0.93, 0.955], 2.15, [0.935, 0.96]),
+      ...wrap(2.95, [0.95, 0.975], 3.15, [0.955, 0.98]),
+    );
+    trim("#8d9398", ...wrap(0.9, [0.6, 0.62], 3.6, [0.63, 0.65]));
+  },
+};
+
+export const buildYarisCross = () => buildCar(YARIS_CROSS);
+
+/**
  * A people carrier in the manner of the third Toyota Estima (2006-2019) after its 2008 facelift: one
  * line from the nose over a long windscreen, black pillars all round, a slim V of a grille between
  * swept-back headlights, and clear lamps across the tail. It only parks, so its lights are plain trim.

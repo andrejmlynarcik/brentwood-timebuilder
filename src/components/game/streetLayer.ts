@@ -619,6 +619,7 @@ export function addStreet(
       layer.addModel("troc", m.buildTroc(), PARKED.length);
       layer.addModel("astragtc", m.buildAstraGtc(), PARKED.length);
       layer.addModel("voyager", m.buildVoyager(), PARKED.length);
+      layer.addModel("yariscross", m.buildYarisCross(), PARKED.length);
       for (const t of m.LOT_CARS) layer.addModel(t.id, t.build(), IN_CAR_PARKS);
       layer.addModel("garbage", m.buildGarbage(), HEAPS);
       layer.addModel("signal", m.buildSignalPost(), allPosts.length);
