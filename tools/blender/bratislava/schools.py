@@ -34,6 +34,16 @@ MODEL = plan(STANDARD)
 ROLES = {n: part(STANDARD, i) for n, i in dict(south=0, wing=1, low=2, terrace=3, middle=4, hall=5, porch=6, tower=7).items()}
 FLOORS = dict(tower=5, middle=3, south=3, wing=3, tall=3)
 SAME_PLAN = 0.62  # how much of the outlines has to overlap
+DEEP = 3.0  # panes stand this many times further out than in other models
+
+
+class School(House):
+    """A House whose window panes, plinths and bands stand well clear of the walls. The panes are
+    only centimetres apart (3 to 13 cm in other models), which z-fights at a distance in the game;
+    here 9 to 39 cm keeps every window, frame and pier apart from the wall behind it."""
+
+    def pane(self, mat, w, s0, s1, z0, z1, d):
+        return super().pane(mat, w, s0, s1, z0, z1, d * DEEP)
 
 
 def joint(role, end):
@@ -355,7 +365,7 @@ def main():
         s = SHAPES[str(i)]
         over = lay_over(plan(s)) if s.get("parts") else (0,)
         print("#", i, SCHOOLS[i], round(over[0], 2))
-        h = House(**COLOURS)
+        h = School(**COLOURS)
         if i in NURSERIES:
             nursery(h, s, SCHOOLS[i])
         elif over[0] > SAME_PLAN:
