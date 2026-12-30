@@ -3,6 +3,7 @@
 // No React, no map imports.
 import { CITY } from "./city";
 import { tileBounds, type TileId } from "./grid";
+import { RESERVED_BAYS, type ReservedBay } from "./reservedBays";
 import { KX, KY, type LL } from "./traffic";
 
 /** Points are millionths of a degree east and north of the tile's corner. */
@@ -29,14 +30,27 @@ export interface Bay {
   pick: number;
 }
 
+/** A bay kept for reserved parking only: painted yellow, lettered on the tarmac, never filled by chance. */
+export interface Reserved {
+  c: LL;
+  heading: number;
+  label: string;
+  /** Its four corners. */
+  box: LL[];
+  /** The middle line the lettering runs along, west to east where it can. */
+  line: [LL, LL];
+}
+
 export interface CarParks {
   areas: LL[][];
   bays: Bay[];
   /** The painted lines between the bays. */
   lines: [LL, LL][];
+  /** Bays kept for reserved parking: not among `bays`, so no other car stands in them. */
+  reserved: Reserved[];
 }
 
-const NONE: CarParks = { areas: [], bays: [], lines: [] };
+const NONE: CarParks = { areas: [], bays: [], lines: [], reserved: [] };
 
 /** From one bay of a row to the next, in metres east and north. */
 export function stepOf(heading: number, parallel: boolean): LL {
@@ -59,7 +73,15 @@ export function carParksIn(file: CarParkFile, id: TileId): CarParks {
   const at = (x: number, y: number): LL => [w + x / 1e6, s + y / 1e6];
   const bays: Bay[] = [];
   const lines: [LL, LL][] = [];
-  for (const [x, y, heading, count, parallel] of packed.rows) {
+  const reserved: Reserved[] = [];
+  const kept = new Map<number, Map<number, ReservedBay>>();
+  for (const r of RESERVED_BAYS)
+    if (r.tile === id) {
+      const row = kept.get(r.row) ?? new Map<number, ReservedBay>();
+      row.set(r.bay, r);
+      kept.set(r.row, row);
+    }
+  for (const [ri, [x, y, heading, count, parallel]] of packed.rows.entries()) {
     const first = at(x, y);
     const [dx, dy] = stepOf(heading, !!parallel);
     const place = (k: number, ex = 0, ey = 0): LL => [
@@ -67,6 +89,31 @@ export function carParksIn(file: CarParkFile, id: TileId): CarParks {
       first[1] + (dy * k + ey) / KY,
     ];
     for (let k = 0; k < count; k++) {
+      const keep = kept.get(ri)?.get(k);
+      if (keep) {
+        // Kept for reserved parking: marked out here, left out of `bays` so no other car stands in it.
+        const a = (heading * Math.PI) / 180;
+        const fw: LL = [Math.sin(a), Math.cos(a)]; // nose direction, east and north
+        const side: LL = [Math.cos(a), -Math.sin(a)]; // to the right of the nose, east and north
+        const c = place(k);
+        const along = parallel ? KERB_BAY_M / 2 - 0.1 : HALF_CAR[0] + 0.25;
+        const across = parallel ? HALF_CAR[1] + 0.24 : BAY_M / 2 - 0.05;
+        const corner = (fa: number, fc: number): LL => [
+          c[0] + (fw[0] * along * fa + side[0] * across * fc) / KX,
+          c[1] + (fw[1] * along * fa + side[1] * across * fc) / KY,
+        ];
+        const road = (p: LL, q: LL): [LL, LL] =>
+          // the line is written west to east, so the letters read upright with north at the top
+          p[0] <= q[0] ? [p, q] : [q, p];
+        reserved.push({
+          c,
+          heading,
+          label: keep.label,
+          box: [corner(1, 1), corner(1, -1), corner(-1, -1), corner(-1, 1)],
+          line: road(corner(-1, 0), corner(1, 0)),
+        });
+        continue;
+      }
       const seed = mixed(Math.imul(x + 7 * k, 73856093) ^ Math.imul(y + 13 * k, 19349663));
       // People park either way round.
       const turned = !parallel && seed % 3 === 0 ? 180 : 0;
@@ -90,6 +137,7 @@ export function carParksIn(file: CarParkFile, id: TileId): CarParks {
     ),
     bays,
     lines,
+    reserved,
   };
 }
 

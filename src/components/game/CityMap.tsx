@@ -556,6 +556,14 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
               geometry: { type: "MultiLineString", coordinates: carParksOf(id).lines },
             })),
           );
+        /** Bays kept for reserved parking: a yellow box on the tarmac and its lettering along the bay. */
+        const reservedFeatures = () => {
+          const kept = [...near].flatMap((id) => carParksOf(id).reserved);
+          return fc([
+            ...kept.map((r) => ({ type: "Feature", properties: {}, geometry: poly(r.box) })),
+            ...kept.map((r) => line(r.line, { t: r.label })),
+          ]);
+        };
         const railFeatures = () =>
           fc(
             [...data.rail, ...open().flatMap((t) => t.rail.flatMap((l) => onGround(l, TRAM)))].map(
@@ -591,6 +599,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
               lanes: { type: "geojson", data: laneFeatures() },
               "car-parks": { type: "geojson", data: carParkFeatures() },
               "car-park-bays": { type: "geojson", data: bayFeatures() },
+              "reserved-bays": { type: "geojson", data: reservedFeatures() },
             },
             layers: [
               { id: "bg", type: "background", paint: { "background-color": C.paper } },
@@ -622,6 +631,37 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 source: "car-park-bays",
                 minzoom: 16,
                 paint: { "line-color": C.bay, "line-width": roadWidth(0.12 * UNITS_PER_M) },
+              },
+              {
+                id: "reserved-bays-paint",
+                type: "fill",
+                source: "reserved-bays",
+                minzoom: 16,
+                filter: ["==", ["geometry-type"], "Polygon"],
+                paint: {
+                  "fill-color": "#e6bf3c",
+                  "fill-opacity": 0.6,
+                  "fill-outline-color": "#a97c12",
+                },
+              },
+              {
+                id: "reserved-bays-name",
+                type: "symbol",
+                source: "reserved-bays",
+                minzoom: 16.2,
+                filter: ["==", ["geometry-type"], "LineString"],
+                layout: {
+                  "symbol-placement": "line",
+                  "text-field": ["get", "t"],
+                  "text-font": ["Noto Sans Regular"],
+                  "text-size": ["interpolate", ["linear"], ["zoom"], 16.2, 6, 19.5, 11],
+                  "text-letter-spacing": 0.1,
+                },
+                paint: {
+                  "text-color": "#6d5208",
+                  "text-halo-color": "#f0d77a",
+                  "text-halo-width": 1,
+                },
               },
               {
                 id: "paths",
@@ -1110,9 +1150,11 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         const drawCarParks = () => {
           set("car-parks", carParkFeatures());
           set("car-park-bays", bayFeatures());
+          set("reserved-bays", reservedFeatures());
         };
         const drawNear = () => {
           set("car-park-bays", bayFeatures());
+          set("reserved-bays", reservedFeatures());
           set("plots", fc(plotFeatures()));
           syncBuilt.current();
           showHouses();
