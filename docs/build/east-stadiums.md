@@ -1,16 +1,18 @@
-# East-district stadiums — Ružinov
+# East-district stadiums — Ružinov and Nové Mesto
 
 Built in December 2026. Football grounds are real grounds whose names end in
 `FC` in `src/game/plotNames.ts`, listed in `src/game/leagues.ts`, and belong to
-a club in `src/game/football.ts`. The one stadium in the east batch is an ice
-rink: it is a landmark with a hand-made model, a photo, a checked story and its
-own label, but it is not a football club ground and is not in the leagues.
+a club in `src/game/football.ts`. The two stadiums in the east batch are ice
+rinks: they are landmarks with a hand-made model, a photo, a checked story and
+their own label, but they are not football club grounds and are not in the
+leagues.
 
 ## Stadiums
 
 | Plot | Name | Use | Place | Model | Tris | Top | Photo |
 |------|------|-----|-------|-------|------|-----|-------|
 | 1028775 | Zimný štadión Vladimíra Dzurillu | Ice hockey / public skating / curling | Ružinov | `ba_dzurilla.glb` | 983 | 14.35 m | `dzurilla.jpg` |
+| 1025046 | Zimný štadión Ondreja Nepelu | Ice hockey / public skating / figure skating | Nové Mesto | `ba_nepela.glb` | 1,560 | 22.6 m | `nepela.jpg` |
 
 ## Story (checked December 2026)
 
@@ -30,6 +32,24 @@ Wikimedia Commons `File:Bratislava_Ruzinov_Zimny_stadion.jpg` (2592×3888,
 scaled to 1280×1920). The hall itself was modelled with reference to the 2011
 photo of the stadium by Pavol Frešo, CC BY 2.0, Wikimedia Commons
 `File:Zimný_štadión_Vladimíra_Dzurillu_(2011).jpg`.
+
+The card photo, `nepela.jpg`, is the arena viewed from the Odbojárov corner:
+Milan Csaplár, CC BY-SA 4.0, 7 May 2019, Wikimedia Commons
+`File:Ondrej_nepela_arena_2019_1.jpg` (3861×2354, scaled to 1200×731). It shows
+the faceted white-framed south-west entrance and the blue reflective-glass
+curtain wall along Trnavská cesta, with no roof sign (a temporary "Slovnaft"
+sign from 2014 is not modelled).
+
+## Story (checked December 2026)
+
+- **Zimný štadión Ondreja Nepelu** — Zimný štadión Ondreja Nepelu on Odbojárov
+  in Nové Mesto began in December 1940 as Bratislava's first public artificial
+  ice rink. Almost entirely rebuilt between 2009 and 2011 for the IIHF World
+  Championship, it holds 10,055 spectators and is the home arena of HC Slovan
+  Bratislava. It has been named since 1995 after Ondrej Nepela, the 1972
+  Olympic figure-skating champion. Sources: sk.wikipedia.org
+  (Zimný štadión Ondreja Nepelu), en.wikipedia.org (Ondrej Nepela Arena),
+  bratislava.sk.
 
 ## Model
 
@@ -53,6 +73,27 @@ up, and then compressed with `gltf-transform optimize --compress meshopt`.
   dark plinth in the east forecourt, at about (38.8, 20.6) m in the plot's own
   coordinates.
 
+`public/models/ba_nepela.glb` is drawn by `tools/blender/bratislava/east.py`
+(`build_nepela()`), with the plot centre at the origin, x east, y north, z up,
+and then compressed with `gltf-transform optimize --compress meshopt`.
+
+- **Body** — blue reflective-glass curtain wall on the real 18-point rotated
+  plot outline (about 120 × 87 m), walls to 20.2 m, flat roof with a light
+  coping to 20.75 m, dark plinth and two horizontal steel fascia bands.
+- **Roof** — flat grey roof with a parapet, four large air-handling units with
+  vents and caps, a row of glazed rooflights and small extract vents, taking
+  the top to about 22.6 m.
+- **South-east (Trnavská cesta) front** — long glazed curtain wall with white
+  mullions, lit shopfront glazing below, a dark band and red fascia above it,
+  a dark canopy over the main entrance, white "NEPELA" lettering and double
+  doors; the far end toward the north-east is grey metal-clad with square
+  windows and a red ground-floor strip.
+- **South-west (Odbojárov) entrance front** — double-height glass curtain wall
+  behind a white faceted polygonal frame with leaning posts and zigzag belts,
+  bold red angular base walls either side of the recessed double-height doors,
+  a dark canopy and a dark sign band carrying white "TIPOS ARENA" lettering;
+  poster/event panels behind the glass.
+
 ## Guesses
 
 - The roof rise (10.0 m eaves to 13.65 m ridge, vents to 14.35 m), pavilion
@@ -65,3 +106,12 @@ up, and then compressed with `gltf-transform optimize --compress meshopt`.
   not modelled.
 - Colours are close matches to the photo and are not sampled; the event panels
   are plain colour blocks without sponsor names.
+
+- Nepela's height (20.2 m walls, 20.75 m roof, plant to 22.6 m) is a visual
+  estimate from the 2019 photo and satellite views; the Overture plot height
+  (13.4 m) understates the rebuilt roof, and no measured facade elevation was
+  found. The faceted white entrance frame, the red base wedges and the lettering
+  are idealised from the card photo rather than surveyed; the "TIPOS ARENA"
+  lettering uses the sponsor name visible in the 2019 photo but is plain white
+  lettering without a drawn logo. The adjacent practice hall ("Malá hala", plot
+  1025071) is not modelled and is left to the generic building rule.
