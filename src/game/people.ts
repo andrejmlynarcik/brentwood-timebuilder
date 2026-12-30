@@ -17,7 +17,8 @@ export interface Walker {
   side: 1 | -1; // which pavement
   off: number; // metres from the middle of the road
   speed: number;
-  look: number; // settles the coat colour and the step
+  look: number; // settles the coat colour
+  step: number; // metres walked since set off, for the stride frame
 }
 
 export interface WalkerPose {
@@ -25,7 +26,12 @@ export interface WalkerPose {
   ux: number;
   uy: number;
   look: number;
+  /** 0 to 3: the frame of the stride (legs and arms swinging); 1 when standing still. */
+  frame: number;
 }
+
+/** One frame of the stride for each 0.34 m walked: two steps make the four frames. */
+export const STRIDE_FRAME_M = 0.34;
 
 /** A small deterministic random number generator, so every device shows the same walkers. */
 function random(seed: number): () => number {
@@ -74,6 +80,7 @@ export function createPeople(g: Graph, seed = 20261230, most = WALK_MOST): Walke
       off: WALK_OFFSET_M * (0.85 + 0.3 * rnd()),
       speed: WALK_SPEED * (0.8 + 0.45 * rnd()),
       look: Math.floor(rnd() * 1e6),
+      step: 0,
     });
   }
   return out;
@@ -83,6 +90,7 @@ export function createPeople(g: Graph, seed = 20261230, most = WALK_MOST): Walke
 export function stepPeople(g: Graph, people: Walker[], dt: number): void {
   for (const w of people) {
     w.t += w.speed * dt;
+    w.step += w.speed * dt;
     for (let hop = 0; hop < 4 && w.t >= w.len; hop++) {
       const over = w.t - w.len;
       const options = (g.adj[w.to] ?? []).filter((e) => walkable(e.cls, e.busOnly, e.len));
@@ -115,7 +123,14 @@ export function walkerPoses(g: Graph, people: Walker[], share = 1): WalkerPose[]
     const ux = (b[0] - a[0]) / w.len;
     const uy = (b[1] - a[1]) / w.len;
     const d = w.side * w.off;
-    out.push({ m: [a[0] + ux * w.t - uy * d, a[1] + uy * w.t + ux * d], ux, uy, look: w.look });
+    const frame = w.step === 0 ? 1 : Math.floor(w.step / STRIDE_FRAME_M) % 4;
+    out.push({
+      m: [a[0] + ux * w.t - uy * d, a[1] + uy * w.t + ux * d],
+      ux,
+      uy,
+      look: w.look,
+      frame,
+    });
   }
   return out;
 }

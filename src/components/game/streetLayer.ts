@@ -562,13 +562,18 @@ export function addStreet(
     const [w, e] = [view.getWest() - mx, view.getEast() + mx];
     const [s, n] = [view.getSouth() - my, view.getNorth() + my];
     const origin = sim.graph.origin;
-    const list: Placed[] = [];
+    const lists: Placed[][] = [[], [], [], []];
     for (const p of walkerPoses(sim.graph, people, share)) {
       const c: LL = [origin[0] + p.m[0] / KX, origin[1] + p.m[1] / KY];
       if (c[0] < w || c[0] > e || c[1] < s || c[1] > n || !isOpen(c)) continue;
-      list.push({ c, ux: p.ux, uy: p.uy, tint: WALK_WEAR[p.look % WALK_WEAR.length] ?? "#5a5f66" });
+      lists[p.frame]?.push({
+        c,
+        ux: p.ux,
+        uy: p.uy,
+        tint: WALK_WEAR[p.look % WALK_WEAR.length] ?? "#5a5f66",
+      });
     }
-    models.place("walker", list);
+    lists.forEach((list, f) => models?.place(`walker-${f}`, list));
   };
   // People arrive and leave all day, also when nothing else on the streets moves.
   const comings = setInterval(() => {
@@ -649,7 +654,7 @@ export function addStreet(
       layer.addModel("astragtc", m.buildAstraGtc(), PARKED.length);
       layer.addModel("voyager", m.buildVoyager(), PARKED.length);
       layer.addModel("yariscross", m.buildYarisCross(), PARKED.length);
-      layer.addModel("walker", m.buildWalker(), WALK_MOST);
+      for (let f = 0; f < 4; f++) layer.addModel(`walker-${f}`, m.buildWalker(f), WALK_MOST);
       for (const t of m.LOT_CARS) layer.addModel(t.id, t.build(), IN_CAR_PARKS);
       layer.addModel("garbage", m.buildGarbage(), HEAPS);
       layer.addModel("signal", m.buildSignalPost(), allPosts.length);

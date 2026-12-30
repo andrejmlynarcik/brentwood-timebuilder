@@ -94,6 +94,21 @@ describe("pedestrians", () => {
     }
   });
 
+  it("swing their legs and arms through the frames of the stride as they walk", () => {
+    const walkers = createPeople(g, 11, 50);
+    expect(walkerPoses(g, walkers).every((p) => p.frame === 1)).toBe(true); // standing still on the first look
+    const seen = new Set<number>();
+    for (let i = 0; i < 200; i++) {
+      stepPeople(g, walkers, 0.15);
+      for (const p of walkerPoses(g, walkers)) {
+        expect(p.frame).toBeGreaterThanOrEqual(0);
+        expect(p.frame).toBeLessThanOrEqual(3);
+        seen.add(p.frame);
+      }
+    }
+    expect([...seen].sort()).toEqual([0, 1, 2, 3]);
+  });
+
   it("are fewer out at night than by day", () => {
     expect(walkerPoses(g, people, 0.35).length).toBeLessThan(walkerPoses(g, people, 1).length);
   });
