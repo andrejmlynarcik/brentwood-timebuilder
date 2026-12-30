@@ -186,6 +186,7 @@ A landmark needs all of these, in every city **[Andrej]**:
 - Traffic follows the hour: busiest at 08:00 and 17:00, nearly empty at night (`src/game/daylight.ts`). **[Choice]**
 - Cars drive only on land that is shown, near the view. **[Tech]**
 - **People walk the streets in every town.** Pedestrians walk the pavements of every mapped road in both cities and in every new district or expansion (`src/game/people.ts`, drawn by `streetLayer.ts`): they keep to one side of the road, walk at walking pace, turn at junctions, never use bus-only stretches, and are fewer at night. Every new town, district or expansion must have them as soon as it has streets. **[Andrej]**
+- **Public transport stops are modelled in every city and district.** One generic stop model (`buildStop` in `vehicleModels.ts`: a small glass shelter with roof, bench, route board, bin and blue stop sign) is copied to every bus, trolleybus and tram stop of every line on shown land, set along its street; no stop gets a bespoke model. **[Andrej]**
 - Cars resemble real makes such as Ford, Skoda, Tesla and Toyota by shape only, without badges. **[Andrej]**
 - No main road runs through a building. A test checks Bratislava. If the map has such a building, find out why: the usual answers are a raised road, a passage or a mistake in the map.
 
@@ -462,7 +463,7 @@ Checked on 28 December 2026. Remove a line when it is settled.
 ### Problems
 
 - Nové Mesto and Ružinov have their real map, but not yet what section 8 asks of a new district: landmarks, modelled streets, pubs, garages, dealerships, petrol stations, football clubs (SK Slovan and Inter play there) and the bus lines that never reach the Old Town or Petržalka.
-- Karlova Ves, Dúbravka and Devín have their real map, five landmarks, neighbourhood looks and 15 new bus lines, but not yet what section 8 asks of a new district: hand-modelled shops and high street, pubs, garages, dealerships, petrol stations and football grounds; bus line 36 and the exact vehicle types of the new lines remain to be checked (see docs/build/west.md).
+- Karlova Ves, Dúbravka and Devín have their real map, five landmarks, neighbourhood looks, 15 new bus lines, 14 supermarkets/department stores and 26 pubs, 12 garages, 7 car dealers and 6 petrol stations modelled, but not yet what section 8 asks of a new district: football grounds, bus line 36 and the exact vehicle types of the new lines (see docs/build/west.md and docs/build/west-trades.md).
 - Ružinov's far east (the airport, and the rest of Trnávka and Prievoz) and the woods north of Koliba lie past the edge of the grid.
 - 51 older landmarks round Brentwood have no photo.
 - Slovak names of schools and hospitals don't count for the council.

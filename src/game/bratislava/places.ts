@@ -266,6 +266,23 @@ export const BRATISLAVA_PUBS: Record<number, string> = {
   1015302: "FC Petržalka Pub",
   1015415: "Espresso Fortuna",
   1015748: "Weranda",
+  1042834: "Devínsky ríbezlák",
+  1047410: "Len tak",
+  1047481: "Dúbravská piváreň 1",
+  1048108: "Jakšo Pub",
+  1048588: "U paviána",
+  1048605: "Caffe Bar Pohoda",
+  1049253: "Budvar bar",
+  1049336: "Hospoda Konečná",
+  1050216: "Duna Pub",
+  1050808: "Bar Maják",
+  1051196: "U Aďa",
+  1051789: "Explorer Beer Pub",
+  1053082: "Karloveská Klubovňa",
+  1053101: "Paleta Karloveská Vináreň",
+  1053304: "Palmyra",
+  1053780: "Coliba Pub",
+  1054427: "Mlyn Klepáč",
 };
 
 /** Pubs under a tall block of flats: their name is on the model, but the building stays homes. */
@@ -288,6 +305,15 @@ export const BLOCK_PUBS: Record<number, string> = {
   1014037: "Beer Station TapHouse",
   1014735: "Zora",
   1015416: "Urán",
+  1045643: "Nakopci",
+  1047493: "Slonik PUB",
+  1047510: "Sódička.sk",
+  1050123: "Eagle's Pub & Restaurant",
+  1050621: "Piváreň Lajko",
+  1050721: "Na Jedno",
+  1050731: "Long Pub",
+  1051219: "Hostinec CORAL",
+  1053107: "Pilula Pub",
 };
 
 /** Car repair garages. Car washes and parts shops are left out. */
@@ -310,6 +336,18 @@ export const BRATISLAVA_GARAGES: Record<number, string> = {
   1011890: "France-Tech",
   1012454: "Stargood",
   1013573: "Auto Mobil Servis",
+  1043793: "Car repair Weigl",
+  1045823: "Opravy a renovacie motorov",
+  1048762: "Autoklinik",
+  1050387: "PAMM servis",
+  1050393: "Infinitydrive servis",
+  1050479: "Autoservis VR",
+  1050715: "Skimex Europe",
+  1051731: "Autoslužby JZ",
+  1052780: "365servis.sk",
+  1052831: "Group M",
+  1052864: "DEKRA Slovensko",
+  1052867: "AZ pneu",
 };
 
 export const BRATISLAVA_DEALERS: Record<number, string> = {
@@ -330,6 +368,13 @@ export const BRATISLAVA_DEALERS: Record<number, string> = {
   1011850: "BMW Bavaria",
   1014166: "Mikona Suzuki",
   1015673: "Porsche Bratislava",
+  1048480: "Todos Bratislava",
+  1048793: "VašeAuto",
+  1048841: "Volkswagen Hílek",
+  1051833: "Optim Auto",
+  1052834: "Audi Centrum Bratislava",
+  1052838: "Fusicars, s.r.o.",
+  1053517: "LADA Slovakia",
 };
 
 /** Drive-thru restaurants. The one at Einpark is the low wing beside the offices, and the one at
@@ -365,4 +410,10 @@ export const BRATISLAVA_FUEL: Record<number, string> = {
   1014148: "Shell",
   1015207: "Slovnaft",
   1015612: "Slovnaft",
+  1048488: "Slovnaft",
+  1050097: "Slovnaft",
+  1052822: "OMV",
+  1052826: "Orlen",
+  1053029: "Slovnaft",
+  1053150: "Shell",
 };

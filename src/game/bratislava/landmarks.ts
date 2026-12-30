@@ -557,4 +557,16 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 32,
     fact: "The Church of the Holy Spirit in Dúbravka is a round church with a striking 30-metre swept roof and a metal dove in place of an altarpiece. It was designed by Ľudovít Režucha and Marián Lupták and holds about 600 people. Pope John Paul II blessed its foundation stone in 1995 at Šaštín, and the church was consecrated on 26 October 2002.",
   },
+  // Commons (Kostol Sedembolestnej Panny Márie Petržalka), faraluky.sk "O farnosti" and zamilujsadoslovenska.sk, checked December 2026
+  {
+    id: "kostolluky",
+    plot: 1010138,
+    name: "Church of Our Lady of Sorrows, Lúky",
+    place: "Petržalka",
+    at: [17.111533, 48.09913],
+    era: "2001",
+    cost: 1800,
+    height: 25,
+    fact: "The parish of Our Lady of Sorrows in Lúky was established on 15 September 2001, and its new parish church on Námestie Jána Pavla II, designed by Klement Trizuljak, was consecrated on 22 December 2001. It was built from gifts of parishioners and the Archbishop's Office. The round church seats 528 people: pale mint walls are wrapped in slanting white buttresses and tall amber windows, a dark faceted roof with roof lights covers the nave, and a tall cream bell tower with a stepped open crown and a cross rises above it, beside Lidl Lúky juh.",
+  },
 ];
