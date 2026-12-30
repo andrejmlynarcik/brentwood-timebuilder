@@ -1,5 +1,6 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { GLB_MODELS } from "./glbModels";
 import {
   CLUBS,
   FOOTBALL,
@@ -82,6 +83,25 @@ describe("the real leagues", () => {
         expect(c.teams[c.fixtures[i]![0]]).toBe(f.against);
         expect(c.fixtures[i]![1] === 1).toBe(f.home);
       });
+    }
+  });
+
+  it("has a detailed model for every Brentwood-area league ground built in December 2026", () => {
+    const grounds: [number, string][] = [
+      [29439, "Brentwood Town FC"],
+      [99044, "Hornchurch FC"],
+      [20436, "Harold Hill FC"],
+      [38935, "Shenfield Association FC"],
+      [104943, "Emerson & Upminster FC"],
+      [103193, "Ongar Town FC"],
+      [56979, "Romford FC"],
+      [19857, "Harold Wood Athletic FC"],
+      [138056, "Forest Glade FC"],
+    ];
+    for (const [id, name] of grounds) {
+      const model = GLB_MODELS[`#${id}`];
+      expect(model, name).toBeDefined();
+      expect(existsSync(`public${model!.url}`), name).toBe(true);
     }
   });
 });

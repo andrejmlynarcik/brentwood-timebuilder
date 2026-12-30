@@ -77,7 +77,8 @@ cells = {}
 for col in COLS:
     for row in ROWS:
         cell = box(col * TW, row * TH, (col + 1) * TW, (row + 1) * TH)
-        if hull.intersects(cell.centroid) or SLOVAK and (hull.intersection(cell).area > 0.3 * cell.area or (col, row) in city.also):
+        # Bratislava fills every cell of its grid, including the hills and neighbouring villages, so no gaps remain.
+        if SLOVAK or hull.intersects(cell.centroid) or (SLOVAK and (hull.intersection(cell).area > 0.3 * cell.area or (col, row) in city.also)):
             cells[(col, row)] = cell
 tiles = {k: {"roads": [], "rail": [], "water": [], "plots": [], "street": collections.defaultdict(list)} for k in cells}
 keys = list(cells)

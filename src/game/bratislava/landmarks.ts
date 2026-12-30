@@ -569,4 +569,17 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 25,
     fact: "The parish of Our Lady of Sorrows in Lúky was established on 15 September 2001, and its new parish church on Námestie Jána Pavla II, designed by Klement Trizuljak, was consecrated on 22 December 2001. It was built from gifts of parishioners and the Archbishop's Office. The round church seats 528 people: pale mint walls are wrapped in slanting white buttresses and tall amber windows, a dark faceted roof with roof lights covers the nave, and a tall cream bell tower with a stepped open crown and a cross rises above it, beside Lidl Lúky juh.",
   },
+
+  // sk.wikipedia (Televízna veža na Kamzíku) and commons/Commons file, checked December 2026
+  {
+    id: "kamzik",
+    plot: 1054591,
+    name: "Kamzík Television Tower",
+    place: "Koliba",
+    at: [17.094731, 48.182574],
+    era: "1975",
+    cost: 1600,
+    height: 194,
+    fact: "The television tower on Kamzík hill above Koliba is the tallest building in Bratislava at 194 metres. Its foundation stone was laid in 1967 and it was completed in 1975 to a design by Stanislav Májek, Jakub Tomašák, D. Ferenčík and Juraj Kozák. Two steel lattice pyramids meet around a square concrete core, with platforms above and below a glazed restaurant and viewing floor about 70 metres above the ground. The red-and-white mast carries radio and television transmitters over the city.",
+  },
 ];

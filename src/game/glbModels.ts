@@ -8265,6 +8265,20 @@ const BRENTWOOD: Record<string, GlbModel> = {
   "#38775": { url: "/models/hrp_38775.glb", at: [0.348842, 51.596976], rotation: 0 },
   // Herongate Cycles
   "#38837": { url: "/models/hrp_38837.glb", at: [0.350847, 51.596485], rotation: 0 },
+  // Football grounds of Brentwood's clubs, built by tools/blender/stadiums/build_grounds.py.
+  // Brentwood Town (The Arena), Hornchurch FC, Harold Hill FC, Shenfield Association FC,
+  // Emerson & Upminster FC (Upminster Hall Playing Fields), Ongar Town FC, Romford FC,
+  // Harold Wood Athletic FC and Forest Glade FC. Outlines from the park plots; stands and pitches
+  // follow maps and aerial references (docs/build/stadiums.md).
+  "#29439": { url: "/models/bwfc_29439.glb", at: [0.300607, 51.634019], rotation: 0 },
+  "#99044": { url: "/models/bwfc_99044.glb", at: [0.238359, 51.556552], rotation: 0 },
+  "#20436": { url: "/models/bwfc_20436.glb", at: [0.243477, 51.606718], rotation: 0 },
+  "#38935": { url: "/models/bwfc_38935.glb", at: [0.346456, 51.621711], rotation: 0 },
+  "#104943": { url: "/models/bwfc_104943.glb", at: [0.257807, 51.56776], rotation: 0 },
+  "#103193": { url: "/models/bwfc_103193.glb", at: [0.245858, 51.708616], rotation: 0 },
+  "#56979": { url: "/models/bwfc_56979.glb", at: [0.164448, 51.587274], rotation: 0 },
+  "#19857": { url: "/models/bwfc_19857.glb", at: [0.239552, 51.587133], rotation: 0 },
+  "#138056": { url: "/models/bwfc_138056.glb", at: [0.445573, 51.597216], rotation: 0 },
   // Herongate Athletic FC Playing Fields
   "#40382": { url: "/models/hrp_40382.glb", at: [0.359029, 51.593554], rotation: 0 },
   // The Green

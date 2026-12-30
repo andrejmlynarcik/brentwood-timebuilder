@@ -51,6 +51,8 @@ export const INTERIOR_VIEWS: Record<
   1010794: { eye: [0, -27, 13.5], target: [0, 7.5, 5.2], yaw: -6, whole: true }, // Reduta
   1010813: { eye: [0, -35, 15.5], target: [0, 6, 5.7], yaw: 0, whole: true }, // Slovak National Museum
   1011146: { eye: [0.5, 17.5, 9.2], target: [0.5, -0.8, 2.15], yaw: -55.77, whole: true }, // Caffe 4U
+  1053833: { eye: [0, 27, 11.5], target: [0, -1.5, 3.1], yaw: 155.299, whole: true }, // Botanical Garden glasshouse
+  1000620: { eye: [0, 20, 9.6], target: [0, -1.2, 2.6], yaw: 101.943, whole: true }, // Bratislava Zoo entrance
 };
 
 const INTERIOR_BG = 0x232a30;

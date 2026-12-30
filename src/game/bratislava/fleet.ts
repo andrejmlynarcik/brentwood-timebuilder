@@ -50,6 +50,8 @@ export const LINE_STOCK: Record<string, StockId[]> = {
   "31": ["ns18"],
   "32": ["tr27", "tr31"],
   "35": ["ns12", "ns18"],
+  // Line 36 (Strmé vrchy - OC Bory) appeared when the map grid was filled to its edges.
+  "36": ["ns12", "ns18"],
   "37": ["kent18", "ns18"],
   "39": ["ns18"],
   "40": ["tr27"],

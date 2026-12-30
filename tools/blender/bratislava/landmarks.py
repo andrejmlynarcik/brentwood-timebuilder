@@ -694,6 +694,30 @@ def theatre(h, s):
         statue(h, a, b, e + 4.0 - abs(k) * 0.5, 2.6 if not k else 1.9, "Stone")
 
 
+def slovak_flag(h, w, L, z0, sh, d=0.035, reverse=False):
+    """Three stripes of the Slovak flag and the coat of arms near the hoist: red shield with white
+    border, white double cross and blue three hills. reverse for the face seen from the other side."""
+    for k, col in enumerate(("Flagr", "Flagb", "Flagw")):
+        h.pane(col, w, 0.0, L, z0 + k * sh, z0 + (k + 1) * sh, d)
+    cx = (L - 0.64 * sh) if reverse else 0.64 * sh
+    cy = z0 + 1.5 * sh
+    hh, ww = 1.70 * sh, 0.60 * sh
+
+    def shield(k):
+        a, b = ww * k, hh * k
+        return [(cx - a, cy + b * 0.42), (cx - a, cy + b * 0.06), (cx - a * 0.64, cy - b * 0.32),
+                (cx, cy - b * 0.5), (cx + a * 0.64, cy - b * 0.32), (cx + a, cy + b * 0.06), (cx + a, cy + b * 0.42)]
+
+    w.poly("Flagw", shield(1.0), d + 0.004, d + 0.02)
+    w.poly("Flagr", shield(0.82), d + 0.021, d + 0.028)
+    for a0, a1, b0, b1 in ((-0.09, 0.09, -0.23, 0.34), (-0.31, 0.31, 0.17, 0.30), (-0.25, 0.25, -0.02, 0.09)):
+        w.rect("Flagw", cx + a0 * sh, cx + a1 * sh, cy + b0 * hh * 0.5, cy + b1 * hh * 0.5, d + 0.029, d + 0.036)
+    hills = [(cx - 0.48 * sh, cy - 0.30 * hh * 0.5), (cx - 0.34 * sh, cy - 0.17 * hh * 0.5), (cx - 0.18 * sh, cy - 0.29 * hh * 0.5),
+             (cx, cy - 0.09 * hh * 0.5), (cx + 0.18 * sh, cy - 0.29 * hh * 0.5), (cx + 0.34 * sh, cy - 0.17 * hh * 0.5),
+             (cx + 0.48 * sh, cy - 0.30 * hh * 0.5), (cx, cy - 0.43 * hh * 0.5)]
+    w.poly("Flagb", hills, d + 0.037, d + 0.044)
+
+
 def president(h, s):
     e = 13.6
     h.shell("Wall", s.poly, 0, e)
@@ -727,10 +751,9 @@ def president(h, s):
     h.turned("Gold", c.x, c.y, [(0, e + 7), (0.4, e + 7.5), (0, e + 8)], 8)
     h.block("Trim", c, Vector((1, 0)), 0.12, 0.12, e + 7.5, e + 13)
     f = h.wall((c.x, c.y), (c.x + 2.6, c.y))
-    for z, col in ((12.4, "Flagw"), (11.8, "Flagb"), (11.2, "Flagr")):
-        h.pane(col, f, 0.1, 2.6, e + z - 0.6 + 0.6 * 0, e + z, 0.02)
-        g = h.wall((c.x + 2.6, c.y), (c.x, c.y))
-        h.pane(col, g, 0, 2.5, e + z - 0.6, e + z, 0.02)
+    g = h.wall((c.x + 2.6, c.y), (c.x, c.y))
+    slovak_flag(h, f, 2.5, e + 10.6, 0.6, 0.03)
+    slovak_flag(h, g, 2.5, e + 10.6, 0.6, 0.03, reverse=True)
 
 
 def reduta(h, s):
@@ -1185,10 +1208,10 @@ def parliament(h, s):
                     h.pane("Glass", w, x - 0.75, x + 0.75, z, z + 2.0, 0.06)
     c = max((g for g, p in s.parts if 200 < g.area < 800), key=lambda g: g.area).centroid
     h.block("Iron", (c.x, c.y), Vector((1, 0)), 0.25, 0.25, 22, 34)
-    f = [h.wall((c.x, c.y), (c.x + 5, c.y)), h.wall((c.x + 5, c.y), (c.x, c.y))]
-    for z, col in ((33, "Flagw"), (32, "Flagb"), (31, "Flagr")):
-        for w in f:
-            h.pane(col, w, 0.1, 4.9, z - 1, z, 0.03)
+    f = h.wall((c.x, c.y), (c.x + 5, c.y))
+    g = h.wall((c.x + 5, c.y), (c.x, c.y))
+    slovak_flag(h, f, 4.8, 30.0, 1.0, 0.04)
+    slovak_flag(h, g, 4.8, 30.0, 1.0, 0.04, reverse=True)
 
 
 # ------------------------------------------------------------------------------ in the squares and over the river
