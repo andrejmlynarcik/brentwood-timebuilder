@@ -152,7 +152,9 @@ A plot that gets a model drops its generic building by itself.
 
 - **Schools in Petržalka** follow the real school at Budatínska 61: pale green panels, white window bands, dark green end walls, brick-red foot. **[Andrej]**
 - **Nurseries in Petržalka** follow the low courtyard one at Strečnianska 2, from `nursery()` in `tools/blender/bratislava/schools.py`.
-- Universities and the historic schools of the Old Town keep their own looks. Never use the Pan-European University as the model for a school. **[Andrej]**
+- **Universities and the historic schools of the Old Town keep their own looks.** Never use the Pan-European University as the model for a school. **[Andrej]**
+- **The ordinary buildings of the west boroughs (Karlova Ves, Dúbravka and Devín) follow the architectural areas of `slovakAreas.ts`:** `r` old Karlova Ves flat-roofed walk-ups, `e` Dlhé diely panel blocks, `d` Dúbravka warm hipped-roof blocks, `w` its low walk-ups, `b` its tall panel towers, `n` the new flats of Riviéra, Botanická záhrada and Záluhy, `c` campus and public slabs with ribbon windows, `h` old Devín village houses, and `k` hillside family houses. Areas with the same architecture share a look; notes and guesses are in `docs/build/west-looks.md`. **[Choice]**
+- **Every school, nursery and university building in the western boroughs gets its own detailed model**, drawn by `tools/blender/bratislava/west_schools.py` on its real outline with windows, entrance, canopy, name and flat roof, not left to the generic look. Keep the list complete and add a test for any new school or university; notes are in `docs/build/west-schools.md`. **[Andrej]**
 - **Never rebuild `tools/blender/bratislava/shapes.json` from scratch.** `lake.py` and `schools.py` pick building parts by number, and a new download changes their order. Add new entries only. **[Tech]**
 - What the map draws as a building in the Danube is a boat. List it in `src/game/boats.ts` and draw it as one. Nobody lives on boats. **[Andrej]**
 

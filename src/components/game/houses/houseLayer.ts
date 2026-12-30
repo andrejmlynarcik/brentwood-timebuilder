@@ -254,6 +254,14 @@ void main() {
           c = mix(c, vCol2 * (1.0 - 0.18 * lines(x, 0.3, 0.05) * fine(0.3)), rail);
           c = mix(c, white * 0.85, inBox(q, vec2(0.0, 0.05), vec2(w - 0.02, 0.07)));
           m *= 1.0 - rail;
+        } else if (win == ${WIN.ribbon}) {
+          vec2 mid = vec2(0.0, 1.82);
+          vec2 h = vec2(w - 0.06, 0.68);
+          c = mix(c, vCol * 0.86, inBox(q, mid, h + 0.12));
+          float bars = max(lines(x + w, max(0.75, bay * 0.5), 0.055), inBox(q, vec2(0.0, mid.y + 0.28), vec2(h.x, 0.035)));
+          float pane = inBox(q, mid, h);
+          c = mix(c, white * 0.85, pane * bars);
+          m = pane * (1.0 - bars);
         } else {
           vec2 h = vec2(min(0.95, w - 0.3), 0.78);
           vec2 mid = vec2(0.0, 1.7);

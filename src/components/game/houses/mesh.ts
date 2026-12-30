@@ -47,6 +47,7 @@ export const WIN = {
   shopTall: 18, // shops under tall windows
   shopWide: 19, // shops under plain ones
   balcony: 20, // two lights, and rows of balconies with rails in the second colour
+  ribbon: 21, // continuous bands of metal-framed windows across each floor, for campus and public slabs
 } as const;
 export type Win = (typeof WIN)[keyof typeof WIN];
 

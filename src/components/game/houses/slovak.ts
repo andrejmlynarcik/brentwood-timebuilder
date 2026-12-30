@@ -21,6 +21,12 @@ const FLOORS: Record<Look, [ground: number, upper: number]> = {
   w: [3.2, 3.2],
   b: [2.8, 2.8],
   k: [3.2, 3.2],
+  r: [2.8, 2.8],
+  e: [2.8, 2.8],
+  d: [2.8, 2.8],
+  c: [3.2, 3.2],
+  n: [3.2, 3.2],
+  h: [3.2, 3.2],
 };
 const floorsOf = (p: DrawnPlot, y: Look) =>
   y === "g" ? Math.max(1, Math.round((p.h - 1.4) / 3.5)) : floorsIn(p.h);
@@ -73,6 +79,68 @@ const WALKUPS = [
   "#e8e4da",
   "#c9d0bd",
 ];
+// West districts, chosen from Mapillary and satellite views of the neighbourhoods (docs/build/west-looks.md).
+// Dúbravka: warm yellow and cream plaster, dark balcony rails.
+const DUBRAVKA: [wall: string, rail: string][] = [
+  ["#e8d28a", "#bd9a56"],
+  ["#ead8a0", "#c9aa68"],
+  ["#f0e0b4", "#cfb27c"],
+  ["#e7c985", "#b98c4c"],
+  ["#f1e4c4", "#d0b88e"],
+  ["#e5d090", "#c39a58"],
+];
+// Dlhé diely: insulated panel blocks of the late 1980s and 1990s, in pastel colours with bands and loggias.
+const DLHE: [wall: string, accent: string][] = [
+  ["#f2e3b3", "#d39a36"],
+  ["#f1d7c8", "#c86f52"],
+  ["#eef0ef", "#7f96a6"],
+  ["#e6ece6", "#6f9a78"],
+  ["#f4eadb", "#b7845a"],
+  ["#efd7e0", "#b56a88"],
+  ["#e9e3d7", "#9a8c78"],
+  ["#f4e6c7", "#d48b3b"],
+];
+// Old Karlova Ves and Kútiky: pale flat-roofed blocks with one bright accent (balconies or stairs).
+const KV_WALKUPS: [wall: string, accent: string][] = [
+  ["#f0eee8", "#d0663c"],
+  ["#e9e5dc", "#c14f3a"],
+  ["#f1edf4", "#7566a4"],
+  ["#e5ebee", "#4f85a8"],
+  ["#f3ecd9", "#d39a38"],
+  ["#e7e3dc", "#7f8a7f"],
+  ["#f3e9dc", "#b36a4a"],
+];
+// Riviéra, Botanická záhrada, Záluhy and the newer blocks: pale render and brown, grey or green accents.
+const NEWFLATS: [wall: string, accent: string][] = [
+  ["#f2efe9", "#8e7760"],
+  ["#e5e1d8", "#6b6f73"],
+  ["#d9d6d0", "#a98b6d"],
+  ["#f1e6d8", "#b17754"],
+  ["#e6e9e8", "#70838c"],
+  ["#efe7da", "#a88e6a"],
+  ["#ded6ca", "#8c7464"],
+];
+// University campus and public buildings of the west: pale concrete or render with ribbon glass.
+const CAMPUS: [wall: string, glass: string][] = [
+  ["#eae7e0", "#4f6672"],
+  ["#dcd9d0", "#5b7480"],
+  ["#e9e1d2", "#536b72"],
+  ["#d7dde0", "#48606b"],
+  ["#e4d6cd", "#566e78"],
+  ["#dad8c7", "#506872"],
+  ["#cfd4cf", "#4b636e"],
+];
+// Devín: old village houses in white, cream, ochre and pale pink, under red tile roofs.
+const VILLAGE = [
+  "#f4efe2",
+  "#eadfc8",
+  "#f1e3c6",
+  "#e8c9a8",
+  "#e3b7a4",
+  "#f5e6c8",
+  "#dfd5bb",
+  "#f0dcc9",
+];
 const PASTELS = [
   "#f6dc8f",
   "#efc877",
@@ -107,9 +175,14 @@ export function slovakSite(m: Mesh, s: Site): void {
   const size = area(s.ring);
   const shop = plot.k === "shop";
   // In the villages of Trnávka and Prievoz and on the hill, the rest are new houses with flat roofs.
-  const tiled = quarter === "village" ? 0.85 : y === "k" ? 0.6 : 0.75;
+  const tiled = quarter === "village" ? (y === "h" ? 0.94 : 0.85) : y === "k" ? 0.6 : 0.75;
   const pitched =
-    (y === "t" || y === "o" || y === "w" || ((y === "v" || y === "k") && own(1) < tiled)) &&
+    (y === "t" ||
+      y === "o" ||
+      y === "w" ||
+      y === "d" ||
+      y === "h" ||
+      ((y === "v" || y === "k") && own(1) < tiled)) &&
     size < 1600;
   const modern = y === "k" && !pitched;
 
@@ -121,15 +194,45 @@ export function slovakSite(m: Mesh, s: Site): void {
     wall = { col, col2, mat: MAT.panel };
     win = WIN.panel;
     every = 3.6;
+  } else if (y === "e") {
+    const [col, col2] = choose(DLHE, own(2));
+    wall = { col, col2, mat: MAT.panel };
+    win = WIN.panel;
+    every = 3.4;
   } else if (y === "b") {
     const [col, col2] = choose(quarter === "village" ? REPAINTED : ESTATE, chance(s.group, 2));
     wall = { col, col2, mat: MAT.render };
     win = WIN.balcony;
     every = 3.6;
   } else if (y === "w") {
-    wall = { col: choose(WALKUPS, chance(s.group, 2)), col2: "#efeadd", mat: MAT.render };
+    const walks = quarter === "dubravka" ? DUBRAVKA.map(([c]) => c) : WALKUPS;
+    wall = { col: choose(walks, chance(s.group, 2)), col2: "#efeadd", mat: MAT.render };
     win = WIN.plainWide;
     every = 3.1;
+  } else if (y === "d") {
+    const [col, col2] = choose(DUBRAVKA, own(2));
+    wall = { col, col2, mat: MAT.render };
+    win = WIN.balcony;
+    every = 3.4;
+  } else if (y === "r") {
+    const [col, col2] = choose(KV_WALKUPS, chance(s.group, 2));
+    wall = { col, col2, mat: MAT.render };
+    win = WIN.balcony;
+    every = 3.2;
+  } else if (y === "n") {
+    const [col, col2] = choose(NEWFLATS, own(2));
+    wall = { col, col2, mat: MAT.render };
+    win = WIN.flats;
+    every = 3.6;
+  } else if (y === "c") {
+    const [col, col2] = choose(CAMPUS, own(2));
+    wall = { col, col2, mat: MAT.cladding };
+    win = WIN.ribbon;
+    every = 2.4;
+  } else if (y === "h") {
+    wall = { col: choose(VILLAGE, own(2)), col2: "#f3ecdc", mat: MAT.render };
+    win = WIN.plainWide;
+    every = 3.3;
   } else if (modern) {
     wall = {
       col: choose(["#f3f1ec", "#e3e0d8", "#c9c6bf", "#efe6d6"], own(2)),
@@ -167,7 +270,7 @@ export function slovakSite(m: Mesh, s: Site): void {
   }
 
   const top = pitched ? z : z + 0.7;
-  const slab = y === "p" || y === "b";
+  const slab = y === "p" || y === "b" || y === "e" || y === "r" || y === "n" || y === "c";
   for (const e of s.edges) {
     const isFront = e === front;
     const facing = front ? e.n[0] * front.n[0] + e.n[1] * front.n[1] : 0;
@@ -228,7 +331,13 @@ export function slovakSite(m: Mesh, s: Site): void {
 
   if (pitched) {
     const joined = s.edges.find((e) => e.party && e.w > 5);
-    const red = own(5) < (y === "o" || y === "w" || quarter === "village" ? 0.92 : 0.68);
+    const red =
+      own(5) <
+      (y === "h"
+        ? 0.94
+        : y === "o" || y === "w" || y === "d" || quarter === "village"
+          ? 0.92
+          : 0.68);
     const roof = roofOver(
       m,
       s,
@@ -240,13 +349,27 @@ export function slovakSite(m: Mesh, s: Site): void {
           : own(7) < 0.5
             ? { col: choose(DARK_TILES, own(6)), mat: MAT.tile }
             : { col: choose(TIN, own(6)), mat: MAT.metal },
-        slope: y === "w" ? 0.55 : y === "v" || y === "k" ? 0.7 : 0.82,
-        hip: y === "v" || y === "k" || y === "w" || own(9) < 0.5,
+        slope:
+          y === "w"
+            ? 0.55
+            : y === "d"
+              ? 0.5
+              : y === "h"
+                ? 0.78
+                : y === "v" || y === "k"
+                  ? 0.7
+                  : 0.82,
+        hip:
+          y === "h"
+            ? own(9) < 0.45
+            : y === "v" || y === "k" || y === "w" || y === "d"
+              ? true
+              : own(9) < 0.5,
       },
       { ...wall, storeys },
-      y === "v" || y === "k" || y === "w" ? 4 : 5.5,
+      y === "v" || y === "k" || y === "w" || y === "d" || y === "h" ? 4 : 5.5,
     );
-    if (roof) {
+    if (roof && y !== "d") {
       const [a, b, , d] = roof.rect;
       const [L] = sides(roof.rect);
       const u: P2 = [(b[0] - a[0]) / L, (b[1] - a[1]) / L];
@@ -259,7 +382,7 @@ export function slovakSite(m: Mesh, s: Site): void {
     return;
   }
 
-  parapet(m, s.ring, top, y === "g" ? "#9aa1a6" : "#cfcabd", choose(ROOFING, own(10)));
+  parapet(m, s.ring, top, y === "g" || y === "c" ? "#9aa1a6" : "#cfcabd", choose(ROOFING, own(10)));
   if (modern && size > 110) {
     // A smaller top floor behind a terrace.
     const ring = inset(s.ring, 2.2);
