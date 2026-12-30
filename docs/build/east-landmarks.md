@@ -31,7 +31,7 @@ and registered with `python tools/blender/bratislava/register.py`, which writes
 | dzurilla | 1028775 | Zimný štadión Vladimíra Dzurillu | Ružinov | `ba_dzurilla.glb` | 1,100 | `dzurilla.jpg` |
 | nepela | 1025046 | Zimný štadión Ondreja Nepelu | Nové Mesto | `ba_nepela.glb` | 1,765 | `nepela.jpg` |
 
-McDonald's Avion (plot 1041961, `ba_1041961.glb`, 2,113 tris) is a drive-thru
+McDonald's Avion (plot 1041961, `ba_1041961.glb`, 2,115 tris) is a drive-thru
 rather than a landmark; see `east-drive-thrus.md`.
 
 ## Stories (checked against sources, December 2026)

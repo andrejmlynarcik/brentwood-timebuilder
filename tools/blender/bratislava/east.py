@@ -76,6 +76,7 @@ PALETTE = {
     "GlassArena": ("465a67", 0.10, 0.45), "Grass": ("6f9a4e", 0.95, 0.00), "Tree": ("4c7a3c", 0.95, 0.00),
     "Track": ("b5533c", 0.90, 0.00),
     "Wood": ("b58b5a", 0.75, 0.00), "WoodDk": ("8a6640", 0.75, 0.00),
+    "Brick": ("8a4736", 0.90, 0.00), "RoofSlate": ("34383b", 0.60, 0.10),
 }
 GLOW = {
     "Glass": 0.05, "GlassAtrium": 0.04, "GlassBlue": 0.03, "Shop": 0.30, "ShopWarm": 0.30, "ShopCool": 0.20,
@@ -1184,15 +1185,17 @@ def build_mcd():
     P = PLOTS["mcd"]
     ring = P["ring"]
     h = Builder()
-    H, ROOF = 4.55, 4.98
-    h.prism("Cream", ring, 0, H)
+    H, ROOF = 4.55, 6.3
+    # red-brown brick walls and a dark sloped roof, as in the street photos of the Galvaniho/Ivanska cesta branch
+    h.prism("Brick", ring, 0, H)
     h.band_faces("Plinth", ring, 0, 0.45, 0.055)
-    h.band_faces("Yellow", ring, 0.46, 0.6, 0.07)
-    h.band_faces("Red", ring, 3.18, 3.34, 0.095)
-    h.band_faces("Charcoal", ring, 3.34, H, 0.075)
-    h.ring("Charcoal", ring, H, ROOF, 0.075, 0.42)
+    h.band_faces("Charcoal", ring, 0.45, 0.56, 0.075)
+    h.band_faces("Charcoal", ring, 3.02, 3.16, 0.085)
+    eave, crown = offset(ring, 0.5), offset(ring, -1.35)
+    h.loft("RoofSlate", [(x, y, H) for x, y in eave], [(x, y, H + 1.75) for x, y in crown])
+    h.plate("RoofSlate", [(x, y, H + 1.75) for x, y in crown], 0.16)
 
-    w_sw = Wall(h, ring[1], ring[2])          # drive-thru side, faces the lane (SW)
+    w_sw = h.wall_out(ring[1], ring[2], (-0.831, -0.556))   # drive-thru side, faces the lane (SW)
     w_ne = h.wall_out(ring[3], ring[0], (0.831, 0.556))   # customer side
     w_se = h.wall_out(ring[0], ring[1], (0.538, -0.843))
     w_nw = h.wall_out(ring[2], ring[3], (-0.553, 0.834))
@@ -1211,7 +1214,12 @@ def build_mcd():
     h.text(w_sw, 15.1, 3.72, 0.5, "DRIVE-THRU", "Letters", 0.092, most=9.8)
     h.text(w_sw, 29.4, 3.78, 0.5, "McDonald's", "Letters", 0.092, most=6.6)
 
-    # --- NE: customer entrance with glazed shopfront, vestibule canopy and red sign
+    # --- white name letters standing on the dark roof edge, facing the lane and the drive-thru
+    for w_s in (w_ne, w_sw):
+        if w_s.len > 10:
+            h.text(w_s, w_s.len * 0.5, H + 0.16, 0.66, "McDonald's", "Letters", 0.56, most=min(w_s.len - 4.0, 7.4))
+
+    # --- NE: customer entrance with glazed shopfront and a dark vestibule canopy
     for a, b in ((4.4, 12.2), (25.6, 33.4)):
         w_ne.rect("Charcoal", a - 0.25, b + 0.25, 0.34, 2.98, 0.055, 0.15)
         w_ne.quad("Shop", a, b, 0.5, 2.84, 0.158)
@@ -1229,22 +1237,16 @@ def build_mcd():
         w_ne.quad("Dark", sb - 0.07, sb + 0.07, 0.34, 2.6, 0.212)
     w_ne.quad("Dark", midw - 1.38, midw - 1.26, 0.34, 2.6, 0.212)
     w_ne.quad("Dark", midw + 1.26, midw + 1.38, 0.34, 2.6, 0.212)
-    # vestibule canopy: red slab with yellow front edge
-    w_ne.rect("Red", e0 - 0.9, e1 + 0.9, 3.05, 3.32, -0.05, 2.3)
-    w_ne.quad("Yellow", e0 - 0.9, e1 + 0.9, 3.06, 3.17, 2.33)
-    # fascia sign board
-    w_ne.rect("Red", 11.2, 26.8, 3.44, 4.44, 0.075, 0.34)
-    w_ne.quad("Yellow", 11.2, 26.8, 3.34, 3.46, 0.355)
-    h.text(w_ne, 19.0, 3.76, 0.62, "McDonald's", "Letters", 0.37, most=13.2)
-    # small illuminated yellow arches-free "24" badge? keep clean
+    # vestibule canopy: dark slab with a steel front edge
+    w_ne.rect("Charcoal", e0 - 0.9, e1 + 0.9, 3.05, 3.32, -0.05, 2.3)
+    w_ne.quad("Steel", e0 - 0.9, e1 + 0.9, 3.06, 3.17, 2.33)
+    w_ne.quad("RoofSlate", 4.0, 33.8, 3.18, 3.24, 0.12)
 
-    # --- SE end: shop window + yellow/red trim on the fascia
+    # --- SE end: shop window
     w_se.rect("Charcoal", 3.1, 10.05, 0.86, 2.95, 0.055, 0.16)
     w_se.quad("Shop", 3.4, 9.75, 1.05, 2.8, 0.168)
     h.mullions(w_se, 3.4, 9.75, 1.05, 2.8, 3.17, "Charcoal", 0.075, 0.178)
     w_se.quad("Charcoal", 3.4, 9.75, 1.05, 1.17, 0.18)
-    w_se.rect("Red", 2.4, 10.8, 3.44, 4.3, 0.075, 0.28)
-    h.text(w_se, 6.6, 3.66, 0.44, "McDonald's", "Letters", 0.31, most=7.2)
 
     # --- NW end: window, service door, bollards
     w_nw.rect("Charcoal", 2.4, 7.0, 0.9, 2.7, 0.055, 0.15)
@@ -1255,8 +1257,8 @@ def build_mcd():
     for sx in (7.6, 10.8):
         h.beam("Yellow", w_nw.p(sx, 0.0, 0.45), w_nw.p(sx, 1.0, 0.45), 0.15, 0.15)
 
-    # --- roof plant: two HVAC units
-    h.roof_plant(ring, H, seed=7, vents=2, lights=0, solar=0, clear=[], margin=2.2)
+    # --- roof plant: two HVAC units on the flat top of the roof
+    h.roof_plant(ring, H + 1.92, seed=7, vents=2, lights=0, solar=0, clear=[], margin=2.6)
 
     # --- forecourt: tall pylon sign, two double-sided menu boards
     _mcd_pylon(h, (-25.2, 13.0))
