@@ -99,6 +99,7 @@ Two helper repositories are used while developing. Nothing from either goes into
 ### Git and going live
 
 - `main` is the live site. Work on a branch and open a pull request. Merge only when Andrej says so. **[Choice]**
+- **Start a new branch and a new pull request for each update**, from the latest `main`. Before every push, check that the branch's pull request has not been merged, and never push to a branch that has: those commits don't reach the game. It happened on 30 December 2026, when seven detailed Bratislava buildings were pushed to the branch of PR 72 after it had merged, and the game kept showing plain blocks. **[Andrej]**
 - **Push seldom.** Vercel's free plan allows 100 deployments a day over all of Andrej's projects, and each push can use one. Commit locally, test locally, and push when the work is ready to look at. **[Andrej]**
 - **Never force-push, rebase, amend or squash commits that are already pushed.** Lovable would lose the project's history. **[Tech]**
 - Several tools work on this repo at once. Fetch `main` before starting and again before pushing. After merging, rebuild the generated files (section 13) rather than picking lines from a conflict.
@@ -448,7 +449,7 @@ A new `hidden.ts` run moves the hidden houses of saved towns. What was found sta
 - [ ] Generated files were rebuilt (section 13)
 - [ ] New figures are in a tuning table and marked as placeholders
 - [ ] `AGENTS.md` and this file say what is true now
-- [ ] Everything is in one push, on a branch, with a pull request that says what is guessed or left out
+- [ ] Everything is in one push, on a new branch that has not been merged before, with a pull request that says what is guessed or left out
 
 Passing tests are not enough. They only catch what somebody thought of, so look at the map itself.
 
