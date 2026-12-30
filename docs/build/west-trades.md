@@ -67,8 +67,9 @@ business's name on the street front (Blender lettering):
   them; `forecourts`, lamps, hidden houses, car parks and search were rebuilt.
 
 Rerunning car parks after the new businesses and forecourts moved the reserved bay in front of
-Strečnianska 18 back to its original place (17.102669, 48.104488, row 3 bay 0 of tile `8_5`, two
-ordinary bays left in the row); `parked.ts` and `reservedBays.test.ts` follow it.
+Strečnianska 18 to 17.102669, 48.104488 (row 3 bay 0 of tile `8_5`, two ordinary bays left in the
+row); after the west school models were added the next `carparks.ts` run moved it on to 17.102755,
+48.104484, and `parked.ts` and `reservedBays.test.ts` follow that final place (see `west.md`).
 
 Guessed: façades, colours, sign wording (shortened where needed), pump and forecourt layout,
 number of windows and awnings. The lists were picked from Overture's `pub`, `automotive_repair`,

@@ -35,25 +35,37 @@ negative columns and northern rows, so old tiles and saved games keep their ids.
 - `src/game/buses.ts` (`startBuses`): Bratislava's lines set off a little apart (phase by line
   number), so two lines that share tracks (here tram 4 and tram 9) no longer start on the same spot.
 - Rebuilt car parks with the wider Overture extract first moved the reserved bay in front of
-  Strečnianska 18 by 6.4 m east; after the west shops, businesses and forecourts were added and
-  `carparks.ts` ran again, the bay returned to its original place (row 3, bay 0 of tile `8_5` at
-  17.102669, 48.104488), with two ordinary bays left in its row. `src/game/parked.ts` and
+  Strečnianska 18 by 6.4 m east; after the west shops, businesses and forecourts were added it
+  stood at 17.102669, 48.104488, and after the 100 west school and university models were added
+  and `carparks.ts` ran again it moved to its original corner place (row 3, bay 0 of tile `8_5` at
+  17.102755, 48.104484), with two ordinary bays left in its row. `src/game/parked.ts` and
   `reservedBays.test.ts` follow that bay, and the red Yaris Cross stands in it.
 
 ## Ordinary buildings (area looks)
 
-`src/components/game/houses/slovakAreas.ts` gained west neighbourhood centres:
+`src/components/game/houses/slovakAreas.ts` first used east-neighbourhood circles with misplaced
+western centres (Riviéra, Staré Grunty, Botanická záhrada and Kútiky pointed to empty land west of
+Dlhé diely), so old Karlova Ves flats, the university campus and Dúbravka were drawn as generic
+estate blocks. The west now has its own district looks, tested in `slovakAreas.test.ts` and
+described with sources and guesses in `docs/build/west-looks.md`:
 
-| Quarter | Centres | Look |
-| --- | --- | --- |
-| `estate` | Dlhé diely, Dúbravka, Bory | panel blocks become flat blocks with rows of coloured balconies ("b"), painted from the ESTATE palette |
-| `walkups` | Karlova Ves | four-to-five-storey blocks become pale walk-ups with tiled roofs ("w") |
-| `hill` | Kútiky, Botanická záhrada, Staré Grunty, Záluhy | detached family houses become modern hill villas ("k") |
-| `offices` | Riviéra, Patrónka | larger low blocks become modern flats ("m") or glass offices ("g") |
-| `village` | Devín, Devínska Kobyla | family houses keep their map letters; taller blocks become repainted blocks ("b") or walk-ups ("w") |
+| Area | Look |
+| --- | --- |
+| Devín (old village) | `h` old village house: low white/cream/ochre/pink houses under steep red tile roofs |
+| Dúbravka estate | `w` 4–5 storey warm walk-ups, `d` 6–8 storey yellow/cream hipped-roof blocks, `b` 9+ storey panel towers, `v` family houses, `c` large public buildings |
+| Záluhy | `n` new glass-balcony flats, `v` family houses, `c` public buildings, `g` glass offices |
+| Dlhé diely | `e` 1987–93 pastel panel blocks with joints, bands and loggias; `k` family houses on the slopes |
+| Old Karlova Ves and Kútiky | `r` flat-roofed pale walk-ups with coloured balconies, `n` 10+ storey flats, `k` hillside family houses |
+| Riviéra and Botanická záhrada | `n` new flats, `k` family houses, `c` large university/public buildings, `g` glass offices |
+| Staré Grunty and Mlynská dolina | `c` campus and research slabs with continuous ribbon windows (`WIN.ribbon`), `n` smaller modern flats, halls as `c`/`n` |
 
-These are choices by neighbourhood, not surveyed façade by façade. Tests in
-`slovakAreas.test.ts` check Dlhé diely, Dúbravka, Kútiky and Devín.
+The three boroughs are bounded by simplified Overture outlines; only buildings inside them get the
+western looks, so Kramáre, Patrónka and the Old Town keep their earlier looks. Dlhé diely uses its
+OSM boundary; the other areas use real neighbourhood centres from OSM. These are choices by architectural
+area, not a façade-by-façade survey; boundary buildings and individual Dúbravka blocks may differ.
+All 100 schools, nurseries and university buildings of the three boroughs now have detailed GLBs
+instead of the generic look (see `docs/build/west-schools.md`), so their plots drop out of the
+generic drawing by themselves.
 
 ## Landmarks
 

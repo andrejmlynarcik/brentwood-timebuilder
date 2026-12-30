@@ -205,6 +205,25 @@ describe("Bratislava", () => {
     for (const p of schools) expect(GLB_MODELS[`#${p.id}`], p.n).toBeDefined();
   });
 
+  it("has a model for every named school, nursery and university building in the west boroughs", () => {
+    const schools = [...plots.values()].filter((p) => {
+      const name = BRATISLAVA_NAMES[p.id] ?? p.n ?? "";
+      return (
+        p.k !== "park" &&
+        p.c[0] > 16.975 &&
+        p.c[0] < 17.078 &&
+        p.c[1] > 48.139 &&
+        p.c[1] < 48.204 &&
+        !/autoškola|ústredná knižnica/i.test(name) &&
+        /škol|gymnáz|univerzit|fakult|internát|akadémi|vedecký park|matersk|základn|kolej|konzervat|spojená|stredná|centrum pre nukleárne|inštitút nanotechnológií|faculty|študentský domov|atriov/i.test(
+          name,
+        )
+      );
+    });
+    expect(schools.length).toBeGreaterThan(20);
+    for (const p of schools) expect(GLB_MODELS[`#${p.id}`], p.n).toBeDefined();
+  });
+
   it("has a bakery and drive-thrus that can be bought and run", () => {
     const [bakery] = Object.keys(BRATISLAVA_BAKERIES).map((id) => withFood(plots.get(Number(id))!));
     expect(bakery).toMatchObject({ k: "shop", n: "Petržalská pekáreň" });
