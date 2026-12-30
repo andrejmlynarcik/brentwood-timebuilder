@@ -138,24 +138,20 @@ Done: the real Overture map with all streets, buildings, parks, water and rail; 
 bridges, flyovers, lamps, hidden houses, forecourts, car parks and search rebuilt; ordinary
 building looks by neighbourhood (above); five complete landmarks; 15 new real bus/trolleybus lines;
 pedestrians need no change — `people.ts` walks the pavements of every road in the loaded network,
-so the new streets have them at once; alert tests and Bratislava tests pass.
+so the new streets have them at once; 14 supermarkets and department stores plus 26 pubs, 12
+garages, 7 car dealers and 6 petrol stations with models and names, listed in `places.ts` and
+rebuilt through index, forecourts, lamps, hidden houses, car parks and search (`docs/build/west-trades.md`).
 
-Left out for now (to be honest about GAME_RULES.md §8):
+Still left out (to be honest about GAME_RULES.md §8):
 
-- **Pubs and bars:** Overture lists about 10 pubs and 7 bars in Dúbravka, 12 pubs and 17 bars in
-  Karlova Ves and wine bars in Devín; none of them has been checked against a pub register or given
-  its own hand model. They stand as ordinary buildings and are not in `BRATISLAVA_PUBS`.
-- **Shops and high-street models:** the new districts' shops (Kaufland and Lidl in Dúbravka, OD
-  Saratov, Billa, Tesco Expres, OD Centrum Karlova Ves, Terno, the Devín potraviny, etc.) are
-  Overture-named plots with generic buildings, not the hand-made chain models or Blender names.
-- **Garages, dealers, petrol stations:** Overture has several in the west (Audi Centrum, VW Hílek,
-  BestDrive, OMV/Shell/Slovnaft stations, local servis shops); none is added to
-  `BRATISLAVA_GARAGES`, `BRATISLAVA_DEALERS` or `BRATISLAVA_FUEL` yet.
-- **Football clubs:** FK Dúbravka and other western clubs appear in the lower leagues of
-  `leagues.ts`, but their grounds are not named `... FC` or added to `CLUBS` in `football.ts` (the
-  same gap the east district still has).
+- **Football grounds:** FK Dúbravka and the other western clubs in `leagues.ts` still have no named
+  ground or entry in `CLUBS` (`football.ts`); the east districts have the same gap.
+- **Bus line 36** (too few on-map stops) and the exact vehicle types on the new lines, which use
+  the common DPB types for each kind pending imhd.sk daily records.
 - **Council services:** schools and churches in the west are named in Slovak on the tiles, so the
   council's English-name list does not count them (existing known limitation).
-- **Bus line 36** and exact vehicle types on the new lines (above).
-- The base map of the three boroughs is complete, but the detailed hand models of ordinary
-  buildings remain only the five landmarks.
+- Bars and restaurants inside hotels, malls, offices or other businesses are not modelled as pubs;
+  small unnamed workshops, car washes, detailing firms and a few Overture candidates without a
+  stand-alone plot were left out of the west trade lists (see `docs/build/west-trades.md`).
+- The base map of the three boroughs is complete, but unnamed ordinary buildings remain the
+  generic neighbourhood looks rather than one-off hand models.

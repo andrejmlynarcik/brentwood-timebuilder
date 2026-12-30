@@ -462,7 +462,7 @@ Checked on 28 December 2026. Remove a line when it is settled.
 ### Problems
 
 - Nové Mesto and Ružinov have their real map, but not yet what section 8 asks of a new district: landmarks, modelled streets, pubs, garages, dealerships, petrol stations, football clubs (SK Slovan and Inter play there) and the bus lines that never reach the Old Town or Petržalka.
-- Karlova Ves, Dúbravka and Devín have their real map, five landmarks, neighbourhood looks and 15 new bus lines, but not yet what section 8 asks of a new district: hand-modelled shops and high street, pubs, garages, dealerships, petrol stations and football grounds; bus line 36 and the exact vehicle types of the new lines remain to be checked (see docs/build/west.md).
+- Karlova Ves, Dúbravka and Devín have their real map, five landmarks, neighbourhood looks, 15 new bus lines, 14 supermarkets/department stores and 26 pubs, 12 garages, 7 car dealers and 6 petrol stations modelled, but not yet what section 8 asks of a new district: football grounds, bus line 36 and the exact vehicle types of the new lines (see docs/build/west.md and docs/build/west-trades.md).
 - Ružinov's far east (the airport, and the rest of Trnávka and Prievoz) and the woods north of Koliba lie past the edge of the grid.
 - 51 older landmarks round Brentwood have no photo.
 - Slovak names of schools and hospitals don't count for the council.
