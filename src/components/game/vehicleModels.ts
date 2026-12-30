@@ -1212,6 +1212,28 @@ const REGULAR_CAB: CarShape = {
   },
 };
 
+/**
+ * A person walking beside the road: a coat painted in the walker's colour, dark trousers and shoes,
+ * a head and hair. About 1.72 m tall, facing +X. Drawn by the same instanced layer as the cars.
+ */
+export function buildWalker(): Model {
+  const coat = coloured(block([0, 0.98, 0], [0.26, 0.56, 0.4]), "#ffffff");
+  const arm = (z: number) => coloured(block([0.04, 0.92, z], [0.14, 0.5, 0.11]), "#e8e6df");
+  const leg = (z: number) => coloured(block([0, 0.47, z], [0.17, 0.56, 0.15]), "#2a2c30");
+  const shoe = (z: number) => coloured(block([0.03, 0.06, z], [0.26, 0.12, 0.15]), "#1c1d1f");
+  const parts = [
+    leg(0.1),
+    leg(-0.1),
+    shoe(0.1),
+    shoe(-0.1),
+    arm(0.25),
+    arm(-0.25),
+    coloured(new THREE.SphereGeometry(0.115, 10, 8).translate(0, 1.57, 0), "#d9a37c"),
+    coloured(block([-0.01, 1.66, 0], [0.24, 0.09, 0.25]), "#4a3a2a"),
+  ];
+  return { paint: coat, trim: mergeGeometries(parts) };
+}
+
 export const CAB_MODELS = [
   {
     id: "cab-black",

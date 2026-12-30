@@ -33,6 +33,7 @@ import { BUS_ROUTES, typesOn, type BusRoute } from "@/game/buses";
 import { tileCentre, type TileId } from "@/game/grid";
 import { FORECOURTS, carsForSale } from "@/game/forecourts";
 import { PARKED } from "@/game/parked";
+import { WALK_MOST, createPeople, stepPeople, walkerPoses, type Walker } from "@/game/people";
 import { OTHERS, TAXI, bayLines, setCabs, type Taxis } from "@/game/taxis";
 import { ROAD_HALF_M, headAspect, type Aspect } from "@/game/signals";
 import type { Placed, VehicleLayer } from "./vehicleLayer";
@@ -254,6 +255,7 @@ export function addStreet(
   const { fixed, points } = furnish(street, []);
 
   let sim: Traffic | null = null;
+  let people: Walker[] | null = null;
   // Stop lines on the approach side, and studs either side of where people cross.
   const marks: Feature[] = [];
   const paintMarks = ({ signals, origin }: Traffic["graph"]) => {
@@ -541,6 +543,33 @@ export function addStreet(
     }
     lotTypes.forEach((t, i) => models?.place(t.id, cars[i] ?? []));
   };
+  /** Pedestrians on the pavements near the view, fewer at night. */
+  const WALK_WEAR = [
+    "#2f4a6a",
+    "#8a2f2f",
+    "#3d6b4a",
+    "#c9a24a",
+    "#5a5f66",
+    "#7a4b8a",
+    "#d97a3a",
+    "#e8e2d4",
+  ];
+  const showPeople = () => {
+    if (!models || !sim || !people) return;
+    const share = 0.35 + 0.65 * trafficShare(hourOf(getClock()));
+    const view = map.getBounds();
+    const [mx, my] = [14 / KX, 14 / KY];
+    const [w, e] = [view.getWest() - mx, view.getEast() + mx];
+    const [s, n] = [view.getSouth() - my, view.getNorth() + my];
+    const origin = sim.graph.origin;
+    const list: Placed[] = [];
+    for (const p of walkerPoses(sim.graph, people, share)) {
+      const c: LL = [origin[0] + p.m[0] / KX, origin[1] + p.m[1] / KY];
+      if (c[0] < w || c[0] > e || c[1] < s || c[1] > n || !isOpen(c)) continue;
+      list.push({ c, ux: p.ux, uy: p.uy, tint: WALK_WEAR[p.look % WALK_WEAR.length] ?? "#5a5f66" });
+    }
+    models.place("walker", list);
+  };
   // People arrive and leave all day, also when nothing else on the streets moves.
   const comings = setInterval(() => {
     const now = Math.round(parkedShare(hourOf(getClock())) * FULLNESS_STEPS);
@@ -620,6 +649,7 @@ export function addStreet(
       layer.addModel("astragtc", m.buildAstraGtc(), PARKED.length);
       layer.addModel("voyager", m.buildVoyager(), PARKED.length);
       layer.addModel("yariscross", m.buildYarisCross(), PARKED.length);
+      layer.addModel("walker", m.buildWalker(), WALK_MOST);
       for (const t of m.LOT_CARS) layer.addModel(t.id, t.build(), IN_CAR_PARKS);
       layer.addModel("garbage", m.buildGarbage(), HEAPS);
       layer.addModel("signal", m.buildSignalPost(), allPosts.length);
@@ -633,6 +663,7 @@ export function addStreet(
       models = layer;
       showPosts();
       showParked();
+      showPeople();
       showForecourts(true);
       showCarParks();
       showLitter();
@@ -683,6 +714,7 @@ export function addStreet(
     showPosts();
     showParked();
     showCarParks();
+    showPeople();
     if (litter) showLitter();
     showTraffic();
   };
@@ -693,6 +725,7 @@ export function addStreet(
   const start = (net: RawNetwork) => {
     if (stopped || sim) return;
     sim = createTraffic(networkFrom(net), { cars: 0, buses: false });
+    people = createPeople(sim.graph, 20261230);
     const { signals, origin } = sim.graph;
     paintMarks(sim.graph);
     allPosts = signals.heads.flatMap((h, head) =>
@@ -726,6 +759,7 @@ export function addStreet(
     const hour = hourOf(getClock());
     const share = trafficShare(hour);
     stepTraffic(sim, dt, share);
+    if (people) stepPeople(sim.graph, people, dt);
     if (now - drawn < 40 || map.getZoom() < 14.5) return;
     drawn = now;
     showSignals();
@@ -773,6 +807,7 @@ export function addStreet(
       models?.place(id, cabs as Placed[]);
     }
     for (const [id, copies] of buses) models?.place(id, copies);
+    showPeople();
     (map.getSource("street-bus-numbers") as GeoJSONSource | undefined)?.setData(fc(numbers));
   };
   return {
