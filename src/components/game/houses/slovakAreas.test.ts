@@ -11,6 +11,10 @@ const OSTREDKY: P2 = [17.1686, 48.1603];
 const PRIEVOZ: P2 = [17.1679, 48.143];
 const KOLIBA: P2 = [17.1064, 48.169];
 const PETRZALKA: P2 = [17.1149, 48.12];
+const DLHE_DIELY: P2 = [17.0465, 48.1565];
+const DUBRAVKA: P2 = [17.036, 48.1885];
+const KUTIKY: P2 = [17.0295, 48.1605];
+const DEVIN: P2 = [16.985, 48.1745];
 const plot = (c: P2, y: NonNullable<DrawnPlot["y"]>, h: number, k: DrawnPlot["k"] = "home") => ({
   c,
   y,
@@ -28,6 +32,14 @@ describe("lookAt", () => {
     expect(lookAt(plot(PETRZALKA, "p", 28.4))).toBe("p");
     expect(lookAt(plot(OSTREDKY, "p", 28.4))).toBe("b");
     expect(lookAt(plot(PRIEVOZ, "p", 25.4))).toBe("b");
+  });
+  it("gives the west districts their own looks: estates, hill houses and the old village", () => {
+    expect(lookAt(plot(DLHE_DIELY, "p", 28.4))).toBe("b");
+    expect(lookAt(plot(DUBRAVKA, "p", 25.4))).toBe("b");
+    expect(lookAt(plot(KUTIKY, "v", 7.5))).toBe("k");
+    expect(lookAt(plot(DEVIN, "v", 7.5))).toBe("v");
+    expect(lookAt(plot(DEVIN, "p", 25.4))).toBe("b");
+    expect(lookAt(plot(DEVIN, "p", 13.4))).toBe("w");
   });
   it("leaves houses, halls and town houses as the map has them", () => {
     expect(lookAt(plot(PRIEVOZ, "v", 7.5))).toBe("v");

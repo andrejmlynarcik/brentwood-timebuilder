@@ -33,6 +33,19 @@ const QUARTERS: [lng: number, lat: number, quarter: Quarter][] = [
   [17.1322, 48.1615, "mixed"], // Tehelné pole
   [17.1439, 48.1663, "mixed"], // Pasienky
   [17.1584, 48.1749, "mixed"], // Mierová kolónia
+  // West of the Old Town: Karlova Ves, Dúbravka and Devín.
+  [17.0385, 48.1635, "walkups"], // Karlova Ves
+  [17.0465, 48.1565, "estate"], // Dlhé diely
+  [17.0295, 48.1605, "hill"], // Kútiky
+  [17.036, 48.156, "offices"], // Riviéra
+  [17.041, 48.152, "hill"], // Botanická záhrada
+  [17.0285, 48.167, "offices"], // Patrónka
+  [17.008, 48.163, "hill"], // Staré Grunty
+  [17.036, 48.1885, "estate"], // Dúbravka
+  [17.024, 48.19, "hill"], // Záluhy
+  [17.051, 48.1875, "estate"], // Bory
+  [16.985, 48.1745, "village"], // Devín
+  [17.0, 48.183, "village"], // Devínska Kobyla
   // Their neighbours, which keep their looks.
   [17.09, 48.1679, "other"], // Kramáre
   [17.0975, 48.1605, "other"], // Kalvária

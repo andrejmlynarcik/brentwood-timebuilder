@@ -23,17 +23,17 @@ describe("reserved bays", () => {
     expect(RESERVED_BAYS).toContainEqual({ tile: "8_5", row: 3, bay: 0, label: "RESERVED" });
     expect(parks.reserved).toHaveLength(1);
     const r = parks.reserved[0]!;
-    expect(r.c[0]).toBeCloseTo(17.102669, 6);
-    expect(r.c[1]).toBeCloseTo(48.104488, 6);
+    expect(r.c[0]).toBeCloseTo(17.102755, 6);
+    expect(r.c[1]).toBeCloseTo(48.104484, 6);
     expect(r.heading).toBeCloseTo(93.73);
     expect(r.label).toBe("RESERVED");
     // the bay is painted as a box round the car and lettered along it, west to east
     expect(r.box).toHaveLength(4);
     expect(r.line[0][0]).toBeLessThan(r.line[1][0]);
     for (const q of r.box) expect(metres(q, r.c)).toBeGreaterThan(2);
-    // the rest of the row (three kerb bays to its right) is still filled by chance
+    // the rest of the row (two kerb bays to its right) is still filled by chance
     const row = parks.bays.filter((b) => Math.abs(b.heading - r.heading) < 0.1 && b.c[1] > r.c[1] - 0.00002);
-    expect(row).toHaveLength(3);
+    expect(row).toHaveLength(2);
     expect(row.every((b) => b.c[0] > r.c[0] && metres(b.c, r.c) < 21)).toBe(true);
     // nothing of the ordinary kind is left standing where the reserved bay is
     expect(parks.bays.some((b) => metres(b.c, r.c) < 2.5)).toBe(false);

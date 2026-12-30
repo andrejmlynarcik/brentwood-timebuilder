@@ -3,7 +3,7 @@
 // Lines, stops and stop order in Essex: bustimes.org timetables, December 2026. Stop positions, and
 // everything about the lines of Bratislava, trams included: OpenStreetMap. Both are put together by tools/osm/network.py from tools/osm/bus_lines.txt.
 import { tileIdAt, type TileId } from "./grid";
-import { ofCity } from "./city";
+import { CITY, ofCity } from "./city";
 import brentwood from "./busLines.json";
 import bratislava from "./bratislava/busLines.json";
 import { LINE_STOCK, type StockId } from "./bratislava/fleet";
@@ -215,10 +215,13 @@ export function startBuses(g: Graph, plan: BusPlan, isOpen: (node: number) => bo
   const parts = plan.trips.flatMap((t) => openParts(t, isOpen));
   const total = parts.reduce((m, t) => m + lengthOf(t), 0);
   const types = typesOn(plan.route);
+  // Bratislava's lines set off a little apart from one another, so two lines that share a street
+  // (trams 4 and 9 at Centrum) never start on the same spot. Brentwood's buses keep their old start.
+  const phase = CITY.id === "bratislava" ? ((Number(plan.route.no) || 0) % 7) * 0.1 : 0;
   return Array.from({ length: plan.route.buses }, (_, k) => {
     const stock = types[k % (types.length || 1)];
     const bus: Bus = { plan, stock, parts, trip: 0, away: 0, vehicle: null, rank: 0 };
-    let gone = (total * (k + 0.2)) / plan.route.buses;
+    let gone = total * (((k + 0.2) / plan.route.buses + phase) % 1);
     while (bus.trip < parts.length - 1 && gone > lengthOf(parts[bus.trip] as BusTrip))
       gone -= lengthOf(parts[bus.trip++] as BusTrip);
     const cum = parts[bus.trip]?.cum ?? [];

@@ -36,7 +36,7 @@ import {
 
 const dir = "public/data/bratislava/tiles";
 const files = readdirSync(dir)
-  .filter((f) => /^\d+_\d+\.json$/.test(f))
+  .filter((f) => /^-?\d+_\d+\.json$/.test(f))
   .map((f) => ({
     tile: f.slice(0, -5),
     data: JSON.parse(readFileSync(`${dir}/${f}`, "utf8")) as TileData,
