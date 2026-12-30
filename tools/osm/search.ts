@@ -5,7 +5,8 @@
 // they are in, for models whose names were made in Blender, because one building often holds many
 // shops and its plot has room for one name. pubPlots and pubNames say which places are pubs, where
 // the name alone does not (by plot id, and by name for shops without a plot of their own). townAt
-// gives the middle of a town whose most shops are elsewhere, as in a retail park.
+// gives the middle of a town whose most shops are elsewhere, as in a retail park. alsoCalled gives
+// other names people search a plot by; each is listed as the same kind of place.
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { CITY } from "../../src/game/city";
 import { NO_OLD_TOWN, type Raw } from "../../src/game/data";
@@ -42,6 +43,7 @@ const extras = read<{
   pubPlots: Record<string, string>;
   pubNames: string[];
   townAt: Record<string, LL>;
+  alsoCalled?: Record<string, string[]>;
 }>(BRENTWOOD ? "tools/osm/extra_names.json" : "tools/osm/bratislava/extra_names.json");
 const fileOf = (url: string) => url.replace("/models/", "");
 
@@ -148,7 +150,9 @@ const places = plots.flatMap(({ plot, area }) => {
   const model = glbModelFor(plot);
   if (model && (extras.shopsInModel[fileOf(model.url)]?.length ?? 0) > 1) return [];
   const isPub = plot.k !== "landmark" && String(plot.id) in extras.pubPlots;
-  return placeFrom({ plot, area }).map((p) => (isPub ? { ...p, kind: "pub" as const } : p));
+  return placeFrom({ plot, area })
+    .flatMap((p) => [p, ...(extras.alsoCalled?.[plot.id] ?? []).map((name) => ({ ...p, name }))])
+    .map((p) => (isPub ? { ...p, kind: "pub" as const } : p));
 });
 
 const street: { station?: { c: LL; name: string } } = BRENTWOOD

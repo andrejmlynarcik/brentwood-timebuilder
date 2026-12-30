@@ -1,14 +1,9 @@
 {
-  "shopsInModel": {
-    "ba_nepela.glb": [
-      "Zimný štadión Ondreja Nepelu",
-      "Nepela Arena",
-      "Tipos Arena",
-      "Slovnaft Arena",
-      "Ondrej Nepela Arena"
-    ]
-  },
+  "shopsInModel": {},
   "pubPlots": {},
   "pubNames": [],
-  "townAt": {}
+  "townAt": {},
+  "alsoCalled": {
+    "1025046": ["Nepela Arena", "Ondrej Nepela Arena", "Tipos Arena", "Slovnaft Arena"]
+  }
 }

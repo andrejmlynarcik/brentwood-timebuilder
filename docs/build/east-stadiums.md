@@ -11,8 +11,8 @@ leagues.
 
 | Plot | Name | Use | Place | Model | Tris | Top | Photo |
 |------|------|-----|-------|-------|------|-----|-------|
-| 1028775 | Zimný štadión Vladimíra Dzurillu | Ice hockey / public skating / curling | Ružinov | `ba_dzurilla.glb` | 983 | 14.35 m | `dzurilla.jpg` |
-| 1025046 | Zimný štadión Ondreja Nepelu | Ice hockey / public skating / figure skating | Nové Mesto | `ba_nepela.glb` | 1,560 | 22.6 m | `nepela.jpg` |
+| 1028775 | Zimný štadión Vladimíra Dzurillu | Ice hockey / public skating / curling | Ružinov | `ba_dzurilla.glb` | 1,100 | 14.35 m | `dzurilla.jpg` |
+| 1025046 | Zimný štadión Ondreja Nepelu | Ice hockey / public skating / figure skating | Nové Mesto | `ba_nepela.glb` | 1,765 | 22.6 m | `nepela.jpg` |
 
 ## Story (checked December 2026)
 
@@ -69,15 +69,15 @@ up, and then compressed with `gltf-transform optimize --compress meshopt`.
 - **East entrance pavilion** — a glazed pavilion projecting 5.2 m from the east
   wall, 22 m wide, with dark mullions and doors, a dark fascia carrying white
   "DZURILLA" lettering and a flat canopy at 7.45–7.82 m.
-- **Statue** — an abstract bronze-and-steel hockey player with a stick on a
-  dark plinth in the east forecourt, at about (38.8, 20.6) m in the plot's own
+- **Statue** — Jozef Barinka's steel sculpture as in the card photo: a blade
+  that curls up from its foot to a long thin tip, on a dark plinth in the east forecourt, at about (38.8, 20.6) m in the plot's own
   coordinates.
 
 `public/models/ba_nepela.glb` is drawn by `tools/blender/bratislava/east.py`
 (`build_nepela()`), with the plot centre at the origin, x east, y north, z up,
 and then compressed with `gltf-transform optimize --compress meshopt`.
 
-- **Body** — blue reflective-glass curtain wall on the real 18-point rotated
+- **Body** — dark reflective-glass curtain wall on the real 18-point rotated
   plot outline (about 120 × 87 m), walls to 20.2 m, flat roof with a light
   coping to 20.75 m, dark plinth and two horizontal steel fascia bands.
 - **Roof** — flat grey roof with a parapet, four large air-handling units with
@@ -85,13 +85,12 @@ and then compressed with `gltf-transform optimize --compress meshopt`.
   the top to about 22.6 m.
 - **South-east (Trnavská cesta) front** — long glazed curtain wall with white
   mullions, lit shopfront glazing below, a dark band and red fascia above it,
-  a dark canopy over the main entrance, white "NEPELA" lettering and double
-  doors; the far end toward the north-east is grey metal-clad with square
+  dark vertical fins between the glass bays, a dark canopy and double doors; the far end toward the north-east is grey metal-clad with square
   windows and a red ground-floor strip.
 - **South-west (Odbojárov) entrance front** — double-height glass curtain wall
-  behind a white faceted polygonal frame with leaning posts and zigzag belts,
-  bold red angular base walls either side of the recessed double-height doors,
-  a dark canopy and a dark sign band carrying white "TIPOS ARENA" lettering;
+  behind a white frame of two rows of tilted panes with a broken middle line
+  and lower edge, slanting red planes below it towards the Trnavská corner, a
+  dark canopy and a dark sign band with "ZIMNÝ ŠTADIÓN ONDREJA NEPELU";
   poster/event panels behind the glass.
 
 ## Guesses
@@ -111,7 +110,5 @@ and then compressed with `gltf-transform optimize --compress meshopt`.
   estimate from the 2019 photo and satellite views; the Overture plot height
   (13.4 m) understates the rebuilt roof, and no measured facade elevation was
   found. The faceted white entrance frame, the red base wedges and the lettering
-  are idealised from the card photo rather than surveyed; the "TIPOS ARENA"
-  lettering uses the sponsor name visible in the 2019 photo but is plain white
-  lettering without a drawn logo. The adjacent practice hall ("Malá hala", plot
+  are idealised from the card photo rather than surveyed. The adjacent practice hall ("Malá hala", plot
   1025071) is not modelled and is left to the generic building rule.
