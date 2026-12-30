@@ -39,6 +39,7 @@ import avion from "@/assets/places/bratislava/avion.jpg";
 import dzurilla from "@/assets/places/bratislava/dzurilla.jpg";
 import nepela from "@/assets/places/bratislava/nepela.jpg";
 import mileticova from "@/assets/places/bratislava/mileticova.jpg";
+import druzba from "@/assets/places/bratislava/druzba.jpg";
 import type { Photo } from "../media";
 
 export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
@@ -260,6 +261,12 @@ export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
     url: mileticova,
     credit: "FrantisekKorbel, CC BY-SA 4.0",
     page: "https://commons.wikimedia.org/wiki/File:Trhovisko_Mileti%C4%8Dova_Bratislava.jpg",
+    focus: "top",
+  },
+  druzba: {
+    url: druzba,
+    credit: "Roman Paholík, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:BA_downtown_20.jpg",
     focus: "top",
   },
 };

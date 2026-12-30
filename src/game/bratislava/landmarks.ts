@@ -485,4 +485,16 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 6,
     fact: "Trhovisko Miletičova, called Miletička, is Bratislava's largest open-air market. The site on Miletičova in Ružinov is first recorded in 1884 as meat-processing yards, rebuilt in 1924 as a slaughterhouse, and the Central Market moved here from Trnavské mýto in 1975 before the House of Trade Unions was built. The 2.2-hectare market has over a hundred selling places under covered counters, stalls and a roofed hall; growers sell fruit, vegetables, flowers, honey and cheeses beside langoš stands and bistros, busiest on Friday and Saturday.",
   },
+  // sk.wikipedia (Námestie slobody), checked December 2026
+  {
+    id: "druzba",
+    plot: 1042530,
+    name: "Fontána Družba",
+    place: "Staré Mesto",
+    at: [17.11172, 48.152116],
+    era: "1980",
+    cost: 700,
+    height: 10,
+    fact: "Fontána Družba (Friendship) on Námestie slobody is the largest fountain in Bratislava: a round basin 45 metres across with, in its centre, a 9-metre steel sculpture of a linden flower weighing 12 tonnes. It was unveiled on 13 November 1980 with the rebuilt square; the fountain stood still from 2007 to 2023 and was restored in the square's renewal.",
+  },
 ];
