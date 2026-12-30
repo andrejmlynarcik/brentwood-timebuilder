@@ -473,4 +473,16 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 20,
     fact: "Zimný štadión Ondreja Nepelu on Odbojárov in Nové Mesto began in December 1940 as Bratislava's first public artificial ice rink. Almost entirely rebuilt between 2009 and 2011 for the IIHF World Championship, it holds 10,055 spectators and is the home arena of HC Slovan Bratislava. It has been named since 1995 after Ondrej Nepela, the 1972 Olympic figure-skating champion.",
   },
+  // sk.wikipedia (Trhovisko Miletičova), Ružinovské echo (May 2025) and visitbratislava.com, checked December 2026
+  {
+    id: "mileticova",
+    plot: 1024717,
+    name: "Trhovisko Miletičova",
+    place: "Ružinov",
+    at: [17.13719, 48.153176],
+    era: "1975",
+    cost: 2500,
+    height: 6,
+    fact: "Trhovisko Miletičova, called Miletička, is Bratislava's largest open-air market. The site on Miletičova in Ružinov is first recorded in 1884 as meat-processing yards, rebuilt in 1924 as a slaughterhouse, and the Central Market moved here from Trnavské mýto in 1975 before the House of Trade Unions was built. The 2.2-hectare market has over a hundred selling places under covered counters, stalls and a roofed hall; growers sell fruit, vegetables, flowers, honey and cheeses beside langoš stands and bistros, busiest on Friday and Saturday.",
+  },
 ];
