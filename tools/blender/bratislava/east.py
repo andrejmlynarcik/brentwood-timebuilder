@@ -7,7 +7,7 @@ bpy, bmesh and mathutils. Outlines are the simplified (0.6 m) local-metre plot r
 public/data/bratislava/tiles, with the plot's ``c`` at the origin, x east, y north, z up.
 
     OUT = r"<folder for raw glbs>"   # optional; defaults to public/models
-    ONLY = ["nivy", ...]             # optional; defaults to all eight
+    ONLY = ["nivy", ...]             # optional; defaults to all of them
     exec(open("tools/blender/bratislava/east.py", encoding="utf8").read())
 
 Then compress each raw file:
@@ -41,7 +41,7 @@ except NameError:
     ONLY = None
 os.makedirs(OUT, exist_ok=True)
 
-PLOTS = json.loads(r"""{"nivy": {"id": 1021598, "h": 13.8, "name": "Nivy", "c": [17.128648, 48.14686], "ring": [[-12.4, -65.88], [-13.52, -67.65], [-15.23, -68.09], [-32.46, -67.54], [-43.9, -64.0], [-44.72, -60.91], [-62.47, -58.25], [-63.73, -60.69], [-65.81, -61.24], [-88.47, -60.02], [-90.03, -59.25], [-93.82, -53.5], [-118.63, -49.3], [-140.98, -35.15], [-140.54, -30.84], [-158.36, -27.52], [-160.44, -25.09], [-161.19, -20.67], [-147.15, 68.87], [-95.23, 87.11], [-52.22, 80.36], [-51.25, 86.55], [3.49, 78.04], [1.34, 63.01], [32.31, 58.37], [33.8, 67.65], [111.27, 55.6], [109.86, 46.1], [118.63, 44.88], [121.3, 6.3], [165.35, -0.55], [183.69, -73.73], [155.32, -69.53], [160.67, -80.69], [141.65, -89.76], [126.65, -87.22], [130.58, -62.12], [129.69, -61.9], [79.03, -54.16], [75.02, -79.7], [34.24, -73.18], [26.59, -77.82], [5.94, -71.96], [4.46, -70.97], [3.86, -68.42]]}, "nivytower": {"id": 1021653, "h": 125.0, "name": "Nivy Tower", "c": [17.130034, 48.146214], "ring": [[23.4, -17.58], [-13.3, -11.94], [-13.07, -10.5], [-27.93, -8.29], [-23.92, 17.24], [27.63, 9.29]]}, "polus": {"id": 1025820, "h": 7.4, "name": "Polus", "c": [17.13987, 48.168526], "ring": [[-99.02, -45.32], [-103.03, -43.22], [-108.0, -38.58], [-111.72, -31.61], [-112.61, -25.65], [-112.01, -19.57], [-109.64, -13.82], [-105.7, -8.62], [-100.65, -5.2], [-102.58, -1.88], [-95.45, 7.41], [-96.04, 7.74], [-15.6, 132.98], [-14.78, 132.32], [-6.46, 145.25], [55.12, 106.12], [65.29, 69.42], [54.08, 66.99], [71.46, -12.6], [87.43, -9.06], [99.31, -51.4], [51.85, -124.58], [41.52, -118.28], [-48.5, -95.4], [-43.83, -76.71], [-49.4, -73.18], [-38.63, -57.15], [-60.39, -43.22], [-77.25, -69.31], [-80.59, -66.66], [-80.37, -68.42], [-86.39, -69.75], [-91.14, -47.09]]}, "dzurilla": {"id": 1028775, "h": 10.4, "name": "Zimn\u00fd \u0161tadi\u00f3n Vladim\u00edra Dzurillu", "c": [17.150151, 48.155549], "ring": [[25.55, 43.11], [34.54, -36.26], [-25.55, -43.0], [-34.61, 36.37]]}, "r1": {"id": 1031729, "h": 4.6, "name": "R1 centrum", "c": [17.155895, 48.169586], "ring": [[-27.48, 99.82], [-20.2, 90.31], [-19.61, 90.64], [90.55, -52.51], [26.59, -99.71], [-90.32, 52.29]]}, "mcd": {"id": 1041961, "h": 4.4, "name": "McDonald's", "c": [17.179091, 48.166904], "ring": [[15.75, -12.16], [4.68, -19.23], [-15.75, 11.94], [-4.75, 19.23]]}, "avion": {"id": 1041968, "h": 7.4, "name": "Kaufland", "c": [17.181151, 48.165269], "ring": [[-3.86, 102.03], [2.67, 105.46], [8.47, 94.18], [2.01, 90.75], [18.27, 59.58], [22.73, 61.79], [27.34, 58.7], [31.42, 53.5], [34.24, 43.22], [33.87, 40.46], [29.56, 38.03], [40.48, 17.91], [79.48, 37.8], [85.35, 35.59], [87.8, 40.79], [97.9, 36.81], [95.75, 31.61], [149.82, 10.17], [134.08, -32.06], [129.54, -30.29], [123.53, -45.65], [131.25, -48.86], [129.1, -53.94], [132.74, -55.27], [122.04, -82.46], [118.77, -81.14], [101.24, -126.57], [63.88, -112.53], [60.54, -121.37], [29.41, -109.77], [34.99, -93.3], [-19.46, -121.37], [-18.72, -123.14], [-37.21, -130.99], [-42.34, -119.16], [-33.87, -114.85], [-69.23, -46.87], [-74.87, -47.75], [-76.81, -36.37], [-81.41, -37.14], [-83.34, -26.31], [-80.67, -24.76], [-108.08, 28.41], [-117.44, 23.66], [-122.86, 37.03], [-114.99, 41.12], [-149.67, 108.0], [-127.32, 119.6], [-123.53, 112.31], [-102.36, 123.36], [-98.5, 116.18], [-77.18, 127.12], [-73.61, 120.16], [-51.03, 131.76], [-54.3, 138.06], [-44.57, 142.93], [-41.3, 136.63], [-25.7, 144.7]]}, "nepela": {"id": 1025046, "h": 13.4, "name": "Plzensk\u00e1 Piv\u00e1re\u0148 na Zim\u00e1ku", "c": [17.135905, 48.160057], "ring": [[-76.14, 5.2], [-45.16, 25.2], [-45.53, 26.2], [-7.06, 49.52], [26.52, 68.2], [27.85, 67.1], [30.75, 68.87], [75.1, -4.31], [72.72, -5.86], [73.46, -8.84], [54.6, -20.78], [41.52, -28.63], [40.93, -27.75], [15.75, -43.0], [16.34, -44.22], [3.27, -52.17], [2.9, -51.4], [-30.23, -70.08]]}}""")
+PLOTS = json.loads(r"""{"nivy": {"id": 1021598, "h": 13.8, "name": "Nivy", "c": [17.128648, 48.14686], "ring": [[-12.4, -65.88], [-13.52, -67.65], [-15.23, -68.09], [-32.46, -67.54], [-43.9, -64.0], [-44.72, -60.91], [-62.47, -58.25], [-63.73, -60.69], [-65.81, -61.24], [-88.47, -60.02], [-90.03, -59.25], [-93.82, -53.5], [-118.63, -49.3], [-140.98, -35.15], [-140.54, -30.84], [-158.36, -27.52], [-160.44, -25.09], [-161.19, -20.67], [-147.15, 68.87], [-95.23, 87.11], [-52.22, 80.36], [-51.25, 86.55], [3.49, 78.04], [1.34, 63.01], [32.31, 58.37], [33.8, 67.65], [111.27, 55.6], [109.86, 46.1], [118.63, 44.88], [121.3, 6.3], [165.35, -0.55], [183.69, -73.73], [155.32, -69.53], [160.67, -80.69], [141.65, -89.76], [126.65, -87.22], [130.58, -62.12], [129.69, -61.9], [79.03, -54.16], [75.02, -79.7], [34.24, -73.18], [26.59, -77.82], [5.94, -71.96], [4.46, -70.97], [3.86, -68.42]]}, "nivytower": {"id": 1021653, "h": 125.0, "name": "Nivy Tower", "c": [17.130034, 48.146214], "ring": [[23.4, -17.58], [-13.3, -11.94], [-13.07, -10.5], [-27.93, -8.29], [-23.92, 17.24], [27.63, 9.29]]}, "polus": {"id": 1025820, "h": 7.4, "name": "Polus", "c": [17.13987, 48.168526], "ring": [[-99.02, -45.32], [-103.03, -43.22], [-108.0, -38.58], [-111.72, -31.61], [-112.61, -25.65], [-112.01, -19.57], [-109.64, -13.82], [-105.7, -8.62], [-100.65, -5.2], [-102.58, -1.88], [-95.45, 7.41], [-96.04, 7.74], [-15.6, 132.98], [-14.78, 132.32], [-6.46, 145.25], [55.12, 106.12], [65.29, 69.42], [54.08, 66.99], [71.46, -12.6], [87.43, -9.06], [99.31, -51.4], [51.85, -124.58], [41.52, -118.28], [-48.5, -95.4], [-43.83, -76.71], [-49.4, -73.18], [-38.63, -57.15], [-60.39, -43.22], [-77.25, -69.31], [-80.59, -66.66], [-80.37, -68.42], [-86.39, -69.75], [-91.14, -47.09]]}, "dzurilla": {"id": 1028775, "h": 10.4, "name": "Zimn\u00fd \u0161tadi\u00f3n Vladim\u00edra Dzurillu", "c": [17.150151, 48.155549], "ring": [[25.55, 43.11], [34.54, -36.26], [-25.55, -43.0], [-34.61, 36.37]]}, "r1": {"id": 1031729, "h": 4.6, "name": "R1 centrum", "c": [17.155895, 48.169586], "ring": [[-27.48, 99.82], [-20.2, 90.31], [-19.61, 90.64], [90.55, -52.51], [26.59, -99.71], [-90.32, 52.29]]}, "mcd": {"id": 1041961, "h": 4.4, "name": "McDonald's", "c": [17.179091, 48.166904], "ring": [[15.75, -12.16], [4.68, -19.23], [-15.75, 11.94], [-4.75, 19.23]]}, "avion": {"id": 1041968, "h": 7.4, "name": "Kaufland", "c": [17.181151, 48.165269], "ring": [[-3.86, 102.03], [2.67, 105.46], [8.47, 94.18], [2.01, 90.75], [18.27, 59.58], [22.73, 61.79], [27.34, 58.7], [31.42, 53.5], [34.24, 43.22], [33.87, 40.46], [29.56, 38.03], [40.48, 17.91], [79.48, 37.8], [85.35, 35.59], [87.8, 40.79], [97.9, 36.81], [95.75, 31.61], [149.82, 10.17], [134.08, -32.06], [129.54, -30.29], [123.53, -45.65], [131.25, -48.86], [129.1, -53.94], [132.74, -55.27], [122.04, -82.46], [118.77, -81.14], [101.24, -126.57], [63.88, -112.53], [60.54, -121.37], [29.41, -109.77], [34.99, -93.3], [-19.46, -121.37], [-18.72, -123.14], [-37.21, -130.99], [-42.34, -119.16], [-33.87, -114.85], [-69.23, -46.87], [-74.87, -47.75], [-76.81, -36.37], [-81.41, -37.14], [-83.34, -26.31], [-80.67, -24.76], [-108.08, 28.41], [-117.44, 23.66], [-122.86, 37.03], [-114.99, 41.12], [-149.67, 108.0], [-127.32, 119.6], [-123.53, 112.31], [-102.36, 123.36], [-98.5, 116.18], [-77.18, 127.12], [-73.61, 120.16], [-51.03, 131.76], [-54.3, 138.06], [-44.57, 142.93], [-41.3, 136.63], [-25.7, 144.7]]}, "nepela": {"id": 1025046, "h": 13.4, "name": "Plzensk\u00e1 Piv\u00e1re\u0148 na Zim\u00e1ku", "c": [17.135905, 48.160057], "ring": [[-76.14, 5.2], [-45.16, 25.2], [-45.53, 26.2], [-7.06, 49.52], [26.52, 68.2], [27.85, 67.1], [30.75, 68.87], [75.1, -4.31], [72.72, -5.86], [73.46, -8.84], [54.6, -20.78], [41.52, -28.63], [40.93, -27.75], [15.75, -43.0], [16.34, -44.22], [3.27, -52.17], [2.9, -51.4], [-30.23, -70.08]]}, "avionpark": {"id": 1041965, "h": 7.4, "name": "H&M", "c": [17.180385, 48.167425], "ring": [[-47.61, -111.2], [-41.6, -122.15], [-20.28, -111.2], [-16.71, -118.17], [5.87, -106.56], [2.6, -100.26], [12.33, -95.4], [15.6, -101.7], [31.2, -93.63], [14.56, -61.68], [19.68, -58.59], [22.73, -63.01], [24.51, -61.68], [23.25, -59.91], [27.63, -57.15], [30.45, -55.71], [31.42, -57.26], [55.71, -41.01], [63.51, -38.25], [61.8, -33.83], [63.06, -32.5], [63.06, -30.51], [61.8, -29.29], [60.17, -29.18], [58.24, -24.65], [94.78, -0.77], [19.16, 115.51], [-22.21, 88.76], [-18.05, 82.68], [-31.49, 73.95], [-27.34, 67.54], [-94.19, 24.32], [-32.16, -70.64], [-36.1, -73.95], [-31.27, -81.25], [-53.04, -100.7], [-52.37, -102.14], [-54.89, -103.8], [-50.29, -112.64], [-47.61, -111.2]]}, "mileticova": {"id": 1024717, "h": 4.4, "name": "", "c": [17.13719, 48.153176], "ring": [[46.5, -10.83], [-3.42, 49.74], [-40.04, 19.46], [-25.92, 1.88], [-21.76, 5.31], [-16.19, -1.44], [-10.55, 3.21], [-3.64, -4.86], [-8.62, -9.51], [-6.54, -12.38], [-18.5, -23.21], [-39.59, 1.11], [-33.28, 6.52], [-42.71, 17.47], [-52.37, 9.62], [-0.82, -51.07], [46.5, -10.83]]}}""")
 
 
 def hexcol(h, rough=1.0, metal=0.0):
@@ -77,6 +77,12 @@ PALETTE = {
     "Track": ("b5533c", 0.90, 0.00),
     "Wood": ("b58b5a", 0.75, 0.00), "WoodDk": ("8a6640", 0.75, 0.00),
     "Brick": ("8a4736", 0.90, 0.00), "RoofSlate": ("34383b", 0.60, 0.10),
+    "MeshBlue": ("2144b8", 0.45, 0.25), "MeshLine": ("3d68dc", 0.40, 0.30), "MeshDk": ("14297a", 0.50, 0.20),
+    "RoofGlass": ("d8e4e7", 0.35, 0.10), "RoofPale": ("c2d5d9", 0.35, 0.10), "RoofWhite": ("e8ebe8", 0.40, 0.05),
+    "RoofBlue": ("a6c2ce", 0.35, 0.10), "AwningRed": ("c23b2e", 0.80, 0.00), "AwningGreen": ("2b9a86", 0.80, 0.00),
+    "GoodsRed": ("c8452f", 0.90, 0.00), "GoodsGreen": ("5a9a3c", 0.90, 0.00), "GoodsOrange": ("e08a2e", 0.90, 0.00),
+    "GoodsYellow": ("e2c33e", 0.90, 0.00), "Counter": ("e9e4d8", 0.80, 0.00), "MarketRed": ("9e2a24", 0.70, 0.00),
+    "MarketWall": ("cfc9bc", 0.85, 0.00),
 }
 GLOW = {
     "Glass": 0.05, "GlassAtrium": 0.04, "GlassBlue": 0.03, "Shop": 0.30, "ShopWarm": 0.30, "ShopCool": 0.20,
@@ -1268,6 +1274,148 @@ def build_mcd():
     return h.export("ba_1041961", P["c"])
 
 
+# ============================================================================== Avion parking house (H&M plot)
+def build_avionpark():
+    """The second part of Avion (plot 1041965, called H&M in the map): the car park whose upper decks
+    wear a vivid blue perforated mesh over an open white arcade, with white ribbed cladding and dark
+    louvre bands on the other sides, as in the 2018-2025 street photos of the north-east car park."""
+    P = PLOTS["avionpark"]
+    ring = P["ring"]
+    h = Builder()
+    BASE, LVL, LEVELS = 5.6, 3.3, 3
+    H, TOP = BASE + LVL * LEVELS, BASE + LVL * LEVELS + 0.4
+    h.prism("WallGrey", ring, 0, H)
+    h.ring("Steel", ring, H, TOP, 0.0, 0.5)
+    roof_in = offset(ring, -0.5)
+    h.face("Roof", [(x, y, TOP - 0.15) for x, y in roof_in], (0, 0, 1))
+    for w in h.ring_walls(ring):
+        if w.len < 3:
+            continue
+        if w.n.x > 0.35:  # the blue mesh parking facade over an open arcade
+            w.quad("Dark", 0.0, w.len, 0.0, BASE, 0.03)
+            for k in range(1, LEVELS + 1):  # deck edges inside the arcade
+                w.quad("Charcoal", 0.0, w.len, BASE + k * LVL - 0.55, BASE + k * LVL - 0.05, 0.05)
+            w.rect("White", 0.0, w.len, BASE - 1.15, BASE, 0.0, 0.30)  # head beam
+            w.quad("Plinth", 0.0, w.len, 0.0, 0.35, 0.10)
+            n = max(1, round(w.len / 8.4))
+            for i in range(n + 1):
+                s = w.len * i / n
+                a = max(0.0, min(w.len - 0.9, s - 0.45))
+                w.rect("White", a, a + 0.9, 0.0, BASE - 1.15, 0.0, 0.36)
+            w.quad("MeshBlue", 0.0, w.len, BASE, H, 0.06)
+            k = max(1, round(w.len / 2.6))
+            for i in range(1, k):
+                s = w.len * i / k
+                w.quad("MeshLine", s - 0.07, s + 0.07, BASE, H, 0.10)
+            for j in range(LEVELS + 1):
+                z = BASE + j * LVL
+                w.quad("MeshDk", 0.0, w.len, max(BASE, z - 0.18), min(H, z + 0.10), 0.11)
+            w.quad("Steel", 0.0, w.len, H - 0.22, H + 0.06, 0.14)
+        else:  # white ribbed cladding with dark louvre bands
+            w.quad("WhitePanel", 0.0, w.len, 0.0, H, 0.06)
+            w.quad("Plinth", 0.0, w.len, 0.0, 0.6, 0.10)
+            k = max(1, round(w.len / 2.4))
+            for i in range(1, k):
+                s = w.len * i / k
+                w.quad("Seam", s - 0.03, s + 0.03, 0.6, H, 0.085)
+            for z0, z1 in ((BASE + 2.45, BASE + 3.15), (BASE + 5.15, BASE + 5.65)):
+                w.quad("Charcoal", 1.0, max(1.2, w.len - 1.0), z0, z1, 0.11)
+                for j in range(1, 3):
+                    zz = z0 + (z1 - z0) * j / 3
+                    w.quad("Steel", 1.0, max(1.2, w.len - 1.0), zz - 0.04, zz + 0.04, 0.13)
+            w.quad("Steel", 0.0, w.len, H - 0.25, H, 0.14)
+    h.roof_plant(ring, TOP - 0.15, seed=13, vents=3, lights=0, solar=3, clear=[], margin=8.0)
+    return h.export("ba_1041965", P["c"])
+
+
+# ============================================================================== Trhovisko Miletičova
+def _stall(h, c, u, v, mat, hl, hv, eave, ridge, counter, goods, ends="Steel"):
+    """One stall of the roofed market: a small gabled translucent roof, a counter and a pile of goods."""
+    def P(a, b, z):
+        q = c + u * a + v * b
+        return (q.x, q.y, z)
+
+    def P2(a, b):
+        q = c + u * a + v * b
+        return (q.x, q.y)
+    v3 = Vector((v.x, v.y, 0))
+    for sgn in (1, -1):
+        h.face(mat, [P(-hl, sgn * hv, eave), P(hl, sgn * hv, eave), P(hl, 0, ridge), P(-hl, 0, ridge)],
+               (v3.x * sgn, v3.y * sgn, 0.9))
+    for sgn in (1, -1):  # gable infill at the two ends
+        e, w = P(sgn * hl, 0, ridge), P(sgn * hl, -hv, eave)
+        h.face("Steel", [w, P(sgn * hl, hv, eave), e], (u.x * sgn, u.y * sgn, 0))
+    bb = hv * 0.42
+    def box4(mat, q, z0, z1):
+        h.solid(mat, [(x, y, z0) for x, y in q] + [(x, y, z1) for x, y in q],
+                [tuple(range(4)), tuple(range(4, 8))] + [(i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i) for i in range(4)])
+    box4(counter, [P2(-1.7, bb - 0.45), P2(1.7, bb - 0.45), P2(1.7, bb + 0.45), P2(-1.7, bb + 0.45)], 0.16, 1.04)
+    box4(goods, [P2(-1.4, bb - 0.32), P2(1.4, bb - 0.32), P2(1.4, bb + 0.32), P2(-1.4, bb + 0.32)], 1.04, 1.28)
+
+
+def build_mileticova():
+    """Trhovisko Miletičova: the roofed open-air market. Real plot outline and the shape of the stall
+    rows from the aerial view; rows of small translucent gabled stall roofs with one red row and one
+    green aisle crossing (as seen from above), counters and goods, steel posts and the name board."""
+    P = PLOTS["mileticova"]
+    ring = P["ring"]
+    h = Builder()
+    xs = [p[0] for p in ring]
+    ys = [p[1] for p in ring]
+    A = max(ring, key=lambda p: p[0])          # east corner
+    B = max(ring, key=lambda p: p[1])          # north corner
+    C = min(ring, key=lambda p: p[0])          # west corner
+    D = min(ring, key=lambda p: p[1])          # south corner
+    c0 = (Vector(A) + Vector(C)) / 2
+    u = (Vector(B) - Vector(A)).normalized()   # long axis, east corner to north corner
+    v = (Vector(C) - Vector(B)).normalized()   # short axis, north corner to west corner
+    long, wide = (Vector(B) - Vector(A)).length, (Vector(C) - Vector(B)).length
+    h.prism("Pave", ring, 0.0, 0.16)
+    # low pale walls at the two short ends, with a gate where the green aisle runs
+    mu, mv = 3.2, 2.6
+    nrows, nst = 6, max(4, round((long - 2 * mu) / 6.2))
+    lu, pv = (long - 2 * mu) / nst, (wide - 2 * mv) / nrows
+    hv = max(2.4, (pv - 1.6) / 2)
+    eave, ridge = 2.75, 4.0
+    reds = ("RoofGlass", "RoofPale", "RoofWhite", "RoofBlue", "RoofGlass", "RoofPale")
+    goods = ("GoodsRed", "GoodsGreen", "GoodsOrange", "GoodsYellow")
+    green_col = nst // 2
+    for r in range(nrows):
+        b = -wide / 2 + mv + (r + 0.5) * pv
+        for i in range(nst):
+            a = -long / 2 + mu + (i + 0.5) * lu
+            cc = c0 + u * a + v * b
+            if i == green_col:
+                mat = "AwningGreen"
+            elif r == 2:
+                mat = "AwningRed"
+            else:
+                mat = reds[(i * 5 + r * 7 + (i * r) % 3) % len(reds)]
+            _stall(h, cc, u, v, mat, (lu - 0.35) / 2, hv, eave, ridge, "Counter", goods[(i + 2 * r) % 4])
+        # one steel ridge post pair at each end of the row, and the eaves gutter along the row
+        for sgn in (1, -1):
+            a = sgn * (long / 2 - mu + 1.0)
+            for side in (1, -1):
+                pc = c0 + u * a + v * (b + side * hv)
+                hp = h.block("Steel", (pc.x, pc.y), u, 0.3, 0.3, 0.16, eave + 0.1)
+    # name boards on the two long street sides, standing at the hall edge above the stalls
+    for want, board, word, mat, z0, high in (
+        ((-0.84, -0.54), "MarketRed", "TRHOVISKO MILETIČOVA", "Letters", 4.3, 0.95),
+        ((0.84, 0.54), "MarketRed", "MILETIČKA", "Letters", 4.3, 0.95),
+    ):
+        w = max((q for q in h.ring_walls(ring) if q.n.dot(Vector(want)) > 0.8), key=lambda q: q.len)
+        if w.len < 20:
+            continue
+        wide_b = min(w.len - 4.0, len(word) * high * 0.72 + 2.6)
+        s0, s1 = w.len / 2 - wide_b / 2, w.len / 2 + wide_b / 2
+        w.rect(board, s0, s1, z0, z0 + high + 0.35, -0.05, 0.30)
+        w.quad("Letters", s0 + 0.08, s1 - 0.08, z0 + high + 0.27, z0 + high + 0.33, 0.31)
+        h.text(w, w.len / 2, z0 + 0.2, high, word, mat, 0.34, most=wide_b - 1.2)
+        for sp in (s0 + 0.4, s1 - 0.4):
+            h.beam("Steel", w.p(sp, 0.16, 0.05), w.p(sp, z0 + 0.1, 0.05), 0.18, 0.18)
+    return h.export("ba_mileticova", P["c"])
+
+
 # ============================================================================== Nepela Arena
 def _stripe(h, w, mat, p0, p1, width=0.55, d=0.16):
     """A slanted band on a wall face, from (s, z) p0 to p1."""
@@ -1468,6 +1616,7 @@ def build_nepela():
 
 MODELS = {
     "nivy": build_nivy, "nivytower": build_nivytower, "polus": build_polus, "r1": build_r1, "avion": build_avion,
+    "avionpark": build_avionpark, "mileticova": build_mileticova,
     "dzurilla": build_dzurilla, "nepela": build_nepela, "mcd": build_mcd,
 }
 

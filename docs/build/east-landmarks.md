@@ -34,6 +34,9 @@ and registered with `python tools/blender/bratislava/register.py`, which writes
 McDonald's Avion (plot 1041961, `ba_1041961.glb`, 2,115 tris) is a drive-thru
 rather than a landmark; see `east-drive-thrus.md`.
 
+Trhovisko Miletičova (plot 1024717, `ba_mileticova.glb`, 2,861 tris) is an open-air
+market landmark in Ružinov, also drawn by `east.py`; see `mileticova.md`.
+
 ## Stories (checked against sources, December 2026)
 
 - **Nivy centrum** — Nivy centrum, or Stanica Nivy, opened on 30 September 2021

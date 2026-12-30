@@ -29,12 +29,13 @@ model details, shared helpers and the photo credits are in `east-landmarks.md`.
 | Plot | Name | Model | Tris | Notes |
 |------|------|-------|------|-------|
 | 1041968 | Avion Shopping Park (Kaufland) | `ba_avion.glb` | 2,525 | Light-grey body with bands, seams, ribbon glazing, delivery doors and roof plant; curved glass rotunda (radius 13 m) on the south-west front with steel ring canopy; red "Kaufland", white "AVION" and "SPORTS DIRECT" boards |
+| 1041965 | Avion parking house (map name H&M) | `ba_1041965.glb` | 2,476 | Second part of Avion: car park on the real outline with a vivid blue perforated mesh over three upper decks, an open white arcade with columns at ground level on the east and north-east sides, white ribbed cladding with two dark louvre bands on the other sides, flat roof with vents and solar panels |
 
-Two plots named in the first draft of this document, H&M at Avion (1041965) and
-Hornbach (1041877), were never given hand-made GLBs in this batch. They are not
-landmarks and are drawn by the game's generic building code from their map
-outlines; no `ba_1041965.glb` or `ba_1041877.glb` exists. The earlier
-placeholder rows for them were removed.
+H&M at Avion (1041965) is the second part of the Avion complex, the car park
+behind the H&M store: since December 2026 it has its own model
+`ba_1041965.glb` (drawn by `build_avionpark()` in `east.py`, registered as
+`#1041965`), not a landmark. Hornbach (1041877) was named in the first draft
+of this document but has no hand-made GLB and stays on the generic code.
 
 ## Koliba
 
@@ -73,5 +74,10 @@ generic Slovak house builder.
 - Avion's rotunda and signs follow the 2018 plaza photo and shop list; the
   rear, service sides and exact sign positions are guessed from the plot
   outline.
+- Avion parking house: the map gives 7.4 m and two floors, but the 2018-2025
+  photos show an arcade and three screened decks, so the model is 15.5 m to the
+  roof rim (17.2 m with plant). The blue mesh colour, panel width (2.6 m), deck
+  heights (3.3 m) and which walls are mesh (any wall facing east, normal x >
+  0.35) are impressions from the photos.
 - Mall roof shapes and the exact split of units inside one plot are not known
   from the map; backs are kept simple.
