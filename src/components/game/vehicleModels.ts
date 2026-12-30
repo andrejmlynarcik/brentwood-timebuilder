@@ -627,9 +627,9 @@ const YARIS_CROSS: CarShape = {
   cladding: true,
   face: ({ trim, wrap, pair, one, paint }) => {
     // A slim black upper grille with a chrome bar and the badge, above a wide trapezoid lower grille.
-    trim(BLACK, one([-0.004, 0.8, 0], [0.03, 0.1, 0.86]));
-    trim("#8d9398", one([-0.012, 0.8, 0], [0.03, 0.03, 0.9]));
-    trim("#c7ccd0", one([-0.022, 0.8, 0], [0.03, 0.06, 0.075]));
+    trim(BLACK, one([-0.004, 0.735, 0], [0.03, 0.09, 0.86]));
+    trim("#8d9398", one([-0.012, 0.735, 0], [0.03, 0.03, 0.9]));
+    trim("#c7ccd0", one([-0.022, 0.74, 0], [0.03, 0.06, 0.075]));
     trim(
       BLACK,
       one([-0.004, 0.6, 0], [0.03, 0.2, 0.72]),
@@ -639,10 +639,10 @@ const YARIS_CROSS: CarShape = {
     // Slim headlights sweeping back into the wings, with a pale daytime strip under them.
     trim(
       HEADLIGHT,
-      ...wrap(0, [0.8, 0.89], 0.36, [0.9, 0.98]),
-      ...pair([-0.004, 0.85, 0.65], [0.035, 0.085, 0.17]),
+      ...wrap(0.02, [0.7, 0.78], 0.34, [0.84, 0.9]),
+      ...pair([-0.004, 0.72, 0.56], [0.035, 0.085, 0.16]),
     );
-    trim("#cfe2ee", ...wrap(0.02, [0.79, 0.815], 0.34, [0.8, 0.84]));
+    trim("#cfe2ee", ...wrap(0.04, [0.64, 0.665], 0.34, [0.72, 0.75]));
     // Dark lamp housings low on the corners of the bumper, and the dark lower lip.
     trim("#4b5157", ...wrap(0.06, [0.34, 0.46], 0.24, [0.32, 0.42]));
     trim("#2a2c2e", ...pair([0.0, 0.3, 0.5], [0.05, 0.1, 0.2]));
