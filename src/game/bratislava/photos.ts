@@ -1,4 +1,4 @@
-// Landmark photos for Bratislava, from Wikimedia Commons, scaled down. Keyed by landmark id.
+// Landmark photos for Bratislava, from Wikimedia Commons and Mapillary, scaled down. Keyed by landmark id.
 import castle from "@/assets/places/bratislava/castle.jpg";
 import bluechurch from "@/assets/places/bratislava/bluechurch.jpg";
 import townhall from "@/assets/places/bratislava/townhall.jpg";
@@ -214,37 +214,37 @@ export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
   },
   nivy: {
     url: nivy,
-    credit: "Pavol Šveda, CC BY-SA 4.0",
-    page: "https://commons.wikimedia.org/wiki/File:Nivy_centrum_Bratislava.jpg",
+    credit: "Jakub CA, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Nivy_Centrum_in_Bratislava.jpg",
     focus: "top",
   },
   nivytower: {
     url: nivytower,
-    credit: "Pavol Šveda, CC BY-SA 4.0",
-    page: "https://commons.wikimedia.org/wiki/File:Nivy_Tower_Bratislava.jpg",
+    credit: "Ondrej.Bero, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Nivy_Tower_in_Bratislava.jpg",
     focus: "top",
   },
   polus: {
     url: polus,
-    credit: "Pavol Šveda, CC BY-SA 4.0",
-    page: "https://commons.wikimedia.org/wiki/File:Polus_Bratislava.jpg",
+    credit: "pavolg via Mapillary, CC BY-SA 4.0",
+    page: "https://www.mapillary.com/app/?pKey=235882158014842",
     focus: "top",
   },
   r1: {
     url: r1,
-    credit: "Pavol Šveda, CC BY-SA 4.0",
-    page: "https://commons.wikimedia.org/wiki/File:R1_centrum_Bratislava.jpg",
+    credit: "istefanos via Mapillary, CC BY-SA 4.0",
+    page: "https://www.mapillary.com/app/?pKey=374246864005546",
     focus: "top",
   },
   avion: {
     url: avion,
-    credit: "Pavol Šveda, CC BY-SA 4.0",
-    page: "https://commons.wikimedia.org/wiki/File:Avion_Shopping_Park_Bratislava.jpg",
+    credit: "jose1711 via Mapillary, CC BY-SA 4.0",
+    page: "https://www.mapillary.com/app/?pKey=1760335030821180",
     focus: "top",
   },
   dzurilla: {
     url: dzurilla,
-    credit: "Peter Zelizňák, CC BY-SA 3.0",
+    credit: "Peter Zelizňák (photo), CC BY-SA 3.0",
     page: "https://commons.wikimedia.org/wiki/File:Bratislava_Ruzinov_Zimny_stadion.jpg",
     focus: "top",
   },
