@@ -18,6 +18,8 @@ LANDMARKS = {
     "dzurilla": 1028775, "nepela": 1025046,
     # The roofed open-air market in Ružinov
     "mileticova": 1024717,
+    # Fontána Družba on Námestie slobody
+    "druzba": 1042530,
 }
 CORE = [
     (17.1055, 48.1402, 17.1106, 48.1424),  # Hviezdoslavovo námestie and the streets to the river
