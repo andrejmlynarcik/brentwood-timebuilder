@@ -1,0 +1,350 @@
+"""Petržalka's panel terrace blocks: the sample on Šustekova (south-east slab row 1014084,
+1014085, 1014086, 1014087 with the long garage/shop podium and roof terrace 1014081).
+
+This is the reusable generator for the 1970s–80s panel slabs that stand on a long low podium
+with a terrace on its roof ("paneláky s veľkými terasami"). Each tall section is drawn on its
+own real plot outline: 16 storeys, orange band at the first residential floor, loggias with
+pastel parapet panels and glazing on both long sides, windows on the ends, lift rooms on the
+roof. The podium is drawn on its (curved-ended) outline: garage doors, small shops, a paved
+roof terrace with white parapet, planters, pergola and stair bulkheads. To replace another
+block of this kind later, list its tall plot ids (with part index 0..n-1) in SLABS and its
+podium plot ids in PODIUMS; nothing else changes.
+
+Usage: blender --background --python tools/blender/bratislava/sustekova.py -- <raw folder> [plot ids...]
+Then compress each raw ba_<plot>.glb with gltf-transform optimize --compress meshopt into
+public/models and run register.py. Sources and guesses: docs/build/petrzalka.md.
+"""
+import glob
+import json
+import math
+import os
+import sys
+
+import bpy
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+from centres import plan  # noqa: E402
+from kit import House, export  # noqa: E402
+
+REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
+OUT = os.path.join(REPO, "public", "models")
+ONLY = None
+
+# The sample block on Šustekova: the south-east slab row and its podium. part 0 is the south end.
+SLABS = {1014084: 0, 1014085: 1, 1014086: 2, 1014087: 3}
+PODIUMS = {1014081: "sustekova_se"}
+
+COLOURS = dict(
+    Wall="f0ebe0", Wall2="e2d9c9", Trim="f8f5ee", Frame="fcf9f2", Panel="d6d0c3", PanelDk="b1aa9d",
+    White="f7f4ed", Plinth="8f897d", Accent="e28b3d", Orange="e28b3d", Glass="31526a", GlassDk="254052",
+    GlassBlue="6f98b0", GlassLt="a6c7d8", Shop="4d7588", ShopCool="a9cbd8", Dark="252b2f", Iron="3a4145",
+    Steel="9aa3a8", Metal="7d878c", Roof="767d80", Flat="8a8f8f", Vent="a9adaa", Door="586266", DoorDk="3d464a",
+    Pink="e7a3b5", PastelBlue="a3c2d8", PastelGreen="aac9a3", PastelYellow="ebd58c", PastelPeach="edb48a",
+    Lilac="c7b5d3", Red="b93b33", Green="5c8a52", Yellow="e5c25a", Wood="95724f", WoodDk="5f4832",
+    WoodLt="b99364", Leaf="4c7c49", LeafLt="6b9a58", LeafDk="3c6640", Board="f6f3ec", SignBlue="1f4d7a",
+    SignRed="c8102e", SignGreen="2f7a4f", Deck="b8a98d", Lamp="f7e7b0", Trunk="5f4735",
+)
+GLOW = {
+    "Glass": 0.04, "GlassDk": 0.03, "GlassBlue": 0.05, "GlassLt": 0.04, "Shop": 0.16, "ShopCool": 0.18,
+    "White": 0.03, "Board": 0.03, "Letters": 0.18, "Lamp": 0.9, "Accent": 0.03, "Orange": 0.03,
+}
+# Pastel parapet panels seen on the Šustekova slab (weights: cream most often, then pastels).
+PARAPETS = ["Wall", "Wall", "Wall", "Pink", "PastelBlue", "PastelGreen", "PastelYellow", "PastelPeach",
+            "White", "White", "Lilac", "PastelBlue", "Pink", "Wall"]
+SHOP_NAMES = ["POTRAVINY", "TABAK", "KVETINY", "NOVINY", "LEKÁREN", "KADERNÍCTVO", "PEKÁREŇ", "DROGÉRIA",
+              "OVOCIE A ZELENINA", "REŠTAURÁCIA", "OPRAVA OBUVI", "MÄSIARSTVO"]
+SHOP_COLS = ["SignRed", "SignBlue", "SignGreen", "Accent", "WoodDk"]
+
+PLOTS = {}
+
+
+def load_plots():
+    if PLOTS:
+        return PLOTS
+    for f in glob.glob(os.path.join(REPO, "public", "data", "bratislava", "tiles", "*_*.json")):
+        if f.endswith("index.json"):
+            continue
+        for p in json.load(open(f, encoding="utf8"))["plots"]:
+            PLOTS[p["id"]] = p
+    return PLOTS
+
+
+def plot_shape(pid):
+    p = load_plots()[pid]
+    return {"c": p["c"], "h": p["h"], "a": p["a"], "k": p["k"], "y": p.get("y"), "n": p.get("n"), "g": [p["g"]]}
+
+
+def hsh(*a):
+    x = 54321
+    for v in a:
+        x = (x * 1103515 + int(v) * 12347 + 1013904223) & 0x7FFFFFFF
+    return x
+
+
+def sign(h, w, s, z, high, word, mat="Board", letters="SignBlue", wide=None, d=0.14):
+    if not word:
+        return
+    wide = wide or min(w.len - 0.6, max(len(word) * high * 0.58 + 0.9, high * 3.0))
+    if w.len < wide + 0.2:
+        wide = max(0.5, w.len - 0.25)
+    h.pane(mat, w, s - wide / 2, s + wide / 2, z, z + high, d)
+    h.text(w, s, z + high * 0.18, high * 0.68, word, letters, d + 0.04, most=wide - 0.6)
+
+
+# ============================================================================ tall slab section
+def terrace_tower(h, s, part=0):
+    """One section of a 16-storey panel slab on a terrace podium: 43.4 m, 14 residential
+    floors over a 4 m base, orange band at the first residential floor, loggias with glazing
+    and pastel parapets on both long facades, windows on the ends, roof lift rooms."""
+    p = plan(s, least=0.2)
+    H = 43.4
+    G = 4.0
+    NF = 14
+    F = (H - G) / NF
+    NB = 5  # loggia bays on each long facade; the same across all four sections
+    h.shell("Wall", p, 0, H)
+    walls = h.walls(p)
+    for w in walls:
+        if w.len < 0.8:
+            continue
+        long_side = w.len > 15.0
+        # ---- ground floor: panel plinth, service doors / small windows, orange band
+        h.pane("Plinth", w, 0, w.len, 0, 0.5, 0.06)
+        h.pane("Wall2", w, 0, w.len, 0.5, G - 0.9, 0.04)
+        n = max(1, round(w.len / (5.6 if long_side else 5.0)))
+        for i in range(n):
+            a, b = w.len * i / n + 0.5, w.len * (i + 1) / n - 0.5
+            mid = (a + b) / 2
+            if (hsh(part, int(w.n.x * 10), int(w.n.y * 10), i) % 3) == 0:
+                # metal entrance door with a slim canopy
+                h.pane("Frame", w, mid - 0.72, mid + 0.72, 0.52, 2.5, 0.07)
+                h.pane("Door", w, mid - 0.6, mid + 0.6, 0.62, 2.4, 0.1)
+                h.pane("Frame", w, mid - 0.04, mid + 0.04, 0.62, 2.4, 0.125)
+                h.pane("Steel", w, mid - 1.0, mid + 1.0, 2.52, 2.64, 0.45)
+            else:
+                # small barred cellar / stair window
+                h.pane("Frame", w, mid - 0.95, mid + 0.95, 1.1, 2.35, 0.07)
+                h.pane("GlassDk", w, mid - 0.82, mid + 0.82, 1.2, 2.25, 0.1)
+                for k in (-1, 0, 1):
+                    h.pane("Frame", w, mid + k * 0.4 - 0.035, mid + k * 0.4 + 0.035, 1.2, 2.25, 0.125)
+        h.pane("Accent", w, 0, w.len, G - 0.92, G - 0.5, 0.1)
+        h.pane("Accent", w, 0, w.len, G - 0.5, G + 0.08, 0.16)
+        if long_side:
+            # ---- long facade: loggia slabs, parapets and glazing
+            for f in range(NF):
+                z0 = G + f * F
+                z1 = z0 + F
+                # continuous projecting balcony slab
+                mid = w.o + w.a * (w.len / 2) + w.n * 0.44
+                h.block("White", (mid.x, mid.y), w.a, w.len - 0.15, 0.88, z0 - 0.12, z0 + 0.06)
+                for i in range(NB):
+                    s0, s1 = w.len * i / NB, w.len * (i + 1) / NB
+                    sc = (s0 + s1) / 2
+                    # parapet panel: orange on the first residential floor, pastel above
+                    if f == 0:
+                        col = "Accent"
+                    else:
+                        col = PARAPETS[hsh(part, i if w.n.x > 0 else i + 50, f, 7) % len(PARAPETS)]
+                    h.pane(col, w, s0 + 0.2, s1 - 0.2, z0 + 0.06, z0 + 1.04, 0.84)
+                    h.pane("White", w, s0 + 0.14, s1 - 0.14, z0 + 1.04, z0 + 1.12, 0.88)
+                    # door / window behind the loggia
+                    glazed = hsh(part, i, f, 11) % 6 == 0
+                    gcol = "GlassBlue" if glazed else ("GlassDk" if hsh(part, i, f, 3) % 4 else "Glass")
+                    zb = z0 + 0.12
+                    zt = z1 - (0.42 if not glazed else 0.2)
+                    h.pane("Frame", w, sc - 1.34, sc + 1.34, zb - 0.05, zt + 0.08, 0.06)
+                    h.pane(gcol, w, sc - 1.22, sc + 1.22, zb + 0.05, zt - 0.04, 0.085)
+                    h.pane("Frame", w, sc - 0.055, sc + 0.055, zb + 0.05, zt - 0.04, 0.11)
+                # thin panel line under the next slab and vertical pilasters between bays
+                h.pane("Panel", w, 0, w.len, z1 - 0.36, z1 - 0.30, 0.055)
+            for i in range(NB + 1):
+                s = min(w.len - 0.12, max(0.12, w.len * i / NB))
+                h.pane("White", w, s - 0.17, s + 0.17, G + 0.08, H - 0.2, 0.16)
+                h.pane("Wall2", w, s - 0.05, s + 0.05, G + 0.08, H - 0.2, 0.19)
+        else:
+            # ---- short end wall: white panels, two windows per floor, corner piers
+            for f in range(NF):
+                z0 = G + f * F
+                z1 = z0 + F
+                h.pane("Panel", w, 0, w.len, z0 - 0.05, z0 + 0.05, 0.055)
+                for sc in (w.len * 0.3, w.len * 0.7):
+                    h.pane("Frame", w, sc - 0.98, sc + 0.98, z0 + 0.78, z0 + 2.42, 0.06)
+                    h.pane("GlassDk" if hsh(part, f, int(sc * 10)) % 3 else "GlassBlue", w, sc - 0.86, sc + 0.86, z0 + 0.9, z0 + 2.3, 0.085)
+                    h.pane("Frame", w, sc - 0.05, sc + 0.05, z0 + 0.9, z0 + 2.3, 0.11)
+                h.pane("Panel", w, 0, w.len, z1 - 0.36, z1 - 0.3, 0.055)
+            for sc in (0.35, w.len - 0.35):
+                h.pane("White", w, sc - 0.36, sc + 0.36, 0, H - 0.2, 0.12)
+                h.pane("Accent", w, sc - 0.28, sc + 0.28, 0.5, G - 0.5, 0.15)
+    # ---- roof: parapet, asphalt, coloured lift machine rooms and vents
+    h.ring("White", p.exterior.coords[:], 0, 0.35, H - 0.25, H + 0.72)
+    h.ring("Panel", p.exterior.coords[:], 0.35, 0.5, H - 0.6, H - 0.1)
+    h.lid("Roof", p, H)
+    c = p.representative_point()
+    # one or two lift rooms per section; colours shift along the row as in photos (orange, cream, pink, yellow)
+    tops = [("Accent", "Accent", "PastelPeach", "PastelYellow"), ("PastelPeach", "PastelYellow", "White", "Pink")]
+    main = tops[0][part % 4]
+    h.box(main, c.x - 3.0, c.x + 2.4, c.y - 2.3, c.y + 2.3, H, H + 2.9)
+    h.box("Trim", c.x - 3.25, c.x + 2.65, c.y - 2.55, c.y + 2.55, H + 2.9, H + 3.18)
+    h.box("Vent", c.x - 1.8, c.x - 0.2, c.y + 2.3, c.y + 2.5, H, H + 4.2)
+    if part % 2 == 0:
+        sec = tops[1][part % 4]
+        h.box(sec, c.x + 2.5, c.x + 6.0, c.y - 6.0, c.y - 1.8, H, H + 2.5)
+        h.box("Trim", c.x + 2.3, c.x + 6.2, c.y - 6.2, c.y - 1.6, H + 2.5, H + 2.75)
+    for k in range(2):
+        ox = (-3.4, 3.2)[k]
+        oy = (-7.3, 6.8)[k]
+        h.prism("Vent", h.ngon(6, 0.42, c.x + ox, c.y + oy), H, H + 1.1)
+    h.box("Metal", c.x - 4.0, c.x - 3.86, c.y + 5.2, c.y + 5.34, H, H + 5.4)
+
+
+# ============================================================================ terrace podium
+def terrace_podium(h, s, key=""):
+    """The long low podium of a panel terrace block: garage doors and small shops on both long
+    sides under a white-trimmed slab, a paved roof terrace with a white parapet, planters,
+    pergola, benches and the stair bulkheads rising to the slab behind."""
+    p = plan(s, least=0.2)
+    H = 4.4
+    h.shell("Wall", p, 0, H)
+    walls = h.walls(p)
+    for w in walls:
+        if w.len < 1.0:
+            continue
+        h.pane("Plinth", w, 0, w.len, 0, 0.32, 0.06)
+        long_side = w.len > 8.0
+        bay_len = 5.3 if long_side else 3.6
+        n = max(1, round(w.len / bay_len))
+        for i in range(n):
+            a, b = w.len * i / n + 0.35, w.len * (i + 1) / n - 0.35
+            bw = b - a
+            mid = (a + b) / 2
+            k = hsh(int(w.n.x * 10), int(w.n.y * 10), i, len(key) * 7 + 3)
+            garage = (k % 10) < 4 or bw < 3.0
+            if garage:
+                # garage door: dark roller shutter in a steel frame with horizontal slats
+                h.pane("Frame", w, mid - bw * 0.42 - 0.08, mid + bw * 0.42 + 0.08, 0.3, 3.32, 0.07)
+                h.pane("Door", w, mid - bw * 0.42, mid + bw * 0.42, 0.4, 3.2, 0.1)
+                h.pane("DoorDk", w, mid - bw * 0.42, mid + bw * 0.42, 3.08, 3.22, 0.12)
+                for j in range(1, 5):
+                    zz = 0.4 + j * 0.56
+                    h.pane("DoorDk", w, mid - bw * 0.42, mid + bw * 0.42, zz - 0.03, zz + 0.03, 0.12)
+                h.pane("Steel", w, mid - 0.55, mid + 0.55, 3.34, 3.5, 0.32)
+            else:
+                # small shop: window and glazed door in a pale frame, sign and an awning
+                h.pane("Frame", w, a - 0.05, b + 0.05, 0.32, 3.1, 0.06)
+                h.pane("ShopCool" if k % 3 else "Shop", w, a + 0.1, b - 0.1, 0.55, 2.92, 0.085)
+                h.pane("Frame", w, mid - 0.06, mid + 0.06, 0.55, 2.92, 0.11)
+                h.pane("Frame", w, a + 0.1, b - 0.1, 2.16, 2.24, 0.11)
+                # shop door leaf and handle on the right half
+                h.pane("Frame", w, mid + 0.12, b - 0.12, 0.34, 2.52, 0.1)
+                h.pane("GlassDk", w, mid + 0.24, b - 0.24, 0.5, 2.36, 0.125)
+                # sign band and letters
+                sgn = SHOP_NAMES[k % len(SHOP_NAMES)] if long_side else ""
+                if sgn and bw > 3.4:
+                    h.pane("Board" if k % 3 else SHOP_COLS[k % len(SHOP_COLS)], w, a - 0.15, b + 0.15, 3.14, 3.86, 0.14)
+                    sign(h, w, mid, 3.26, 0.5, sgn, mat="Board" if k % 3 == 0 else SHOP_COLS[k % len(SHOP_COLS)],
+                         letters="SignBlue" if k % 3 == 0 else "White", wide=min(bw - 0.6, len(sgn) * 0.4 + 0.5), d=0.19)
+                else:
+                    h.pane("Panel", w, a - 0.1, b + 0.1, 3.1, 3.86, 0.12)
+                # striped or coloured awning over the shop
+                acol = ("SignRed", "PastelBlue", "PastelGreen", "PastelYellow", "Accent")[k % 5]
+                h.face(acol, [w.p(a, 3.95, 0.1), w.p(b, 3.95, 0.1), w.p(b, 3.55, 1.25), w.p(a, 3.55, 1.25)], (w.n.x, w.n.y, 0.6))
+                h.pane("White" if k % 2 else acol, w, a, b, 3.46, 3.58, 1.28)
+        h.pane("Panel", w, 0, w.len, 3.92, H - 0.25, 0.08)
+        h.pane("Trim", w, 0, w.len, H - 0.3, H + 0.08, 0.2)
+    # ---- roof terrace
+    h.lid("Deck", p, H)
+    h.ring("White", p.exterior.coords[:], 0, 0.24, H, H + 0.72)
+    h.ring("Trim", p.exterior.coords[:], 0.0, 0.3, H + 0.72, H + 0.84)
+    h.ring("White", p.exterior.coords[:], -0.1, 0.3, H - 0.36, H - 0.04)
+    # paving strips on the terrace
+    c = p.representative_point()
+    x0, y0, x1, y1 = p.bounds
+    for k in range(10):
+        yy = y0 + 10 + k * 9.0
+        if yy > y1 - 8:
+            break
+        h.box("Pave", x0 + 3.2, x1 - 3.2, yy, yy + 0.18, H, H + 0.025)
+    # stair bulkheads rising to the slab
+    for oy in (-30.0, 12.0, 38.0):
+        h.box("White", c.x - 4.6, c.x - 0.8, c.y + oy - 2.6, c.y + oy + 2.6, H, H + 2.65)
+        h.box("Trim", c.x - 4.85, c.x - 0.55, c.y + oy - 2.85, c.y + oy + 2.85, H + 2.65, H + 2.9)
+        h.box("DoorDk", c.x - 1.0, c.x - 0.86, c.y + oy - 0.6, c.y + oy + 0.6, H + 0.05, H + 2.15)
+        h.box("Lamp", c.x - 1.06, c.x - 1.0, c.y + oy + 0.45, c.y + oy + 0.85, H + 2.2, H + 2.32)
+    # planters along the parapet, with low greenery and a few small trees
+    for k, oy in enumerate((-46.0, -18.0, 2.0, 26.0, 46.0)):
+        px0, px1 = c.x + 0.6, c.x + 3.0
+        py0, py1 = c.y + oy - 3.2, c.y + oy + 3.2
+        h.box("White", px0 - 0.15, px1 + 0.15, py0 - 0.15, py1 + 0.15, H, H + 0.55)
+        h.box("LeafDk", px0, px1, py0, py1, H + 0.5, H + 0.95)
+        h.box("Leaf" if k % 2 else "LeafLt", px0 + 0.1, px1 - 0.1, py0 + 0.2, py1 - 0.2, H + 0.95, H + 1.35)
+    for k, oy in enumerate((-38.0, -8.0, 18.0, 40.0)):
+        tx, ty = c.x + 1.6, c.y + oy
+        h.prism("Trunk", h.ngon(6, 0.11, tx, ty), H, H + 1.5)
+        h.turned("Leaf" if k % 2 else "LeafLt", tx, ty, [(0.25, H + 1.4), (1.15, H + 1.9), (1.3, H + 2.6), (0.7, H + 3.2), (0.05, H + 3.5)], 8, phase=k)
+        h.box("White", tx - 0.5, tx + 0.5, ty - 0.5, ty + 0.5, H, H + 0.5)
+    # pergola over the middle of the terrace
+    px, py = c.x + 1.2, c.y - 6.0
+    for ix in (-2.6, 2.6):
+        for iy in (-3.2, 3.2):
+            h.box("Wood", px + ix - 0.11, px + ix + 0.11, py + iy - 0.11, py + iy + 0.11, H, H + 2.5)
+    for iy in (-3.2, 3.2):
+        h.box("WoodDk", px - 3.0, px + 3.0, py + iy - 0.09, py + iy + 0.09, H + 2.5, H + 2.72)
+    for ix in range(-3, 4):
+        h.box("WoodDk", px + ix * 0.85 - 0.05, px + ix * 0.85 + 0.05, py - 3.35, py + 3.35, H + 2.72, H + 2.86)
+    # benches and a table under the pergola
+    h.box("WoodLt", px - 1.5, px + 1.5, py - 0.45, py + 0.45, H + 0.72, H + 0.8)
+    for ix in (-1.2, 1.2):
+        h.box("Iron", px + ix - 0.06, px + ix + 0.06, py - 0.35, py + 0.35, H, H + 0.72)
+    for iy in (-1.6, 1.6):
+        h.box("WoodLt", px - 1.3, px + 1.3, py + iy - 0.26, py + iy + 0.26, H + 0.42, H + 0.5)
+        h.box("Iron", px - 1.2, px + 1.2, py + iy - 0.2, py + iy + 0.2, H, H + 0.42)
+    # clothes-drying racks and solar collectors at the north end
+    for k, oy in enumerate((30.0, 42.0)):
+        rx, ry = c.x + 1.5, c.y + oy
+        for ix in (-1.6, 1.6):
+            h.box("Steel", rx + ix - 0.035, rx + ix + 0.035, ry - 1.2, ry + 1.2, H + 1.75, H + 1.82)
+            h.box("Steel", rx + ix - 0.035, rx + ix + 0.035, ry - 1.2, ry + 1.2, H + 1.35, H + 1.4)
+            for iy in (-1.2, 1.2):
+                h.box("Steel", rx + ix - 0.035, rx + ix + 0.035, ry + iy - 0.035, ry + iy + 0.035, H, H + 1.82)
+    # a few solar panels on the wide middle part of the roof
+    for k in range(4):
+        pyy = c.y - 52.0 + k * 4.2
+        h.face("GlassDk", [(c.x - 1.4, pyy, H + 0.45), (c.x + 2.4, pyy, H + 0.45), (c.x + 2.4, pyy + 2.2, H + 1.25), (c.x - 1.4, pyy + 2.2, H + 1.25)], (0, 0, 1))
+        for ix in (-1.3, 2.3):
+            h.box("Steel", c.x + ix - 0.04, c.x + ix + 0.04, pyy + 0.1, pyy + 2.1, H, H + 0.5)
+
+
+JOBS = [(str(pid), pid, (lambda h, s, part=part: terrace_tower(h, s, part))) for pid, part in SLABS.items()]
+JOBS += [(str(pid), pid, (lambda h, s, key=key: terrace_podium(h, s, key))) for pid, key in PODIUMS.items()]
+
+
+def main():
+    global OUT, ONLY
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    if args:
+        OUT, ONLY = args[0], set(args[1:]) or None
+    os.makedirs(OUT, exist_ok=True)
+    for name, pid, fn in JOBS:
+        if ONLY and name not in ONLY:
+            continue
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        s = plot_shape(pid)
+        s["id"] = pid
+        h = House(**COLOURS)
+        print("#", name, pid)
+        try:
+            fn(h, s)
+        except Exception:
+            import traceback
+            traceback.print_exc()
+            print("FAILED", name)
+            continue
+        ob = export(h, f"ba_{name}", s["c"], OUT, GLOW)
+        if ob is not None:
+            print("   ", name, "->", f"ba_{name}.glb")
+
+
+if __name__ == "__main__":
+    main()

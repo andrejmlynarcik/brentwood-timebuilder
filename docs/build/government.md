@@ -30,9 +30,9 @@ from `history.py`), Filozofická fakulta UK `1012556`, Coburgov palác `1012734`
   and hotels (including **Hotel Krym** `1012656`) and department store `1012575` (**PEEK &
   CLOPPENBURG**) use the campus/tower builder; tiny kiosks get a flat-roofed hut.
 
-## All remaining Bratislava government institutions (93 plots)
+## All remaining Bratislava government institutions (92 plots)
 
-`tools/blender/bratislava/institutions.py` draws the remaining 93 unmodelled state/public
+`tools/blender/bratislava/institutions.py` draws the remaining 92 unmodelled state/public
 institution plots (`GOV_SK` in `gov_lists.py`, names in `GOV_NAMES`). They come from Overture
 `government_office`, `courthouse`, `police_station` and `fire_station` places, matched to tile
 plots, crossed with Slovak names in the tiles:

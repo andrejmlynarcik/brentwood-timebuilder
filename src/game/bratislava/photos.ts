@@ -47,6 +47,11 @@ import kozma from "@/assets/places/bratislava/kozma.jpg";
 import duchsvaty from "@/assets/places/bratislava/duchsvaty.jpg";
 import kostolluky from "@/assets/places/bratislava/kostolluky.jpg";
 import kamzik from "@/assets/places/bratislava/kamzik.jpg";
+import tyrsovo from "@/assets/places/bratislava/tyrsovo.jpg";
+import ebc from "@/assets/places/bratislava/ebc.jpg";
+import spectrum from "@/assets/places/bratislava/spectrum.jpg";
+import fuxova from "@/assets/places/bratislava/fuxova.jpg";
+import vodotika from "@/assets/places/bratislava/vodotika.jpg";
 import type { Photo } from "../media";
 
 export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
@@ -316,6 +321,35 @@ export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
     url: kamzik,
     credit: "C.Stadler/Bwag, CC BY-SA 4.0",
     page: "https://commons.wikimedia.org/wiki/File:Bratislava_-_Fernsehturm_(b).JPG",
+    focus: "top",
+  },
+  tyrsovo: {
+    url: tyrsovo,
+    credit: "Paul Korecky, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:2017-06-15_SK_Bratislava_I_%26_Bratislava_V,_Dunaj,_Tyr%C5%A1ovo_n%C3%A1bre%C5%BEie_(50141711416).jpg",
+  },
+  ebc: {
+    url: ebc,
+    credit: "Wizzard, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Einsteinova_Business_Center_01.jpg",
+    focus: "top",
+  },
+  spectrum: {
+    url: spectrum,
+    credit: "Wizzard, Public domain",
+    page: "https://commons.wikimedia.org/wiki/File:Tatra_City_final_1.jpg",
+    focus: "top",
+  },
+  fuxova: {
+    url: fuxova,
+    credit: "Wizzard, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Tatra_City_Einsteinova.jpg",
+    focus: "top",
+  },
+  vodotika: {
+    url: vodotika,
+    credit: "Wizzard, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Bos%C3%A1kova_02.jpg",
     focus: "top",
   },
 };
