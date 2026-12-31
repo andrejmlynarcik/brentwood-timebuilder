@@ -28,4 +28,16 @@ describe("UK hospitals and big stores", () => {
       expect(existsSync(`public${m!.url}`), m!.url).toBe(true);
     }
   });
+
+  it("models every remaining UK government building in the fixed list", () => {
+    const source = readFileSync("tools/blender/uk_government.py", "utf8");
+    const ids = [...source.matchAll(/^ {4}(\d+): \("[^"]*", "(?:police|court|fire|crown)", /gm)].map((m) => Number(m[1]));
+    expect(ids).toHaveLength(5);
+    for (const id of ids) {
+      const m = GLB_MODELS[`#${id}`];
+      expect(m, String(id)).toBeDefined();
+      expect(m!.url, String(id)).toBe(`/models/ukgov_${id}.glb`);
+      expect(existsSync(`public${m!.url}`), m!.url).toBe(true);
+    }
+  });
 });

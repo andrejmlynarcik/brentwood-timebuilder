@@ -27,7 +27,7 @@ const BRATISLAVA: ParkedCar[] = [
   { model: "voyager", c: [17.102085, 48.100676], heading: 358.1, colour: "#14244a" },
   // The red Toyota Yaris Cross kept in the reserved bay in the top left corner of the car park in
   // front of Strečnianska 18 (row 3, bay 0 of tile 8_5 in carparks.json; see reservedBays.ts).
-  { model: "yariscross", c: [17.102669, 48.104488], heading: 93.73, colour: "#b5121b" },
+  { model: "yariscross", c: [17.102755, 48.104484], heading: 93.73, colour: "#b5121b" },
 ];
 
 export const PARKED = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA });
