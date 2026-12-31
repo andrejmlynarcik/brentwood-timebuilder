@@ -1171,6 +1171,8 @@ def build_one(pid, spec):
         raise ValueError("bridges are drawn by bridges.py")
     if kind == "skygarden":
         raise ValueError("Sky Garden is drawn by skygarden.py")
+    if kind.startswith("cw_"):
+        raise ValueError("Canary Wharf is drawn by canarywharf.py")
     p = plan(s)
     h = base()
     if kind == "bigben":
@@ -1260,7 +1262,7 @@ def main():
     for lid, spec in SPECS.items():
         if ONLY and lid not in ONLY:
             continue
-        if spec["kind"].startswith("bridge_") or spec["kind"] == "skygarden":
+        if spec["kind"].startswith("bridge_") or spec["kind"] == "skygarden" or spec["kind"].startswith("cw_"):
             continue
         bpy.ops.wm.read_factory_settings(use_empty=True)
         print("#", lid, spec["plot"], spec["kind"])

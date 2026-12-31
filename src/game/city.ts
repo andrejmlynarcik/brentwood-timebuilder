@@ -126,7 +126,7 @@ const LONDON: City = {
     stepLon: 8_000,
     stepLat: 5_000,
     first: [0, 0],
-    last: [26, 19],
+    last: [28, 19],
   },
   startTiles: ["13_9", "14_9"],
   centre: [-0.128, 51.508],
