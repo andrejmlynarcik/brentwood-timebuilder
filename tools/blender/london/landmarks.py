@@ -1173,6 +1173,8 @@ def build_one(pid, spec):
         raise ValueError("Sky Garden is drawn by skygarden.py")
     if kind.startswith("cw_"):
         raise ValueError("Canary Wharf is drawn by canarywharf.py")
+    if spec["plot"] in (2126346, 2134123, 2151768, 2126479):
+        raise ValueError("the great playhouses are drawn by great_theatres.py")
     p = plan(s)
     h = base()
     if kind == "bigben":

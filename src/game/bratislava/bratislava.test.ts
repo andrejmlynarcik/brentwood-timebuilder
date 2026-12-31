@@ -424,7 +424,7 @@ describe("cars parked in Bratislava", () => {
 });
 
 describe("insides of Bratislava's buildings", () => {
-  it.each(["castle", "martin", "reduta", "museum", "botanicka", "zoo"])(
+  it.each(["castle", "martin", "reduta", "museum", "botanicka", "zoo", "newtheatre"])(
     "%s keeps its inside and its doors",
     (name) => {
       const file = readFileSync(`public/models/ba_${name}.glb`);
@@ -436,4 +436,20 @@ describe("insides of Bratislava's buildings", () => {
         expect(materials.some((m) => m.name?.endsWith(`_${door}`))).toBe(true);
     },
   );
+  it("models Bratislava's theatres on their own plots and gives the new Slovak National Theatre a camera view", () => {
+    const mods = readFileSync("src/game/bratislava/models.ts", "utf8");
+    const plots = [1010770, 1033912, 1011165, 1012766, 1027621, 1010246, 1012918, 1012827, 1012794, 1013160, 1065123, 1015915];
+    for (const id of plots) {
+      expect(mods, String(id)).toContain(`"#${id}": at("${id}",`);
+      const file = readFileSync(`public/models/ba_${id}.glb`);
+      const g = JSON.parse(file.subarray(20, 20 + file.readUInt32LE(12)).toString("utf8")) as {
+        extensionsUsed?: string[];
+      };
+      expect(g.extensionsUsed ?? [], String(id)).toContain("EXT_meshopt_compression");
+      expect(file.length, String(id)).toBeGreaterThan(2000);
+    }
+    expect(mods).toContain('"newtheatre": at("newtheatre"');
+    const layer = readFileSync("src/components/game/glbLayer.ts", "utf8");
+    expect(layer).toMatch(/1014374:\s*\{\s*eye:\s*\[[^\]]+\],\s*target:\s*\[[^\]]+\],\s*yaw:/);
+  });
 });

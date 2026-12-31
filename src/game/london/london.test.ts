@@ -87,7 +87,7 @@ describe("London", () => {
 
   it("has its landmarks on real plots, each with a model, a story and a photo of its own", () => {
     expect(LANDMARKS).toEqual(LONDON_LANDMARKS);
-    expect(LANDMARKS).toHaveLength(96);
+    expect(LANDMARKS).toHaveLength(97);
     expect(new Set(LANDMARKS.map((l) => l.id)).size).toBe(LANDMARKS.length);
     expect(repeats(LONDON_LANDMARKS.map((l) => l.plot))).toEqual([]);
     for (const l of LONDON_LANDMARKS) {
@@ -136,10 +136,10 @@ describe("London", () => {
 
   it("has a file for every model, standing on its plot, and every model is reachable in the game", () => {
     expect(Object.keys(LONDON_MODELS).filter((k) => !k.startsWith("#")).sort()).toEqual(LANDMARKS.map((l) => l.id).sort());
-    expect(Object.keys(LONDON_MODELS).filter((k) => k.startsWith("#"))).toHaveLength(131);
+    expect(Object.keys(LONDON_MODELS).filter((k) => k.startsWith("#"))).toHaveLength(271);
     for (const [key, m] of Object.entries(GLB_MODELS)) {
       expect(existsSync(`public${m.url}`), m.url).toBe(true);
-      expect(m.url, key).toMatch(/^\/models\/lo_(pub_|tavern_)?[a-z0-9]+\.glb$/);
+      expect(m.url, key).toMatch(/^\/models\/lo_(pub_|tavern_|th_)?[a-z0-9]+\.glb$/);
       // 8-10 Moorgate (key #2158518) is one model over plots 2158518 and 2158520, so it stands at
       // the centroid of the two plots, not at the centre of the first alone.
       if (key === "#2158518")
@@ -265,6 +265,47 @@ describe("London", () => {
       expect(existsSync(`public${m!.url}`), String(id)).toBe(true);
       expect(names, String(id)).toContain(`${id}: "`);
     }
+  });
+
+  it("models London's theatres, one building for each theatre plot of its own", () => {
+    const th = Object.entries(GLB_MODELS).filter(([k, m]) => k.startsWith("#") && m.url.includes("/lo_th_"));
+    expect(th).toHaveLength(140);
+    for (const [key, m] of th) {
+      const id = key.slice(1);
+      expect(m.url, key).toBe(`/models/lo_th_${id}.glb`);
+      expect(m.at, key).toEqual(plots.get(Number(id))!.c);
+      expect(m.rotation, key).toBe(0);
+      expect(existsSync(`public${m.url}`), key).toBe(true);
+    }
+    // famous houses on their own plots, and the Drury Lane landmark keyed by its name
+    for (const id of [2126084, 2119177, 2102360, 2118827, 2118827, 2191077, 2126196, 2143968]) {
+      expect(GLB_MODELS[`#${id}`]?.url, String(id)).toBe(`/models/lo_th_${id}.glb`);
+    }
+    expect(LANDMARKS.some((l) => l.id === "theatreroyaldrurylane")).toBe(true);
+    expect(LONDON_MODELS["theatreroyaldrurylane"]).toMatchObject({
+      url: "/models/lo_theatreroyaldrurylane.glb",
+      at: plots.get(2126479)!.c,
+    });
+  });
+
+  it("gives the four great London playhouses enterable interiors with doors and camera views", () => {
+    const layer = readFileSync("src/components/game/glbLayer.ts", "utf8");
+    const expectInterior = (id: string, node: string, plot: number, ext: string) => {
+      const g = glbJson(LONDON_MODELS[id]!.url);
+      const nodes = g.nodes.map((n) => n.name);
+      const mats = g.materials.map((m) => m.name);
+      expect(nodes, id).toContain(ext);
+      expect(nodes, id).toContain(node);
+      expect(mats, id).toContain("LO_EnterGlass");
+      expect(mats, id).toContain("LO_EnterGlow");
+      expect(mats, id).toContain("LOI_ExitGlass");
+      expect(mats, id).toContain("LOI_ExitGlow");
+      expect(layer).toMatch(new RegExp(`${plot}:\\s*\\{\\s*eye:\\s*\\[[^\\]]+\\],\\s*target:\\s*\\[[^\\]]+\\],\\s*yaw:`));
+    };
+    expectInterior("royaloperahouse", "RoyalOperaHouseInterior", 2126346, "lo_royaloperahouse");
+    expectInterior("nationaltheatre", "OlivierInterior", 2134123, "lo_nationaltheatre");
+    expectInterior("globe", "GlobeInterior", 2151768, "lo_globe");
+    expectInterior("theatreroyaldrurylane", "DruryLaneInterior", 2126479, "lo_theatreroyaldrurylane");
   });
 
   it("compresses every model with meshopt, and keeps the Sky Garden interior and its doors", () => {
