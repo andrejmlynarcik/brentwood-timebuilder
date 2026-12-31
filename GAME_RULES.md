@@ -404,7 +404,7 @@ A business that is only a new sort of shop, such as the bakery, needs a trade in
 - Use plain English on screen, British spelling, and the city's currency from `CITY.currency`, never a typed `£`.
 - The full credits stand on the Credits screen, opened from the menu, and the map itself shows only the short "© OpenStreetMap · Credits" link. **[Andrej]** Never remove that link: the map's licence needs it. **[Tech]**
 - Every street, shop, pub and landmark can be found in search **[Andrej]**, except the hidden houses.
-- The travel animation goes in `src/components/game/TravelScene.tsx` alone. It is a still card until Andrej provides the animation skill. **[Andrej]**
+- The travel animation goes in `src/components/game/TravelScene.tsx` alone: boarding, the ride and stepping off, in the Transit Map style, with a still picture for reduced motion. While it plays, `src/game/warmCity.ts` warms the next city's map files (index, lamps, the first tiles, roads and car parks) in Cache Storage, and the loading code reads them back once through `fetchWarm()` so the arrival opens quickly. **[Andrej]**
 
 ## 12. Saved towns and accounts
 

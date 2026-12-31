@@ -72,9 +72,36 @@ following the Transit Map style in `99animationskills`
 sheet): warm paper, one flat river band, octilinear route lines, white stops with ink-outlined
 capsules, a pen tip drawing the route and a moving vehicle capsule. Brentwood <-> London is a
 **train sheet** (Brentwood — Stratford — Liverpool Street); every other pair is a **flight
-sheet**. It fills its parent, works in both directions, calls `onEnd` once after 4.2 s, cleans
-up its timers, and shows a still picture when reduced motion is requested. `Travel.test.tsx`
-covers all six ordered pairs of the three cities with fake timers, including `isTrainTrip`.
+sheet** (in either direction the trip reads left to right: London -> Brentwood is the rail line
+mirrored along x so the city left behind is the first stop). It fills its parent, works in both
+directions, cleans up its timers, and shows a still picture when reduced motion is requested.
+
+The sheet plays in three acts (`BOARD_MS` 1.9 s, `JOURNEY_MS` 4.8 s, `OFFBOARD_MS` 2.0 s,
+`SHEET_MS` 8.7 s):
+
+- **Board** — the passenger with a suitcase walks along the departure platform, the vehicle's
+  plug door slides open and the passenger steps in behind the vehicle.
+- **Journey** — the route line is drawn by the pen tip while the vehicle (with a gentle bob, and
+  drifting clouds on flights) rides the line and the stops pop up as it passes them. The header
+  status reads "on the way" / "in the air".
+- **Offboard** — the vehicle stops, the door opens, the passenger steps out at the other end and
+  walks along the arrival platform; the destination capsule rings and the status reads
+  "welcome to {city}".
+
+**Warming the next map:** while the sheet plays, `src/game/warmCity.ts` fetches the destination
+city's `tiles/index.json`, `lamps.json`, the player's owned tiles nearest the middle of that city
+(from its save, or its `startTiles`) plus the tiles round the middle (up to 12), then
+`network.json` and `carparks.json` (Brentwood also `brentwood.json` and `brentwood-street.json`),
+and stores each in Cache Storage (`build-city-warm-v1`). The sheet shows the progress
+("Getting London ready · 4/8 tiles") and switches to "✓ London map ready" when done; if files
+are still coming in when the offboarding ends, it waits at most `HOLD_MS` (1.5 s) before opening
+the map anyway. `playCity()` then reloads the page for the other city, and its loaders
+(`data.ts` index/lamps/brentwood files/network, `tileLoader.ts` tiles, `carParks.ts`) read
+through `fetchWarm()`: a warmed file is served from the cache **once** and removed as it is
+used, so the arrival is fast and an old deploy can never hide a newer file. `Travel.test.tsx`
+covers all six ordered pairs with fake timers, the three acts, the warm-up badge and the grace;
+`src/game/warmCity.test.ts` covers tile selection, fetch order, cache storage, failures and
+skipping.
 
 ## Models (`public/models/lo_*.glb`)
 
@@ -252,5 +279,8 @@ file.
   Sky Garden interior node/door materials and the `INTERIOR_VIEWS` camera entry, and the eleven
   bridge rotations and riverside plots.
 - `Travel.test.tsx`: six city pairs, train vs flight sheet, both directions, single `onEnd`,
-  reduced motion.
+  the boarding / journey / offboarding acts and their status lines, the warm-up badge, the
+  grace for unfinished map files, and landing on time without Cache Storage.
+- `src/game/warmCity.test.ts`: tile selection for any city's grid, fetch order and cache
+  storage, failed files, skipping a trip, and reading the destination town's save.
 - Run `bun x tsc --noEmit`, `bun x vitest run` and `bun run build`.
