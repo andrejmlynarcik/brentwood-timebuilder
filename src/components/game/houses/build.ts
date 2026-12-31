@@ -5,6 +5,7 @@
 import type { DrawnPlot } from "@/game/rules";
 import { modelOf, type Common, type Part } from "../models";
 import { slovakSite, wallsOf } from "./slovak";
+import { londonAreaOf, londonBlockLook, londonHouseLook, londonStyle } from "./londonAreas";
 import { MAT, Mesh, WIN, type P2, type P3, type Skin } from "./mesh";
 import {
   area,
@@ -454,10 +455,14 @@ function house(m: Mesh, s: Site): number {
         ? 2
         : 1;
   const storeys = Math.min(4, storeysOf(plot.h));
-  const usual = styleFor(s, units);
+  const londonArea = londonAreaOf(plot);
+  const londonBlockId = Math.floor(plot.c[0] * 700) * 7919 + Math.floor(plot.c[1] * 1100);
+  const usual = londonArea
+    ? londonStyle(londonArea, s.joined, units, chance(chance(s.group, 1) < 0.7 ? londonBlockId : s.group, 2))
+    : styleFor(s, units);
   // Timbered fronts and cottages are never tall.
   const style = storeys > 2 && (usual === "tudor" || usual === "cottage") ? "postwar" : usual;
-  const look = lookOf(style, s.group);
+  const look = londonArea ? londonHouseLook(londonArea, style, s.group) : lookOf(style, s.group);
   const own = (salt: number) => chance(plot.id, salt);
   const z = storeys * STOREY + 0.15;
   const wide = front.w / units;
@@ -611,24 +616,29 @@ function block(m: Mesh, s: Site, kind: Exclude<Common, "home" | "small">): numbe
     : kind === "shop"
       ? SHOP_GROUND + Math.max(1, storeys - 1) * STOREY + 0.2
       : storeys * (kind === "civic" ? 3.2 : STOREY) + 0.2;
-  const wall: Skin = shed
-    ? { col: choose(["#8f999f", "#a7aca8", "#7d8a86", "#b3b0a6"], r(4)), mat: MAT.cladding }
-    : kind === "shop"
-      ? r(3) < 0.62
-        ? { col: choose(BRICKS, r(4)), mat: MAT.brick }
-        : r(3) < 0.72 && storeys < 4
-          ? { col: choose(RENDERS, r(4)), col2: WHITE, mat: MAT.brickTudor }
-          : { col: choose(RENDERS, r(4)), mat: MAT.render }
-      : kind === "civic"
-        ? { col: choose(["#a5573f", "#b0664c", "#c2a272", "#b87a55"], r(4)), mat: MAT.brick }
-        : {
-            col: choose(BUFF, r(4)),
-            mat: r(3) < 0.3 ? MAT.brickRender : MAT.brick,
-            col2: choose(RENDERS, r(6)),
-          };
+  const londonArea = londonAreaOf(plot);
+  const london = londonArea ? londonBlockLook(londonArea, kind, shed, r) : null;
+  const wall: Skin =
+    london?.wall ??
+    (shed
+      ? { col: choose(["#8f999f", "#a7aca8", "#7d8a86", "#b3b0a6"], r(4)), mat: MAT.cladding }
+      : kind === "shop"
+        ? r(3) < 0.62
+          ? { col: choose(BRICKS, r(4)), mat: MAT.brick }
+          : r(3) < 0.72 && storeys < 4
+            ? { col: choose(RENDERS, r(4)), col2: WHITE, mat: MAT.brickTudor }
+            : { col: choose(RENDERS, r(4)), mat: MAT.render }
+        : kind === "civic"
+          ? { col: choose(["#a5573f", "#b0664c", "#c2a272", "#b87a55"], r(4)), mat: MAT.brick }
+          : {
+              col: choose(BUFF, r(4)),
+              mat: r(3) < 0.3 ? MAT.brickRender : MAT.brick,
+              col2: choose(RENDERS, r(6)),
+            });
   const flatTop = across > (shed ? 60 : 15);
   const upper =
-    kind === "shop"
+    london?.win ??
+    (kind === "shop"
       ? r(5) < 0.6
         ? WIN.shopSash
         : WIN.shopCasement
@@ -638,7 +648,7 @@ function block(m: Mesh, s: Site, kind: Exclude<Common, "home" | "small">): numbe
           ? WIN.casement
           : r(5) < 0.5
             ? WIN.sash
-            : WIN.grid;
+            : WIN.grid);
   const top = flatTop ? z + 0.7 : z;
   for (const e of s.edges) {
     const isFront = e === front;
@@ -703,15 +713,17 @@ function block(m: Mesh, s: Site, kind: Exclude<Common, "home" | "small">): numbe
     z,
     ridge,
     {
-      roof: shed
-        ? { col: "#9aa1a4", mat: MAT.metal }
-        : kind === "flats"
-          ? { col: choose(CONCRETE, r(7)), mat: MAT.tile }
-          : r(7) < 0.6
-            ? { col: choose(SLATES, r(7)), mat: MAT.slate }
-            : { col: choose(PLAIN_TILES, r(7)), mat: MAT.tile },
-      slope: shed ? 0.16 : kind === "flats" ? 0.55 : 0.7,
-      hip: !shed && r(11) < (kind === "flats" ? 0.7 : 0.3),
+      roof:
+        london?.roof ??
+        (shed
+          ? { col: "#9aa1a4", mat: MAT.metal }
+          : kind === "flats"
+            ? { col: choose(CONCRETE, r(7)), mat: MAT.tile }
+            : r(7) < 0.6
+              ? { col: choose(SLATES, r(7)), mat: MAT.slate }
+              : { col: choose(PLAIN_TILES, r(7)), mat: MAT.tile }),
+      slope: london?.slope ?? (shed ? 0.16 : kind === "flats" ? 0.55 : 0.7),
+      hip: london ? london.hip : !shed && r(11) < (kind === "flats" ? 0.7 : 0.3),
     },
     { ...wall, storeys },
   );

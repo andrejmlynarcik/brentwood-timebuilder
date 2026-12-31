@@ -66,8 +66,11 @@ December 2026 east to Poplar, Blackwall, Canary Wharf and the Isle of Dogs.
 
 ### Not yet in the London data
 
-- London **universities and schools** are still drawn by the ordinary British house shader (not
-  hand-modelled in a London batch yet).
+- London **universities and schools** are still drawn by the ordinary British house shader, now
+  with the architectural-area looks of `londonAreas.ts` (not hand-modelled in a London batch yet).
+  The City, West End, Kensington, South Bank, inner boroughs, western riverside, Canary Wharf and
+  outer suburbs also give the ordinary London houses and blocks the look of their area; see
+  `docs/build/london-looks.md`.
 - London football clubs/leagues (`src/game/london/leagues.ts` is empty), plus the optional
   dealer, garage, fuel, food-drive, pub, boat, plot-name and parked lists (`ofCity` entries are
   empty for London). Roads, rail lines and 11 TfL bus routes, stations, traffic signals, lamps,
@@ -340,9 +343,10 @@ full tile footprint.
   mezzanine; the planting, bar and furniture are designed in the spirit of the real garden, not
   surveyed. The lantern roof and open terrace are approximations of the real crown.
 - Other buildings in London are drawn by the procedural British house shader from their tile
-  outlines; the 97 landmarks, 120 public buildings (hospitals, health centres, government and
-  civic buildings) and 140 theatres have GLBs, while universities, schools and the remaining
-  ordinary buildings do not.
+  outlines, with the architectural-area looks of `londonAreas.ts` (`docs/build/london-looks.md`);
+  the 97 landmarks, 120 public buildings (hospitals, health centres, government and civic
+  buildings) and 140 theatres have GLBs, while universities, schools and the remaining ordinary
+  buildings do not.
 
 ## Landmarks, stories and photos
 
