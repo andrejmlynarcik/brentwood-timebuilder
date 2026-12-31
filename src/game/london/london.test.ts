@@ -7,8 +7,10 @@ import type { TileInfo } from "../tiles";
 vi.hoisted(() => {
   process.env["CITY"] = "london";
 });
+import { BUS_ROUTES, BUS_STOPS, busPlans, tilesOfStops } from "../buses";
 import { CITY } from "../city";
 import { GLB_MODELS, glbModelFor } from "../glbModels";
+import { buildGraph, networkFrom, type RawNetwork } from "../traffic";
 import { neighbours, tileIdAt, type TileId } from "../grid";
 import { LANDMARKS, TOWN_FACTS, withLandmark } from "../landmarks";
 import { repeats, twins } from "../landmarkRules";
@@ -168,6 +170,39 @@ describe("London", () => {
     }
     for (const id of Object.keys(LONDON_MODELS)) if (!bridges.includes(id)) expect(LONDON_MODELS[id]!.rotation, id).toBe(0);
   });
+
+  it("runs real TfL bus routes with red double-deckers over stops and roads that fit the map", () => {
+    expect(BUS_ROUTES.map((r) => r.no)).toEqual(["8", "9", "11", "14", "15", "19", "23", "24", "38", "148", "453"]);
+    expect(BUS_STOPS.size).toBeGreaterThan(400);
+    for (const [code, stop] of BUS_STOPS) {
+      expect(stop.c[0], `${code} ${stop.name}`).toBeGreaterThanOrEqual(-0.236);
+      expect(stop.c[0], `${code} ${stop.name}`).toBeLessThanOrEqual(-0.024);
+      expect(stop.c[1], `${code} ${stop.name}`).toBeGreaterThanOrEqual(51.462);
+      expect(stop.c[1], `${code} ${stop.name}`).toBeLessThanOrEqual(51.559);
+      expect(stop.name.length, code).toBeGreaterThan(1);
+    }
+    const net = read<RawNetwork>("network");
+    for (const r of BUS_ROUTES) {
+      expect(r.operator, r.no).toBe("London Buses");
+      expect(r.doubleDecker, r.no).toBe(true);
+      expect(r.buses, r.no).toBeGreaterThanOrEqual(3);
+      expect(r.trips.length, r.no).toBeGreaterThanOrEqual(1);
+      for (const trip of r.trips) {
+        const known = trip.filter((c) => c && BUS_STOPS.has(c));
+        expect(known.length, r.no).toBeGreaterThan(15);
+        expect(trip.length, r.no).toBeGreaterThanOrEqual(known.length);
+      }
+      expect(tilesOfStops(r).length, r.no).toBeGreaterThan(0);
+      expect((net.drives as Record<string, unknown[]>)[r.no]?.length, `${r.no} drives`).toBe(r.trips.length);
+    }
+    // every trip is planned once over the shipped drives, so buses really run on these lines
+    const plans = busPlans(buildGraph(networkFrom(net)), net.drives ?? {}, BUS_ROUTES);
+    expect(plans.map((p) => p.route.no)).toEqual(BUS_ROUTES.map((r) => r.no));
+    for (const p of plans) {
+      expect(p.trips.length, p.route.no).toBeGreaterThanOrEqual(1);
+      for (const t of p.trips) expect(t.halts.length, p.route.no).toBeGreaterThan(10);
+    }
+  }, 30_000);
 
   it("compresses every model with meshopt, and keeps the Sky Garden interior and its doors", () => {
     for (const [id, m] of Object.entries(GLB_MODELS)) {

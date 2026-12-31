@@ -6,6 +6,8 @@ Then:  bun tools/osm/drives.ts   (adds the way every bus line drives to network.
 
 For Bratislava (CITY=bratislava) the files are public/data/bratislava/network.json, with the tram
 tracks, and src/game/bratislava/busLines.json, from tools/osm/bratislava/lines.json.
+For London (CITY=london) the bus lines come from tools/osm/london/bus_lines.txt, using the NaPTAN
+stop codes of the infrastructure layer in the Overture extract.
 
 Unlike the map tiles, roads here run unbroken from one side of the map to the other. They follow
 the same source as the drawn roads, so vehicles stay on them.
@@ -21,6 +23,7 @@ from cities import DX, DY, KX, KY, NAME, S, W, city
 src = sys.argv[1]
 BRENTWOOD = NAME == "brentwood"
 SLOVAK = NAME == "bratislava"
+LONDON = NAME == "london"
 street = json.load(open("public/data/brentwood-street.json")) if BRENTWOOD else {"signals": []}
 
 
@@ -464,7 +467,8 @@ def close(a, b):
 
 
 lines, used = [], set()
-for row in open("tools/osm/bus_lines.txt") if BRENTWOOD else []:
+BUS_FILE = "tools/osm/bus_lines.txt" if BRENTWOOD else ("tools/osm/london/bus_lines.txt" if LONDON else None)
+for row in open(BUS_FILE) if BUS_FILE else []:
     row = row.strip()
     if not row or row.startswith("#"):
         continue

@@ -16,7 +16,8 @@ Tower Hamlets, Southwark, Lambeth, Kensington & Chelsea and Hammersmith & Fulham
 - **Pipeline:** `python tools/osm/tiles.py <folder>` (with `CITY=london`; `tiles.py` falls back
   to storey heights and floors where Overture lacks them), `bun tools/osm/index.ts`,
   `python tools/osm/network.py <folder>`, then `bun tools/osm/{lamps,hidden,forecourts,carparks,search}.ts`.
-  `network.py` skips Bratislava's tram lines and writes an empty `busLines` for London;
+  `network.py` skips Bratislava's tram lines and builds London's bus lines from
+  `tools/osm/london/bus_lines.txt` (then `bun tools/osm/drives.ts` plans them over the roads);
   `index.ts` adds the British building style (`style: "british"`, see `src/components/game/houses`)
   and left-hand traffic (`hand: 1`).
 - **Files:** `index.json`, `network.json` (41,681 roads, 5,670 signals), `lamps.json` (70,521),
@@ -27,11 +28,35 @@ Tower Hamlets, Southwark, Lambeth, Kensington & Chelsea and Hammersmith & Fulham
   `currency: "£"`), `TRAIN_LINE` = "London Underground", `RANK_STATION` = "Charing Cross
   station". Street layer text and colours were adapted: red Underground rail lines, black cabs.
 
+### Bus network (red double-deckers)
+
+- **Routes:** 11 real central London bus routes, 604 stops, in `tools/osm/london/bus_lines.txt`
+  → `src/game/london/busLines.json` and `network.json` `drives`:
+  **8** (Bow Church – St Giles High Street), **9** (Aldwych / Bush House – Hammersmith),
+  **11** (Fulham Town Hall – Waterloo), **14** (Putney Heath – Russell Square),
+  **15** (Blackwall – Charing Cross), **19** (Finsbury Park – Victoria),
+  **23** (Great Western Road – Aldwych), **24** (Grosvenor Road – Royal Free Hospital),
+  **38** (Clapton Pond – High Holborn), **148** (Denmark Hill – White City) and
+  **453** (Deptford Bridge – Great Central Street). Each line runs both ways, with 3 or 4
+  buses in the game, all double-deckers (the New Routemaster model in `busModels.ts`, red
+  `#c8102e`, operator `"London Buses"` in `buses.ts` / `streetLayer.ts`).
+- **Source:** Transport for London's Unified API (`Line/{id}/Route` and
+  `Line/{id}/Route/Sequence/outbound|inbound`), read on 31 December 2026: stop order and NaPTAN
+  ATCO stop codes. Stop positions and names come from the Overture infrastructure layer
+  (`naptan:AtcoCode` / `naptan:CommonName`); `tools/osm/network.py` now reads
+  `tools/osm/london/bus_lines.txt` when `CITY=london` (it already collected NaPTAN stops for
+  non-Brentwood, non-Slovak cities) and clips the trips at the map edge (leading/trailing `>`).
+- **Drives:** `CITY=london bun tools/osm/drives.ts` planned every trip over the road graph
+  (`network.json` now carries 11 lines of drives). Route 88 was left out because its Clapham
+  end reaches past the drivable roads at the south edge (a stop at St Luke's Avenue has no
+  road to snap to). Routes were chosen to stay inside the map; the city's own buses (8 per line
+  cap in `economy.ts`) run alongside any the player buys.
+- **Checks:** `london.test.ts` verifies the 11 routes, that every stop lies inside the map
+  bbox, that every trip has enough stops, drives exist per trip, and `busPlans()` plans every
+  line over the shipped graph.
+
 ### Not yet in the London data
 
-- London bus routes: `src/game/london/busLines.json` and `tools/osm/bus_lines.txt` have no
-  London stops, so no red double-deckers run yet; `network.json` has no bus drives. Street bus
-  stops from the tiles are still shown.
 - London football clubs/leagues (`src/game/london/leagues.ts` is empty), plus the optional
   dealer, garage, fuel, food-drive, pub, boat, plot-name and parked lists (`ofCity` entries are
   empty for London). Roads, rail lines, stations, traffic signals, lamps, car parks, hidden
@@ -171,11 +196,12 @@ file.
 
 ## Tests and checks
 
-- `src/game/london/london.test.ts` (10 tests): city id/save/left-hand traffic, 540-tile grid
+- `src/game/london/london.test.ts` (11 tests): city id/save/left-hand traffic, 540-tile grid
   and reachability, real plot ids from 2,000,000, roads/rail/stations, 73 landmarks on real
   plots with models/cards/photos/stories and no duplicates, unique model files, tile landmark
-  counts, meshopt compression on every GLB, Sky Garden interior node/door materials and the
-  `INTERIOR_VIEWS` camera entry, and the eleven bridge rotations and riverside plots.
+  counts, 11 TfL bus routes with stops/drives that plan over the roads, meshopt compression on
+  every GLB, Sky Garden interior node/door materials and the `INTERIOR_VIEWS` camera entry, and
+  the eleven bridge rotations and riverside plots.
 - `Travel.test.tsx`: six city pairs, train vs flight sheet, both directions, single `onEnd`,
   reduced motion.
 - Run `bun x tsc --noEmit`, `bun x vitest run` and `bun run build`.

@@ -28,6 +28,7 @@ export interface BusRoute {
     | "NIBSbuses"
     | "Central Connect"
     | "Brentwood Community Transport"
+    | "London Buses"
     | "DPB";
   doubleDecker?: boolean;
   /** Runs on the tram tracks. */

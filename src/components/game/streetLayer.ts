@@ -52,6 +52,7 @@ const BUS_COLOURS: Record<BusRoute["operator"], string> = {
   NIBSbuses: "#c9921a",
   "Central Connect": "#7a4a9c",
   "Brentwood Community Transport": "#2f6fb5",
+  "London Buses": BUS,
   DPB: "#d0161f",
 };
 const RAILWAY = CITY.id === "brentwood" ? "#6950a1" : CITY.id === "london" ? "#c8102e" : "#1f4e8c"; // the Elizabeth line, or ŽSR
