@@ -416,8 +416,6 @@ def draw_bavaria(h, s):
     h.pane("Frame", main, a - 0.15, a + 2.05, 0.0, 3.15, 0.2)
     h.pane("GlassBlue", main, a, a + 1.9, 0.08, 3.0, 0.24)
     h.pane("Frame", main, a + 0.92, a + 1.0, 0.08, 3.0, 0.28)
-    for zz in (0.48, 0.8, 1.12):
-        h.pane("GlassDk", main, a + 0.25, main.len * 0.3, zz - 0.18, zz + 0.18, 0.16) if False else None
     # low clipped hedge and grasses along the foot of the front
     c, u, long, wide = axes(p)
     v = Vector((-u.y, u.x))

@@ -260,7 +260,6 @@ def new_exterior(h, p):
     h.pane("Board", sw, 0, sw.len, 12.5, 13.15, 0.08)
     h.text(sw, sw.len / 2, 12.63, 0.44, "SLOVENSKÉ NÁRODNÉ DIVADLO", "Letters", 0.12, most=sw.len - 0.8)
     # glazed stair tower at the right-hand stone wing
-    right_wall = max(walls, key=lambda w: w.p(w.len / 2, 0, 0)[0] + 0.01 * w.len)
     for w in walls:
         if w.n.y < 0.2 and abs(w.p(w.len / 2, 0, 0)[1] - min_y) < 34 and w.p(w.len / 2, 0, 0)[0] > cx + 14:
             a = w.len * 0.35
