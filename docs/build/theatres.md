@@ -209,7 +209,7 @@ meshopt` only** (never `optimize`), with camera entries in `INTERIOR_VIEWS` in
 ### Data, tests, docs
 
 - London `index.ts` (580 tiles, 233,034 plots, 97 landmarks), `search.ts`, `lamps.ts`, `hidden.ts`,
-  `forecourts.ts` and `carparks.ts` rerun; Bratislava `register.py` run (2,016 models).
+  `forecourts.ts` and `carparks.ts` rerun; Bratislava `register.py` run (2,012 models after merging main's PR #115).
 - `london.test.ts` (97 landmarks, 271 `#` models, 140 theatre models, four great playhouse
   interiors, URL pattern); `bratislava.test.ts` (12 theatre models, new SND inside and door
   materials, camera view).
