@@ -25,6 +25,8 @@ LANDMARKS = {
     # The round church in Lúky, Petržalka, next to Lidl Lúky juh
     "kostolluky": 1010138,
     "kamzik": 1054591,
+    # Tyršovo námestie and the high-rise cluster along Einsteinova, Petržalka
+    "tyrsovo": 1012486, "ebc": 1012506, "spectrum": 1012465, "fuxova": 1012474, "vodotika": 1014139,
 }
 CORE = [
     (17.1055, 48.1402, 17.1106, 48.1424),  # Hviezdoslavovo námestie and the streets to the river

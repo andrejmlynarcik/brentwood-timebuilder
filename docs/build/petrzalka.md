@@ -1,0 +1,187 @@
+# Tyršovo námestie, the Einsteinova high-rises and the Šustekova terrace slab (Petržalka)
+
+Built in December 2026. This batch adds the riverside square at the Petržalka end of Most SNP,
+the high-rise cluster along Einsteinova toward the D1 motorway, and the first hand-made sample
+of Petržalka's panel slabs with a long terrace podium (the Šustekova block).
+
+## Landmarks (own card, story and photo)
+
+| id | plot | name | height | model | triangles | compressed |
+| --- | --- | --- | --- | --- | --- | --- |
+| `tyrsovo` | 1012486 | Tyršovo námestie | 8 m | `ba_tyrsovo.glb` | 10,604 | 96 kB |
+| `ebc` | 1012506 | Einsteinova Business Center | 56 m | `ba_ebc.glb` | 2,649 | 30 kB |
+| `spectrum` | 1012465 | Spectrum Tower | 67 m | `ba_spectrum.glb` | 3,088 | 36 kB |
+| `fuxova` | 1012474 | Fuxova Residences | 78 m | `ba_fuxova.glb` | 11,134 | 121 kB |
+| `vodotika` | 1014139 | Vodotika | 64 m | `ba_vodotika.glb` | 16,757 | 182 kB |
+
+- **Plots and anchor.** Each landmark stands on its existing tile plot; `at` is the plot centre
+  (checked by `bratislava.test.ts`). No tile was rebuilt. The square uses park plot 1012486
+  (`Tyršovo nábrežie`, 10,315 m²), so no building or road is displaced.
+- **Stories.** See the comment above each entry in `src/game/bratislava/landmarks.ts`. Sources:
+  sk.wikipedia.org (`Tyršovo nábrežie (Bratislava)`, `Sad Janka Kráľa`, `TatraCity`),
+  en.wikipedia.org (`List of tallest buildings in Bratislava`), sieberttalas.com and
+  kancelarie.sk (Einsteinova Business Center, Krasovského 14: 18 floors, 2018, ~21,000 m²),
+  spectrumtower.sk, jtre.sk (`byty-fuxova`: 24 floors, 75–78 m, 2018) and bratislavskenoviny.sk
+  ("Ktoré sú najvyššie paneláky…", 6 Feb 2020: Vodotika 64.3 m, 20 floors; Fuxova 75 m, 23
+  floors; Tatra City 72 m, 19 floors). The square's story is checked against the OSM features
+  at Tyršovo nábrežie (parking Tyršák 1 and 2, Tyršák beach, Divadlo Aréna) and the park's
+  history.
+- **No duplicate.** `twins()` passes: names, stories and positions are all distinct. Plot
+  1012465 was previously drawn as the "Ministerstvo školstva SR" government model, a false
+  Overture/OSM match at Spectrum Tower; it was removed from `GOV_SK`/`GOV_NAMES`
+  (`tools/blender/bratislava/gov_lists.py`), its old `ba_1012465.glb` deleted and
+  `docs/build/government.md` corrected from 93 to 92 institutions. The landmark count in
+  `public/data/bratislava/tiles/index.json` was updated by `bun tools/osm/index.ts`.
+
+## Photos (`src/assets/places/bratislava/`, credited in `photos.ts`)
+
+| id | file | author / licence | Commons page |
+| --- | --- | --- | --- |
+| `tyrsovo` | `tyrsovo.jpg` | Paul Korecky, CC BY-SA 2.0 | `File:2017-06-15 SK Bratislava I & Bratislava V, Dunaj, Tyršovo nábrežie (50141711416).jpg` |
+| `ebc` | `ebc.jpg` | Wizzard, CC BY-SA 4.0 | `File:Einsteinova Business Center 01.jpg` |
+| `spectrum` | `spectrum.jpg` | Wizzard, Public domain | `File:Tatra City final 1.jpg` |
+| `fuxova` | `fuxova.jpg` | Wizzard, CC BY-SA 4.0 | `File:Tatra City Einsteinova.jpg` |
+| `vodotika` | `vodotika.jpg` | Wizzard, CC BY-SA 4.0 | `File:Bosákova 02.jpg` |
+
+All five were downloaded as 960 px Wikimedia thumbnails. Model reference photos (not shipped):
+`Einsteinova Business Center 02.jpg`, `Tatra City final 2.jpg`, `Tatra City Einsteinova.jpg`,
+`Bosákova 02.jpg`, `Bosákova 03.jpg`, and the user's drone photo of the Šustekova slab.
+
+## Models
+
+Built by `tools/blender/bratislava/petrzalka.py` (square, towers, EBC block) and
+`tools/blender/bratislava/sustekova.py` (panel terrace slab sample). All are flat-colour
+low-poly meshes drawn from the real tile outlines and exported with `kit.export`, then
+compressed with `gltf-transform optimize --compress meshopt`.
+
+### Tyršovo námestie (`tyrsovo`, plot 1012486), `petrzalka.py: tyrsovo()`
+
+Drawn on the 190 × 62 m park plot: a paved plaza on the real outline with two-colour paving
+bands, a round stone fountain with water disc and eight jets, the Danube promenade on the north
+edge (balustrade posts, glass panels, handrail, lamps, six benches, an avenue of trees), four
+flower beds, an information board "TYRŠOVO NÁMESTIE", three flagpoles with the Slovak
+tricolour, a bus shelter with glass back wall, bench, timetable board and bus-stop pole, five
+bicycle stands, litter bins, a pétanque court with timber kerbs and boules, the Tyršák sand
+beach with seven parasols and loungers, two beach volleyball courts with nets, a wooden beach
+bar with a "TYRŠÁK" sign and pennants, and the Tyršák car park apron to the south (two rows of
+bays, planted islands with trees, payment machine, EV charger, hedge and lamps), with nine
+simple visitors. The model reaches beyond the park plot only where the real car park lies
+(south apron, no building plots). The bus shelter position, paving pattern and furniture are
+designed from OSM features and the square's use, not surveyed.
+
+### Einsteinova Business Center (`ebc`, plot 1012506), `petrzalka.py: tower_ebc()`
+
+55.4 m, 18 floors (Overture height): dark blue-grey curtain wall with pale spandrel bands,
+slim mullions, scattered lit/blind panels, a double-height recessed glazed lobby with dark piers
+and a steel canopy, flat roof with plant, mast and an "EINSTEINOVA BUSINESS CENTER" board.
+
+The rest of the EBC block (not landmarks; keyed by plot id in `models.ts`):
+
+- `ba_1012453.glb` — the long white-tiled office slab (21.9 m, 85 × 40 m footprint): glazed
+  arcade, four ribbon-window floors, white piers, tile seams, flat roof with vents and solar
+  panels, "EINSTEINOVA BUSINESS CENTER" sign and entrance portal on its south front. 3,554
+  triangles, 36 kB.
+- `ba_1012507.glb` — the low glazed café/entrance pavilion (4.2 m) with a floating steel roof
+  slab and "TAKEOFF COFFEE" sign. 488 triangles, 11 kB.
+- `ba_1012524.glb` — Polyfunkčný dom Krasovského 13 (24.2 m, 7 floors): cream walls, shop
+  arcade, loggias with glass balustrades, terracotta accent strips, roof terrace with white
+  penthouse and plant. 3,697 triangles, 44 kB.
+
+### Spectrum Tower (`spectrum`, plot 1012465), `petrzalka.py: spectrum()`
+
+67 m, 20 floors (Overture 67 m / 19 floors; sources 72 m / 20 floors): a dark glass
+curtain-wall base of three storeys above a recessed lobby with dark columns, a projecting white
+collar, then a white upper body of 14 floors whose dark window strips appear in an irregular
+"barcode" pattern, vertical panel joints, a projecting white cornice, recessed glazed penthouse,
+mast and a "SPECTRUM TOWER" board on the short south end. 3,088 triangles, 36 kB.
+
+### Fuxova Residences (`fuxova`, plot 1012474), `petrzalka.py: fuxova()`
+
+78 m, 24 floors (Overture 78 m / 24 floors): white residential tower on its real bent plan, with
+a glazed double-height lobby, continuous projecting balcony slabs and blue glass balustrades on
+both long facades, glazed balcony doors and enclosed loggias behind them, slim white fins, end
+walls with two stacked windows per floor, main entrance portal with canopy and "FUXOVA
+RESIDENCES" sign, white parapet, penthouse, terrace planters and roof plant. 11,134 triangles,
+121 kB (the balconies repeat on 23 floors).
+
+### Vodotika (`vodotika`, plot 1014139), `petrzalka.py: vodotika()`
+
+64.3 m, 20 floors (source 64.3 m / 20 floors; Overture 58 m / 18 floors, tile h 51.3 m — the
+model uses the source height): cream tower on its real 13-point outline, two-storey shopping
+base with glazed shopfronts, sign fascias, orange band and ribbon windows, 18 residential
+floors with projecting balconies, glass balustrades and scattered pastel infill panels, a dark
+glazed centre strip on the long walls, stacked rounded glass-balcony turrets on the two
+southern corners, a white roof parapet, pergola, plant and "VODOTIKA" board. 16,757 triangles,
+182 kB.
+
+### Šustekova panel terrace slab sample (`sustekova.py`)
+
+The sample is the south-east slab row on Šustekova (tall sections 1014084, 1014085, 1014086,
+1014087) with its long podium 1014081. They are ordinary hand-made models keyed by plot id
+("#1014084" etc.), not landmarks, so they have no cards.
+
+- Tall sections: 43.4 m each (16 storeys: 4 m base + 14 floors of 2.8 m), built on each real
+  16.5 × 26 m outline. Both long facades carry a projecting white slab at every floor, loggia
+  bays with orange parapet panels on the first residential floor and pastel panels (cream most
+  often, then pink, blue, green, yellow, peach, white, lilac) above, dark/blue glazing and
+  balcony doors behind them, and white pilasters between bays. The end walls have two stacked
+  windows per floor and white corner piers. The base has service doors, small barred windows,
+  an orange band and a grey plinth. Roof: white parapet, lift machine rooms coloured orange,
+  cream/peach, pink and yellow along the row (as in the drone photo), vents and a mast.
+  4,036–4,064 triangles and 48–49 kB each.
+- Podium 1014081: 4.4 m high on its rounded-ended 13 × 110 m outline: grey plinth, 4 of 10 bays
+  are roller garage doors with steel lintels, the others small shops with glazing, doors, sign
+  boards (generic Slovak shop names: POTRAVINY, TABAK, KVETINY, NOVINY, LEKÁREŇ…), coloured
+  awnings and white fascia. The roof is a paved terrace with a white parapet and trim, three
+  stair bulkheads rising toward the slab, planters with hedges, four potted trees, a timber
+  pergola with table and benches, two drying racks and four solar collectors. 5,032 triangles,
+  44 kB.
+- To replace another block of this kind later: add its tall plot ids with part index 0..n-1 to
+  `SLABS` in `tools/blender/bratislava/sustekova.py` (and its podium plot ids to `PODIUMS`),
+  rebuild those files, compress them into `public/models/` and rerun `register.py`, then the
+  derived tools below. Each section is drawn from its own plot, and patterns use the part
+  index so colours vary along the row.
+
+## Guesses and simplifications
+
+- Tower heights: EBC 55.4 m (Overture), Spectrum 67 m (Overture; sources say 72 m),
+  Fuxova 78 m (Overture; JTRE says 75 m), Vodotika 64.3 m (Bratislavské noviny; Overture gives
+  58 m and the tile says 51.3 m). Floor counts and facade rhythms are approximated from the
+  reference photos.
+- The real Spectrum Tower has a larger, more sculpted overhang and a patchier window pattern;
+  the model keeps its dark glass base, white body, barcode strips and top cornice.
+- Vodotika's rounded corner balconies are stacked cylinders around the two southern corners;
+  the model does not reproduce every notch of the residential floors.
+- Tyršovo námestie: furniture, tree species, the number of parking bays (25 per row) and the
+  beach bar are chosen to fit the plot and the OSM outlines; the bus shelter, pétanque court
+  and signs are plausible additions, not surveyed.
+- Šustekova: the real slab's balcony glazing, exact pastel panel placement and shop names are
+  guessed from the drone photo; the podium's rounded outline follows the Overture footprint.
+  The model follows the tiles, which split the slab into four adjacent sections.
+
+## Rebuilding
+
+```
+# 1. raw GLBs (Blender 5.1)
+blender --background --python tools/blender/bratislava/petrzalka.py -- <raw folder>
+blender --background --python tools/blender/bratislava/sustekova.py -- <raw folder>
+
+# 2. compress into public/models (gltf-transform 4.x CLI)
+gltf-transform optimize <raw>/ba_<name>.glb public/models/ba_<name>.glb --compress meshopt
+
+# 3. register models (writes src/game/bratislava/models.ts)
+python tools/blender/bratislava/register.py
+
+# 4. derived data for Bratislava (CITY=bratislava)
+bun tools/osm/index.ts      # tile landmark counts in tiles/index.json
+bun tools/osm/search.ts     # search.json (new landmark names)
+bun tools/osm/lamps.ts
+bun tools/osm/hidden.ts
+bun tools/osm/forecourts.ts
+bun tools/osm/carparks.ts
+```
+
+Rerunning `lamps.ts` and `carparks.ts` for Bratislava shifted the bays in the car park in front
+of Strečnianska 18 (tile 8_5), so the red Toyota Yaris Cross in `src/game/parked.ts` and the
+coordinates in `src/game/reservedBays.test.ts` were moved to the new first bay
+([17.102669, 48.104488], heading 93.73°).

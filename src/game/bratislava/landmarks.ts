@@ -582,4 +582,65 @@ export const BRATISLAVA_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 194,
     fact: "The television tower on Kamzík hill above Koliba is the tallest building in Bratislava at 194 metres. Its foundation stone was laid in 1967 and it was completed in 1975 to a design by Stanislav Májek, Jakub Tomašák, D. Ferenčík and Juraj Kozák. Two steel lattice pyramids meet around a square concrete core, with platforms above and below a glazed restaurant and viewing floor about 70 metres above the ground. The red-and-white mast carries radio and television transmitters over the city.",
   },
+  // sk.wikipedia.org Tyršovo nábrežie (Bratislava), Sad Janka Kráľa; OSM features at Tyršovo nábrežie (parking, beach, Aréna)
+  {
+    id: "tyrsovo",
+    plot: 1012486,
+    name: "Tyršovo námestie",
+    place: "Petržalka",
+    at: [17.115687, 48.136249],
+    era: "1972",
+    cost: 1800,
+    height: 8,
+    fact: "The square at the Petržalka end of Most SNP is named after Miroslav Tyrš (1832–1884), co-founder of the Sokol gymnastic movement. It opens onto Sad Janka Kráľa, the first public park in Central Europe, and in summer its car park and the Tyršák sand beach fill with visitors walking across the bridge to the Old Town.",
+  },
+  // sieberttalas.com Einsteinova Business Center; kancelarie.sk Krasovského 14; en.wikipedia.org List of tallest buildings in Bratislava
+  {
+    id: "ebc",
+    plot: 1012506,
+    name: "Einsteinova Business Center",
+    place: "Petržalka",
+    at: [17.1148, 48.132549],
+    era: "2018",
+    cost: 3200,
+    height: 56,
+    fact: "Einsteinova Business Center opened in 2018 on Krasovského street, beside Sad Janka Kráľa and a short way from the D1 motorway. Its 18-storey dark glass tower and long white office slab together offer more than 21,000 square metres of lettable space.",
+  },
+  // en.wikipedia.org List of tallest buildings in Bratislava (Spectrum Tower); spectrumtower.sk; sk.wikipedia.org TatraCity
+  {
+    id: "spectrum",
+    plot: 1012465,
+    name: "Spectrum Tower",
+    place: "Petržalka",
+    at: [17.116304, 48.130274],
+    era: "2009",
+    cost: 3000,
+    height: 67,
+    fact: "Spectrum Tower, built as the office tower of the Tatra City complex, was completed in 2009 on Einsteinova. Its 20 storeys rise 67 metres above a dark glass curtain-wall base, with a white upper body whose window strips jump in a barcode pattern, and the OC Relaxx shopping centre sits at its foot.",
+  },
+  // en.wikipedia.org List of tallest buildings in Bratislava (Fuxova Residences); jtre.sk/en/projects/byty-fuxova
+  {
+    id: "fuxova",
+    plot: 1012474,
+    name: "Fuxova Residences",
+    place: "Petržalka",
+    at: [17.118517, 48.1287],
+    era: "2018",
+    cost: 3200,
+    height: 78,
+    fact: "Fuxova Residences were completed in 2018 by JTRE as a 24-storey residential tower of 78 metres on a bent plan, with glassed balconies on both long sides and a roof terrace. It stands by Fuxova street just south of the D1 motorway, in the strip of Petržalka that has grown up along Einsteinova.",
+  },
+  // bratislavskenoviny.sk (najvyššie budovy Petržalky: Polyfunkčný objekt Vodotika 64,3 m, 20 podlaží); OSM way Bosákova 3783/7
+  {
+    id: "vodotika",
+    plot: 1014139,
+    name: "Vodotika",
+    place: "Petržalka",
+    at: [17.121163, 48.128297],
+    era: "2010",
+    cost: 3000,
+    height: 64,
+    fact: "The Vodotika residential complex was completed about 2010 on Bosákova street, next to the Albero furniture store. Its 20-storey tower rises 64.3 metres above a two-storey shopping base, with rounded glass balconies stacked on its corners and a roof pergola.",
+  },
+
 ];

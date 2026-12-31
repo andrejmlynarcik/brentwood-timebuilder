@@ -322,7 +322,7 @@ describe("Bratislava", () => {
     const saf = parse("SAFARIKOVO");
     const gov = parse("GOV_SK");
     expect(saf).toHaveLength(57);
-    expect(gov).toHaveLength(93);
+    expect(gov).toHaveLength(92);
     for (const [name, ids] of [["Safarikovo", saf], ["government", gov]] as const)
       for (const id of ids) {
         expect(plots.has(id), `${name} ${id}`).toBe(true);
@@ -332,6 +332,22 @@ describe("Bratislava", () => {
       }
     // The university, ministry and the already-modelled Palace of Justice are the three anchors.
     for (const id of [1012640, 1012569, 1014673]) {
+      const model = GLB_MODELS[`#${id}`];
+      expect(model, String(id)).toBeDefined();
+      expect(existsSync(`public${model!.url}`), String(id)).toBe(true);
+    }
+  });
+
+  it("models Tyr?ovo n?mestie, the Einsteinova high-rises and the ?ustekova terrace slab", () => {
+    // Landmarks: each has its own model, registered by landmark id.
+    for (const id of ["tyrsovo", "ebc", "spectrum", "fuxova", "vodotika"]) {
+      const model = GLB_MODELS[id];
+      expect(model, id).toBeDefined();
+      expect(existsSync(`public${model!.url}`), id).toBe(true);
+    }
+    // Ordinary hand-made models of the EBC block and the ?ustekova slab + terrace podium, keyed by plot id.
+    for (const id of [1012453, 1012507, 1012524, 1014081, 1014084, 1014085, 1014086, 1014087]) {
+      expect(plots.has(id), String(id)).toBe(true);
       const model = GLB_MODELS[`#${id}`];
       expect(model, String(id)).toBeDefined();
       expect(existsSync(`public${model!.url}`), String(id)).toBe(true);
