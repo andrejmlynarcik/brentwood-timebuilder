@@ -110,21 +110,27 @@ One model for each distinct theatre plot that has its own building, keyed `"#<pl
 churches, stations, shops and department stores) stay with their host, and the landmark plots
 (Royal Albert Hall, Royal Festival Hall, Royal Opera House, National Theatre, Globe, Theatre
 Royal Drury Lane) have their own landmark models. Styles, assigned from the venue's name, area and
-tile height after the latest Mapillary street-level pictures (viewed December 2026, reference only):
+tile height after the latest Mapillary/Street View pictures (viewed December 2026, reference only):
 
-- **westend** (38): Portland-stone playhouses with rusticated ground floors, giant arched
+- **westend** (31): Portland-stone playhouses with rusticated ground floors, giant arched
   first-floor windows and iron balconettes, pilasters, sash windows above, deep cornice,
-  balustraded parapet, projecting lit marquee with bulbs and name, roof plant - Adelphi, Aldwych,
-  Ambassadors, Apollo, Apollo Victoria, Cambridge, Criterion, Dominion, Duchess, Fortune, Garrick,
-  Gielgud, Gillian Lynne, Harold Pinter, His Majesty's, Lyceum, Lyric, Noel Coward, Novello, Palace,
-  Phoenix, Piccadilly, Playhouse, Prince Edward, Prince of Wales, Savoy, Shaftesbury, Sondheim,
-  St Martin's, Trafalgar, Vaudeville, Victoria Palace, Wyndham's, London Palladium, London Coliseum,
-  London Hippodrome, Theatre Royal Haymarket and The Other Palace.
-- **brick** (21): Victorian/Edwardian brick-and-terracotta theatres and halls: stucco ground floor
+  balustraded parapet, projecting lit marquee with bulbs and name, roof plant - Aldwych,
+  Ambassadors, Apollo, Cambridge, Criterion, Duchess, Fortune, Garrick, Gielgud, Gillian Lynne,
+  Harold Pinter, His Majesty's, Lyceum, Lyric, Noel Coward, Novello, Phoenix, Piccadilly, Playhouse,
+  Prince of Wales, Shaftesbury, Sondheim, St Martin's, Trafalgar, Vaudeville, Victoria Palace,
+  Wyndham's, London Palladium, London Coliseum, London Hippodrome, Theatre Royal Haymarket and
+  The Other Palace.
+- **deco** (6): streamlined 1920s-30s West End picture houses / theatres with cream stone or
+  brick-clad blocks, horizontal speed lines, vertical fins, ribbon windows between bands, stepped
+  parapets, bronze-framed glazed entrances and lit marquees - Adelphi, Apollo Victoria, Dominion,
+  Eventim Apollo, Prince Edward and Savoy. Added in the Street View review: the first draft had
+  these six in the classical Portland-stone style, which did not match their Art Deco fronts.
+- **brick** (22): Victorian/Edwardian brick-and-terracotta theatres and halls: stucco ground floor
   with arched openings, terracotta bands, round-arched and sash windows, shaped gable, lit marquee,
-  hipped slate roof - Hackney Empire, Hoxton Hall, Wilton's Music Hall, O2 Academy Brixton, Eventim
-  Apollo, Roundhouse, Coronet, Bush Hall, O2 Empire, EartH, Old Vic, Royal Court, Almeida,
-  Marylebone, Sam Wanamaker Playhouse and others.
+  hipped slate roof - Palace Theatre (reclassified from westend in the review: its front is red
+  brick, not Portland stone), Hackney Empire, Hoxton Hall, Wilton's Music Hall, O2 Academy Brixton,
+  Roundhouse, Coronet, Bush Hall, O2 Empire, EartH, Old Vic, Royal Court, Almeida, Marylebone,
+  Sam Wanamaker Playhouse and others.
 - **modern** (44): post-war/contemporary producing theatres and arts centres with glazed foyers,
   concrete upper floors with ribbon windows, cantilevered canopies and lit name boards - @sohoplace,
   Young Vic, Bush, Canary Wharf Theatre, Hampstead, Kiln, Menier Chocolate Factory, Omnibus, Riverside
@@ -216,3 +222,26 @@ meshopt` only** (never `optimize`), with camera entries in `INTERIOR_VIEWS` in
 - Street View note: designs follow the latest Mapillary street-level pictures (viewed December
   2026, reference only) and open photographs (Wikimedia Commons/Geograph, used with credit for cards
   and reference); no Street View imagery is saved or shipped.
+
+## Street View review (December 2026)
+
+Rechecking the theatre batch against the latest Street View / reference pictures found one big
+exterior mismatch:
+
+- **New Slovak National Theatre** (`ba_newtheatre.glb`): the first exterior wrapped the whole
+  138-vertex plot outline in three rows of classical windows, which read as an old apartment
+  block and buried the entrance. The exterior is now the modern stone-and-glass opera house seen
+  in the reference photo and Street View: mostly blank light-stone wings with a few square
+  windows, the set-back curved glass curtain-wall foyer on the south front toward Pribinova, a
+  deep pale cantilevered canopy with its warm red-brown soffit and the `SLOVENSKE NARODNE
+  DIVADLO` name, the stone fly tower and glazed barrel roof light above, flags and pavement
+  trees. The interior (`NewTheatreInterior`), the enter/exit materials and the meshopt-only
+  compression are unchanged.
+- **London theatre shells**: the six Art Deco venues (Adelphi, Apollo Victoria, Dominion, Eventim
+  Apollo, Prince Edward, Savoy) moved from the Portland-stone `westend` style to a new `deco`
+  style, and the red-brick Palace Theatre moved to `brick`; their seven GLBs were rebuilt.
+- The London great playhouses, the 140 London theatre shells, the 12 Bratislava theatre models
+  and Brookside Theatre were checked against their card photos and street-level references; their
+  placement follows the real plot outlines (no placement changes were needed).
+- The 21 London Thames bridges were corrected separately (centres, lengths and the arch ribs
+  above the parapets); see `docs/build/london.md`.

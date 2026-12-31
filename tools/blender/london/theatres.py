@@ -50,6 +50,9 @@ BRICK = {**BASE, "Wall": "9b5540", "Wall2": "7d4032", "Trim": "e9dec9", "Stone":
          "Terracotta": "bf7150", "Slate": "545c61", "Lead": "687177", "Plinth": "6b5c52", "Marquee": "7a1c22",
          "Warm": "ffdca0", "Gold": "d2a544", "Letters": "f5d689", "Board": "f4efe2", "Red": "9e2b2b", "Iron": "2f3437"}
 BRICK2 = {**BRICK, "Wall": "8a4a3c", "Wall2": "6e3a2f", "Terracotta": "c98363", "Stone": "ddd0b8"}
+DECO = {**PORTLAND, "Wall": "d6c9b4", "Wall2": "b9ab94", "Trim": "f0e8d8", "Stone": "c8bca6", "StoneDk": "9f927d",
+        "Frame": "5d4a35", "Bronze": "6f5436", "Glass": "2f4d5c", "GlassDk": "213743", "GlassBlue": "7397a8",
+        "Marquee": "5b1d22", "Gold": "c9a24a", "Warm": "ffe0a6", "Letters": "f3d789", "Plinth": "6d6359"}
 MODERN = {**BASE, "Wall": "d9d5cc", "Wall2": "bdb8ad", "Trim": "f0ede6", "Stone": "cdc7ba", "StoneDk": "a5a096",
           "Plinth": "7e7a72", "Glass": "2f4f62", "GlassDk": "223a49", "GlassBlue": "7399ad", "Frame": "34393d",
           "Marquee": "1f2a30", "Warm": "ffe2a8", "Letters": "ffffff", "Accent": "b33a32", "Board": "f2efe8",
@@ -373,6 +376,83 @@ def modern(h, p, name, height, seed):
 
 
 # --------------------------------------------------------------------------------------------- hall
+# --------------------------------------------------------------------------------------------- art deco
+def deco(h, p, name, height, seed):
+    """Streamlined 1920s-30s West End picture house / theatre: cream stone or brick-clad block,
+    strong horizontal speed lines, vertical fins, ribbon windows between bands, stepped parapet,
+    bronze-framed glazed entrances and a lit marquee."""
+    z = height - 0.5
+    h.shell("Wall", p, 0, z)
+    walls = h.walls(p)
+    main = max(walls, key=lambda w: w.len)
+    for w in walls:
+        if w.len < 1.0:
+            continue
+        h.pane("Plinth", w, 0, w.len, 0, 0.65, 0.09)
+        # ground-floor shopfront / foyer glazing in bronze frames
+        if w.len > 2.6:
+            h.pane("Frame", w, 0.4, w.len - 0.4, 0.8, 3.65, 0.1)
+            n = max(1, round((w.len - 0.8) / 3.8))
+            bw = (w.len - 0.8) / n
+            for i in range(n):
+                a, b = 0.4 + i * bw, 0.4 + (i + 1) * bw
+                h.pane("GlassDk" if (i + seed) % 3 == 0 else "Glass", w, a + 0.14, b - 0.14, 0.95, 3.55, 0.14)
+                h.pane("Frame", w, a + 0.05, a + 0.14, 0.8, 3.65, 0.17)
+                h.pane("Frame", w, b - 0.14, b - 0.05, 0.8, 3.65, 0.17)
+                h.pane("Bronze", w, (a + b) / 2 - 0.04, (a + b) / 2 + 0.04, 0.95, 3.55, 0.18)
+                h.pane("Warm", w, a + 0.2, b - 0.2, 3.05, 3.45, 0.18) if (i + seed) % 4 == 0 else None
+        # horizontal speed lines and bands
+        for zb in (3.8, 4.45, 7.55, 10.95, 14.35, 17.75):
+            if zb < z - 1.4:
+                if zb in (3.8, 4.45):
+                    h.pane("Trim", w, 0, w.len, zb, zb + 0.2, 0.14)
+                else:
+                    h.pane("StoneDk", w, 0, w.len, zb, zb + 0.08, 0.06)
+        # vertical stone fins
+        nf = max(2, round(w.len / 4.6))
+        for i in range(nf + 1):
+            s = min(max(0.3, w.len * i / nf), w.len - 0.3)
+            h.pane("Trim", w, s - 0.2, s + 0.2, 4.45, z - 0.85, 0.16)
+        # ribbon windows between the bands
+        for z0 in (4.95, 8.3, 11.7, 15.1, 18.5):
+            if z0 + 2.25 > z - 1.25:
+                continue
+            nwin = max(1, round(w.len / 6.5))
+            seg = (w.len - 0.8) / nwin
+            for i in range(nwin):
+                a, b = 0.4 + i * seg, 0.4 + (i + 1) * seg
+                h.pane("Frame", w, a + 0.2, b - 0.2, z0, z0 + 2.15, 0.09)
+                h.pane("GlassDk" if (i + int(z0)) % 4 == 0 else "Glass", w, a + 0.3, b - 0.3, z0 + 0.1, z0 + 2.05, 0.12)
+                h.pane("Frame", w, (a + b) / 2 - 0.035, (a + b) / 2 + 0.035, z0 + 0.1, z0 + 2.05, 0.15)
+        # stepped parapet
+        h.pane("Stone", w, 0, w.len, z - 1.2, z - 0.78, 0.3)
+        h.pane("Trim", w, 0, w.len, z - 0.78, z - 0.46, 0.42)
+        h.pane("StoneDk", w, 0, w.len, z - 0.46, z - 0.22, 0.24)
+        if w.len > 4.5:
+            h.pane("Stone", w, w.len * 0.14, w.len * 0.86, z - 0.05, z + 0.55, 0.16)
+            h.pane("Trim", w, w.len * 0.25, w.len * 0.75, z + 0.55, z + 0.88, 0.2)
+    # ---- main front: bronze-framed glazed entrance, marquee and a tall fin sign
+    w, sc = main, main.len / 2
+    hw = min(2.2, w.len * 0.16)
+    h.pane("Bronze", w, sc - hw - 0.5, sc + hw + 0.5, 0.0, 4.0, 0.2)
+    h.pane("Dark", w, sc - hw, sc + hw, 0.12, 3.55, 0.26)
+    h.pane("GlassDk", w, sc - hw + 0.12, sc + hw - 0.12, 0.22, 3.35, 0.3)
+    h.pane("Warm", w, sc - hw + 0.12, sc + hw - 0.12, 3.45, 3.75, 0.3)
+    for dx in (-hw * 0.55, -0.04, hw * 0.55):
+        if abs(dx) < hw - 0.2:
+            h.pane("Bronze", w, sc + dx - 0.05, sc + dx + 0.05, 0.22, 3.75, 0.34)
+    marquee(h, w, sc, min(2.0, hw + 0.15), name, z0=4.15, high=0.95, depth=1.65, wide_extra=1.45, mat="Marquee", letters="Letters")
+    if w.len > 8.0:
+        # tall projecting fin over the entrance with the house name in gold letters
+        fw = min(2.6, w.len * 0.18)
+        f0, f1 = max(4.6, z - 9.0), min(z - 1.1, 14.5)
+        h.pane("Stone", w, sc - fw, sc + fw, 5.3, f1, 0.34)
+        h.pane("Trim", w, sc - fw - 0.18, sc + fw + 0.18, f1, f1 + 0.35, 0.4)
+        h.pane("Gold", w, sc - fw * 0.55, sc + fw * 0.55, f0 + 1.0, f0 + 1.6, 0.4)
+    roof_flat(h, p, z, rim=0.75, mat="Roof")
+    roof_plant(h, p, z, seed, n=2)
+
+
 def hall(h, p, name, height, seed):
     eave = max(8.6, height - 4.2)
     ztop = height
@@ -549,7 +629,7 @@ def openair(h, p, name, height, seed):
             h.block("WoodDk", (q.x + u.x * 1.0, q.y + u.y * 1.0), u, 0.12, 0.12, 0.0, 1.6)
 
 
-DRAW = {"westend": westend, "brick": brick, "modern": modern, "hall": hall, "small": small, "openair": openair}
+DRAW = {"westend": westend, "brick": brick, "modern": modern, "deco": deco, "hall": hall, "small": small, "openair": openair}
 
 
 def palette(style, pid):
@@ -559,6 +639,8 @@ def palette(style, pid):
         return BRICK2 if pid % 2 else BRICK
     if style == "modern":
         return MODERN2 if pid % 3 == 0 else MODERN
+    if style == "deco":
+        return DECO
     if style == "hall":
         return HALL_BR if pid % 2 else HALL_ST
     if style == "small":
