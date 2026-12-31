@@ -135,17 +135,39 @@ describe("London", () => {
   });
 
   it("has a file for every model, standing on its plot, and every model is reachable in the game", () => {
-    expect(Object.keys(LONDON_MODELS).sort()).toEqual(LANDMARKS.map((l) => l.id).sort());
+    expect(Object.keys(LONDON_MODELS).filter((k) => !k.startsWith("#")).sort()).toEqual(LANDMARKS.map((l) => l.id).sort());
+    expect(Object.keys(LONDON_MODELS).filter((k) => k.startsWith("#"))).toHaveLength(120);
     for (const [key, m] of Object.entries(GLB_MODELS)) {
       expect(existsSync(`public${m.url}`), m.url).toBe(true);
-      expect(m.url, key).toMatch(/^\/models\/lo_[a-z0-9]+\.glb$/);
+      expect(m.url, key).toMatch(/^\/models\/lo_(pub_)?[a-z0-9]+\.glb$/);
       if (key.startsWith("#")) expect(plots.get(Number(key.slice(1)))?.c, key).toEqual(m.at);
     }
     const landmarkPlot = new Map(LONDON_LANDMARKS.map((l) => [l.id, l.plot]));
     for (const [key, m] of Object.entries(LONDON_MODELS)) {
-      const plot = plots.get(landmarkPlot.get(key) ?? -1);
+      const plot = plots.get(key.startsWith("#") ? Number(key.slice(1)) : (landmarkPlot.get(key) ?? -1));
       expect(plot, key).toBeDefined();
       expect(glbModelFor(withLandmark(plot!)), key).toBe(m);
+    }
+  });
+
+  it("models London's hospitals, health centres and government buildings on their own plots", () => {
+    const pubs = Object.entries(GLB_MODELS).filter(([k, m]) => k.startsWith("#") && m.url.includes("/lo_pub_"));
+    expect(pubs).toHaveLength(120);
+    for (const [key, m] of pubs) {
+      const id = Number(key.slice(1));
+      const p = plots.get(id);
+      expect(p, key).toBeDefined();
+      expect(m.url, key).toBe(`/models/lo_pub_${id}.glb`);
+      expect(m.at, key).toEqual(p!.c);
+      expect(m.rotation, key).toBe(0);
+      expect(glbModelFor(withLandmark(p!)), key).toBe(m);
+      expect(existsSync(`public${m.url}`), key).toBe(true);
+    }
+    // the biggest hospitals, courts, departments, town halls and stations of the map are all in the list
+    for (const id of [2019005, 2061251, 2111841, 2189086, 2142910, 2118450, 2118510, 2118021, 2054031, 2164943, 2125819, 2164915]) {
+      const m = GLB_MODELS[`#${id}`];
+      expect(m?.url, String(id)).toBe(`/models/lo_pub_${id}.glb`);
+      expect(glbModelFor(plots.get(id)!), String(id)).toBe(m);
     }
   });
 

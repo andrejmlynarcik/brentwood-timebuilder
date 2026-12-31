@@ -57,10 +57,12 @@ Tower Hamlets, Southwark, Lambeth, Kensington & Chelsea and Hammersmith & Fulham
 
 ### Not yet in the London data
 
+- London **universities and schools** are still drawn by the ordinary British house shader (not
+  hand-modelled in a London batch yet).
 - London football clubs/leagues (`src/game/london/leagues.ts` is empty), plus the optional
   dealer, garage, fuel, food-drive, pub, boat, plot-name and parked lists (`ofCity` entries are
-  empty for London). Roads, rail lines, stations, traffic signals, lamps, car parks, hidden
-  spots and the 73 hand-made landmark models are all in place.
+  empty for London). Roads, rail lines and 11 TfL bus routes, stations, traffic signals, lamps,
+  car parks, hidden spots, 73 landmark models and 120 public-building models are all in place.
 
 ## Travel scene
 
@@ -132,6 +134,51 @@ Garden was compressed with **`gltf-transform meshopt` only** (no `optimize`), so
   the map. `london.test.ts` checks the node and door materials in the shipped GLB and the
   camera entry in `glbLayer.ts`.
 
+### Public buildings beyond the landmarks (120 models)
+
+`tools/blender/london/public_buildings.py` models every named hospital, hospice, health centre
+and clinic of the map (**58** plots) and the government buildings (**62** plots: central
+departments, courts, police stations, fire and ambulance stations, town halls, councils and
+jobcentres) from the lists `HEALTH` and `GOVERNMENT` in that file. Each is drawn on its real
+tile outline and height as `lo_pub_<plot>.glb`, keyed `"#<plot>"` in `models.ts` by
+`register.py` (so no landmark card is needed):
+
+- **Health (58):** e.g. Charing Cross Hospital (plot 2019005, 21,667 m²), Homerton Hospital
+  (2199600), Chelsea and Westminster Hospital (2061251), The Royal London Hospital (2189086),
+  University College Hospital (2111841), Evelina London Children's Hospital (2125928), Royal
+  London Dental Hospital (2182212), Royal Free Hospital Pears Building (2082267), plus the
+  Wellington, Portland, Princess Grace, Harley Street, Lister, London Chest, Mildmay, Western
+  Eye, Moorfields, Eastman Dental, National Hospital and Cleveland Clinic buildings, three
+  hospices and 19 health centres/clinics (Waldron, Akerman, Finsbury, Lisson Grove, White City,
+  Lower Clapton, Bermondsey, Walworth, Violet Melchett, etc.).
+- **Government and civic (62):** the Foreign, Commonwealth and Development Office (2118450),
+  Ministry of Defence (2118510), Ministry of Justice (2109559), Home Office (2118021),
+  Department for Education, Transport, Work and Pensions, Energy Security and Net Zero, Health
+  and Social Care, Environment Food and Rural Affairs, International Development, Cabinet
+  Office, Local Government Association, Privy Council Office, Civil Aviation Authority House
+  and Commonwealth Building; the Supreme Court, Central Criminal Court, Inner London Crown
+  Court, Southwark Crown Court, Thames/Westminster/Highbury Corner/Camberwell Green
+  Magistrates' Courts and St Andrew's Courthouse; 12 police buildings (Islington, Charing
+  Cross, Holborn, Wood Street, Kilburn, Bethnal Green, Walworth, Bow Metcall Centre, forensic
+  laboratory, garages, British Transport Police); Lambeth Fire Station and London Fire
+  Brigade; Waterloo, Camden and Homerton Ambulance Stations; Kensington, Tower Hamlets,
+  Hammersmith, Hackney, Camden, Islington and Shoreditch Town Halls and the Old Vestry Hall
+  Chelsea; Southwark, Westminster (Lisson Grove and offices), Camden, Islington, Tower Hamlets
+  and Hammersmith & Fulham councils and council offices; three Jobcentre Plus offices.
+- **Look:** banded storey windows (alternating blue-grey glass), stone/render plinths, cornice,
+  slim facade piers, recessed glazed entrance with canopy, roof plant and a white name board.
+  Style details: blue accent bands, a blue "H" hospital sign and a red "A&E" board for
+  hospitals; six-column portico with entablature and pediment for courts and classical council
+  fronts; a clock tower with four dials, pyramid roof and flagpole for town halls; red folding
+  engine doors and yellow band for fire stations; blue lamp and fascia for police stations;
+  green band and canopy for ambulance stations; brick palettes for older hospitals, hospices
+  and fire stations. 120 GLBs, 3.6 MB compressed (the largest, Charing Cross Hospital, 156 kB);
+  names are the tile names, shortened where the map records a department or trust wing.
+- **Sources and guesses:** outlines and most heights from the London tiles (height is the tile
+  height; departments and hospitals with generic 6–8 m tile heights use the height shown in
+  the lists, mostly the tile height); the architecture is a representative civic/NHS look,
+  not measured elevations. University and school buildings are not in this batch.
+
 ### Guesses and simplifications
 
 - Building outlines and most heights come from the Overture tiles; plots often have a generic
@@ -147,8 +194,9 @@ Garden was compressed with **`gltf-transform meshopt` only** (no `optimize`), so
   mezzanine; the planting, bar and furniture are designed in the spirit of the real garden, not
   surveyed. The lantern roof and open terrace are approximations of the real crown.
 - Other buildings in London are drawn by the procedural British house shader from their tile
-  outlines; only the 73 landmarks have GLBs. Hospitals, universities, government offices and
-  other ordinary buildings are not hand-modelled in London yet.
+  outlines; the 73 landmarks and 120 public buildings (hospitals, health centres, government
+  and civic buildings) have GLBs, while universities, schools and the remaining ordinary
+  buildings do not.
 
 ## Landmarks, stories and photos
 
@@ -196,12 +244,13 @@ file.
 
 ## Tests and checks
 
-- `src/game/london/london.test.ts` (11 tests): city id/save/left-hand traffic, 540-tile grid
+- `src/game/london/london.test.ts` (12 tests): city id/save/left-hand traffic, 540-tile grid
   and reachability, real plot ids from 2,000,000, roads/rail/stations, 73 landmarks on real
   plots with models/cards/photos/stories and no duplicates, unique model files, tile landmark
-  counts, 11 TfL bus routes with stops/drives that plan over the roads, meshopt compression on
-  every GLB, Sky Garden interior node/door materials and the `INTERIOR_VIEWS` camera entry, and
-  the eleven bridge rotations and riverside plots.
+  counts, 120 public-building models (58 health, 62 government) on their own plots, 11 TfL bus
+  routes with stops/drives that plan over the roads, meshopt compression on every GLB (193),
+  Sky Garden interior node/door materials and the `INTERIOR_VIEWS` camera entry, and the eleven
+  bridge rotations and riverside plots.
 - `Travel.test.tsx`: six city pairs, train vs flight sheet, both directions, single `onEnd`,
   reduced motion.
 - Run `bun x tsc --noEmit`, `bun x vitest run` and `bun run build`.
