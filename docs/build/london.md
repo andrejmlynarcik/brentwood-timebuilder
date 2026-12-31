@@ -105,7 +105,8 @@ skipping.
 
 ## Models (`public/models/lo_*.glb`)
 
-**83 landmark models and 120 public-building models** (203 `lo_*.glb`, 7.4 MB compressed),
+**83 landmark models, 120 public-building models, 8-10 Moorgate with its lobby and 10 City pubs**
+(214 `lo_*.glb`, 7.7 MB compressed),
 all drawn from the London tile plots and heights with
 `tools/blender/london/`:
 
@@ -227,6 +228,39 @@ tile outline and height as `lo_pub_<plot>.glb`, keyed `"#<plot>"` in `models.ts`
   the lists, mostly the tile height); the architecture is a representative civic/NHS look,
   not measured elevations. University and school buildings are not in this batch.
 
+### 8-10 Moorgate and the pubs round it (11 models, `moorgate.py`, `moorgate_pubs.py`)
+
+- **8-10 Moorgate** (EC2R 6DA, plots 2158518 + 2158520, key `#2158518`): one model over the union of
+  both plots, built from the latest Street View pictures and the published descriptions of the
+  2014 Stanhope / Mitsui Fudosan scheme by Allies & Morrison (eight upper storeys behind a
+  retained Portland-stone front, 136,700 sq ft, let to ING Bank). A nine-storey stone block
+  (35.4 m to the parapet, 38.6 m to the roof): classical sash windows on the lower floors, larger
+  bronze-framed windows above, a double-height glazed reception with bronze mullions, a flat
+  canopy and "8-10 MOORGATE" lettering, lanterns, a set-back sixth-floor terrace with glass
+  balustrade and planters, and a slate mansard with dormers, lead ridges and roof plant. The
+  glowing entrance door opens the **reception lobby** (`MoorgateLobbyInterior` node, `LOI_*`
+  materials): a cutaway double-height room (17.6 m by 18.2 m by 7.4 m) with a stone floor with
+  granite border, brass inlay and rug, an oak-beamed back wall with a bank of four
+  brushed-steel lifts with indicators and call buttons, a stone-and-marble reception desk with
+  monitors, six brass speed gates with glass wings, a mezzanine along the north wall with a
+  glass balustrade, stair and three art panels, a lounge (sofas, armchairs, coffee table,
+  floor lamp), indoor trees, two visitors and the Exit doorway. Exterior 2,522 triangles,
+  interior 2,769; compressed with **`gltf-transform meshopt` only** (no `optimize`) so the
+  node and the Enter/Exit materials survive; `INTERIOR_VIEWS[2158518]` camera
+  `{ eye: [19, -15, 12], target: [-1.2, 0.6, 2.6], yaw: 0, whole: true }`.
+- **Ten pubs round it** (within about 500 m, each on its own tile plot as `lo_tavern_<plot>.glb`,
+  keyed `#<plot>` and named in `plotNames.ts`): The Tokenhouse (2158516), Goldwood (2158477),
+  Phoenix (2158614), Forge (2158566), Old Doctor Butler's Head (2158491), The Cock and Woolpack
+  (2158602), The Counting House (2158632), The Globe (2158731), The Golden Fleece (2152015) and
+  Williamson's Tavern (2151937). Styles: brick Victorian pubs (brown brick, stone bands and
+  sills, sash windows, flower boxes, chimney stacks), modern City bars (pale stone, dark bronze
+  pub front, large glazing) and the Portland-stone banking hall of The Counting House
+  (pilasters, tall windows, timber front). All have a dark painted or timber pub front with
+  big windows and warm transoms, a brass-trimmed fascia with the name, a recessed timber door,
+  a lantern, a hanging sign on a brass bracket, cornice and parapet, and roof plant. 847-2,314
+  triangles, 14-29 KB compressed. Names and styles from OpenStreetMap and the latest Street
+  View pictures (reference only).
+
 ### Guesses and simplifications
 
 - Building outlines and most heights come from the Overture tiles; plots often have a generic
@@ -292,14 +326,15 @@ file.
 
 ## Tests and checks
 
-- `src/game/london/london.test.ts` (12 tests): city id/save/left-hand traffic, 540-tile grid
+- `src/game/london/london.test.ts` (13 tests): city id/save/left-hand traffic, 540-tile grid
   and reachability, real plot ids from 2,000,000, roads/rail/stations, 83 landmarks on real
   plots with models/cards/photos/stories and no duplicates, unique model files, tile landmark
-  counts, 120 public-building models (58 health, 62 government) on their own plots, 11 TfL bus
-  routes with stops/drives that plan over the roads, meshopt compression on every GLB (203),
-  Sky Garden interior node/door materials and the `INTERIOR_VIEWS` camera entry, and the 21
-  bridges (ordered west to east along the river, each at its bridge centre with a riverside
-  card plot and a bearing rotation).
+  counts, 120 public-building models (58 health, 62 government) on their own plots, the ten
+  Moorgate pubs and 8-10 Moorgate's lobby node, door materials and `INTERIOR_VIEWS` camera,
+  11 TfL bus routes with stops/drives that plan over the roads, meshopt compression on every
+  GLB (214), the Sky Garden interior node/door materials and camera entry, and the 21 bridges
+  (ordered west to east along the river, each at its bridge centre with a riverside card plot
+  and a bearing rotation).
 - `Travel.test.tsx`: six city pairs, train vs flight sheet, both directions, single `onEnd`,
   the boarding / journey / offboarding acts and their status lines, the warm-up badge, the
   grace for unfinished map files, and landing on time without Cache Storage.

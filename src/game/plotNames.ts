@@ -215,7 +215,22 @@ const BRENTWOOD: Record<number, string> = {
   123928: "Noka",
   123976: "The New Folly Surgery",
 };
-const PLOT_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_NAMES, london: {} });
+// The City of London: 8-10 Moorgate and the pubs round it (tools/blender/london/moorgate.py,
+// moorgate_pubs.py), named from OpenStreetMap and the latest Street View pictures.
+const LONDON_NAMES: Record<number, string> = {
+  2158518: "8-10 Moorgate",
+  2158516: "The Tokenhouse",
+  2158477: "Goldwood",
+  2158614: "Phoenix",
+  2158566: "Forge",
+  2158491: "Old Doctor Butler's Head",
+  2158602: "The Cock and Woolpack",
+  2158632: "The Counting House",
+  2158731: "The Globe",
+  2152015: "The Golden Fleece",
+  2151937: "Williamson's Tavern",
+};
+const PLOT_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_NAMES, london: LONDON_NAMES });
 
 /** Gives a plot its corrected name, if it has one. An empty name takes a wrong one away. */
 export function withName<P extends Plot>(p: P): P {
