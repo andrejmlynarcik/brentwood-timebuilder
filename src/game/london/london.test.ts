@@ -61,7 +61,7 @@ describe("London", () => {
 
   it("has a tile for every square of its grid, so no land is left as a gap, and all can be reached", () => {
     const have = new Set(files.map((f) => f.tile));
-    expect(files).toHaveLength(540);
+    expect(files).toHaveLength(580);
     for (let c = CITY.grid.first[0]; c <= CITY.grid.last[0]; c++)
       for (let r = CITY.grid.first[1]; r <= CITY.grid.last[1]; r++) expect(have.has(`${c}_${r}`), `${c}_${r}`).toBe(true);
     const left = new Set(files.map((f) => f.tile));
@@ -69,7 +69,7 @@ describe("London", () => {
     for (let t = next.pop(); t; t = next.pop()) if (left.delete(t)) next.push(...neighbours(t));
     expect([...left]).toEqual([]);
     const { tiles } = read<{ tiles: TileInfo[] }>("tiles/index");
-    expect(tiles).toHaveLength(540);
+    expect(tiles).toHaveLength(580);
   });
 
   it("has real plots on every tile, each with its own id, and the map has roads and rail", () => {
@@ -87,7 +87,7 @@ describe("London", () => {
 
   it("has its landmarks on real plots, each with a model, a story and a photo of its own", () => {
     expect(LANDMARKS).toEqual(LONDON_LANDMARKS);
-    expect(LANDMARKS).toHaveLength(83);
+    expect(LANDMARKS).toHaveLength(96);
     expect(new Set(LANDMARKS.map((l) => l.id)).size).toBe(LANDMARKS.length);
     expect(repeats(LONDON_LANDMARKS.map((l) => l.plot))).toEqual([]);
     for (const l of LONDON_LANDMARKS) {
@@ -207,7 +207,7 @@ describe("London", () => {
     expect(BUS_STOPS.size).toBeGreaterThan(400);
     for (const [code, stop] of BUS_STOPS) {
       expect(stop.c[0], `${code} ${stop.name}`).toBeGreaterThanOrEqual(-0.236);
-      expect(stop.c[0], `${code} ${stop.name}`).toBeLessThanOrEqual(-0.024);
+      expect(stop.c[0], `${code} ${stop.name}`).toBeLessThanOrEqual(-0.004);
       expect(stop.c[1], `${code} ${stop.name}`).toBeGreaterThanOrEqual(51.462);
       expect(stop.c[1], `${code} ${stop.name}`).toBeLessThanOrEqual(51.559);
       expect(stop.name.length, code).toBeGreaterThan(1);

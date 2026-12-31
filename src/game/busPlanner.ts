@@ -64,7 +64,9 @@ export function planner(g: Graph) {
     const out = [...found.values()]
       .map(({ d, ...s }) => ({ ...s, cost: s.cost + (d - nearest) * FURTHER_COST }))
       .sort((a, b) => a.cost - b.cost)
-      .slice(0, 5);
+      // Up to eight stretches: a stop in a bus station or turning circle may need a service road
+      // beyond the five cheapest main-road arcs to be reached on the way round (e.g. route 15 at Blackwall).
+      .slice(0, 8);
     spots.set(`${tram}${code}`, out);
     return out;
   };
