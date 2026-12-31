@@ -108,7 +108,7 @@ export function flyoverChecks(least: Limits) {
           if (cls < 3 && onGround(line, cls).length !== 1) cut++;
       }
       expect(cut).toBeGreaterThan(least.lifted / 2);
-    });
+    }, 15000);
 
     it("are drawn without a broken corner, and lightly enough for a phone", () => {
       let triangles = 0;

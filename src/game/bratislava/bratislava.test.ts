@@ -249,6 +249,28 @@ describe("Bratislava", () => {
     }
   });
 
+  it("models every building around Racianske myto, Trnavske myto and OC Central", () => {
+    const file = readFileSync("tools/blender/bratislava/trnavska_list.py", "utf8");
+    const start = file.indexOf("TRNAVSKA = [");
+    const end = file.indexOf("\n]", start);
+    const ids = file
+      .slice(start, end)
+      .split("\n")
+      .filter((line) => /^\s{4}\d/.test(line))
+      .flatMap((line) => [...line.matchAll(/\d+/g)].map((x) => Number(x[0])));
+    expect(ids).toHaveLength(99);
+    for (const id of ids) {
+      expect(plots.has(id), String(id)).toBe(true);
+      const model = GLB_MODELS[`#${id}`];
+      expect(model, String(id)).toBeDefined();
+      expect(existsSync(`public${model!.url}`), String(id)).toBe(true);
+    }
+    // OC Central itself already had a model before this batch.
+    const central = GLB_MODELS["#1022103"];
+    expect(central?.url).toBe("/models/ba_1022103.glb");
+    expect(existsSync("public/models/ba_1022103.glb")).toBe(true);
+  });
+
   it("has a bakery and drive-thrus that can be bought and run", () => {
     const [bakery] = Object.keys(BRATISLAVA_BAKERIES).map((id) => withFood(plots.get(Number(id))!));
     expect(bakery).toMatchObject({ k: "shop", n: "Petržalská pekáreň" });
