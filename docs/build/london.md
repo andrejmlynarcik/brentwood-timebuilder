@@ -3,16 +3,20 @@
 Built in December 2026. London is the third playable city, reached by **train from Brentwood**
 and by **flight from Bratislava** (and the other way round). The map covers Central London and
 its inner ring: the City of London and Westminster, plus Camden, Islington, Hackney,
-Tower Hamlets, Southwark, Lambeth, Kensington & Chelsea and Hammersmith & Fulham.
+Tower Hamlets, Southwark, Lambeth, Kensington & Chelsea and Hammersmith & Fulham, and since
+December 2026 east to Poplar, Blackwall, Canary Wharf and the Isle of Dogs.
 
 ## Map data (`public/data/london/`)
 
-- **Extract and box:** Overture Maps extract for `bbox = (-0.236, 51.462, -0.024, 51.559)`
-  (212,270 buildings, 108,049 road segments, 284,501 places), configured in
-  `tools/osm/cities.py` (`london`).
+- **Extract and box:** Overture Maps extract for `bbox = (-0.236, 51.462, -0.004, 51.559)`
+  (226,667 buildings, 119,981 road segments, 297,283 places), configured in
+  `tools/osm/cities.py` (`london`). The eastern edge moved from -0.024 to -0.004 in December
+  2026 to take in Canary Wharf and the Isle of Dogs (columns 27 and 28, the old grid ended at
+  lon -0.020).
 - **Grid:** `west=-236000, south=51462000, stepLon=8000, stepLat=5000, first=[0,0],
-  last=[26,19], kx=69300` — 27 x 20 = **540 tiles**, written to `public/data/london/tiles`
-  (63 MB, **218,032 plots**). Plot ids start at **2,000,000** so no id means two plots.
+  last=[28,19], kx=69300` — 29 x 20 = **580 tiles**, written to `public/data/london/tiles`
+  (67.8 MB, **233,034 plots**; the 218,032 old plots kept their ids, 15,002 are new, next id
+  2,233,034). Plot ids start at **2,000,000** so no id means two plots.
 - **Pipeline:** `python tools/osm/tiles.py <folder>` (with `CITY=london`; `tiles.py` falls back
   to storey heights and floors where Overture lacks them), `bun tools/osm/index.ts`,
   `python tools/osm/network.py <folder>`, then `bun tools/osm/{lamps,hidden,forecourts,carparks,search}.ts`.
@@ -20,9 +24,14 @@ Tower Hamlets, Southwark, Lambeth, Kensington & Chelsea and Hammersmith & Fulham
   `tools/osm/london/bus_lines.txt` (then `bun tools/osm/drives.ts` plans them over the roads);
   `index.ts` adds the British building style (`style: "british"`, see `src/components/game/houses`)
   and left-hand traffic (`hand: 1`).
-- **Files:** `index.json`, `network.json` (41,681 roads, 5,670 signals), `lamps.json` (70,521),
-  `carparks.json` (39,994 bays in 2,832 of 3,030 parks), `search.json` (37,159 names, 73
-  landmarks, 160 stations), `tiles/*.json`.
+- **Files:** `index.json`, `network.json` (45,081 roads, 6,138 signals), `lamps.json` (75,604),
+  `carparks.json` (39,978 bays in 2,833 of 3,030 parks), `search.json` (39,180 names, 96 landmarks, 178 stations),
+  `tiles/*.json`.
+- **East extension (December 2026):** after regenerating the tiles and network for the wider
+  box, 16 bus stops that were missing now exist (Poplar, Blackwall, Bow, Deptford Bridge), so
+  the bus lines carry 620 stops on 11 routes and routes 8, 15 and 453 run further. Route 15's
+  round trip at Blackwall needed `busPlanner.ts` to keep up to eight candidate road arcs per stop
+  (it was five), so the last stop of the loop can be reached round the bus-station road.
 - **City entry:** `LONDON` in `src/game/city.ts` (`saveKey: "build-london-v1"`,
   `station: "London Liverpool Street"`, `airport: "London Heathrow" (LHR)`, `startMoney: 600`,
   `currency: "£"`), `TRAIN_LINE` = "London Underground", `RANK_STATION` = "Charing Cross
@@ -62,7 +71,8 @@ Tower Hamlets, Southwark, Lambeth, Kensington & Chelsea and Hammersmith & Fulham
 - London football clubs/leagues (`src/game/london/leagues.ts` is empty), plus the optional
   dealer, garage, fuel, food-drive, pub, boat, plot-name and parked lists (`ofCity` entries are
   empty for London). Roads, rail lines and 11 TfL bus routes, stations, traffic signals, lamps,
-  car parks, hidden spots, 73 landmark models and 120 public-building models are all in place.
+  car parks, hidden spots, 96 landmark models, 120 public-building models, 8-10 Moorgate and
+  the ten pubs round it (227 `lo_*.glb`) are all in place.
 
 ## Travel scene
 
@@ -105,10 +115,11 @@ skipping.
 
 ## Models (`public/models/lo_*.glb`)
 
-73 hand-made models (3.4 MB compressed), all drawn from the London tile plots and heights with
-`tools/blender/london/`:
+**96 landmark models, 120 public-building models, 8-10 Moorgate with its lobby and 10 City pubs**
+(227 `lo_*.glb`, 8.1 MB compressed),
+all drawn from the London tile plots and heights with `tools/blender/london/`:
 
-- `landmark_specs.py` — which plot/kind/name each of the 73 landmarks uses, bridge centres and
+- `landmark_specs.py` — which plot/kind/name each of the 96 landmarks uses, bridge centres and
   rotations.
 - `landmarks.py` — custom builders for 61 landmarks (Big Ben, Parliament, Westminster Abbey,
   Buckingham Palace, Westminster Cathedral, White Tower, St Paul's, Shard, Gherkin, Leadenhall,
@@ -121,15 +132,36 @@ skipping.
   Royal Albert Hall, Tate Britain, Battersea Power Station, Fulham Palace, Kensington Palace,
   London Eye, County Hall, Royal Festival Hall, National Theatre, Tate Modern, Globe, HMS
   Belfast, and several others).
-- `bridges.py` — the eleven central Thames bridges (Tower, London, Westminster, Millennium,
-  Waterloo, Blackfriars, Southwark, Lambeth, Vauxhall, Chelsea, Albert), modelled at their bridge
-  centres and turned along the real crossings. Bridge bearings were taken from the OSM bridge
-  ways ([tower 22.8°, London 12.5°, Westminster 92.6°, Millennium 2.2°, Waterloo 150.8°,
-  Blackfriars 1.1°, Southwark 20.4°, Lambeth 99.5°, Vauxhall 125.5°, Chelsea 173.0°, Albert
-  -17.3°]), since the road network carries no deck across the water at some crossings. Decks sit
-  just above water level with parapets, piers, arches/cables, lamps and, for Tower Bridge, its
-  Gothic towers, high walkways and blue chains.
+- `bridges.py` — **all 21 Thames crossings inside the London tiles**, modelled at their bridge
+  centres and turned along the real crossings: the original eleven central road and foot
+  bridges (Tower, London, Westminster, Millennium, Waterloo, Blackfriars, Southwark, Lambeth,
+  Vauxhall, Chelsea, Albert) plus the ten western and railway crossings added in December 2026:
+  - **Hammersmith Bridge** (green suspension bridge, stone towers, opened 1887),
+  - **Putney Bridge** (five stone arches, 1886) and **Battersea Bridge** (five brick arches, 1890),
+  - **Wandsworth Bridge** (three-span steel and concrete bridge of 1940),
+  - **Grosvenor Railway Bridge** (251 m of brick arches carrying nine tracks, 1860/1960s),
+  - **Cannon Street Railway Bridge** (221 m, brick piers and plate girders, ten tracks, 1866),
+  - **Blackfriars Railway Bridge** (270 m, green bridge with Blackfriars station's glazed
+    platforms and white-ribbed roof across it, 1886),
+  - **Fulham Railway Bridge** (305 m green lattice girder bridge with a rail deck and footpath
+    on the downstream side, 1889) and **Battersea Railway Bridge (Cremorne Bridge)** (243 m
+    brick arches, rail deck and footpath, 1863),
+  - **Hungerford Bridge and the Golden Jubilee Bridges** (a 14 m steel truss rail bridge on
+    stone piers flanked by two cable-stayed footbridges with white leaning masts and stays,
+    1864 / 2002).
+  Bridge centres are where each OSM bridge way crosses the OSM river centreline, and rotations
+  are the bearings of those ways, since the road network carries no deck across the water at
+  some crossings:
+  [Hammersmith 33.3°, Putney 35.6°, Fulham Railway 17.2°, Wandsworth 148.9°, Battersea Railway
+  (Cremorne) 120.1°, Battersea 150.4°, Albert -17.3°, Chelsea 173.0°, Grosvenor 0.5°, Vauxhall
+  125.5°, Lambeth 99.5°, Westminster 92.6°, Hungerford 116.0°, Waterloo 150.8°, Blackfriars 1.1°,
+  Blackfriars Railway 0.5°, Millennium 2.2°, Southwark 20.4°, Cannon Street Railway 4.8°, London
+  12.5°, Tower 22.8°].
+  Road decks sit just above water level with parapets, piers, arches/cables and lamps; railway
+  decks carry ballast, rails and sleepers between plate girders (Hungerford has a steel truss).
+  Tower Bridge keeps its Gothic towers, high walkways and blue chains.
 - `skygarden.py` — 20 Fenchurch Street (plot 2165028): see below.
+- `canarywharf.py` — the 13 Canary Wharf and Isle of Dogs models (see below).
 - `register.py` — writes `src/game/london/models.ts` from the specs and plot centres:
   `LONDON_MODELS[id] = { url, at, rotation }`. Bridge landmarks use a riverside plot for their
   card/`at`, while the model itself stands at the bridge centre in `models.ts`.
@@ -206,6 +238,81 @@ tile outline and height as `lo_pub_<plot>.glb`, keyed `"#<plot>"` in `models.ts`
   the lists, mostly the tile height); the architecture is a representative civic/NHS look,
   not measured elevations. University and school buildings are not in this batch.
 
+### 8-10 Moorgate and the pubs round it (11 models, `moorgate.py`, `moorgate_pubs.py`)
+
+- **8-10 Moorgate** (EC2R 6DA, plots 2158518 + 2158520, key `#2158518`): one model over the union of
+  both plots, built from the latest Street View pictures and the published descriptions of the
+  2014 Stanhope / Mitsui Fudosan scheme by Allies & Morrison (eight upper storeys behind a
+  retained Portland-stone front, 136,700 sq ft, let to ING Bank). A nine-storey stone block
+  (35.4 m to the parapet, 38.6 m to the roof): classical sash windows on the lower floors, larger
+  bronze-framed windows above, a double-height glazed reception with bronze mullions, a flat
+  canopy and "8-10 MOORGATE" lettering, lanterns, a set-back sixth-floor terrace with glass
+  balustrade and planters, and a slate mansard with dormers, lead ridges and roof plant. The
+  glowing entrance door opens the **reception lobby** (`MoorgateLobbyInterior` node, `LOI_*`
+  materials): a cutaway double-height room (17.6 m by 18.2 m by 7.4 m) with a stone floor with
+  granite border, brass inlay and rug, an oak-beamed back wall with a bank of four
+  brushed-steel lifts with indicators and call buttons, a stone-and-marble reception desk with
+  monitors, six brass speed gates with glass wings, a mezzanine along the north wall with a
+  glass balustrade, stair and three art panels, a lounge (sofas, armchairs, coffee table,
+  floor lamp), indoor trees, two visitors and the Exit doorway. Exterior 2,522 triangles,
+  interior 2,769; compressed with **`gltf-transform meshopt` only** (no `optimize`) so the
+  node and the Enter/Exit materials survive; `INTERIOR_VIEWS[2158518]` camera
+  `{ eye: [19, -15, 12], target: [-1.2, 0.6, 2.6], yaw: 0, whole: true }`.
+- **Ten pubs round it** (within about 500 m, each on its own tile plot as `lo_tavern_<plot>.glb`,
+  keyed `#<plot>` and named in `plotNames.ts`): The Tokenhouse (2158516), Goldwood (2158477),
+  Phoenix (2158614), Forge (2158566), Old Doctor Butler's Head (2158491), The Cock and Woolpack
+  (2158602), The Counting House (2158632), The Globe (2158731), The Golden Fleece (2152015) and
+  Williamson's Tavern (2151937). Styles: brick Victorian pubs (brown brick, stone bands and
+  sills, sash windows, flower boxes, chimney stacks), modern City bars (pale stone, dark bronze
+  pub front, large glazing) and the Portland-stone banking hall of The Counting House
+  (pilasters, tall windows, timber front). All have a dark painted or timber pub front with
+  big windows and warm transoms, a brass-trimmed fascia with the name, a recessed timber door,
+  a lantern, a hanging sign on a brass bracket, cornice and parapet, and roof plant. 847-2,314
+  triangles, 14-29 KB compressed. Names and styles from OpenStreetMap and the latest Street
+  View pictures (reference only).
+
+### Canary Wharf and the Isle of Dogs (13 models, `canarywharf.py`)
+
+Drawn from the new eastern tiles (columns 27-28), each a landmark with a checked Wikipedia
+story and a Commons photo:
+
+- **One Canada Square** (plot 2224766, 235 m): stainless-steel podium and shaft with alternating
+  glass floors, white mullions and bands, a stepped collar, a four-sided pyramid with lighter
+  cladding bands and hip ribs, a lit pyramid lantern, mast and red flag.
+- **8 Canada Square (HSBC)** (2224788, 200 m): glass tower with pale spandrels, a white-framed
+  crown, two roof masts and "HSBC" near the top.
+- **25 Canada Square (Citigroup Centre)** (2224779, 200 m): glass tower with a crown ringed by
+  four tall fins and the red "citi" sign.
+- **One Churchill Place (Barclays)** (2224809, 156 m): glass tower with a sloping wedge crown,
+  light ribs and "BARCLAYS" on the high end.
+- **10 Upper Bank Street** (2224793, 151 m): broad podium with a glass shaft, stepped crown
+  and white corner fins.
+- **25 Bank Street (JPMorgan)** (2220174, 153 m), **40 Bank Street** (2224768, 153 m): glass
+  towers with wedge or set-back crowns, masts and signs.
+- **1 West India Quay** (2220245, 111 m): stone podium, brick hotel wing with sash windows, a
+  slender glass tower and a knife-edge sloping top with aluminium blades.
+- **Crossrail Place** (2224785, 299 m long): stone-and-timber base with ELIZABETH LINE and
+  CROSSRAIL PLACE boards, a glazed barrel vault under a timber diagrid, glazed arches at both
+  ends and the roof garden along the ridge (planting beds, trees, path).
+- **Canary Wharf DLR station** (2220173): raised deck on columns, three tracks with sleepers
+  and rails, four platform strips with yellow edges, a glazed barrel-vault canopy with steel
+  ribs, CANARY WHARF boards and blue DLR roundels at both ends.
+- **Canary Wharf Underground station** (2224767): stone plinth, glazed drum with white ribs, a
+  lofted glass dome and lantern, glazed entrance, CANARY WHARF board and a red-white-blue
+  UNDERGROUND roundel.
+- **Museum of London Docklands** (2216869): brick warehouse with three storeys of sash windows
+  and lintels, stone band, quoins and cornice, parapet roof with lanterns, pedimented
+  MUSEUM OF LONDON DOCKLANDS sign and a timber doorway.
+- **Billingsgate Market** (2224813, 252 m long): brick and steel hall with roller doors, a
+  shallow barrel roof with ribs, ridge lights and smoke vents, and BILLINGSGATE MARKET / FISH
+  MARKET boards.
+
+The outlines and heights are the Overture tiles; the architecture is a representative summary
+of each building from its Commons photo and published description (number of floors, crown
+shape, roof, signage), not a measured elevation: towers use the plot outline inset as their
+shaft (e.g. 4 m for One Canada Square and HSBC, 6-14 m for the others), so the podium covers the
+full tile footprint.
+
 ### Guesses and simplifications
 
 - Building outlines and most heights come from the Overture tiles; plots often have a generic
@@ -215,24 +322,24 @@ tile outline and height as `lo_pub_<plot>.glb`, keyed `"#<plot>"` in `models.ts`
   modelled from the landmark's Wikimedia Commons photo and published descriptions; they are
   recognisable summaries, not measured elevations.
 - Bridge decks sit near water level (0.0–0.16 m) as low-poly slabs; approach roads are not
-  re-graded. Tower Bridge's spans and the eleven bearings are as above; the Millennium Bridge is
+  re-graded. Tower Bridge's spans and the 21 bearings are as above; the Millennium Bridge is
   a 4.6 m footbridge with slim steel rails.
 - The Sky Garden model compresses the real three storeys (35–37) into one 10.4 m cutaway with a
   mezzanine; the planting, bar and furniture are designed in the spirit of the real garden, not
   surveyed. The lantern roof and open terrace are approximations of the real crown.
 - Other buildings in London are drawn by the procedural British house shader from their tile
-  outlines; the 73 landmarks and 120 public buildings (hospitals, health centres, government
+  outlines; the 96 landmarks and 120 public buildings (hospitals, health centres, government
   and civic buildings) have GLBs, while universities, schools and the remaining ordinary
   buildings do not.
 
 ## Landmarks, stories and photos
 
-`src/game/london/landmarks.ts` lists **73 landmarks**, each on its existing tile plot with a
+`src/game/london/landmarks.ts` lists **96 landmarks**, each on its existing tile plot with a
 unique id, name, place, year/era, cost, height and a checked story (sources are in the comment
 above each entry, mostly English Wikipedia articles checked in December 2026). Costs range from
 1,700 (the smaller Thames bridges) to 8,000 (The Shard). They cover Westminster and the river
 (Big Ben, Parliament, Westminster Abbey, Buckingham Palace, Westminster Cathedral, Tower of
-London, Tower Bridge and ten more bridges, London Eye, County Hall, Royal Festival Hall,
+London, Tower Bridge and twenty more bridges, London Eye, County Hall, Royal Festival Hall,
 National Theatre, Tate Modern, Globe, HMS Belfast), the City (St Paul's, Sky Garden, Shard,
 Gherkin, Leadenhall, 22 Bishopsgate, Tower 42, Monument, Mansion House, Bank of England, Royal
 Exchange, Lloyd's, City Hall, Guildhall, St Bride's, Temple Church, Lincoln's Inn), the West End
@@ -240,9 +347,13 @@ and Bloomsbury (Nelson's Column, National Gallery, British Museum, Royal Courts,
 Royal Opera House, British Library, Harrods, Selfridges, Harvey Nichols, Fortnum & Mason, John
 Lewis, Marks & Spencer, Westfield, ten main-line stations), South Kensington and the west
 (Natural History Museum, V&A, Science Museum, Royal Albert Hall, Tate Britain, Battersea Power
-Station, Fulham Palace, Kensington Palace).
+Station, Fulham Palace, Kensington Palace), and Canary Wharf and the Isle of Dogs (One Canada
+Square, 8 Canada Square, 25 Canada Square, One Churchill Place, 10 Upper Bank Street, 25 and 40
+Bank Street, 1 West India Quay, Crossrail Place, Canary Wharf DLR and Underground stations, the
+Museum of London Docklands and Billingsgate Market).
 
-Photos are 73 JPEGs in `src/assets/places/london/<id>.jpg` (960 px, 9.9 MB total), all from
+Photos are 96 JPEGs in `src/assets/places/london/<id>.jpg` (13.5 MB total; the ten bridge
+photos at 1280 px and the 13 Canary Wharf photos at 900 px), all from
 Wikimedia Commons and credited in `src/game/london/photos.ts` with author, licence and the
 Commons file page. Licences are CC BY 4.0/2.0, CC BY-SA 4.0/3.0/2.0, CC0 or public domain; 23
 photos are tall or have their subject at the top and carry `focus: "top"`. Credits include
@@ -253,8 +364,13 @@ Jordiferrer (London Bridge), Tom Arthur (Waterloo Bridge), Paul the Archivist (B
 Bridge), Khamtran (London Eye), Acabashi (Tate Modern, Globe), Alvesgaspar (HMS Belfast), Mark
 Fosh (St Paul's), Colin (Shard, Leadenhall, St Pancras), Paste (Gherkin), The wub (Tower 42,
 Lincoln's Inn, King's Cross), Diliff (V&A, Royal Albert Hall), Elisa.rolle (St Bride's), Paul
-Farmer (Vauxhall Bridge), Christine Matthews (Marks & Spencer, Natural History Museum), Smithr32
-(John Lewis), and others listed in `photos.ts`.
+Farmer (Vauxhall Bridge), Diliff (Hammersmith and Putney Bridges, Canary Wharf Underground
+station), Graeme Kerr (Fulham Railway Bridge), Iridescent (Wandsworth Bridge), GraemeE17
+(Battersea Railway Bridge, public domain), MrsEllacott (Battersea Bridge), Philip Jeffrey
+(Grosvenor Railway Bridge), Acabashi (Hungerford Bridge, Blackfriars Railway Bridge),
+Jordiferrer (Cannon Street Railway Bridge), Christine Matthews (Marks & Spencer, Natural
+History Museum), Smithr32 (John Lewis), mattbuck (One Canada Square), Retignano (HSBC),
+Editor5807 (Citi), Matt Brown (One Churchill Place), and others listed in `photos.ts`.
 
 Model reference photos were the same Commons images; photos are reference only unless saved
 with credit as above.
@@ -271,13 +387,15 @@ file.
 
 ## Tests and checks
 
-- `src/game/london/london.test.ts` (12 tests): city id/save/left-hand traffic, 540-tile grid
-  and reachability, real plot ids from 2,000,000, roads/rail/stations, 73 landmarks on real
+- `src/game/london/london.test.ts` (13 tests): city id/save/left-hand traffic, 580-tile grid
+  and reachability, real plot ids from 2,000,000, roads/rail/stations, 96 landmarks on real
   plots with models/cards/photos/stories and no duplicates, unique model files, tile landmark
-  counts, 120 public-building models (58 health, 62 government) on their own plots, 11 TfL bus
-  routes with stops/drives that plan over the roads, meshopt compression on every GLB (193),
-  Sky Garden interior node/door materials and the `INTERIOR_VIEWS` camera entry, and the eleven
-  bridge rotations and riverside plots.
+  counts, 120 public-building models (58 health, 62 government) on their own plots, the ten
+  Moorgate pubs and 8-10 Moorgate's lobby node, door materials and `INTERIOR_VIEWS` camera,
+  11 TfL bus routes with stops/drives that plan over the roads, meshopt compression on every
+  GLB (227), the Sky Garden interior node/door materials and camera entry, and the 21 bridges
+  (ordered west to east along the river, each at its bridge centre with a riverside card plot
+  and a bearing rotation).
 - `Travel.test.tsx`: six city pairs, train vs flight sheet, both directions, single `onEnd`,
   the boarding / journey / offboarding acts and their status lines, the warm-up badge, the
   grace for unfinished map files, and landing on time without Cache Storage.

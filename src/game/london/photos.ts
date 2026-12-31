@@ -16,6 +16,16 @@ import lambethbridge from "@/assets/places/london/lambethbridge.jpg";
 import vauxhallbridge from "@/assets/places/london/vauxhallbridge.jpg";
 import chelseabridge from "@/assets/places/london/chelseabridge.jpg";
 import albertbridge from "@/assets/places/london/albertbridge.jpg";
+import hammersmithbridge from "@/assets/places/london/hammersmithbridge.jpg";
+import putneybridge from "@/assets/places/london/putneybridge.jpg";
+import fulhamrailwaybridge from "@/assets/places/london/fulhamrailwaybridge.jpg";
+import wandsworthbridge from "@/assets/places/london/wandsworthbridge.jpg";
+import cremornebridge from "@/assets/places/london/cremornebridge.jpg";
+import batterseabridge from "@/assets/places/london/batterseabridge.jpg";
+import grosvenorbridge from "@/assets/places/london/grosvenorbridge.jpg";
+import hungerfordbridge from "@/assets/places/london/hungerfordbridge.jpg";
+import blackfriarsrailwaybridge from "@/assets/places/london/blackfriarsrailwaybridge.jpg";
+import cannonstreetrailwaybridge from "@/assets/places/london/cannonstreetrailwaybridge.jpg";
 import londoneye from "@/assets/places/london/londoneye.jpg";
 import countyhall from "@/assets/places/london/countyhall.jpg";
 import royalfestivalhall from "@/assets/places/london/royalfestivalhall.jpg";
@@ -72,6 +82,19 @@ import tatebritain from "@/assets/places/london/tatebritain.jpg";
 import batterseapower from "@/assets/places/london/batterseapower.jpg";
 import fulhampalace from "@/assets/places/london/fulhampalace.jpg";
 import kensingtonpalace from "@/assets/places/london/kensingtonpalace.jpg";
+import onecanadasquare from "@/assets/places/london/onecanadasquare.jpg";
+import hsbctower from "@/assets/places/london/hsbctower.jpg";
+import cititower from "@/assets/places/london/cititower.jpg";
+import onechurchillplace from "@/assets/places/london/onechurchillplace.jpg";
+import upperbankstreet from "@/assets/places/london/upperbankstreet.jpg";
+import bankstreet25 from "@/assets/places/london/bankstreet25.jpg";
+import bankstreet40 from "@/assets/places/london/bankstreet40.jpg";
+import westindiaquay1 from "@/assets/places/london/westindiaquay1.jpg";
+import crossrailplace from "@/assets/places/london/crossrailplace.jpg";
+import canarywharfdlr from "@/assets/places/london/canarywharfdlr.jpg";
+import canarywharfstation from "@/assets/places/london/canarywharfstation.jpg";
+import museumdocklands from "@/assets/places/london/museumdocklands.jpg";
+import billingsgatemarket from "@/assets/places/london/billingsgatemarket.jpg";
 
 import type { Photo } from "../media";
 
@@ -165,6 +188,56 @@ export const LONDON_PHOTOS: Record<string, Photo> = {
     url: albertbridge,
     credit: "Iridescent, CC BY-SA 3.0",
     page: "https://commons.wikimedia.org/wiki/File:Albert_Bridge_from_Chelsea_Embankment.jpg",
+  },
+  hammersmithbridge: {
+    url: hammersmithbridge,
+    credit: "Diliff, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:Hammersmith_Bridge_1,_London,_UK_-_April_2012.jpg",
+  },
+  putneybridge: {
+    url: putneybridge,
+    credit: "Diliff, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:Putney_Bridge_at_Dusk,_London,_UK_-_Diliff.jpg",
+  },
+  fulhamrailwaybridge: {
+    url: fulhamrailwaybridge,
+    credit: "Graeme Kerr, CC BY 2.5",
+    page: "https://commons.wikimedia.org/wiki/File:FulhamRailwayBridge.jpg",
+  },
+  wandsworthbridge: {
+    url: wandsworthbridge,
+    credit: "Iridescent, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:Wandsworth_Bridge.JPG",
+  },
+  cremornebridge: {
+    url: cremornebridge,
+    credit: "GraemeE17, Public domain",
+    page: "https://commons.wikimedia.org/wiki/File:BatterseaRailBridge.jpg",
+  },
+  batterseabridge: {
+    url: batterseabridge,
+    credit: "MrsEllacott, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Battersea_Bridge,_London.jpg",
+  },
+  grosvenorbridge: {
+    url: grosvenorbridge,
+    credit: "Philip Jeffrey, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Grosvenor_Railway_Bridge_-_geograph.org.uk_-_8149088.jpg",
+  },
+  hungerfordbridge: {
+    url: hungerfordbridge,
+    credit: "Acabashi, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Charing_Cross_Station_Golden_Jubilee_Bridges_Hungerford_Bridge_River_Thames_City_of_Westminster_London_01.jpg",
+  },
+  blackfriarsrailwaybridge: {
+    url: blackfriarsrailwaybridge,
+    credit: "Acabashi, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Blackfriars_Railway_Bridge_Blackfriars_Bridge_River_Thames_London_England.jpg",
+  },
+  cannonstreetrailwaybridge: {
+    url: cannonstreetrailwaybridge,
+    credit: "Jordiferrer, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:2017_Cannon_Street_Railway_Bridge.jpg",
   },
   londoneye: {
     url: londoneye,
@@ -463,5 +536,70 @@ export const LONDON_PHOTOS: Record<string, Photo> = {
     url: kensingtonpalace,
     credit: "Colin Smith, CC BY-SA 2.0",
     page: "https://commons.wikimedia.org/wiki/File:Kensington_Palace,_the_South_Front_-_geograph.org.uk_-_287402.jpg",
+  },
+  onecanadasquare: {
+    url: onecanadasquare,
+    credit: "mattbuck (category), CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:London_MMB_S6_Canary_Wharf.jpg",
+  },
+  hsbctower: {
+    url: hsbctower,
+    credit: "Retignano, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:HSBC_Tower_-_September_2012.JPG",
+  },
+  cititower: {
+    url: cititower,
+    credit: "Editor5807, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:Canary_Wharf_Citigroup_Centre_from_the_ground.JPG",
+  },
+  onechurchillplace: {
+    url: onechurchillplace,
+    credit: "Matt Brown, CC BY 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Barclays_Tower.jpg",
+  },
+  upperbankstreet: {
+    url: upperbankstreet,
+    credit: "Mortadella42, CC BY 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:10_Upper_Bank_Street_-_November_2023.jpg",
+  },
+  bankstreet25: {
+    url: bankstreet25,
+    credit: "Danesman1, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:London_-_25_Bank_Street_-_JP_Morgan_building.jpg",
+  },
+  bankstreet40: {
+    url: bankstreet40,
+    credit: "Andrew Dunn, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:40_Bank_Street_Heron_Quay_London.jpg",
+  },
+  westindiaquay1: {
+    url: westindiaquay1,
+    credit: "Secretlondon, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:OneWestIndiaQuay.jpg",
+  },
+  crossrailplace: {
+    url: crossrailplace,
+    credit: "Vanmanyo, CC BY 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Crossrailplace2024.jpg",
+  },
+  canarywharfdlr: {
+    url: canarywharfdlr,
+    credit: "A. Brady, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:CanaryWharfDLRstation.jpg",
+  },
+  canarywharfstation: {
+    url: canarywharfstation,
+    credit: "Diliff, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:Canary_Wharf_Tube_Station_-_July_2009.jpg",
+  },
+  museumdocklands: {
+    url: museumdocklands,
+    credit: "Joyofmuseums, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Museum_of_London_Docklands_-_Joy_of_Museums_(cropped).jpg",
+  },
+  billingsgatemarket: {
+    url: billingsgatemarket,
+    credit: "Jorge Royan, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:London_-_Billingsgate_Fish_Market_-_3190.jpg",
   },
 };

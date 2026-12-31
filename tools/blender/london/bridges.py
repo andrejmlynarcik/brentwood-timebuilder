@@ -1,6 +1,8 @@
-"""The central London bridges: eleven Thames crossings modelled at their real bridge centres.
-The deck sits almost on the map's road level (so cars and buses stay visible on it); parapets,
-piers, lamp standards, arches/cables, and Tower Bridge's towers and walkways rise above it.
+"""London's Thames bridges: all 21 road, rail and foot crossings inside the London tiles, modelled
+at their real bridge centres. The deck sits almost on the map's road level (so cars and buses
+stay visible on it); parapets, piers, lamp standards, arches/cables, rail decks with plate
+girders, and Tower Bridge's towers and walkways rise above it. The Golden Jubilee footbridges and
+their masts flank Hungerford Bridge, and Blackfriars station's glazed roof spans its rail bridge.
 Usage: blender --background --python tools/blender/london/bridges.py -- <raw folder> [ids...]
 Then compress lo_<id>.glb with gltf-transform optimize --compress meshopt and write models.ts.
 Sources and guesses: docs/build/london.md.
@@ -35,7 +37,135 @@ BRIDGES = {
     "vauxhallbridge": dict(L=245, W=27, side="Stone", rail="Metal", arches=5),
     "chelseabridge": dict(L=220, W=22, side="White", rail="Metal", suspension=True),
     "albertbridge": dict(L=216, W=14, side="Cream", rail="Green", suspension=True, ornate=True),
+    # The western and southern Thames crossings added in December 2026. Bearings, lengths and
+    # centres come from the OSM bridge ways where they cross the river (docs/build/london.md).
+    "hammersmithbridge": dict(L=213, W=13, side="Green", rail="Green", suspension=True, tower="Stone"),
+    "putneybridge": dict(L=230, W=15, side="Stone", rail="Metal", arches=5),
+    "fulhamrailwaybridge": dict(L=305, W=9, side="Green", rail="Green", arches=5, raildeck=True, footway=True),
+    "wandsworthbridge": dict(L=217, W=22, side="Stone", rail="Metal", arches=3),
+    "cremornebridge": dict(L=243, W=12, side="Brick", rail="Dark", girder="Metal", arches=4, raildeck=True, footway=True),
+    "batterseabridge": dict(L=239, W=12, side="Brick", rail="Metal", arches=5),
+    "grosvenorbridge": dict(L=251, W=30, side="Brick", rail="Metal", arches=5, raildeck=True),
+    "hungerfordbridge": dict(L=250, W=30, side="Metal", rail="Dark", custom="hungerford"),
+    "blackfriarsrailwaybridge": dict(L=270, W=20, side="Green", rail="Dark", girder="Metal", arches=5, raildeck=True, canopy=True),
+    "cannonstreetrailwaybridge": dict(L=221, W=30, side="Brick", rail="Dark", girder="Metal", arches=5, raildeck=True),
 }
+
+
+def bar(h, mat, a, b, half=0.06):
+    """A thin bar between two 3D points, for cables, stays and truss members."""
+    ax, ay, az = a
+    bx, by, bz = b
+    dy, dz = by - ay, bz - az
+    lyz = math.hypot(dy, dz) or 1.0
+    py, pz = -dz / lyz * half, dy / lyz * half
+    h.solid(mat, [
+        (ax - half, ay - py, az - pz), (ax + half, ay - py, az - pz), (ax + half, ay + py, az + pz), (ax - half, ay + py, az + pz),
+        (bx - half, by - py, bz - pz), (bx + half, by - py, bz - pz), (bx + half, by + py, bz + pz), (bx - half, by + py, bz + pz),
+    ], [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+
+
+def rail_deck(h, L, W, foot=False):
+    """A railway deck: a slab, ballast, rails on sleepers and an optional footpath on one side."""
+    w = W / 2
+    h.box("StoneDk", -w, w, -L / 2, L / 2, 0.0, 0.28)
+    x0 = -w + 0.5
+    x1 = (w - 1.9) if foot else (w - 0.5)
+    h.box("Flat", x0, x1, -L / 2, L / 2, 0.28, 0.38)
+    tracks = max(1, int((x1 - x0) // 3.2))
+    tw = 1.5
+    start = (x0 + x1) / 2 - tracks * tw / 2
+    for t in range(tracks):
+        cx = start + (t + 0.5) * tw
+        for dx in (-0.72, 0.72):
+            h.box("Steel", cx + dx - 0.055, cx + dx + 0.055, -L / 2, L / 2, 0.38, 0.56)
+        for y in range(int(-L / 2) + 3, int(L / 2) - 2, 6):
+            h.box("WoodDk", cx - 1.0, cx + 1.0, y, y + 0.42, 0.36, 0.46)
+    if foot:
+        h.box("Path", w - 1.9, w - 0.46, -L / 2, L / 2, 0.28, 0.36)
+        h.box("Steel", w - 1.94, w - 1.84, -L / 2, L / 2, 1.28, 1.38)
+        for y in range(int(-L / 2) + 4, int(L / 2) - 3, 8):
+            h.box("Metal", w - 1.93, w - 1.85, y - 0.04, y + 0.04, 0.36, 1.3)
+            h.box("Net", w - 1.92, w - 1.86, y + 0.1, y + 7.9, 0.55, 1.28)
+
+
+def girder_sides(h, L, W, side="Metal", rail="Metal", gh=2.6):
+    """Plate girders along both edges of a railway bridge, with flanges and stiffeners."""
+    w = W / 2
+    for sx in (-1, 1):
+        x = sx * (w - 0.2)
+        h.box(side, x - 0.26, x + 0.26, -L / 2, L / 2, 0.15, gh)
+        h.box(rail, x - 0.34, x + 0.34, -L / 2, L / 2, gh - 0.04, gh + 0.16)
+        h.box("Dark", x - 0.32, x + 0.32, -L / 2, L / 2, 0.0, 0.3)
+        for y in range(int(-L / 2) + 5, int(L / 2) - 4, 8):
+            h.box(rail, x - 0.36, x + 0.36, y - 0.14, y + 0.14, 0.3, gh)
+            h.box(side, x - 0.34, x + 0.34, y - 0.3, y + 0.3, gh - 0.05, gh + 0.2)
+
+
+def station_canopy(h, L, W):
+    """Blackfriars station's glazed platforms and shallow roof carried across the railway bridge."""
+    w = W / 2 + 1.0
+    y0, y1 = -L / 2 + 10, L / 2 - 10
+    ze, zr = 6.4, 9.4
+    for sx in (-1, 1):
+        pts = [(0.0, y0, zr), (sx * w, y0, ze), (sx * w, y1, ze), (0.0, y1, zr)]
+        h.face("GlassBlue", pts, (0.0, 0.0, 1.0))
+        h.face("GlassBlue", pts[::-1], (0.0, 0.0, -1.0))
+        # glazed side wall with mullions and posts down to the deck
+        h.box("GlassBlue", sx * w - 0.04, sx * w + 0.04, y0, y1, 1.4, ze)
+        h.box("White", sx * w - 0.14, sx * w + 0.14, y0, y1, ze - 0.12, ze + 0.14)
+        h.box("White", sx * w - 0.1, sx * w + 0.1, y0, y1, 1.3, 1.45)
+        for y in range(int(y0) + 2, int(y1) - 1, 9):
+            h.box("White", sx * (w - 0.1), sx * (w + 0.1), y - 0.13, y + 0.13, 0.3, ze + 0.1)
+            bar(h, "White", (0.0, y, zr + 0.08), (sx * w, y, ze + 0.1), 0.11)
+        for y in (y0, y1):
+            h.face("GlassBlue", [(0.0, y, zr), (w, y, ze), (-w, y, ze)], (0.0, 1.0, 0.0) if y == y0 else (0.0, -1.0, 0.0))
+    h.box("White", -0.12, 0.12, y0, y1, zr - 0.1, zr + 0.18)
+    h.box("Solar", -1.9, 1.9, y0 + 4, y1 - 4, zr + 0.18, zr + 0.34)
+
+
+def hungerford_bridge(h, L, W):
+    """Hungerford railway bridge: a steel truss on stone piers, flanked by the two cable-stayed
+    Golden Jubilee footbridges with their white masts at the Charing Cross (north) end."""
+    w = W / 2
+    rw = 7.0
+    rail_deck(h, L, rw * 2)
+    for sx in (-1, 1):
+        x = sx * (rw - 0.25)
+        h.box("Metal", x - 0.3, x + 0.3, -L / 2, L / 2, 0.2, 1.15)
+        h.box("Dark", x - 0.36, x + 0.36, -L / 2, L / 2, 4.5, 5.0)
+        for y in range(int(-L / 2) + 6, int(L / 2) - 5, 12):
+            h.box("Dark", x - 0.22, x + 0.22, y - 0.2, y + 0.2, 1.15, 4.5)
+            bar(h, "Metal", (x, y + 0.2, 4.6), (x, y + 6.2, 1.15), 0.13)
+            bar(h, "Metal", (x, y + 6.2, 1.15), (x, y + 12.2, 4.6), 0.13)
+    piers(h, L, rw * 2, 5, "Stone", width=3.0)
+    for sx in (-1, 1):
+        x = sx * (w - 2.3)
+        xin, xout = x - 1.8, x + 1.8
+        h.box("Path", xin, xout, -L / 2, L / 2, 0.2, 0.34)
+        for xe in (xin, xout):
+            h.box("Steel", xe - 0.06, xe + 0.06, -L / 2, L / 2, 1.32, 1.44)
+            h.box("Metal", xe - 0.05, xe + 0.05, -L / 2, L / 2, 0.34, 0.52)
+            for y in range(int(-L / 2) + 4, int(L / 2) - 3, 8):
+                h.box("Metal", xe - 0.07, xe + 0.07, y - 0.07, y + 0.07, 0.34, 1.42)
+                h.box("Net", xe - 0.02, xe + 0.02, y + 0.1, y + 7.9, 0.52, 1.32)
+        # the leaning white mast and its fan of stays down to the footbridge deck
+        my = L / 2 - 12.0
+        base = (x - sx * 0.5, my, 0.0)
+        top = (x + sx * 2.6, my + 3.0, 22.0)
+        h.solid("White", [
+            (base[0] - 0.5, base[1] - 0.5, 0.0), (base[0] + 0.5, base[1] - 0.5, 0.0), (base[0] + 0.5, base[1] + 0.5, 0.0), (base[0] - 0.5, base[1] + 0.5, 0.0),
+            (top[0] - 0.2, top[1] - 0.2, top[2]), (top[0] + 0.2, top[1] - 0.2, top[2]), (top[0] + 0.2, top[1] + 0.2, top[2]), (top[0] - 0.2, top[1] + 0.2, top[2]),
+        ], [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
+        h.box("Flood" if "Flood" in h.names else "Gold", top[0] - 0.3, top[0] + 0.3, top[1] - 0.3, top[1] + 0.3, top[2], top[2] + 0.4)
+        for k in range(1, 9):
+            ay = my - k * 12.5
+            if ay < -L / 2 + 4:
+                break
+            f = k / 9.0
+            bar(h, "Steel", (top[0], top[1], top[2] - 1.0 * f), (x, ay, 1.44), 0.055)
+        # back stays from the mast top to the north end
+        bar(h, "Steel", (top[0], top[1], top[2] - 0.6), (x, L / 2 - 2, 1.44), 0.07)
 
 
 def deck(h, L, W, foot=False):
@@ -201,16 +331,31 @@ def draw_bridge(h, lid, o):
     if lid == "towerbridge":
         tower_bridge(h, L, W)
         return
+    if o.get("custom") == "hungerford":
+        hungerford_bridge(h, L, W)
+        return
     foot = o.get("foot", False)
-    deck(h, L, W, foot=foot)
-    parapets(h, L, W, side=o.get("side", "Stone"), rail=o.get("rail", "Metal"), ornate=o.get("ornate", False), foot=foot)
+    rail = o.get("raildeck", False)
+    if rail:
+        rail_deck(h, L, W, foot=o.get("footway", False))
+        girder_sides(h, L, W, side=o.get("girder", o.get("side", "Metal")), rail=o.get("rail", "Metal"))
+        if o.get("footway"):
+            # the girder sits outside the footpath, so re-open the walkway edge as a slim rail
+            h.box("Path", W / 2 - 1.86, W / 2 - 0.5, -L / 2, L / 2, 0.36, 0.4)
+    else:
+        deck(h, L, W, foot=foot)
+        parapets(h, L, W, side=o.get("side", "Stone"), rail=o.get("rail", "Metal"), ornate=o.get("ornate", False), foot=foot)
     if o.get("suspension"):
-        suspension(h, L, W, side=o.get("side", "White"), rail=o.get("rail", "Metal"), ornate=o.get("ornate", False))
+        suspension(h, L, W, side=o.get("tower", o.get("side", "White")), rail=o.get("rail", "Metal"), ornate=o.get("ornate", False))
     elif o.get("arches"):
         piers(h, L, W, o["arches"], o.get("side", "Stone"))
+    elif rail:
+        piers(h, L, W, 3, "StoneDk")
     else:
         # simple stone piers at both ends and two mid-river piers
         piers(h, L, W, 3, "Stone")
+    if o.get("canopy"):
+        station_canopy(h, L, W)
     if o.get("railbridge"):
         # Blackfriars railway side: a second, narrower dark bridge beside the road bridge
         for sx in (-1, 1):

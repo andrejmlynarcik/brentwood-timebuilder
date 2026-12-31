@@ -28,19 +28,14 @@ GLOW_ON = {**GLOW, "Letters": 0.16}
 
 # plot id -> (kind, name / extra)
 JOBS = {
-    # nine-storey panel blocks along Budatínska (Budatínska 65–81, three sections of 77 included)
-    1007676: ("panel", "BUDATÍNSKA 77"), 1007679: ("panel", "BUDATÍNSKA 79"), 1007680: ("panel", "BUDATÍNSKA 81"),
-    1007684: ("panel", "BUDATÍNSKA 83"), 1007673: ("panel", "BUDATÍNSKA 75"), 1007671: ("panel", "BUDATÍNSKA 73"),
-    1007669: ("panel", "BUDATÍNSKA 71"), 1007670: ("panel", "BUDATÍNSKA 69"), 1005182: ("panel", "BUDATÍNSKA 67"),
-    # taller 12-storey blocks behind the row
-    1007672: ("panel", "BUDATÍNSKA 63"), 1007674: ("panel", "BUDATÍNSKA 65/A"),
-    # lower blocks on Lietavská / behind
-    1007567: ("panel", ""), 1007572: ("panel", ""), 1007575: ("panel", ""), 1007577: ("panel", ""), 1007583: ("panel", ""),
-    # services
+    # The panel blocks of Budatínska (77 and its neighbours) are no longer drawn here: they use
+    # the shared concrete panel-block builder in sustekova.py (terrace_tower), like every other
+    # Petržalka slab. This script now only draws the services round them:
     1007675: ("baluarte", "BALUARTE"), 1005181: ("shop", "PRVÁ BRATISLAVSKÁ PEKÁRENSKÁ"),
     1005262: ("nbu", "NÁRODNÝ BEZPEČNOSTNÝ ÚRAD"), 1007549: ("low", "GARÁŽE"), 1005259: ("low", ""),
     1005252: ("low", ""), 1005260: ("low", ""), 1005263: ("low", ""), 1007551: ("low", ""), 1007677: ("low", "TS 665"),
 }
+
 
 
 def panel_block(h, s, name=""):
@@ -78,11 +73,9 @@ def panel_block(h, s, name=""):
                 for i in range(NB):
                     s0, s1 = w.len * i / NB, w.len * (i + 1) / NB
                     sc = (s0 + s1) / 2
-                    col = ("Wall", "Wall", "White", "Wall2", "PastelBlue", "PastelGreen", "PastelYellow", "Pink", "PastelPeach")[
-                        hsh(s["id"], i if w.n.x > 0 else i + 40, f, 5) % 9
-                    ]
-                    if f == 0:
-                        col = "Wall2"
+                    # One calm colour for the whole block, as the renovated Budatínska panel blocks
+                    # are clad in a single pale plaster: no scattered pastel panels per bay or floor.
+                    col = "Wall" if f else "Wall2"
                     h.pane(col, w, s0 + 0.22, s1 - 0.22, z0 + 0.06, z0 + 1.02, 0.8)
                     h.pane("White", w, s0 + 0.16, s1 - 0.16, z0 + 1.02, z0 + 1.1, 0.84)
                     zb, zt = z0 + 0.12, z1 - 0.38
@@ -108,7 +101,7 @@ def panel_block(h, s, name=""):
     h.ring("White", p.exterior.coords[:], 0, 0.35, H - 0.25, H + 0.72)
     h.lid("Roof", p, H)
     c = p.representative_point()
-    h.box(["Accent", "PastelPeach", "PastelYellow", "White"][s["id"] % 4], c.x - 2.6, c.x + 2.2, c.y - 2.0, c.y + 2.0, H, H + 2.7)
+    h.box("Wall2", c.x - 2.6, c.x + 2.2, c.y - 2.0, c.y + 2.0, H, H + 2.7)
     h.box("Trim", c.x - 2.85, c.x + 2.45, c.y - 2.25, c.y + 2.25, H + 2.7, H + 2.96)
     for k in range(2):
         h.prism("Vent", h.ngon(6, 0.38, c.x + (-2.8, 2.8)[k], c.y + (4.5, -4.5)[k]), H, H + 1.0)

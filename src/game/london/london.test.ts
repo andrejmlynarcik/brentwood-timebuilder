@@ -61,7 +61,7 @@ describe("London", () => {
 
   it("has a tile for every square of its grid, so no land is left as a gap, and all can be reached", () => {
     const have = new Set(files.map((f) => f.tile));
-    expect(files).toHaveLength(540);
+    expect(files).toHaveLength(580);
     for (let c = CITY.grid.first[0]; c <= CITY.grid.last[0]; c++)
       for (let r = CITY.grid.first[1]; r <= CITY.grid.last[1]; r++) expect(have.has(`${c}_${r}`), `${c}_${r}`).toBe(true);
     const left = new Set(files.map((f) => f.tile));
@@ -69,7 +69,7 @@ describe("London", () => {
     for (let t = next.pop(); t; t = next.pop()) if (left.delete(t)) next.push(...neighbours(t));
     expect([...left]).toEqual([]);
     const { tiles } = read<{ tiles: TileInfo[] }>("tiles/index");
-    expect(tiles).toHaveLength(540);
+    expect(tiles).toHaveLength(580);
   });
 
   it("has real plots on every tile, each with its own id, and the map has roads and rail", () => {
@@ -87,7 +87,7 @@ describe("London", () => {
 
   it("has its landmarks on real plots, each with a model, a story and a photo of its own", () => {
     expect(LANDMARKS).toEqual(LONDON_LANDMARKS);
-    expect(LANDMARKS).toHaveLength(73);
+    expect(LANDMARKS).toHaveLength(96);
     expect(new Set(LANDMARKS.map((l) => l.id)).size).toBe(LANDMARKS.length);
     expect(repeats(LONDON_LANDMARKS.map((l) => l.plot))).toEqual([]);
     for (const l of LONDON_LANDMARKS) {
@@ -136,11 +136,15 @@ describe("London", () => {
 
   it("has a file for every model, standing on its plot, and every model is reachable in the game", () => {
     expect(Object.keys(LONDON_MODELS).filter((k) => !k.startsWith("#")).sort()).toEqual(LANDMARKS.map((l) => l.id).sort());
-    expect(Object.keys(LONDON_MODELS).filter((k) => k.startsWith("#"))).toHaveLength(120);
+    expect(Object.keys(LONDON_MODELS).filter((k) => k.startsWith("#"))).toHaveLength(131);
     for (const [key, m] of Object.entries(GLB_MODELS)) {
       expect(existsSync(`public${m.url}`), m.url).toBe(true);
-      expect(m.url, key).toMatch(/^\/models\/lo_(pub_)?[a-z0-9]+\.glb$/);
-      if (key.startsWith("#")) expect(plots.get(Number(key.slice(1)))?.c, key).toEqual(m.at);
+      expect(m.url, key).toMatch(/^\/models\/lo_(pub_|tavern_)?[a-z0-9]+\.glb$/);
+      // 8-10 Moorgate (key #2158518) is one model over plots 2158518 and 2158520, so it stands at
+      // the centroid of the two plots, not at the centre of the first alone.
+      if (key === "#2158518")
+        expect(Math.hypot((m.at[0] - plots.get(2158518)!.c[0]) * 69300, (m.at[1] - plots.get(2158518)!.c[1]) * 110540), key).toBeLessThan(20);
+      else if (key.startsWith("#")) expect(plots.get(Number(key.slice(1)))?.c, key).toEqual(m.at);
     }
     const landmarkPlot = new Map(LONDON_LANDMARKS.map((l) => [l.id, l.plot]));
     for (const [key, m] of Object.entries(LONDON_MODELS)) {
@@ -171,25 +175,34 @@ describe("London", () => {
     }
   });
 
-  it("models the eleven central Thames bridges at their bridge centres, turned along the river crossings", () => {
+
+  it("models all 21 Thames bridges at their bridge centres, turned along the river crossings", () => {
+    // every road, rail and foot crossing of the Thames inside the London tiles, west to east
     const bridges = [
-      "towerbridge", "londonbridge", "westminsterbridge", "millenniumbridge", "waterloobridge", "blackfriarsbridge",
-      "southwarkbridge", "lambethbridge", "vauxhallbridge", "chelseabridge", "albertbridge",
+      "hammersmithbridge", "putneybridge", "fulhamrailwaybridge", "wandsworthbridge", "cremornebridge",
+      "batterseabridge", "albertbridge", "chelseabridge", "grosvenorbridge", "vauxhallbridge", "lambethbridge",
+      "westminsterbridge", "hungerfordbridge", "waterloobridge", "blackfriarsbridge", "blackfriarsrailwaybridge",
+      "millenniumbridge", "southwarkbridge", "cannonstreetrailwaybridge", "londonbridge", "towerbridge",
     ];
+    expect(Object.keys(LONDON_MODELS).filter((id) => bridges.includes(id))).toHaveLength(21);
     for (const id of bridges) {
       const m = LONDON_MODELS[id]!;
       const l = LONDON_LANDMARKS.find((x) => x.id === id)!;
       expect(m, id).toBeDefined();
-      expect(Math.abs(m.rotation), id).toBeGreaterThan(0.5);
+      // Grosvenor and Blackfriars Railway run almost due north across the river (0.5°)
+      expect(Math.abs(m.rotation), id).toBeGreaterThanOrEqual(0.4);
       expect(Math.abs(m.rotation), id).toBeLessThanOrEqual(180);
       // the bridge centre (where the model stands) is on the river between the two banks
-      expect(m.at[0], id).toBeGreaterThan(-0.18);
+      expect(m.at[0], id).toBeGreaterThan(-0.236);
       expect(m.at[0], id).toBeLessThan(-0.06);
-      expect(m.at[1], id).toBeGreaterThan(51.47);
+      expect(m.at[1], id).toBeGreaterThan(51.462);
       expect(m.at[1], id).toBeLessThan(51.52);
-      // the landmark's card sits on the riverside plot that opens it
+      // the landmark's card sits on the riverside plot that opens it, within reach of its bridge
       expect(plots.has(l.plot), id).toBe(true);
     }
+    // the new ones are in order west to east along the river
+    const x = bridges.map((id) => LONDON_MODELS[id]!.at[0]);
+    expect(x).toEqual([...x].sort((a, b) => a - b));
     for (const id of Object.keys(LONDON_MODELS)) if (!bridges.includes(id)) expect(LONDON_MODELS[id]!.rotation, id).toBe(0);
   });
 
@@ -198,7 +211,7 @@ describe("London", () => {
     expect(BUS_STOPS.size).toBeGreaterThan(400);
     for (const [code, stop] of BUS_STOPS) {
       expect(stop.c[0], `${code} ${stop.name}`).toBeGreaterThanOrEqual(-0.236);
-      expect(stop.c[0], `${code} ${stop.name}`).toBeLessThanOrEqual(-0.024);
+      expect(stop.c[0], `${code} ${stop.name}`).toBeLessThanOrEqual(-0.004);
       expect(stop.c[1], `${code} ${stop.name}`).toBeGreaterThanOrEqual(51.462);
       expect(stop.c[1], `${code} ${stop.name}`).toBeLessThanOrEqual(51.559);
       expect(stop.name.length, code).toBeGreaterThan(1);
@@ -225,6 +238,34 @@ describe("London", () => {
       for (const t of p.trips) expect(t.halts.length, p.route.no).toBeGreaterThan(10);
     }
   }, 30_000);
+
+  it("models 8-10 Moorgate with its reception lobby and the ten pubs round it", () => {
+    // 8-10 Moorgate: one model over plots 2158518 and 2158520, at the centroid of both
+    const mo = LONDON_MODELS["#2158518"]!;
+    expect(mo.url).toBe("/models/lo_moorgate.glb");
+    const g = glbJson(mo.url);
+    const nodes = g.nodes.map((n) => n.name);
+    const mats = g.materials.map((m) => m.name);
+    expect(nodes).toContain("lo_moorgate");
+    expect(nodes).toContain("MoorgateLobbyInterior");
+    expect(mats).toContain("LO_EnterGlass");
+    expect(mats).toContain("LO_EnterGlow");
+    expect(mats).toContain("LOI_ExitGlass");
+    expect(mats).toContain("LOI_ExitGlow");
+    // the lobby has a camera view in the game
+    const layer = readFileSync("src/components/game/glbLayer.ts", "utf8");
+    expect(layer).toMatch(/2158518:\s*\{\s*eye:\s*\[[^\]]+\],\s*target:\s*\[[^\]]+\],\s*yaw:/);
+    // the ten nearby pubs, each on its own plot, with its own model and name
+    const pubs = [2158516, 2158477, 2158614, 2158566, 2158491, 2158602, 2158632, 2158731, 2152015, 2151937];
+    const names = readFileSync("src/game/plotNames.ts", "utf8");
+    for (const id of pubs) {
+      const m = LONDON_MODELS[`#${id}`];
+      expect(m?.url, String(id)).toBe(`/models/lo_tavern_${id}.glb`);
+      expect(plots.get(id)?.c, String(id)).toEqual(m!.at);
+      expect(existsSync(`public${m!.url}`), String(id)).toBe(true);
+      expect(names, String(id)).toContain(`${id}: "`);
+    }
+  });
 
   it("compresses every model with meshopt, and keeps the Sky Garden interior and its doors", () => {
     for (const [id, m] of Object.entries(GLB_MODELS)) {

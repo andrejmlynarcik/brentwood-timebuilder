@@ -23,6 +23,19 @@ SPECS = {
     "vauxhallbridge": dict(plot=2117943, kind="bridge_vauxhall", at=[-0.1269, 51.4875], height=16, rotation=125.5),
     "chelseabridge": dict(plot=2092929, kind="bridge_chelsea", at=[-0.1480, 51.4833], height=16, rotation=173.0),
     "albertbridge": dict(plot=2076030, kind="bridge_albert", at=[-0.1664, 51.4825], height=22, rotation=-17.3),
+    # The remaining Thames crossings inside the tiles, west and south of the central eleven.
+    # Bridge centres are where each OSM bridge way crosses the river centreline; rotations are
+    # the OSM way bearings (docs/build/london.md).
+    "hammersmithbridge": dict(plot=2001279, kind="bridge_hammersmith", at=[-0.23041, 51.48818], height=16, rotation=33.3),
+    "putneybridge": dict(plot=2016636, kind="bridge_putney", at=[-0.21310, 51.46694], height=16, rotation=35.6),
+    "fulhamrailwaybridge": dict(plot=2025985, kind="bridge_fulhamrail", at=[-0.20965, 51.46591], height=14, rotation=17.2),
+    "wandsworthbridge": dict(plot=2050485, kind="bridge_wandsworth", at=[-0.18782, 51.46497], height=16, rotation=148.9),
+    "cremornebridge": dict(plot=2067917, kind="bridge_cremorne", at=[-0.17924, 51.47315], height=14, rotation=120.1),
+    "batterseabridge": dict(plot=2068257, kind="bridge_battersea", at=[-0.17256, 51.48117], height=16, rotation=150.4),
+    "grosvenorbridge": dict(plot=2092928, kind="bridge_grosvenor", at=[-0.14768, 51.48461], height=20, rotation=0.5),
+    "hungerfordbridge": dict(plot=2126158, kind="bridge_hungerford", at=[-0.12050, 51.50610], height=16, rotation=116.0),
+    "blackfriarsrailwaybridge": dict(plot=2142717, kind="bridge_blackfriarsrail", at=[-0.10313, 51.50982], height=18, rotation=0.5),
+    "cannonstreetrailwaybridge": dict(plot=2158296, kind="bridge_cannonstreet", at=[-0.09196, 51.50837], height=16, rotation=4.8),
     "londoneye": dict(plot=2125979, kind="eye"),
     "countyhall": dict(plot=2125925, kind="classical_big", name="COUNTY HALL"),
     "royalfestivalhall": dict(plot=2125996, kind="modern_hall", name="ROYAL FESTIVAL HALL"),
@@ -82,4 +95,19 @@ SPECS = {
     "batterseapower": dict(plot=2100118, kind="battersea"),
     "fulhampalace": dict(plot=2016847, kind="palace", name="FULHAM PALACE"),
     "kensingtonpalace": dict(plot=2054360, kind="palace", name="KENSINGTON PALACE"),
+    # Canary Wharf and the Isle of Dogs, in the eastern columns (27-28) added in December 2026.
+    # Drawn by canarywharf.py.
+    "onecanadasquare": dict(plot=2224766, kind="cw_canada_square", height=235),
+    "hsbctower": dict(plot=2224788, kind="cw_hsbc", height=200),
+    "cititower": dict(plot=2224779, kind="cw_citi", height=200),
+    "onechurchillplace": dict(plot=2224809, kind="cw_churchill", height=156),
+    "upperbankstreet": dict(plot=2224793, kind="cw_upperbank", height=151),
+    "bankstreet25": dict(plot=2220174, kind="cw_bank25", height=153),
+    "bankstreet40": dict(plot=2224768, kind="cw_bank40", height=153),
+    "westindiaquay1": dict(plot=2220245, kind="cw_westindia", height=111),
+    "crossrailplace": dict(plot=2224785, kind="cw_crossrail", height=20),
+    "canarywharfdlr": dict(plot=2220173, kind="cw_dlr", height=16),
+    "canarywharfstation": dict(plot=2224767, kind="cw_tube", height=13),
+    "museumdocklands": dict(plot=2216869, kind="cw_museum", height=13),
+    "billingsgatemarket": dict(plot=2224813, kind="cw_billingsgate", height=14),
 }

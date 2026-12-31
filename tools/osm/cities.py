@@ -29,10 +29,10 @@ CITIES = {
         flyover_extra=((17.0393359, 48.1949441),),  # Agátová over the sunken service road in Dúbravka
     ),
     "london": SimpleNamespace(
-        west=-236_000, south=51_462_000, step=(8_000, 5_000), cols=range(0, 27), rows=range(0, 20),
+        west=-236_000, south=51_462_000, step=(8_000, 5_000), cols=range(0, 29), rows=range(0, 20),
         kx=69300, data="public/data/london", first_id=2_000_000,  # unique London ids, no Brentwood collision
         lines="src/game/london/busLines.json", extra="tools/osm/london/extra_plots.json",
-        bbox=(-0.236, 51.462, -0.024, 51.559),
+        bbox=(-0.236, 51.462, -0.004, 51.559),
         merged=(), under=(), below=(), also=(),
     ),
 }
