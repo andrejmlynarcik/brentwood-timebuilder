@@ -8462,6 +8462,18 @@ const BRENTWOOD: Record<string, GlbModel> = {
   "#144375": { url: "/models/ukshop_144375.glb", at: [0.446832, 51.580285], rotation: 0 },
   // SELCO
   "#144388": { url: "/models/ukshop_144388.glb", at: [0.450385, 51.581133], rotation: 0 },
+  // Remaining UK government buildings, drawn by tools/blender/uk_government.py.
+  // Laindon Traffic Police HQ, Romford County Court, Romford Fire Station, the other fire station and Crown Buildings.
+  // Laindon Traffic Police Hq
+  "#137869": { url: "/models/ukgov_137869.glb", at: [0.439537, 51.586706], rotation: 0 },
+  // Romford County Court
+  "#73470": { url: "/models/ukgov_73470.glb", at: [0.187584, 51.582607], rotation: 0 },
+  // Romford Fire Station
+  "#68796": { url: "/models/ukgov_68796.glb", at: [0.181129, 51.593699], rotation: 0 },
+  // Fire Station
+  "#127495": { url: "/models/ukgov_127495.glb", at: [0.408402, 51.582195], rotation: 0 },
+  // Crown Buildings
+  "#67951": { url: "/models/ukgov_67951.glb", at: [0.186363, 51.58103], rotation: 0 },
 };
 export const GLB_MODELS = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_MODELS });
 

@@ -308,6 +308,36 @@ describe("Bratislava", () => {
     expect(existsSync("public/models/ba_1022103.glb")).toBe(true);
   });
 
+  it("models Safarikovo namestie, the Ministry of Interior, the Palace of Justice neighbourhood and the government institutions", () => {
+    const file = readFileSync("tools/blender/bratislava/gov_lists.py", "utf8");
+    const parse = (name: string) => {
+      const start = file.indexOf(`${name} = [`);
+      const end = file.indexOf("\n]", start);
+      return file
+        .slice(start, end)
+        .split("\n")
+        .filter((line) => /^\s{4}\d/.test(line))
+        .flatMap((line) => [...line.matchAll(/\d+/g)].map((x) => Number(x[0])));
+    };
+    const saf = parse("SAFARIKOVO");
+    const gov = parse("GOV_SK");
+    expect(saf).toHaveLength(57);
+    expect(gov).toHaveLength(93);
+    for (const [name, ids] of [["Safarikovo", saf], ["government", gov]] as const)
+      for (const id of ids) {
+        expect(plots.has(id), `${name} ${id}`).toBe(true);
+        const model = GLB_MODELS[`#${id}`];
+        expect(model, `${name} ${id}`).toBeDefined();
+        expect(existsSync(`public${model!.url}`), `${name} ${id}`).toBe(true);
+      }
+    // The university, ministry and the already-modelled Palace of Justice are the three anchors.
+    for (const id of [1012640, 1012569, 1014673]) {
+      const model = GLB_MODELS[`#${id}`];
+      expect(model, String(id)).toBeDefined();
+      expect(existsSync(`public${model!.url}`), String(id)).toBe(true);
+    }
+  });
+
   it("has a bakery and drive-thrus that can be bought and run", () => {
     const [bakery] = Object.keys(BRATISLAVA_BAKERIES).map((id) => withFood(plots.get(Number(id))!));
     expect(bakery).toMatchObject({ k: "shop", n: "Petržalská pekáreň" });
