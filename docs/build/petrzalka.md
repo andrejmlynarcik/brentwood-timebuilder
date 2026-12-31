@@ -184,7 +184,7 @@ bun tools/osm/carparks.ts
 Rerunning `lamps.ts` and `carparks.ts` for Bratislava shifted the bays in the car park in front
 of Strečnianska 18 (tile 8_5), so the red Toyota Yaris Cross in `src/game/parked.ts` and the
 coordinates in `src/game/reservedBays.test.ts` were moved to the new first bay
-([17.102669, 48.104488], heading 93.73°).
+([17.102755, 48.104484], heading 93.73°).
 
 ## Terrace blocks across Petržalka (December 2026, second pass)
 
@@ -206,28 +206,51 @@ strip) standing under a tall panel slab row, `sustekova.py` now draws **41 slab 
   plot (`H = s["h"]`, 43.4/46.4/48.0 m) with 12–16 floors; the podium height follows its plot
   (4.4–5.0 m).
 
-## Budatínska 77 and its neighbours (Petržalka, Lúky)
+## Budatínska 77, the street and its pubs (Petržalka, Lúky)
 
-`tools/blender/bratislava/budatinska.py` models **26 buildings** on their real plots as
-`ba_<plot>.glb` (keyed `"#<plot>"`):
+**Budatínska 77 and its neighbours look like every other concrete panel block of Petržalka.**
+Both Budatínska-specific looks tried earlier (scattered dusty pastel panels per bay in PR #107,
+then one pale plaster per block in PR #112) are reverted, and the row is no longer given a
+custom terrace-slab model either: the nine-storey row (Budatínska 67, 69, 71, 73, 75, **77**,
+79, 81, 83 = plots 1005182, 1007670, 1007669, 1007671, 1007673, 1007676, 1007679, 1007680,
+1007684), the taller 63 and 65/A behind it (1007672, 1007674) and the five lower Lietavská
+blocks (1007567, 1007572, 1007575, 1007577, 1007583) have **no custom GLB**: they are drawn by
+the game's standard concrete panel-block model (`slovak.ts`, `y = "p"`), the same tan/brown
+panel blocks with a regular grid of windows, a dark ground floor and the lift box on the roof as
+the rest of the estate. Their old `ba_<plot>.glb` files were deleted. `sustekova.py` is back to
+its 55 terrace-slab models (Šustekova, Osuského, Macharova, Lúky).
 
-- The row of nine-storey panel blocks along the south side of Budatínska — **Budatínska 77**
-  (plot 1007676) and 67, 69, 71, 73, 75, 79, 81 and 83 (1005182, 1007670, 1007669, 1007671,
-  1007673, 1007679, 1007680, 1007684) ? as calm panel slabs in **one colour per block** (the
-  renovated Budat?nska blocks are clad in a single pale plaster, checked against the latest
-  Street View pictures): cream balcony parapets on every floor and bay, no scattered pastel
-  panels, grey-white lift rooms, white piers and parapet, windows on the ends; name boards
-  mark 77 and its neighbours on the street front. Twelve-storey blocks 1007672 and 1007674
-  behind them and five lower panel blocks on Lietavsk? (1007567, 1007572, 1007575, 1007577,
-  1007583) use the same builder.
-- **Café Baluarte** at Budatínska 75 (plot 1007675, Overture place at 17.10153, 48.10075): a low
-  glazed café pavilion with dark fascia, "BALUARTE" board, canvas awning and pavement terrace
-  (tables, chairs, two parasols).
+`tools/blender/bratislava/budatinska.py` now only draws the services beside them:
+
+- **Café Baluarte** at Budatínska 75 (plot 1007675): a low glazed café pavilion with dark
+  fascia, "BALUARTE" board, canvas awning and pavement terrace (tables, chairs, two parasols).
 - **Národný bezpečnostný úrad** (Budatínska 30, plot 1005262): stone-and-glass office block with
   vertical fins, glazed entrance, canopy, flagpole, roof plant and the office name.
-- The bakery/retail building (plot 1005181, "PRVÁ BRATISLAVSKÁ PEKÁRENSKÁ" board) and the
+- The **bakery/retail building** (plot 1005181, "PRVÁ BRATISLAVSKÁ PEKÁRENSKÁ" board) and the
   garages, kiosks and low service buildings 1007549, 1005259, 1005252, 1005260, 1005263,
   1007551 and TS 665 (1007677).
 
-Buildings are the tile outlines and heights; the architecture is a muted Petržalka panel look
-and a representative café/office front, not a survey of each facade.
+**The other buildings and pubs along Budatínska street.** Every plot within about 50 m of the
+named Budatínska road (from Panónska cesta north to the Danube embankment) was scanned; the
+panel blocks along the street keep the game's standard concrete look, and the remaining
+non-panel buildings are drawn by `tools/blender/bratislava/budatinska_street.py` as 18
+`ba_<plot>.glb` models:
+
+- **Bars and restaurants along the street** (`draw_bar`): **Mister Sushi / Vietnamské bistro**
+  (Budatínska 10/12, plot 1005228: dark green fascia, big warm-lit windows, lit name and roof
+  box sign), **Matchball** (1005327: charcoal sports bar with coral neon letters),
+  **Biliardový klub Predator** (1005314, Budatínska 3328/1A: dark club front with neon sign),
+  **McDonald's** (1005311, Panónska cesta 27 by Budatínska: cream render, red fascia and
+  yellow/red canopy bands, big windows) and **Moet** (1005249: 22 m house with a dark green
+  restaurant front at street level and flats above).
+- **Bigger houses, offices and services** (`draw_mid`): the school-size block at 1005254
+  (17.4 m, 3,143 m²), 1005236 (26 m), **Budatínska 12** (1005232, 28.7 m), **Unipharma**
+  (1005242: blue fascia and shop sign), **Bytové družstvo Petržalka** (1005373) and TS-1792
+  (1005264).
+- **Small technical buildings, garages and kiosks** (`draw_low`): 1005258, TS-667 (1005257),
+  TS 695 (1005234), TS-619 (1005230), TS-668 (1005312), 1007779 and 1005325, with roller doors,
+  small windows and their little box signs.
+
+Colours, signs and shopfronts follow the latest Street View pictures (reference only) and the
+OpenStreetMap names; outlines and heights are the Overture tiles. Bars, fascias and roof signs
+are representative summaries, not surveyed elevations.
