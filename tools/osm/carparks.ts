@@ -14,7 +14,7 @@ import { KX, KY, buildGraph, networkFrom, type LL } from "../../src/game/traffic
 import { DIR, ground, read } from "./ground";
 
 const file = read<CarParkFile>("carparks.json");
-const folder = `src/game${ofCity({ brentwood: "", bratislava: "/bratislava" })}`;
+const folder = `src/game${ofCity({ brentwood: "", bratislava: "/bratislava", london: "/london" })}`;
 const hidden = JSON.parse(readFileSync(`${folder}/hiddenSpots.json`, "utf8")) as number[][];
 const packed = read<PackedLamps>("lamps.json");
 const lamps = Object.keys(packed).flatMap((id) => lampsIn(packed, id));

@@ -221,7 +221,7 @@ const BRENTWOOD: Record<number, string> = {
   // Found while modelling the garages (tools/blender/garages/).
   13705: "Gallows Corner Motors",
 };
-const GARAGE_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_GARAGES });
+const GARAGE_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_GARAGES, london: {} });
 export const GARAGE_PLOTS = Object.keys(GARAGE_NAMES).map(Number);
 
 /** Marks a plot as a garage, if it is one. The map data often takes a workshop for a house. */

@@ -1,0 +1,181 @@
+# London (third city)
+
+Built in December 2026. London is the third playable city, reached by **train from Brentwood**
+and by **flight from Bratislava** (and the other way round). The map covers Central London and
+its inner ring: the City of London and Westminster, plus Camden, Islington, Hackney,
+Tower Hamlets, Southwark, Lambeth, Kensington & Chelsea and Hammersmith & Fulham.
+
+## Map data (`public/data/london/`)
+
+- **Extract and box:** Overture Maps extract for `bbox = (-0.236, 51.462, -0.024, 51.559)`
+  (212,270 buildings, 108,049 road segments, 284,501 places), configured in
+  `tools/osm/cities.py` (`london`).
+- **Grid:** `west=-236000, south=51462000, stepLon=8000, stepLat=5000, first=[0,0],
+  last=[26,19], kx=69300` — 27 x 20 = **540 tiles**, written to `public/data/london/tiles`
+  (63 MB, **218,032 plots**). Plot ids start at **2,000,000** so no id means two plots.
+- **Pipeline:** `python tools/osm/tiles.py <folder>` (with `CITY=london`; `tiles.py` falls back
+  to storey heights and floors where Overture lacks them), `bun tools/osm/index.ts`,
+  `python tools/osm/network.py <folder>`, then `bun tools/osm/{lamps,hidden,forecourts,carparks,search}.ts`.
+  `network.py` skips Bratislava's tram lines and writes an empty `busLines` for London;
+  `index.ts` adds the British building style (`style: "british"`, see `src/components/game/houses`)
+  and left-hand traffic (`hand: 1`).
+- **Files:** `index.json`, `network.json` (41,681 roads, 5,670 signals), `lamps.json` (70,521),
+  `carparks.json` (39,994 bays in 2,832 of 3,030 parks), `search.json` (37,159 names, 73
+  landmarks, 160 stations), `tiles/*.json`.
+- **City entry:** `LONDON` in `src/game/city.ts` (`saveKey: "build-london-v1"`,
+  `station: "London Liverpool Street"`, `airport: "London Heathrow" (LHR)`, `startMoney: 600`,
+  `currency: "£"`), `TRAIN_LINE` = "London Underground", `RANK_STATION` = "Charing Cross
+  station". Street layer text and colours were adapted: red Underground rail lines, black cabs.
+
+### Not yet in the London data
+
+- London bus routes: `src/game/london/busLines.json` and `tools/osm/bus_lines.txt` have no
+  London stops, so no red double-deckers run yet; `network.json` has no bus drives. Street bus
+  stops from the tiles are still shown.
+- London football clubs/leagues (`src/game/london/leagues.ts` is empty), plus the optional
+  dealer, garage, fuel, food-drive, pub, boat, plot-name and parked lists (`ofCity` entries are
+  empty for London). Roads, rail lines, stations, traffic signals, lamps, car parks, hidden
+  spots and the 73 hand-made landmark models are all in place.
+
+## Travel scene
+
+`src/components/game/TravelScene.tsx` draws the trip as an animated **transit-map sheet**
+following the Transit Map style in `99animationskills`
+(https://github.com/andrejmlynarcik/99animationskills, style text CC BY 4.0, credited on the
+sheet): warm paper, one flat river band, octilinear route lines, white stops with ink-outlined
+capsules, a pen tip drawing the route and a moving vehicle capsule. Brentwood <-> London is a
+**train sheet** (Brentwood — Stratford — Liverpool Street); every other pair is a **flight
+sheet**. It fills its parent, works in both directions, calls `onEnd` once after 4.2 s, cleans
+up its timers, and shows a still picture when reduced motion is requested. `Travel.test.tsx`
+covers all six ordered pairs of the three cities with fake timers, including `isTrainTrip`.
+
+## Models (`public/models/lo_*.glb`)
+
+73 hand-made models (3.4 MB compressed), all drawn from the London tile plots and heights with
+`tools/blender/london/`:
+
+- `landmark_specs.py` — which plot/kind/name each of the 73 landmarks uses, bridge centres and
+  rotations.
+- `landmarks.py` — custom builders for 61 landmarks (Big Ben, Parliament, Westminster Abbey,
+  Buckingham Palace, Westminster Cathedral, White Tower, St Paul's, Shard, Gherkin, Leadenhall,
+  22 Bishopsgate, Tower 42, Monument, Mansion House, Bank of England, Royal Exchange, Lloyd's,
+  City Hall, Guildhall, St Bride's, Temple Church, Lincoln's Inn, Nelson's Column, National
+  Gallery, British Museum, Royal Courts, Somerset House, Royal Opera House, British Library,
+  Harrods, Selfridges, Harvey Nichols, Fortnum & Mason, John Lewis, Marks & Spencer, Westfield,
+  St Pancras, King's Cross, Euston, Waterloo, London Bridge station, Paddington, Victoria,
+  Charing Cross, Blackfriars, Fenchurch Street, Natural History Museum, V&A, Science Museum,
+  Royal Albert Hall, Tate Britain, Battersea Power Station, Fulham Palace, Kensington Palace,
+  London Eye, County Hall, Royal Festival Hall, National Theatre, Tate Modern, Globe, HMS
+  Belfast, and several others).
+- `bridges.py` — the eleven central Thames bridges (Tower, London, Westminster, Millennium,
+  Waterloo, Blackfriars, Southwark, Lambeth, Vauxhall, Chelsea, Albert), modelled at their bridge
+  centres and turned along the real crossings. Bridge bearings were taken from the OSM bridge
+  ways ([tower 22.8°, London 12.5°, Westminster 92.6°, Millennium 2.2°, Waterloo 150.8°,
+  Blackfriars 1.1°, Southwark 20.4°, Lambeth 99.5°, Vauxhall 125.5°, Chelsea 173.0°, Albert
+  -17.3°]), since the road network carries no deck across the water at some crossings. Decks sit
+  just above water level with parapets, piers, arches/cables, lamps and, for Tower Bridge, its
+  Gothic towers, high walkways and blue chains.
+- `skygarden.py` — 20 Fenchurch Street (plot 2165028): see below.
+- `register.py` — writes `src/game/london/models.ts` from the specs and plot centres:
+  `LONDON_MODELS[id] = { url, at, rotation }`. Bridge landmarks use a riverside plot for their
+  card/`at`, while the model itself stands at the bridge centre in `models.ts`.
+
+Compression: every file except the Sky Garden was compressed with
+`gltf-transform optimize RAW/lo_<id>.glb public/models/lo_<id>.glb --compress meshopt`; the Sky
+Garden was compressed with **`gltf-transform meshopt` only** (no `optimize`), so the
+`SkyGardenInterior` node and the `Enter...`/`Exit...` materials survive.
+
+### Sky Garden (20 Fenchurch Street) — exterior and interior
+
+- **Exterior (3,360 raw triangles):** on plot 2165028 (160 m): a glass tower flaring outward in
+  seven bands from 0.79 to 1.0 of the plot width up to 150 m, with pale floor bands, mullions,
+  dark vertical glass strips, ground-floor shopfronts under a canopy, a gold-framed
+  `EnterGlow`/`EnterGlass` entrance and "SKY GARDEN" signs at the entrance and near the crown.
+  The crown is a glazed lantern rising from 150 m to about 159 m with gold/white ribs, and a
+  small open-air roof terrace with a gold-topped balustrade, plant, mast and roof terrace.
+- **Interior (`SkyGardenInterior`, 15,978 raw triangles):** a three-storey cutaway of the Sky
+  Garden's top-floor conservatory, built by `skygarden.py` from Blender primitives: stone and
+  timber floors, a two-storey curved glass back wall with iron mullions, a mezzanine with
+  book/bottle shelves, a glass balustrade, a timber staircase, a long cocktail bar with bottles,
+  espresso machine and pastries, café tables and chairs with diners, planting beds with palms
+  and mature trees, ferns, a garden rill, benches, visitor figures, two coin telescopes at the
+  lookout edge, a glazed roof with iron trusses, pendant lamps, and an `ExitGlow`/`ExitGlass`
+  doorway back to the lifts.
+- **Entering it:** `INTERIOR_VIEWS[2165028]` in `src/components/game/glbLayer.ts`
+  (`eye: [0, 24.5, 8.6], target: [0, -1.5, 3.6], yaw: 80.342, whole: true`). Clicking the
+  glowing ground-floor entrance opens the cutaway; clicking the interior exit door returns to
+  the map. `london.test.ts` checks the node and door materials in the shipped GLB and the
+  camera entry in `glbLayer.ts`.
+
+### Guesses and simplifications
+
+- Building outlines and most heights come from the Overture tiles; plots often have a generic
+  height, so the landmark heights in `landmarks.ts` (e.g. Big Ben 96 m, Parliament 100 m, Shard
+  310 m, Sky Garden 160 m) are the published heights and set the plot height via `withLandmark`.
+- Facade details (Gothic tracery, window bays, colonnades, clock dials, shopfront designs) are
+  modelled from the landmark's Wikimedia Commons photo and published descriptions; they are
+  recognisable summaries, not measured elevations.
+- Bridge decks sit near water level (0.0–0.16 m) as low-poly slabs; approach roads are not
+  re-graded. Tower Bridge's spans and the eleven bearings are as above; the Millennium Bridge is
+  a 4.6 m footbridge with slim steel rails.
+- The Sky Garden model compresses the real three storeys (35–37) into one 10.4 m cutaway with a
+  mezzanine; the planting, bar and furniture are designed in the spirit of the real garden, not
+  surveyed. The lantern roof and open terrace are approximations of the real crown.
+- Other buildings in London are drawn by the procedural British house shader from their tile
+  outlines; only the 73 landmarks have GLBs. Hospitals, universities, government offices and
+  other ordinary buildings are not hand-modelled in London yet.
+
+## Landmarks, stories and photos
+
+`src/game/london/landmarks.ts` lists **73 landmarks**, each on its existing tile plot with a
+unique id, name, place, year/era, cost, height and a checked story (sources are in the comment
+above each entry, mostly English Wikipedia articles checked in December 2026). Costs range from
+1,700 (the smaller Thames bridges) to 8,000 (The Shard). They cover Westminster and the river
+(Big Ben, Parliament, Westminster Abbey, Buckingham Palace, Westminster Cathedral, Tower of
+London, Tower Bridge and ten more bridges, London Eye, County Hall, Royal Festival Hall,
+National Theatre, Tate Modern, Globe, HMS Belfast), the City (St Paul's, Sky Garden, Shard,
+Gherkin, Leadenhall, 22 Bishopsgate, Tower 42, Monument, Mansion House, Bank of England, Royal
+Exchange, Lloyd's, City Hall, Guildhall, St Bride's, Temple Church, Lincoln's Inn), the West End
+and Bloomsbury (Nelson's Column, National Gallery, British Museum, Royal Courts, Somerset House,
+Royal Opera House, British Library, Harrods, Selfridges, Harvey Nichols, Fortnum & Mason, John
+Lewis, Marks & Spencer, Westfield, ten main-line stations), South Kensington and the west
+(Natural History Museum, V&A, Science Museum, Royal Albert Hall, Tate Britain, Battersea Power
+Station, Fulham Palace, Kensington Palace).
+
+Photos are 73 JPEGs in `src/assets/places/london/<id>.jpg` (960 px, 9.9 MB total), all from
+Wikimedia Commons and credited in `src/game/london/photos.ts` with author, licence and the
+Commons file page. Licences are CC BY 4.0/2.0, CC BY-SA 4.0/3.0/2.0, CC0 or public domain; 23
+photos are tall or have their subject at the top and carry `focus: "top"`. Credits include
+Christian David (Big Ben), ThatsTheBoss (Parliament, CC0), Antiquary (Westminster Abbey),
+Julian Herzog (Buckingham Palace), Diego Delso (Westminster Cathedral, Sky Garden, Guildhall,
+Royal Exchange, National Gallery), Fuzzypiggy (Tower Bridge),
+Jordiferrer (London Bridge), Tom Arthur (Waterloo Bridge), Paul the Archivist (Blackfriars
+Bridge), Khamtran (London Eye), Acabashi (Tate Modern, Globe), Alvesgaspar (HMS Belfast), Mark
+Fosh (St Paul's), Colin (Shard, Leadenhall, St Pancras), Paste (Gherkin), The wub (Tower 42,
+Lincoln's Inn, King's Cross), Diliff (V&A, Royal Albert Hall), Elisa.rolle (St Bride's), Paul
+Farmer (Vauxhall Bridge), Christine Matthews (Marks & Spencer, Natural History Museum), Smithr32
+(John Lewis), and others listed in `photos.ts`.
+
+Model reference photos were the same Commons images; photos are reference only unless saved
+with credit as above.
+
+## Town facts
+
+`src/game/london/facts.ts` holds 13 `TownFact` entries (thresholds 5 to 10,000 buildings):
+Londinium (AD 47), the first St Paul's (604), the Tower and the Norman city (1075–1100), the
+Great Fire (1666), the new Palace of Westminster (1834–1859), the first underground railway
+(1863), the Blitz (1940–41), the Festival of Britain (1951), the Routemaster (1956–2005), the
+City's first skyscraper (Tower 42, 1981), the London Eye and Millennium Bridge (2000), the 2012
+Olympics and the Shard, and the Elizabeth line (2022). Sources are listed at the top of the
+file.
+
+## Tests and checks
+
+- `src/game/london/london.test.ts` (10 tests): city id/save/left-hand traffic, 540-tile grid
+  and reachability, real plot ids from 2,000,000, roads/rail/stations, 73 landmarks on real
+  plots with models/cards/photos/stories and no duplicates, unique model files, tile landmark
+  counts, meshopt compression on every GLB, Sky Garden interior node/door materials and the
+  `INTERIOR_VIEWS` camera entry, and the eleven bridge rotations and riverside plots.
+- `Travel.test.tsx`: six city pairs, train vs flight sheet, both directions, single `onEnd`,
+  reduced motion.
+- Run `bun x tsc --noEmit`, `bun x vitest run` and `bun run build`.

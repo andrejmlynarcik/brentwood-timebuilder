@@ -2,6 +2,8 @@
 import type { Plot } from "./rules";
 import { BRATISLAVA_FACTS } from "./bratislava/facts";
 import { BRATISLAVA_LANDMARKS } from "./bratislava/landmarks";
+import { LONDON_FACTS } from "./london/facts";
+import { LONDON_LANDMARKS } from "./london/landmarks";
 import { ofCity } from "./city";
 import { WIDER_LANDMARKS } from "./widerLandmarks";
 
@@ -133,9 +135,10 @@ const TOWN_LANDMARKS: Landmark[] = [
 export const PLACED_LANDMARKS = ofCity({
   brentwood: WIDER_LANDMARKS,
   bratislava: BRATISLAVA_LANDMARKS,
+  london: LONDON_LANDMARKS,
 });
 export const LANDMARKS: Landmark[] = [
-  ...ofCity({ brentwood: TOWN_LANDMARKS, bratislava: [] }),
+  ...ofCity({ brentwood: TOWN_LANDMARKS, bratislava: [], london: [] }),
   ...PLACED_LANDMARKS,
 ];
 
@@ -229,7 +232,7 @@ const BRENTWOOD_FACTS: TownFact[] = [
   },
 ];
 
-export const TOWN_FACTS = ofCity({ brentwood: BRENTWOOD_FACTS, bratislava: BRATISLAVA_FACTS });
+export const TOWN_FACTS = ofCity({ brentwood: BRENTWOOD_FACTS, bratislava: BRATISLAVA_FACTS, london: LONDON_FACTS });
 
 const byId = new Map(LANDMARKS.map((l) => [l.id, l]));
 export const landmarkById = (id: string | undefined) => (id ? byId.get(id) : undefined);

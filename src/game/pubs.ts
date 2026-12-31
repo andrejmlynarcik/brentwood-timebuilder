@@ -112,7 +112,7 @@ const BRENTWOOD: Record<number, string> = {
   145007: "The Cock Tavern",
   145008: "Brentwood Brewing Tap Room",
 };
-const PUB_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_PUBS });
+const PUB_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_PUBS, london: {} });
 
 /** Makes a pub of a plot in the list: a shop that trades as a pub, under its real name. */
 export function withPub<P extends Plot>(p: P): P {

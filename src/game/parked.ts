@@ -30,4 +30,4 @@ const BRATISLAVA: ParkedCar[] = [
   { model: "yariscross", c: [17.102755, 48.104484], heading: 93.73, colour: "#b5121b" },
 ];
 
-export const PARKED = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA });
+export const PARKED = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA, london: [] });

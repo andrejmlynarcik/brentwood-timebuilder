@@ -11,7 +11,7 @@ import type { TileData } from "../../src/game/tileLoader";
 import type { LL } from "../../src/game/traffic";
 import { DIR, ground, oldTown, read } from "./ground";
 
-const FOLDER = `src/game${ofCity({ brentwood: "", bratislava: "/bratislava" })}`;
+const FOLDER = `src/game${ofCity({ brentwood: "", bratislava: "/bratislava", london: "/london" })}`;
 const hidden = JSON.parse(readFileSync(`${FOLDER}/hiddenSpots.json`, "utf8")) as number[][];
 
 const packed = read<PackedLamps>("lamps.json");

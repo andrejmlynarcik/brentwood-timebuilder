@@ -54,7 +54,7 @@ const BUS_COLOURS: Record<BusRoute["operator"], string> = {
   "Brentwood Community Transport": "#2f6fb5",
   DPB: "#d0161f",
 };
-const RAILWAY = CITY.id === "brentwood" ? "#6950a1" : "#1f4e8c"; // the Elizabeth line, or ŽSR
+const RAILWAY = CITY.id === "brentwood" ? "#6950a1" : CITY.id === "london" ? "#c8102e" : "#1f4e8c"; // the Elizabeth line, or ŽSR
 const POLE = "#4a4640";
 const LAMP_HEAD = "#ffe9a8";
 // Red, amber and green lenses, lit and unlit, and which are lit for each thing a light shows.

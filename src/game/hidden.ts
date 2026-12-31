@@ -4,6 +4,7 @@
 import { CITY, ofCity } from "./city";
 import brentwood from "./hiddenSpots.json";
 import bratislava from "./bratislava/hiddenSpots.json";
+import london from "./london/hiddenSpots.json";
 import { KX, KY, mulberry } from "./traffic";
 
 /** Longitude, latitude, and degrees clockwise that the house is turned to face its road. */
@@ -134,7 +135,7 @@ function shuffled<T>(items: readonly T[], roll: () => number): T[] {
   return out;
 }
 
-const spots = ofCity<unknown>({ brentwood, bratislava });
+const spots = ofCity<unknown>({ brentwood, bratislava, london });
 
 /** Where this town's twelve houses are hidden. */
 export function hidingPlaces(seed: number, from: Spot[] = spots as Spot[]): HiddenPlace[] {

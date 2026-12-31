@@ -125,7 +125,7 @@ const BRATISLAVA_CLUBS: Ground[] = [
   { name: "MŠK Iskra Petržalka", area: "Petržalka", tile: "7_5" },
 ];
 /** A tile that each club has its ground or clubhouse in. */
-export const CLUBS = ofCity({ brentwood: BRENTWOOD_CLUBS, bratislava: BRATISLAVA_CLUBS });
+export const CLUBS = ofCity({ brentwood: BRENTWOOD_CLUBS, bratislava: BRATISLAVA_CLUBS, london: [] });
 
 /** The club a plot belongs to. Its ground and its clubhouse can be separate plots. */
 export function clubOf(p: Pick<Plot, "n">): string | null {
@@ -161,12 +161,16 @@ function shuffled<T>(rand: () => number, from: readonly T[]): T[] {
 const FIRST = ofCity({
   brentwood:
     "Alfie Ben Callum Danny Eddie Femi George Harry Ibrahim Jack Kai Leon Mason Nathan Oscar Pavel Reece Sam Tariq Will Yusuf Zak Luca Archie Kofi Jay",
+  london:
+    "Oliver George Harry Jack Charlie Thomas Jacob Alfie Freddie Oscar Archie Theo Henry Leo Arthur Noah",
   bratislava:
     "Adam Andrej Boris Dávid Dominik Erik Filip Jakub Ján Juraj Kristián Lukáš Marek Martin Matej Matúš Michal Oliver Patrik Peter Roman Samuel Šimon Tomáš Viktor Zoltán",
 }).split(" ");
 const LAST = ofCity({
   brentwood:
     "Abbott Barlow Chandler Dawes Ekwueme Farrow Gosling Hollis Iqbal Jessop Kerridge Lamming Marlowe Nwosu Oakden Pettit Quilter Rayner Sibley Thorogood Underhill Vickers Wickens Yeldham Achebe Mascall",
+  london:
+    "Smith Jones Williams Taylor Brown Davies Evans Wilson Thomas Roberts Johnson Lewis Walker Robinson Thompson Wright Hughes Edwards Green Hall Wood Harris Clarke Patel Khan Ali Ahmed Ali",
   bratislava:
     "Baláž Bartoš Blaho Černák Dudáš Ďurica Farkaš Gajdoš Halás Hudec Jurčo Kollár Kováč Krajčír Lipták Machala Mlynár Novotný Oravec Polák Rybár Sedlák Šimko Tkáč Urban Zeman",
 }).split(" ");

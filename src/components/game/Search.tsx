@@ -79,6 +79,25 @@ const TOWNS = ofCity({
     "Ružinov",
     "Koliba",
   ],
+  london: [
+    "Central London",
+    "Westminster",
+    "City of London",
+    "Camden",
+    "Islington",
+    "Hackney",
+    "Tower Hamlets",
+    "Southwark",
+    "Lambeth",
+    "Kensington",
+    "Chelsea",
+    "Hammersmith",
+    "Fulham",
+    "Soho",
+    "Covent Garden",
+    "The City",
+    "Canary Wharf",
+  ],
 });
 
 interface Props {

@@ -20,6 +20,7 @@ import slovak
 from cities import DX, DY, KX, KY, NAME, S, W, city
 
 SLOVAK = NAME == "bratislava"
+LONDON = NAME == "london"
 COLS, ROWS = city.cols, city.rows
 FIRST_ID = city.first_id
 OUT = f"{city.data}/tiles"
@@ -32,12 +33,12 @@ REACH_M = 1700
 # And everything as far from the middle of Brentwood as the far side of Romford.
 MIDDLE, RADIUS_M = (0.3020, 51.6202), 11300
 # Inside this box brentwood.json already has every road, green space and pond.
-COMPLETE = (0.2870, 51.6085, 0.3205, 51.6265) if not SLOVAK else (W, S, W, S)
+COMPLETE = (W, S, W, S) if SLOVAK or LONDON else (0.2870, 51.6085, 0.3205, 51.6265)
 
 src = sys.argv[1]
 base = {"plots": [], "roads": [], "rail": [], "water": []}
 street = {"stops": [], "signals": [], "lamps": []}
-if not SLOVAK:
+if not SLOVAK and not LONDON:
     base = json.load(open("public/data/brentwood.json"))
     street = json.load(open("public/data/brentwood-street.json"))
 
@@ -71,6 +72,8 @@ if SLOVAK:
     district = {name_of(d): geom(d) for d in layer("division_area") if name_of(d) in city.districts and d.get("subtype") == "localadmin"}
     assert len(district) == len(city.districts), f"not on the map: {set(city.districts) - set(district)}"
     hull = unary_union(list(district.values()))
+elif LONDON:
+    hull = None
 else:
     hull = MultiPoint([m_point(*p) for p in PERIMETER]).convex_hull.buffer(REACH_M).union(m_point(*MIDDLE).buffer(RADIUS_M))
 cells = {}
@@ -78,7 +81,7 @@ for col in COLS:
     for row in ROWS:
         cell = box(col * TW, row * TH, (col + 1) * TW, (row + 1) * TH)
         # Bratislava fills every cell of its grid, including the hills and neighbouring villages, so no gaps remain.
-        if SLOVAK or hull.intersects(cell.centroid) or (SLOVAK and (hull.intersection(cell).area > 0.3 * cell.area or (col, row) in city.also)):
+        if SLOVAK or LONDON or hull.intersects(cell.centroid) or (SLOVAK and (hull.intersection(cell).area > 0.3 * cell.area or (col, row) in city.also)):
             cells[(col, row)] = cell
 tiles = {k: {"roads": [], "rail": [], "water": [], "plots": [], "street": collections.defaultdict(list)} for k in cells}
 keys = list(cells)
@@ -126,7 +129,7 @@ def polygons(g):
     return [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon"]
 
 
-complete = Polygon() if SLOVAK else box(*m_point(*COMPLETE[:2]).coords[0], *m_point(*COMPLETE[2:]).coords[0])
+complete = Polygon() if SLOVAK or LONDON else box(*m_point(*COMPLETE[:2]).coords[0], *m_point(*COMPLETE[2:]).coords[0])
 
 # --- Roads and rail -----------------------------------------------------------------------
 CLASS = {
@@ -350,7 +353,13 @@ for b in layer("building"):
         name = RENAMED.get(name, name)
         if name and kind in ("home", "generic"):
             kind = says(name) or kind
-        h = heights.of(b, g, kind) if SLOVAK else max(HEIGHT[kind], min(40, b["height"] or 0))
+        if SLOVAK:
+            h = heights.of(b, g, kind)
+        elif LONDON:
+            hh = b["height"] or ((b["num_floors"] or 0) * 3.2)
+            h = max(HEIGHT[kind], min(310, hh))
+        else:
+            h = max(HEIGHT[kind], min(40, b["height"] or 0))
         look = SLOVAK and slovak.style(
             b, lonlat(c.x, c.y), area, h, kind, old_town.contains(c), district[city.districts[1]].contains(c),
             any(district[d].contains(c) for d in city.districts[2:]),
@@ -474,11 +483,15 @@ for i in layer("infrastructure"):
 places = []
 for name, lon, lat in slovak.AREAS if SLOVAK else []:
     places.append((m_point(lon, lat), name))
+if LONDON:
+    places.append((m_point(-0.128, 51.508), "Central London"))
 for d in layer("division") if not SLOVAK else []:
     # Skip combined parishes and the housing estates inside a town.
     if d["subtype"] in ("locality", "macrohood") and " and " not in name_of(d):
         places.append((geom(d), name_of(d).replace("Pilgrims' Hatch", "Pilgrims Hatch")))
 
+if not places:
+    places.append((m_point(W + 0.5 * DX, S + 0.5 * DY), "London" if LONDON else "Town"))
 os.makedirs(OUT, exist_ok=True)
 for f in glob.glob(f"{OUT}/*_*.json"):
     os.remove(f)

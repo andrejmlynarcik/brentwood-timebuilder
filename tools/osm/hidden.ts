@@ -15,7 +15,7 @@ const lamps = Object.keys(packed).flatMap((id) => lampsIn(packed, id));
 const known = new Set(read<{ tiles: TileInfo[] }>("tiles/index.json").tiles.map((t) => t.id));
 const spots = planSpots(ground, lamps, (c) => known.has(tileIdAt(c) ?? ""));
 writeFileSync(
-  `src/game/${ofCity({ brentwood: "", bratislava: "bratislava/" })}hiddenSpots.json`,
+  `src/game/${ofCity({ brentwood: "", bratislava: "bratislava/", london: "london/" })}hiddenSpots.json`,
   JSON.stringify(spots) + "\n",
 );
 console.log(spots.length, "spots");

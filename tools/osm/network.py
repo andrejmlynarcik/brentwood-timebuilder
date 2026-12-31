@@ -20,6 +20,7 @@ from cities import DX, DY, KX, KY, NAME, S, W, city
 
 src = sys.argv[1]
 BRENTWOOD = NAME == "brentwood"
+SLOVAK = NAME == "bratislava"
 street = json.load(open("public/data/brentwood-street.json")) if BRENTWOOD else {"signals": []}
 
 
@@ -212,7 +213,7 @@ ways = [w for w in ways if w[2]]
 # --- Tram tracks: roads of their own, that no car can turn onto ------------------------------
 tracks = []
 rails = []
-if not BRENTWOOD:
+if SLOVAK:
     # Pieces from one point where tracks meet to the next.
     told = json.load(open("tools/osm/bratislava/lines.json"))
     uses = collections.Counter(tuple(p) for t in told["tracks"] for p in t)
@@ -417,7 +418,7 @@ for i in layer("infrastructure"):
         for code in tags["naptan:AtcoCode"].split(";"):
             stops[code.strip().upper()] = (name, *lonlat(g.x, g.y))
 
-if not BRENTWOOD:
+if SLOVAK:
     stops = {
         c: (name or "Zastávka", lon, lat) for c, (name, lon, lat) in told["stops"].items()
         if well_inside.contains(Point((lon - W) * KX, (lat - S) * KY))
@@ -472,7 +473,7 @@ for row in open("tools/osm/bus_lines.txt") if BRENTWOOD else []:
         lines.append({"no": no, "ends": ends, "operator": operator, "buses": int(buses), **({"doubleDecker": True} if double else {}), "trips": []})
     else:
         lines[-1]["trips"] += trips_of(row.split(","))
-for t in [] if BRENTWOOD else told["lines"]:
+for t in [] if not SLOVAK else told["lines"]:
     # The longest stretch on the map each way, and enough vehicles for one every ten minutes or so.
     ways_ = [max(trips_of(w["stops"]), key=len, default=[]) for w in t["ways"]]
     trips, firsts, lasts = [], set(), set()

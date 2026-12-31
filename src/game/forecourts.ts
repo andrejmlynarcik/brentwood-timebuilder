@@ -3,6 +3,7 @@
 import { ofCity } from "./city";
 import brentwood from "./forecourts.json";
 import bratislava from "./bratislava/forecourts.json";
+import london from "./london/forecourts.json";
 import { KX, KY, type LL } from "./traffic";
 
 export interface Forecourt {
@@ -12,7 +13,7 @@ export interface Forecourt {
   cars: LL[]; // metres east and north of c
   flags: LL[]; // the same
 }
-export const FORECOURTS = ofCity<unknown>({ brentwood, bratislava }) as Forecourt[];
+export const FORECOURTS = ofCity<unknown>({ brentwood, bratislava, london }) as Forecourt[];
 
 export interface ForSale {
   c: LL;

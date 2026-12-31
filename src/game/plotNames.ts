@@ -215,7 +215,7 @@ const BRENTWOOD: Record<number, string> = {
   123928: "Noka",
   123976: "The New Folly Surgery",
 };
-const PLOT_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_NAMES });
+const PLOT_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_NAMES, london: {} });
 
 /** Gives a plot its corrected name, if it has one. An empty name takes a wrong one away. */
 export function withName<P extends Plot>(p: P): P {
