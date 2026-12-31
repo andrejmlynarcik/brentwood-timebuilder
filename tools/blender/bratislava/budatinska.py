@@ -28,19 +28,14 @@ GLOW_ON = {**GLOW, "Letters": 0.16}
 
 # plot id -> (kind, name / extra)
 JOBS = {
-    # nine-storey panel blocks along Budatínska (Budatínska 65–81, three sections of 77 included)
-    1007676: ("panel", "BUDATÍNSKA 77"), 1007679: ("panel", "BUDATÍNSKA 79"), 1007680: ("panel", "BUDATÍNSKA 81"),
-    1007684: ("panel", "BUDATÍNSKA 83"), 1007673: ("panel", "BUDATÍNSKA 75"), 1007671: ("panel", "BUDATÍNSKA 73"),
-    1007669: ("panel", "BUDATÍNSKA 71"), 1007670: ("panel", "BUDATÍNSKA 69"), 1005182: ("panel", "BUDATÍNSKA 67"),
-    # taller 12-storey blocks behind the row
-    1007672: ("panel", "BUDATÍNSKA 63"), 1007674: ("panel", "BUDATÍNSKA 65/A"),
-    # lower blocks on Lietavská / behind
-    1007567: ("panel", ""), 1007572: ("panel", ""), 1007575: ("panel", ""), 1007577: ("panel", ""), 1007583: ("panel", ""),
-    # services
+    # The panel blocks of Budatínska (77 and its neighbours) are no longer drawn here: they use
+    # the shared concrete panel-block builder in sustekova.py (terrace_tower), like every other
+    # Petržalka slab. This script now only draws the services round them:
     1007675: ("baluarte", "BALUARTE"), 1005181: ("shop", "PRVÁ BRATISLAVSKÁ PEKÁRENSKÁ"),
     1005262: ("nbu", "NÁRODNÝ BEZPEČNOSTNÝ ÚRAD"), 1007549: ("low", "GARÁŽE"), 1005259: ("low", ""),
     1005252: ("low", ""), 1005260: ("low", ""), 1005263: ("low", ""), 1007551: ("low", ""), 1007677: ("low", "TS 665"),
 }
+
 
 
 def panel_block(h, s, name=""):
