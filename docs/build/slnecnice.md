@@ -31,9 +31,9 @@ No Street View or Mapillary imagery is saved or shipped.
 | 1011867 | **Parkovaci dom Slnecnice** (2,219 m2, 8.1 m): dark-navy panelled block with a large Peugeot / **NOVY RAD ELEKTROMOBILOV** billboard, **www.francetech.sk**, wire fence, hedge and a blue **P** sign on a pole, as in the 2026 picture. The open concrete decks, solar/green roof, P totem and barrier of the first draft were invented and were removed |
 | 1010015 | **Hala dennej kontroly a osetrenia** (3,636 m2, 7.4 m, about 114 m long): white clinic block with blue/green bands, ribbons of windows on both floors, glazed entrance porch under a canopy, blue **HALA DENNEJ KONTROLY A OSETRENIA** board and a red cross on white, green roof with solar panels |
 | 1011812 | **Construction site on plot 5216** (5,216 m2, tile height 53.9 m): the 2026 Street View looking west along J?na Laj?iaka shows **two tall concrete-frame apartment towers under construction** (about 51 m and 39 m) with floor slabs, columns, concrete cores, starter walls on the lower floors, blue safety netting, two yellow tower cranes, site hoarding, gravel yard, cabins, pallets and a skip. The first draft replaced the tower with a low single-storey frame, which the picture contradicts. |
-| 1011880 | Two-storey service building (584 m2, 8.2 m): pale panels, ribbon glazing, flat roof with units |
+| 1011880 | Service building (584 m2, 8.2 m), from the 2026 Street View on Jasovska: plain cream/white rendered walls, broad dark grey-brown band under the roof, sparse small high windows/vents, door and roller shutter, grey flat roof (the invented ribbon glazing and solar panels were removed) |
 | 1011859, 1011887 | Low service buildings (280 and 258 m2, 3.4 and 5.0 m) with roller doors, small windows and flat roofs |
-| 1011885, 1011892 | Small service kiosks and a two-storey service hut (33 and 55 m2) |
+| 1011885, 1011892 | Small service kiosks and a service hut (33 and 55 m2), the hut using the same cream walls, dark band and sparse windows as 1011880 |
 | 1011871, 1011844, 1011855, 1011868, 1010034, 1011866 | Utility kiosks and a container (9-32 m2): **Ts-1931**, **Ts-1951**, **Ts-1916** and three unnamed ones; 1011855 also carries **CUKRAREN RIM** (the pastry kiosk in the square) |
 
 ## Public objects on the park and P+R plots

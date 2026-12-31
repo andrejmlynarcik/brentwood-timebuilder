@@ -53,6 +53,7 @@ COLS = {
     "CladGrey": "8d979d", "CladGreyDk": "707b82", "CladSeam": "b7bec2",
     "Navy": "1f2e4a", "NavyDk": "17243b", "NavySeam": "2f4268", "SignTeal": "1b8f8b", "SignCream": "f3e4a4",
     "Meadow": "7f9b57", "MeadowLt": "93ad66", "StripeBlue": "2e6db4", "StripeYellow": "f0c230", "StripeRed": "d0362e",
+    "BandDark": "5c5750",
 }
 GLOW_ON = {**GLOW, "Letters": 0.3, "Shop": 0.3, "ShopCool": 0.28, "Warm": 0.95, "Lamp": 0.95, "WaterLt": 0.15,
            "GlassBlue": 0.06}
@@ -1121,27 +1122,44 @@ NAMES = {1011871: "Ts-1931", 1011855: "Ts-1951", 1011868: "Ts-1916"}
 
 
 def draw_service2(h, s):
+    """Service building 1011880 and the small service hut 1011892, from the 2026 Street View
+    picture on Jasovska: plain cream/white rendered walls with a broad dark grey-brown band under
+    the roof, sparse small high windows/vents, one roller/doors and a flat roof. The first draft's
+    two rows of ribbon glazing and solar panels are not in the picture."""
     p = plan(s, least=0.2)
-    top = max(5.2, s["h"] - 0.4)
+    top = max(5.2, s["h"] - 0.35)
     h.shell("Wall", p, 0, top)
     main = max(outer(h, p), key=lambda q: q.len)
     for w in outer(h, p):
         if w.len < 1.0:
             continue
-        h.pane("Plinth", w, 0, w.len, 0, 0.5, 0.08)
-        h.pane("Trim", w, 0, w.len, top - 0.36, top + 0.03, 0.16)
-        h.pane("Wall2", w, 0, w.len, 2.65, 2.95, 0.15)
-        for z0, z1, mat in ((0.9, 2.35, "ShopCool" if w is main else "Glass"), (3.25, min(top - 0.7, 4.5), "Glass")):
-            if z1 - z0 < 0.5 or z1 > top - 0.5:
-                continue
-            n = max(1, round((w.len - 0.8) / 3.2))
-            bw = (w.len - 0.8) / n
+        h.pane("Plinth", w, 0, w.len, 0, 0.45, 0.08)
+        h.pane("BandDark", w, 0, w.len, top - 1.15, top - 0.1, 0.14)
+        h.pane("Trim", w, 0, w.len, top - 0.1, top + 0.03, 0.18)
+        if w is main:
+            continue
+        if w.len > 4.5:
+            n = max(1, round(w.len / 6.0))
             for i in range(n):
-                glass_bay(h, w, 0.4 + i * bw + 0.2, 0.4 + (i + 1) * bw - 0.2, z0, z1, glass=mat, d=0.1)
+                a = (i + 0.5) * w.len / n
+                # small square high window / louvre under the band
+                h.pane("Frame", w, a - 0.45, a + 0.45, top - 2.25, top - 1.45, 0.1)
+                h.pane("GlassDk", w, a - 0.36, a + 0.36, top - 2.16, top - 1.54, 0.13)
+                h.pane("Frame", w, a - 0.03, a + 0.03, top - 2.16, top - 1.54, 0.16)
+        else:
+            h.pane("Frame", w, 0.35, w.len - 0.35, 1.0, 2.2, 0.1)
+            h.pane("GlassDk", w, 0.43, w.len - 0.43, 1.08, 2.12, 0.13)
     sc = main.len / 2
-    h.pane("Frame", main, sc - 0.85, sc + 0.85, 0.0, 2.35, 0.16)
-    h.pane("Glass", main, sc - 0.72, sc + 0.72, 0.08, 2.22, 0.2)
-    flat_roof(h, p, top, seed=s["id"], vents=2, solar=1, rim=0.55)
+    # glazed entrance / door and one roller shutter on the main front
+    h.pane("Frame", main, sc - 0.95, sc + 0.95, 0.0, 2.35, 0.16)
+    h.pane("GlassDk", main, sc - 0.82, sc + 0.82, 0.08, 2.22, 0.2)
+    h.pane("Frame", main, sc - 0.04, sc + 0.04, 0.08, 2.22, 0.23)
+    if main.len > 8:
+        a = sc + main.len * 0.22
+        h.pane("Plinth", main, a - 0.05, a + min(3.0, main.len * 0.18), 0.0, 2.5, 0.16)
+        h.pane("Seam", main, a, a + min(2.9, main.len * 0.18 - 0.1), 0.08, 2.4, 0.2)
+    flat_roof(h, p, top, seed=s["id"], vents=1, solar=0, green=False, rim=0.5)
+
 
 
 def main():
