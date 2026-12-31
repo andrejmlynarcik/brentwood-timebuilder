@@ -27,6 +27,29 @@ Areas are coarse polygons in lng/lat, checked in this order; anything left is th
 | **west** | Hammersmith & Fulham, Chiswick, Barnes, Shepherd's Bush, Putney, Battersea, Wandsworth | red brick and stock brick Victorian/Edwardian houses with some stucco (about 30%), 1930s brick semis, a few Tudor and cottages | red/stock brick and stucco-fronted shops and flats, red-brick civic buildings; sash/casement windows; slate or tile roofs |
 | **outer** | the rest of the London tiles (Barnet, Brent, Ealing, Hounslow, Richmond, Merton, Croydon, Bromley, Lewisham, Greenwich, Bexley, Havering, Redbridge, Waltham Forest, Enfield, Haringey, Harrow) | 1930s brick semis and detached houses (brick-render, hanging tiles or render, casement windows, tiled hipped roofs), post-war pebbledash/buff houses, some Tudor and cottages, fewer Victorian terraces | red/stock brick and rendered shops and flats, red-brick civic halls; casement/sash/grid windows; tile or slate roofs with hips; modern cladded sheds |
 
+## Large buildings are no longer blank shed boxes
+
+Reviewing a screenshot of the City round 8-10 Moorgate showed most of the big buildings still as
+plain flat boxes: the British shader drew every named `generic` or `shop` plot over 700 m2 as a
+single-storey "shed" with cladding walls, a metal roof and roller doors only on the front. In the
+City that caught 258 plots within 700 m (163 of them over 10 m tall), including 21 Moorfields,
+Sixty, Deutsche Bank and Commerzbank. Now:
+
+- the shed treatment stays only for low (8 m or lower) wide sheds of **outer** London; every other
+  London block goes through the multi-storey path with rows of windows from its area look (grid
+  windows in the City and Canary Wharf, sash/shop-sash in the West End and Kensington, casement
+  and sash in the inner boroughs and suburbs), and City/Canary Wharf blocks always get a flat roof
+  behind a parapet;
+- London flat roofs carry a small **roofscape**: two or three air-handling units with dark caps and
+  a row of glazed rooflights placed inside the inset roof outline (deterministic by plot id), so
+  the top-down view is not a field of blank grey lids;
+- named chain buildings built from `parts` in `models.ts` whose body had no window code (for
+  instance the blank brick "supermarket" archetype used for Marks & Spencer) get the area's window
+  code, or grid windows on tall City/Canary Wharf bodies.
+
+Around Moorgate all 259 ordinary, non-landmark plots now produce window codes (none blank) with an
+average of 143 triangles per plot.
+
 ## How a look is chosen
 
 - `londonStyle(area, joined, units, r)` gives the shares of street styles per area (terraces in the
@@ -62,11 +85,13 @@ Areas are coarse polygons in lng/lat, checked in this order; anything left is th
 
 ## Tests
 
-`src/components/game/houses/londonAreas.test.ts` checks the area of sample places, the style shares
-per area, the house palettes (stock brick and sash windows in the inner boroughs, stucco/stone in
-the West End, tiled casement 1930s semis in the outer suburbs, stone/glass with grid windows and
-flat roofs in the City and Canary Wharf), the block palettes (city stone/glass offices, inner stock
-brick flats, South Bank brick warehouses, outer casement/Tile flats) and builds eight real-shaped
-London plots (City, Canary Wharf, West End, Kensington, Hackney, outer suburb, Southwark civic hall,
-South Bank shop row) through `buildSite`, checking roofs above the walls and fewer than 420
-triangles.
+`src/components/game/houses/londonAreas.test.ts` (6 tests) checks the area of sample places, the
+style shares per area, the house palettes (stock brick and sash windows in the inner boroughs,
+stucco/stone in the West End, tiled casement 1930s semis in the outer suburbs, stone/glass with
+grid windows and flat roofs in the City and Canary Wharf), the block palettes (city stone/glass
+offices, inner stock brick flats, South Bank brick warehouses, outer casement/Tile flats), that a
+large City office or store gets grid/shop windows instead of a blank shed while a low outer shed
+keeps its roller front, and that a named Marks & Spencer body gets grid windows; it also builds
+eight real-shaped London plots (City, Canary Wharf, West End, Kensington, Hackney, outer suburb,
+Southwark civic hall, South Bank shop row) through `buildSite`, checking roofs above the walls and
+fewer than 420 triangles.
