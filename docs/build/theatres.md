@@ -112,18 +112,18 @@ churches, stations, shops and department stores) stay with their host, and the l
 Royal Drury Lane) have their own landmark models. Styles, assigned from the venue's name, area and
 tile height after the latest Mapillary/Street View pictures (viewed December 2026, reference only):
 
-- **westend** (31): Portland-stone playhouses with rusticated ground floors, giant arched
+- **westend** (30): Portland-stone playhouses with rusticated ground floors, giant arched
   first-floor windows and iron balconettes, pilasters, sash windows above, deep cornice,
   balustraded parapet, projecting lit marquee with bulbs and name, roof plant - Aldwych,
   Ambassadors, Apollo, Cambridge, Criterion, Duchess, Fortune, Garrick, Gielgud, Gillian Lynne,
-  Harold Pinter, His Majesty's, Lyceum, Lyric, Noel Coward, Novello, Phoenix, Piccadilly, Playhouse,
+  Harold Pinter, His Majesty's, Lyceum, Lyric, Noel Coward, Novello, Piccadilly, Playhouse,
   Prince of Wales, Shaftesbury, Sondheim, St Martin's, Trafalgar, Vaudeville, Victoria Palace,
   Wyndham's, London Palladium, London Coliseum, London Hippodrome, Theatre Royal Haymarket and
   The Other Palace.
-- **deco** (6): streamlined 1920s-30s West End picture houses / theatres with cream stone or
+- **deco** (7): streamlined 1920s-30s West End picture houses / theatres with cream stone or
   brick-clad blocks, horizontal speed lines, vertical fins, ribbon windows between bands, stepped
   parapets, bronze-framed glazed entrances and lit marquees - Adelphi, Apollo Victoria, Dominion,
-  Eventim Apollo, Prince Edward and Savoy. Added in the Street View review: the first draft had
+  Eventim Apollo, Phoenix, Prince Edward and Savoy. Added in the Street View review: the first draft had
   these six in the classical Portland-stone style, which did not match their Art Deco fronts.
 - **brick** (22): Victorian/Edwardian brick-and-terracotta theatres and halls: stucco ground floor
   with arched openings, terracotta bands, round-arched and sash windows, shaped gable, lit marquee,
@@ -237,8 +237,8 @@ exterior mismatch:
   DIVADLO` name, the stone fly tower and glazed barrel roof light above, flags and pavement
   trees. The interior (`NewTheatreInterior`), the enter/exit materials and the meshopt-only
   compression are unchanged.
-- **London theatre shells**: the six Art Deco venues (Adelphi, Apollo Victoria, Dominion, Eventim
-  Apollo, Prince Edward, Savoy) moved from the Portland-stone `westend` style to a new `deco`
+- **London theatre shells**: the Art Deco venues (Adelphi, Apollo Victoria, Dominion, Eventim Apollo,
+  Phoenix, Prince Edward, Savoy) moved from the Portland-stone `westend` style to a new `deco`
   style, and the red-brick Palace Theatre moved to `brick`; their seven GLBs were rebuilt.
 - The London great playhouses, the 140 London theatre shells, the 12 Bratislava theatre models
   and Brookside Theatre were checked against their card photos and street-level references; their
