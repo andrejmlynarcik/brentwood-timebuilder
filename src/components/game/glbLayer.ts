@@ -54,6 +54,7 @@ export const INTERIOR_VIEWS: Record<
   1053833: { eye: [0, 27, 11.5], target: [0, -1.5, 3.1], yaw: 155.299, whole: true }, // Botanical Garden glasshouse
   1000620: { eye: [0, 20, 9.6], target: [0, -1.2, 2.6], yaw: 101.943, whole: true }, // Bratislava Zoo entrance
   2165028: { eye: [0, 24.5, 8.6], target: [0, -1.5, 3.6], yaw: 80.342, whole: true }, // Sky Garden, 20 Fenchurch Street
+  2158518: { eye: [19, -15, 12], target: [-1.2, 0.6, 2.6], yaw: 0, whole: true }, // 8-10 Moorgate, the reception lobby
 };
 
 const INTERIOR_BG = 0x232a30;
