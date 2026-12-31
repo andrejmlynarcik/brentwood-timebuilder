@@ -203,6 +203,13 @@ describe("London", () => {
     // the new ones are in order west to east along the river
     const x = bridges.map((id) => LONDON_MODELS[id]!.at[0]);
     expect(x).toEqual([...x].sort((a, b) => a - b));
+    // bridge centres are the OSM bridge-way midpoints, not points well off the crossing
+    // (these four were more than 80 m off before the Street View review)
+    expect(LONDON_MODELS["millenniumbridge"]!.at[1]).toBeGreaterThan(51.5094);
+    expect(LONDON_MODELS["waterloobridge"]!.at[1]).toBeGreaterThan(51.5078);
+    expect(LONDON_MODELS["southwarkbridge"]!.at[1]).toBeGreaterThan(51.5086);
+    expect(LONDON_MODELS["chelseabridge"]!.at[0]).toBeLessThan(-0.149);
+    expect(LONDON_MODELS["cannonstreetrailwaybridge"]!.at[1]).toBeLessThan(51.5078);
     for (const id of Object.keys(LONDON_MODELS)) if (!bridges.includes(id)) expect(LONDON_MODELS[id]!.rotation, id).toBe(0);
   });
 

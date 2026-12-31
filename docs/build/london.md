@@ -159,17 +159,29 @@ plots and heights with `tools/blender/london/`:
   - **Hungerford Bridge and the Golden Jubilee Bridges** (a 14 m steel truss rail bridge on
     stone piers flanked by two cable-stayed footbridges with white leaning masts and stays,
     1864 / 2002).
-  Bridge centres are where each OSM bridge way crosses the OSM river centreline, and rotations
-  are the bearings of those ways, since the road network carries no deck across the water at
-  some crossings:
-  [Hammersmith 33.3°, Putney 35.6°, Fulham Railway 17.2°, Wandsworth 148.9°, Battersea Railway
-  (Cremorne) 120.1°, Battersea 150.4°, Albert -17.3°, Chelsea 173.0°, Grosvenor 0.5°, Vauxhall
-  125.5°, Lambeth 99.5°, Westminster 92.6°, Hungerford 116.0°, Waterloo 150.8°, Blackfriars 1.1°,
-  Blackfriars Railway 0.5°, Millennium 2.2°, Southwark 20.4°, Cannon Street Railway 4.8°, London
-  12.5°, Tower 22.8°].
-  Road decks sit just above water level with parapets, piers, arches/cables and lamps; railway
-  decks carry ballast, rails and sleepers between plate girders (Hungerford has a steel truss).
-  Tower Bridge keeps its Gothic towers, high walkways and blue chains.
+  Bridge centres are the **midpoints of the OSM bridge ways** (the full crossing from bank to
+  bank) and rotations are their bearings clockwise from north, since the road network carries no
+  deck across the water at some crossings:
+  [Hammersmith 33.3?, Putney 35.6?, Fulham Railway 17.2?, Wandsworth 148.9?, Battersea Railway
+  (Cremorne) 120.1?, Battersea 150.4?, Albert -17.3?, Chelsea 173.0?, Grosvenor 0.5?, Vauxhall
+  125.5?, Lambeth 99.5?, Westminster 92.6?, Hungerford 116.0?, Waterloo 150.8?, Blackfriars 1.1?,
+  Blackfriars Railway 0.5?, Millennium 2.2?, Southwark 20.4?, Cannon Street Railway 4.8?, London
+  12.5?, Tower 22.8?].
+  Road decks sit just above water level with parapets, piers, cables and lamps; railway decks
+  carry ballast, rails and sleepers between plate girders (Hungerford has a steel truss). Tower
+  Bridge keeps its Gothic towers, high walkways and blue chains.
+
+  **Street View / OSM review (December 2026).** The first pass placed several models by a
+  hand-picked point near the crossing instead of the way midpoint, so they sat up to ~120 m off
+  and looked askew or stuck out over the bank: Southwark and Chelsea were about 118-120 m off,
+  Millennium and Waterloo about 90-110 m, Cannon Street Railway 86 m, and most of the others
+  10-40 m. The arch bridges also had shallow arch ribs that rose **above** the parapets, making a
+  row of humps along every deck. All 21 centres, bearings and lengths were re-derived from the
+  OSM bridge ways (for example Millennium 323 m, Waterloo 290 m, Blackfriars 268 m, Southwark
+  232 m, Lambeth 238 m, Vauxhall 263 m, Chelsea 213 m, Albert 216 m, Hammersmith 213 m, Fulham
+  Railway 312 m, Wandsworth 217 m, Cremorne 243 m, Battersea 239 m, Grosvenor 251 m, Hungerford
+  300 m, Blackfriars Railway 303 m, Cannon Street Railway 225 m, Westminster 249 m), and the
+  above-parapet ribs were removed. Site plans and card plots are unchanged.
 - `skygarden.py` — 20 Fenchurch Street (plot 2165028): see below.
 - `canarywharf.py` — the 13 Canary Wharf and Isle of Dogs models (see below).
 - `register.py` — writes `src/game/london/models.ts` from the specs and plot centres:

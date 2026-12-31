@@ -8,26 +8,27 @@ batch fills in what the tiles left as unnamed generic blocks, and adds the names
 
 Outlines, heights and kinds are the real Overture plot shapes (`sustekova.plot_shape`, `centres.plan`);
 names, building types and levels are OpenStreetMap tags and POIs (queried December 2026); the look
-follows the latest street-level pictures (Mapillary coverage of Slnecnice, viewed December 2026,
-reference only) and the brand colours seen there. No Street View imagery is saved or shipped.
+follows the latest street-level pictures: Google Street View coverage of Slnecnice (viewed
+December 2026, reference only) and Mapillary coverage (viewed December 2026, reference only).
+No Street View or Mapillary imagery is saved or shipped.
 
 ## Retail park and Humenske namestie
 
 | Plot | What is drawn |
 | --- | --- |
-| 1011873 | **Sinsay / Kukkonia / Trznica** retail hall (2,349 m2, 4.4 m): light panelled shed, dark plinth, glazed shop bays, magenta **SINSay** fascia, green **KUKKONIA** board and dark/gold **TRZNICA** board, a lit flat roof with sedum and units, and three timber market stalls with striped awnings (Trch. Trznica) in front |
-| 1011874 | **Pepco / 101 drogerie / Tabak Press** hall (1,194 m2): blue **PEPCO**, white/red **101 DROGERIE** and yellow/black **TABAK PRESS** fascias, green roof |
-| 1011879 | **Frango food court** (1,938 m2): five glazed units with **FRANGO**, **BISTRO**, **PIZZA**, **KEBAB** and **TRCH. GASTRO** boards, a cafe terrace with four tables, chairs and two red parasols |
-| 1011875 | **Green Pharma** pharmacy pavilion (907 m2): white walls, green fascia **GREEN PHARMA**, green cross on a pole, glazing and three bike stands with bikes (bicycle rental) |
-| 1011876 | **Subway / Kafe Haus** pavilion (941 m2): green/yellow **SUBWAY** and warm **KAFE HAUS** fascias, an orange and a yellow parcel locker in front |
+| 1011873 | **Sinsay / Kukkonia / Trznica** retail hall (2,349 m2, 4.4 m): glass-fronted pavilion with slim dark mullions, dark anthracite fascia, pale roof coping and a projecting canopy on slim posts over the pavement; magenta **SINSay**, green **KUKKONIA** and dark/gold **TRZNICA** signs; plain grey flat roof with units. The timber stalls of the first draft were not in the street pictures and were removed |
+| 1011874 | **Pepco / 101 drogerie / Tabak Press** hall (1,194 m2): blue **PEPCO**, teal **101 DROGERIE** with cream lettering (as in the 2026 picture; the first draft made it white/red) and yellow/black **TABAK PRESS** signs; glass front, dark fascia, grey flat roof |
+| 1011879 | **Frango food court** (1,938 m2): glazed units named for the tenants found in the 2026 street-level and indoor pictures and OSM: **FRANGO**, **LOS CACTUS** (fresh Mexican food), **TRATTORIA LA FAMIGLIA**, **I LOVE PASTA**, **MNICHOVSKE BISTRO**, **TEL AVIV**, **U GAZDU**. The invented **BISTRO / PIZZA / KEBAB / TRCH. GASTRO** signs, outdoor red-parasol terrace and green roof were removed |
+| 1011875 | **Green Pharma** pharmacy pavilion (907 m2): white walls, green fascia **GREEN PHARMA**, green cross on a pole, glazing and three bike stands with bikes (bicycle rental); grey flat roof instead of the invented green/solar roof |
+| 1011876 | **Subway / Kafe Haus** pavilion (941 m2): green/yellow **SUBWAY** and warm **KAFE HAUS** signs under a dark canopy, with the parcel lockers seen in the 2026 picture: yellow **BalikoBOX**, red **Packeta**, white **GLS** and orange **AlzaBox** |
 | 1011883 | **Super Zoo** kiosk (12 m2): green kiosk with **SUPER ZOO** board |
-| 1010032 | **Humenske namestie west podium** (2,057 m2, 4.4 m): glazed arcade with **AM COFFEE**, **GYNEKACARE** and **LOTUS** boards, awnings, green roof with solar panels |
-| 1011851 | **Humenske namestie middle podium** (2,036 m2): **DR. MARTINko**, **UROKLINIKA** and **VRABCEK** boards, awnings, green roof |
-| 1011863 | **Humenske namestie east podium** (2,097 m2): **ALEX**, **KONN COFFEE** and **FEELHOME** boards, green roof with solar panels |
-| 1011869 | **FRANCE-TECH** car showroom (724 m2, 5.5 m, two floors): glazed showroom, navy/red fascia and **FRANCE-TECH** sign |
-| 1010028 | **BAVARIA Bratislava** showroom (1,630 m2, 16.4 m, five floors): white tower with stacked glass showroom floors, blue bands, **BAVARIA** fascia and a tall blue corner sign |
-| 1011847 | **BEST4CARS** car wash (236 m2): steel canopy on posts with a red **BEST4CARS** fascia, two blue wash gantries with brushes, a water tank and asphalt pad |
-| 1011867 | **Parkovaci dom Slnecnice** (2,219 m2, 8.1 m, 3 parking decks, about 114 m long): open concrete decks with columns and spandrels, a glazed stair and lift core, green roof with solar panels, a giant blue **P** totem, barrier gate and three cars on the decks |
+| 1010032 | **Humenske namestie west podium** (2,057 m2, 4.4 m): grey vertical-panel cladding, glazed shop bays, black fascia band with white lettering and a small colour accent; **AM COFFEE**, **GYNEKACARE**, **LOTUS**; no awnings, grey flat roof |
+| 1011851 | **Humenske namestie middle podium** (2,036 m2): the same grey panel and black fascia look, with the shopfronts read off the 2026 Street View picture: **RELAX HAIR BARBER**, **SOLARIUM**, **SUNGLASS**, **NOVUS OPTICA**, **OPTIKA**, **OCNE CENTRUM** |
+| 1011863 | **Humenske namestie east podium** (2,097 m2): grey panel cladding and black fascia with **ALEX**, **KONN COFFEE**, **FEELHOME**; grey flat roof |
+| 1011869 | **FRANCE-TECH / Peugeot** showroom (724 m2, 5.5 m): low dark-navy panelled box with white **PEUGEOT** letters, glazed service entrance and dark canopy; no white glazed showroom or red fascia (the first draft invented them) |
+| 1010028 | **BAVARIA Bratislava** building (1,630 m2, 16.4 m): the tall grey metal-clad block seen in the 2026 Street View: standing-seam panel grid, narrow dark glazed entrance, a few slit windows, clipped hedge at its foot and flat roof. The white glass showroom tower of the first draft was not there |
+| 1011847 | **BEST4CARS** car wash (236 m2): broad flat grey canopy on steel posts over open wash bays, blue/yellow/red diagonal striped screens, a small white kiosk and vacuum stands. No brush gantries, water tank or red fascia board (removed after the Street View review) |
+| 1011867 | **Parkovaci dom Slnecnice** (2,219 m2, 8.1 m): dark-navy panelled block with a large Peugeot / **NOVY RAD ELEKTROMOBILOV** billboard, **www.francetech.sk**, wire fence, hedge and a blue **P** sign on a pole, as in the 2026 picture. The open concrete decks, solar/green roof, P totem and barrier of the first draft were invented and were removed |
 | 1010015 | **Hala dennej kontroly a osetrenia** (3,636 m2, 7.4 m, about 114 m long): white clinic block with blue/green bands, ribbons of windows on both floors, glazed entrance porch under a canopy, blue **HALA DENNEJ KONTROLY A OSETRENIA** board and a red cross on white, green roof with solar panels |
 | 1011812 | **Construction site** on plot 5216 (5,216 m2): OSM marks the building as `construction` and warns the cadastre's 53.9 m may be only underground parts or one shop floor, so the tile's 53.9 m tower is replaced by a fenced building site: gravel pad, blue/white hoarding, a one-storey concrete frame with columns, slab, blockwork and scaffolding, two site cabins, pallets, a skip and a yellow tower crane (25.6 m). No name is invented |
 | 1011880 | Two-storey service building (584 m2, 8.2 m): pale panels, ribbon glazing, flat roof with units |
@@ -44,7 +45,7 @@ reference only) and the brand colours seen there. No Street View imagery is save
 | 1011822 | Playground with **pitna voda** (1,478 m2): play tower with blue roof and yellow slide, swings, two spring riders, and a stainless drinking fountain with basin and water jet; bench, bin and trees |
 | 1011820 | **VDI Zehrianska** playground (2,730 m2): sand pit and red rubber zone, play tower with red roof and slide, swings, climbing dome, two spring riders, two benches, bin and five trees |
 | 1011815 | **Park Josepha Poppera v Slnecnici** (11,005 m2): crossing paved paths, paved central plaza with a round fountain basin, centrepiece and six water jets, eight benches, four lamps, four flower beds with trees, tree rows along both long edges, lamps along the paths and a playground corner (tower, slide, swings, bin) |
-| 1009994 | **P+R Jasovska / Zachytne parkovisko Janikov dvor** (17,690 m2): asphalt pad, two rows of solar carports on steel frames with bay lines and wheel stops, **P+R JASOVSKA** totem (green band), ticket machine, glazed bike shelter with six racks, bench, bin, hedge, five trees and three lamps |
+| 1009994 | **P+R Jasovska / Zachytne parkovisko Janikov dvor** (17,690 m2): the 2026 Street View (and Mapillary) show this plot as an open grassy meadow beside the railway with a worn gravel footpath, post-and-wire fence, a few trees and bushes and wildflower patches. The solar carports, asphalt bays, P+R totem, ticket machine and bike shelter of the first draft do not exist there and were removed |
 
 All models are `public/models/ba_<plot>.glb`, keyed `#<plot>` by `register.py` (2,044 models after
 this batch), compressed with `gltf-transform optimize --compress meshopt`.
@@ -63,18 +64,45 @@ this batch), compressed with `gltf-transform optimize --compress meshopt`.
 - **BRATISLAVA_DEALERS**: BAVARIA Bratislava (1010028), FRANCE-TECH (1011869); the existing BMW
   Bavaria service (1011850) and France-Tech garage (1011890) stay as they were.
 
+## Street View review (December 2026)
+
+After the batch was merged, every model was compared again with the latest Google Street View
+coverage of Slnecnice (viewed December 2026, reference only) and the 2026 Mapillary indoor picture
+of the food court. Corrections made in `audit/streetview-review`:
+
+- **1009994 (P+R)** is a meadow, not a built car park: the invented solar carports, asphalt bays,
+  totem, ticket machine and bike shelter were replaced by grass, patches, a gravel path, a fence,
+  trees and bushes. The small cream cabin beside it is the separate plot 1010021 (Meniaren
+  Panonska), not part of this model.
+- **1010028** is a grey standing-seam metal-clad block with a glazed door, slit windows and hedge,
+  not a white glass showroom tower with blue BAVARIA bands.
+- **1011869 FRANCE-TECH** and **1011867** are dark-navy panelled buildings; the showroom has white
+  PEUGEOT letters, and the larger block carries the Peugeot / "NOVY RAD ELEKTROMOBILOV" billboard.
+  The open decks, solar roof, P totem, barrier and cars on decks were removed.
+- **1011847 BEST4CARS** is a flat grey canopy over open bays with blue/yellow/red diagonal striped
+  screens and a white kiosk, not a red-fascia car wash with brushes and a water tank.
+- **The retail pavilions** (1011873, 1011874, 1011875, 1011876, 1011879) have glass curtain fronts,
+  dark anthracite fascia bands, pale roof copings, projecting canopies on slim posts and plain grey
+  flat roofs. Green/sedum roofs, solar panels, timber market stalls and the red-parasol terrace were
+  removed. 101 drogerie is teal with cream letters; the parcel lockers are yellow BalikoBOX, red
+  Packeta, white GLS and orange AlzaBox; the food court carries its real tenant names.
+- **The podiums** (1010032, 1011851, 1011863) use grey vertical-panel cladding and a black fascia
+  band with white lettering, without awnings or green roofs; the middle podium's shops are the ones
+  read off the street picture (Relax Hair Barber, Solarium, Sunglass, Novus Optica, Optika, Ocne
+  centrum).
+
 ## Guesses
 
-- All facade colours, brand fascia lettering (SINSay, PEPCO, FRANGO, SUBWAY, GREEN PHARMA, SUPER ZOO,
-  BAVARIA, FRANCE-TECH, BEST4CARS), the exact shop unit order along each front, the number of
-  awnings/parasols, the market stalls and the parcel lockers are representative summaries from the
-  OSM POI names and the street-level pictures, not surveyed elevations.
-- The parking house name "Parkovaci dom Slnecnice" is descriptive (OSM gives `building=parking` with
-  three levels and no name).
-- The construction site on 1011812 is an interpretation of OSM's `building=construction` note; the
-  crane height and layout are invented.
+- Brand fascia lettering, the exact shop unit order along each front, the number of panel seams and
+  the billboard layout are representative summaries from the 2026 street-level pictures and OSM
+  POI names, not surveyed elevations.
+- The parking building name "Parkovaci dom Slnecnice" is descriptive (OSM gives `building=parking`
+  with levels and no name); the navy cladding with billboard is what the 2026 Street View shows.
+- The construction site on 1011812 follows OSM's `building=construction` note and the 2026 pictures
+  of cranes and unfinished towers nearby; the exact crane position and site-cabin layout are
+  illustrative.
 - Playground equipment, fountain/water jets, planting, benches and lamps are designed in the spirit
-  of a new district park, not measured from the park; the P+R carport rows and totem are guessed.
+  of a new district park, not measured from the park.
 - No interiors: these are background service buildings and objects.
 
 ## Data, tests, docs

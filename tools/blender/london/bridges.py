@@ -29,26 +29,26 @@ BRIDGES = {
     "towerbridge": dict(L=252, W=24, side="Stone", rail="Iron", lamp="Gold"),
     "londonbridge": dict(L=262, W=30, side="Stone", rail="Metal"),
     "westminsterbridge": dict(L=250, W=26, side="Green", rail="Green", arches=7),
-    "millenniumbridge": dict(L=330, W=4.6, side="Metal", rail="Metal", foot=True),
-    "waterloobridge": dict(L=330, W=24, side="Stone", rail="Metal", arches=5),
-    "blackfriarsbridge": dict(L=285, W=28, side="Brick", rail="Dark", arches=5, railbridge=True),
-    "southwarkbridge": dict(L=270, W=26, side="Green", rail="Green", arches=3),
-    "lambethbridge": dict(L=250, W=25, side="Red", rail="Red", arches=5),
-    "vauxhallbridge": dict(L=245, W=27, side="Stone", rail="Metal", arches=5),
-    "chelseabridge": dict(L=220, W=22, side="White", rail="Metal", suspension=True),
+    "millenniumbridge": dict(L=323, W=4.6, side="Metal", rail="Metal", foot=True),
+    "waterloobridge": dict(L=290, W=24, side="Stone", rail="Metal", arches=5),
+    "blackfriarsbridge": dict(L=268, W=28, side="Brick", rail="Dark", arches=5, railbridge=True),
+    "southwarkbridge": dict(L=232, W=26, side="Green", rail="Green", arches=3),
+    "lambethbridge": dict(L=238, W=25, side="Red", rail="Red", arches=5),
+    "vauxhallbridge": dict(L=263, W=27, side="Stone", rail="Metal", arches=5),
+    "chelseabridge": dict(L=213, W=22, side="White", rail="Metal", suspension=True),
     "albertbridge": dict(L=216, W=14, side="Cream", rail="Green", suspension=True, ornate=True),
     # The western and southern Thames crossings added in December 2026. Bearings, lengths and
     # centres come from the OSM bridge ways where they cross the river (docs/build/london.md).
     "hammersmithbridge": dict(L=213, W=13, side="Green", rail="Green", suspension=True, tower="Stone"),
     "putneybridge": dict(L=230, W=15, side="Stone", rail="Metal", arches=5),
-    "fulhamrailwaybridge": dict(L=305, W=9, side="Green", rail="Green", arches=5, raildeck=True, footway=True),
+    "fulhamrailwaybridge": dict(L=312, W=9, side="Green", rail="Green", arches=5, raildeck=True, footway=True),
     "wandsworthbridge": dict(L=217, W=22, side="Stone", rail="Metal", arches=3),
     "cremornebridge": dict(L=243, W=12, side="Brick", rail="Dark", girder="Metal", arches=4, raildeck=True, footway=True),
     "batterseabridge": dict(L=239, W=12, side="Brick", rail="Metal", arches=5),
     "grosvenorbridge": dict(L=251, W=30, side="Brick", rail="Metal", arches=5, raildeck=True),
-    "hungerfordbridge": dict(L=250, W=30, side="Metal", rail="Dark", custom="hungerford"),
-    "blackfriarsrailwaybridge": dict(L=270, W=20, side="Green", rail="Dark", girder="Metal", arches=5, raildeck=True, canopy=True),
-    "cannonstreetrailwaybridge": dict(L=221, W=30, side="Brick", rail="Dark", girder="Metal", arches=5, raildeck=True),
+    "hungerfordbridge": dict(L=300, W=30, side="Metal", rail="Dark", custom="hungerford"),
+    "blackfriarsrailwaybridge": dict(L=303, W=20, side="Green", rail="Dark", girder="Metal", arches=5, raildeck=True, canopy=True),
+    "cannonstreetrailwaybridge": dict(L=225, W=30, side="Brick", rail="Dark", girder="Metal", arches=5, raildeck=True),
 }
 
 
@@ -204,7 +204,8 @@ def parapets(h, L, W, side="Stone", rail="Metal", ornate=False, foot=False):
 
 
 def piers(h, L, W, n, style="Stone", width=3.0):
-    """Stone or steel piers at the sides, with pointed cutwaters and shallow arch ribs above deck."""
+    """Stone or steel piers at the sides, with pointed cutwaters. The deck stays flat: the old arch ribs
+    above the parapet made every arch bridge look like a row of humps and are gone."""
     w = W / 2
     step = L / (n + 1)
     for k in range(1, n + 1):
@@ -214,21 +215,6 @@ def piers(h, L, W, n, style="Stone", width=3.0):
             h.box(style, x - 1.7, x + 1.7, y - width / 2, y + width / 2, 0.0, 2.2)
             h.box("Trim", x - 1.9, x + 1.9, y - width / 2 - 0.2, y + width / 2 + 0.2, 2.1, 2.45)
             h.prism(style, [(x + sx * 1.7, y - width / 2), (x + sx * 3.6, y), (x + sx * 1.7, y + width / 2)], 0.0, 2.1)
-        # arch rib rising above the parapet line between piers (a shallow side arch)
-        if k < n:
-            y2 = y + step
-            for sx in (-1, 1):
-                x = sx * (w + 0.65)
-                segs = 6
-                for i in range(segs):
-                    t0, t1 = i / segs, (i + 1) / segs
-                    z0 = 2.15 + math.sin(math.pi * t0) * 1.5
-                    z1 = 2.15 + math.sin(math.pi * t1) * 1.5
-                    h.solid(style, [(x - 0.3, y + step * t0, z0 - 0.28), (x + 0.3, y + step * t0, z0 - 0.28),
-                                    (x + 0.3, y + step * t0, z0 + 0.28), (x - 0.3, y + step * t0, z0 + 0.28),
-                                    (x - 0.3, y + step * t1, z1 - 0.28), (x + 0.3, y + step * t1, z1 - 0.28),
-                                    (x + 0.3, y + step * t1, z1 + 0.28), (x - 0.3, y + step * t1, z1 + 0.28)],
-                            [(0, 1, 2, 3), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)])
 
 
 def suspension(h, L, W, side="White", rail="Metal", ornate=False):

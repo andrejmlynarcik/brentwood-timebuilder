@@ -169,131 +169,128 @@ def proscenium(b, W, y_wall, half_open, spring, rise, z_ceil, th=0.6, stage_z=1.
 
 # --------------------------------------------------------------------------------------------- exterior
 def new_exterior(h, p):
-    """The new SND: light stone and glass opera house with the deep overhanging canopy over a
-    tall glazed foyer, the stone auditorium cube and glazed roof lights above, the glass stair
-    tower, flagpoles and pavement trees."""
-    z = 15.3
+    """The new SND (2006, Pribinova street) as in the reference photograph and 2026 Street View:
+    a modern light-stone and glass opera house. The south front towards Pribinova has a tall
+    glazed curtain-wall foyer wrapping the curved central bay under a deep pale cantilevered
+    canopy with a warm red-brown soffit and the theatre's name; the wings are mostly blank stone
+    with a few square windows. The first draft put three rows of classical windows on every wall
+    of this big irregular plot, which made it look like an old apartment block."""
+    z = 14.6
     h.shell("Wall", p, 0, z)
     walls = h.walls(p)
-    main = max(walls, key=lambda w: w.len)
+    # locate the south boundary in the local metre frame
+    mid = [(w, w.p(w.len / 2, 0, 0)) for w in walls]
+    min_y = min(q[1] for _, q in mid)
+    # the real glass foyer is the curved, set-back central bay facing Pribinova (about 30 m behind
+    # the street line), not one of the flat wing walls
+    front = [w for w, q in mid if w.n.y < -0.45 and -36.0 < q[1] < -15.0 and -32.0 < q[0] < 12.0 and 0.8 < w.len < 12.0]
+    if not front:
+        front = [max(walls, key=lambda w: w.len)]
+    fmin_y = min(w.p(w.len / 2, 0, 0)[1] for w in front)
+    front_set = set(id(w) for w in front)
     for w in walls:
-        if w.len < 1.2:
+        if w.len < 1.0:
             continue
-        h.pane("Plinth", w, 0, w.len, 0, 0.85, 0.1)
-        h.pane("StoneDk", w, 0, w.len, 0.85, 1.0, 0.07)
-        # ashlar joint lines up the stone walls
-        for zz in (4.2, 7.4, 10.6, 13.6):
-            if w.len > 2.5:
-                h.pane("StoneDk", w, 0, w.len, zz, zz + 0.055, 0.045)
-        sc = w.len / 2
-        # ground floor: tall stone piers with square windows
-        n = max(1, int((w.len - 1.0) / 3.2))
-        for i in range(n):
-            s = (i + 0.5) * w.len / n
-            if s < 1.1 or s > w.len - 1.1:
-                continue
-            if w is main and abs(s - sc) < w.len * 0.24:
-                continue
-            h.pane("StoneDk", w, s - 1.0, s + 1.0, 1.15, 4.5, 0.07)
-            h.pane("Frame", w, s - 0.86, s + 0.86, 1.3, 4.35, 0.1)
-            h.pane("GlassDk" if (i + int(w.len)) % 3 == 0 else "Glass", w, s - 0.76, s + 0.76, 1.4, 4.24, 0.13)
-            h.pane("Frame", w, s - 0.045, s + 0.045, 1.4, 4.24, 0.16)
-            h.pane("Trim", w, s - 1.12, s + 1.12, 0.98, 1.15, 0.18)
-        # upper storeys: ribbon windows between stone spandrels, with slim piers
-        rows = (5.4, 8.6, 11.8)
-        for ri, zf in enumerate(rows):
-            if w is main:
-                # the main front has the tall glazed foyer in the centre of its lower floors
-                pass
-            nw = max(1, int((w.len - 1.2) / 3.0))
-            for i in range(nw):
-                s = (i + 0.5) * w.len / nw
-                if s < 1.0 or s > w.len - 1.0:
+        h.pane("Plinth", w, 0, w.len, 0, 0.55, 0.1)
+        h.pane("StoneDk", w, 0, w.len, 0.55, 0.72, 0.08)
+        h.pane("Trim", w, 0, w.len, z - 0.35, z + 0.2, 0.26)
+        if w.len > 5.0:
+            for zz in (4.8, 9.6):
+                h.pane("StoneDk", w, 0, w.len, zz, zz + 0.045, 0.045)
+        if id(w) in front_set:
+            continue
+        # mostly blank stone walls, with sparse square windows on the wings and side streets
+        if w.len > 6.0:
+            n = max(1, round(w.len / 11.0))
+            for i in range(n):
+                s = (i + 0.5) * w.len / n
+                if s < 1.2 or s > w.len - 1.2:
                     continue
-                if w is main and abs(s - sc) < w.len * 0.24 and zf < 11.5:
-                    continue
-                h.pane("Frame", w, s - 1.15, s + 1.15, zf, zf + 2.05, 0.08)
-                h.pane("GlassBlue" if (i + ri) % 4 == 0 else "Glass", w, s - 1.03, s + 1.03, zf + 0.1, zf + 1.92, 0.12)
-                h.pane("Frame", w, s - 0.05, s + 0.05, zf + 0.1, zf + 1.92, 0.15)
-            if w.len > 3.5:
-                h.pane("StoneDk", w, 0, w.len, zf - 0.28, zf - 0.06, 0.14)
-        for i in range(max(2, round(w.len / 5.0)) + 1):
-            s = min(max(0.4, w.len * i / max(2, round(w.len / 5.0))), w.len - 0.4)
-            h.pane("StoneDk", w, s - 0.3, s + 0.3, 1.0, z - 0.55, 0.15)
-        h.pane("Trim", w, 0, w.len, z - 0.55, z, 0.26)
-    # ---- main front: tall glazed foyer under the big overhanging canopy, two stone pylons, name
-    w, sc = main, main.len / 2
-    fw = min(w.len * 0.27, 11.0)
-    fa, fb = sc - fw, sc + fw
-    # recessed dark frame and glazing of the foyer
-    h.pane("Frame", w, fa, fb, 0.0, 11.4, 0.2)
-    h.pane("Glass", w, fa + 0.2, fb - 0.2, 0.25, 11.2, 0.26)
-    nbay = max(4, int((fb - fa) / 1.9))
-    for i in range(1, nbay):
-        xs = fa + (fb - fa) * i / nbay
-        h.pane("Frame", w, xs - 0.045, xs + 0.045, 0.25, 11.2, 0.32)
-    for zz in (3.8, 7.2, 10.2):
-        h.pane("Frame", w, fa + 0.2, fb - 0.2, zz - 0.05, zz + 0.05, 0.32)
-    # warm lit interior glow behind the glass in the lower bays
-    for i in range(nbay):
-        a, b = fa + (fb - fa) * i / nbay + 0.14, fa + (fb - fa) * (i + 1) / nbay - 0.14
-        if i % 3 == 0:
-            h.pane("Warm", w, a, b, 4.2, 7.0, 0.29)
-    # glowing doors at the centre
-    hw = min(2.2, fw * 0.32)
-    h.pane("Dark", w, sc - hw - 0.3, sc + hw + 0.3, 0.05, 4.0, 0.34)
-    h.pane("EnterGlow", w, sc - hw, sc + hw, 0.14, 3.75, 0.38)
-    h.pane("EnterGlass", w, sc - hw + 0.2, sc + hw - 0.2, 0.32, 3.55, 0.42)
-    for dx in (-hw * 0.55, -hw * 0.18, hw * 0.18, hw * 0.55):
-        if abs(dx) < hw - 0.3:
-            h.pane("Frame", w, sc + dx - 0.055, sc + dx + 0.055, 0.32, 3.55, 0.46)
-    h.pane("Warm", w, sc - hw + 0.2, sc + hw - 0.2, 3.64, 3.76, 0.4)
-    # two massive stone pylons framing the foyer
-    for sgn in (-1, 1):
-        xa, xb = sorted((fa - 1.55, fa)) if sgn < 0 else sorted((fb, fb + 1.55))
-        w.slab("Wall", [(xa, 0.0), (xb, 0.0), (xb, 11.9), (xa, 11.9)], 0.1, 0.95)
-        w.slab("Trim", [(xa - 0.1, 11.7), (xb + 0.1, 11.7), (xb + 0.1, 11.95), (xa - 0.1, 11.95)], 0.1, 1.05)
-        w.slab("StoneDk", [(xa, 0.0), (xb, 0.0), (xb, 0.5), (xa, 0.5)], 0.1, 1.0)
-    # deep overhanging canopy with warm red-brown soffit and the theatre's name on its fascia
-    ca, cb = max(0.5, fa - 4.6), min(w.len - 0.5, fb + 4.6)
-    w.slab("Accent", [(ca, 11.95), (cb, 11.95), (cb, 12.35), (ca, 12.35)], 0.1, 5.0)
-    w.slab("Trim", [(ca - 0.2, 12.35), (cb + 0.2, 12.35), (cb + 0.2, 13.2), (ca - 0.2, 13.2)], 0.1, 5.15)
-    h.pane("Board", w, sc - min(fw + 1.0, 8.0), sc + min(fw + 1.0, 8.0), 12.5, 13.08, 5.22)
-    h.text(w, sc, 12.62, 0.42, "SLOVENSKÉ NÁRODNÉ DIVADLO", "Letters", 5.26, most=min(2 * fw + 1.2, 15.4))
-    # slim canopy tie rods and two glazed lanterns on the top of the front
-    for sgn in (-1, 1):
-        h.pane("Metal", w, sc + sgn * (fw + 1.4) - 0.045, sc + sgn * (fw + 1.4) + 0.045, 13.2, 15.0, 4.9)
-        h.pane("Frame", w, sc + sgn * (fw - 2.0) - 1.0, sc + sgn * (fw - 2.0) + 1.0, 13.8, 14.8, 0.22)
-        h.pane("GlassBlue", w, sc + sgn * (fw - 2.0) - 0.86, sc + sgn * (fw - 2.0) + 0.86, 13.9, 14.7, 0.26)
-    # steps in front of the doors
-    for k in range(3):
-        w.slab("Stone", [(sc - fw - 0.8 + k * 0.25, 0.0), (sc + fw + 0.8 - k * 0.25, 0.0), (sc + fw + 0.8 - k * 0.25, 0.22), (sc - fw - 0.8 + k * 0.25, 0.22)], 0.2, 2.8 - k * 0.55)
-    # ---- roof: deck, auditorium cube, glazed barrel roof light, plant and stair tower
+                h.pane("StoneDk", w, s - 0.9, s + 0.9, 2.6, 5.4, 0.07)
+                h.pane("Frame", w, s - 0.78, s + 0.78, 2.72, 5.28, 0.1)
+                h.pane("GlassDk" if (i + int(w.len)) % 3 == 0 else "Glass", w, s - 0.68, s + 0.68, 2.82, 5.18, 0.13)
+                h.pane("Frame", w, s - 0.04, s + 0.04, 2.82, 5.18, 0.16)
+                if w.len > 14.0:
+                    h.pane("Frame", w, s - 0.78, s + 0.78, 8.0, 10.0, 0.1)
+                    h.pane("Glass", w, s - 0.68, s + 0.68, 8.1, 9.9, 0.13)
+        # slim stone piers dividing the long walls
+        npiers = max(2, round(w.len / 12.0))
+        for i in range(1, npiers):
+            ss = w.len * i / npiers
+            h.pane("StoneDk", w, ss - 0.22, ss + 0.22, 0.72, z - 0.35, 0.13)
+
+    # ---- south front: glass curtain-wall foyer wrapping the curved bay, canopy and name
+    front.sort(key=lambda w: w.p(w.len / 2, 0, 0)[0])
+    if not front:
+        front = [max(walls, key=lambda w: w.len)]
+    xs = [w.p(w.len / 2, 0, 0)[0] for w in front]
+    cx = (min(xs) + max(xs)) / 2
+    for w in front:
+        mx = w.p(w.len / 2, 0, 0)[0]
+        # glazed curtain wall on the central ~70% of the south front; the ends stay stone
+        if abs(mx - cx) > 26.0:
+            continue
+        h.pane("Frame", w, 0, w.len, 0.0, 11.4, 0.18)
+        h.pane("Glass", w, 0.06, w.len - 0.06, 0.2, 11.2, 0.24)
+        nm = max(1, round(w.len / 2.1))
+        for i in range(1, nm):
+            ss = w.len * i / nm
+            h.pane("Frame", w, ss - 0.04, ss + 0.04, 0.2, 11.2, 0.3)
+        for zz in (3.3, 6.5, 9.5):
+            h.pane("Frame", w, 0, w.len, zz - 0.045, zz + 0.045, 0.3)
+        if w.len > 2.5:
+            h.pane("Warm", w, 0.18, w.len - 0.18, 3.45, 6.35, 0.28) if int(abs(mx - cx) * 3) % 3 == 0 else None
+        # deep cantilevered canopy with the warm red-brown soffit and pale fascia
+        w.slab("Accent", [(0.0, 11.65), (w.len, 11.65), (w.len, 12.3), (0.0, 12.3)], 0.1, 4.7)
+        w.slab("Trim", [(0.0, 12.3), (w.len, 12.3), (w.len, 13.25), (0.0, 13.25)], 0.1, 4.9)
+        # steps in front of the doors
+        w.slab("Stone", [(0.0, 0.0), (w.len, 0.0), (w.len, 0.22), (0.0, 0.22)], 0.3, 2.7)
+    # glowing entrance doors in the middle of the curved glass front
+    door_walls = [w for w in front if abs(w.p(w.len / 2, 0, 0)[0] - cx) < 5.0]
+    for w in door_walls:
+        h.pane("EnterGlow", w, 0.05, w.len - 0.05, 0.1, 3.05, 0.36)
+        h.pane("EnterGlass", w, 0.12, w.len - 0.12, 0.24, 2.9, 0.4)
+    # the theatre's name on a straight fascia board across the front of the canopy
+    bw = min(30.0, (max(xs) - min(xs)) * 0.8 + 8.0)
+    ysign = fmin_y - 4.55
+    p0, p1 = (cx - bw / 2, ysign), (cx + bw / 2, ysign)
+    sw = h.wall(p0, p1)
+    if sw.n.y > 0:
+        sw = h.wall(p1, p0)
+    h.pane("Board", sw, 0, sw.len, 12.5, 13.15, 0.08)
+    h.text(sw, sw.len / 2, 12.63, 0.44, "SLOVENSKÉ NÁRODNÉ DIVADLO", "Letters", 0.12, most=sw.len - 0.8)
+    # glazed stair tower at the right-hand stone wing
+    right_wall = max(walls, key=lambda w: w.p(w.len / 2, 0, 0)[0] + 0.01 * w.len)
+    for w in walls:
+        if w.n.y < 0.2 and abs(w.p(w.len / 2, 0, 0)[1] - min_y) < 34 and w.p(w.len / 2, 0, 0)[0] > cx + 14:
+            a = w.len * 0.35
+            h.pane("Frame", w, a, min(w.len, a + 4.2), 0.0, 11.1, 0.2)
+            h.pane("GlassBlue", w, a + 0.12, min(w.len, a + 4.08), 0.2, 10.9, 0.24)
+            for k in range(5):
+                h.pane("Frame", w, a, min(w.len, a + 4.2), 1.5 + k * 2.2, 1.58 + k * 2.2, 0.28)
+            break
+
+    # ---- roof: deck, large stone fly tower, glazed barrel light, plant, flags and trees
     h.lid("Roof", p, z)
-    h.ring("Trim", list(p.exterior.coords)[:-1], 0, 0.32, z - 0.02, z + 0.55)
+    h.ring("Trim", list(p.exterior.coords)[:-1], 0, 0.32, z - 0.02, z + 0.6)
     c, u, long, wide = axes(p)
     v = Vector((-u.y, u.x))
-    # stone auditorium cube rising over the middle of the building with narrow vertical slit windows
-    qc = c + u * (long * 0.05)
-    Lc, Wc = min(26.0, long * 0.42), min(17.0, wide * 0.42)
-    h.block("Wall", (qc.x, qc.y), u, Lc, Wc, z - 0.3, z + 5.4)
-    h.block("Trim", (qc.x, qc.y), u, Lc + 0.6, Wc + 0.6, z + 5.4, z + 5.85)
-    h.block("Roof", (qc.x, qc.y), u, Lc - 0.4, Wc - 0.4, z + 5.85, z + 6.0)
-    for k in range(6):
-        off = -Lc * 0.36 + Lc * 0.72 * k / 5
+    qc = c - v * (wide * 0.05)
+    Lc, Wc = min(30.0, long * 0.42), min(20.0, wide * 0.36)
+    h.block("Wall", (qc.x, qc.y), u, Lc, Wc, z - 0.3, z + 5.2)
+    h.block("Trim", (qc.x, qc.y), u, Lc + 0.8, Wc + 0.8, z + 5.2, z + 5.75)
+    h.block("Roof", (qc.x, qc.y), u, Lc - 0.5, Wc - 0.5, z + 5.75, z + 5.95)
+    for k in range(5):
+        off = -Lc * 0.36 + Lc * 0.72 * k / 4
         for sgn in (-1, 1):
             px, py = qc.x + u.x * off + v.x * sgn * (Wc / 2 + 0.05), qc.y + u.y * off + v.y * sgn * (Wc / 2 + 0.05)
-            h.block("Dark", (px, py), u, 0.55, 0.12, z + 0.8, z + 4.5)
-            h.block("Trim", (px, py), u, 0.75, 0.18, z + 4.5, z + 4.7)
-    # glazed barrel roof light over the foyer, with white ribs
-    ql = c + u * (long * 0.02) + v * (wide * 0.22)
-    Lr, Rr = min(18.0, long * 0.3), 2.6
+            h.block("StoneDk", (px, py), u, 0.5, 0.1, z + 1.2, z + 4.1)
+    # glazed barrel roof light over the foyer
+    ql = c - v * (wide * 0.26)
+    Lr, Rr = min(20.0, long * 0.32), 3.0
     NG = 10
-    def arc_pts(dx, zz):
-        return [(ql.x + u.x * dx + v.x * (-Rr * math.cos(math.pi * k / NG)), ql.y + u.y * dx + v.y * (-Rr * math.cos(math.pi * k / NG)), zz) for k in range(NG + 1)]
     for k in range(NG):
-        a0 = math.pi * k / NG
-        a1 = math.pi * (k + 1) / NG
+        a0, a1 = math.pi * k / NG, math.pi * (k + 1) / NG
         p0 = (ql.x + u.x * (-Lr / 2) - v.x * Rr * math.cos(a0), ql.y + u.y * (-Lr / 2) - v.y * Rr * math.cos(a0), z + 0.55 + 2.4 * math.sin(a0))
         p1 = (ql.x + u.x * (-Lr / 2) - v.x * Rr * math.cos(a1), ql.y + u.y * (-Lr / 2) - v.y * Rr * math.cos(a1), z + 0.55 + 2.4 * math.sin(a1))
         q0 = (ql.x + u.x * (Lr / 2) - v.x * Rr * math.cos(a0), ql.y + u.y * (Lr / 2) - v.y * Rr * math.cos(a0), z + 0.55 + 2.4 * math.sin(a0))
@@ -307,43 +304,27 @@ def new_exterior(h, p):
             a, b_ = pts[j], pts[j + 1]
             h.face("White", [(a[0] - u.x * 0.08, a[1] - u.y * 0.08, a[2]), (a[0] + u.x * 0.08, a[1] + u.y * 0.08, a[2]),
                              (b_[0] + u.x * 0.08, b_[1] + u.y * 0.08, b_[2]), (b_[0] - u.x * 0.08, b_[1] - u.y * 0.08, b_[2])], (0, 0, 1))
-    # glass stair tower on the right of the front, with white stair flights behind the glass
-    qt = c + u * (long * 0.06) + v * (wide * 0.38)
-    if wide > 16:
-        Ls, Ws = 6.0, 4.6
-        h.block("GlassBlue", (qt.x, qt.y), u, Ls, Ws, 0.2, z + 0.4)
-        h.block("Glass", (qt.x + v.x * 0.01, qt.y + v.y * 0.01), u, Ls - 0.3, Ws, 0.4, z + 0.3)
-        for k in range(5):
-            dx = -Ls / 2 + Ls * k / 4
-            for sgn in (-1, 1):
-                px, py = qt.x + u.x * dx + v.x * sgn * (Ws / 2 + 0.06), qt.y + u.y * dx + v.y * sgn * (Ws / 2 + 0.06)
-                h.block("Frame", (px, py), u, 0.16, 0.16, 0.2, z + 0.4)
-        for zz in (4.0, 7.6, 11.2, z + 0.4):
-            h.block("Frame", (qt.x, qt.y), u, Ls + 0.1, Ws + 0.12, zz, zz + 0.18)
-        for k in range(4):
-            zz = 0.6 + k * 3.6
-            h.block("White", (qt.x + u.x * (-1.4 + k * 0.2), qt.y + u.y * (-1.4 + k * 0.2)), u, 4.0, 1.4, zz, zz + 0.22)
-    # roof plant
-    for k, (iu, iv, l, wd, hh) in enumerate(((-0.26, -0.2, 4.2, 2.6, 1.15), (0.3, -0.18, 3.4, 2.2, 0.9))):
+    for k, (iu, iv, l, wd, hh) in enumerate(((-0.26, 0.2, 4.2, 2.6, 1.15), (0.3, 0.18, 3.4, 2.2, 0.9))):
         q = c + u * (long * iu) + v * (wide * iv)
         h.block("Vent", (q.x, q.y), u, l, wd, z, z + hh)
         h.block("Metal", (q.x, q.y), u, l * 0.7, wd * 0.6, z + hh, z + hh + 0.12)
-    # flagpoles with the Slovak flag and a row of pavement trees in front of the canopy
-    qf = c + u * (long * 0.24) + v * (wide * 0.42)
+    # flagpoles with the Slovak flag and a row of pavement trees in front of the foyer (south side)
     for k in range(3):
-        px, py = qf.x + u.x * k * 2.0, qf.y + u.y * k * 2.0
+        px = cx - 2.0 + k * 2.0
+        py = fmin_y - 6.5
         h.box("Metal", px - 0.06, px + 0.06, py - 0.06, py + 0.06, 0.0, 12.0)
-        for stripe, (z0, z1, mat) in enumerate(((9.6, 10.1, "FlagW"), (10.1, 10.6, "FlagB"), (10.6, 11.1, "FlagR"))):
+        for z0, z1, mat in ((9.6, 10.1, "FlagW"), (10.1, 10.6, "FlagB"), (10.6, 11.1, "FlagR")):
             h.face(mat, [(px, py, z0), (px + 1.6, py + 0.25, z0 - 0.12), (px + 1.6, py + 0.25, z1 - 0.12), (px, py, z1)], (0.2, -1, 0))
-    for k in range(3):
-        qx = c - u * (long * (0.24 - k * 0.06)) - v * (wide * 0.39)
-        h.box("Trunk", qx.x - 0.18, qx.x + 0.18, qx.y - 0.18, qx.y + 0.18, 0.0, 4.2)
-        h.box("Leaf", qx.x - 2.0, qx.x + 2.0, qx.y - 2.0, qx.y + 2.0, 4.2, 7.2)
-        h.box("LeafLt", qx.x - 1.6, qx.x + 1.8, qx.y - 1.4, qx.y + 1.8, 7.2, 8.8)
-        h.box("LeafLt", qx.x - 1.2, qx.x + 1.2, qx.y - 1.1, qx.y + 1.0, 8.8, 9.6)
+    for k in range(4):
+        qx = cx - 12.0 + k * 8.0
+        qy = fmin_y - 8.5 - (k % 2) * 1.0
+        h.box("Trunk", qx - 0.18, qx + 0.18, qy - 0.18, qy + 0.18, 0.0, 4.2)
+        h.box("Leaf", qx - 1.9, qx + 1.9, qy - 1.9, qy + 1.9, 4.2, 7.1)
+        h.box("LeafLt", qx - 1.5, qx + 1.7, qy - 1.3, qy + 1.7, 7.1, 8.7)
+        h.box("LeafLt", qx - 1.1, qx + 1.1, qy - 1.0, qy + 0.9, 8.7, 9.5)
 
 
-# --------------------------------------------------------------------------------------------- interior
+
 def new_interior(b):
     """Opera auditorium and foyer cutaway: light oak walls and stage frame, dark red seats on
     two white balconies, stalls, orchestra pit, stage with red drapes and pale sheet curtain,
