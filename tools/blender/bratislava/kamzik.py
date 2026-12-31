@@ -55,8 +55,9 @@ WS_PALS.update({
 
 def tower_colours():
     return {**BASE_COLOURS, "Wall": "e8e8e3", "Wall2": "bcc6c9", "Trim": "f4f3ee", "Accent": "5c849a",
-            "Glass": "496b7a", "GlassBlue": "79a8bc", "WindowWarm": "f6dfa6", "Frame": "faf9f4",
-            "Plinth": "a9aaa4", "Metal": "9da4a6", "Red": "b2382f", "White": "f7f6f0", "Dark": "39434a"}
+            "Glass": "3f6172", "GlassBlue": "6f98aa", "WindowWarm": "f6dfa6", "Frame": "faf9f4",
+            "Plinth": "a9aaa4", "Metal": "9da4a6", "Red": "b2382f", "White": "f7f6f0", "Dark": "39434a",
+            "Iron": "39464d"}
 
 
 def put(h, mat, p, q, w=0.4, t=0.4):
@@ -75,8 +76,9 @@ def put(h, mat, p, q, w=0.4, t=0.4):
 
 
 def tower(h, s):
-    """The 194 m Kamzik television tower: three pale lattice legs around an open shaft, a glazed
-    restaurant / observation pod around 62-84 m, an upper open cage, red-and-white mast and beacon."""
+    """The 194 m Kamzik television tower: four pale steel legs outside a shaft fully enclosed in
+    dark glass and iron ribs, a glazed restaurant / observation pod around 62-84 m, an upper iron
+    and glass shaft, and the red-and-white mast and beacon."""
     c = Vector((0.0, 0.0))
     # ---- base: pale concrete podium with a glazed lobby and glazed strip under the legs
     h.prism("Plinth", h.ngon(12, 8.6, 0, 0), 0.0, 1.1)
@@ -119,6 +121,31 @@ def tower(h, s):
     # top ring of the cage
     for k in range(len(angles)):
         put(h, "Trim", pts[-1][k], pts[-1][(k + 1) % len(angles)], 0.5, 0.5)
+
+    # ---- enclosed shaft: glass panels between dark iron ribs, inside the four outer legs.
+    # The old open lattice read as hollow; the real tower is a glazed, iron-clad column.
+    def ring_at(r, zz):
+        return [(r * math.cos(2 * math.pi * k / 8), r * math.sin(2 * math.pi * k / 8), zz) for k in range(8)]
+
+    for i in range(len(prof) - 1):
+        z0, r0, _ = prof[i]
+        z1, r1, _ = prof[i + 1]
+        rr0, rr1 = r0 * 0.74, r1 * 0.74
+        h.loft("GlassBlue" if i % 2 else "Glass", ring_at(rr0, z0), ring_at(rr1, z1))
+        # horizontal iron collar at each floor
+        h.prism("Iron", h.ngon(8, rr0 + 0.22, 0, 0), z0 - 0.20, z0 + 0.22)
+        # vertical iron ribs at every facet of the glass drum
+        for k in range(8):
+            a = 2 * math.pi * k / 8
+            q0 = ((rr0 + 0.10) * math.cos(a), (rr0 + 0.10) * math.sin(a), z0)
+            q1 = ((rr1 + 0.10) * math.cos(a), (rr1 + 0.10) * math.sin(a), z1)
+            put(h, "Iron", q0, q1, 0.24, 0.20)
+        # a thin warm glazing strip at the bottom of some panels (stair/landing lights)
+        if i in (1, 4, 7):
+            h.loft("WindowWarm", ring_at(rr0 + 0.04, z0 + 0.55), ring_at(rr0 + 0.02, z0 + 1.15))
+    # iron collars at the widest pod shoulders and the upper platform
+    for zz, rr in ((61.5, 7.8), (84.0, 6.4), (96.0, 4.0), (112.0, 2.75), (134.0, 2.0)):
+        h.prism("Iron", h.ngon(8, rr * 0.74 + 0.28, 0, 0), zz - 0.26, zz + 0.28)
 
     # ---- restaurant and observation pod: stacked glass tiers between white slabs, widest in the middle
     pod_prof = [(61.2, 8.2), (63.0, 9.4), (68.5, 9.9), (74.5, 9.8), (79.5, 9.0), (84.0, 6.8)]

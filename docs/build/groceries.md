@@ -21,20 +21,6 @@ All 395–1,046 triangles.
 
 ## What is not here
 
-- Plot 1025070, named "Beauty Palace" in the map data, was checked on aerial
-  imagery: it is the Tehelné pole football stadium area, not a store, so it was
-  left for a stadium model.
-- The other Lidl, Billa, Tesco Expres/Supermarket and Fresh Corner stores and
-  the shops in the malls stay on the generic code; so do the small kiosks.
-
-## Guesses
-
-- Fascia colours and lettering follow each chain's colours (Lidl blue with
-  yellow, Billa red on white, Kaufland white on red, market halls green with
-  orange); no logo is drawn. Their real facades differ from store to store
-  (some are older brick or concrete boxes with a sign band).
-- Seam spacing, shop-bay rhythm, the name on the longest wall and the roof
-  plant are chosen to fit the building type, not surveyed.
-- Market halls are modelled as single-storey halls with glazed bays; the real
-  Tržnica Blumentál and Petržalská tržnica have market stalls inside and around
-  them that are not drawn.
+The other Lidl, Billa, Tesco Expres/Supermarket, Terno and Kaufland stores of the map were added
+by `more_shops.py` on 31 December 2026; see `more-shops.md`. Small kiosks and convenience units
+stay on the generic code.
