@@ -96,7 +96,7 @@ THEATRES = {
     2182385: ("PEDLEY STREET STATION", "small", 9.4),
     2073639: ("PENTAMETER'S THEATRE", "small", 8.2),
     2119188: ("PHOENIX ARTS CLUB", "small", 8.6),
-    2119193: ("PHOENIX THEATRE", "westend", 19.9),
+    2119193: ("PHOENIX THEATRE", "deco", 19.9),
     2110057: ("PICCADILLY THEATRE", "westend", 20.4),
     2011002: ("PLAYGROUND THEATRE, CAFE AND BAR", "small", 9.4),
     2125970: ("PLAYHOUSE THEATRE", "westend", 19.9),
