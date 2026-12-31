@@ -609,14 +609,19 @@ function block(m: Mesh, s: Site, kind: Exclude<Common, "home" | "small">): numbe
   const front = frontOf(s);
   const size = Math.abs(area(s.ring));
   const across = size / Math.max(...s.edges.map((e) => e.w));
-  const shed = size > 700 && (kind === "generic" || kind === "shop");
+  const londonArea = londonAreaOf(plot);
+  // Only low, wide sheds of outer London keep the big-box treatment; City and Canary Wharf offices,
+  // West End stores and inner-borough works are multi-storey buildings with rows of windows.
+  const shed =
+    size > 700 &&
+    (kind === "generic" || kind === "shop") &&
+    (!londonArea || (londonArea === "outer" && plot.h <= 8));
   const storeys = Math.max(kind === "flats" ? 2 : 1, storeysOf(plot.h));
   const z = shed
     ? Math.max(6, plot.h)
     : kind === "shop"
       ? SHOP_GROUND + Math.max(1, storeys - 1) * STOREY + 0.2
       : storeys * (kind === "civic" ? 3.2 : STOREY) + 0.2;
-  const londonArea = londonAreaOf(plot);
   const london = londonArea ? londonBlockLook(londonArea, kind, shed, r) : null;
   const wall: Skin =
     london?.wall ??
@@ -635,7 +640,7 @@ function block(m: Mesh, s: Site, kind: Exclude<Common, "home" | "small">): numbe
               mat: r(3) < 0.3 ? MAT.brickRender : MAT.brick,
               col2: choose(RENDERS, r(6)),
             });
-  const flatTop = across > (shed ? 60 : 15);
+  const flatTop = across > (shed ? 60 : 15) || ((londonArea === "city" || londonArea === "canary") && !shed);
   const upper =
     london?.win ??
     (kind === "shop"
@@ -695,13 +700,62 @@ function block(m: Mesh, s: Site, kind: Exclude<Common, "home" | "small">): numbe
     }
   }
   if (flatTop) {
-    parapet(m, s.ring, top, "#cfc8b8");
+    parapet(
+      m,
+      s.ring,
+      top,
+      london ? (london.wall.mat === MAT.cladding ? "#b9c2c6" : "#d9d2c2") : "#cfc8b8",
+    );
     if (size > 250) {
       const [cx, cy] = metresCentre(s.ring);
       box(m, [cx, cy], dirOf(front ?? (s.edges[0] as Edge)), 1.6, 1.1, z + 0.3, z + 1.9, {
         col: "#a39d90",
         mat: MAT.cladding,
       });
+    }
+    if (london) {
+      // Roofscape for London flat roofs: air-handling units, vents and rooflights, so the City and
+      // the inner boroughs seen from above are not a field of blank grey lids.
+      const inner = inset(s.ring, 2.0);
+      if (area(inner) > 16) {
+        const xs = inner.map((p) => p[0]);
+        const ys = inner.map((p) => p[1]);
+        const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+        const w = x1 - x0;
+        const d = y1 - y0;
+        const dir = dirOf(front ?? (s.edges[0] as Edge));
+        const deck = z + 0.3;
+        const cols = ["#a8adae", "#8e979a", "#b9bfc1", "#9aa1a3"];
+        const units = w > 14 && d > 12 ? 3 : w > 8 && d > 8 ? 2 : 1;
+        for (let i = 0; i < units; i++) {
+          const u = (chance(plot.id, 40 + i) - 0.5) * 0.6 * w;
+          const v = (chance(plot.id, 50 + i) - 0.5) * 0.52 * d;
+          const sx = Math.min(w * 0.34, 1.2 + chance(plot.id, 60 + i) * 2.0);
+          const sy = Math.min(d * 0.3, 1.0 + chance(plot.id, 70 + i) * 1.5);
+          const hh = 0.7 + chance(plot.id, 80 + i) * 1.0;
+          if (Math.abs(u) + sx / 2 > w / 2 || Math.abs(v) + sy / 2 > d / 2) continue;
+          box(m, [x0 + w / 2 + u, y0 + d / 2 + v], dir, sx, sy, deck, deck + hh, {
+            col: cols[(i + plot.id) % cols.length] ?? "#a8adae",
+            mat: MAT.cladding,
+          });
+          box(m, [x0 + w / 2 + u, y0 + d / 2 + v], dir, sx * 0.68, sy * 0.56, deck + hh, deck + hh + 0.18, {
+            col: "#6f7a80",
+            mat: MAT.metal,
+          });
+        }
+        if (w > 11 && d > 8) {
+          const strips = w > 22 ? 4 : 2;
+          const v = (chance(plot.id, 91) - 0.5) * 0.22 * d;
+          for (let i = 0; i < strips; i++) {
+            const u = (i - (strips - 1) / 2) * Math.min(5.2, w * 0.19);
+            if (Math.abs(u) + 2.1 > w / 2 || Math.abs(v) + 0.8 > d / 2) continue;
+            box(m, [x0 + w / 2 + u, y0 + d / 2 + v], dir, 3.8, 1.3, deck, deck + 0.32, {
+              col: i % 2 ? "#6e8e9e" : "#9fc0cf",
+              mat: MAT.metal,
+            });
+          }
+        }
+      }
     }
     return top - 0.4;
   }
@@ -822,8 +876,22 @@ function outbuilding(m: Mesh, s: Site): number {
 /** A model put together from parts in models.ts. */
 function fromParts(m: Mesh, s: Site, parts: Part[], toM: (p: [number, number]) => P2): number {
   let walls = 0;
+  const londonArea = londonAreaOf(s.plot);
+  const fallbackWin = londonArea
+    ? londonBlockLook(
+        londonArea,
+        s.plot.k === "shop" ? "shop" : s.plot.k === "civic" ? "civic" : s.plot.k === "home" ? "flats" : "generic",
+        false,
+        (salt) => chance(s.plot.id, salt),
+      ).win
+    : undefined;
   for (const p of parts) {
     const skin: Skin = { mat: MAT.plain, ...p.skin, col: p.col };
+    if (p.body && londonArea && !skin.win && p.t - p.b > 4)
+      skin.win =
+        p.t - p.b > 12 && (londonArea === "city" || londonArea === "canary")
+          ? WIN.grid
+          : (fallbackWin ?? WIN.grid);
     if (p.roof === "flat") {
       parapet(m, s.ring, p.b + 0.6, p.col);
       const face: Skin = {

@@ -96,6 +96,40 @@ describe("London architectural areas", () => {
     expect([WIN.shopSash, WIN.shopCasement]).toContain(westend.win ?? 0);
   });
 
+  it("gives large London offices and stores rows of windows instead of plain shed boxes", () => {
+    const build = (c: P2, w: number, d: number, h: number, k: DrawnPlot["k"], id: number, n?: string) => {
+      const kx = 111320 * Math.cos((c[1] * Math.PI) / 180);
+      const g: P2[] = [
+        [c[0], c[1]],
+        [c[0] + w / kx, c[1]],
+        [c[0] + w / kx, c[1] + d / 110540],
+        [c[0], c[1] + d / 110540],
+        [c[0], c[1]],
+      ];
+      const p: DrawnPlot = { id, k, h, a: w * d, c, g, ...(n ? { n } : {}) };
+      const m = new Mesh();
+      for (const s of survey([p], [], c)) buildSite(m, s, c);
+      const a = m.done();
+      return new Set(a.fac.filter((_, i) => i % 4 === 2));
+    };
+    // City office block (1,400 m2, 20 m): grid windows all round, not a blank roller-fronted shed
+    const cityOffice = build([-0.092, 51.515], 40, 35, 20, "generic", 2_300_001);
+    expect(cityOffice.has(WIN.grid)).toBe(true);
+    expect(cityOffice.has(WIN.roller)).toBe(false);
+    // City store row: shop windows on the front, not a shed roller
+    const cityShop = build([-0.092, 51.515], 40, 30, 20, "shop", 2_300_002);
+    expect(cityShop.has(WIN.roller)).toBe(false);
+    expect([WIN.shopSash, WIN.shopCasement, WIN.shopfront, WIN.grid].some((w) => cityShop.has(w))).toBe(true);
+    // the same big shop in an outer suburb, low at 8 m, stays a big-box shed with its roller front
+    const outerShed = build([-0.015, 51.47], 40, 30, 8, "shop", 2_300_003);
+    expect(outerShed.has(WIN.shopfront) || outerShed.has(WIN.roller)).toBe(true);
+    expect(outerShed.has(WIN.grid)).toBe(false);
+    // a named high-street chain (Marks & Spencer: supermarket archetype, blank brick body in models.ts)
+    // gets the City's grid windows on its body instead of plain brick
+    const mne = build([-0.092, 51.515], 60, 50, 23.7, "shop", 2_300_004, "Marks & Spencer");
+    expect(mne.has(WIN.grid)).toBe(true);
+  });
+
   it("builds London houses and blocks from real London plots with roofs and few triangles", () => {
     const places: [P2, number, number, number, DrawnPlot["k"], number?][] = [
       [[-0.092, 51.515], 20, 30, 26, "generic", 2_100_001], // City office block
