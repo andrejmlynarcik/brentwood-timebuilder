@@ -32,17 +32,40 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 OUT = os.path.join(REPO, "public", "models")
 ONLY = None
 
-# The sample block on Šustekova: the south-east slab row and its podium. part 0 is the south end.
-SLABS = {1014084: 0, 1014085: 1, 1014086: 2, 1014087: 3}
-PODIUMS = {1014081: "sustekova_se"}
+# The terrace blocks found by scanning Petržalka: every long low podium (the "terasy" with garage/shop
+# roofs under tall panel slab rows) and the tall slab sections standing on or beside it.
+# part is the section's place along its row (0 = first), so colours vary randomly along the row.
+SLABS = {}
+for _row in (
+    (1014084, 1014085, 1014086, 1014087),  # Šustekova, south-east row
+    (1014074, 1014075, 1014076, 1014077),  # Šustekova, south-west row
+    (1014177, 1014178, 1014179, 1014180),  # Šustekova, north-west row
+    (1014188, 1014190, 1014192, 1014193),  # Šustekova, north-east row
+    (1010704, 1010709, 1010715, 1010721),  # Osuského / Farského, west row
+    (1010729, 1010735, 1010738, 1010742),  # Osuského / Farského, east row
+    (1007727, 1007728, 1007729, 1007730),  # Macharova / Budatínska side, north row
+    (1007732, 1007736, 1007741, 1007745),  # Macharova / Budatínska side, south row
+    (1010073, 1010075, 1010078, 1010081),  # Lúky, north row
+    (1010065, 1010072, 1010082, 1010079),  # Lúky, south row
+    (1010070,),
+):
+    for _i, _pid in enumerate(_row):
+        SLABS[_pid] = _i
+PODIUMS = {
+    1014081: "sustekova_se", 1014079: "sustekova_sw", 1014182: "sustekova_nw_a", 1014183: "sustekova_nw_b",
+    1014186: "sustekova_ne",
+    1010706: "osudskeho_w1", 1010717: "osudskeho_w2", 1010731: "osudskeho_e1", 1010740: "osudskeho_e2",
+    1007733: "macharova_n", 1007742: "macharova_s",
+    1010076: "luky_w", 1010085: "luky_m", 1010116: "luky_e",
+}
 
 COLOURS = dict(
     Wall="f0ebe0", Wall2="e2d9c9", Trim="f8f5ee", Frame="fcf9f2", Panel="d6d0c3", PanelDk="b1aa9d",
-    White="f7f4ed", Plinth="8f897d", Accent="e28b3d", Orange="e28b3d", Glass="31526a", GlassDk="254052",
+    White="f7f4ed", Plinth="8f897d", Accent="d98a4a", Orange="d98a4a", Glass="31526a", GlassDk="254052",
     GlassBlue="6f98b0", GlassLt="a6c7d8", Shop="4d7588", ShopCool="a9cbd8", Dark="252b2f", Iron="3a4145",
     Steel="9aa3a8", Metal="7d878c", Roof="767d80", Flat="8a8f8f", Vent="a9adaa", Door="586266", DoorDk="3d464a",
-    Pink="e7a3b5", PastelBlue="a3c2d8", PastelGreen="aac9a3", PastelYellow="ebd58c", PastelPeach="edb48a",
-    Lilac="c7b5d3", Red="b93b33", Green="5c8a52", Yellow="e5c25a", Wood="95724f", WoodDk="5f4832",
+    Pink="e4b9c1", PastelBlue="b4c5d0", PastelGreen="bccbb6", PastelYellow="e6d7aa", PastelPeach="e2c2a9",
+    Lilac="ccc1d2", Red="b93b33", Green="5c8a52", Yellow="e5c25a", Wood="95724f", WoodDk="5f4832",
     WoodLt="b99364", Leaf="4c7c49", LeafLt="6b9a58", LeafDk="3c6640", Board="f6f3ec", SignBlue="1f4d7a",
     SignRed="c8102e", SignGreen="2f7a4f", Deck="b8a98d", Lamp="f7e7b0", Trunk="5f4735",
 )
@@ -50,9 +73,10 @@ GLOW = {
     "Glass": 0.04, "GlassDk": 0.03, "GlassBlue": 0.05, "GlassLt": 0.04, "Shop": 0.16, "ShopCool": 0.18,
     "White": 0.03, "Board": 0.03, "Letters": 0.18, "Lamp": 0.9, "Accent": 0.03, "Orange": 0.03,
 }
-# Pastel parapet panels seen on the Šustekova slab (weights: cream most often, then pastels).
-PARAPETS = ["Wall", "Wall", "Wall", "Pink", "PastelBlue", "PastelGreen", "PastelYellow", "PastelPeach",
-            "White", "White", "Lilac", "PastelBlue", "Pink", "Wall"]
+# Muted parapet panels as on Petržalka's insulated slabs: mostly cream and white, with a little
+# dusty blue, green, yellow, pink, peach or lilac, scattered at random by the hash in terrace_tower.
+PARAPETS = ["Wall", "Wall", "Wall", "Wall", "Wall", "Wall", "White", "White", "White", "Wall2",
+            "PastelBlue", "PastelBlue", "PastelGreen", "PastelYellow", "Pink", "PastelPeach", "Lilac", "Wall"]
 SHOP_NAMES = ["POTRAVINY", "TABAK", "KVETINY", "NOVINY", "LEKÁREN", "KADERNÍCTVO", "PEKÁREŇ", "DROGÉRIA",
               "OVOCIE A ZELENINA", "REŠTAURÁCIA", "OPRAVA OBUVI", "MÄSIARSTVO"]
 SHOP_COLS = ["SignRed", "SignBlue", "SignGreen", "Accent", "WoodDk"]
@@ -99,9 +123,9 @@ def terrace_tower(h, s, part=0):
     floors over a 4 m base, orange band at the first residential floor, loggias with glazing
     and pastel parapets on both long facades, windows on the ends, roof lift rooms."""
     p = plan(s, least=0.2)
-    H = 43.4
+    H = float(s.get("h") or 43.4)
     G = 4.0
-    NF = 14
+    NF = max(12, round((H - G) / 2.8))
     F = (H - G) / NF
     NB = 5  # loggia bays on each long facade; the same across all four sections
     h.shell("Wall", p, 0, H)
@@ -205,7 +229,7 @@ def terrace_podium(h, s, key=""):
     sides under a white-trimmed slab, a paved roof terrace with a white parapet, planters,
     pergola, benches and the stair bulkheads rising to the slab behind."""
     p = plan(s, least=0.2)
-    H = 4.4
+    H = float(s.get("h") or 4.4)
     h.shell("Wall", p, 0, H)
     walls = h.walls(p)
     for w in walls:

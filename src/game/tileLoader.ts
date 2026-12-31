@@ -13,6 +13,7 @@ import { withName } from "./plotNames";
 import { withPub } from "./pubs";
 import type { DrawnPlot } from "./rules";
 import { KX, KY, type LL } from "./traffic";
+import { fetchWarm } from "./warmCity";
 
 export interface TileData {
   /** Where the street lamps stand, once the tile is drawn. */
@@ -73,7 +74,7 @@ export function pickGround(
 }
 
 export async function fetchTile(id: TileId): Promise<TileData> {
-  const res = await fetch(`/${CITY.data}/tiles/${id}.json`);
+  const res = await fetchWarm(`/${CITY.data}/tiles/${id}.json`);
   if (!res.ok) throw new Error(`Could not load map tile ${id}`);
   const tile = (await res.json()) as TileData;
   return {

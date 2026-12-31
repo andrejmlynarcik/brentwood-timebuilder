@@ -184,4 +184,48 @@ bun tools/osm/carparks.ts
 Rerunning `lamps.ts` and `carparks.ts` for Bratislava shifted the bays in the car park in front
 of Strečnianska 18 (tile 8_5), so the red Toyota Yaris Cross in `src/game/parked.ts` and the
 coordinates in `src/game/reservedBays.test.ts` were moved to the new first bay
-([17.102669, 48.104488], heading 93.73°).
+([17.102755, 48.104484], heading 93.73°).
+
+## Terrace blocks across Petržalka (December 2026, second pass)
+
+After scanning Petržalka for every long low podium (`y = "f"`, 3.8–6 m high, 250+ m², long
+strip) standing under a tall panel slab row, `sustekova.py` now draws **41 slab sections and
+14 podiums** (55 GLBs) with the same terrace generator:
+
+- Šustekova: the original south-east row (1014084–87, podium 1014081) plus the south-west row
+  (1014074–77, podium 1014079), north-west row (1014177–80, podiums 1014182 and 1014183) and
+  north-east row (1014188–93, podium 1014186).
+- Osuského / Farského (48 m slabs): rows 1010704–21 and 1010729–42 with the four 5 m garage
+  podium strips 1010706, 1010717, 1010731, 1010740.
+- Macharova / Lúky (46.4 m slabs): rows 1007727–30 and 1007732–45 with podiums 1007733 and
+  1007742; Lúky slabs 1010065–82 and 1010070 with podiums 1010076, 1010085, 1010116.
+- **Less colour, scattered at random:** the pastel parapets and the orange accent are muted
+  (dusty blue, sage, sand, blush, peach, lilac); the parapet table is now mostly cream, white
+  and grey (10 of 18) with occasional pastels picked by the deterministic hash per bay and
+  floor, so colour is spread randomly rather than set in bands. The tower height follows each
+  plot (`H = s["h"]`, 43.4/46.4/48.0 m) with 12–16 floors; the podium height follows its plot
+  (4.4–5.0 m).
+
+## Budatínska 77 and its neighbours (Petržalka, Lúky)
+
+`tools/blender/bratislava/budatinska.py` models **26 buildings** on their real plots as
+`ba_<plot>.glb` (keyed `"#<plot>"`):
+
+- The row of nine-storey panel blocks along the south side of Budatínska — **Budatínska 77**
+  (plot 1007676) and 67, 69, 71, 73, 75, 79, 81 and 83 (1005182, 1007670, 1007669, 1007671,
+  1007673, 1007679, 1007680, 1007684) — as muted panel slabs with loggias, pale parapets and
+  scattered dusty pastel panels on both long sides, windows on the ends and coloured lift
+  rooms; name boards mark 77 and its neighbours on the street front. Twelve-storey blocks
+  1007672 and 1007674 behind them and five lower panel blocks on Lietavská (1007567, 1007572,
+  1007575, 1007577, 1007583) use the same builder.
+- **Café Baluarte** at Budatínska 75 (plot 1007675, Overture place at 17.10153, 48.10075): a low
+  glazed café pavilion with dark fascia, "BALUARTE" board, canvas awning and pavement terrace
+  (tables, chairs, two parasols).
+- **Národný bezpečnostný úrad** (Budatínska 30, plot 1005262): stone-and-glass office block with
+  vertical fins, glazed entrance, canopy, flagpole, roof plant and the office name.
+- The bakery/retail building (plot 1005181, "PRVÁ BRATISLAVSKÁ PEKÁRENSKÁ" board) and the
+  garages, kiosks and low service buildings 1007549, 1005259, 1005252, 1005260, 1005263,
+  1007551 and TS 665 (1007677).
+
+Buildings are the tile outlines and heights; the architecture is a muted Petržalka panel look
+and a representative café/office front, not a survey of each facade.

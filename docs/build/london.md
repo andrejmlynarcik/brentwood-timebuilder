@@ -21,7 +21,7 @@ Tower Hamlets, Southwark, Lambeth, Kensington & Chelsea and Hammersmith & Fulham
   `index.ts` adds the British building style (`style: "british"`, see `src/components/game/houses`)
   and left-hand traffic (`hand: 1`).
 - **Files:** `index.json`, `network.json` (41,681 roads, 5,670 signals), `lamps.json` (70,517),
-  `carparks.json` (39,994 bays in 2,832 of 3,030 parks), `search.json` (37,166 names, 83
+  `carparks.json` (39,988 bays in 2,832 of 3,030 parks), `search.json` (37,166 names, 83
   landmarks, 160 stations), `tiles/*.json`.
 - **City entry:** `LONDON` in `src/game/city.ts` (`saveKey: "build-london-v1"`,
   `station: "London Liverpool Street"`, `airport: "London Heathrow" (LHR)`, `startMoney: 600`,
@@ -57,12 +57,12 @@ Tower Hamlets, Southwark, Lambeth, Kensington & Chelsea and Hammersmith & Fulham
 
 ### Not yet in the London data
 
+- London **universities and schools** are still drawn by the ordinary British house shader (not
+  hand-modelled in a London batch yet).
 - London football clubs/leagues (`src/game/london/leagues.ts` is empty), plus the optional
   dealer, garage, fuel, food-drive, pub, boat, plot-name and parked lists (`ofCity` entries are
-  empty for London). Roads, rail lines, stations, traffic signals, lamps, car parks, hidden
-  spots and the 83 hand-made landmark models are all in place. **Canary Wharf** and the rest of
-  the Isle of Dogs east of the grid edge (lon -0.020) are still outside the London tiles: the data
-  box ends at -0.024, so extending the grid east is the next map step.
+  empty for London). Roads, rail lines and 11 TfL bus routes, stations, traffic signals, lamps,
+  car parks, hidden spots, 83 landmark models and 120 public-building models are all in place.
 
 ## Travel scene
 
@@ -72,13 +72,41 @@ following the Transit Map style in `99animationskills`
 sheet): warm paper, one flat river band, octilinear route lines, white stops with ink-outlined
 capsules, a pen tip drawing the route and a moving vehicle capsule. Brentwood <-> London is a
 **train sheet** (Brentwood — Stratford — Liverpool Street); every other pair is a **flight
-sheet**. It fills its parent, works in both directions, calls `onEnd` once after 4.2 s, cleans
-up its timers, and shows a still picture when reduced motion is requested. `Travel.test.tsx`
-covers all six ordered pairs of the three cities with fake timers, including `isTrainTrip`.
+sheet** (in either direction the trip reads left to right: London -> Brentwood is the rail line
+mirrored along x so the city left behind is the first stop). It fills its parent, works in both
+directions, cleans up its timers, and shows a still picture when reduced motion is requested.
+
+The sheet plays in three acts (`BOARD_MS` 1.9 s, `JOURNEY_MS` 4.8 s, `OFFBOARD_MS` 2.0 s,
+`SHEET_MS` 8.7 s):
+
+- **Board** — the passenger with a suitcase walks along the departure platform, the vehicle's
+  plug door slides open and the passenger steps in behind the vehicle.
+- **Journey** — the route line is drawn by the pen tip while the vehicle (with a gentle bob, and
+  drifting clouds on flights) rides the line and the stops pop up as it passes them. The header
+  status reads "on the way" / "in the air".
+- **Offboard** — the vehicle stops, the door opens, the passenger steps out at the other end and
+  walks along the arrival platform; the destination capsule rings and the status reads
+  "welcome to {city}".
+
+**Warming the next map:** while the sheet plays, `src/game/warmCity.ts` fetches the destination
+city's `tiles/index.json`, `lamps.json`, the player's owned tiles nearest the middle of that city
+(from its save, or its `startTiles`) plus the tiles round the middle (up to 12), then
+`network.json` and `carparks.json` (Brentwood also `brentwood.json` and `brentwood-street.json`),
+and stores each in Cache Storage (`build-city-warm-v1`). The sheet shows the progress
+("Getting London ready · 4/8 tiles") and switches to "✓ London map ready" when done; if files
+are still coming in when the offboarding ends, it waits at most `HOLD_MS` (1.5 s) before opening
+the map anyway. `playCity()` then reloads the page for the other city, and its loaders
+(`data.ts` index/lamps/brentwood files/network, `tileLoader.ts` tiles, `carParks.ts`) read
+through `fetchWarm()`: a warmed file is served from the cache **once** and removed as it is
+used, so the arrival is fast and an old deploy can never hide a newer file. `Travel.test.tsx`
+covers all six ordered pairs with fake timers, the three acts, the warm-up badge and the grace;
+`src/game/warmCity.test.ts` covers tile selection, fetch order, cache storage, failures and
+skipping.
 
 ## Models (`public/models/lo_*.glb`)
 
-83 hand-made models (3.8 MB compressed), all drawn from the London tile plots and heights with
+**83 landmark models and 120 public-building models** (203 `lo_*.glb`, 7.4 MB compressed),
+all drawn from the London tile plots and heights with
 `tools/blender/london/`:
 
 - `landmark_specs.py` — which plot/kind/name each of the 83 landmarks uses, bridge centres and
@@ -154,6 +182,51 @@ Garden was compressed with **`gltf-transform meshopt` only** (no `optimize`), so
   the map. `london.test.ts` checks the node and door materials in the shipped GLB and the
   camera entry in `glbLayer.ts`.
 
+### Public buildings beyond the landmarks (120 models)
+
+`tools/blender/london/public_buildings.py` models every named hospital, hospice, health centre
+and clinic of the map (**58** plots) and the government buildings (**62** plots: central
+departments, courts, police stations, fire and ambulance stations, town halls, councils and
+jobcentres) from the lists `HEALTH` and `GOVERNMENT` in that file. Each is drawn on its real
+tile outline and height as `lo_pub_<plot>.glb`, keyed `"#<plot>"` in `models.ts` by
+`register.py` (so no landmark card is needed):
+
+- **Health (58):** e.g. Charing Cross Hospital (plot 2019005, 21,667 m²), Homerton Hospital
+  (2199600), Chelsea and Westminster Hospital (2061251), The Royal London Hospital (2189086),
+  University College Hospital (2111841), Evelina London Children's Hospital (2125928), Royal
+  London Dental Hospital (2182212), Royal Free Hospital Pears Building (2082267), plus the
+  Wellington, Portland, Princess Grace, Harley Street, Lister, London Chest, Mildmay, Western
+  Eye, Moorfields, Eastman Dental, National Hospital and Cleveland Clinic buildings, three
+  hospices and 19 health centres/clinics (Waldron, Akerman, Finsbury, Lisson Grove, White City,
+  Lower Clapton, Bermondsey, Walworth, Violet Melchett, etc.).
+- **Government and civic (62):** the Foreign, Commonwealth and Development Office (2118450),
+  Ministry of Defence (2118510), Ministry of Justice (2109559), Home Office (2118021),
+  Department for Education, Transport, Work and Pensions, Energy Security and Net Zero, Health
+  and Social Care, Environment Food and Rural Affairs, International Development, Cabinet
+  Office, Local Government Association, Privy Council Office, Civil Aviation Authority House
+  and Commonwealth Building; the Supreme Court, Central Criminal Court, Inner London Crown
+  Court, Southwark Crown Court, Thames/Westminster/Highbury Corner/Camberwell Green
+  Magistrates' Courts and St Andrew's Courthouse; 12 police buildings (Islington, Charing
+  Cross, Holborn, Wood Street, Kilburn, Bethnal Green, Walworth, Bow Metcall Centre, forensic
+  laboratory, garages, British Transport Police); Lambeth Fire Station and London Fire
+  Brigade; Waterloo, Camden and Homerton Ambulance Stations; Kensington, Tower Hamlets,
+  Hammersmith, Hackney, Camden, Islington and Shoreditch Town Halls and the Old Vestry Hall
+  Chelsea; Southwark, Westminster (Lisson Grove and offices), Camden, Islington, Tower Hamlets
+  and Hammersmith & Fulham councils and council offices; three Jobcentre Plus offices.
+- **Look:** banded storey windows (alternating blue-grey glass), stone/render plinths, cornice,
+  slim facade piers, recessed glazed entrance with canopy, roof plant and a white name board.
+  Style details: blue accent bands, a blue "H" hospital sign and a red "A&E" board for
+  hospitals; six-column portico with entablature and pediment for courts and classical council
+  fronts; a clock tower with four dials, pyramid roof and flagpole for town halls; red folding
+  engine doors and yellow band for fire stations; blue lamp and fascia for police stations;
+  green band and canopy for ambulance stations; brick palettes for older hospitals, hospices
+  and fire stations. 120 GLBs, 3.6 MB compressed (the largest, Charing Cross Hospital, 156 kB);
+  names are the tile names, shortened where the map records a department or trust wing.
+- **Sources and guesses:** outlines and most heights from the London tiles (height is the tile
+  height; departments and hospitals with generic 6–8 m tile heights use the height shown in
+  the lists, mostly the tile height); the architecture is a representative civic/NHS look,
+  not measured elevations. University and school buildings are not in this batch.
+
 ### Guesses and simplifications
 
 - Building outlines and most heights come from the Overture tiles; plots often have a generic
@@ -169,8 +242,9 @@ Garden was compressed with **`gltf-transform meshopt` only** (no `optimize`), so
   mezzanine; the planting, bar and furniture are designed in the spirit of the real garden, not
   surveyed. The lantern roof and open terrace are approximations of the real crown.
 - Other buildings in London are drawn by the procedural British house shader from their tile
-  outlines; only the 83 landmarks have GLBs. Hospitals, universities, government offices and
-  other ordinary buildings are not hand-modelled in London yet.
+  outlines; the 83 landmarks and 120 public buildings (hospitals, health centres, government
+  and civic buildings) have GLBs, while universities, schools and the remaining ordinary
+  buildings do not.
 
 ## Landmarks, stories and photos
 
@@ -218,12 +292,17 @@ file.
 
 ## Tests and checks
 
-- `src/game/london/london.test.ts` (11 tests): city id/save/left-hand traffic, 540-tile grid
+- `src/game/london/london.test.ts` (12 tests): city id/save/left-hand traffic, 540-tile grid
   and reachability, real plot ids from 2,000,000, roads/rail/stations, 83 landmarks on real
   plots with models/cards/photos/stories and no duplicates, unique model files, tile landmark
-  counts, 11 TfL bus routes with stops/drives that plan over the roads, meshopt compression on
-  every GLB, Sky Garden interior node/door materials and the `INTERIOR_VIEWS` camera entry, and
-  the 21 bridges (ordered west to east along the river, each at its bridge centre with a riverside card plot and a bearing rotation).
+  counts, 120 public-building models (58 health, 62 government) on their own plots, 11 TfL bus
+  routes with stops/drives that plan over the roads, meshopt compression on every GLB (203),
+  Sky Garden interior node/door materials and the `INTERIOR_VIEWS` camera entry, and the 21
+  bridges (ordered west to east along the river, each at its bridge centre with a riverside
+  card plot and a bearing rotation).
 - `Travel.test.tsx`: six city pairs, train vs flight sheet, both directions, single `onEnd`,
-  reduced motion.
+  the boarding / journey / offboarding acts and their status lines, the warm-up badge, the
+  grace for unfinished map files, and landing on time without Cache Storage.
+- `src/game/warmCity.test.ts`: tile selection for any city's grid, fetch order and cache
+  storage, failed files, skipping a trip, and reading the destination town's save.
 - Run `bun x tsc --noEmit`, `bun x vitest run` and `bun run build`.
