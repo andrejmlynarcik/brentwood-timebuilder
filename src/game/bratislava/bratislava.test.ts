@@ -240,6 +240,25 @@ describe("Bratislava", () => {
     }
   });
 
+  it("models Slnecnice's public services and objects on their plots", () => {
+    const buildings = [1011873, 1011874, 1011879, 1011875, 1011876, 1011883, 1010032, 1011851, 1011863, 1011869, 1010028, 1011847, 1011867, 1010015, 1011812, 1011880, 1011859, 1011885, 1011887, 1011892, 1011871, 1011844, 1011855, 1011868, 1010034, 1011866];
+    const objects = [1011840, 1011807, 1011822, 1011820, 1011815, 1009994];
+    for (const id of [...buildings, ...objects]) {
+      expect(plots.has(id), String(id)).toBe(true);
+      const model = GLB_MODELS[`#${id}`];
+      expect(model?.url, String(id)).toBe(`/models/ba_${id}.glb`);
+      expect(model?.at, String(id)).toEqual(plots.get(id)!.c);
+      const file = readFileSync(`public/models/ba_${id}.glb`);
+      const g = JSON.parse(file.subarray(20, 20 + file.readUInt32LE(12)).toString("utf8")) as {
+        extensionsUsed?: string[];
+      };
+      expect(g.extensionsUsed ?? [], String(id)).toContain("EXT_meshopt_compression");
+    }
+    const names = readFileSync("src/game/bratislava/places.ts", "utf8");
+    for (const word of ["Sinsay, Kukkonia", "Parkovací dom Slnečnice", "Green Pharma", "Cukráreň Rím", "Konn Coffee & Food Bar"])
+      expect(names, word).toContain(word);
+  });
+
   it("has the remaining Bratislava football stadiums on their grounds", () => {
     for (const id of [1051589, 1015210, 1026872, 1040540, 1005188]) {
       expect(plots.has(id), String(id)).toBe(true);

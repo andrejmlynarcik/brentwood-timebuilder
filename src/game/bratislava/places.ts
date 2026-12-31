@@ -64,6 +64,20 @@ export const BRATISLAVA_NAMES: Record<number, string> = {
   1011103: "",
   1011128: "",
   1011217: "New Yorker",
+  1010028: "BAVARIA Bratislava",
+  1010032: "AM COFFEE, GynekaCare, LotuS",
+  1011847: "BEST4CARS",
+  1011851: "Dr. MARTINko, Uroklinika, Kaderníctvo Vrabček",
+  1011855: "Cukráreň Rím",
+  1011863: "Alex, Konn Coffee & Food Bar, Feelhome",
+  1011867: "Parkovací dom Slnečnice",
+  1011869: "FRANCE-TECH",
+  1011873: "Sinsay, Kukkonia, Tržnica Slnečnice",
+  1011874: "Pepco, 101 drogerie, Tabak Press",
+  1011875: "Green Pharma",
+  1011876: "Subway, Kafe Haus Fertucha",
+  1011879: "Frango, food court Slnečnice",
+  1011883: "Super Zoo",
   1011923: "Základná škola Turnianska 10",
   1011953: "Materská škola Bzovícka 6",
   1011959: "Špeciálna základná škola Žehrianska 9",
@@ -175,6 +189,9 @@ export const BRATISLAVA_PUBS: Record<number, string> = {
   1010089: "Zumy's",
   1010136: "Pub Pod Papučou",
   1010260: "Espresso Puerto",
+  1010032: "AM COFFEE",
+  1011863: "Konn Coffee & Food Bar",
+  1011876: "Kafe Haus Fertucha",
   1010498: "Sport Caffe Mourinho",
   1010659: "Vinotéka Filippo",
   1010790: "Pilsner Urquell",
@@ -375,6 +392,8 @@ export const BRATISLAVA_DEALERS: Record<number, string> = {
   1052834: "Audi Centrum Bratislava",
   1052838: "Fusicars, s.r.o.",
   1053517: "LADA Slovakia",
+  1010028: "BAVARIA Bratislava",
+  1011869: "FRANCE-TECH",
 };
 
 /** Drive-thru restaurants. The one at Einpark is the low wing beside the offices, and the one at
@@ -390,6 +409,7 @@ export const BRATISLAVA_DRIVES: Record<number, string> = {
  * 1005179, has a name below but is let like any other building. */
 export const BRATISLAVA_BAKERIES: Record<number, string> = {
   1005180: "Petržalská pekáreň",
+  1011855: "Cukráreň Rím",
 };
 
 /** Petrol stations, each on its canopy, or on its shop where the map has no canopy. */
