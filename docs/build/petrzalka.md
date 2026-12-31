@@ -184,7 +184,7 @@ bun tools/osm/carparks.ts
 Rerunning `lamps.ts` and `carparks.ts` for Bratislava shifted the bays in the car park in front
 of Strečnianska 18 (tile 8_5), so the red Toyota Yaris Cross in `src/game/parked.ts` and the
 coordinates in `src/game/reservedBays.test.ts` were moved to the new first bay
-([17.102755, 48.104484], heading 93.73°).
+([17.102669, 48.104488], heading 93.73°).
 
 ## Terrace blocks across Petržalka (December 2026, second pass)
 
@@ -231,25 +231,28 @@ its 55 terrace-slab models (Šustekova, Osuského, Macharova, Lúky).
   1007551 and TS 665 (1007677).
 
 **The other buildings and pubs along Budatínska street.** Every plot within about 50 m of the
-named Budatínska road (from Panónska cesta north to the Danube embankment) was scanned; the
-panel blocks along the street keep the game's standard concrete look, and the remaining
-non-panel buildings are drawn by `tools/blender/bratislava/budatinska_street.py` as 18
-`ba_<plot>.glb` models:
+named Budatínska road (from Panónska cesta north to the Danube embankment) was checked again by
+its tile record (`k`, `y`, height, area) and footprint. Every tall block along the street is a
+panel block (`y = "p"`): the 28.4 m and 40.4 m slabs, and also the four shorter panel blocks
+1005249 (22.1 m), 1005254 (17.4 m, 3,143 m²), 1005236 (26.0 m) and 1005232 (28.7 m) — **none of
+them has a custom GLB**; they all draw as the game's standard concrete panel blocks. The
+remaining non-panel plots (low pavilions, commercial and technical buildings) are drawn by
+`tools/blender/bratislava/budatinska_street.py` as **14 `ba_<plot>.glb` models** at their tile
+heights:
 
 - **Bars and restaurants along the street** (`draw_bar`): **Mister Sushi / Vietnamské bistro**
-  (Budatínska 10/12, plot 1005228: dark green fascia, big warm-lit windows, lit name and roof
-  box sign), **Matchball** (1005327: charcoal sports bar with coral neon letters),
-  **Biliardový klub Predator** (1005314, Budatínska 3328/1A: dark club front with neon sign),
-  **McDonald's** (1005311, Panónska cesta 27 by Budatínska: cream render, red fascia and
-  yellow/red canopy bands, big windows) and **Moet** (1005249: 22 m house with a dark green
-  restaurant front at street level and flats above).
-- **Bigger houses, offices and services** (`draw_mid`): the school-size block at 1005254
-  (17.4 m, 3,143 m²), 1005236 (26 m), **Budatínska 12** (1005232, 28.7 m), **Unipharma**
-  (1005242: blue fascia and shop sign), **Bytové družstvo Petržalka** (1005373) and TS-1792
-  (1005264).
+  (Budatínska 10/12, plot 1005228, 3.0 m: dark green fascia, big warm-lit windows, lit name and
+  roof box sign), **Matchball** (1005327, 3.4 m: charcoal sports bar with coral neon letters),
+  **Biliardový klub Predator** (1005314, 4.6 m, Budatínska 3328/1A: dark club front with neon
+  sign) and **McDonald's** (1005311, 6.3 m, Panónska cesta 27 by Budatínska: cream render, red
+  fascia and yellow/red canopy bands, big windows). The Moet restaurant's house (1005249) is one
+  of the default panel blocks.
+- **Low commercial and service buildings** (`draw_mid`): **Unipharma** (1005242, 7.9 m, blue
+  fascia and shop sign), **Bytové družstvo Petržalka** (1005373, 7.2 m) and TS-1792 (1005264,
+  7.4 m).
 - **Small technical buildings, garages and kiosks** (`draw_low`): 1005258, TS-667 (1005257),
-  TS 695 (1005234), TS-619 (1005230), TS-668 (1005312), 1007779 and 1005325, with roller doors,
-  small windows and their little box signs.
+  TS 695 (1005234), TS-619 (1005230), TS-668 (1005312), 1007779 and the little house at 1005325,
+  with roller or service doors, small windows and their little box signs.
 
 Colours, signs and shopfronts follow the latest Street View pictures (reference only) and the
 OpenStreetMap names; outlines and heights are the Overture tiles. Bars, fascias and roof signs

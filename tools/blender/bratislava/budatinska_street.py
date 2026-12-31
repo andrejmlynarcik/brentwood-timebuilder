@@ -35,15 +35,14 @@ GLOW_ON = {**GLOW, "Letters": 0.14, "Warm": 1.0, "Neon": 0.9, "SignRed": 0.08, "
 # plot -> (kind, style, name, height)
 JOBS = {
     # bars, restaurants and fast food along the street
-    1005228: ("bar", "modern", "MISTER SUSHI · VIETNAMSKÉ BISTRO", 3.6),
-    1005327: ("bar", "club", "MATCHBALL", 3.9),
-    1005314: ("bar", "club", "BILIARDOVÝ KLUB PREDATOR", 4.7),
+    1005228: ("bar", "modern", "MISTER SUSHI · VIETNAMSKÉ BISTRO", 3.0),
+    1005327: ("bar", "club", "MATCHBALL", 3.4),
+    1005314: ("bar", "club", "BILIARDOVÝ KLUB PREDATOR", 4.6),
     1005311: ("bar", "fast", "McDONALD'S", 6.3),
-    1005249: ("mid", "bar", "MOET", 22.1),
-    # bigger houses, offices and services
-    1005254: ("mid", "", "", 17.4),
-    1005236: ("mid", "", "", 26.0),
-    1005232: ("mid", "", "BUDATÍNSKA 12", 28.7),
+    # The tall blocks along the street (1005249 at 22.1 m, 1005254 at 17.4 m, 1005236 at 26.0 m and
+    # 1005232 at 28.7 m) are multimodal panel blocks (y = "p") just like the 28.4 m and 40.4 m
+    # slabs: they keep the game's default concrete panel-block look and have no custom model.
+    # Low commercial and service buildings that are not panel blocks:
     1005242: ("mid", "shop", "UNIPHARMA", 7.9),
     1005373: ("mid", "office", "BYTOVÉ DRUŽSTVO PETRŽALKA", 7.2),
     1005264: ("mid", "tech", "TS-1792", 7.4),
