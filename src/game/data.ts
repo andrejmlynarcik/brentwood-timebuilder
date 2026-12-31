@@ -12,6 +12,7 @@ import type { PackedTile } from "./packTile";
 import type { TileInfo } from "./tiles";
 import { EMPTY_STREET, type LL, type RawNetwork, type StreetData } from "./traffic";
 import type { RailwayData } from "./trains";
+import { fetchWarm } from "./warmCity";
 
 export interface CityData {
   roads: { cls: number; line: [number, number][]; name?: string }[];
@@ -52,7 +53,7 @@ export const streetFrom = (raw: RawStreet): StreetData => ({
 async function loadStreet(): Promise<StreetData> {
   if (CITY.id !== "brentwood") return EMPTY_STREET;
   try {
-    const res = await fetch("/data/brentwood-street.json");
+    const res = await fetchWarm("/data/brentwood-street.json");
     if (!res.ok) return EMPTY_STREET;
     return streetFrom((await res.json()) as RawStreet);
   } catch {
@@ -62,7 +63,7 @@ async function loadStreet(): Promise<StreetData> {
 
 async function loadLamps(): Promise<PackedLamps> {
   try {
-    const res = await fetch(`/${CITY.data}/lamps.json`);
+    const res = await fetchWarm(`/${CITY.data}/lamps.json`);
     return res.ok ? ((await res.json()) as PackedLamps) : {};
   } catch {
     return {};
@@ -75,7 +76,7 @@ export type Transport = RawNetwork & { railway?: RailwayData };
 export async function loadTransport(): Promise<Transport | null> {
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await fetch(`/${CITY.data}/network.json`);
+      const res = await fetchWarm(`/${CITY.data}/network.json`);
       if (res.ok) return (await res.json()) as Transport;
     } catch {
       // try again
@@ -141,8 +142,8 @@ async function json<T>(res: Response): Promise<T> {
 
 export async function loadCity(): Promise<CityData> {
   const [raw, { tiles }, street, lamps] = await Promise.all([
-    CITY.id === "brentwood" ? fetch("/data/brentwood.json").then(json<Raw>) : NO_OLD_TOWN,
-    fetch(`/${CITY.data}/tiles/index.json`).then(json<{ tiles: TileInfo[] }>),
+    CITY.id === "brentwood" ? fetchWarm("/data/brentwood.json").then(json<Raw>) : NO_OLD_TOWN,
+    fetchWarm(`/${CITY.data}/tiles/index.json`).then(json<{ tiles: TileInfo[] }>),
     loadStreet(),
     loadLamps(),
   ]);

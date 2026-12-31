@@ -87,7 +87,7 @@ describe("London", () => {
 
   it("has its landmarks on real plots, each with a model, a story and a photo of its own", () => {
     expect(LANDMARKS).toEqual(LONDON_LANDMARKS);
-    expect(LANDMARKS).toHaveLength(86);
+    expect(LANDMARKS).toHaveLength(96);
     expect(new Set(LANDMARKS.map((l) => l.id)).size).toBe(LANDMARKS.length);
     expect(repeats(LONDON_LANDMARKS.map((l) => l.plot))).toEqual([]);
     for (const l of LONDON_LANDMARKS) {
@@ -171,25 +171,34 @@ describe("London", () => {
     }
   });
 
-  it("models the eleven central Thames bridges at their bridge centres, turned along the river crossings", () => {
+
+  it("models all 21 Thames bridges at their bridge centres, turned along the river crossings", () => {
+    // every road, rail and foot crossing of the Thames inside the London tiles, west to east
     const bridges = [
-      "towerbridge", "londonbridge", "westminsterbridge", "millenniumbridge", "waterloobridge", "blackfriarsbridge",
-      "southwarkbridge", "lambethbridge", "vauxhallbridge", "chelseabridge", "albertbridge",
+      "hammersmithbridge", "putneybridge", "fulhamrailwaybridge", "wandsworthbridge", "cremornebridge",
+      "batterseabridge", "albertbridge", "chelseabridge", "grosvenorbridge", "vauxhallbridge", "lambethbridge",
+      "westminsterbridge", "hungerfordbridge", "waterloobridge", "blackfriarsbridge", "blackfriarsrailwaybridge",
+      "millenniumbridge", "southwarkbridge", "cannonstreetrailwaybridge", "londonbridge", "towerbridge",
     ];
+    expect(Object.keys(LONDON_MODELS).filter((id) => bridges.includes(id))).toHaveLength(21);
     for (const id of bridges) {
       const m = LONDON_MODELS[id]!;
       const l = LONDON_LANDMARKS.find((x) => x.id === id)!;
       expect(m, id).toBeDefined();
-      expect(Math.abs(m.rotation), id).toBeGreaterThan(0.5);
+      // Grosvenor and Blackfriars Railway run almost due north across the river (0.5°)
+      expect(Math.abs(m.rotation), id).toBeGreaterThanOrEqual(0.4);
       expect(Math.abs(m.rotation), id).toBeLessThanOrEqual(180);
       // the bridge centre (where the model stands) is on the river between the two banks
-      expect(m.at[0], id).toBeGreaterThan(-0.18);
+      expect(m.at[0], id).toBeGreaterThan(-0.236);
       expect(m.at[0], id).toBeLessThan(-0.06);
-      expect(m.at[1], id).toBeGreaterThan(51.47);
+      expect(m.at[1], id).toBeGreaterThan(51.462);
       expect(m.at[1], id).toBeLessThan(51.52);
-      // the landmark's card sits on the riverside plot that opens it
+      // the landmark's card sits on the riverside plot that opens it, within reach of its bridge
       expect(plots.has(l.plot), id).toBe(true);
     }
+    // the new ones are in order west to east along the river
+    const x = bridges.map((id) => LONDON_MODELS[id]!.at[0]);
+    expect(x).toEqual([...x].sort((a, b) => a - b));
     for (const id of Object.keys(LONDON_MODELS)) if (!bridges.includes(id)) expect(LONDON_MODELS[id]!.rotation, id).toBe(0);
   });
 

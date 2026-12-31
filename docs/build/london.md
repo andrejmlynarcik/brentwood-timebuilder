@@ -24,9 +24,9 @@ December 2026 east to Poplar, Blackwall, Canary Wharf and the Isle of Dogs.
   `tools/osm/london/bus_lines.txt` (then `bun tools/osm/drives.ts` plans them over the roads);
   `index.ts` adds the British building style (`style: "british"`, see `src/components/game/houses`)
   and left-hand traffic (`hand: 1`).
-- **Files:** `index.json`, `network.json` (45,081 roads, 6,138 signals), `lamps.json` (75,608),
-  `carparks.json` (39,978 bays in 2,833 of 3,030 parks), `search.json` (38,796 names, 86
-  landmarks, 178 stations), `tiles/*.json`.
+- **Files:** `index.json`, `network.json` (45,081 roads, 6,138 signals), `lamps.json` (75,604),
+  `carparks.json` (39,978 bays in 2,833 of 3,030 parks), `search.json` (39,175 names, 96 landmarks, 178 stations),
+  `tiles/*.json`.
 - **East extension (December 2026):** after regenerating the tiles and network for the wider
   box, 16 bus stops that were missing now exist (Poplar, Blackwall, Bow, Deptford Bridge), so
   the bus lines carry 620 stops on 11 routes and routes 8, 15 and 453 run further. Route 15's
@@ -71,7 +71,7 @@ December 2026 east to Poplar, Blackwall, Canary Wharf and the Isle of Dogs.
 - London football clubs/leagues (`src/game/london/leagues.ts` is empty), plus the optional
   dealer, garage, fuel, food-drive, pub, boat, plot-name and parked lists (`ofCity` entries are
   empty for London). Roads, rail lines and 11 TfL bus routes, stations, traffic signals, lamps,
-  car parks, hidden spots, 86 landmark models and 120 public-building models are all in place.
+  car parks, hidden spots, 96 landmark models and 120 public-building models are all in place.
 
 ## Travel scene
 
@@ -81,16 +81,43 @@ following the Transit Map style in `99animationskills`
 sheet): warm paper, one flat river band, octilinear route lines, white stops with ink-outlined
 capsules, a pen tip drawing the route and a moving vehicle capsule. Brentwood <-> London is a
 **train sheet** (Brentwood — Stratford — Liverpool Street); every other pair is a **flight
-sheet**. It fills its parent, works in both directions, calls `onEnd` once after 4.2 s, cleans
-up its timers, and shows a still picture when reduced motion is requested. `Travel.test.tsx`
-covers all six ordered pairs of the three cities with fake timers, including `isTrainTrip`.
+sheet** (in either direction the trip reads left to right: London -> Brentwood is the rail line
+mirrored along x so the city left behind is the first stop). It fills its parent, works in both
+directions, cleans up its timers, and shows a still picture when reduced motion is requested.
+
+The sheet plays in three acts (`BOARD_MS` 1.9 s, `JOURNEY_MS` 4.8 s, `OFFBOARD_MS` 2.0 s,
+`SHEET_MS` 8.7 s):
+
+- **Board** — the passenger with a suitcase walks along the departure platform, the vehicle's
+  plug door slides open and the passenger steps in behind the vehicle.
+- **Journey** — the route line is drawn by the pen tip while the vehicle (with a gentle bob, and
+  drifting clouds on flights) rides the line and the stops pop up as it passes them. The header
+  status reads "on the way" / "in the air".
+- **Offboard** — the vehicle stops, the door opens, the passenger steps out at the other end and
+  walks along the arrival platform; the destination capsule rings and the status reads
+  "welcome to {city}".
+
+**Warming the next map:** while the sheet plays, `src/game/warmCity.ts` fetches the destination
+city's `tiles/index.json`, `lamps.json`, the player's owned tiles nearest the middle of that city
+(from its save, or its `startTiles`) plus the tiles round the middle (up to 12), then
+`network.json` and `carparks.json` (Brentwood also `brentwood.json` and `brentwood-street.json`),
+and stores each in Cache Storage (`build-city-warm-v1`). The sheet shows the progress
+("Getting London ready · 4/8 tiles") and switches to "✓ London map ready" when done; if files
+are still coming in when the offboarding ends, it waits at most `HOLD_MS` (1.5 s) before opening
+the map anyway. `playCity()` then reloads the page for the other city, and its loaders
+(`data.ts` index/lamps/brentwood files/network, `tileLoader.ts` tiles, `carParks.ts`) read
+through `fetchWarm()`: a warmed file is served from the cache **once** and removed as it is
+used, so the arrival is fast and an old deploy can never hide a newer file. `Travel.test.tsx`
+covers all six ordered pairs with fake timers, the three acts, the warm-up badge and the grace;
+`src/game/warmCity.test.ts` covers tile selection, fetch order, cache storage, failures and
+skipping.
 
 ## Models (`public/models/lo_*.glb`)
 
-**86 landmark models and 120 public-building models** (206 `lo_*.glb`, 7.4 MB compressed),
+**96 landmark models and 120 public-building models** (216 `lo_*.glb`, 7.8 MB compressed),
 all drawn from the London tile plots and heights with `tools/blender/london/`:
 
-- `landmark_specs.py` — which plot/kind/name each of the 86 landmarks uses, bridge centres and
+- `landmark_specs.py` — which plot/kind/name each of the 96 landmarks uses, bridge centres and
   rotations.
 - `landmarks.py` — custom builders for 61 landmarks (Big Ben, Parliament, Westminster Abbey,
   Buckingham Palace, Westminster Cathedral, White Tower, St Paul's, Shard, Gherkin, Leadenhall,
@@ -103,14 +130,34 @@ all drawn from the London tile plots and heights with `tools/blender/london/`:
   Royal Albert Hall, Tate Britain, Battersea Power Station, Fulham Palace, Kensington Palace,
   London Eye, County Hall, Royal Festival Hall, National Theatre, Tate Modern, Globe, HMS
   Belfast, and several others).
-- `bridges.py` — the eleven central Thames bridges (Tower, London, Westminster, Millennium,
-  Waterloo, Blackfriars, Southwark, Lambeth, Vauxhall, Chelsea, Albert), modelled at their bridge
-  centres and turned along the real crossings. Bridge bearings were taken from the OSM bridge
-  ways ([tower 22.8°, London 12.5°, Westminster 92.6°, Millennium 2.2°, Waterloo 150.8°,
-  Blackfriars 1.1°, Southwark 20.4°, Lambeth 99.5°, Vauxhall 125.5°, Chelsea 173.0°, Albert
-  -17.3°]), since the road network carries no deck across the water at some crossings. Decks sit
-  just above water level with parapets, piers, arches/cables, lamps and, for Tower Bridge, its
-  Gothic towers, high walkways and blue chains.
+- `bridges.py` — **all 21 Thames crossings inside the London tiles**, modelled at their bridge
+  centres and turned along the real crossings: the original eleven central road and foot
+  bridges (Tower, London, Westminster, Millennium, Waterloo, Blackfriars, Southwark, Lambeth,
+  Vauxhall, Chelsea, Albert) plus the ten western and railway crossings added in December 2026:
+  - **Hammersmith Bridge** (green suspension bridge, stone towers, opened 1887),
+  - **Putney Bridge** (five stone arches, 1886) and **Battersea Bridge** (five brick arches, 1890),
+  - **Wandsworth Bridge** (three-span steel and concrete bridge of 1940),
+  - **Grosvenor Railway Bridge** (251 m of brick arches carrying nine tracks, 1860/1960s),
+  - **Cannon Street Railway Bridge** (221 m, brick piers and plate girders, ten tracks, 1866),
+  - **Blackfriars Railway Bridge** (270 m, green bridge with Blackfriars station's glazed
+    platforms and white-ribbed roof across it, 1886),
+  - **Fulham Railway Bridge** (305 m green lattice girder bridge with a rail deck and footpath
+    on the downstream side, 1889) and **Battersea Railway Bridge (Cremorne Bridge)** (243 m
+    brick arches, rail deck and footpath, 1863),
+  - **Hungerford Bridge and the Golden Jubilee Bridges** (a 14 m steel truss rail bridge on
+    stone piers flanked by two cable-stayed footbridges with white leaning masts and stays,
+    1864 / 2002).
+  Bridge centres are where each OSM bridge way crosses the OSM river centreline, and rotations
+  are the bearings of those ways, since the road network carries no deck across the water at
+  some crossings:
+  [Hammersmith 33.3°, Putney 35.6°, Fulham Railway 17.2°, Wandsworth 148.9°, Battersea Railway
+  (Cremorne) 120.1°, Battersea 150.4°, Albert -17.3°, Chelsea 173.0°, Grosvenor 0.5°, Vauxhall
+  125.5°, Lambeth 99.5°, Westminster 92.6°, Hungerford 116.0°, Waterloo 150.8°, Blackfriars 1.1°,
+  Blackfriars Railway 0.5°, Millennium 2.2°, Southwark 20.4°, Cannon Street Railway 4.8°, London
+  12.5°, Tower 22.8°].
+  Road decks sit just above water level with parapets, piers, arches/cables and lamps; railway
+  decks carry ballast, rails and sleepers between plate girders (Hungerford has a steel truss).
+  Tower Bridge keeps its Gothic towers, high walkways and blue chains.
 - `skygarden.py` — 20 Fenchurch Street (plot 2165028): see below.
 - `canarywharf.py` — the 13 Canary Wharf and Isle of Dogs models (see below).
 - `register.py` — writes `src/game/london/models.ts` from the specs and plot centres:
@@ -240,24 +287,24 @@ full tile footprint.
   modelled from the landmark's Wikimedia Commons photo and published descriptions; they are
   recognisable summaries, not measured elevations.
 - Bridge decks sit near water level (0.0–0.16 m) as low-poly slabs; approach roads are not
-  re-graded. Tower Bridge's spans and the eleven bearings are as above; the Millennium Bridge is
+  re-graded. Tower Bridge's spans and the 21 bearings are as above; the Millennium Bridge is
   a 4.6 m footbridge with slim steel rails.
 - The Sky Garden model compresses the real three storeys (35–37) into one 10.4 m cutaway with a
   mezzanine; the planting, bar and furniture are designed in the spirit of the real garden, not
   surveyed. The lantern roof and open terrace are approximations of the real crown.
 - Other buildings in London are drawn by the procedural British house shader from their tile
-  outlines; the 86 landmarks and 120 public buildings (hospitals, health centres, government
+  outlines; the 96 landmarks and 120 public buildings (hospitals, health centres, government
   and civic buildings) have GLBs, while universities, schools and the remaining ordinary
   buildings do not.
 
 ## Landmarks, stories and photos
 
-`src/game/london/landmarks.ts` lists **86 landmarks**, each on its existing tile plot with a
+`src/game/london/landmarks.ts` lists **96 landmarks**, each on its existing tile plot with a
 unique id, name, place, year/era, cost, height and a checked story (sources are in the comment
 above each entry, mostly English Wikipedia articles checked in December 2026). Costs range from
 1,700 (the smaller Thames bridges) to 8,000 (The Shard). They cover Westminster and the river
 (Big Ben, Parliament, Westminster Abbey, Buckingham Palace, Westminster Cathedral, Tower of
-London, Tower Bridge and ten more bridges, London Eye, County Hall, Royal Festival Hall,
+London, Tower Bridge and twenty more bridges, London Eye, County Hall, Royal Festival Hall,
 National Theatre, Tate Modern, Globe, HMS Belfast), the City (St Paul's, Sky Garden, Shard,
 Gherkin, Leadenhall, 22 Bishopsgate, Tower 42, Monument, Mansion House, Bank of England, Royal
 Exchange, Lloyd's, City Hall, Guildhall, St Bride's, Temple Church, Lincoln's Inn), the West End
@@ -270,8 +317,8 @@ Square, 8 Canada Square, 25 Canada Square, One Churchill Place, 10 Upper Bank St
 Bank Street, 1 West India Quay, Crossrail Place, Canary Wharf DLR and Underground stations, the
 Museum of London Docklands and Billingsgate Market).
 
-Photos are 86 JPEGs in `src/assets/places/london/<id>.jpg` (12.4 MB total; the 13 Canary
-Wharf photos at 900 px), all from
+Photos are 96 JPEGs in `src/assets/places/london/<id>.jpg` (13.5 MB total; the ten bridge
+photos at 1280 px and the 13 Canary Wharf photos at 900 px), all from
 Wikimedia Commons and credited in `src/game/london/photos.ts` with author, licence and the
 Commons file page. Licences are CC BY 4.0/2.0, CC BY-SA 4.0/3.0/2.0, CC0 or public domain; 23
 photos are tall or have their subject at the top and carry `focus: "top"`. Credits include
@@ -282,10 +329,13 @@ Jordiferrer (London Bridge), Tom Arthur (Waterloo Bridge), Paul the Archivist (B
 Bridge), Khamtran (London Eye), Acabashi (Tate Modern, Globe), Alvesgaspar (HMS Belfast), Mark
 Fosh (St Paul's), Colin (Shard, Leadenhall, St Pancras), Paste (Gherkin), The wub (Tower 42,
 Lincoln's Inn, King's Cross), Diliff (V&A, Royal Albert Hall), Elisa.rolle (St Bride's), Paul
-Farmer (Vauxhall Bridge), Christine Matthews (Marks & Spencer, Natural History Museum), Smithr32
-(John Lewis), mattbuck (One Canada Square), Retignano (HSBC), Editor5807 (Citi), Matt Brown
-(One Churchill Place), Diliff (Canary Wharf Underground station), and others listed in
-`photos.ts`.
+Farmer (Vauxhall Bridge), Diliff (Hammersmith and Putney Bridges, Canary Wharf Underground
+station), Graeme Kerr (Fulham Railway Bridge), Iridescent (Wandsworth Bridge), GraemeE17
+(Battersea Railway Bridge, public domain), MrsEllacott (Battersea Bridge), Philip Jeffrey
+(Grosvenor Railway Bridge), Acabashi (Hungerford Bridge, Blackfriars Railway Bridge),
+Jordiferrer (Cannon Street Railway Bridge), Christine Matthews (Marks & Spencer, Natural
+History Museum), Smithr32 (John Lewis), mattbuck (One Canada Square), Retignano (HSBC),
+Editor5807 (Citi), Matt Brown (One Churchill Place), and others listed in `photos.ts`.
 
 Model reference photos were the same Commons images; photos are reference only unless saved
 with credit as above.
@@ -303,12 +353,16 @@ file.
 ## Tests and checks
 
 - `src/game/london/london.test.ts` (12 tests): city id/save/left-hand traffic, 580-tile grid
-  and reachability, real plot ids from 2,000,000, roads/rail/stations, 86 landmarks on real
+  and reachability, real plot ids from 2,000,000, roads/rail/stations, 96 landmarks on real
   plots with models/cards/photos/stories and no duplicates, unique model files, tile landmark
   counts, 120 public-building models (58 health, 62 government) on their own plots, 11 TfL bus
-  routes with stops/drives that plan over the roads, meshopt compression on every GLB (206),
-  Sky Garden interior node/door materials and the `INTERIOR_VIEWS` camera entry, and the eleven
-  bridge rotations and riverside plots.
+  routes with stops/drives that plan over the roads, meshopt compression on every GLB (216),
+  Sky Garden interior node/door materials and the `INTERIOR_VIEWS` camera entry, and the 21
+  bridges (ordered west to east along the river, each at its bridge centre with a riverside
+  card plot and a bearing rotation).
 - `Travel.test.tsx`: six city pairs, train vs flight sheet, both directions, single `onEnd`,
-  reduced motion.
+  the boarding / journey / offboarding acts and their status lines, the warm-up badge, the
+  grace for unfinished map files, and landing on time without Cache Storage.
+- `src/game/warmCity.test.ts`: tile selection for any city's grid, fetch order and cache
+  storage, failed files, skipping a trip, and reading the destination town's save.
 - Run `bun x tsc --noEmit`, `bun x vitest run` and `bun run build`.
