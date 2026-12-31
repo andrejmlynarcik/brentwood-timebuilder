@@ -52,6 +52,12 @@ describe("Bratislava", () => {
     expect(CITY.startTiles.every((t) => existsSync(`${dir}/${t}.json`))).toBe(true);
   });
 
+  it("has a tile for every square of its grid, so no land is left as a gap", () => {
+    const have = new Set(files.map((f) => f.tile));
+    for (let c = CITY.grid.first[0]; c <= CITY.grid.last[0]; c++)
+      for (let r = CITY.grid.first[1]; r <= CITY.grid.last[1]; r++) expect(have.has(`${c}_${r}`), `${c}_${r}`).toBe(true);
+  });
+
   it("has real buildings on every tile, each with its own id, and land that can all be reached", () => {
     const all = files.flatMap((f) => f.data.plots);
     expect(all.filter((p) => !(p.id >= 1_000_000))).toEqual([]);
@@ -224,6 +230,25 @@ describe("Bratislava", () => {
     for (const p of schools) expect(GLB_MODELS[`#${p.id}`], p.n).toBeDefined();
   });
 
+  it("has a model for every school, nursery and university building in Centrum, Nivy, Ruzinov and the east", () => {
+    const list = readFileSync("tools/blender/bratislava/east_schools_list.py", "utf8");
+    const ids = [...list.matchAll(/^ {4}(\d+): \(/gm)].map((m) => Number(m[1]));
+    expect(ids.length).toBe(188);
+    for (const id of ids) {
+      expect(plots.has(id), String(id)).toBe(true);
+      expect(GLB_MODELS[`#${id}`], String(id)).toBeDefined();
+    }
+  });
+
+  it("has the remaining Bratislava football stadiums on their grounds", () => {
+    for (const id of [1051589, 1015210, 1026872, 1040540, 1005188]) {
+      expect(plots.has(id), String(id)).toBe(true);
+      const model = GLB_MODELS[`#${id}`];
+      expect(model, String(id)).toBeDefined();
+      expect(existsSync(`public${model!.url}`), String(id)).toBe(true);
+    }
+  });
+
   it("has a bakery and drive-thrus that can be bought and run", () => {
     const [bakery] = Object.keys(BRATISLAVA_BAKERIES).map((id) => withFood(plots.get(Number(id))!));
     expect(bakery).toMatchObject({ k: "shop", n: "Petržalská pekáreň" });
@@ -294,13 +319,16 @@ describe("cars parked in Bratislava", () => {
 });
 
 describe("insides of Bratislava's buildings", () => {
-  it.each(["castle", "martin", "reduta", "museum"])("%s keeps its inside and its doors", (name) => {
-    const file = readFileSync(`public/models/ba_${name}.glb`);
-    const { nodes, materials } = JSON.parse(
-      file.subarray(20, 20 + file.readUInt32LE(12)).toString("utf8"),
-    ) as Record<"nodes" | "materials", { name?: string }[]>;
-    expect(nodes.some((n) => n.name?.endsWith("Interior"))).toBe(true);
-    for (const door of ["EnterGlass", "ExitGlass"])
-      expect(materials.some((m) => m.name?.endsWith(`_${door}`))).toBe(true);
-  });
+  it.each(["castle", "martin", "reduta", "museum", "botanicka", "zoo"])(
+    "%s keeps its inside and its doors",
+    (name) => {
+      const file = readFileSync(`public/models/ba_${name}.glb`);
+      const { nodes, materials } = JSON.parse(
+        file.subarray(20, 20 + file.readUInt32LE(12)).toString("utf8"),
+      ) as Record<"nodes" | "materials", { name?: string }[]>;
+      expect(nodes.some((n) => n.name?.endsWith("Interior"))).toBe(true);
+      for (const door of ["EnterGlass", "ExitGlass"])
+        expect(materials.some((m) => m.name?.endsWith(`_${door}`))).toBe(true);
+    },
+  );
 });

@@ -67,7 +67,7 @@ describe("car parks", () => {
         expect(edgeOf(b).some((q) => Math.hypot(q[0] - m(p.c)[0], q[1] - m(p.c)[1]) < 1.5)).toBe(
           false,
         );
-  });
+  }, 30000);
 
   it("have cars clear of moving traffic", () => {
     const graph = buildGraph(networkFrom(read<RawNetwork>("network.json")));

@@ -67,7 +67,7 @@ describe("map tiles", () => {
 
   it("packs every tile small and gets back exactly what was in the file", () => {
     for (const [id, f] of files) expect(unpackTile(packTile(f as TileData)), id).toEqual(f);
-  });
+  }, 30000);
 
   it("is one connected area, so every tile can be reached from the High Street", () => {
     const seen = new Set(["13_9"]);

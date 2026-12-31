@@ -46,6 +46,7 @@ import zoo from "@/assets/places/bratislava/zoo.jpg";
 import kozma from "@/assets/places/bratislava/kozma.jpg";
 import duchsvaty from "@/assets/places/bratislava/duchsvaty.jpg";
 import kostolluky from "@/assets/places/bratislava/kostolluky.jpg";
+import kamzik from "@/assets/places/bratislava/kamzik.jpg";
 import type { Photo } from "../media";
 
 export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
@@ -309,6 +310,12 @@ export const BRATISLAVA_PHOTOS: Record<string, Photo> = {
     url: kostolluky,
     credit: "Wizzard, Public domain",
     page: "https://commons.wikimedia.org/wiki/File:Kostol_Sedembolestnej_Panny_M%C3%A1rie_Petr%C5%BEalka_1.jpg",
+    focus: "top",
+  },
+  kamzik: {
+    url: kamzik,
+    credit: "C.Stadler/Bwag, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Bratislava_-_Fernsehturm_(b).JPG",
     focus: "top",
   },
 };

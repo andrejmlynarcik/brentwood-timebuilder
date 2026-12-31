@@ -304,7 +304,7 @@ def build_school(h, s, cfg):
         if q.geom_type == "Polygon" and q.area > p.area * 0.72:
             p = q
     many = len(p.exterior.coords) > 36
-    lod = p.area > 3500 or many
+    lod = cfg.get("lod", False) or p.area > 3500 or many
     kind = cfg["kind"]
     mode = cfg.get("mode") or ("nursery" if kind == "nursery" else "ribbon" if kind in ("campus", "tower") else "windows")
     if kind == "school" and many:
@@ -415,6 +415,10 @@ def build_school(h, s, cfg):
                     top = min(z0 + floor_h * 0.78, bottom + 1.45)
                     h.pane("Frame", w, a0 + 0.28, b0 - 0.28, bottom, top, 0.145)
                     h.pane("GlassBlue", w, a0 + 0.38, b0 - 0.38, bottom + 0.10, top - 0.10, 0.16)
+    if cfg.get("roof") == "pitched":
+        h.roof(cfg.get("roof_mat", "Roof"), p, z, slope=cfg.get("roof_slope", 0.6), eaves=cfg.get("eaves", 0.5),
+               most=cfg.get("roof_most"))
+        return
     roof(h, p, z, rim=0.6)
     if not lod:
         plant(h, p, z, seed=int(s.get("id", 7)), vents=cfg.get("vents", 4 if kind != "tower" else 2), lights=0, solar=cfg.get("solar", 0))

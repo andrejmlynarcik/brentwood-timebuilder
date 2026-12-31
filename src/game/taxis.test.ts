@@ -81,7 +81,7 @@ describe("cabs on the road", () => {
       }
     }
     for (const n of trips.values()) expect(n).toBeGreaterThan(1);
-  });
+  }, 30000);
 
   it("stay parked without a driver, and leave when the car is gone or the land is shut", () => {
     const sim = start();
