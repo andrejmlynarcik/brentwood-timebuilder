@@ -78,11 +78,9 @@ def panel_block(h, s, name=""):
                 for i in range(NB):
                     s0, s1 = w.len * i / NB, w.len * (i + 1) / NB
                     sc = (s0 + s1) / 2
-                    col = ("Wall", "Wall", "White", "Wall2", "PastelBlue", "PastelGreen", "PastelYellow", "Pink", "PastelPeach")[
-                        hsh(s["id"], i if w.n.x > 0 else i + 40, f, 5) % 9
-                    ]
-                    if f == 0:
-                        col = "Wall2"
+                    # One calm colour for the whole block, as the renovated Budatínska panel blocks
+                    # are clad in a single pale plaster: no scattered pastel panels per bay or floor.
+                    col = "Wall" if f else "Wall2"
                     h.pane(col, w, s0 + 0.22, s1 - 0.22, z0 + 0.06, z0 + 1.02, 0.8)
                     h.pane("White", w, s0 + 0.16, s1 - 0.16, z0 + 1.02, z0 + 1.1, 0.84)
                     zb, zt = z0 + 0.12, z1 - 0.38
@@ -108,7 +106,7 @@ def panel_block(h, s, name=""):
     h.ring("White", p.exterior.coords[:], 0, 0.35, H - 0.25, H + 0.72)
     h.lid("Roof", p, H)
     c = p.representative_point()
-    h.box(["Accent", "PastelPeach", "PastelYellow", "White"][s["id"] % 4], c.x - 2.6, c.x + 2.2, c.y - 2.0, c.y + 2.0, H, H + 2.7)
+    h.box("Wall2", c.x - 2.6, c.x + 2.2, c.y - 2.0, c.y + 2.0, H, H + 2.7)
     h.box("Trim", c.x - 2.85, c.x + 2.45, c.y - 2.25, c.y + 2.25, H + 2.7, H + 2.96)
     for k in range(2):
         h.prism("Vent", h.ngon(6, 0.38, c.x + (-2.8, 2.8)[k], c.y + (4.5, -4.5)[k]), H, H + 1.0)
