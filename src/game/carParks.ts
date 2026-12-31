@@ -5,6 +5,7 @@ import { CITY } from "./city";
 import { tileBounds, type TileId } from "./grid";
 import { RESERVED_BAYS, type ReservedBay } from "./reservedBays";
 import { KX, KY, type LL } from "./traffic";
+import { fetchWarm } from "./warmCity";
 
 /** Points are millionths of a degree east and north of the tile's corner. */
 export interface PackedCarParks {
@@ -144,7 +145,7 @@ export function carParksIn(file: CarParkFile, id: TileId): CarParks {
 /** Car parks are decoration: without their file the game runs the same. */
 export async function loadCarParks(): Promise<CarParkFile> {
   try {
-    const res = await fetch(`/${CITY.data}/carparks.json`);
+    const res = await fetchWarm(`/${CITY.data}/carparks.json`);
     return res.ok ? ((await res.json()) as CarParkFile) : {};
   } catch {
     return {};
