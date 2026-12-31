@@ -46,6 +46,6 @@ keyed `#<plot id>` in `models.ts`, and are not landmarks of their own.
 
 ## Still without a model of their own
 
-Supermarkets of 1,500–7,500 m² (Lidl, Billa, Tesco Expres/Supermarket, Fresh
-Corner, the Kauflands on Kramáre, Dvory and Jantárová cesta), the "OC Tehelko"
-block (1025070) and the remaining retail parks are drawn by the generic code.
+The remaining larger supermarkets, malls and big-box stores listed in `more-shops.md` were added
+by `more_shops.py` on 31 December 2026. Small kiosks, convenience units under about 900 m²,
+offices and warehouses stay on the generic code.

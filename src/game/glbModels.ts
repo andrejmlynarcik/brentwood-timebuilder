@@ -8344,6 +8344,124 @@ const BRENTWOOD: Record<string, GlbModel> = {
   "#130886": { url: "/models/ft_130886.glb", at: [0.421031, 51.570304], rotation: 0 },
   // Burger King Pipps Hill
   "#137825": { url: "/models/ft_137825.glb", at: [0.444325, 51.582025], rotation: 0 },
+  // Hospitals and health centres of the UK towns, drawn by tools/blender/uk_hospitals.py.
+  // Hartswood, St Francis Hospice, Queen's annex, Orsett and the remaining health centres.
+  // HARTSWOOD HOSPITAL
+  "#25805": { url: "/models/ukmed_25805.glb", at: [0.293112, 51.600398], rotation: 0 },
+  // QUEENS HOSPITAL
+  "#67421": { url: "/models/ukmed_67421.glb", at: [0.180246, 51.569051], rotation: 0 },
+  // ST FRANCIS HOSPICE
+  "#69773": { url: "/models/ukmed_69773.glb", at: [0.1846, 51.616604], rotation: 0 },
+  // ROMFORD HEALTH CLINIC
+  "#73067": { url: "/models/ukmed_73067.glb", at: [0.187643, 51.581741], rotation: 0 },
+  // ROSEWOOD MEDICAL CENTRE
+  "#79674": { url: "/models/ukmed_79674.glb", at: [0.201695, 51.542706], rotation: 0 },
+  // ELM PARK CLINIC
+  "#81458": { url: "/models/ukmed_81458.glb", at: [0.207241, 51.554722], rotation: 0 },
+  // WESTLAND MEDICAL CENTRE
+  "#91316": { url: "/models/ukmed_91316.glb", at: [0.222482, 51.563237], rotation: 0 },
+  // CRANHAM HEALTH CENTRE
+  "#106325": { url: "/models/ukmed_106325.glb", at: [0.265843, 51.568427], rotation: 0 },
+  // DEAL TREE HEALTH CENTRE
+  "#112982": { url: "/models/ukmed_112982.glb", at: [0.290776, 51.67264], rotation: 0 },
+  // ORSETT HOSPITAL
+  "#121171": { url: "/models/ukmed_121171.glb", at: [0.366957, 51.554851], rotation: 0 },
+  // Hospital building
+  "#121172": { url: "/models/ukmed_121172.glb", at: [0.367179, 51.554455], rotation: 0 },
+  // LANGDON HILLS MEDICAL CENTRE
+  "#126869": { url: "/models/ukmed_126869.glb", at: [0.407552, 51.56429], rotation: 0 },
+  // NOAKBRIDGE MEDICAL CENTRE
+  "#138960": { url: "/models/ukmed_138960.glb", at: [0.447606, 51.588142], rotation: 0 },
+  // WOOD LANE MEDICAL CENTRE
+  "#142003": { url: "/models/ukmed_142003.glb", at: [0.196232, 51.544582], rotation: 0 },
+  // Big stores and retail warehouses of the UK towns, drawn by tools/blender/uk_stores.py.
+  // Tesco, Asda, Lidl, Aldi, B&Q, Homebase, Currys, Dunelm, SCS, DFS and the rest.
+  // HOWDENS
+  "#13605": { url: "/models/ukshop_13605.glb", at: [0.220727, 51.587238], rotation: 0 },
+  // SCREWFIX
+  "#13937": { url: "/models/ukshop_13937.glb", at: [0.218033, 51.597222], rotation: 0 },
+  // BESTWAY
+  "#16494": { url: "/models/ukshop_16494.glb", at: [0.226568, 51.598671], rotation: 0 },
+  // FURNITURE BAY
+  "#20026": { url: "/models/ukshop_20026.glb", at: [0.240197, 51.5963], rotation: 0 },
+  // GARDEN CENTRE
+  "#21865": { url: "/models/ukshop_21865.glb", at: [0.254658, 51.594784], rotation: 0 },
+  // HOWDENS
+  "#41429": { url: "/models/ukshop_41429.glb", at: [0.354475, 51.638903], rotation: 0 },
+  // ALDI
+  "#55622": { url: "/models/ukshop_55622.glb", at: [0.157858, 51.59762], rotation: 0 },
+  // ICELAND
+  "#56460": { url: "/models/ukshop_56460.glb", at: [0.164046, 51.574823], rotation: 0 },
+  // ALDI
+  "#56516": { url: "/models/ukshop_56516.glb", at: [0.163332, 51.581645], rotation: 0 },
+  // CARD FACTORY
+  "#57981": { url: "/models/ukshop_57981.glb", at: [0.162464, 51.599373], rotation: 0 },
+  // TESCO SUPERSTORE
+  "#58055": { url: "/models/ukshop_58055.glb", at: [0.163976, 51.598949], rotation: 0 },
+  // HOME BARGAINS
+  "#60394": { url: "/models/ukshop_60394.glb", at: [0.16632, 51.582055], rotation: 0 },
+  // SELCO
+  "#60395": { url: "/models/ukshop_60395.glb", at: [0.166958, 51.586369], rotation: 0 },
+  // WREN
+  "#60396": { url: "/models/ukshop_60396.glb", at: [0.166985, 51.582258], rotation: 0 },
+  // HOWDENS
+  "#60424": { url: "/models/ukshop_60424.glb", at: [0.168922, 51.585182], rotation: 0 },
+  // CURRYS
+  "#60429": { url: "/models/ukshop_60429.glb", at: [0.16921, 51.583807], rotation: 0 },
+  // DUNELM
+  "#60476": { url: "/models/ukshop_60476.glb", at: [0.170889, 51.584782], rotation: 0 },
+  // EVANS
+  "#63421": { url: "/models/ukshop_63421.glb", at: [0.17567, 51.565051], rotation: 0 },
+  // MATALAN
+  "#64160": { url: "/models/ukshop_64160.glb", at: [0.175665, 51.58139], rotation: 0 },
+  // HOMEBASE
+  "#67462": { url: "/models/ukshop_67462.glb", at: [0.182564, 51.570969], rotation: 0 },
+  // PETS AT HOME
+  "#67469": { url: "/models/ukshop_67469.glb", at: [0.183683, 51.569638], rotation: 0 },
+  // CARPETRIGHT
+  "#67509": { url: "/models/ukshop_67509.glb", at: [0.184903, 51.569208], rotation: 0 },
+  // ALDI
+  "#67531": { url: "/models/ukshop_67531.glb", at: [0.185344, 51.568994], rotation: 0 },
+  // LIDL
+  "#67666": { url: "/models/ukshop_67666.glb", at: [0.183084, 51.573762], rotation: 0 },
+  // ASDA
+  "#67946": { url: "/models/ukshop_67946.glb", at: [0.185281, 51.580173], rotation: 0 },
+  // TESCO EXTRA
+  "#71666": { url: "/models/ukshop_71666.glb", at: [0.191806, 51.565843], rotation: 0 },
+  // TESCO
+  "#80080": { url: "/models/ukshop_80080.glb", at: [0.208285, 51.543803], rotation: 0 },
+  // SAINSBURYS LOCAL
+  "#89922": { url: "/models/ukshop_89922.glb", at: [0.218297, 51.552383], rotation: 0 },
+  // HOWDENS
+  "#114019": { url: "/models/ukshop_114019.glb", at: [0.302379, 51.56705], rotation: 0 },
+  // TESCO
+  "#125512": { url: "/models/ukshop_125512.glb", at: [0.399169, 51.56774], rotation: 0 },
+  // SCS
+  "#127359": { url: "/models/ukshop_127359.glb", at: [0.40658, 51.575857], rotation: 0 },
+  // LIDL
+  "#131110": { url: "/models/ukshop_131110.glb", at: [0.420871, 51.575477], rotation: 0 },
+  // TK MAXX
+  "#137732": { url: "/models/ukshop_137732.glb", at: [0.443468, 51.581188], rotation: 0 },
+  // TAPI
+  "#137733": { url: "/models/ukshop_137733.glb", at: [0.443683, 51.580332], rotation: 0 },
+  // B&Q
+  "#137737": { url: "/models/ukshop_137737.glb", at: [0.444542, 51.579991], rotation: 0 },
+  // LIDL
+  "#137740": { url: "/models/ukshop_137740.glb", at: [0.446352, 51.581259], rotation: 0 },
+  // ASDA
+  "#137810": { url: "/models/ukshop_137810.glb", at: [0.443025, 51.583242], rotation: 0 },
+  // DFS
+  "#137811": { url: "/models/ukshop_137811.glb", at: [0.443136, 51.58266], rotation: 0 },
+  // HALFORDS
+  "#137812": { url: "/models/ukshop_137812.glb", at: [0.44316, 51.582158], rotation: 0 },
+  // ASDA
+  "#137836": { url: "/models/ukshop_137836.glb", at: [0.445133, 51.583017], rotation: 0 },
+  // HOWDENS
+  "#138863": { url: "/models/ukshop_138863.glb", at: [0.448314, 51.582931], rotation: 0 },
+  // MAGNET
+  "#144375": { url: "/models/ukshop_144375.glb", at: [0.446832, 51.580285], rotation: 0 },
+  // SELCO
+  "#144388": { url: "/models/ukshop_144388.glb", at: [0.450385, 51.581133], rotation: 0 },
 };
 export const GLB_MODELS = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_MODELS });
 

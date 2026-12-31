@@ -58,4 +58,6 @@ Guesses and notes:
   own daily records.
 - Replanning 4,908 car parks over the larger map moved the pre-existing reserved bay in front of
   Strečnianska 18 by about 6.4 m east (row 3 of tile 8_5); the Yaris Cross in `parked.ts` and
-  `reservedBays.test.ts` now use its new centre 17.102669, 48.104488.
+  `reservedBays.test.ts` used its new centre 17.102669, 48.104488; after the 31 December 2026
+  model batches replanned the car parks it returned to 17.102755, 48.104484, and those two files
+  were set back to that centre.

@@ -249,6 +249,43 @@ describe("Bratislava", () => {
     }
   });
 
+  it("models every building around Castle and Parliament, all of Bory and every hospital listed", () => {
+    const file = readFileSync("tools/blender/bratislava/nearby_lists.py", "utf8");
+    const list = (name: string) => {
+      const start = file.indexOf(`${name} = [`);
+      const end = file.indexOf("\n]", start);
+      return file
+        .slice(start, end)
+        .split("\n")
+        .filter((line) => /^\s{4}\d/.test(line))
+        .flatMap((line) => [...line.matchAll(/\d+/g)].map((x) => Number(x[0])));
+    };
+    const castle = list("CASTLE");
+    const bory = list("BORY");
+    const hospitals = list("HOSPITALS");
+    expect(castle).toHaveLength(119);
+    expect(bory).toHaveLength(50);
+    expect(hospitals).toHaveLength(63);
+    for (const [name, ids] of [["castle", castle], ["Bory", bory], ["hospitals", hospitals]] as const)
+      for (const id of ids) {
+        expect(plots.has(id), `${name} ${id}`).toBe(true);
+        expect(GLB_MODELS[`#${id}`], `${name} ${id}`).toBeDefined();
+      }
+  });
+
+  it("models the main railway station, the other stations and the depots", () => {
+    const station = GLB_MODELS["station"];
+    expect(station?.url).toBe("/models/ba_station.glb");
+    expect(existsSync("public/models/ba_station.glb")).toBe(true);
+    for (const id of [1009669, 1005562, 1027692, 1020612, 1055857, 1056001, 1064013,
+      1032323, 1069111, 1074597, 1074368, 1013686, 1003246, 1019425]) {
+      expect(plots.has(id), String(id)).toBe(true);
+      const model = GLB_MODELS[`#${id}`];
+      expect(model, String(id)).toBeDefined();
+      expect(existsSync(`public${model!.url}`), String(id)).toBe(true);
+    }
+  });
+
   it("has a bakery and drive-thrus that can be bought and run", () => {
     const [bakery] = Object.keys(BRATISLAVA_BAKERIES).map((id) => withFood(plots.get(Number(id))!));
     expect(bakery).toMatchObject({ k: "shop", n: "Petržalská pekáreň" });
