@@ -243,20 +243,25 @@ tile outline and height as `lo_pub_<plot>.glb`, keyed `"#<plot>"` in `models.ts`
 - **8-10 Moorgate** (EC2R 6DA, plots 2158518 + 2158520, key `#2158518`): one model over the union of
   both plots, built from the latest Street View pictures and the published descriptions of the
   2014 Stanhope / Mitsui Fudosan scheme by Allies & Morrison (eight upper storeys behind a
-  retained Portland-stone front, 136,700 sq ft, let to ING Bank). A nine-storey stone block
-  (35.4 m to the parapet, 38.6 m to the roof): classical sash windows on the lower floors, larger
-  bronze-framed windows above, a double-height glazed reception with bronze mullions, a flat
-  canopy and "8-10 MOORGATE" lettering, lanterns, a set-back sixth-floor terrace with glass
-  balustrade and planters, and a slate mansard with dormers, lead ridges and roof plant. The
-  glowing entrance door opens the **reception lobby** (`MoorgateLobbyInterior` node, `LOI_*`
-  materials): a cutaway double-height room (17.6 m by 18.2 m by 7.4 m) with a stone floor with
-  granite border, brass inlay and rug, an oak-beamed back wall with a bank of four
-  brushed-steel lifts with indicators and call buttons, a stone-and-marble reception desk with
-  monitors, six brass speed gates with glass wings, a mezzanine along the north wall with a
-  glass balustrade, stair and three art panels, a lounge (sofas, armchairs, coffee table,
-  floor lamp), indoor trees, two visitors and the Exit doorway. Exterior 2,522 triangles,
-  interior 2,769; compressed with **`gltf-transform meshopt` only** (no `optimize`) so the
-  node and the Enter/Exit materials survive; `INTERIOR_VIEWS[2158518]` camera
+  retained Portland-stone front, 136,700 sq ft, let to ING Bank; City Heritage Award 2015).
+  Built as the real scheme stacks: the **retained classical Portland-stone façade** to 22 m
+  (rusticated banded ground floor with tall bronze-framed openings, stone piers and quoins,
+  four floors of sash windows in stone surrounds, a cornice at 21-22 m), the Moorgate front with
+  its tall stone **entrance portal** (glowing double-height glazed doors, bronze mullions and
+  transom, lanterns, stone canopy, "8-10 MOORGATE" lettering and a tall arched stone window over
+  the portal), a **slate mansard with stone dormers** (lead-capped, on every side) from 22 to
+  27.6 m, the **open-air roof terrace** on the mansard (timber deck, glass balustrade with
+  steel rail, planters with greenery), and a **contemporary set-back glass rooftop extension**
+  (three floors of glass curtain wall behind slim white fins, to 36.6 m, with roof plant and
+  solar panels). The glowing entrance opens the **reception lobby** (`MoorgateLobbyInterior`
+  node, `LOI_*` materials): a cutaway double-height room (17.6 m by 18.2 m by 7.4 m) with a
+  stone floor with granite border, brass inlay and rug, an oak-beamed back wall with a bank of
+  four brushed-steel lifts with indicators and call buttons, a stone-and-marble reception desk
+  with monitors, six brass speed gates with glass wings, a mezzanine along the north wall with
+  a glass balustrade, stair and three art panels, a lounge (sofas, armchairs, coffee table,
+  floor lamp), indoor trees, two visitors and the Exit doorway. Exterior 3,316 triangles,
+  interior 2,769 (119 KB); compressed with **`gltf-transform meshopt` only** (no `optimize`)
+  so the node and the Enter/Exit materials survive; `INTERIOR_VIEWS[2158518]` camera
   `{ eye: [19, -15, 12], target: [-1.2, 0.6, 2.6], yaw: 0, whole: true }`.
 - **Ten pubs round it** (within about 500 m, each on its own tile plot as `lo_tavern_<plot>.glb`,
   keyed `#<plot>` and named in `plotNames.ts`): The Tokenhouse (2158516), Goldwood (2158477),

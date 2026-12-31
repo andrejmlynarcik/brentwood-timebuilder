@@ -33,15 +33,16 @@ REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 PLOT = 2158518
 PLOT2 = 2158520
 MODEL = "lo_moorgate"
-H = 35.4  # parapet height of the nine-storey block (m)
-TOP = 34.4
-MANSARD = 38.6
+STONE_TOP = 22.0  # top of the retained Portland-stone storeys and their cornice
+MANSARD_TOP = 27.6  # top of the slate mansard (the roof terrace deck)
+GLASS_TOP = 36.6  # top of the set-back contemporary glass rooftop extension
 
 # Exterior palette: Portland stone front, lighter new stone above, bronze frames, slate roof.
 COLS = dict(Stone="e3dccd", Stone2="ebe5d8", StoneDk="c2b8a3", Trim="f2ede1", Frame="f7f3e9", Bronze="4a4033",
             Glass="31566b", GlassBlue="6f99b0", GlassDk="26414f", Slate="555f66", Lead="6c777d", Roof="7c8387",
             Vent="a6aaa8", Duct="9aa1a2", Dark="23282c", Board="f3efe4", Letters="2a2f36", EnterGlass="4ab0ff",
-            EnterGlow="ffd070", ExitGlass="4ab0ff", ExitGlow="ffd070", Leaf="4c7a4a", LeafLt="6c9a5c", Wood="8e6e4f")
+            EnterGlow="ffd070", ExitGlass="4ab0ff", ExitGlow="ffd070", Leaf="4c7a4a", LeafLt="6c9a5c", Wood="8e6e4f",
+            Path="bcb6a7", Steel="8d979b", Solar="34495e")
 WALK_GLOW = {"Glass": 0.05, "GlassBlue": 0.05, "GlassDk": 0.04, "EnterGlass": 0.8, "EnterGlow": 1.0,
              "ExitGlass": 0.8, "ExitGlow": 1.0, "Letters": 0.12, "Board": 0.03}
 
@@ -110,118 +111,151 @@ def front_wall(walls):
 
 
 def exterior(h, poly):
-    walls = None
-    # lower Portland-stone storeys (ground to 4th floor) and the newer stone above
-    h.shell("Stone", poly, 0, 18.0)
-    h.shell("Stone2", poly, 18.0, TOP)
+    """8-10 Moorgate as built in 2014 (Allies & Morrison for Stanhope / Mitsui Fudosan): the
+    retained classical Portland-stone facade with its cornice to 22 m and the tall stone entrance
+    portal, a slate mansard with stone dormers above it, the open-air roof terrace on the
+    mansard, and a contemporary set-back glass curtain-wall rooftop extension to 36.6 m."""
+    # ---- retained Portland-stone block (ground to fourth floor, 22 m)
+    h.shell("Stone", poly, 0, STONE_TOP)
     walls = h.walls(poly)
     wf = front_wall(walls)
-    # string courses, plinth and cornices round the whole block
-    h.ring("StoneDk", poly.exterior.coords[:], -0.35, 0.0, 0.0, 0.9)
-    for z0, z1, out in ((5.7, 6.2, 0.22), (17.6, 18.3, 0.3), (TOP - 0.45, TOP + 0.35, 0.45), (TOP - 3.6, TOP - 3.2, 0.18)):
-        h.ring("Trim", poly.exterior.coords[:], 0.0, 0.34, z0, z1)
+    h.ring("StoneDk", poly.exterior.coords[:], -0.35, 0.0, 0.0, 1.1)
+    for z0, z1, out in ((5.9, 6.5, 0.2), (20.6, 21.0, 0.22), (21.2, 22.3, 0.55)):
         for w in walls:
-            if w.len > 2.0:
+            if w.len > 1.6:
                 h.pane("Trim", w, 0, w.len, z0, z1, out)
     for w in walls:
         if w.len < 1.4:
             continue
         front = w is wf
-        # ground floor: tall bronze-framed windows in stone piers, except the glazed reception on the front
-        nb = max(1, round(w.len / 3.8))
+        nb = max(2, round(w.len / 3.6))
+        for k in range(1, 4):
+            h.pane("StoneDk", w, 0, w.len, 1.1 + k * 0.62, 1.16 + k * 0.62, 0.06)
         for i in range(nb):
             a, b = w.len * i / nb, w.len * (i + 1) / nb
             mid = (a + b) / 2
-            h.pane("Stone2", w, a + 0.42, a + 0.62, 0.9, 5.7, 0.09)
-            if front and abs(mid - w.len / 2) < min(w.len * 0.36, 8.5):
-                continue  # the double-height glazed reception goes here (below)
-            h.pane("Bronze", w, a + 0.75, b - 0.45, 0.95, 5.2, 0.07)
-            h.pane("GlassDk" if i % 2 else "Glass", w, a + 0.9, b - 0.6, 1.15, 5.0, 0.1)
-            h.pane("Bronze", w, mid - 0.05, mid + 0.05, 1.15, 5.0, 0.14)
-        # floors 1-3 (z 6.2 to 17.6): classical sash windows with stone surrounds
-        for f in range(3):
-            z0 = 6.9 + f * 3.85
-            z1 = z0 + 2.5
+            # stone piers at the bay edges
+            h.pane("Stone2", w, max(0.0, a - 0.3), a + 0.3, 1.1, 20.4, 0.16)
+            if front and abs(mid - w.len / 2) < min(w.len * 0.2, 3.6):
+                continue  # the double-height entrance portal and arched window go here
+            # ground floor: tall bronze-framed stone openings
+            h.pane("StoneDk", w, a + 0.8, b - 0.8, 1.15, 5.9, 0.07)
+            h.pane("Bronze", w, a + 0.95, b - 0.95, 1.3, 5.75, 0.1)
+            h.pane("GlassDk" if i % 2 else "Glass", w, a + 1.1, b - 1.1, 1.45, 5.6, 0.13)
+            h.pane("Bronze", w, mid - 0.05, mid + 0.05, 1.45, 5.6, 0.16)
+            h.pane("Stone", w, a + 0.55, a + 0.8, 1.2, 5.9, 0.14)
+            h.pane("Stone", w, b - 0.8, b - 0.55, 1.2, 5.9, 0.14)
+        # floors 1-4: classical sash windows in stone surrounds; on the front the first floor bay
+        # over the portal is a tall arched stone window
+        for f in range(4):
+            z0 = 7.1 + f * 3.5
+            z1 = z0 + 2.35
             for i in range(nb):
                 a, b = w.len * i / nb, w.len * (i + 1) / nb
                 mid = (a + b) / 2
-                h.pane("Trim", w, mid - 1.12, mid + 1.12, z0 - 0.3, z1 + 0.35, 0.07)
-                h.pane("StoneDk", w, mid - 1.24, mid + 1.24, z1 + 0.32, z1 + 0.52, 0.14)
-                h.pane("Frame", w, mid - 0.86, mid + 0.86, z0, z1, 0.1)
-                h.pane("GlassDk" if (i + f) % 3 == 0 else "Glass", w, mid - 0.76, mid + 0.76, z0 + 0.08, z1 - 0.08, 0.13)
+                if front and f == 0 and abs(mid - w.len / 2) < min(w.len * 0.2, 3.6):
+                    h.pane("Trim", w, mid - 1.55, mid + 1.55, z0 - 0.35, z1 + 0.7, 0.08)
+                    h.shape("GlassDk", w, [(mid - 1.32, z0), (mid + 1.32, z0), (mid + 1.32, z1), (mid, z1 + 0.85), (mid - 1.32, z1)], 0.13)
+                    h.pane("Frame", w, mid - 1.2, mid + 1.2, z0 + 0.1, z1, 0.16)
+                    h.pane("Glass", w, mid - 1.08, mid + 1.08, z0 + 0.2, z1 - 0.1, 0.19)
+                    h.pane("Frame", w, mid - 0.05, mid + 0.05, z0 + 0.2, z1 + 0.6, 0.23)
+                    h.pane("Frame", w, mid - 1.08, mid + 1.08, (z0 + z1) / 2, (z0 + z1) / 2 + 0.08, 0.23)
+                    h.pane("Trim", w, mid - 1.6, mid + 1.6, z0 - 0.5, z0 - 0.32, 0.22)
+                    h.shape("Trim", w, [(mid - 1.6, z1 + 0.7), (mid + 1.6, z1 + 0.7), (mid, z1 + 1.6)], 0.24)
+                    continue
+                h.pane("Trim", w, mid - 1.1, mid + 1.1, z0 - 0.28, z1 + 0.32, 0.07)
+                h.pane("StoneDk", w, mid - 1.24, mid + 1.24, z1 + 0.3, z1 + 0.5, 0.15)
+                h.pane("Stone", w, mid - 1.2, mid + 1.2, z0 - 0.34, z0 - 0.26, 0.2)
+                h.pane("Frame", w, mid - 0.85, mid + 0.85, z0, z1, 0.1)
+                h.pane("GlassDk" if (i + f) % 3 == 0 else "Glass", w, mid - 0.75, mid + 0.75, z0 + 0.08, z1 - 0.08, 0.13)
                 h.pane("Frame", w, mid - 0.05, mid + 0.05, z0 + 0.08, z1 - 0.08, 0.16)
-                h.pane("Frame", w, mid - 0.76, mid + 0.76, (z0 + z1) / 2 - 0.04, (z0 + z1) / 2 + 0.04, 0.16)
-        # floors 4-8 (18.0 to 34.4): larger modern windows between slim stone piers
-        for f in range(4):
-            z0 = 18.9 + f * 3.85
-            z1 = z0 + 2.75
-            for i in range(nb):
-                a, b = w.len * i / nb, w.len * (i + 1) / nb
-                h.pane("StoneDk", w, a + 0.45, a + 0.58, z0 - 0.2, z1 + 0.2, 0.08)
-                h.pane("Frame", w, a + 1.0, b - 0.9, z0 - 0.05, z1 + 0.05, 0.07)
-                h.pane("GlassBlue" if (i + f) % 3 == 0 else "Glass", w, a + 1.1, b - 1.0, z0 + 0.05, z1 - 0.05, 0.1)
-                nm = max(1, round((b - a - 2.1) / 1.5))
-                for k in range(1, nm + 1):
-                    ss = a + 1.1 + (b - a - 2.1) * k / (nm + 1)
-                    h.pane("Frame", w, ss - 0.045, ss + 0.045, z0 + 0.05, z1 - 0.05, 0.13)
-        # vertical stone piers at the corners
-        for ss in (0.32, w.len - 0.32):
-            h.pane("Stone2", w, max(0.0, ss - 0.32), min(w.len, ss + 0.32), 0.9, TOP - 0.4, 0.11)
-    # ---- the Moorgate front: double-height glazed reception, bronze mullions, canopy and name
+                h.pane("Frame", w, mid - 0.75, mid + 0.75, (z0 + z1) / 2 - 0.04, (z0 + z1) / 2 + 0.04, 0.16)
+        for ss in (0.35, w.len - 0.35):
+            h.pane("Stone2", w, max(0.0, ss - 0.35), min(w.len, ss + 0.35), 1.1, 20.4, 0.18)
+    # ---- the Moorgate front: stone entrance portal, glowing doors, canopy and the name
     sc = wf.len / 2
-    gw = min(wf.len * 0.36, 8.4)
-    h.pane("Bronze", wf, sc - gw, sc + gw, 0.3, 5.65, 0.12)
-    nm = max(4, round((2 * gw) / 1.9))
-    for i in range(nm + 1):
-        ss = sc - gw + 2 * gw * i / nm
-        h.pane("Bronze", wf, ss - 0.09, ss + 0.09, 0.3, 5.65, 0.19)
-    h.pane("GlassBlue", wf, sc - gw + 0.1, sc + gw - 0.1, 0.45, 4.75, 0.17)
-    h.pane("Glass", wf, sc - gw + 0.1, sc + gw - 0.1, 4.75, 5.55, 0.17)
-    h.pane("Bronze", wf, sc - gw + 0.1, sc + gw - 0.1, 4.72, 4.82, 0.2)
-    # glowing revolving-door entrance (Enter materials: click to see the lobby)
-    h.pane("EnterGlow", wf, sc - 1.9, sc + 1.9, 0.12, 3.9, 0.26)
-    h.pane("EnterGlass", wf, sc - 1.72, sc + 1.72, 0.26, 3.76, 0.3)
-    h.pane("Bronze", wf, sc - 0.07, sc + 0.07, 0.26, 3.76, 0.34)
-    h.pane("Bronze", wf, sc - 0.55, sc - 0.41, 0.26, 3.76, 0.34)
-    h.pane("Bronze", wf, sc + 0.41, sc + 0.55, 0.26, 3.76, 0.34)
-    # flat bronze canopy over the entrance with the name on its fascia
-    h.pane("Trim", wf, sc - gw - 0.5, sc + gw + 0.5, 5.72, 6.15, 0.95)
-    h.pane("Bronze", wf, sc - gw - 0.5, sc + gw + 0.5, 6.15, 6.42, 1.02)
-    h.pane("Board", wf, sc - gw + 0.4, sc + gw - 0.4, 15.1, 16.25, 0.16)
-    h.text(wf, sc, 15.32, 0.82, "8-10 MOORGATE", "Letters", 0.2, most=min(2 * gw - 1.8, 11.0))
-    # two bronze lanterns flanking the door
-    for dx in (-(gw + 0.1), gw + 0.1):
-        h.pane("Bronze", wf, sc + dx - 0.05, sc + dx + 0.05, 3.0, 4.6, 0.36)
-        h.pane("EnterGlow", wf, sc + dx - 0.2, sc + dx + 0.2, 3.25, 3.85, 0.34)
-    # ---- set-back terrace on the Moorgate side at the sixth floor, with glass balustrade and planting
-    tw = gw + 1.6
-    h.pane("Trim", wf, sc - tw, sc + tw, 26.35, 26.6, 3.2)
-    h.pane("GlassBlue", wf, sc - tw, sc + tw, 26.6, 27.62, 3.14)
-    h.pane("Steel" if "Steel" in h.names else "Bronze", wf, sc - tw, sc + tw, 27.6, 27.72, 3.16)
-    for k in range(7):
-        sx = sc - tw + 0.5 + (2 * tw - 1.0) * k / 6
-        h.pane("Oak" if "Oak" in h.names else "Wood", wf, sx - 0.42, sx + 0.42, 26.6, 27.15, 2.75)
-        h.pane("Leaf" if sx % 2 else "LeafLt", wf, sx - 0.55, sx + 0.55, 27.15, 27.65, 2.72)
-    # ---- parapet and the slate mansard roof with dormers and roof plant
-    h.ring("Trim", poly.exterior.coords[:], 0.0, 0.42, TOP - 0.15, TOP + 0.85)
-    h.lid("Roof", poly, TOP + 0.5)
-    inner = poly.buffer(-1.6)
-    if not inner.is_empty and inner.geom_type == "Polygon":
-        h.prism("Slate", list(inner.exterior.coords)[:-1], TOP + 0.55, MANSARD - 1.0)
-        h.prism("Lead", list(inner.buffer(-0.5).exterior.coords)[:-1], MANSARD - 1.0, MANSARD - 0.35) if not inner.buffer(-0.5).is_empty else None
-        h.ring("Lead", list(inner.exterior.coords), 0.0, 0.3, MANSARD - 1.15, MANSARD - 0.5)
-    for i in range(nb_front := max(3, round(wf.len / 4.2))):
-        sx = wf.len * (i + 0.5) / nb_front
-        h.pane("Lead", wf, sx - 1.0, sx + 1.0, 35.2, 37.1, -1.25)
-        h.pane("Frame", wf, sx - 0.78, sx + 0.78, 35.5, 36.8, -1.18)
-        h.pane("GlassDk", wf, sx - 0.68, sx + 0.68, 35.6, 36.7, -1.12)
-        h.pane("Frame", wf, sx - 0.04, sx + 0.04, 35.6, 36.7, -1.08)
-    c, u, long, wide = axes(poly)
-    v = Vector((-u.y, u.x))
-    for k, (i, j, l, wd, hh) in enumerate(((0.16, 0.1, 5.0, 3.2, 2.0), (-0.2, -0.14, 3.8, 2.6, 1.6), (0.0, 0.26, 3.0, 2.2, 1.3))):
-        q = c + u * (long * i) + v * (wide * j)
-        h.block("Vent", (q.x, q.y), u, l, wd, MANSARD - 0.4, MANSARD - 0.4 + hh)
-        h.block("Dark", (q.x, q.y), u, l * 0.72, wd * 0.6, MANSARD - 0.4 + hh, MANSARD - 0.4 + hh + 0.12)
+    pw = min(wf.len * 0.2, 3.4)
+    h.pane("StoneDk", wf, sc - pw - 0.35, sc + pw + 0.35, 0.0, 8.0, 0.2)
+    h.pane("Stone2", wf, sc - pw, sc + pw, 0.1, 7.6, 0.26)
+    h.pane("Bronze", wf, sc - pw + 0.45, sc + pw - 0.45, 0.25, 7.3, 0.3)
+    h.pane("EnterGlow", wf, sc - pw + 0.65, sc + pw - 0.65, 0.35, 7.1, 0.34)
+    h.pane("EnterGlass", wf, sc - pw + 0.8, sc + pw - 0.8, 0.5, 6.95, 0.38)
+    for dx in (-1.2, -0.4, 0.4, 1.2):
+        if abs(dx) < pw - 1.0:
+            h.pane("Bronze", wf, sc + dx - 0.05, sc + dx + 0.05, 0.5, 6.95, 0.42)
+    h.pane("Bronze", wf, sc - pw + 0.8, sc + pw - 0.8, 3.72, 3.86, 0.42)
+    h.pane("Trim", wf, sc - pw - 0.9, sc + pw + 0.9, 7.75, 8.3, 0.8)
+    h.pane("Board", wf, sc - pw - 0.5, sc + pw + 0.5, 8.9, 10.1, 0.2)
+    h.text(wf, sc, 9.12, 0.86, "8-10 MOORGATE", "Letters", 0.26, most=min(2 * pw, 6.8))
+    for dx in (-(pw + 0.6), pw + 0.6):
+        if 0.3 < sc + dx < wf.len - 0.3:
+            h.pane("Bronze", wf, sc + dx - 0.05, sc + dx + 0.05, 3.2, 4.9, 0.4)
+            h.pane("EnterGlow", wf, sc + dx - 0.2, sc + dx + 0.2, 3.45, 4.15, 0.38)
+            h.pane("Bronze", wf, sc + dx - 0.24, sc + dx + 0.24, 4.15, 4.3, 0.42)
+    # ---- the slate mansard above the cornice, with stone dormers on every side
+    inner = poly.buffer(-0.8)
+    if inner.is_empty or inner.geom_type != "Polygon":
+        inner = poly
+    h.prism("Slate", list(inner.exterior.coords)[:-1], STONE_TOP + 0.3, MANSARD_TOP - 0.5)
+    h.ring("Lead", list(inner.exterior.coords), 0.0, 0.32, MANSARD_TOP - 0.7, MANSARD_TOP - 0.1)
+    for w in h.walls(inner):
+        if w.len < 2.4:
+            continue
+        nd = max(1, round(w.len / 5.2))
+        for i in range(nd):
+            sx = w.len * (i + 0.5) / nd
+            h.pane("Slate", w, sx - 1.12, sx + 1.12, STONE_TOP + 0.7, MANSARD_TOP - 0.35, 0.12)
+            h.pane("Stone", w, sx - 0.95, sx + 0.95, STONE_TOP + 1.0, MANSARD_TOP - 0.55, 0.3)
+            h.pane("Lead", w, sx - 1.12, sx + 1.12, MANSARD_TOP - 0.55, MANSARD_TOP - 0.38, 0.48)
+            h.pane("Frame", w, sx - 0.62, sx + 0.62, STONE_TOP + 1.25, MANSARD_TOP - 0.85, 0.38)
+            h.pane("GlassDk", w, sx - 0.52, sx + 0.52, STONE_TOP + 1.35, MANSARD_TOP - 0.95, 0.44)
+            h.pane("Frame", w, sx - 0.04, sx + 0.04, STONE_TOP + 1.35, MANSARD_TOP - 0.95, 0.47)
+            h.pane("Frame", w, sx - 0.52, sx + 0.52, (STONE_TOP + 1.35 + MANSARD_TOP - 0.95) / 2 - 0.03, (STONE_TOP + 1.35 + MANSARD_TOP - 0.95) / 2 + 0.03, 0.47)
+    # ---- open-air roof terrace on the mansard: timber deck, glass balustrade, planters
+    deck = poly.buffer(-1.5)
+    if not deck.is_empty and deck.geom_type == "Polygon":
+        h.lid("Path", deck, MANSARD_TOP - 0.45)
+        h.ring("Steel", list(deck.exterior.coords), 0.0, 0.16, MANSARD_TOP - 0.5, MANSARD_TOP + 0.62)
+        h.ring("GlassBlue", list(deck.exterior.coords), 0.0, 0.08, MANSARD_TOP - 0.42, MANSARD_TOP + 0.6)
+        c0, u0, L0, W0 = axes(poly)
+        v0 = Vector((-u0.y, u0.x))
+        for k in range(6):
+            for side in (-1, 1):
+                q = c0 + u0 * (L0 * (k - 2.5) / 7.0) + v0 * (side * (W0 / 2 - 2.7))
+                h.box("Wood", q.x - 0.55, q.x + 0.55, q.y - 0.42, q.y + 0.42, MANSARD_TOP - 0.42, MANSARD_TOP + 0.05)
+                h.box("Leaf" if k % 2 else "LeafLt", q.x - 0.5, q.x + 0.5, q.y - 0.38, q.y + 0.38, MANSARD_TOP + 0.05, MANSARD_TOP + 0.5)
+    # ---- contemporary glass rooftop extension, set back behind the terrace
+    ext = poly.buffer(-4.6)
+    if ext.is_empty or ext.geom_type != "Polygon":
+        ext = poly.buffer(-2.4)
+    G0 = MANSARD_TOP - 0.45
+    h.shell("Glass", ext, G0, GLASS_TOP - 0.6)
+    NF = 3
+    F = (GLASS_TOP - 0.6 - G0) / NF
+    for w in h.walls(ext):
+        if w.len < 1.2:
+            continue
+        for f in range(NF):
+            z0 = G0 + f * F
+            h.pane("GlassBlue" if f == 0 else ("GlassDk" if f % 2 else "Glass"), w, 0, w.len, z0 + 0.08, z0 + F - 0.5, 0.06)
+            h.pane("Frame", w, 0, w.len, z0 + F - 0.5, z0 + F - 0.1, 0.11)
+            h.pane("Frame", w, 0, w.len, z0 + F - 0.5, z0 + F - 0.1, 0.11)
+        nm = max(2, round(w.len / 1.7))
+        for i in range(nm + 1):
+            ss = w.len * i / nm
+            h.pane("White", w, max(0.0, ss - 0.07), min(w.len, ss + 0.07), G0, GLASS_TOP - 0.6, 0.14)
+        h.pane("Trim", w, 0, w.len, GLASS_TOP - 1.0, GLASS_TOP - 0.3, 0.26)
+    h.lid("Roof", ext, GLASS_TOP - 0.6)
+    h.ring("Trim", list(ext.exterior.coords), 0.0, 0.3, GLASS_TOP - 0.7, GLASS_TOP + 0.1)
+    c1, u1, L1, W1 = axes(ext)
+    v1 = Vector((-u1.y, u1.x))
+    for k, (i, j, l, wd, hh) in enumerate(((0.1, 0.05, 4.4, 2.6, 1.8), (-0.22, -0.08, 3.2, 2.0, 1.4))):
+        if L1 > 12 and W1 > 8:
+            q = c1 + u1 * (L1 * i) + v1 * (W1 * j)
+            h.block("Vent", (q.x, q.y), u1, l, wd, GLASS_TOP - 0.6, GLASS_TOP - 0.6 + hh)
+            h.block("Solar", (q.x, q.y), u1, l * 0.72, wd * 0.6, GLASS_TOP - 0.6 + hh, GLASS_TOP - 0.6 + hh + 0.12)
+    for q in (c1 + u1 * (L1 / 2) + v1 * (W1 / 2), c1 + u1 * (L1 / 2) - v1 * (W1 / 2), c1 - u1 * (L1 / 2) + v1 * (W1 / 2), c1 - u1 * (L1 / 2) - v1 * (W1 / 2)):
+        h.box("White", q.x - 0.3, q.x + 0.3, q.y - 0.3, q.y + 0.3, G0, GLASS_TOP + 1.2)
 
 
 # ============================================================================== the lobby interior
