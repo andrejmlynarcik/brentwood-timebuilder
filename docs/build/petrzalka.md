@@ -184,7 +184,7 @@ bun tools/osm/carparks.ts
 Rerunning `lamps.ts` and `carparks.ts` for Bratislava shifted the bays in the car park in front
 of Strečnianska 18 (tile 8_5), so the red Toyota Yaris Cross in `src/game/parked.ts` and the
 coordinates in `src/game/reservedBays.test.ts` were moved to the new first bay
-([17.102755, 48.104484], heading 93.73°).
+([17.102669, 48.104488], heading 93.73°).
 
 ## Terrace blocks across Petržalka (December 2026, second pass)
 

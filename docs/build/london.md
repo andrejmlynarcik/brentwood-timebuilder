@@ -125,7 +125,7 @@ plots and heights with `tools/blender/london/`:
 - `landmark_specs.py` — which plot/kind/name each of the 97 landmarks uses, bridge centres and
   rotations.
 - `theatres_list.py` and `theatres.py` — the 140 London theatre buildings on their own plots
-  (six styles: westend, brick, modern, hall, small, openair; see `docs/build/theatres.md`), keyed
+  (seven styles: westend, brick, modern, deco, hall, small, openair; see `docs/build/theatres.md`), keyed
   `"#<plot>"` by `register.py` as `lo_th_<plot>.glb`.
 - `great_theatres.py` — the Royal Opera House, National Theatre, Shakespeare's Globe and Theatre
   Royal Drury Lane, each with an enterable `*Interior` cutaway node and glowing Enter/Exit
@@ -322,8 +322,10 @@ story and a Commons photo:
   CROSSRAIL PLACE boards, a glazed barrel vault under a timber diagrid, glazed arches at both
   ends and the roof garden along the ridge (planting beds, trees, path).
 - **Canary Wharf DLR station** (2220173): raised deck on columns, three tracks with sleepers
-  and rails, four platform strips with yellow edges, a glazed barrel-vault canopy with steel
-  ribs, CANARY WHARF boards and blue DLR roundels at both ends.
+  and rails, four platform strips with yellow edges, a pale glazed barrel-vault canopy with a
+  fine white grid and red-brown structural arch ribs (corrected in the December 2026 review: the
+  first draft had a blue-and-white checkerboard roof that the Street View/photo does not show),
+  CANARY WHARF boards and blue DLR roundels at both ends.
 - **Canary Wharf Underground station** (2224767): stone plinth, glazed drum with white ribs, a
   lofted glass dome and lantern, glazed entrance, CANARY WHARF board and a red-white-blue
   UNDERGROUND roundel.

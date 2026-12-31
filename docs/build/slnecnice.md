@@ -30,7 +30,7 @@ No Street View or Mapillary imagery is saved or shipped.
 | 1011847 | **BEST4CARS** car wash (236 m2): broad flat grey canopy on steel posts over open wash bays, blue/yellow/red diagonal striped screens, a small white kiosk and vacuum stands. No brush gantries, water tank or red fascia board (removed after the Street View review) |
 | 1011867 | **Parkovaci dom Slnecnice** (2,219 m2, 8.1 m): dark-navy panelled block with a large Peugeot / **NOVY RAD ELEKTROMOBILOV** billboard, **www.francetech.sk**, wire fence, hedge and a blue **P** sign on a pole, as in the 2026 picture. The open concrete decks, solar/green roof, P totem and barrier of the first draft were invented and were removed |
 | 1010015 | **Hala dennej kontroly a osetrenia** (3,636 m2, 7.4 m, about 114 m long): white clinic block with blue/green bands, ribbons of windows on both floors, glazed entrance porch under a canopy, blue **HALA DENNEJ KONTROLY A OSETRENIA** board and a red cross on white, green roof with solar panels |
-| 1011812 | **Construction site** on plot 5216 (5,216 m2): OSM marks the building as `construction` and warns the cadastre's 53.9 m may be only underground parts or one shop floor, so the tile's 53.9 m tower is replaced by a fenced building site: gravel pad, blue/white hoarding, a one-storey concrete frame with columns, slab, blockwork and scaffolding, two site cabins, pallets, a skip and a yellow tower crane (25.6 m). No name is invented |
+| 1011812 | **Construction site on plot 5216** (5,216 m2, tile height 53.9 m): the 2026 Street View looking west along J?na Laj?iaka shows **two tall concrete-frame apartment towers under construction** (about 51 m and 39 m) with floor slabs, columns, concrete cores, starter walls on the lower floors, blue safety netting, two yellow tower cranes, site hoarding, gravel yard, cabins, pallets and a skip. The first draft replaced the tower with a low single-storey frame, which the picture contradicts. |
 | 1011880 | Two-storey service building (584 m2, 8.2 m): pale panels, ribbon glazing, flat roof with units |
 | 1011859, 1011887 | Low service buildings (280 and 258 m2, 3.4 and 5.0 m) with roller doors, small windows and flat roofs |
 | 1011885, 1011892 | Small service kiosks and a two-storey service hut (33 and 55 m2) |
@@ -90,6 +90,10 @@ of the food court. Corrections made in `audit/streetview-review`:
   band with white lettering, without awnings or green roofs; the middle podium's shops are the ones
   read off the street picture (Relax Hair Barber, Solarium, Sunglass, Novus Optica, Optika, Ocne
   centrum).
+- **1011812 (construction site)** is not a low single-storey frame: the 2026 Street View picture
+  shows two tall concrete-frame apartment towers under construction with two yellow tower cranes.
+  The model now has the two skeleton towers (~51 m and ~39 m), slabs, columns, cores, starter
+  walls, blue safety netting and cranes; the hoarding, yard, cabins, pallets and skip stay.
 
 ## Guesses
 
@@ -98,9 +102,9 @@ of the food court. Corrections made in `audit/streetview-review`:
   POI names, not surveyed elevations.
 - The parking building name "Parkovaci dom Slnecnice" is descriptive (OSM gives `building=parking`
   with levels and no name); the navy cladding with billboard is what the 2026 Street View shows.
-- The construction site on 1011812 follows OSM's `building=construction` note and the 2026 pictures
-  of cranes and unfinished towers nearby; the exact crane position and site-cabin layout are
-  illustrative.
+- The construction site on 1011812 follows OSM's `building=construction` note and the 2026 Street
+  View pictures of the two unfinished concrete towers and their cranes; the exact floor count,
+  crane positions and site-cabin layout are illustrative.
 - Playground equipment, fountain/water jets, planting, benches and lamps are designed in the spirit
   of a new district park, not measured from the park.
 - No interiors: these are background service buildings and objects.
@@ -110,7 +114,7 @@ of the food court. Corrections made in `audit/streetview-review`:
 - Bratislava `index.ts`, `search.ts`, `lamps.ts`, `hidden.ts`, `forecourts.ts` and `carparks.ts`
   rerun after adding the 32 models and names, and again after the Street View review: **24,460
   lamps**, **93,591 bays in 4,574 of 4,908 car parks**; the reserved Yaris bay in front of
-  Strecnianska 18 moved to **[17.102755, 48.104484]** (heading 93.73), updated in
+  Strecnianska 18 moved to **[17.102669, 48.104488]** (heading 93.73), updated in
   `src/game/parked.ts`, `src/game/reservedBays.test.ts` and `docs/build/petrzalka.md`. London's
   `lamps.ts`/`carparks.ts` were rerun after the bridge changes (**75,600 lamps**, car parks
   unchanged at 39,978 bays).

@@ -598,13 +598,24 @@ def draw_clinic(h, s):
 
 # --------------------------------------------------------------------------------------------- construction site
 def draw_construction(h, s):
-    """The plot on Jana Lajciaka that OSM marks as a building under construction (the cadastre
-    gives 53.9 m, but nothing is built yet). A fenced site with a concrete frame at ground-floor
-    height, hoarding, site cabins, stored pallets and a yellow tower crane."""
+    """Plot 1011812 on Jana Lajciaka, marked as a building site in OSM. The 2026 Street View
+    picture looking west along the street shows **two tall concrete-frame apartment towers under
+    construction** with tower cranes, not the low single-storey frame of the first draft. The
+    site hoarding, gravel yard, site cabins, pallets and skip are kept; the two towers rise to
+    about 51 m and 41 m with open floor slabs, columns, concrete cores, safety netting and two
+    yellow tower cranes."""
     p = plan(s, least=0.3)
     c, u, long, wide = axes(p)
     v = Vector((-u.y, u.x))
-    top = 4.2
+
+    def lp(a, b):
+        q = c + u * a + v * b
+        return (q.x, q.y)
+
+    def rect(a, b, L, W, z0, z1, mat):
+        h.prism(mat, [lp(a - L / 2, b - W / 2), lp(a + L / 2, b - W / 2), lp(a + L / 2, b + W / 2), lp(a - L / 2, b + W / 2)], z0, z1)
+
+    # gravel yard
     h.prism("Gravel", [(q[0], q[1]) for q in list(p.exterior.coords)[:-1]], 0.02, 0.16)
     # hoarding fence round the plot with blue panels and white rails
     outer_pts = list(p.exterior.coords)[:-1]
@@ -621,39 +632,81 @@ def draw_construction(h, s):
         for k in range(n + 1):
             s_ = min(w.len, max(0, w.len * k / n))
             h.pane("Steel", w, max(0, s_ - 0.06), min(w.len, s_ + 0.06), 0.0, 2.3, 0.13)
-    # partly built concrete frame: columns, first-floor slab, block walls and scaffolding
-    fl, fw = long * 0.62, wide * 0.55
-    for su in (-1, 0, 1):
-        for sv in (-1, 0, 1):
-            q = c + u * (su * fl * 0.5) + v * (sv * fw * 0.5)
-            h.prism("Concrete", h.ngon(4, 0.26, q.x, q.y, math.pi / 4), 0.16, top + 0.3)
-    h.prism("Concrete", [(c.x + u.x * a + v.x * b, c.y + u.y * a + v.y * b) for a, b in ((-fl / 2 - 0.3, -fw / 2 - 0.3), (fl / 2 + 0.3, -fw / 2 - 0.3), (fl / 2 + 0.3, fw / 2 + 0.3), (-fl / 2 - 0.3, fw / 2 + 0.3))], top + 0.3, top + 0.62)
-    # a few blockwork panels and window openings started on the slab
-    q0 = c - u * (fl * 0.3) - v * (fw * 0.2)
-    h.prism("Wall2", [(q0.x + u.x * a + v.x * b, q0.y + u.y * a + v.y * b) for a, b in ((-0.2, -2.0), (0.2, -2.0), (0.2, 2.0), (-0.2, 2.0))], top + 0.62, top + 2.5)
-    q1 = c - u * (fl * 0.3) + v * (fw * 0.2)
-    h.prism("Wall2", [(q1.x + u.x * a + v.x * b, q1.y + u.y * a + v.y * b) for a, b in ((-0.2, -1.6), (0.2, -1.6), (0.2, 1.6), (-0.2, 1.6))], top + 0.62, top + 2.1)
-    # scaffolding along the front of the frame
-    for k in range(4):
-        a = -fl * 0.45 + fl * 0.3 * k
-        q = c + u * a - v * (fw * 0.5 + 0.7)
-        h.prism("Steel", h.ngon(4, 0.06, q.x, q.y), 0.16, top + 2.6)
-        for zz in (1.4, 2.9, top + 2.3):
-            h.prism("Steel", [(q.x - 0.03, q.y - 0.03), (q.x + 0.03, q.y - 0.03), (q.x + 0.03, q.y + 0.03), (q.x - 0.03, q.y + 0.03)], zz - 0.05, zz + 0.05) if False else None
-    for zz in (1.5, 3.0, top + 2.2):
-        h.prism("Steel", [(c.x + u.x * a + v.x * b, c.y + u.y * a + v.y * b) for a, b in ((-fl * 0.5, -fw * 0.5 - 0.7), (fl * 0.5, -fw * 0.5 - 0.7), (fl * 0.5, -fw * 0.5 - 0.62), (-fl * 0.5, -fw * 0.5 - 0.62))], zz - 0.05, zz + 0.05)
-    # yellow tower crane beside the frame
-    qc = c + u * (fl * 0.62) + v * (fw * 0.1)
-    h.prism("CraneYellow", h.ngon(4, 1.0, qc.x, qc.y, math.pi / 4), 0.16, 0.9)
-    h.prism("CraneYellow", h.ngon(4, 0.55, qc.x, qc.y, math.pi / 4), 0.9, 24.0)
-    h.prism("CraneYellow", [(qc.x + u.x * a + v.x * b, qc.y + u.y * a + v.y * b) for a, b in ((-14.0, -0.45), (4.0, -0.45), (4.0, 0.45), (-14.0, 0.45))], 23.6, 24.5)
-    h.prism("ConcreteDk", [(qc.x + u.x * a + v.x * b, qc.y + u.y * a + v.y * b) for a, b in ((4.0, -0.6), (7.5, -0.5), (7.5, 0.5), (4.0, 0.6))], 23.5, 25.6)
-    h.prism("Concrete", [(qc.x + u.x * a + v.x * b, qc.y + u.y * a + v.y * b) for a, b in ((-6.5, -0.35), (-6.0, -0.35), (-6.0, 0.35), (-6.5, 0.35))], 21.6, 23.6)
-    h.prism("Dark", [(qc.x + u.x * a + v.x * b, qc.y + u.y * a + v.y * b) for a, b in ((3.6, -0.45), (4.6, -0.45), (4.6, 0.45), (3.6, 0.45))], 23.1, 23.6)
+
+    def frame_tower(ac, bc, L, W, floors, fh=3.0):
+        """A concrete apartment tower under construction: floor slabs, perimeter columns, a
+        concrete core, starter walls on the lower floors, safety netting near the working floor."""
+        top = 0.16 + floors * fh
+        # concrete core, slightly off the middle
+        core_a, core_b = ac - L * 0.08, bc + W * 0.06
+        rect(core_a, core_b, min(5.5, L * 0.28), min(4.8, W * 0.3), 0.16, top + 1.2, "Concrete")
+        # perimeter columns, full height
+        ncol_a = max(2, round(L / 6.5))
+        ncol_b = max(2, round(W / 6.0))
+        for i in range(ncol_a + 1):
+            aa = ac - L / 2 + L * i / ncol_a
+            for bb in (bc - W / 2, bc + W / 2):
+                rect(aa, bb, 0.42, 0.42, 0.16, top, "Concrete")
+        for j in range(1, ncol_b):
+            bb = bc - W / 2 + W * j / ncol_b
+            for aa in (ac - L / 2, ac + L / 2):
+                rect(aa, bb, 0.42, 0.42, 0.16, top, "Concrete")
+        # floor slabs with a 0.5 m edge overhang
+        for f in range(floors):
+            z = 0.16 + (f + 1) * fh
+            rect(ac, bc, L + 0.9, W + 0.9, z - 0.26, z, "ConcreteDk" if f % 3 == 0 else "Concrete")
+        # some blockwork / starter walls on the lower four floors, so it reads as a building site
+        for f in range(min(4, floors)):
+            z0 = 0.16 + f * fh + 0.2
+            rect(ac - L * 0.28, bc, 0.18, W * 0.62, z0, z0 + fh - 0.6, "Wall2")
+            rect(ac + L * 0.24, bc + W * 0.12, L * 0.34, 0.18, z0, z0 + fh - 0.6, "Wall2")
+        # blue safety netting on the street-facing side of the top three floors
+        for f in range(max(0, floors - 3), floors):
+            z0 = 0.16 + f * fh
+            rect(ac, bc - W / 2 - 0.55, L + 0.6, 0.05, z0 + 0.15, z0 + fh - 0.1, "RubberBlue")
+        # a few concrete pump pipes / material stacks on the top slab
+        rect(ac + L * 0.22, bc + W * 0.2, 2.4, 1.6, top, top + 0.65, "ConcreteDk")
+        return top
+
+    L1, W1 = min(26.0, long * 0.36), min(19.0, wide * 0.46)
+    L2, W2 = min(22.0, long * 0.31), min(16.0, wide * 0.38)
+    a1, b1 = -long * 0.16, wide * 0.06
+    a2, b2 = long * 0.13, -wide * 0.12
+    top1 = frame_tower(a1, b1, L1, W1, 17, 3.0)   # ~51 m
+    top2 = frame_tower(a2, b2, L2, W2, 13, 3.0)   # ~39 m
+
+    def crane(ac, bc, top, jib=22.0, back=7.0):
+        # climbing tower crane attached beside the core
+        ca, cb = ac + L1 * 0.30, bc + W1 * 0.22 if ac < 0 else bc + W2 * 0.22
+        rect(ca, cb, 1.3, 1.3, 0.16, 0.8, "CraneYellow")
+        rect(ca, cb, 0.75, 0.75, 0.8, top + 11.0, "CraneYellow")
+        # slewing unit, cab, jib and counter-jib
+        zc = top + 11.0
+        rect(ca, cb, 1.5, 1.5, zc, zc + 1.1, "CraneYellow")
+        h.prism("CraneYellow", [lp(ca - jib * 0.22, cb - 0.38), lp(ca + jib, cb - 0.38), lp(ca + jib, cb + 0.38), lp(ca - jib * 0.22, cb + 0.38)], zc + 0.6, zc + 1.35)
+        h.prism("ConcreteDk", [lp(ca - back, cb - 0.55), lp(ca - back + 3.0, cb - 0.55), lp(ca - back + 3.0, cb + 0.55), lp(ca - back, cb + 0.55)], zc + 0.3, zc + 1.5)
+        h.prism("Concrete", [lp(ca - back * 0.75, cb - 0.3), lp(ca - back * 0.55, cb - 0.3), lp(ca - back * 0.55, cb + 0.3), lp(ca - back * 0.75, cb + 0.3)], zc - 0.4, zc + 0.3)
+        h.prism("Dark", [lp(ca + 0.7, cb - 0.45), lp(ca + 1.7, cb - 0.45), lp(ca + 1.7, cb + 0.45), lp(ca + 0.7, cb + 0.45)], zc - 0.6, zc + 0.5)
+        # counterweight blocks and the tie bars from the tower top
+        for k in range(3):
+            h.prism("ConcreteDk", [lp(ca - back + 0.2 + k * 0.9, cb - 0.7), lp(ca - back + 0.85 + k * 0.9, cb - 0.7), lp(ca - back + 0.85 + k * 0.9, cb + 0.7), lp(ca - back + 0.2 + k * 0.9, cb + 0.7)], zc + 0.2, zc + 1.15)
+        # tower ties to the core
+        for zz in range(2, int(top), 6):
+            h.prism("Steel", [lp(ca - 0.12, cb), lp(ca - 0.12, cb + 0.12), lp(core_edge(a1, a2, ac), cb + 0.12), lp(core_edge(a1, a2, ac), cb)], zz - 0.08, zz + 0.08)
+        # hoist rope and hook from the jib
+        h.prism("Steel", [lp(ca + jib * 0.62 - 0.04, cb - 0.04), lp(ca + jib * 0.62 + 0.04, cb - 0.04), lp(ca + jib * 0.62 + 0.04, cb + 0.04), lp(ca + jib * 0.62 - 0.04, cb + 0.04)], zc - 8.0, zc + 0.7)
+        h.prism("Dark", [lp(ca + jib * 0.62 - 0.18, cb - 0.18), lp(ca + jib * 0.62 + 0.18, cb - 0.18), lp(ca + jib * 0.62 + 0.18, cb + 0.18), lp(ca + jib * 0.62 - 0.18, cb + 0.18)], zc - 8.6, zc - 8.0)
+
+    def core_edge(a1_, a2_, ac):
+        return (a1_ if ac < 0 else a2_) * 0.9
+
+    crane(a1, b1, top1, 23.0, 8.0)
+    crane(a2, b2, top2, 19.0, 7.0)
+
     # site cabins, pallets and a skip near the gate
-    qcab = c - u * (fl * 0.5) - v * (fw * 0.6)
+    fl, fw = L1, W1
     for k in range(2):
-        q = c + u * (-fl * 0.25 + k * 3.4) + v * (-fw * 0.62)
+        q = c + u * (-long * 0.05 + k * 3.4) - v * (wide * 0.40)
         h.prism("White" if k % 2 == 0 else "ClinicBlue", [(q.x + u.x * a + v.x * b, q.y + u.y * a + v.y * b) for a, b in ((-1.5, -1.1), (1.5, -1.1), (1.5, 1.1), (-1.5, 1.1))], 0.16, 2.55)
         h.prism("Trim", [(q.x + u.x * a + v.x * b, q.y + u.y * a + v.y * b) for a, b in ((-1.6, -1.2), (1.6, -1.2), (1.6, 1.2), (-1.6, 1.2))], 2.55, 2.68)
         w = h.wall((q.x - u.x * 1.5 - v.x * 1.11, q.y - u.y * 1.5 - v.y * 1.11), (q.x + u.x * 1.5 - v.x * 1.11, q.y + u.y * 1.5 - v.y * 1.11))
@@ -662,10 +715,12 @@ def draw_construction(h, s):
         h.pane("Glass", w, w.len / 2 - 0.6, w.len / 2 + 0.6, 1.25, 2.0, 0.03)
         h.pane("Dark", w, 0.5, 1.2, 0.16, 2.05, 0.03)
     for k in range(4):
-        q = c + u * (-fl * 0.42 + k * 1.3) + v * (fw * 0.25)
+        q = c + u * (-long * 0.34 + k * 1.3) - v * (wide * 0.32)
         h.prism("WoodPlay" if k % 2 else "White", [(q.x + u.x * a + v.x * b, q.y + u.y * a + v.y * b) for a, b in ((-0.55, -0.45), (0.55, -0.45), (0.55, 0.45), (-0.55, 0.45))], 0.16, 0.16 + 0.5 + 0.12 * (k % 2))
-    qs = c + u * (fl * 0.2) + v * (-fw * 0.62)
+    qs = c + u * (long * 0.28) - v * (wide * 0.38)
     h.prism("BestYellow", [(qs.x + u.x * a + v.x * b, qs.y + u.y * a + v.y * b) for a, b in ((-1.8, -0.8), (1.8, -0.8), (1.8, 0.8), (-1.8, 0.8))], 0.16, 1.25)
+
+
 
 
 # --------------------------------------------------------------------------------------------- services & kiosks

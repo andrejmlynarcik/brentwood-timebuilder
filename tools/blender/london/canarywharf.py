@@ -487,7 +487,7 @@ def dlr(h, s):
             nb = edge + (0.22 if abs(edge - (b0 + b1) / 2) > 0 and (b0 + b1) / 2 > edge else -0.22)
             f.prism(h, "Yellow", -L / 2 + 1.0, L / 2 - 1.0, nb - 0.12, nb + 0.12, ze + 0.98, ze + 1.0)
     # the glazed canopy
-    nb, na = 6, 10
+    nb, na = 8, 16
     bs = [-half + W * i / nb for i in range(nb + 1)]
     aas = [-L / 2 + L * i / na for i in range(na + 1)]
     rise = zr - ze
@@ -497,18 +497,21 @@ def dlr(h, s):
         ln = math.hypot(k * 0.7, 1.0)
         return f.p(a, b + off * k * 0.7 / ln, arch_z(b, W, ze, rise) + off / ln)
 
+    # pale glazed vault with a fine white grid and red-brown structural arch ribs, as in the photo
     for i in range(nb):
         for j in range(na):
             quad = [surf(aas[j], bs[i]), surf(aas[j + 1], bs[i]), surf(aas[j + 1], bs[i + 1]), surf(aas[j], bs[i + 1])]
-            face2(h, "Net" if (i + j) % 2 else "GlassBlue", quad)
-    for a in aas:
+            face2(h, "ShopCool", quad)
+    for k, a in enumerate(aas):
+        rib = "Red" if k % 4 == 0 else "Trim"
+        wd = 0.34 if k % 4 == 0 else 0.16
         for i in range(nb):
             q0, q1 = surf(a, bs[i], 0.1), surf(a, bs[i + 1], 0.1)
-            face2(h, "Frame", [q0, q1, surf(a, bs[i + 1], 0.34), surf(a, bs[i], 0.34)])
+            face2(h, rib, [q0, q1, surf(a, bs[i + 1], 0.1 + wd), surf(a, bs[i], 0.1 + wd)])
     for b in bs:
         for j in range(na):
             q0, q1 = surf(aas[j], b, 0.08), surf(aas[j + 1], b, 0.08)
-            face2(h, "Frame", [q0, q1, surf(aas[j + 1], b, 0.22), surf(aas[j], b, 0.22)])
+            face2(h, "Trim", [q0, q1, surf(aas[j + 1], b, 0.2), surf(aas[j], b, 0.2)])
     f.prism(h, "White", -L / 2, L / 2, -0.22, 0.22, zr - 0.1, zr + 0.3)
     for a in (-L / 2, L / 2):
         pts = [f.p(a, -half, ze - 0.7)] + [f.p(a, b, arch_z(b, W, ze, rise)) for b in bs] + [f.p(a, half, ze - 0.7)]
