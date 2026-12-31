@@ -24,7 +24,7 @@ December 2026 east to Poplar, Blackwall, Canary Wharf and the Isle of Dogs.
   `tools/osm/london/bus_lines.txt` (then `bun tools/osm/drives.ts` plans them over the roads);
   `index.ts` adds the British building style (`style: "british"`, see `src/components/game/houses`)
   and left-hand traffic (`hand: 1`).
-- **Files:** `index.json`, `network.json` (45,081 roads, 6,138 signals), `lamps.json` (75,602),
+- **Files:** `index.json`, `network.json` (45,081 roads, 6,138 signals), `lamps.json` (75,600),
   `carparks.json` (39,978 bays in 2,833 of 3,030 parks), `search.json` (39,180 names, 97 landmarks, 178 stations),
   `tiles/*.json`.
 - **East extension (December 2026):** after regenerating the tiles and network for the wider
