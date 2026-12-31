@@ -16,6 +16,16 @@ import lambethbridge from "@/assets/places/london/lambethbridge.jpg";
 import vauxhallbridge from "@/assets/places/london/vauxhallbridge.jpg";
 import chelseabridge from "@/assets/places/london/chelseabridge.jpg";
 import albertbridge from "@/assets/places/london/albertbridge.jpg";
+import hammersmithbridge from "@/assets/places/london/hammersmithbridge.jpg";
+import putneybridge from "@/assets/places/london/putneybridge.jpg";
+import fulhamrailwaybridge from "@/assets/places/london/fulhamrailwaybridge.jpg";
+import wandsworthbridge from "@/assets/places/london/wandsworthbridge.jpg";
+import cremornebridge from "@/assets/places/london/cremornebridge.jpg";
+import batterseabridge from "@/assets/places/london/batterseabridge.jpg";
+import grosvenorbridge from "@/assets/places/london/grosvenorbridge.jpg";
+import hungerfordbridge from "@/assets/places/london/hungerfordbridge.jpg";
+import blackfriarsrailwaybridge from "@/assets/places/london/blackfriarsrailwaybridge.jpg";
+import cannonstreetrailwaybridge from "@/assets/places/london/cannonstreetrailwaybridge.jpg";
 import londoneye from "@/assets/places/london/londoneye.jpg";
 import countyhall from "@/assets/places/london/countyhall.jpg";
 import royalfestivalhall from "@/assets/places/london/royalfestivalhall.jpg";
@@ -165,6 +175,56 @@ export const LONDON_PHOTOS: Record<string, Photo> = {
     url: albertbridge,
     credit: "Iridescent, CC BY-SA 3.0",
     page: "https://commons.wikimedia.org/wiki/File:Albert_Bridge_from_Chelsea_Embankment.jpg",
+  },
+  hammersmithbridge: {
+    url: hammersmithbridge,
+    credit: "Diliff, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:Hammersmith_Bridge_1,_London,_UK_-_April_2012.jpg",
+  },
+  putneybridge: {
+    url: putneybridge,
+    credit: "Diliff, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:Putney_Bridge_at_Dusk,_London,_UK_-_Diliff.jpg",
+  },
+  fulhamrailwaybridge: {
+    url: fulhamrailwaybridge,
+    credit: "Graeme Kerr, CC BY 2.5",
+    page: "https://commons.wikimedia.org/wiki/File:FulhamRailwayBridge.jpg",
+  },
+  wandsworthbridge: {
+    url: wandsworthbridge,
+    credit: "Iridescent, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:Wandsworth_Bridge.JPG",
+  },
+  cremornebridge: {
+    url: cremornebridge,
+    credit: "GraemeE17, Public domain",
+    page: "https://commons.wikimedia.org/wiki/File:BatterseaRailBridge.jpg",
+  },
+  batterseabridge: {
+    url: batterseabridge,
+    credit: "MrsEllacott, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Battersea_Bridge,_London.jpg",
+  },
+  grosvenorbridge: {
+    url: grosvenorbridge,
+    credit: "Philip Jeffrey, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Grosvenor_Railway_Bridge_-_geograph.org.uk_-_8149088.jpg",
+  },
+  hungerfordbridge: {
+    url: hungerfordbridge,
+    credit: "Acabashi, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Charing_Cross_Station_Golden_Jubilee_Bridges_Hungerford_Bridge_River_Thames_City_of_Westminster_London_01.jpg",
+  },
+  blackfriarsrailwaybridge: {
+    url: blackfriarsrailwaybridge,
+    credit: "Acabashi, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Blackfriars_Railway_Bridge_Blackfriars_Bridge_River_Thames_London_England.jpg",
+  },
+  cannonstreetrailwaybridge: {
+    url: cannonstreetrailwaybridge,
+    credit: "Jordiferrer, CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:2017_Cannon_Street_Railway_Bridge.jpg",
   },
   londoneye: {
     url: londoneye,

@@ -210,6 +210,117 @@ export const LONDON_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 22,
     fact: "Built in 1873 and painted in pastel pink, green and blue, Albert Bridge carries road traffic between Chelsea and Battersea. It was saved from demolition in 1973, and signs still ask troops to break step when marching across.",
   },
+  // en.wikipedia.org Hammersmith_Bridge
+  {
+    id: "hammersmithbridge",
+    plot: 2001279,
+    name: "Hammersmith Bridge",
+    place: "Hammersmith",
+    at: [-0.230314, 51.489407],
+    era: "1887",
+    cost: 2200,
+    height: 16,
+    fact: "The present suspension bridge, designed by Sir Joseph Bazalgette, opened on 11 June 1887 and is Grade II* listed. Painted green, it links Hammersmith with Barnes; it closed to motor traffic in 2019 after cracks were found in its pedestals.",
+  },  // en.wikipedia.org Putney_Bridge
+  {
+    id: "putneybridge",
+    plot: 2016636,
+    name: "Putney Bridge",
+    place: "Putney",
+    at: [-0.213678, 51.465657],
+    era: "1886",
+    cost: 2200,
+    height: 16,
+    fact: "The stone bridge opened on 29 May 1886 on a new alignment, replacing Fulham Bridge of 1729, which the Metropolitan Board of Works had bought and freed from tolls in 1880. It is 210 m long and links Putney with Fulham.",
+  },  // en.wikipedia.org Fulham_Railway_Bridge
+  {
+    id: "fulhamrailwaybridge",
+    plot: 2025985,
+    name: "Fulham Railway Bridge",
+    place: "Fulham",
+    at: [-0.209426, 51.467061],
+    era: "1889",
+    cost: 1600,
+    height: 14,
+    fact: "Opened in 1889, the bridge carries the District line between Putney Bridge and East Putney stations. It was designed by William Jacomb, can also be crossed on foot on its downstream side, and is known locally as The Iron Bridge.",
+  },  // en.wikipedia.org Wandsworth_Bridge
+  {
+    id: "wandsworthbridge",
+    plot: 2050485,
+    name: "Wandsworth Bridge",
+    place: "Wandsworth",
+    at: [-0.188245, 51.465928],
+    era: "1940",
+    cost: 2000,
+    height: 16,
+    fact: "The present steel cantilever bridge, designed by Sir Thomas Peirson Frank, opened in 1940 in place of Julian Tolme's narrow 1873 toll bridge. It carries the A217 between Battersea and Sands End.",
+  },  // en.wikipedia.org Battersea_Railway_Bridge
+  {
+    id: "cremornebridge",
+    plot: 2067917,
+    name: "Battersea Railway Bridge",
+    place: "Battersea",
+    at: [-0.177251, 51.472829],
+    era: "1863",
+    cost: 1600,
+    height: 14,
+    fact: "Opened in 1863 as the Cremorne Bridge, it is one of the oldest crossings over the Thames in London and carries the London Overground's West London line between Clapham Junction and Imperial Wharf. It once had both standard- and broad-gauge tracks.",
+  },  // en.wikipedia.org Battersea_Bridge
+  {
+    id: "batterseabridge",
+    plot: 2068257,
+    name: "Battersea Bridge",
+    place: "Battersea",
+    at: [-0.173658, 51.481663],
+    era: "1890",
+    cost: 2000,
+    height: 16,
+    fact: "The five-span brick and granite arch bridge, designed by Sir Joseph Bazalgette, replaced Henry Holland's wooden toll bridge of 1771. It stands on a sharp bend of the Thames between Battersea and Chelsea.",
+  },  // en.wikipedia.org Grosvenor_Bridge
+  {
+    id: "grosvenorbridge",
+    plot: 2092928,
+    name: "Grosvenor Railway Bridge",
+    place: "Pimlico",
+    at: [-0.148149, 51.485994],
+    era: "1860",
+    cost: 1800,
+    height: 20,
+    fact: "Originally opened in 1860 as the Victoria Railway Bridge, it was widened in 1865 and 1907 and rebuilt in the 1960s as ten parallel bridges carrying nine tracks out of Victoria station.",
+  },  // en.wikipedia.org Hungerford_Bridge_and_Golden_Jubilee_Bridges
+  {
+    id: "hungerfordbridge",
+    plot: 2126158,
+    name: "Hungerford Bridge and Golden Jubilee Bridges",
+    place: "Westminster",
+    at: [-0.122003, 51.507365],
+    era: "1864",
+    cost: 2600,
+    height: 16,
+    fact: "The railway bridge, designed by Sir John Hawkshaw, opened in 1864 on the brick piers of Brunel's 1845 suspension footbridge. Two cable-stayed footbridges, the Golden Jubilee Bridges, were added on either side and opened in 2002.",
+  },  // en.wikipedia.org Blackfriars_Railway_Bridge
+  {
+    id: "blackfriarsrailwaybridge",
+    plot: 2142717,
+    name: "Blackfriars Railway Bridge",
+    place: "Blackfriars",
+    at: [-0.103468, 51.509618],
+    era: "1886",
+    cost: 1800,
+    height: 18,
+    fact: "The first bridge here, by Joseph Cubitt for the London, Chatham and Dover Railway, opened in 1864 and its piers still stand beside the second bridge of 1886, first called St Paul's Railway Bridge. Blackfriars station's platforms now stretch across the river on it.",
+  },  // en.wikipedia.org Cannon_Street_Railway_Bridge
+  {
+    id: "cannonstreetrailwaybridge",
+    plot: 2158296,
+    name: "Cannon Street Railway Bridge",
+    place: "City of London",
+    at: [-0.091824, 51.509488],
+    era: "1866",
+    cost: 1800,
+    height: 16,
+    fact: "Built between 1863 and 1866 for the South Eastern Railway, it was widened to 37 m in the late 1880s to carry ten tracks into Cannon Street station, and strengthened with six new girders in 1913.",
+  },
   // en.wikipedia.org London_Eye
   {
     id: "londoneye",
