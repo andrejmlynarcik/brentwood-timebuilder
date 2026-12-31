@@ -184,7 +184,7 @@ bun tools/osm/carparks.ts
 Rerunning `lamps.ts` and `carparks.ts` for Bratislava shifted the bays in the car park in front
 of Strečnianska 18 (tile 8_5), so the red Toyota Yaris Cross in `src/game/parked.ts` and the
 coordinates in `src/game/reservedBays.test.ts` were moved to the new first bay
-([17.102669, 48.104488], heading 93.73°).
+([17.102755, 48.104484], heading 93.73°).
 
 ## Terrace blocks across Petržalka (December 2026, second pass)
 
@@ -257,3 +257,17 @@ heights:
 Colours, signs and shopfronts follow the latest Street View pictures (reference only) and the
 OpenStreetMap names; outlines and heights are the Overture tiles. Bars, fascias and roof signs
 are representative summaries, not surveyed elevations.
+
+
+## Terrace podium roof terraces (Street View / geometry review, December 2026)
+
+An automated footprint check of every model changed in the last three days found that the 14
+terrace podium GLBs in `sustekova.py` placed their roof furniture (stair bulkheads, planters,
+trees, pergola, clothes racks, solar panels) at fixed north-south metre offsets from the plot
+centre. On the east-west podiums (Osusk?ho/Farsk?ho, Macharova, L?ky, and the shorter ?ustekova
+podiums) that threw parts of the roof terrace up to 47 m outside the real outline, across the
+street and neighbouring plots. The whole roof terrace is now laid out in each podium's own
+long-axis frame and scaled to its actual length and width, so it stays inside the outline. All 14
+podium GLBs were rebuilt; Bratislava derived data was rerun (24,462 lamps, 93,635 bays in 4,574
+of 4,908 car parks) and the reserved Yaris bay at Stre?nianska 18 is at [17.102755, 48.104484]
+(heading 93.73).
