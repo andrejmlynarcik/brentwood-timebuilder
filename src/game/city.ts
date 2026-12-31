@@ -111,7 +111,7 @@ const LONDON: City = {
   id: "london",
   name: "London",
   country: "England",
-  blurb: "Central London and its inner boroughs, from the City and Westminster out to Camden, Islington, Hackney, Tower Hamlets, Southwark, Lambeth, Kensington & Chelsea and Hammersmith & Fulham.",
+  blurb: "Central London and its inner boroughs, from the City and Westminster out to Camden, Islington, Hackney, Tower Hamlets, Southwark, Lambeth, Kensington & Chelsea and Hammersmith & Fulham, and east to Canary Wharf and the Isle of Dogs.",
   airport: { name: "London Heathrow", code: "LHR" },
   station: "London Liverpool Street",
   data: "data/london",
