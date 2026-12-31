@@ -95,4 +95,19 @@ SPECS = {
     "batterseapower": dict(plot=2100118, kind="battersea"),
     "fulhampalace": dict(plot=2016847, kind="palace", name="FULHAM PALACE"),
     "kensingtonpalace": dict(plot=2054360, kind="palace", name="KENSINGTON PALACE"),
+    # Canary Wharf and the Isle of Dogs, in the eastern columns (27-28) added in December 2026.
+    # Drawn by canarywharf.py.
+    "onecanadasquare": dict(plot=2224766, kind="cw_canada_square", height=235),
+    "hsbctower": dict(plot=2224788, kind="cw_hsbc", height=200),
+    "cititower": dict(plot=2224779, kind="cw_citi", height=200),
+    "onechurchillplace": dict(plot=2224809, kind="cw_churchill", height=156),
+    "upperbankstreet": dict(plot=2224793, kind="cw_upperbank", height=151),
+    "bankstreet25": dict(plot=2220174, kind="cw_bank25", height=153),
+    "bankstreet40": dict(plot=2224768, kind="cw_bank40", height=153),
+    "westindiaquay1": dict(plot=2220245, kind="cw_westindia", height=111),
+    "crossrailplace": dict(plot=2224785, kind="cw_crossrail", height=20),
+    "canarywharfdlr": dict(plot=2220173, kind="cw_dlr", height=16),
+    "canarywharfstation": dict(plot=2224767, kind="cw_tube", height=13),
+    "museumdocklands": dict(plot=2216869, kind="cw_museum", height=13),
+    "billingsgatemarket": dict(plot=2224813, kind="cw_billingsgate", height=14),
 }

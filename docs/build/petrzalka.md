@@ -184,7 +184,7 @@ bun tools/osm/carparks.ts
 Rerunning `lamps.ts` and `carparks.ts` for Bratislava shifted the bays in the car park in front
 of Strečnianska 18 (tile 8_5), so the red Toyota Yaris Cross in `src/game/parked.ts` and the
 coordinates in `src/game/reservedBays.test.ts` were moved to the new first bay
-([17.102755, 48.104484], heading 93.73°).
+([17.102669, 48.104488], heading 93.73°).
 
 ## Terrace blocks across Petržalka (December 2026, second pass)
 
@@ -213,11 +213,13 @@ strip) standing under a tall panel slab row, `sustekova.py` now draws **41 slab 
 
 - The row of nine-storey panel blocks along the south side of Budatínska — **Budatínska 77**
   (plot 1007676) and 67, 69, 71, 73, 75, 79, 81 and 83 (1005182, 1007670, 1007669, 1007671,
-  1007673, 1007679, 1007680, 1007684) — as muted panel slabs with loggias, pale parapets and
-  scattered dusty pastel panels on both long sides, windows on the ends and coloured lift
-  rooms; name boards mark 77 and its neighbours on the street front. Twelve-storey blocks
-  1007672 and 1007674 behind them and five lower panel blocks on Lietavská (1007567, 1007572,
-  1007575, 1007577, 1007583) use the same builder.
+  1007673, 1007679, 1007680, 1007684) ? as calm panel slabs in **one colour per block** (the
+  renovated Budat?nska blocks are clad in a single pale plaster, checked against the latest
+  Street View pictures): cream balcony parapets on every floor and bay, no scattered pastel
+  panels, grey-white lift rooms, white piers and parapet, windows on the ends; name boards
+  mark 77 and its neighbours on the street front. Twelve-storey blocks 1007672 and 1007674
+  behind them and five lower panel blocks on Lietavsk? (1007567, 1007572, 1007575, 1007577,
+  1007583) use the same builder.
 - **Café Baluarte** at Budatínska 75 (plot 1007675, Overture place at 17.10153, 48.10075): a low
   glazed café pavilion with dark fascia, "BALUARTE" board, canvas awning and pavement terrace
   (tables, chairs, two parasols).

@@ -120,8 +120,8 @@ A plot that gets a model drops its generic building by itself.
 
 - Look at photos before drawing. Check the **type and height** of the building too, not only the outline: a bungalow drawn as a two-storey house is wrong even if it fits the plot. **[Tech]**
 - Use photos from **2015 or later**. **[Andrej]**
-- Use open photos first: Mapillary, Geograph, Wikimedia Commons. **[Andrej]**
-- Google Street View may be looked at only for what those miss, and only as a reference. Never save, copy, trace or ship a Google picture. Andrej chose this knowing that Google's terms are a licence risk. **[Andrej]**
+- **Prefer the latest Street View picture when modelling an object.** Look at the newest Street View coverage of the place before drawing it: it shows the building as it stands now (colour, cladding, signs, height, what has changed). It is a reference only: never save, copy, trace, measure from or ship a Google picture, and note "Google Street View, viewed <month>, reference only" beside the build script. Andrej chose this knowing that Google's terms are a licence risk. **[Andrej]**
+- Use open photos for the landmark card and its credit, and for details Street View hides: Mapillary, Geograph, Wikimedia Commons, 2015 or later, credited with author and licence. **[Andrej]**
 - The Mapillary key stays on the computer that uses it, as `MAPILLARY_ACCESS_TOKEN`. Never commit it. **[Tech]**
 - Note the sources beside the build script, in a `-sources.md`, `STATUS.md` or similar file, and list what was guessed.
 - Show brands by name and colours, never by a drawn logo. **[Choice]**
