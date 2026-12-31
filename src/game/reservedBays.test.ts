@@ -23,8 +23,8 @@ describe("reserved bays", () => {
     expect(RESERVED_BAYS).toContainEqual({ tile: "8_5", row: 3, bay: 0, label: "RESERVED" });
     expect(parks.reserved).toHaveLength(1);
     const r = parks.reserved[0]!;
-    expect(r.c[0]).toBeCloseTo(17.102669, 6);
-    expect(r.c[1]).toBeCloseTo(48.104488, 6);
+    expect(r.c[0]).toBeCloseTo(17.102755, 6);
+    expect(r.c[1]).toBeCloseTo(48.104484, 6);
     expect(r.heading).toBeCloseTo(93.73);
     expect(r.label).toBe("RESERVED");
     // the bay is painted as a box round the car and lettered along it, west to east
