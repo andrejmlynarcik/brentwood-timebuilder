@@ -24,8 +24,8 @@ December 2026 east to Poplar, Blackwall, Canary Wharf and the Isle of Dogs.
   `tools/osm/london/bus_lines.txt` (then `bun tools/osm/drives.ts` plans them over the roads);
   `index.ts` adds the British building style (`style: "british"`, see `src/components/game/houses`)
   and left-hand traffic (`hand: 1`).
-- **Files:** `index.json`, `network.json` (45,081 roads, 6,138 signals), `lamps.json` (75,604),
-  `carparks.json` (39,978 bays in 2,833 of 3,030 parks), `search.json` (39,180 names, 96 landmarks, 178 stations),
+- **Files:** `index.json`, `network.json` (45,081 roads, 6,138 signals), `lamps.json` (75,602),
+  `carparks.json` (39,978 bays in 2,833 of 3,030 parks), `search.json` (39,180 names, 97 landmarks, 178 stations),
   `tiles/*.json`.
 - **East extension (December 2026):** after regenerating the tiles and network for the wider
   box, 16 bus stops that were missing now exist (Poplar, Blackwall, Bow, Deptford Bridge), so
@@ -71,8 +71,8 @@ December 2026 east to Poplar, Blackwall, Canary Wharf and the Isle of Dogs.
 - London football clubs/leagues (`src/game/london/leagues.ts` is empty), plus the optional
   dealer, garage, fuel, food-drive, pub, boat, plot-name and parked lists (`ofCity` entries are
   empty for London). Roads, rail lines and 11 TfL bus routes, stations, traffic signals, lamps,
-  car parks, hidden spots, 96 landmark models, 120 public-building models, 8-10 Moorgate and
-  the ten pubs round it (227 `lo_*.glb`) are all in place.
+  car parks, hidden spots, 97 landmark models, 120 public-building models, 140 theatre models,
+  8-10 Moorgate and the ten pubs round it (368 `lo_*.glb`) are all in place.
 
 ## Travel scene
 
@@ -115,12 +115,19 @@ skipping.
 
 ## Models (`public/models/lo_*.glb`)
 
-**96 landmark models, 120 public-building models, 8-10 Moorgate with its lobby and 10 City pubs**
-(227 `lo_*.glb`, 8.1 MB compressed),
-all drawn from the London tile plots and heights with `tools/blender/london/`:
+**97 landmark models, 120 public-building models, 140 theatre models, 8-10 Moorgate with its
+lobby and 10 City pubs** (368 `lo_*.glb`, 13.3 MB compressed), all drawn from the London tile
+plots and heights with `tools/blender/london/`:
 
-- `landmark_specs.py` — which plot/kind/name each of the 96 landmarks uses, bridge centres and
+- `landmark_specs.py` — which plot/kind/name each of the 97 landmarks uses, bridge centres and
   rotations.
+- `theatres_list.py` and `theatres.py` — the 140 London theatre buildings on their own plots
+  (six styles: westend, brick, modern, hall, small, openair; see `docs/build/theatres.md`), keyed
+  `"#<plot>"` by `register.py` as `lo_th_<plot>.glb`.
+- `great_theatres.py` — the Royal Opera House, National Theatre, Shakespeare's Globe and Theatre
+  Royal Drury Lane, each with an enterable `*Interior` cutaway node and glowing Enter/Exit
+  materials, compressed with `gltf-transform meshopt` only. Drury Lane is a new landmark
+  (`theatreroyaldrurylane`, plot 2126479).
 - `landmarks.py` — custom builders for 61 landmarks (Big Ben, Parliament, Westminster Abbey,
   Buckingham Palace, Westminster Cathedral, White Tower, St Paul's, Shard, Gherkin, Leadenhall,
   22 Bishopsgate, Tower 42, Monument, Mansion House, Bank of England, Royal Exchange, Lloyd's,
@@ -328,13 +335,13 @@ full tile footprint.
   mezzanine; the planting, bar and furniture are designed in the spirit of the real garden, not
   surveyed. The lantern roof and open terrace are approximations of the real crown.
 - Other buildings in London are drawn by the procedural British house shader from their tile
-  outlines; the 96 landmarks and 120 public buildings (hospitals, health centres, government
-  and civic buildings) have GLBs, while universities, schools and the remaining ordinary
-  buildings do not.
+  outlines; the 97 landmarks, 120 public buildings (hospitals, health centres, government and
+  civic buildings) and 140 theatres have GLBs, while universities, schools and the remaining
+  ordinary buildings do not.
 
 ## Landmarks, stories and photos
 
-`src/game/london/landmarks.ts` lists **96 landmarks**, each on its existing tile plot with a
+`src/game/london/landmarks.ts` lists **97 landmarks**, each on its existing tile plot with a
 unique id, name, place, year/era, cost, height and a checked story (sources are in the comment
 above each entry, mostly English Wikipedia articles checked in December 2026). Costs range from
 1,700 (the smaller Thames bridges) to 8,000 (The Shard). They cover Westminster and the river
@@ -344,7 +351,7 @@ National Theatre, Tate Modern, Globe, HMS Belfast), the City (St Paul's, Sky Gar
 Gherkin, Leadenhall, 22 Bishopsgate, Tower 42, Monument, Mansion House, Bank of England, Royal
 Exchange, Lloyd's, City Hall, Guildhall, St Bride's, Temple Church, Lincoln's Inn), the West End
 and Bloomsbury (Nelson's Column, National Gallery, British Museum, Royal Courts, Somerset House,
-Royal Opera House, British Library, Harrods, Selfridges, Harvey Nichols, Fortnum & Mason, John
+Royal Opera House, Theatre Royal Drury Lane, British Library, Harrods, Selfridges, Harvey Nichols, Fortnum & Mason, John
 Lewis, Marks & Spencer, Westfield, ten main-line stations), South Kensington and the west
 (Natural History Museum, V&A, Science Museum, Royal Albert Hall, Tate Britain, Battersea Power
 Station, Fulham Palace, Kensington Palace), and Canary Wharf and the Isle of Dogs (One Canada
@@ -352,7 +359,7 @@ Square, 8 Canada Square, 25 Canada Square, One Churchill Place, 10 Upper Bank St
 Bank Street, 1 West India Quay, Crossrail Place, Canary Wharf DLR and Underground stations, the
 Museum of London Docklands and Billingsgate Market).
 
-Photos are 96 JPEGs in `src/assets/places/london/<id>.jpg` (13.5 MB total; the ten bridge
+Photos are 97 JPEGs in `src/assets/places/london/<id>.jpg` (13.8 MB total; the ten bridge
 photos at 1280 px and the 13 Canary Wharf photos at 900 px), all from
 Wikimedia Commons and credited in `src/game/london/photos.ts` with author, licence and the
 Commons file page. Licences are CC BY 4.0/2.0, CC BY-SA 4.0/3.0/2.0, CC0 or public domain; 23
@@ -370,7 +377,8 @@ station), Graeme Kerr (Fulham Railway Bridge), Iridescent (Wandsworth Bridge), G
 (Grosvenor Railway Bridge), Acabashi (Hungerford Bridge, Blackfriars Railway Bridge),
 Jordiferrer (Cannon Street Railway Bridge), Christine Matthews (Marks & Spencer, Natural
 History Museum), Smithr32 (John Lewis), mattbuck (One Canada Square), Retignano (HSBC),
-Editor5807 (Citi), Matt Brown (One Churchill Place), and others listed in `photos.ts`.
+Editor5807 (Citi), Matt Brown (One Churchill Place), Andy Roberts (Theatre Royal Drury Lane),
+and others listed in `photos.ts`.
 
 Model reference photos were the same Commons images; photos are reference only unless saved
 with credit as above.
@@ -387,13 +395,14 @@ file.
 
 ## Tests and checks
 
-- `src/game/london/london.test.ts` (13 tests): city id/save/left-hand traffic, 580-tile grid
-  and reachability, real plot ids from 2,000,000, roads/rail/stations, 96 landmarks on real
+- `src/game/london/london.test.ts` (15 tests): city id/save/left-hand traffic, 580-tile grid
+  and reachability, real plot ids from 2,000,000, roads/rail/stations, 97 landmarks on real
   plots with models/cards/photos/stories and no duplicates, unique model files, tile landmark
-  counts, 120 public-building models (58 health, 62 government) on their own plots, the ten
-  Moorgate pubs and 8-10 Moorgate's lobby node, door materials and `INTERIOR_VIEWS` camera,
+  counts, 120 public-building models (58 health, 62 government) on their own plots, 140 theatre
+  models on their plots, the four great playhouses' interior nodes, door materials and
+  `INTERIOR_VIEWS` cameras, the ten Moorgate pubs and 8-10 Moorgate's lobby,
   11 TfL bus routes with stops/drives that plan over the roads, meshopt compression on every
-  GLB (227), the Sky Garden interior node/door materials and camera entry, and the 21 bridges
+  GLB (368), the Sky Garden interior node/door materials and camera entry, and the 21 bridges
   (ordered west to east along the river, each at its bridge centre with a riverside card plot
   and a bearing rotation).
 - `Travel.test.tsx`: six city pairs, train vs flight sheet, both directions, single `onEnd`,

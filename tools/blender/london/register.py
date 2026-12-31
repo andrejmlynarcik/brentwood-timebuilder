@@ -54,6 +54,19 @@ for f in sorted(glob.glob(os.path.join(REPO, "public", "models", "lo_tavern_*.gl
     x, y = plots[pid]["c"]
     rows.append(f'  {json.dumps("#" + stem)}: at({json.dumps("tavern_" + stem)}, {x}, {y}, 0),\n')
 
+# The theatre buildings (theatres.py) as lo_th_<plot>.glb, keyed "#<plot>".
+for f in sorted(glob.glob(os.path.join(REPO, "public", "models", "lo_th_*.glb"))):
+    stem = os.path.basename(f)[len("lo_th_") : -len(".glb")]
+    if not stem.isdigit():
+        raise SystemExit(f"bad theatre model name: {f}")
+    pid = int(stem)
+    if pid not in plots:
+        raise SystemExit(f"theatre model {f} has no plot {pid}")
+    if pid in landmark_plots:
+        raise SystemExit(f"theatre model {f} stands on landmark plot {pid}")
+    x, y = plots[pid]["c"]
+    rows.append(f'  {json.dumps("#" + stem)}: at({json.dumps("th_" + stem)}, {x}, {y}, 0),\n')
+
 # 8-10 Moorgate (moorgate.py): one building on plots 2158518 and 2158520 with its lobby interior,
 # keyed "#2158518" at the centroid of the two plots' union; compressed with meshopt only.
 MOORGATE = ("#2158518", "moorgate", -0.08917477734110858, 51.51549382670126)

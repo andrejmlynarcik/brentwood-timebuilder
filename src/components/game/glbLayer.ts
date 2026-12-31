@@ -55,6 +55,11 @@ export const INTERIOR_VIEWS: Record<
   1000620: { eye: [0, 20, 9.6], target: [0, -1.2, 2.6], yaw: 101.943, whole: true }, // Bratislava Zoo entrance
   2165028: { eye: [0, 24.5, 8.6], target: [0, -1.5, 3.6], yaw: 80.342, whole: true }, // Sky Garden, 20 Fenchurch Street
   2158518: { eye: [19, -15, 12], target: [-1.2, 0.6, 2.6], yaw: 0, whole: true }, // 8-10 Moorgate, the reception lobby
+  2126346: { eye: [0, -35, 17.5], target: [0, 3.5, 5.8], yaw: 0, whole: true }, // Royal Opera House auditorium
+  2134123: { eye: [0, -40, 20], target: [0, 3.5, 5.5], yaw: 0, whole: true }, // National Theatre, Olivier auditorium
+  2151768: { eye: [0, -27, 12.5], target: [0, 2.5, 4.5], yaw: 0, whole: true }, // Shakespeare's Globe yard
+  2126479: { eye: [0, -35, 17], target: [0, 3.5, 5.8], yaw: 0, whole: true }, // Theatre Royal Drury Lane auditorium
+  1014374: { eye: [0, -35, 17.5], target: [0, 3.5, 5.8], yaw: 0, whole: true }, // Slovak National Theatre, new building
 };
 
 const INTERIOR_BG = 0x232a30;

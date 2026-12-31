@@ -68,6 +68,8 @@ SPECS = {
     "royalcourts": dict(plot=2134239, kind="gothic_hall", name="ROYAL COURTS OF JUSTICE", height=30),
     "somersethouse": dict(plot=2126224, kind="classical_big", name="SOMERSET HOUSE"),
     "royaloperahouse": dict(plot=2126346, kind="portico", name="ROYAL OPERA HOUSE"),
+    # Great playhouses with interiors: drawn by great_theatres.py as lo_<id>.glb with meshopt only.
+    "theatreroyaldrurylane": dict(plot=2126479, kind="theatre_drury"),
     "britishlibrary": dict(plot=2120537, kind="british_library"),
     "harrods": dict(plot=2086343, kind="store", name="HARRODS", style="harrods"),
     "selfridges": dict(plot=2094969, kind="store", name="SELFRIDGES", style="selfridges"),

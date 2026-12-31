@@ -1270,6 +1270,13 @@ const BRENTWOOD: Record<string, GlbModel> = {
     at: [0.219474, 51.565218],
     rotation: 0,
   },
+  // Brookside Theatre, 21a Eastern Road, Romford: a converted brick hall with a lit marquee
+  // (drawn by tools/blender/brentwood/brookside.py)
+  "#67764": {
+    url: "/models/brookside_theatre.glb",
+    at: [0.185241, 51.576148],
+    rotation: 0,
+  },
   // Pepe's, 182-184 High Street
   "#91306": {
     url: "/models/hc_1540885929.glb",

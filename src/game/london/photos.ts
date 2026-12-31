@@ -56,6 +56,7 @@ import britishmuseum from "@/assets/places/london/britishmuseum.jpg";
 import royalcourts from "@/assets/places/london/royalcourts.jpg";
 import somersethouse from "@/assets/places/london/somersethouse.jpg";
 import royaloperahouse from "@/assets/places/london/royaloperahouse.jpg";
+import theatreroyaldrurylane from "@/assets/places/london/theatreroyaldrurylane.jpg";
 import britishlibrary from "@/assets/places/london/britishlibrary.jpg";
 import harrods from "@/assets/places/london/harrods.jpg";
 import selfridges from "@/assets/places/london/selfridges.jpg";
@@ -400,6 +401,11 @@ export const LONDON_PHOTOS: Record<string, Photo> = {
     credit: "Russ London, CC BY-SA 3.0",
     page: "https://commons.wikimedia.org/wiki/File:Royal_Opera_House_and_ballerina.jpg",
     focus: "top",
+  },
+  theatreroyaldrurylane: {
+    url: theatreroyaldrurylane,
+    credit: "Andy Roberts, CC BY 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Theatre_Royal_Drury_Lane_2007.jpg",
   },
   britishlibrary: {
     url: britishlibrary,

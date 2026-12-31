@@ -97,3 +97,122 @@ theatre building** (distinct plot), not one per company.
    `INTERIOR_VIEWS[plot]` camera entry and a test like Sky Garden's.
 3. Tests, photos for the new landmarks (Theatre Royal Drury Lane), docs and a PR from
    `feat/theatres`.
+
+
+## What was built (December 2026)
+
+### Exterior models
+
+**London - `tools/blender/london/theatres.py` + `theatres_list.py` (140 models, `lo_th_<plot>.glb`).**
+One model for each distinct theatre plot that has its own building, keyed `"#<plot>"` by
+`register.py` (271 `#`-keyed models now: 120 public buildings, 10 Moorgate pubs, 1 Moorgate and
+140 theatres). The 24 venues that are only a room inside a host building (theatres in hotels, pubs,
+churches, stations, shops and department stores) stay with their host, and the landmark plots
+(Royal Albert Hall, Royal Festival Hall, Royal Opera House, National Theatre, Globe, Theatre
+Royal Drury Lane) have their own landmark models. Styles, assigned from the venue's name, area and
+tile height after the latest Mapillary street-level pictures (viewed December 2026, reference only):
+
+- **westend** (38): Portland-stone playhouses with rusticated ground floors, giant arched
+  first-floor windows and iron balconettes, pilasters, sash windows above, deep cornice,
+  balustraded parapet, projecting lit marquee with bulbs and name, roof plant - Adelphi, Aldwych,
+  Ambassadors, Apollo, Apollo Victoria, Cambridge, Criterion, Dominion, Duchess, Fortune, Garrick,
+  Gielgud, Gillian Lynne, Harold Pinter, His Majesty's, Lyceum, Lyric, Noel Coward, Novello, Palace,
+  Phoenix, Piccadilly, Playhouse, Prince Edward, Prince of Wales, Savoy, Shaftesbury, Sondheim,
+  St Martin's, Trafalgar, Vaudeville, Victoria Palace, Wyndham's, London Palladium, London Coliseum,
+  London Hippodrome, Theatre Royal Haymarket and The Other Palace.
+- **brick** (21): Victorian/Edwardian brick-and-terracotta theatres and halls: stucco ground floor
+  with arched openings, terracotta bands, round-arched and sash windows, shaped gable, lit marquee,
+  hipped slate roof - Hackney Empire, Hoxton Hall, Wilton's Music Hall, O2 Academy Brixton, Eventim
+  Apollo, Roundhouse, Coronet, Bush Hall, O2 Empire, EartH, Old Vic, Royal Court, Almeida,
+  Marylebone, Sam Wanamaker Playhouse and others.
+- **modern** (44): post-war/contemporary producing theatres and arts centres with glazed foyers,
+  concrete upper floors with ribbon windows, cantilevered canopies and lit name boards - @sohoplace,
+  Young Vic, Bush, Canary Wharf Theatre, Hampstead, Kiln, Menier Chocolate Factory, Omnibus, Riverside
+  Studios, Sadler's Wells, Sadler's Wells East, Bridge Theatre, Southwark Playhouse, Unicorn, The
+  Place, Barbican Hall and Theatre, Kings Place, Queen Elizabeth Hall, Bloomsbury Theatre, etc.
+- **hall** (12): concert halls and converted churches/town halls with stone pilasters, tall arched
+  windows, classical portico with pediment and oculus, hipped slate roof and copper fleche - Cadogan
+  Hall, Wigmore Hall, LSO St Luke's, Amaryllis Fleming Concert Hall, Duke's Hall, Sainsbury Theatre,
+  Battersea Arts Centre and others.
+- **small** (22): studio/fringe/community theatres with rendered or brick fronts, glazed entrance,
+  lit marquee, upper windows and a small fly tower.
+- **openair** (3): open-air stages with timber stage, canopy on posts, name board and stepped seating
+  - Regent's Park Open Air Theatre, Victoria Embankment Open Air Theatre, the Amphitheatre.
+
+**Bratislava - `tools/blender/bratislava/theatres.py` (12 models, `ba_<plot>.glb`, keyed `"#<plot>"`).**
+Styles from the street-level pictures: **historic** (Divadlo Arena - cream classical block with
+arched windows, pilasters, hipped tile roof and lit name board), **culture** (Dom kultury Ruzinov -
+socialist-era culture house with tall glazed foyer, columns, flat roof, fly tower and big lettering),
+**modern** (Nova scena, Bratislavske babkove divadlo, Janart), **small** (Gasparko, Funnylicious,
+Studio 12, Meteorit, Ticho), **barn** (Divadlo v stodole - whitewashed timber-framed barn with red
+tile roof and bell turret) and **openair** (Amfiterater Zelezna studnicka). The historic Slovak
+National Theatre (1010887) and Reduta (1010794) keep their existing models; the new SND is below.
+
+**Brentwood.** Brentwood Theatre (`theatre.glb`) and Queen's Theatre (`hc_207895261.glb`) already
+had models; **Brookside Theatre**, Romford (plot 67764) is added as `public/models/brookside_theatre.glb`
+(`tools/blender/brentwood/brookside.py`), keyed `"#67764"` in `src/game/glbModels.ts`: red-brick hall
+with stucco arched ground floor, sash windows, shaped gable, hipped slate roof, chimney and lit
+"BROOKSIDE THEATRE" marquee.
+
+### Top five interiors
+
+All five are GLBs with the exterior and a `*Interior` cutaway node, `*_EnterGlass`/`*_EnterGlow`
+entrance materials and `*_ExitGlass`/`*_ExitGlow` exit doors, compressed with **`gltf-transform
+meshopt` only** (never `optimize`), with camera entries in `INTERIOR_VIEWS` in
+`src/components/game/glbLayer.ts`:
+
+1. **Royal Opera House** (`lo_royaloperahouse.glb`, plot 2126346, `RoyalOperaHouseInterior`,
+   `INTERIOR_VIEWS[2126346]`): the horseshoe auditorium with stalls, orchestra pit, gilded
+   proscenium with red velvet curtain, stage, four crimson-and-gold tiers with seats and mirrors, a
+   painted sky ceiling and a four-tier crystal chandelier, foyer strip with Exit at lower left.
+   Exterior (from the Covent Garden street views): the long Portland-stone terrace with its arcaded
+   ground floor, carved friezes, balustraded parapet, the tall glass-and-iron Paul Hamlyn Hall
+   (Floral Hall) rising behind the roof, brick chimney stacks, banners and a bronze-and-glass
+   glowing entrance.
+2. **National Theatre** (`lo_nationaltheatre.glb`, plot 2134123, `OlivierInterior`,
+   `INTERIOR_VIEWS[2134123]`): the Olivier auditorium cutaway - timber thrust stage with drum
+   revolve, banks of blue seats on stepped concrete terraces wrapping round it, the rear bank with
+   central stair, concrete fly-tower walls with steel lighting bars and lamps, a coloured onstage
+   set and the Exit on a concrete landing. Exterior (from the South Bank street views): stepped
+   board-marked concrete terraces with solid parapets and steel rails, glazed foyer bands, two fly
+   towers with vertical fins, the round glass drum with red banners, dark "NATIONAL THEATRE"
+   lettering, exhibition banners, flagpoles and roof plant.
+3. **Shakespeare's Globe** (`lo_globe.glb`, plot 2151768, `GlobeInterior`,
+   `INTERIOR_VIEWS[2151768]`): the open yard with three timbered galleries (white plaster, red
+   painted panels, oak posts, rails and braces), the stage with two great pillars and the painted
+   blue-and-gold heavens, the tiring-house wall with doors and balcony, groundlings and players, and
+   the Exit gate. Exterior: brick plinth, three jettied plaster-and-oak storeys, the ring of thatch
+   open over the yard, the little lantern with its flag, the gabled timber entrance porch with
+   glowing doors and "SHAKESPEARE'S GLOBE" lettering, red banners and notice boards.
+4. **Theatre Royal Drury Lane** (`lo_theatreroyaldrurylane.glb`, plot 2126479, `DruryLaneInterior`,
+   `INTERIOR_VIEWS[2126479]`): the Victorian/Georgian auditorium with four crimson-and-gold tiers,
+   the gilded royal box with its occupants, stalls, orchestra pit, arched proscenium and red curtain,
+   painted sky ceiling with a large crystal chandelier, and the marble foyer with columns and Exit.
+   Exterior (from the Catherine Street street views and 2007 photo): cream Portland-stone block,
+   giant hexastyle portico, pale-blue frieze with gold "THEATRE ROYAL DRURY LANE" lettering, black
+   balustraded parapet with a marble Shakespeare on the corner pier, arched ground-floor openings,
+   the giant arched window over the glowing entrance, poster boards, lit "DRURY LANE" marquee,
+   slate roof with lantern and chimneys. **New landmark** (`theatreroyaldrurylane`, plot 2126479):
+   card photo `src/assets/places/london/theatreroyaldrurylane.jpg` by Andy Roberts, CC BY 2.0
+   (Wikimedia Commons, 2007), checked story (opened 10 October 1812, Benjamin Dean Wyatt; theatre
+   site since 1663; ?60m Haworth Tompkins restoration reopened 2021). London now has **97 landmarks**.
+5. **Slovak National Theatre - new building** (`ba_newtheatre.glb`, plot 1014374, keyed
+   `"newtheatre"`, `NewTheatreInterior`, `INTERIOR_VIEWS[1014374]`): the modern opera auditorium with
+   light oak walls and stage frame, dark red seats on stalls and two white balconies with oak panel
+   insets and gold trim, orchestra pit, red drapes, pale sheet curtain and red-and-gold proscenium,
+   timber ceiling with glowing modern light rings, and the red-carpeted marble foyer with white
+   columns, steps and the Exit doorway. Exterior: light stone and glass block, tall glazed foyer
+   under a deep overhanging canopy with warm red-brown soffit and "SLOVENSKE NARODNE DIVADLO"
+   lettering, two stone pylons, stone auditorium cube with slit windows, glazed barrel roof light,
+   glass stair tower, rooftop plant, Slovak flags and pavement trees.
+
+### Data, tests, docs
+
+- London `index.ts` (580 tiles, 233,034 plots, 97 landmarks), `search.ts`, `lamps.ts`, `hidden.ts`,
+  `forecourts.ts` and `carparks.ts` rerun; Bratislava `register.py` run (2,016 models).
+- `london.test.ts` (97 landmarks, 271 `#` models, 140 theatre models, four great playhouse
+  interiors, URL pattern); `bratislava.test.ts` (12 theatre models, new SND inside and door
+  materials, camera view).
+- Street View note: designs follow the latest Mapillary street-level pictures (viewed December
+  2026, reference only) and open photographs (Wikimedia Commons/Geograph, used with credit for cards
+  and reference); no Street View imagery is saved or shipped.

@@ -681,6 +681,18 @@ export const LONDON_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 20,
     fact: "The Royal Opera House in Covent Garden has stood on this site since 1732, and the present building is the third theatre, reopened in 1999 after a major rebuild. It is home to The Royal Opera and The Royal Ballet.",
   },
+  // en.wikipedia.org Theatre_Royal,_Drury_Lane (opened 10 October 1812; restored 2021)
+  {
+    id: "theatreroyaldrurylane",
+    plot: 2126479,
+    name: "Theatre Royal Drury Lane",
+    place: "Covent Garden",
+    at: [-0.120191, 51.513001],
+    era: "1812, restored 2021",
+    cost: 3600,
+    height: 22,
+    fact: "The present theatre, the fourth on the site, was designed by Benjamin Dean Wyatt and opened on 10 October 1812. A theatre has stood here since Thomas Killigrew opened the Theatre Royal in Bridges Street in 1663, making it London's oldest theatre site in continuous use; Haworth Tompkins restored the auditorium and foyers in a £60 million project that reopened in 2021.",
+  },
   // en.wikipedia.org British_Library
   {
     id: "britishlibrary",
