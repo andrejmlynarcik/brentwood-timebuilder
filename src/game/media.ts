@@ -13,6 +13,7 @@ import hospital from "@/assets/places/hospital.jpg";
 import firestation from "@/assets/places/firestation.jpg";
 import urc from "@/assets/places/urc.jpg";
 import { BRATISLAVA_PHOTOS } from "./bratislava/photos";
+import { LONDON_PHOTOS } from "./london/photos";
 import { ofCity } from "./city";
 import type { Plot } from "./rules";
 
@@ -44,6 +45,7 @@ const BRENTWOOD_PHOTOS: Record<string, Photo> = {
 export const PHOTOS = ofCity<Record<string, Photo>>({
   brentwood: BRENTWOOD_PHOTOS,
   bratislava: BRATISLAVA_PHOTOS,
+  london: LONDON_PHOTOS,
 });
 
 const NAMED_PHOTOS: Record<string, string> = {

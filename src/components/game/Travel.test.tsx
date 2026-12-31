@@ -2,6 +2,7 @@ import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { CITIES, playCity } from "@/game/city";
 import Travel from "./Travel";
+import { isTrainTrip } from "./TravelScene";
 
 vi.mock("@/game/city", async (load) => ({
   ...(await load<typeof import("@/game/city")>()),
@@ -21,8 +22,10 @@ const trips = CITIES.flatMap((from) =>
 describe("a trip between cities", () => {
   it.each(trips)("goes from $from.name to $to.name", ({ from, to }) => {
     render(<Travel from={from} to={to} />);
-    expect(screen.getByText(from.airport.name)).toBeInTheDocument();
-    expect(screen.getByText(to.airport.name)).toBeInTheDocument();
+    const train = isTrainTrip(from, to);
+    expect(screen.getByText(train ? from.station : from.airport.name)).toBeInTheDocument();
+    expect(screen.getByText(train ? to.station : to.airport.name)).toBeInTheDocument();
+    expect(screen.getByText(`${train ? "Train to" : "Flying to"} ${to.name}`)).toBeInTheDocument();
     expect(playCity).not.toHaveBeenCalled();
     act(() => vi.runAllTimers());
     expect(playCity).toHaveBeenCalledExactlyOnceWith(to.id);

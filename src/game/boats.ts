@@ -7,6 +7,7 @@ import type { Plot } from "./rules";
 const BOATS: ReadonlySet<number> = new Set(
   ofCity({
     brentwood: [],
+    london: [],
     bratislava: [
       1003845, // Botel Pressburg
       1005898, // Marina Botel

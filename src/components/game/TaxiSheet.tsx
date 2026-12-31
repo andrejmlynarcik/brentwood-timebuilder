@@ -8,8 +8,8 @@ import Row from "./Row";
 import { Line, Sheet, Stepper, money } from "./parts";
 
 const NAMES: Record<CabKind, string> = {
-  black: CITY.id === "brentwood" ? "Black cab" : "Premium taxi",
-  regular: CITY.id === "brentwood" ? "Regular cab" : "Taxi",
+  black: CITY.id !== "bratislava" ? "Black cab" : "Premium taxi",
+  regular: CITY.id !== "bratislava" ? "Regular cab" : "Taxi",
 };
 const whole = (n: number) => Math.round(n).toLocaleString("en-GB");
 const cars = (n: number) => (n === 1 ? "1 car" : `${n} cars`);

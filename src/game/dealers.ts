@@ -73,7 +73,7 @@ const BRENTWOOD: Record<number, string> = {
   20345: "Harold Wood Audi",
   21261: "Inner Drive Motors",
 };
-const DEALER_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_DEALERS });
+const DEALER_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_DEALERS, london: {} });
 export const DEALER_PLOTS = Object.keys(DEALER_NAMES).map(Number);
 
 /** Marks a plot as a car dealership, if it is one. */

@@ -3,7 +3,7 @@
 // CITY while it loads and never has to change it. Each city has its own save.
 // Pure TypeScript: no React, no map imports.
 
-export type CityId = "brentwood" | "bratislava";
+export type CityId = "brentwood" | "bratislava" | "london";
 
 export interface City {
   id: CityId;
@@ -13,6 +13,8 @@ export interface City {
   blurb: string;
   /** Where trips to and from other cities take off and land. */
   airport: { name: string; code: string };
+  /** The main railway station, used by train trips to and from Brentwood. */
+  station: string;
   /** Folder of its map files, below public/. */
   data: string;
   /** Where its towns are saved in the browser. */
@@ -52,6 +54,7 @@ const BRENTWOOD: City = {
   country: "Essex, England",
   blurb: "A market town on the Roman road, and everything from Romford to Billericay.",
   airport: { name: "London Stansted", code: "STN" },
+  station: "Brentwood station",
   data: "data",
   saveKey: "build-brentwood-v2",
   oldSaveKey: "build-brentwood-v1",
@@ -81,6 +84,7 @@ const BRATISLAVA: City = {
   country: "Slovakia",
   blurb: "The Old Town under the castle, the tower blocks of Petržalka across the Danube, and the western hills from Devín to Dúbravka.",
   airport: { name: "Bratislava Airport", code: "BTS" },
+  station: "Bratislava hlavná stanica",
   data: "data/bratislava",
   saveKey: "build-bratislava-v1",
   currency: "€",
@@ -103,7 +107,36 @@ const BRATISLAVA: City = {
   style: "slovak",
 };
 
-export const CITIES: City[] = [BRENTWOOD, BRATISLAVA];
+const LONDON: City = {
+  id: "london",
+  name: "London",
+  country: "England",
+  blurb: "Central London and its inner boroughs, from the City and Westminster out to Camden, Islington, Hackney, Tower Hamlets, Southwark, Lambeth, Kensington & Chelsea and Hammersmith & Fulham.",
+  airport: { name: "London Heathrow", code: "LHR" },
+  station: "London Liverpool Street",
+  data: "data/london",
+  saveKey: "build-london-v1",
+  currency: "£",
+  startMoney: 600,
+  hand: 1,
+  kx: 69300,
+  grid: {
+    west: -236_000,
+    south: 51_462_000,
+    stepLon: 8_000,
+    stepLat: 5_000,
+    first: [0, 0],
+    last: [26, 19],
+  },
+  startTiles: ["13_9", "14_9"],
+  centre: [-0.128, 51.508],
+  startStreet: "The Strand, by Charing Cross",
+  rank: [-0.127, 51.508],
+  countStoreys: true,
+  style: "british",
+};
+
+export const CITIES: City[] = [BRENTWOOD, BRATISLAVA, LONDON];
 
 const CHOICE_KEY = "build-city";
 const known = (id: unknown) => CITIES.find((c) => c.id === id);
@@ -142,8 +175,9 @@ export function playCity(id: CityId): void {
 }
 
 /** What the screens call the railway, and the station with the taxi rank. */
-export const TRAIN_LINE = ofCity({ brentwood: "Elizabeth line", bratislava: "Trains" });
+export const TRAIN_LINE = ofCity({ brentwood: "Elizabeth line", bratislava: "Trains", london: "London Underground" });
 export const RANK_STATION = ofCity({
   brentwood: "Brentwood station",
   bratislava: "Hlavná stanica",
+  london: "Charing Cross station",
 });

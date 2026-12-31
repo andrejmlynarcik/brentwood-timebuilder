@@ -23,10 +23,11 @@ const BRENTWOOD: Record<number, string> = {
   130886: "KFC Laindon",
   137825: "Burger King Pipps Hill",
 };
-const DRIVES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_DRIVES });
+const DRIVES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_DRIVES, london: {} });
 const BAKERIES = ofCity<Record<number, string>>({
   brentwood: {},
   bratislava: BRATISLAVA_BAKERIES,
+  london: {},
 });
 export const DRIVE_PLOTS = Object.keys(DRIVES).map(Number);
 

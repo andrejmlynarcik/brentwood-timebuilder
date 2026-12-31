@@ -6,10 +6,11 @@ import { tileIdAt, type TileId } from "./grid";
 import { CITY, ofCity } from "./city";
 import brentwood from "./busLines.json";
 import bratislava from "./bratislava/busLines.json";
+import london from "./london/busLines.json";
 import { LINE_STOCK, type StockId } from "./bratislava/fleet";
 import { newVehicle, type Graph, type LL, type Traffic, type Vehicle } from "./traffic";
 
-const raw = ofCity<{ stops: object; lines: unknown[] }>({ brentwood, bratislava });
+const raw = ofCity<{ stops: object; lines: unknown[] }>({ brentwood, bratislava, london });
 
 export interface BusStop {
   name: string;
@@ -27,6 +28,7 @@ export interface BusRoute {
     | "NIBSbuses"
     | "Central Connect"
     | "Brentwood Community Transport"
+    | "London Buses"
     | "DPB";
   doubleDecker?: boolean;
   /** Runs on the tram tracks. */
@@ -65,7 +67,7 @@ export function tilesOfStops(route: BusRoute): TileId[] {
 }
 
 /** The type of vehicle of each line, one after the other, where they are modelled one by one. */
-const TYPES = ofCity<Record<string, StockId[]>>({ brentwood: {}, bratislava: LINE_STOCK });
+const TYPES = ofCity<Record<string, StockId[]>>({ brentwood: {}, bratislava: LINE_STOCK, london: {} });
 export const typesOn = (route: BusRoute): StockId[] => TYPES[route.no] ?? [];
 
 export interface BusTrip {

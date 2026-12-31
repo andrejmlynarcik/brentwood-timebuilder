@@ -55,7 +55,7 @@ const BRENTWOOD: Record<number, string> = {
   102317: "Shell St Mary's Lane",
   113787: "Esso South Ockendon",
 };
-const FUEL_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_FUEL });
+const FUEL_NAMES = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_FUEL, london: {} });
 export const FUEL_PLOTS = Object.keys(FUEL_NAMES).map(Number);
 
 /** Shops of petrol stations that stand apart from the canopy, and that the map takes for houses. */

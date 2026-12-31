@@ -8,6 +8,7 @@
 // January. Friendly and cup matches are left out.
 
 import { BRATISLAVA_LEAGUES } from "./bratislava/leagues";
+import { LONDON_LEAGUES } from "./london/leagues";
 import { ofCity } from "./city";
 
 export interface League {
@@ -93,7 +94,7 @@ const ENGLISH: League[] = [
   },
 ];
 
-export const LEAGUES = ofCity({ brentwood: ENGLISH, bratislava: BRATISLAVA_LEAGUES });
+export const LEAGUES = ofCity({ brentwood: ENGLISH, bratislava: BRATISLAVA_LEAGUES, london: LONDON_LEAGUES });
 
 /** The season the clubs and fixtures below are from. */
 export const REAL_SEASON = "2026/27";

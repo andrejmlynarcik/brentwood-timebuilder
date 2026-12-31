@@ -409,6 +409,7 @@ export function openStops(route: BusRoute, tiles: ReadonlySet<TileId>): number {
 const CITY_RUNS = ofCity<{ bus: number; tram: number } | null>({
   brentwood: null,
   bratislava: { bus: 6, tram: 3 },
+  london: { bus: 8, tram: 0 },
 });
 /** How many vehicles are out on each line: the city's own, and those the player has bought. */
 export const vehiclesOut = (

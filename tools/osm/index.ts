@@ -129,13 +129,14 @@ const tiles = files.map((id): TileInfo => {
 });
 // A tile keeps the name it had, since players know it by that. Fullest tiles choose first, so a long road names one tile and its others go by a side street.
 const NAMES = ofCity<Record<string, string>>({
+  london: { "13_9": "Charing Cross", "14_9": "The Strand" },
   brentwood: { "13_9": "High Street west", "14_9": "High Street east" },
   bratislava: { "8_14": "Michalská", "9_14": "Hlavné námestie" },
 });
 const known = new Map(before.map((t) => [t.id, t.name]));
 const taken = new Set(
   Object.entries(NAMES).map(
-    ([, name]) => `${ofCity({ brentwood: "Brentwood", bratislava: "Staré Mesto" })} ${name}`,
+    ([, name]) => `${ofCity({ brentwood: "Brentwood", london: "London", bratislava: "Staré Mesto" })} ${name}`,
   ),
 );
 for (const t of tiles) if (known.has(t.id)) taken.add(`${t.area} ${known.get(t.id)}`);

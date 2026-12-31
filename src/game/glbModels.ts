@@ -2,6 +2,7 @@
 // Pure data: no React, no map imports.
 
 import { BRATISLAVA_MODELS } from "./bratislava/models";
+import { LONDON_MODELS } from "./london/models";
 import { ofCity } from "./city";
 export interface GlbModel {
   url: string; // served from public/
@@ -8475,7 +8476,7 @@ const BRENTWOOD: Record<string, GlbModel> = {
   // Crown Buildings
   "#67951": { url: "/models/ukgov_67951.glb", at: [0.186363, 51.58103], rotation: 0 },
 };
-export const GLB_MODELS = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_MODELS });
+export const GLB_MODELS = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_MODELS, london: LONDON_MODELS });
 
 /** Heights of the central Brentwood models (bc_*) were measured from Environment Agency LIDAR. */
 export const EA_LIDAR_CREDIT =
