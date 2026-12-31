@@ -319,8 +319,9 @@ story and a Commons photo:
 - **1 West India Quay** (2220245, 111 m): stone podium, brick hotel wing with sash windows, a
   slender glass tower and a knife-edge sloping top with aluminium blades.
 - **Crossrail Place** (2224785, 299 m long): stone-and-timber base with ELIZABETH LINE and
-  CROSSRAIL PLACE boards, a glazed barrel vault under a timber diagrid, glazed arches at both
-  ends and the roof garden along the ridge (planting beds, trees, path).
+  CROSSRAIL PLACE boards, a pale ETFE/glass barrel vault under the brown timber diagrid (the
+  December 2026 review replaced the blue-and-white checkerboard infill that hid the lattice),
+  glazed arches at both ends and the roof garden along the ridge (planting beds, trees, path).
 - **Canary Wharf DLR station** (2220173): raised deck on columns, three tracks with sleepers
   and rails, four platform strips with yellow edges, a pale glazed barrel-vault canopy with a
   fine white grid and red-brown structural arch ribs (corrected in the December 2026 review: the

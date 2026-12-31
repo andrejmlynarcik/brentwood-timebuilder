@@ -421,7 +421,9 @@ def crossrail(h, s):
     for i in range(nb):
         for j in range(na):
             quad = [surf(aas[j], bs[i]), surf(aas[j + 1], bs[i]), surf(aas[j + 1], bs[i + 1]), surf(aas[j], bs[i + 1])]
-            face2(h, "GlassBlue" if (i + j) % 2 else "Net", quad)
+            # pale ETFE/glass infill under the timber diagrid (the first draft's blue/white
+            # checkerboard panels hid the lattice)
+            face2(h, "Net", quad)
             for (a0, b0, a1, b1) in ((aas[j], bs[i], aas[j + 1], bs[i + 1]), (aas[j + 1], bs[i], aas[j], bs[i + 1])):
                 q0, q1 = surf(a0, b0, 0.12), surf(a1, b1, 0.12)
                 q2, q3 = surf(a1, b1, 0.34), surf(a0, b0, 0.34)
