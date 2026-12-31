@@ -26,7 +26,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 from centres import plan  # noqa: E402
-from kit import House, export  # noqa: E402
+from kit import House, axes, export  # noqa: E402
+from mathutils import Vector  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 OUT = os.path.join(REPO, "public", "models")
@@ -277,67 +278,97 @@ def terrace_podium(h, s, key=""):
                 h.pane("White" if k % 2 else acol, w, a, b, 3.46, 3.58, 1.28)
         h.pane("Panel", w, 0, w.len, 3.92, H - 0.25, 0.08)
         h.pane("Trim", w, 0, w.len, H - 0.3, H + 0.08, 0.2)
-    # ---- roof terrace
+    # ---- roof terrace: everything is laid out in the podium's own long-axis frame so it stays
+    # inside the real podium outline (the first draft used fixed north-south metre offsets, which
+    # threw the pergola, planters, bulkheads and solar panels up to 47 m outside east-west podiums)
     h.lid("Deck", p, H)
     h.ring("White", p.exterior.coords[:], 0, 0.24, H, H + 0.72)
     h.ring("Trim", p.exterior.coords[:], 0.0, 0.3, H + 0.72, H + 0.84)
     h.ring("White", p.exterior.coords[:], -0.1, 0.3, H - 0.36, H - 0.04)
-    # paving strips on the terrace
-    c = p.representative_point()
-    x0, y0, x1, y1 = p.bounds
-    for k in range(10):
-        yy = y0 + 10 + k * 9.0
-        if yy > y1 - 8:
-            break
-        h.box("Pave", x0 + 3.2, x1 - 3.2, yy, yy + 0.18, H, H + 0.025)
-    # stair bulkheads rising to the slab
-    for oy in (-30.0, 12.0, 38.0):
-        h.box("White", c.x - 4.6, c.x - 0.8, c.y + oy - 2.6, c.y + oy + 2.6, H, H + 2.65)
-        h.box("Trim", c.x - 4.85, c.x - 0.55, c.y + oy - 2.85, c.y + oy + 2.85, H + 2.65, H + 2.9)
-        h.box("DoorDk", c.x - 1.0, c.x - 0.86, c.y + oy - 0.6, c.y + oy + 0.6, H + 0.05, H + 2.15)
-        h.box("Lamp", c.x - 1.06, c.x - 1.0, c.y + oy + 0.45, c.y + oy + 0.85, H + 2.2, H + 2.32)
-    # planters along the parapet, with low greenery and a few small trees
-    for k, oy in enumerate((-46.0, -18.0, 2.0, 26.0, 46.0)):
-        px0, px1 = c.x + 0.6, c.x + 3.0
-        py0, py1 = c.y + oy - 3.2, c.y + oy + 3.2
-        h.box("White", px0 - 0.15, px1 + 0.15, py0 - 0.15, py1 + 0.15, H, H + 0.55)
-        h.box("LeafDk", px0, px1, py0, py1, H + 0.5, H + 0.95)
-        h.box("Leaf" if k % 2 else "LeafLt", px0 + 0.1, px1 - 0.1, py0 + 0.2, py1 - 0.2, H + 0.95, H + 1.35)
-    for k, oy in enumerate((-38.0, -8.0, 18.0, 40.0)):
-        tx, ty = c.x + 1.6, c.y + oy
+    c, u, L, W = axes(p)
+    v = Vector((-u.y, u.x))
+
+    def lp(a, b):
+        q = c + u * a + v * b
+        return (q.x, q.y)
+
+    def tb(mat, a0, a1, b0, b1, z0, z1):
+        h.prism(mat, [lp(a0, b0), lp(a1, b0), lp(a1, b1), lp(a0, b1)], z0, z1)
+
+    # paving strips across the terrace
+    nstrip = max(2, int(L / 7.5))
+    for k in range(nstrip):
+        aa = -L / 2 + L * (k + 0.5) / nstrip
+        tb("Pave", aa - 0.1, aa + 0.1, -W / 2 + 1.3, W / 2 - 1.3, H, H + 0.03)
+    # stair bulkheads rising to the slab behind, spaced along the long axis
+    nb = max(1, min(3, round(L / 26.0)))
+    for k in range(nb):
+        aa = -L * 0.33 + L * 0.66 * k / max(1, nb - 1) if nb > 1 else 0.0
+        bb = W * 0.16
+        tb("White", aa - 2.0, aa + 2.0, bb - 2.6, bb + 2.6, H, H + 2.65)
+        tb("Trim", aa - 2.25, aa + 2.25, bb - 2.85, bb + 2.85, H + 2.65, H + 2.9)
+        tb("DoorDk", aa + 1.26, aa + 1.4, bb - 0.6, bb + 0.6, H + 0.05, H + 2.15)
+        tb("Lamp", aa + 1.4, aa + 1.46, bb + 0.45, bb + 0.85, H + 2.2, H + 2.32)
+    # planters along both long parapets, with low greenery and small trees
+    np_ = max(2, round(L / 11.0))
+    for k in range(np_):
+        aa = -L * 0.4 + L * 0.8 * k / max(1, np_ - 1)
+        bb = -W / 2 + 1.45 if k % 2 == 0 else W / 2 - 1.45
+        p0, p1 = aa - min(3.3, L * 0.06), aa + min(3.3, L * 0.06)
+        b0, b1 = bb - 1.1, bb + 1.1
+        tb("White", p0 - 0.15, p1 + 0.15, b0 - 0.15, b1 + 0.15, H, H + 0.55)
+        tb("LeafDk", p0, p1, b0, b1, H + 0.5, H + 0.95)
+        tb("Leaf" if k % 2 else "LeafLt", p0 + 0.1, p1 - 0.1, b0 + 0.2, b1 - 0.2, H + 0.95, H + 1.35)
+    nt = max(1, round(L / 17.0))
+    for k in range(nt):
+        aa = -L * 0.38 + L * 0.76 * (k + 0.5) / nt
+        bb = W * 0.28 if k % 2 == 0 else -W * 0.28
+        tx, ty = lp(aa, bb)
         h.prism("Trunk", h.ngon(6, 0.11, tx, ty), H, H + 1.5)
         h.turned("Leaf" if k % 2 else "LeafLt", tx, ty, [(0.25, H + 1.4), (1.15, H + 1.9), (1.3, H + 2.6), (0.7, H + 3.2), (0.05, H + 3.5)], 8, phase=k)
-        h.box("White", tx - 0.5, tx + 0.5, ty - 0.5, ty + 0.5, H, H + 0.5)
-    # pergola over the middle of the terrace
-    px, py = c.x + 1.2, c.y - 6.0
-    for ix in (-2.6, 2.6):
-        for iy in (-3.2, 3.2):
-            h.box("Wood", px + ix - 0.11, px + ix + 0.11, py + iy - 0.11, py + iy + 0.11, H, H + 2.5)
-    for iy in (-3.2, 3.2):
-        h.box("WoodDk", px - 3.0, px + 3.0, py + iy - 0.09, py + iy + 0.09, H + 2.5, H + 2.72)
-    for ix in range(-3, 4):
-        h.box("WoodDk", px + ix * 0.85 - 0.05, px + ix * 0.85 + 0.05, py - 3.35, py + 3.35, H + 2.72, H + 2.86)
-    # benches and a table under the pergola
-    h.box("WoodLt", px - 1.5, px + 1.5, py - 0.45, py + 0.45, H + 0.72, H + 0.8)
-    for ix in (-1.2, 1.2):
-        h.box("Iron", px + ix - 0.06, px + ix + 0.06, py - 0.35, py + 0.35, H, H + 0.72)
-    for iy in (-1.6, 1.6):
-        h.box("WoodLt", px - 1.3, px + 1.3, py + iy - 0.26, py + iy + 0.26, H + 0.42, H + 0.5)
-        h.box("Iron", px - 1.2, px + 1.2, py + iy - 0.2, py + iy + 0.2, H, H + 0.42)
-    # clothes-drying racks and solar collectors at the north end
-    for k, oy in enumerate((30.0, 42.0)):
-        rx, ry = c.x + 1.5, c.y + oy
-        for ix in (-1.6, 1.6):
-            h.box("Steel", rx + ix - 0.035, rx + ix + 0.035, ry - 1.2, ry + 1.2, H + 1.75, H + 1.82)
-            h.box("Steel", rx + ix - 0.035, rx + ix + 0.035, ry - 1.2, ry + 1.2, H + 1.35, H + 1.4)
-            for iy in (-1.2, 1.2):
-                h.box("Steel", rx + ix - 0.035, rx + ix + 0.035, ry + iy - 0.035, ry + iy + 0.035, H, H + 1.82)
-    # a few solar panels on the wide middle part of the roof
-    for k in range(4):
-        pyy = c.y - 52.0 + k * 4.2
-        h.face("GlassDk", [(c.x - 1.4, pyy, H + 0.45), (c.x + 2.4, pyy, H + 0.45), (c.x + 2.4, pyy + 2.2, H + 1.25), (c.x - 1.4, pyy + 2.2, H + 1.25)], (0, 0, 1))
-        for ix in (-1.3, 2.3):
-            h.box("Steel", c.x + ix - 0.04, c.x + ix + 0.04, pyy + 0.1, pyy + 2.1, H, H + 0.5)
+        tb("White", aa - 0.5, aa + 0.5, bb - 0.5, bb + 0.5, H, H + 0.5)
+    # pergola over the middle of the terrace, scaled to the podium width
+    pa, pb = -min(4.0, L * 0.1), 0.0
+    hl, hw = min(3.0, L * 0.08), min(3.2, W * 0.3)
+    for ia in (-hl * 0.86, hl * 0.86):
+        for ib in (-hw, hw):
+            tb("Wood", pa + ia - 0.11, pa + ia + 0.11, pb + ib - 0.11, pb + ib + 0.11, H, H + 2.5)
+    for ib in (-hw, hw):
+        tb("WoodDk", pa - hl, pa + hl, pb + ib - 0.09, pb + ib + 0.09, H + 2.5, H + 2.72)
+    nr = max(3, int(hl * 2 / 0.85))
+    for ix in range(nr + 1):
+        aa = pa - hl + (2 * hl) * ix / nr
+        tb("WoodDk", aa - 0.05, aa + 0.05, pb - hw - 0.15, pb + hw + 0.15, H + 2.72, H + 2.86)
+    # table and benches under the pergola
+    tb("WoodLt", pa - 1.5, pa + 1.5, pb - 0.45, pb + 0.45, H + 0.72, H + 0.8)
+    for ia in (-1.2, 1.2):
+        tb("Iron", pa + ia - 0.06, pa + ia + 0.06, pb - 0.35, pb + 0.35, H, H + 0.72)
+    for ib in (-min(1.6, hw * 0.55), min(1.6, hw * 0.55)):
+        tb("WoodLt", pa - min(1.3, hl * 0.6), pa + min(1.3, hl * 0.6), pb + ib - 0.26, pb + ib + 0.26, H + 0.42, H + 0.5)
+        tb("Iron", pa - min(1.2, hl * 0.55), pa + min(1.2, hl * 0.55), pb + ib - 0.2, pb + ib + 0.2, H, H + 0.42)
+    # clothes-drying racks near one end
+    for k in range(2):
+        aa = L * 0.34 - k * 3.6
+        bb = W * 0.18
+        if abs(aa) + 1.6 > L / 2 - 0.8:
+            continue
+        for ia in (-1.6, 1.6):
+            tb("Steel", aa + ia - 0.035, aa + ia + 0.035, bb - 1.2, bb + 1.2, H + 1.75, H + 1.82)
+            tb("Steel", aa + ia - 0.035, aa + ia + 0.035, bb - 1.2, bb + 1.2, H + 1.35, H + 1.4)
+            for ib in (-1.2, 1.2):
+                tb("Steel", aa + ia - 0.035, aa + ia + 0.035, bb + ib - 0.035, bb + ib + 0.035, H, H + 1.82)
+    # a few solar panels on the roof near the opposite end
+    ns = max(2, min(4, int(L * 0.22 / 4.2)))
+    for k in range(ns):
+        aa = -L * 0.42 + k * 4.2
+        if aa + 2.3 > -L * 0.28:
+            break
+        bb = -W * 0.16
+        pts = [(lp(aa, bb)[0], lp(aa, bb)[1], H + 0.45), (lp(aa + 3.8, bb)[0], lp(aa + 3.8, bb)[1], H + 0.45),
+               (lp(aa + 3.8, bb + 2.2)[0], lp(aa + 3.8, bb + 2.2)[1], H + 1.25), (lp(aa, bb + 2.2)[0], lp(aa, bb + 2.2)[1], H + 1.25)]
+        h.face("GlassDk", pts, (0, 0, 1))
+        for ia in (aa + 0.1, aa + 3.7):
+            tb("Steel", ia - 0.04, ia + 0.04, bb + 0.1, bb + 2.1, H, H + 0.5)
 
 
 JOBS = [(str(pid), pid, (lambda h, s, part=part: terrace_tower(h, s, part))) for pid, part in SLABS.items()]
