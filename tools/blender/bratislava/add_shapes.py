@@ -1,6 +1,7 @@
 """Adds missing entries to shapes.json from the Overture extract, leaving every existing entry
 untouched (never rebuild shapes.json from scratch: lake.py and schools.py pick parts by number).
-Usage: python tools/blender/bratislava/add_shapes.py <overture folder> <plot ids...>
+Usage: python tools/blender/bratislava/add_shapes.py <overture folder> [--castle] [plot ids...]
+The castle/parliament batch (-castle) takes the plot list from nearby_lists.CASTLE.
 """
 import glob
 import json
@@ -13,6 +14,7 @@ from shapely.geometry import Point, Polygon
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+from nearby_lists import CASTLE  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 SHAPES_FILE = os.path.join(HERE, "shapes.json")
@@ -33,8 +35,10 @@ SHOPS = {
 def main():
     args = sys.argv[1:]
     src = args[0]
-    ids = [int(x) for x in args[1:]]
-    assert ids, "give plot ids to add"
+    wanted = bool(args[1:] and args[1] == "--castle")
+    ids = [int(x) for x in args[2:]] if wanted else [int(x) for x in args[1:]]
+    if wanted:
+        ids = list(CASTLE)
     plots = {}
     for f in glob.glob(os.path.join(REPO, "public", "data", "bratislava", "tiles", "*_*.json")):
         for p in json.load(open(f, encoding="utf8"))["plots"]:
@@ -116,7 +120,7 @@ def main():
                 continue
             for tail in (" Bratislava", " - Bratislava", ", Bratislava", " s.r.o.", " | Bratislava"):
                 name = name.removesuffix(tail).strip(" -|,")
-            name = name.split(" | ")[0].split(" ΓÇô ")[0].split(" - ")[0].strip()
+            name = name.split(" | ")[0].split(" – ")[0].split(" - ")[0].strip()
             if not 2 <= len(name) <= 26:
                 continue
             c = wkb.loads(p["geometry"])

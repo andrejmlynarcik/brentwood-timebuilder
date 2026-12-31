@@ -28,9 +28,11 @@ mýto east past Trnavské mýto to OC Central on Metodova.
     (`1022106`, 83.6 m) as blue glass/white towers, with **"LINDNER HOTEL"** and
     **"CENTRAL TOWER"** over the entrances; the 38.5 m tower `1022175` as **"APOLLO"**;
   - **Železničná nemocnica a poliklinika** (`1020372`, 16.7 m) as a white campus block with
-    **"ZELEZNICNA NEMOCNICA"**, **Železničné telekomunikácie** (`1020360`) with their name,
-    **Dopravoprojekt** (`1020548`) with its name, **Dr. Max** (`1022088`), **ProCare Central**
-    (`1022160`), the large block `1013416` and civic `1019428`.
+    **"ZELEZNICNA NEMOCNICA"** and **ProCare Central** (`1022160`) are drawn by `hospitals.py`
+    from the hospital batch merged from `main`; `trnavska.py` skips those two plots so it never
+    overwrites their hospital models. **Železničné telekomunikácie** (`1020360`) carry their name,
+    as do **Dopravoprojekt** (`1020548`) and **Dr. Max** (`1022088`), plus the large block
+    `1013416` and civic `1019428`.
 - **Tiny kiosks and shop units under 25 m²** (`1013410`, `1020370`, `1020381`, `1020551`,
   narrow shops `1013443`/`1013451`, etc.) get a small flat-roofed kiosk/shop model with glazing,
   plinth and fascia.
@@ -49,6 +51,8 @@ mýto east past Trnavské mýto to OC Central on Metodova.
   The historic houses use `core.py`'s Old Town palettes and party-wall/dormer rules, which
   approximate their real fronts. All 99 models are under 4,000 triangles (the largest are
   3,477 for the Central tower, 3,249 for the Lindner Hotel and 3,195 for the Apollo block;
-  most houses are 800–3,200). The 150 m radius is a chosen area, not an
+  most houses are 800–3,200). After merging with the hospital/store batch the replanned car parks moved the reserved bay in
+front of Strečnianska 18 to 17.102669, 48.104488 (the Yaris in `parked.ts` and the reserved-bay
+test follow it). The 150 m radius is a chosen area, not an
   administrative boundary; buildings just outside it stay on the generic code until a later
   batch.

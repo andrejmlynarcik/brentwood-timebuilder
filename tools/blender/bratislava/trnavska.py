@@ -31,6 +31,8 @@ except NameError:
     ONLY = None
 os.makedirs(OUT, exist_ok=True)
 GLOW = {**ws.GLOW, "Tile": 0.0, "SignRed": 0.05, "Shop": 0.2}
+# These two are built by hospitals.py (merged with the hospital batch); keep its models, do not overwrite.
+SKIP = {1020372, 1022160}
 
 # id -> (palette, kind, height, floors, vents, name)
 MODERN = {
@@ -125,7 +127,7 @@ def main():
         OUT, ONLY = args[0], [int(x) for x in args[1:]] or None
     os.makedirs(OUT, exist_ok=True)
     for pid in TRNAVSKA:
-        if ONLY and pid not in ONLY:
+        if pid in SKIP or (ONLY and pid not in ONLY):
             continue
         bpy.ops.wm.read_factory_settings(use_empty=True)
         print("#", pid)
