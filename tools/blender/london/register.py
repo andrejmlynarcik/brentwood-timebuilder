@@ -1,5 +1,6 @@
-"""Writes src/game/london/models.ts: every lo_*.glb in public/models, keyed by landmark id, with
-the place of its plot centre (or bridge centre) and its rotation clockwise from north.
+"""Writes src/game/london/models.ts: every landmark lo_<id>.glb, keyed by landmark id, with the
+place of its plot centre (or bridge centre) and its rotation clockwise from north, and every
+public building lo_pub_<plot>.glb, keyed "#<plot>" at its plot centre.
 Usage: python tools/blender/london/register.py"""
 import json
 import os
@@ -24,6 +25,21 @@ for lid, spec in SPECS.items():
     x, y = spec["at"] if "at" in spec else plots[spec["plot"]]["c"]
     rot = spec.get("rotation", 0)
     rows.append(f'  {json.dumps(lid)}: at({json.dumps(lid)}, {x}, {y}, {rot}),\n')
+
+# Public buildings (hospitals, health centres, government offices, courts, town halls, stations),
+# drawn by public_buildings.py as lo_pub_<plot>.glb and keyed "#<plot>" so they need no card.
+landmark_plots = {spec["plot"] for spec in SPECS.values()}
+for f in sorted(glob.glob(os.path.join(REPO, "public", "models", "lo_pub_*.glb"))):
+    stem = os.path.basename(f)[len("lo_pub_") : -len(".glb")]
+    if not stem.isdigit():
+        raise SystemExit(f"bad public model name: {f}")
+    pid = int(stem)
+    if pid not in plots:
+        raise SystemExit(f"public model {f} has no plot {pid}")
+    if pid in landmark_plots:
+        raise SystemExit(f"public model {f} stands on landmark plot {pid}")
+    x, y = plots[pid]["c"]
+    rows.append(f'  {json.dumps("#" + stem)}: at({json.dumps("pub_" + stem)}, {x}, {y}, 0),\n')
 
 text = (
     "// The hand-made models of London, by landmark or by plot. Written by\n"
