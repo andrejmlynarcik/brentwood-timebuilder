@@ -65,6 +65,7 @@ export const BRATISLAVA_NAMES: Record<number, string> = {
   1011128: "",
   1011217: "New Yorker",
   1010028: "BAVARIA Bratislava",
+  1005222: "AAA AUTO",
   1010032: "AM COFFEE, GynekaCare, LotuS",
   1011847: "BEST4CARS",
   1011851: "Dr. MARTINko, Uroklinika, Kaderníctvo Vrabček",
@@ -394,6 +395,7 @@ export const BRATISLAVA_DEALERS: Record<number, string> = {
   1053517: "LADA Slovakia",
   1010028: "BAVARIA Bratislava",
   1011869: "FRANCE-TECH",
+  1005222: "AAA AUTO",
 };
 
 /** Drive-thru restaurants. The one at Einpark is the low wing beside the offices, and the one at

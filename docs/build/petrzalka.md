@@ -285,3 +285,16 @@ Checked against the latest Google Street View on Budat?nska (viewed January 2027
   windows carrying a set-back white/grey tower of about ten storeys with rows of recessed loggias
   and blue vertical accent strips. The first draft's all-glass generic office with a huge roof
   sign was not this building. Rebuilt `ba_1005262.glb`.
+
+
+## Additional terrace slabs and AAA AUTO (January 2027)
+The terrace generator in `sustekova.py` was extended to 17 more mapped address plots: Bohrova 3/5
+(1005834, 1005832), Blagoevova 22/24 (1015416, 1015424), Fedinova 2/4 (1008040), Gessayova 43
+(1010497) and Rovniankova 2-16 (1010416, 1010407, 1010396, 1010382, 1010381, 1010380, 1010388,
+1010379, 1010387, 1010378, 1010389); Znievska 13/15/17/19 were already the 1007732/36/41/45
+terrace row. Registry now 2,060 models.
+
+**AAA AUTO on Panonska cesta (plot 1005222)** was added from the January 2027 Street View
+(`tools/blender/bratislava/aaa.py`, `ba_1005222.glb`): white-and-blue glazed two-storey showroom
+pavilion with blue AAA AUTO lettering, deep blue fascia/canopy on slim posts, red door panel,
+three blue AAA AUTO flag banners on poles and dark metal front fence.

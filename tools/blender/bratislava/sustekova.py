@@ -52,6 +52,18 @@ for _row in (
 ):
     for _i, _pid in enumerate(_row):
         SLABS[_pid] = _i
+# More Petr?alka terrace slabs requested by Andrej (January 2027), mapped from the OSM address
+# points to their plot ids. Znievska 13/15/17/19 are already the 1007732/36/41/45 row above.
+for _row in (
+    (1005834, 1005832),              # Bohrova 3, 5
+    (1015416, 1015424),              # Blagoevova 22, 24
+    (1008040,),                      # Fedinova 2, 4 (one long slab)
+    (1010497,),                      # Gessayova 43
+    (1010416, 1010407, 1010396, 1010382, 1010381, 1010380, 1010388, 1010379, 1010387, 1010378, 1010389),  # Rovniankova 2-16
+):
+    for _i, _pid in enumerate(_row):
+        SLABS.setdefault(_pid, _i)
+
 PODIUMS = {
     1014081: "sustekova_se", 1014079: "sustekova_sw", 1014182: "sustekova_nw_a", 1014183: "sustekova_nw_b",
     1014186: "sustekova_ne",
