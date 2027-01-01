@@ -4,7 +4,7 @@ import { aspectAt, cycleOf, headAspect, type SignalSite } from "./signals";
 import {
   KX,
   KY,
-  VEHICLE_LEN_M,
+  lengthOf,
   createTraffic,
   networkFrom,
   setCarArea,
@@ -88,7 +88,7 @@ describe("Brentwood's lights", () => {
       const before = sim.vehicles.map((v) => {
         const h = lights.byLeg.get(`${v.from}>${v.to}`);
         const line = v.len - (h === undefined ? 0 : (lights.heads[h]?.setback ?? 0));
-        return { v, h, line, nose: v.s + VEHICLE_LEN_M[v.kind] / 2, from: v.from, s: v.s };
+        return { v, h, line, nose: v.s + lengthOf(v) / 2, from: v.from, s: v.s };
       });
       stepTraffic(sim, 0.1);
       for (const v of sim.vehicles) {
@@ -99,7 +99,7 @@ describe("Brentwood's lights", () => {
       for (const b of before) {
         if (b.h === undefined || b.v.from !== b.from || headAspect(lights, b.h, sim.t) !== "red")
           continue;
-        if (b.nose < b.line && b.v.s + VEHICLE_LEN_M[b.v.kind] / 2 >= b.line) ranRed++;
+        if (b.nose < b.line && b.v.s + lengthOf(b.v) / 2 >= b.line) ranRed++;
       }
       if (i > 3000) idle += sim.vehicles.filter((v) => v.speed < 0.1).length / sim.vehicles.length;
     }

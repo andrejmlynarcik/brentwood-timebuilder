@@ -1,5 +1,6 @@
 // Street life: traffic lights, cars and buses (trains: trains.ts). Pure TypeScript: no React, no map imports.
 import { STOCK } from "./bratislava/fleet";
+import { CAR_KINDS, CAR_SCALE, carFor } from "./carFleet";
 import { CITY } from "./city";
 import { PARKED } from "./parked";
 import {
@@ -62,7 +63,7 @@ const TURN_SPEED = 4.5; // m/s round a sharp corner
 export const VEHICLE_LEN_M = { car: 5.6, cab: 5.8, bus: 11.2 };
 /** The lengths of the parts a vehicle bends between, front first. */
 const partsOf = (v: Vehicle): number[] =>
-  v.run?.stock ? STOCK[v.run.stock].parts : [VEHICLE_LEN_M[v.kind]];
+  v.run?.stock ? STOCK[v.run.stock].parts : [v.size ?? VEHICLE_LEN_M[v.kind]];
 export const lengthOf = (v: Vehicle) => partsOf(v).reduce((m, l) => m + l, 0);
 
 export interface Edge {
@@ -246,6 +247,7 @@ export interface Vehicle {
   wait: number; // seconds left standing at a bus stop
   haltIn?: number; // metres to the next place it has to pull up, if it has one
   tint: number;
+  size?: number; // metres from end to end, where it is not the usual for its kind
   run?: BusRun; // buses only: the route being driven
   cab?: CabRun; // cabs only, while they are out: the way to a customer's address and back
   side?: number; // metres to the left of its lane, for a cab pulling in or out
@@ -372,12 +374,10 @@ export function createTraffic(
 }
 
 function sendCar(sim: Traffic, from: number, e: Edge, s: number): void {
-  sim.vehicles.push({
-    ...newVehicle("car", from, e),
-    s,
-    pace: 0.85 + sim.rand() * 0.3,
-    tint: Math.floor(sim.rand() * 1000),
-  });
+  const pace = 0.85 + sim.rand() * 0.3;
+  const tint = Math.floor(sim.rand() * 1000);
+  const size = (CAR_KINDS[carFor(tint).kind]?.length ?? 0) * CAR_SCALE;
+  sim.vehicles.push({ ...newVehicle("car", from, e), s, pace, tint, size });
 }
 
 /** Scatters cars over some nodes. Most start on the bigger roads, where real traffic is. */

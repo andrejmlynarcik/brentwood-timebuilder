@@ -28,6 +28,7 @@ import {
 import { smellOf } from "@/game/council";
 import { roadHeight } from "@/game/bridges";
 import { CITY } from "@/game/city";
+import { CAR_KINDS, PARKABLE, carFor } from "@/game/carFleet";
 import { KERB_BAY_M, type Bay } from "@/game/carParks";
 import { hourOf, parkedShare, trafficShare } from "@/game/daylight";
 import { BUS_ROUTES, BUS_STOPS, typesOn, type BusRoute } from "@/game/buses";
@@ -429,8 +430,6 @@ export function addStreet(
   let dark = 0;
   // Cars and lights are 3D models, drawn by a layer that loads with three.js.
   let models: VehicleLayer | null = null;
-  let carTypes: { id: string; colours: string[] }[] = [];
-  let lotTypes: { id: string; colours: string[] }[] = [];
   let cabTypes: { id: string; black: boolean; colours: string[] }[] = [];
   const busModels: string[] = [];
   let stopped = false;
@@ -444,6 +443,7 @@ export function addStreet(
   let allPosts: Post[] = [];
   let posts: Post[] = [];
   const saleModel = (id: string) => `sale-${id}`;
+  const lotModel = (id: string) => `lot-${id}`;
   const busModel = (doubleDecker = false) => (doubleDecker ? "bus-double" : "bus-single");
   const shown: Aspect[] = [];
   const showSignals = (always = false) => {
@@ -517,7 +517,7 @@ export function addStreet(
   const showCarParks = () => {
     if (!models) return;
     fullness = Math.round(parkedShare(hourOf(getClock())) * FULLNESS_STEPS);
-    const cars = lotTypes.map((): Placed[] => []);
+    const cars = PARKABLE.map((): Placed[] => []);
     if (map.getZoom() >= 14.5) {
       const share = fullness / FULLNESS_STEPS;
       const view = map.getBounds();
@@ -535,14 +535,12 @@ export function addStreet(
         .sort((a, b) => a.d - b.d)
         .slice(0, IN_CAR_PARKS);
       for (const { bay } of taken) {
-        const type = bay.pick % (lotTypes.length || 1);
-        const paints = lotTypes[type]?.colours ?? [];
+        const { kind, tint } = carFor(bay.pick, PARKABLE);
         const a = (bay.heading * Math.PI) / 180;
-        const tint = paints[(bay.pick >> 5) % (paints.length || 1)] ?? "#8c949b";
-        cars[type]?.push({ c: bay.c, ux: Math.sin(a), uy: Math.cos(a), tint });
+        cars[kind]?.push({ c: bay.c, ux: Math.sin(a), uy: Math.cos(a), tint });
       }
     }
-    lotTypes.forEach((t, i) => models?.place(t.id, cars[i] ?? []));
+    PARKABLE.forEach((k, i) => models?.place(lotModel(k.id), cars[i] ?? []));
   };
   /** Pedestrians on the pavements near the view, fewer at night. */
   const WALK_WEAR = [
@@ -631,15 +629,13 @@ export function addStreet(
     const key = up.map((f) => f.plot).join();
     if (!always && key === forSale) return;
     forSale = key;
-    const cars = carTypes.map((): Placed[] => []);
+    const cars = PARKABLE.map((): Placed[] => []);
     for (const { c, heading, pick } of carsForSale(isUp)) {
-      const type = pick % (carTypes.length || 1);
-      const paints = carTypes[type]?.colours ?? [];
+      const { kind, tint } = carFor(pick, PARKABLE);
       const a = (heading * Math.PI) / 180;
-      const tint = paints[(pick >> 3) % (paints.length || 1)] ?? "#8c949b";
-      cars[type]?.push({ c, ux: Math.sin(a), uy: Math.cos(a), tint });
+      cars[kind]?.push({ c, ux: Math.sin(a), uy: Math.cos(a), tint });
     }
-    carTypes.forEach((t, i) => models?.place(saleModel(t.id), cars[i] ?? []));
+    PARKABLE.forEach((k, i) => models?.place(saleModel(k.id), cars[i] ?? []));
     models.place(
       "flag",
       up.flatMap((f) =>
@@ -667,8 +663,21 @@ export function addStreet(
       if (stopped) return;
       const layer = createVehicleLayer(map, ml.MercatorCoordinate, "street-models", origin, 14.5);
       map.addLayer(layer, before);
-      for (const t of m.CAR_TYPES) layer.addModel(t.id, t.build(), CARS);
-      for (const t of m.CAR_TYPES) layer.addModel(saleModel(t.id), t.build(), FOR_SALE);
+      // The cars come in a file of their own, so everything else need not wait for them.
+      void import("./carModels")
+        .then(({ loadCars }) => loadCars())
+        .then((cars) => {
+          if (stopped) return;
+          for (const { id, road, lot } of cars) {
+            layer.addModel(id, road, CARS);
+            if (!lot) continue;
+            layer.addModel(saleModel(id), { skin: road.skin }, FOR_SALE);
+            layer.addModel(lotModel(id), lot, IN_CAR_PARKS);
+          }
+          showForecourts(true);
+          showCarParks();
+        })
+        .catch(() => undefined); // without them the roads are only emptier
       layer.addModel("flag", m.buildFlag(), FOR_SALE);
       const addBus = (id: string, model: Model, max: number) => {
         layer.addModel(id, model, max);
@@ -697,7 +706,6 @@ export function addStreet(
       layer.addModel("voyager", m.buildVoyager(), PARKED.length);
       layer.addModel("yariscross", m.buildYarisCross(), PARKED.length);
       for (let f = 0; f < 4; f++) layer.addModel(`walker-${f}`, m.buildWalker(f), WALK_MOST);
-      for (const t of m.LOT_CARS) layer.addModel(t.id, t.build(), IN_CAR_PARKS);
       layer.addModel("garbage", m.buildGarbage(), HEAPS);
       layer.addModel("signal", m.buildSignalPost(), allPosts.length);
       layer.addModel("stop", m.buildStop(), BUS_STOPS.size);
@@ -705,8 +713,6 @@ export function addStreet(
         layer.addModel(`lens-${lens}`, m.buildLens(lens), allPosts.length);
         layer.addModel(`halo-${lens}`, m.buildHalo(lens), allPosts.length);
       }
-      carTypes = m.CAR_TYPES;
-      lotTypes = m.LOT_CARS;
       cabTypes = m.CAB_MODELS;
       models = layer;
       showPosts();
@@ -817,18 +823,14 @@ export function addStreet(
     const numbers: Feature[] = [];
     const buses = new Map(busModels.map((id): [string, Placed[]] => [id, []]));
     const showBus = (id: string, p: Placed) => buses.get(id)?.push(p);
-    const cars = carTypes.map((): Placed[] => []);
+    const cars = CAR_KINDS.map((): Placed[] => []);
     for (const v of activeVehicles(sim, share)) {
       if (v.kind === "cab") continue; // drawn below, with those at the rank
       const p = lifted(vehiclePose(sim, v), v);
       if (!isOpen(p.c)) continue;
       if (v.kind === "car") {
-        const type = v.tint % (carTypes.length || 1);
-        const paints = carTypes[type]?.colours ?? [];
-        cars[type]?.push({
-          ...p,
-          tint: paints[Math.floor(v.tint / 4) % paints.length] ?? "#8c949b",
-        });
+        const { kind, tint } = carFor(v.tint);
+        cars[kind]?.push({ ...p, tint });
         continue;
       }
       const route = v.run?.route;
@@ -847,7 +849,7 @@ export function addStreet(
         geometry: { type: "Point", coordinates: p.c },
       });
     }
-    carTypes.forEach((t, i) => models?.place(t.id, cars[i] ?? []));
+    CAR_KINDS.forEach((k, i) => models?.place(k.id, cars[i] ?? []));
     for (const { id, black, colours } of cabTypes) {
       const cabs = (sim.rank?.cabs ?? []).flatMap((c) => {
         const p = c.black === black && sim ? vehiclePose(sim, c.vehicle) : null;

@@ -2,10 +2,44 @@
 import { EA_LIDAR_CREDIT, GLB_MODELS } from "./glbModels";
 import { TRAIN_CREDIT } from "./trains";
 
+const CAR_PACKS = [
+  [
+    "Orchids Simulator Traffic Car Pack",
+    "Oren garage",
+    "orchids-simulator-traffic-car-pack-2fc5970d5ba2415fa98ec98b8801e794",
+  ],
+  [
+    "Generic passenger car pack",
+    "Comrade1280",
+    "generic-passenger-car-pack-20f9af9b8a404d5cb022ac6fe87f21f5",
+  ],
+  [
+    "LowPoly Car Pack (Free)",
+    "ehabjundi5",
+    "lowpoly-car-pack-free-f431bdea263d4481b52336a68ebd7671",
+  ],
+  [
+    "2019 Opel Astra OPC Tourer",
+    "danyildizhs",
+    "2019-opel-astra-opc-tourer-458c72c92b4e462b9d90959b64a7b12f",
+  ],
+  [
+    "Range Rover EV",
+    "MD Anik Hasan",
+    "range-rover-ev-low-poly-game-ready-free-2c852b4bfd3744859cca7fd052e3bcb3",
+  ],
+];
+/** The licence asks for the author, a link and a word on what was changed. */
+export const CAR_CREDIT = `Cars, simplified and repainted from ${CAR_PACKS.map(
+  ([title, author, page]) =>
+    `<a href="https://sketchfab.com/3d-models/${page}" target="_blank" rel="noreferrer">${title} by ${author}</a>`,
+).join(", ")}, CC BY 4.0`;
+
 /** Our own fixed strings, with HTML links to each source. */
 export const MODEL_CREDITS: string[] = [
   ...new Set([
     TRAIN_CREDIT,
+    CAR_CREDIT,
     EA_LIDAR_CREDIT,
     ...Object.values(GLB_MODELS).flatMap((m) => (m.credit ? [m.credit] : [])),
   ]),
