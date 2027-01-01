@@ -134,7 +134,7 @@ export function readSave(s: Partial<Save>, data: Pick<CityData, "plotById" | "ti
     built,
     crew: whole(s.crew, CREW_SIZES.length - 1),
     dayMin: clampDayMin(s.dayMin ?? DEFAULT_DAY_MIN),
-    clock: typeof s.clock === "number" && s.clock >= 0 ? s.clock : START_CLOCK,
+    clock: Number.isFinite(s.clock) && s.clock! >= 0 ? s.clock! : START_CLOCK,
     tiles,
     lanes: tiles.filter((t) => lanes.has(t)),
     landSpent: whole(s.landSpent, Infinity),

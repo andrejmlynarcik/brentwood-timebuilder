@@ -3,7 +3,7 @@
 
 create table public.towns (
   user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
-  city text not null check (city in ('brentwood', 'bratislava')),
+  city text not null check (city in ('brentwood', 'bratislava', 'london')),
   town jsonb not null check (jsonb_typeof(town) = 'object' and octet_length(town::text) < 3000000),
   rev bigint not null default 1,
   saved_at timestamptz not null default now(),

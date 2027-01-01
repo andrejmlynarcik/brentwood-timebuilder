@@ -252,7 +252,12 @@ async function compare(
 
   for (const city of CITIES) {
     const there = city.id !== CITY.id && revOf(city) === undefined ? storedTown(city) : null;
-    if (there && isTown(there) && there.built?.length) await send(db, user, there, 0, city);
+    if (!there || !isTown(there) || !there.built?.length) continue;
+    try {
+      await send(db, user, there, 0, city);
+    } catch {
+      // It stays on this device. One city the account refuses must not hold up the town being played.
+    }
   }
 
   const known = readKnown(user);

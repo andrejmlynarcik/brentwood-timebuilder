@@ -279,7 +279,7 @@ Bratislava's lists are all in `src/game/bratislava/places.ts` and `leagues.ts`; 
 4. Download, then run the whole rebuild in section 13, in order.
 5. Check the result:
    - The new land touches the old without a gap. A player can only buy tiles next to land they own.
-   - Every plot has its own `id`. Brentwood counts from 10,000 and Bratislava from 1,000,000.
+   - Every plot has its own `id`. Brentwood counts from 10,000, Bratislava from 1,000,000 and London from 2,000,000. Tile names such as `8_5` do repeat between cities, so a list keyed by tile goes through `ofCity(...)`.
    - Outlines and heights vary as real buildings do. Identical boxes mean the real shapes were lost.
    - Roads join up, and cars, lamps and buses appear on the new land.
    - The tile's name and the counts on its card match what is on it.

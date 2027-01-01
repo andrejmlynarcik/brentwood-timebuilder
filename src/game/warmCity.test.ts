@@ -1,6 +1,14 @@
 import { describe, expect, it, vi } from "vitest";
 import { CITIES, type City, type CityId } from "./city";
-import { savedTilesOf, tileCentreOf, WARM_CACHE, warmCity, warmPlan, warmTiles } from "./warmCity";
+import {
+  savedTilesOf,
+  takeWarm,
+  tileCentreOf,
+  WARM_CACHE,
+  warmCity,
+  warmPlan,
+  warmTiles,
+} from "./warmCity";
 
 const city = (id: CityId) => CITIES.find((c) => c.id === id) as City;
 
@@ -179,6 +187,30 @@ describe("warming the next city's map", () => {
     });
     expect(asked).toEqual([]);
     expect(stopped.done).toBe(0);
+  });
+
+  it("serves a warmed file once, and never one left over from an earlier trip", async () => {
+    const files = new Map<string, Response>();
+    const cache = {
+      put: async (url: string, res: Response) => void files.set(url, res),
+      match: async (url: string) => files.get(url),
+      delete: async (url: string) => files.delete(url),
+    } as unknown as Cache;
+    vi.stubGlobal("caches", { open: async () => cache, delete: async () => files.clear() });
+    vi.useFakeTimers({ toFake: ["Date"] });
+    try {
+      const { impl } = fakeFetch(["13_9", "14_9"]);
+      await warmCity(city("london"), { fetchImpl: impl, saved: [] });
+      const tile = (await takeWarm("/data/london/tiles/13_9.json"))!;
+      expect(await tile.json()).toMatchObject({ area: "x" });
+      expect(await takeWarm("/data/london/tiles/13_9.json")).toBeNull();
+      vi.setSystemTime(Date.now() + 60 * 60_000);
+      expect(await takeWarm("/data/london/tiles/14_9.json")).toBeNull();
+      expect(files.has("/data/london/tiles/14_9.json")).toBe(false);
+    } finally {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+    }
   });
 
   it("reads the destination town's owned tiles from its own save", () => {
