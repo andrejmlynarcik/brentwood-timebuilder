@@ -303,97 +303,128 @@ tile outline and height as `lo_pub_<plot>.glb`, keyed `"#<plot>"` in `models.ts`
 Drawn from the new eastern tiles (columns 27-28), each a landmark with a checked Wikipedia
 story and a Commons photo:
 
-- **One Canada Square** (plot 2224766, 235 m): stainless-steel podium and shaft with alternating
-  glass floors, white mullions and bands, a stepped collar, a four-sided pyramid with lighter
-  cladding bands and hip ribs, a lit pyramid lantern, mast and red flag.
-- **8 Canada Square (HSBC)** (2224788, 200 m): glass tower with pale spandrels, a white-framed
-  crown, two roof masts and "HSBC" near the top.
-- **25 Canada Square (Citigroup Centre)** (2224779, 200 m): glass tower with a crown ringed by
-  four tall fins and the red "citi" sign.
-- **One Churchill Place (Barclays)** (2224809, 156 m): glass tower with a sloping wedge crown,
-  light ribs and "BARCLAYS" on the high end.
-- **10 Upper Bank Street** (2224793, 151 m): broad podium with a glass shaft, stepped crown
-  and white corner fins.
-- **25 Bank Street (JPMorgan)** (2220174, 153 m), **40 Bank Street** (2224768, 153 m): glass
-  towers with wedge or set-back crowns, masts and signs.
-- **1 West India Quay** (2220245, 111 m): stone podium, brick hotel wing with sash windows, a
-  slender glass tower and a knife-edge sloping top with aluminium blades.
-- **Crossrail Place** (2224785, 299 m long): stone-and-timber base with ELIZABETH LINE and
-  CROSSRAIL PLACE boards, a glazed barrel vault under a timber diagrid, glazed arches at both
-  ends and the roof garden along the ridge (planting beds, trees, path).
-- **Canary Wharf DLR station** (2220173): raised deck on columns, three tracks with sleepers
-  and rails, four platform strips with yellow edges, a pale glazed barrel-vault canopy with a
-  fine white grid and red-brown structural arch ribs (corrected in the December 2026 review: the
-  first draft had a blue-and-white checkerboard roof that the Street View/photo does not show),
-  CANARY WHARF boards and blue DLR roundels at both ends.
-- **Canary Wharf Underground station** (2224767): stone plinth, glazed drum with white ribs, a
-  lofted glass dome and lantern, glazed entrance, CANARY WHARF board and a red-white-blue
+- **One Canada Square** (plot 2224766, 235 m): colonnaded stone podium, stainless-steel and dark
+  glass tower with white mullions and fins, louvred collar, stepped tiers, a lattice pyramid in
+  a flat roof border, lit lantern, mast and red flag.
+- **8 Canada Square (HSBC)** (2224788, 200 m): glass tower with white sunshade shelves on every
+  floor, chrome fins, thick white roof parapet, solar arrays and louvred plant rows, and "HSBC"
+  near the top.
+- **25 Canada Square (Citigroup Centre)** (2224779, 200 m): glass tower with dark corner strips,
+  an open white rooftop crown frame round a roof terrace with white border lines, and the red
+  "citi" sign.
+- **One Churchill Place (Barclays)** (2224809, 156 m): glass tower with dense white floor bands,
+  a flat roof with a wildflower bed, a glazed atrium skylight and condenser units, and the
+  BARCLAYS name near the top.
+- **10 Upper Bank Street** (2224793, 151 m): tower on the north part of the plot with a flat
+  roof of chillers and a bronze plant penthouse, above a stepped riverside podium with glazed
+  atrium roof, skylit terrace, white tensile canopy and river wing.
+- **25 Bank Street (JPMorgan)** (2220174, 153 m): glass tower on the north part of the plot with
+  a flat roof of plant boxes and chillers, over a beige-roofed podium with skylights, a glazed
+  roof strip and a low louvred river wing.
+- **40 Bank Street** (2224768, 153 m): cream stone tower with a grid of windows between stone
+  piers, rounded corner piers with white bands, and a flat roof of chiller rows round a framed
+  plant enclosure.
+- **1 West India Quay** (2220245, 111 m): the single crescent-shaped tower, curved glass with
+  white balcony ribbons, a glazed top storey under a projecting curved roof slab and a flat roof
+  with two white triangular skylights.
+- **Crossrail Place** (2224785, 299 m long): boat-shaped stone-and-timber hull base with
+  ELIZABETH LINE and CROSSRAIL PLACE boards, a pale ETFE cushion roof in a triangular diagrid
+  tapering to pointed ends, planted green diamond beds along the spine, dark diamond glass
+  clusters near the ends and an open timber fan at the west end.
+- **Canary Wharf DLR station** (2220173): capsule-shaped glazed barrel vault with wide pale arch
+  bands alternating with glazed bays, white glazing bars, red-brown arch rims, CANARY WHARF
+  boards and blue DLR roundels at both ends, over a raised deck on columns with an island
+  platform, side platforms and two tracks.
+- **Canary Wharf Underground station** (2224767): D-shaped quarter-ellipsoid glass canopy with a
+  white steel arch rim opening onto the plaza, the curved roof sloping down to the park, stone
+  plinth and cheek walls, and the entrance with its blue CANARY WHARF STATION band and
   UNDERGROUND roundel.
-- **Museum of London Docklands** (2216869): brick warehouse with three storeys of sash windows
-  and lintels, stone band, quoins and cornice, parapet roof with lanterns, pedimented
-  MUSEUM OF LONDON DOCKLANDS sign and a timber doorway.
-- **Billingsgate Market** (2224813, 252 m long): brick and steel hall with roller doors, a
-  shallow barrel roof with ribs, ridge lights and smoke vents, and BILLINGSGATE MARKET / FISH
-  MARKET boards.
+- **Museum of London Docklands** (2216869): three stock-brick warehouse ranges with sash windows,
+  lintels, stone bands and quoins, loading doors with hoist beams, each roofed with three hipped
+  slate bays with lead tops and hatches, and a pedimented MUSEUM OF LONDON DOCKLANDS entrance.
+- **Billingsgate Market** (2224813, 252 m long): brick hall with clerestory windows, roller
+  doors and brick piers, a dark hipped slate roof with gold seams over the north half, a pale
+  flat roof with vents and skylights over the south half, and BILLINGSGATE MARKET / FISH MARKET
+  boards.
 
 The outlines and heights are the Overture tiles; the architecture is a representative summary
-of each building from its Commons photo and published description (number of floors, crown
-shape, roof, signage), not a measured elevation: towers use the plot outline inset as their
-shaft (e.g. 4 m for One Canada Square and HSBC, 6-14 m for the others), so the podium covers the
-full tile footprint.
+of each building from its Street View, aerial and Commons references (January 2027), not a
+measured elevation. The January 2027 aerial revamp below lists the massing and roof changes.
 
-#### Canary Wharf detailed revamp (January 2027)
+#### Canary Wharf revamp: Street View and aerial review (January 2027)
 
-The 13 Canary Wharf models were rebuilt in more detail after a Street View pass over the estate.
-Photo-sphere views were taken at eleven points (Canada Square, HSBC, Citi, Churchill Place,
-Upper Bank Street, 25 Bank Street, 40 Bank Street, West India Quay dock edge, Crossrail Place,
-Museum of London Docklands, Billingsgate) - reference only, no images saved. They show: a curved
-glass podium round a stone plaza at Cabot Square; brick and black-framed shopfront podiums with
-a glazed arcade with stone piers; the glazed winter garden at HSBC; Bank Street / Upper Bank
-Street towers in blue-grey glass with dense white spandrel bands and mullions over cream stone
-soffits and dark glazed ground floors; 40 Bank Street's glass entrance canopy over steps; plaza
-planting of plane trees, box hedges, stone retaining walls and black lamp columns; and the dock
-edge at West India Quay. The lower-detail pieces the photos could not reach (tower crowns) keep
-the published descriptions.
+The 13 Canary Wharf models were rebuilt in more detail after two reference passes: eleven Street
+View photo spheres over the estate (reference only, no images saved) and aerial imagery of every
+plot (Google satellite crops and Commons aerial photographs, January 2027 - reference only, no
+images saved or shipped). The aerial views showed the real massing and roofs that the street
+pass could not see: that 10 Upper Bank Street and 25 Bank Street have towers on only the northern
+part of their plots above stepped riverside podiums; that 1 West India Quay's plot is the curved
+crescent tower alone (no brick hotel wing); that One Churchill Place has a flat roof with a
+wildflower bed and a glazed atrium skylight instead of a wedge; that 25 Canada Square's crown is
+an open white frame round a roof terrace; that HSBC's roof carries solar arrays and louvred plant
+rows; that 40 Bank Street is a cream stone grid tower; and the roof layouts of One Canada Square,
+Crossrail Place (green planted diamond beds), the DLR station (capsule vault with pale arch
+bands), the Underground station (a D-shaped quarter-ellipsoid shell) and Billingsgate (dark hipped
+north roof plus pale flat south roof). Street View and Commons photos supplied the facades,
+shopfronts and signage.
 
-- **One Canada Square** - colonnaded stone podium, a 50-storey curtain wall with stainless
-  spandrels, white mullions and projecting fins every three bays, belt courses every eight
-  floors, stainless corner piers, a louvred collar, three stepped tiers, a stainless pyramid with
-  five stepped bands and ribs, floodlit lantern, mast and red flag (2,640 -> 5,705 triangles).
-- **HSBC (8 Canada Square)** - projecting white sunshade shelf on every floor, vertical fins,
-  glazed louvred crown, twin lift-overrun towers with tapered white caps and 16 m masts, HSBC
-  letters near the top.
-- **Citi (25 Canada Square)** - dark corner pilasters with silver edges, floor bands and white
-  shadow lines, four tall corner fins, a glazed crown with angled crown fins and roof plant, and
-  the red "citi" sign on a dark blue board.
-- **One Churchill Place** - dense white floor bands and fins on the shaft, a sloping wedge crown
-  with white ribs, the BARCLAYS board on the high end and a white prow fin with mast.
-- **10 Upper Bank Street** - fine curtain wall with white mullions, fins and bands every third
-  floor, a stepped louvred crown with four corner masts and roof plant.
-- **25 Bank Street** - floor bands, fins, wedge crown, mast and the J.P. MORGAN board.
-- **40 Bank Street** - cylindrical corner piers with white bands (the rounded corners), dense
-  floor bands, a set-back louvred lantern and mast.
-- **1 West India Quay** - the brick hotel wing is now a four-storey range with sash windows and
-  stone lintels, string courses, dark brick piers, hipped slate roof, dormers and chimney
-  stacks; the tower has white floor bands and fins, a wedge top and four aluminium blades.
-- **Crossrail Place** - stone-and-timber base with timber posts and transom, a uniform pale
-  glazed barrel vault with white purlins, a two-way timber diagrid of diamonds, heavy arched
-  ribs every fifth frame, keel-ended glazed gables, and the roof garden: timber deck, lawns,
-  shrubs, ten trees and a glass balustrade (1,801 -> 8,257 triangles).
-- **Canary Wharf DLR station** - denser pale vault grid with red-brown main arches and eaves
-  gutters, platform benches, information totems and display screens on the platforms.
-- **Canary Wharf Underground station** - 32-panel glazed elliptical drum with white radial ribs,
-  a five-level ribbed glass dome and ring beams, ribbed lantern, stone plinth ring and a glazed
-  portal with dark blue frame, canopy band, CANARY WHARF board and roundel (526 -> 2,707).
-- **Museum of London Docklands** - stone quoins, string courses, loading doors with black hoist
-  beams, sash windows with stone lintels and sills, a capped pitched slate roof with dormers,
-  chimney stacks, three roof lanterns, bracketed glazed entrance canopy and the pedimented sign.
-- **Billingsgate Market** - brick piers with stone caps, clerestory glazing, slatted roller-
-  shutter loading bays, barrel roof with rib arches, twin ridge lights with cross bars, smoke
-  vents and stacks.
+- **One Canada Square** - colonnaded stone podium, 50-storey curtain wall with stainless
+  spandrels, white mullions, fins every three bays, belt courses every eight floors, corner piers,
+  louvred collar, stepped tiers, and a floodlit lattice pyramid (20 horizontal courses, seam
+  lines, four hip ribs) inside a flat metal roof border with parapet, lantern, mast and red flag
+  (6,003 triangles).
+- **HSBC (8 Canada Square)** - white sunshade shelf on every floor over blue glass, chrome fins,
+  thick white roof parapet, five solar arrays, rows of white louvred plant boxes along both roof
+  edges, corner plant, and HSBC lettering near the top (the earlier twin roof towers and masts
+  are gone; 7,749 triangles).
+- **Citi (25 Canada Square)** - dark corner strips, floor bands and white shadow lines, fins, and
+  an open rooftop crown frame (white posts, two beams, corner stanchions, louvred screens) round
+  a flat brown roof terrace with white border lines, glass balustrade, plant boxes and the red
+  "citi" sign.
+- **One Churchill Place** - dense white floor bands and fins, flat roof with white parapet,
+  wildflower/sedum bed on the north half, big glazed atrium skylight with a white grid on the
+  south half, rows of white condenser units with circular fans, perimeter plant, the BARCLAYS
+  name near the top (5,847 triangles).
+- **10 Upper Bank Street** - tower on the northern part of the plot (fine curtain wall, white
+  fins, bands every third floor) with a flat roof of bronze plant penthouse, two rows of white
+  chillers, corner units and louvred skylights; to the south a stepped podium: glazed atrium
+  roof with white grid, gravel terrace with five skylights, lower wing with timber deck, white
+  hipped tensile canopy, shrubs and trees, and a low river wing with a long glass roof strip.
+- **25 Bank Street** - glass tower on the north part of the plot with dense white bands, flat
+  roof carrying eight white plant/skylight boxes, chiller rows and a J.P. Morgan roof sign; the
+  remainder is a beige-roofed podium with skylights and hatches, a glazed roof strip beside the
+  tower, and a low louvred wing on the river.
+- **40 Bank Street** - cream stone tower with a regular grid of windows between stone piers,
+  rounded cylindrical corner piers with white bands, and a flat roof with rows of white chiller
+  units and a central framed bronze/duct plant enclosure (18,458 triangles).
+- **1 West India Quay** - the single crescent-shaped tower: curved glass facade with white
+  balcony ribbons every floor, glazed top storey with white columns under a projecting curved
+  white roof slab, flat roof with two white triangular skylights and vents.
+- **Crossrail Place** - boat-shaped stone-and-timber hull base with glazed shops and timber
+  soffit band, pale ETFE cushion roof with a triangular diagrid tapering to pointed ends, the
+  roof garden as staggered planted green diamonds with trees and shrubs along the spine, dark
+  diamond glass clusters near both ends, and an open arched timber fan over the west end
+  (10,354 triangles).
+- **Canary Wharf DLR station** - capsule-shaped glazed barrel vault with wide pale arch bands
+  alternating with glazed bays, white longitudinal bars and bay ribs, central ridge light,
+  red-brown arch rims, rounded glazed end screens with CANARY WHARF boards and DLR roundels,
+  island and side platforms, two tracks, benches and totems (6,024 triangles).
+- **Canary Wharf Underground station** - the D-shaped quarter-ellipsoid glass canopy: tall
+  glazed arch opening onto the plaza, curved roof sloping down to the park, white steel arch rim,
+  radial and concentric glazing bars, stone plinth ring, white stone cheek walls, and the
+  entrance beneath the arch with dark glazing, double doors, blue CANARY WHARF STATION band and
+  Underground roundel (2,360 triangles; 11.2 m high).
+- **Museum of London Docklands** - stock-brick ranges with stone bands and quoins, sash windows,
+  loading doors with black hoist beams, and three ranges of three hipped slate roof bays with
+  flat lead tops and hatches, plus the pedimented entrance, canopy and name (3,617 triangles).
+- **Billingsgate Market** - brick piers with stone caps, clerestory windows, roller-shutter
+  loading bays, a dark low hipped slate roof over the northern half with gold ridge rolls, hips
+  and cross seams and white roof lights, and a pale flat roof over the southern half with vents,
+  skylights and a tall white pipe; BILLINGSGATE MARKET and FISH MARKET signs on the north front
+  (2,558 triangles).
 
-GLB sizes after the revamp (meshopt): 27 KB (Billingsgate) to 67 KB (Crossrail Place), with
-Upper Bank Street at 268 KB; previously 12-47 KB.
+GLB sizes after the revamp (meshopt): 27 KB (Billingsgate) to 171 KB (40 Bank Street), with
+Crossrail Place at 110 KB and HSBC at 76 KB.
 
 ### Guesses and simplifications
 
