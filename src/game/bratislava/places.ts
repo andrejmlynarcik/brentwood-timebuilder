@@ -66,6 +66,7 @@ export const BRATISLAVA_NAMES: Record<number, string> = {
   1011217: "New Yorker",
   1010028: "BAVARIA Bratislava",
   1005222: "AAA AUTO",
+  1005249: "Budat?nska 18 ? 20, Re?taur?cia Moet, Yoga v dennom ?ivote",
   1010032: "AM COFFEE, GynekaCare, LotuS",
   1011847: "BEST4CARS",
   1011851: "Dr. MARTINko, Uroklinika, Kaderníctvo Vrabček",
