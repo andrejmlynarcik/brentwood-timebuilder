@@ -32,7 +32,9 @@ import {
   BRATISLAVA_GARAGES,
   BRATISLAVA_NAMES,
   BRATISLAVA_PUBS,
+  BRATISLAVA_WASTE,
 } from "./places";
+import { withWaste } from "../waste";
 
 const dir = "public/data/bratislava/tiles";
 const files = readdirSync(dir)
@@ -187,7 +189,7 @@ describe("Bratislava", () => {
   });
 
   it("has every business on a plot, only one on each, and each with a model", () => {
-    const tables = [BRATISLAVA_PUBS, BLOCK_PUBS, BRATISLAVA_GARAGES, BRATISLAVA_DEALERS];
+    const tables = [BRATISLAVA_PUBS, BLOCK_PUBS, BRATISLAVA_GARAGES, BRATISLAVA_DEALERS, BRATISLAVA_WASTE];
     const food = [BRATISLAVA_DRIVES, BRATISLAVA_BAKERIES];
     const ids = [...tables, BRATISLAVA_FUEL, ...food].flatMap((t) => Object.keys(t));
     expect(new Set(ids).size).toBe(ids.length);
@@ -371,6 +373,17 @@ describe("Bratislava", () => {
       expect(model, String(id)).toBeDefined();
       expect(existsSync(`public${model!.url}`), String(id)).toBe(true);
     }
+  });
+
+  it("has OLO and Špep waste companies that can be bought and run", () => {
+    for (const id of Object.keys(BRATISLAVA_WASTE).map(Number)) {
+      const p = withWaste(plots.get(id)!);
+      expect(p.waste, String(id)).toBe(true);
+      expect(p.k, String(id)).toBe("generic");
+      expect(tradeOf(p), String(id)).toBe("waste");
+      expect(GLB_MODELS[`#${id}`], String(id)).toBeDefined();
+    }
+    expect(glbModelFor(plots.get(1042099)!)?.url).toBe("/models/ba_1042099.glb");
   });
 
   it("has a bakery and drive-thrus that can be bought and run", () => {

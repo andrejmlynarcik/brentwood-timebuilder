@@ -20,6 +20,7 @@ import {
   Minus,
   Moon,
   Plus,
+  Recycle,
   Save as SaveIcon,
   Search as SearchIcon,
   Ship,
@@ -105,6 +106,7 @@ const LIST_EXTRA = {
   dealer: { label: "Car dealers", has: (p: Plot) => p.dealer === true },
   fuel: { label: "Petrol stations", has: (p: Plot) => p.fuel === true },
   drive: { label: "Drive-thrus", has: (p: Plot) => p.drive === true },
+  waste: { label: "Waste and recycling", has: (p: Plot) => p.waste === true },
   barber: { label: "Barbers", has: (p: Plot) => p.k === "shop" && tradeOf(p) === "barber" },
   football: { label: "Football", has: (p: Plot) => clubOf(p) !== null },
 };
@@ -118,6 +120,7 @@ const LIST_KEYS: ListKey[] = [
   "dealer",
   "fuel",
   "drive",
+  "waste",
   "football",
 ];
 const inList = (key: ListKey, p: Plot) =>
@@ -1021,7 +1024,8 @@ function Play({ data, openLand, onTravel }: PlayProps) {
                 garages work the same way: hire mechanics, and more residents bring more cars. Car
                 dealerships sell few cars, each for a small profit on a big price, so hire only as
                 many salespeople as there are buyers. Petrol stations serve many drivers and earn a
-                little on each.
+                little on each. Waste and recycling companies collect contracts from homes and
+                businesses, and every one you build also gives the council a free garbage team.
               </Rule>
               <Rule title="5. Buy land to open up the map">
                 The rest of the map is hidden. Tiles next to your land show their price: buy one to
@@ -1042,8 +1046,9 @@ function Play({ data, openLand, onTravel }: PlayProps) {
               <Rule title="7. Look after your people">
                 At {COUNCIL.opensAt} people your town gets a council. Collect council tax and hire
                 schools, police, ambulances, firefighters and garbage collectors on the Town screen.
-                Garbage that nobody is paid to collect piles up and stinks. You can also build cycle
-                lanes there, which raise the town score for good. A town with a good score fills its
+                Garbage that nobody is paid to collect piles up and stinks; building a recycling
+                centre or buying a waste company also puts a free garbage team on the road. You can
+                also build cycle lanes there, which raise the town score for good. A town with a good score fills its
                 homes, which brings more rent, tax, shoppers and football fans. In a badly run town
                 people move away.
               </Rule>
@@ -1423,7 +1428,9 @@ function PlotThumb({ plot }: { plot: Plot }) {
             ? Sandwich
             : plot.bakery
               ? Croissant
-              : KIND_ICON[plot.k];
+              : plot.waste
+                ? Recycle
+                : KIND_ICON[plot.k];
   return (
     <span className={box}>
       <Icon className="size-5 text-muted-foreground" />

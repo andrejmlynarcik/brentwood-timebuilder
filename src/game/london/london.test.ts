@@ -10,7 +10,9 @@ vi.hoisted(() => {
 import { BUS_ROUTES, BUS_STOPS, busPlans, tilesOfStops } from "../buses";
 import { carParksIn, type CarParkFile } from "../carParks";
 import { CITY } from "../city";
+import { tradeOf } from "../economy";
 import { GLB_MODELS, glbModelFor } from "../glbModels";
+import { WASTE_PLOTS, withWaste } from "../waste";
 import { buildGraph, networkFrom, type RawNetwork } from "../traffic";
 import { neighbours, tileIdAt, type TileId } from "../grid";
 import { LANDMARKS, TOWN_FACTS, withLandmark } from "../landmarks";
@@ -154,6 +156,17 @@ describe("London", () => {
       const plot = plots.get(key.startsWith("#") ? Number(key.slice(1)) : (landmarkPlot.get(key) ?? -1));
       expect(plot, key).toBeDefined();
       expect(glbModelFor(withLandmark(plot!)), key).toBe(m);
+    }
+  });
+
+  it("has waste and recycling companies that can be bought and run", () => {
+    expect(WASTE_PLOTS).toHaveLength(4);
+    for (const id of WASTE_PLOTS) {
+      const p = withWaste(plots.get(id)!);
+      expect(p.waste, String(id)).toBe(true);
+      expect(p.k, String(id)).toBe("generic");
+      expect(tradeOf(p), String(id)).toBe("waste");
+      expect(LONDON_LANDMARKS.some((l) => l.plot === id), String(id)).toBe(false);
     }
   });
 

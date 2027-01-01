@@ -8594,6 +8594,9 @@ const BRENTWOOD: Record<string, GlbModel> = {
   // Little Belhus Country Park
   "#143256": { url: "/models/park_143256.glb", at: [0.277280, 51.521195], rotation: 0 },
   // ---- end Brentwood-area parks
+  // Grove Farm recycling centre and scrapyard, Brook Street. Built from the January 2027
+  // Street View and satellite views (reference only) in tools/blender/waste/grovefarm.py.
+  "#22005": { url: "/models/wa_22005.glb", at: [0.258403, 51.609027], rotation: 0 },
 };
 export const GLB_MODELS = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_MODELS, london: LONDON_MODELS });
 
