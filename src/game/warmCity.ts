@@ -9,6 +9,9 @@ export const WARM_CACHE = "build-city-warm-v1";
 /** How many tiles a trip warms: the player's own nearest the middle, then the tiles round it. */
 export const WARM_TILES = 12;
 const AT_ONCE = 4;
+/** A warmed file is only for the arrival it was fetched for; after this the network may have a newer one. */
+const WARM_MS = 10 * 60_000;
+const WARMED_AT = "x-warmed-at";
 const KY = 110540; // metres in a degree of latitude
 
 export interface WarmProgress {
@@ -45,8 +48,9 @@ export async function openWarm(fresh = true): Promise<Cache | null> {
 }
 
 /**
- * A warmed file, taken out of the cache as it is used: the arriving page reads each warmed file
- * once, so an old cache can never hide a newer deploy on a later visit.
+ * A warmed file, taken out of the cache as it is used. Files the arriving page never asks for stay
+ * behind, so an old one is thrown away: a stale tile could lack plots the player has built on, and
+ * reading the save would then drop those buildings.
  */
 export async function takeWarm(url: string): Promise<Response | null> {
   if (!canWarm()) return null;
@@ -55,7 +59,7 @@ export async function takeWarm(url: string): Promise<Response | null> {
     const hit = await cache.match(url);
     if (hit) {
       await cache.delete(url);
-      return hit;
+      if (Date.now() - Number(hit.headers.get(WARMED_AT)) < WARM_MS) return hit;
     }
   } catch {
     // Cache Storage can be refused: fall through to the network.
@@ -178,7 +182,8 @@ export async function warmCity(city: City, o: WarmOptions = {}): Promise<WarmPro
       if (!res.ok) return null;
       if (cache) {
         try {
-          await cache.put(url, res.clone());
+          const headers = { "content-type": "application/json", [WARMED_AT]: String(Date.now()) };
+          await cache.put(url, new Response(res.clone().body, { headers }));
         } catch {
           // quota or an opaque refusal: the page can still fetch this file itself
         }

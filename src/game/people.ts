@@ -52,27 +52,28 @@ const walkable = (cls: number, busOnly: boolean | undefined, len: number) =>
 export function createPeople(g: Graph, seed = 20261230, most = WALK_MOST): Walker[] {
   const rnd = random(seed);
   const edges: { from: number; to: number; len: number }[] = [];
+  const ends: number[] = []; // metres of street up to the end of each edge
   let total = 0;
   g.adj.forEach((list, from) =>
     list.forEach((e) => {
       if (!walkable(e.cls, e.busOnly, e.len)) return;
       edges.push({ from, to: e.to, len: e.len });
       total += e.len;
+      ends.push(total);
     }),
   );
   if (!edges.length || total <= 0) return [];
   const want = Math.min(most, Math.max(1, Math.round((total / 1000) * WALK_PER_KM)));
   const out: Walker[] = [];
   for (let i = 0; i < want; i++) {
-    let pick = rnd() * total;
-    let edge = edges[0]!;
-    for (const e of edges) {
-      pick -= e.len;
-      if (pick <= 0) {
-        edge = e;
-        break;
-      }
+    const pick = rnd() * total;
+    let [lo, hi] = [0, edges.length - 1];
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (ends[mid]! < pick) lo = mid + 1;
+      else hi = mid;
     }
+    const edge = edges[lo]!;
     out.push({
       ...edge,
       t: rnd() * edge.len,

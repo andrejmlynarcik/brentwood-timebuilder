@@ -8,6 +8,7 @@ vi.hoisted(() => {
   process.env["CITY"] = "london";
 });
 import { BUS_ROUTES, BUS_STOPS, busPlans, tilesOfStops } from "../buses";
+import { carParksIn, type CarParkFile } from "../carParks";
 import { CITY } from "../city";
 import { GLB_MODELS, glbModelFor } from "../glbModels";
 import { buildGraph, networkFrom, type RawNetwork } from "../traffic";
@@ -213,6 +214,12 @@ describe("London", () => {
     expect(LONDON_MODELS["chelseabridge"]!.at[0]).toBeLessThan(-0.149);
     expect(LONDON_MODELS["cannonstreetrailwaybridge"]!.at[1]).toBeLessThan(51.5078);
     for (const id of Object.keys(LONDON_MODELS)) if (!bridges.includes(id)) expect(LONDON_MODELS[id]!.rotation, id).toBe(0);
+  });
+
+  it("keeps the reserved bay of Bratislava's tile 8_5 out of London's tile of the same name", () => {
+    const file = read<CarParkFile>("carparks");
+    expect(file["8_5"]!.rows.length).toBeGreaterThan(3); // the row that Bratislava reserves a bay in
+    expect(carParksIn(file, "8_5").reserved).toEqual([]);
   });
 
   it("runs real TfL bus routes with red double-deckers over stops and roads that fit the map", () => {

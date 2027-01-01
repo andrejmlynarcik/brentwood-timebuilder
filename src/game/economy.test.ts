@@ -202,6 +202,10 @@ describe("saves", () => {
     expect(new Set(s.tiles)).toEqual(new Set([...start, tileIdAt(station.c)]));
   });
 
+  it("starts the clock again if a file holds a time that never ends", () => {
+    expect(readSave(JSON.parse('{"built":[],"clock":1e999}'), city).clock).toBe(freshSave().clock);
+  });
+
   it("reads back what it wrote", () => {
     const boots = named("Boots").id;
     const s = {

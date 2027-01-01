@@ -543,8 +543,12 @@ function Play({ data, openLand, onTravel }: PlayProps) {
 
       {game.builtCount === 0 && !selectedPlot && !story && !dayOpen && !offer && !farLm && (
         <p className="panel absolute inset-x-6 top-36 z-10 mx-auto max-w-sm rounded-lg border-2 border-foreground bg-accent px-3 py-2 text-center text-sm font-medium text-accent-foreground">
-          {CITY.id === "brentwood" ? "The High Street" : CITY.id === "london" ? "The City" : "The Old Town"} is yours. Tap a dashed plot
-          to build on it, and every building pays you rent each day. Save up to run your own shops
+          {
+            { brentwood: "The High Street", bratislava: "The Old Town", london: "The Strand" }[
+              CITY.id
+            ]
+          }{" "}
+          is yours. Tap a dashed plot to build on it, and every building pays you rent each day. Save up to run your own shops
           and to buy the land next door.
         </p>
       )}
