@@ -7,6 +7,7 @@ import glob
 import json
 import os
 import re
+import sys
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
 MODELS = os.path.join(REPO, "public", "models")
@@ -45,8 +46,27 @@ def main():
         if anchor not in t:
             raise SystemExit("cannot find the end of the BRENTWOOD registry")
         t = t.replace(anchor, "\n" + block + "};\nexport const GLB_MODELS", 1)
-    open(REG, "w", encoding="utf8", newline="\n").write(t)
-    print(f"registered {len(ids)} park models: {', '.join(map(str, ids))}")
+    # Named multi-plot parks (other councils and London) are one GLB at their main plot; alias every
+    # other plot of the park to it so the park model shows when any part of the park is built.
+    here = os.path.join(REPO, "tools", "blender", "brentwood")
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    try:
+        from parks_groups import GROUPS
+    except Exception:
+        GROUPS = {}
+    aliases = {2158520: 2158518}
+    for g in GROUPS.values():
+        for pid in g["plots"]:
+            if pid != g["main"]:
+                aliases[pid] = g["main"]
+    block_a = "export const GLB_PLOT_ALIASES: Record<number, number> = {\n"
+    block_a += "".join(f"  {k}: {v},\n" for k, v in sorted(aliases.items()))
+    block_a += "};"
+    if block_a.split("{", 1)[0] in t:
+        t = re.sub(r"export const GLB_PLOT_ALIASES: Record<number, number> = \{.*?\};", lambda m: block_a, t, count=1, flags=re.S)
+        open(REG, "w", encoding="utf8", newline="\n").write(t)
+    print(f"registered {len(ids)} park models: {', '.join(map(str, ids))}; {len(aliases)} plot aliases")
 
 
 if __name__ == "__main__":
