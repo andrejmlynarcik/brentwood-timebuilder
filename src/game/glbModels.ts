@@ -8485,6 +8485,12 @@ const BRENTWOOD: Record<string, GlbModel> = {
 };
 export const GLB_MODELS = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_MODELS, london: LONDON_MODELS });
 
+/** Plots that are drawn as part of another plot's GLB model, so they must not get an ordinary
+ * building or their own GLB slot (8-10 Moorgate is one building over plots 2158518 and 2158520). */
+export const GLB_PLOT_ALIASES: Record<number, number> = {
+  2158520: 2158518,
+};
+
 /** Heights of the central Brentwood models (bc_*) were measured from Environment Agency LIDAR. */
 export const EA_LIDAR_CREDIT =
   'Building heights: contains Environment Agency information &copy; Environment Agency and database right, <a target="_blank" rel="noreferrer" href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>';

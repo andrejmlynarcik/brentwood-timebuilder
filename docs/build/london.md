@@ -434,3 +434,12 @@ file.
 - `src/game/warmCity.test.ts`: tile selection for any city's grid, fetch order and cache
   storage, failed files, skipping a trip, and reading the destination town's save.
 - Run `bun x tsc --noEmit`, `bun x vitest run` and `bun run build`.
+
+
+**8-10 Moorgate entrance (January 2027).** The model covers plots 2158518 and 2158520, but only
+plot 2158518 carried the GLB; plot 2158520 still got an ordinary procedural building, which hid
+the GLB's Moorgate entrance and made the lobby impossible to enter. `GLB_PLOT_ALIASES` in
+`glbModels.ts` now marks 2158520 as covered by 2158518, so it gets only the low plinth and the
+GLB's `EnterGlass`/`EnterGlow` door stays visible and clickable. `GAME_RULES.md` now requires
+every accessible interior to have a working way in and out, and `interiors.test.ts` checks all
+`*Interior` GLBs for both entrance and exit materials.
