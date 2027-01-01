@@ -138,7 +138,7 @@ A plot that gets a model drops its generic building by itself.
 
 - Brentwood: add it to `src/game/glbModels.ts` under `"#<plot id>"`, or under the landmark's id for a landmark. Add the credit if its licence asks for one.
 - Bratislava: run `python tools/blender/bratislava/register.py`, which writes `src/game/bratislava/models.ts`. Only landmarks are found by name; every other building needs its `#<plot id>`, or the game never shows the model.
-- A building you can enter also needs a camera in `INTERIOR_VIEWS` in `glbLayer.ts`.
+- A building you can enter also needs a camera in `INTERIOR_VIEWS` in `glbLayer.ts`, and **a working way in and out**: an exterior `*_EnterGlass`/`*_EnterGlow` entrance and an interior `*_ExitGlass`/`*_ExitGlow` doorway, both visible and clickable. If a model covers more than one plot (like 8-10 Moorgate over plots 2158518 and 2158520), every covered plot must be kept from getting an ordinary building or a second GLB slot, so the entrance is never hidden. Every accessible interior is tested for both doors. **[Andrej]**
 - A building missing from the map goes in `tools/osm/extra_plots.json` (Bratislava: `tools/osm/bratislava/extra_plots.json`) with its outline and the reason in `why`.
 - Then rebuild the lamps and what follows them (section 13), because a new model may stand where a lamp was.
 
