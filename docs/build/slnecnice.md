@@ -114,10 +114,10 @@ of the food court. Corrections made in `audit/streetview-review`:
 - Bratislava `index.ts`, `search.ts`, `lamps.ts`, `hidden.ts`, `forecourts.ts` and `carparks.ts`
   rerun after adding the 32 models and names, and again after the Street View review: **24,462
   lamps**, **93,635 bays in 4,574 of 4,908 car parks**; the reserved Yaris bay in front of
-  Strecnianska 18 moved to **[17.102755, 48.104484]** (heading 93.73), updated in
+  Strecnianska 18 moved to **[17.102669, 48.104488]** (heading 93.73), updated in
 
   lamps**, **93,617 bays in 4,574 of 4,908 car parks**; the reserved Yaris bay in front of
-  Strecnianska 18 moved to **[17.102755, 48.104484]** (heading 93.73), updated in
+  Strecnianska 18 moved to **[17.102669, 48.104488]** (heading 93.73), updated in
   `src/game/parked.ts`, `src/game/reservedBays.test.ts` and `docs/build/petrzalka.md`. London's
   `lamps.ts`/`carparks.ts` were rerun after the bridge changes (**75,600 lamps**, car parks
   unchanged at 39,978 bays).

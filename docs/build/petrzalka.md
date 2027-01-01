@@ -184,7 +184,7 @@ bun tools/osm/carparks.ts
 Rerunning `lamps.ts` and `carparks.ts` for Bratislava shifted the bays in the car park in front
 of Strečnianska 18 (tile 8_5), so the red Toyota Yaris Cross in `src/game/parked.ts` and the
 coordinates in `src/game/reservedBays.test.ts` were moved to the new first bay
-([17.102755, 48.104484], heading 93.73°).
+([17.102669, 48.104488], heading 93.73°).
 
 ## Terrace blocks across Petržalka (December 2026, second pass)
 
@@ -269,7 +269,7 @@ podiums) that threw parts of the roof terrace up to 47 m outside the real outlin
 street and neighbouring plots. The whole roof terrace is now laid out in each podium's own
 long-axis frame and scaled to its actual length and width, so it stays inside the outline. All 14
 podium GLBs were rebuilt; Bratislava derived data was rerun (24,462 lamps, 93,635 bays in 4,574
-of 4,908 car parks) and the reserved Yaris bay at Stre?nianska 18 is at [17.102755, 48.104484]
+of 4,908 car parks) and the reserved Yaris bay at Stre?nianska 18 is at [17.102669, 48.104488]
 (heading 93.73).
 
 
@@ -291,15 +291,15 @@ Checked against the latest Google Street View on Budat?nska (viewed January 2027
 The 19 remaining panel-block plots between NB?/Baluarte and OC Gal?ria/Tesco were added to the
 terrace-slab list in `sustekova.py` and built one by one from the captured Street View panoramas:
 1007676, 1007673, 1007671, 1007669, 1007670, 1007672, 1005254, 1005249, 1005261, 1005255,
-1005251, 1005250, 1005239, 1005253, 1005240, 1005313, 1005318, 1005321, 1005324. Registry 2,060 models; Bratislava data rerun (93,617 bays in 4,574 of 4,908 car parks; reserved Yaris bay at
-[17.102755, 48.104484]).
+1005251, 1005250, 1005239, 1005253, 1005240, 1005313, 1005318, 1005321, 1005324. Registry 2,061 models; Bratislava data rerun (93,617 bays in 4,574 of 4,908 car parks; reserved Yaris bay at
+[17.102669, 48.104488]).
 
 ## Additional terrace slabs and AAA AUTO (January 2027)
 The terrace generator in `sustekova.py` was extended to 17 more mapped address plots: Bohrova 3/5
 (1005834, 1005832), Blagoevova 22/24 (1015416, 1015424), Fedinova 2/4 (1008040), Gessayova 43
 (1010497) and Rovniankova 2-16 (1010416, 1010407, 1010396, 1010382, 1010381, 1010380, 1010388,
 1010379, 1010387, 1010378, 1010389); Znievska 13/15/17/19 were already the 1007732/36/41/45
-terrace row. Registry now 2,060 models.
+terrace row. Registry now 2,061 models.
 
 **AAA AUTO on Panonska cesta (plot 1005222)** was added from the January 2027 Street View
 (`tools/blender/bratislava/aaa.py`, `ba_1005222.glb`): white-and-blue glazed two-storey showroom
@@ -318,3 +318,7 @@ windows, some ground-floor shops), not pastel terrace slabs. Those 19 custom GLB
 so the plots use the game's standard concrete panel-block model again; the terrace slabs stay on
 the mapped addresses (?ustekova, Osusk?ho, Macharova, L?ky, Bohrova, Blagoevova, Fedinova,
 Gessayova, Rovniankova, Znievska).
+
+
+## Budat?nska 18?20, Restaurant Moet, Yoga v dennom ?ivote (plot 1005249)
+Rebuilt from the January 2027 Street View (`tools/blender/bratislava/budatinska1820.py`, `ba_1005249.glb`): orange-brown timber-clad low commercial frontage with glazed shopfronts and **RESTAURANT MOET** / **YOGA V DENNOM ?IVOTE** signs under a white/grey residential slab on pilotis with rows of windows, loggias and a flat roof. Added to `BRATISLAVA_NAMES`; registry 2,061 models.
