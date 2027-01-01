@@ -74,6 +74,18 @@ if os.path.exists(os.path.join(REPO, "public", "models", "lo_moorgate.glb")):
     key, name, x, y = MOORGATE
     rows.append(f'  {json.dumps(key)}: at({json.dumps(name)}, {x}, {y}, 0),\n')
 
+# The big named London parks (drawn by tools/blender/brentwood/parks.py) as lo_park_<plot>.glb,
+# keyed "#<plot>" at the main park plot centre.
+for f in sorted(glob.glob(os.path.join(REPO, "public", "models", "lo_park_*.glb"))):
+    stem = os.path.basename(f)[len("lo_park_") : -len(".glb")]
+    if not stem.isdigit():
+        raise SystemExit(f"bad park model name: {f}")
+    pid = int(stem)
+    if pid not in plots:
+        raise SystemExit(f"park model {f} has no plot {pid}")
+    x, y = plots[pid]["c"]
+    rows.append(f'  {json.dumps("#" + stem)}: at({json.dumps("park_" + stem)}, {x}, {y}, 0),\n')
+
 text = (
     "// The hand-made models of London, by landmark or by plot. Written by\n"
     "// tools/blender/london/register.py, so don't edit it by hand. Pure data: no React, no map imports.\n"

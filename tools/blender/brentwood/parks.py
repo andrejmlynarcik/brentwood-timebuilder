@@ -13,6 +13,7 @@ import sys
 import bpy
 from mathutils import Vector
 from shapely.geometry import LineString, Point, Polygon
+from shapely.ops import unary_union
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 BL = os.path.dirname(HERE)
@@ -24,13 +25,14 @@ kit.KX, kit.KY = 69200, 110540  # Brentwood's metres per degree
 from kit import BASE, House, axes, export, tidy  # noqa: E402
 from lowpoly import Model  # noqa: E402
 from parks_osm import OSM  # noqa: E402
+from parks_groups import GROUPS, OSM_GROUPS  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 KX, KY = 69200, 110540
 
 COLS = {**BASE,
         "Leaf": "4f7a3a", "Leaf2": "6a8f45", "Leaf3": "829544", "LeafDk": "3a5e30", "Conifer": "2d5035", "Trunk": "5a4332",
-        "Path": "ccb994", "PathDk": "ab9a78", "Tarmac": "585c5f", "BayLine": "eceade", "Pitch": "5f8e46",
+        "Path": "ccb994", "PathDk": "ab9a78", "RedPath": "9d766c", "Tarmac": "585c5f", "BayLine": "eceade", "Pitch": "5f8e46",
         "PitchDk": "4e7b3a", "PitchLine": "f1efe4", "PlayBark": "9b7c55", "PlayRed": "ad5340", "PlayBlue": "3d6d95", "PlayYellow": "d5b13d",
         "Wood": "7d5b39", "WoodDk": "5c4329", "Water": "4b7c93", "WaterEdge": "86a1a6", "Fence": "3b4144",
         "Hedge": "3d6836", "Timber": "8d6943", "TimberDk": "60462c", "Brick": "9a5e48", "Roof": "575e64",
@@ -49,6 +51,19 @@ BUILDINGS = {
     37065703: {"style": "visitor", "sign": "THORNDON COUNTRY PARK"},
     141227286: {"style": "toilets", "sign": "WC"},
     1450782751: {"style": "cricket", "sign": "SOUTH WEALD CRICKET CLUB"},
+    # Other Brentwood-area councils' parks
+    388151520: {"style": "cafe", "sign": "BEDFORDS PARK"},
+    521226719: {"style": "cafe", "sign": "INGREBOURNE VALLEY"},
+    669523112: {"style": "cafe", "sign": "LAKEVIEW PALACE"},
+    # The Regent's Park, Hyde Park, Hampstead Heath, Kensington Gardens and Victoria Park
+    370498328: {"style": "bandstand"},   # Broad Walk bandstand
+    370493616: {"style": "bandstand"},   # Holme Green bandstand
+    329654765: {"style": "bandstand"},   # Parliament Hill bandstand (Hampstead Heath)
+    313489055: {"style": "bandstand"},   # The Band Stand (Kensington Gardens)
+    170048482: {"style": "cafe", "sign": "THE HUB"},         # The Hub, Regent's Park
+    1199528801: {"style": "cafe", "sign": "BOATHOUSE"},      # Boathouse, Regent's Park
+    221542793: {"style": "cafe", "sign": "THE HUB"},         # The Hub, Victoria Park
+    848919158: {"style": "toilets", "sign": "WC"},           # Regent's Park toilets
 }
 
 
@@ -264,6 +279,63 @@ def pitch(h, q, sport):
             h.lid("Path", Polygon(inner), 0.076 - d)
         bar(h, "Fence", (c.x - u.x * 3.2 + v.x * (wide * 0.32), c.y - u.y * 3.2 + v.y * (wide * 0.32), 0.45),
             (c.x + u.x * 3.2 + v.x * (wide * 0.32), c.y + u.y * 3.2 + v.y * (wide * 0.32), 0.45), 0.07, 0.07)
+        return
+    if sport in ("tennis", "padel"):
+        flat(h, "PlayBlue" if sport == "padel" else "PitchDk", q, 0.075)
+        c, u, long, wide = axes(q)
+        v = type(u)((-u.y, u.x))
+
+        def pt(s, t):
+            p = c + u * s + v * t
+            return (p.x, p.y)
+
+        flat(h, "PitchLine", LineString(q.exterior).buffer(0.07), 0.09)
+        wl = lambda a, b, w=0.06: flat(h, "PitchLine", LineString([a, b]).buffer(w / 2, cap_style=2), 0.09)
+        for f in (-0.32, 0.32):
+            wl(pt(-long / 2, wide * f), pt(long / 2, wide * f))
+        wl(pt(-long * 0.32, -wide * 0.32), pt(long * 0.32, -wide * 0.32))
+        wl(pt(-long * 0.32, wide * 0.32), pt(long * 0.32, wide * 0.32))
+        wl(pt(0, -wide * 0.32), pt(0, wide * 0.32))
+        a, b = pt(0, -wide / 2 + 0.15), pt(0, wide / 2 - 0.15)
+        h.prism("Fence", list(LineString([a, b]).buffer(0.04, cap_style=2).exterior.coords)[:-1], 0.05, 0.55)
+        for p in (a, b):
+            bar(h, "Fence", (p[0], p[1], 0), (p[0], p[1], 0.95), 0.08, 0.08)
+        return
+    if sport in ("cricket", "cricket_nets"):
+        flat(h, "Pitch", q, 0.075)
+        flat(h, "PitchLine", LineString(q.exterior).buffer(0.08), 0.09)
+        c, u, long, wide = axes(q)
+        v = type(u)((-u.y, u.x))
+
+        def pt(s, t):
+            p = c + u * s + v * t
+            return (p.x, p.y)
+
+        half = min(11.0, long * 0.3)
+        flat(h, "Path", Polygon([pt(-half, -1.6), pt(half, -1.6), pt(half, 1.6), pt(-half, 1.6)]), 0.085)
+        for s in (-min(10.0, long * 0.27), min(10.0, long * 0.27)):
+            g = pt(s, 0)
+            for t in (-0.11, 0.0, 0.11):
+                bar(h, "White", (g[0] + v.x * t, g[1] + v.y * t, 0), (g[0] + v.x * t, g[1] + v.y * t, 0.72), 0.04, 0.04)
+            bar(h, "White", (g[0] - v.x * 0.13, g[1] - v.y * 0.13, 0.72), (g[0] + v.x * 0.13, g[1] + v.y * 0.13, 0.72), 0.03, 0.03)
+        return
+    if sport in ("rugby", "rugby_union"):
+        flat(h, "Pitch", q, 0.075)
+        flat(h, "PitchLine", LineString(q.exterior).buffer(0.1), 0.093)
+        c, u, long, wide = axes(q)
+        v = type(u)((-u.y, u.x))
+
+        def pt(s, t):
+            p = c + u * s + v * t
+            return (p.x, p.y)
+
+        for s in (0.0, -long * 0.22, long * 0.22):
+            flat(h, "PitchLine", LineString([pt(s, -wide / 2), pt(s, wide / 2)]).buffer(0.05, cap_style=2), 0.09)
+        for sgn in (-1, 1):
+            gx, gy = pt(sgn * (long / 2 + 1.0), 0)
+            for t in (-2.8, 2.8):
+                bar(h, "White", (gx + v.x * t, gy + v.y * t, 0), (gx + v.x * t, gy + v.y * t, 4.4), 0.14, 0.14)
+            bar(h, "White", (gx - v.x * 2.8, gy - v.y * 2.8, 3.0), (gx + v.x * 2.8, gy + v.y * 2.8, 3.0), 0.12, 0.12)
         return
     # football / soccer / generic grass pitch: mown stripes, boundary, halfway line, centre circle, boxes, goals
     n = max(3, int(long / 7))
@@ -503,6 +575,41 @@ def building(h, q, spec):
         main = max(h.walls(q), key=lambda w: w.len)
         h.pane("TimberDk", main, main.len * 0.4, main.len * 0.6, 0, 2.1, 0.07)
         h.pane("Sign", main, main.len * 0.3, main.len * 0.7, 2.15, 2.55, 0.1)
+    elif style == "cafe":
+        # park café / kiosk: light rendered walls, wide glazed serving front, shallow pitched roof
+        pavilion(h, q, eave=3.0, wall="Cream", roof="Roof", glass="Glass", sign=spec.get("sign"), windows=True)
+        main = max(h.walls(q), key=lambda w: w.len)
+        s0, s1 = main.len * 0.14, main.len * 0.86
+        h.pane("Frame", main, s0, s1, 1.05, 2.5, 0.14)
+        h.pane("Glass", main, s0 + 0.1, s1 - 0.1, 1.15, 2.4, 0.18)
+        n = max(2, int((s1 - s0) / 1.7))
+        for i in range(1, n):
+            s = s0 + (s1 - s0) * i / n
+            h.pane("TimberDk", main, s - 0.05, s + 0.05, 1.15, 2.4, 0.21)
+        h.pane("TimberDk", main, s0, s1, 2.5, 2.62, 0.22)
+    elif style == "bandstand":
+        # octagonal timber bandstand with a pointed roof, as seen on the Broad Walk (Street View)
+        cc = q.centroid
+        r = min(max(q.bounds[2] - q.bounds[0], q.bounds[3] - q.bounds[1]) / 2, 5.5)
+        ph = math.pi / 8
+        h.prism("Stone", ngon(8, r * 1.08, cc.x, cc.y, ph), 0, 0.45)
+        h.prism("Wood", ngon(8, r, cc.x, cc.y, ph), 0.45, 0.6)
+        corners = []
+        for i in range(8):
+            a = ph + i * math.pi / 4
+            px, py = cc.x + r * 0.94 * math.cos(a), cc.y + r * 0.94 * math.sin(a)
+            corners.append((px, py))
+            bar(h, "Cream", (px, py, 0.6), (px, py, 3.1), 0.16, 0.16)
+        for i in range(8):
+            p0, p1 = corners[i], corners[(i + 1) % 8]
+            bar(h, "Cream", (p0[0], p0[1], 1.35), (p1[0], p1[1], 1.35), 0.09, 0.1)
+            bar(h, "Cream", (p0[0], p0[1], 0.85), (p1[0], p1[1], 0.85), 0.06, 0.06)
+        ring = [(cc.x + r * 1.05 * math.cos(ph + i * math.pi / 4), cc.y + r * 1.05 * math.sin(ph + i * math.pi / 4), 3.1) for i in range(8)]
+        ring2 = [(cc.x + r * 1.18 * math.cos(ph + i * math.pi / 4), cc.y + r * 1.18 * math.sin(ph + i * math.pi / 4), 3.38) for i in range(8)]
+        h.loft("Cream", ring, ring2)
+        apex = 3.38 + r * 0.95
+        h.cone("Roof", [(cc.x + (px - cc.x) * 1.18, cc.y + (py - cc.y) * 1.18, 3.38) for px, py in corners], (cc.x, cc.y, apex))
+        bar(h, "Iron", (cc.x, cc.y, apex - 0.15), (cc.x, cc.y, apex + 0.95), 0.1, 0.1)
     elif style == "cricket":
         pavilion(h, q, eave=3.0, wall="Cream", roof="Roof", glass="Glass", sign=spec.get("sign"), windows=True)
         # green-painted timber veranda posts and fascia along the long side
@@ -523,15 +630,9 @@ def building(h, q, spec):
 
 
 # --------------------------------------------------------------------------- park assembly
-def draw_park(pid, p):
-    poly = tidy(kit.lonlat([p["g"]], p["c"]), 0.35)
-    c = p["c"]
-    h = House(**COLS)
-
-    def local(pts):
-        return [((x - c[0]) * KX, (y - c[1]) * KY) for x, y in pts]
-
-    feats = OSM.get(pid, [])
+def draw_features(h, poly, local, feats, seed, sign_name=None, wood_cap=190, path_mat="Path"):
+    """Draw the mapped features of a park inside its outline `poly` (local metres)."""
+    clip = poly.buffer(1.5)
     # paths first (ground level), then surfaces
     for f in feats:
         if f["k"] != "path":
@@ -539,9 +640,10 @@ def draw_park(pid, p):
         pts = local(f["p"])
         if len(pts) < 2:
             continue
-        w = {"track": 2.8, "steps": 1.8, "cycleway": 2.4}.get(f.get("t") or "", 1.5)
+        t = f.get("t") or ""
+        w = {"track": 2.8, "steps": 1.8, "cycleway": 2.4, "service": 3.0}.get(t, 1.5)
         line = LineString(pts).buffer(w / 2, cap_style=2, join_style=2)
-        flat(h, "Path" if f.get("t") != "tarmac" else "Tarmac", line.intersection(poly.buffer(1.5)), 0.065)
+        flat(h, "Tarmac" if t == "service" else path_mat, line.intersection(clip), 0.065)
     for f in feats:
         k = f["k"]
         if k in ("parking", "water", "pitch", "playground", "wood"):
@@ -551,7 +653,7 @@ def draw_park(pid, p):
                     q = q.buffer(0)
             except Exception:
                 continue
-            qs = [x for x in parts(q.intersection(poly.buffer(1.5)))]
+            qs = [x for x in parts(q.intersection(clip))]
             if not qs:
                 continue
             for q in qs:
@@ -561,7 +663,6 @@ def draw_park(pid, p):
                     flat(h, "Tarmac", q, 0.055)
                     cc, uu, long, wide = axes(q)
                     vv = type(uu)((-uu.y, uu.x))
-                    # white parking bays along both long sides
                     across = min(wide, 11.0)
                     step = 2.6
                     n = int((long - 1.2) / step)
@@ -582,25 +683,28 @@ def draw_park(pid, p):
                 elif k == "pitch":
                     pitch(h, q, f.get("s") or "")
                 elif k == "playground":
-                    play_area(h, q, seed=pid * 13 + f.get("id", 1))
+                    play_area(h, q, seed=seed * 13 + (f.get("id") or 1) % 100000)
                 elif k == "wood":
-                    dens = 150 if q.area > 8000 else 105
-                    cnt = max(5, min(170, int(q.area / dens)))
-                    scatter_trees(h, pid * 31 + f.get("id", 1), q, cnt, spacing=math.sqrt(q.area / cnt) * 0.5,
-                                  hmin=7.0, hmax=13.0, rmin=2.4, rmax=4.2, conifer=0.15)
-    # woodland parcels that carry no separate wood polygon inside the plot
-    if pid in WOODED_PLOTS and not any(f["k"] == "wood" for f in feats):
-        inner = poly.buffer(-2.5, join_style=2)
-        if inner.area > 400:
-            cnt = max(12, min(230, int(inner.area / 330)))
-            scatter_trees(h, pid * 17, inner, cnt, spacing=math.sqrt(inner.area / cnt) * 0.46,
-                          hmin=8.0, hmax=14.5, rmin=2.8, rmax=4.8, conifer=0.22)
+                    if q.area < 90:
+                        # a small mapped tree clump or single tree canopy
+                        pt = q.representative_point()
+                        u = (seed + (f.get("id") or 1)) % 5
+                        tree(h, pt.x, pt.y, 8.5 + u * 0.9, 3.0 + u * 0.3, ("Leaf", "Leaf2", "Leaf3", "LeafDk")[u % 4], u == 4, seed=seed + u)
+                    else:
+                        dens = 170 if q.area > 8000 else 110
+                        cnt = max(5, min(wood_cap, int(q.area / dens)))
+                        scatter_trees(h, seed * 31 + (f.get("id") or 1) % 100000, q, cnt, spacing=math.sqrt(q.area / cnt) * 0.5,
+                                      hmin=7.0, hmax=13.0, rmin=2.4, rmax=4.2, conifer=0.15)
     # standalone mapped trees
+    n_tree = 0
     for f in feats:
         if f["k"] == "tree":
+            n_tree += 1
+            if n_tree > 600:
+                break
             (x, y), = local(f["p"])
             if poly.contains(Point(x, y)):
-                tree(h, x, y, 9.5, 3.2, "Leaf2", False, seed=pid)
+                tree(h, x, y, 8.5 + (n_tree % 5) * 0.7, 2.8 + (n_tree % 4) * 0.35, ("Leaf", "Leaf2", "Leaf3", "LeafDk")[n_tree % 4], n_tree % 7 == 0, seed=seed + n_tree)
     # hedges and fences
     for f in feats:
         if f["k"] != "barrier":
@@ -610,13 +714,18 @@ def draw_park(pid, p):
         if t == "hedge":
             line = LineString(pts).buffer(0.55, cap_style=2, join_style=2)
             for q in parts(line.intersection(poly.buffer(1.0))):
-                if q.area > 1.0:
+                if q.area > 1.0 and q.area < 4000:
                     h.solid_block("Hedge", q, 0, 1.5)
                     cap = q.buffer(-0.2)
                     if not cap.is_empty and cap.area > 0.3:
                         h.lid("Hedge", cap, 1.62)
-        elif t == "fence" and len(pts) >= 2 and LineString(pts).length < 220:
+        elif t == "fence" and len(pts) >= 2 and 2 < LineString(pts).length < 220:
             fence(h, pts, height=1.05, mat="Fence")
+        elif t == "wall" and len(pts) >= 2 and 2 < LineString(pts).length < 220:
+            line = LineString(pts).buffer(0.22, cap_style=2, join_style=2)
+            for q in parts(line.intersection(poly.buffer(1.0))):
+                if q.area > 0.2:
+                    h.prism("Stone", list(q.exterior.coords)[:-1], 0, 0.85)
     # mapped buildings that really belong to the park
     for f in feats:
         if f["k"] == "building" and f.get("id") in BUILDINGS:
@@ -625,7 +734,7 @@ def draw_park(pid, p):
                 q = q.buffer(0)
             q = max(parts(q), key=lambda g: g.area)
             w = max(q.bounds[2] - q.bounds[0], q.bounds[3] - q.bounds[1])
-            if w > 60:
+            if w > 80:
                 continue
             building(h, q, BUILDINGS[f["id"]])
     # toilets (mapped as amenity polygon)
@@ -634,6 +743,8 @@ def draw_park(pid, p):
             q = Polygon(local(f["p"]))
             if not q.is_valid:
                 q = q.buffer(0)
+            if q.is_empty:
+                continue
             q = max(parts(q), key=lambda g: g.area)
             if q.area < 400:
                 building(h, q, {"style": "toilets", "sign": "WC"})
@@ -644,53 +755,117 @@ def draw_park(pid, p):
             if not q.is_valid:
                 q = q.buffer(0)
             cc = q.representative_point()
-            # timber archway over the trail entrance plus carved trail sign
             for s in (-1.1, 1.1):
                 bar(h, "WoodDk", (cc.x + 0.6 * s, cc.y, 0), (cc.x + 0.6 * s, cc.y, 2.6), 0.18, 0.18)
             bar(h, "Wood", (cc.x - 0.95, cc.y, 2.55), (cc.x + 0.95, cc.y, 2.55), 0.2, 0.22)
             wall = h.wall((cc.x - 0.95, cc.y + 0.12), (cc.x + 0.95, cc.y + 0.12))
             h.pane("Wood", wall, 0.02, 1.88, 2.18, 2.52, 0.0)
             h.text(wall, 0.95, 2.24, 0.2, "GRUFFALO TRAIL", "Letters", 0.03, most=1.78)
-            # carved wooden character posts along the mapped trail edge
             ring = list(q.exterior.coords)
-            k = 0
             for i in range(0, len(ring), max(1, len(ring) // 5)):
                 px, py = ring[i]
                 bar(h, "Wood", (px, py, 0), (px, py, 1.15), 0.3, 0.3)
                 h.cone("WoodDk", [(px + 0.22 * math.cos(a), py + 0.22 * math.sin(a), 1.15) for a in (0, 1.57, 3.14, 4.71)], (px, py, 1.55))
-                k += 1
-    # entrance/site notice boards where the park has a named entrance: at the end of the longest path
-    if pid in (31321, 60373, 27931):
-        pts = [line for line in (local(f["p"]) for f in feats if f["k"] == "path") if len(line) >= 2 and poly.contains(Point(line[0]))]
-        if pts:
-            line = max(pts, key=lambda l: LineString(l).length)
-            a, b = line[0], line[-1]
+    # entrance/site notice board at the mapped entrance (start of the longest mapped path)
+    if sign_name:
+        cand = [line for line in (local(f["p"]) for f in feats if f["k"] == "path" and (f.get("t") or "") not in ("service", "steps"))
+                if len(line) >= 2 and poly.contains(Point(line[0])) and poly.contains(Point(line[1]))]
+        if cand:
+            line = max(cand, key=lambda l: LineString(l).length)
+            a, b = line[0], line[1]
             ang = math.atan2(b[1] - a[1], b[0] - a[0])
-            name = {31321: "THORNDON COUNTRY PARK", 60373: "KING GEORGE'S PLAYING FIELDS", 27931: "WARLEY PLAYING FIELDS"}[pid]
-            sign_post(h, a[0], a[1], ang, name, w=2.4, ht=1.15, z=0.95)
+            sign_post(h, a[0], a[1], ang, sign_name, w=2.6, ht=1.2, z=0.95)
+
+
+SIGN_NAMES = {31321: "THORNDON COUNTRY PARK", 60373: "KING GEORGE'S PLAYING FIELDS", 27931: "WARLEY PLAYING FIELDS"}
+
+
+def draw_park(pid, p):
+    poly = tidy(kit.lonlat([p["g"]], p["c"]), 0.35)
+    c = p["c"]
+    h = House(**COLS)
+
+    def local(pts):
+        return [((x - c[0]) * KX, (y - c[1]) * KY) for x, y in pts]
+
+    feats = OSM.get(pid, [])
+    draw_features(h, poly, local, feats, seed=pid, sign_name=SIGN_NAMES.get(pid))
+    # woodland parcels that carry no separate wood polygon inside the plot
+    if pid in WOODED_PLOTS and not any(f["k"] == "wood" for f in feats):
+        inner = poly.buffer(-2.5, join_style=2)
+        if inner.area > 400:
+            cnt = max(12, min(230, int(inner.area / 330)))
+            scatter_trees(h, pid * 17, inner, cnt, spacing=math.sqrt(inner.area / cnt) * 0.46,
+                          hmin=8.0, hmax=14.5, rmin=2.8, rmax=4.8, conifer=0.22)
+    return h, poly
+
+
+def draw_group(name, g, plots_by_id):
+    """One GLB for a whole named park made of several mapped plots, anchored at its main plot centre."""
+    mainp = plots_by_id[g["main"]]
+    c = mainp["c"]
+    kx = 69300 if g.get("city") == "london" else KX
+    h = House(**COLS)
+
+    def local(pts):
+        return [((x - c[0]) * kx, (y - c[1]) * KY) for x, y in pts]
+
+    pieces = []
+    for pid in g["plots"]:
+        p = plots_by_id.get(pid)
+        if not p:
+            continue
+        q = Polygon(local(p["g"]))
+        if not q.is_valid:
+            q = q.buffer(0)
+        for r in parts(q):
+            if r.area > 2:
+                pieces.append(r)
+    poly = unary_union(pieces)
+    feats = OSM_GROUPS.get(name, [])
+    draw_features(h, poly, local, feats, seed=g["main"], sign_name=g.get("sign"), wood_cap=230, path_mat=g.get("path", "Path"))
+    for pid in g.get("wood", []):
+        p = plots_by_id.get(pid)
+        if not p:
+            continue
+        q = Polygon(local(p["g"]))
+        if not q.is_valid:
+            q = q.buffer(0)
+        inner = q.buffer(-2.5, join_style=2)
+        if inner.area > 400:
+            cnt = max(12, min(180, int(inner.area / 360)))
+            scatter_trees(h, pid * 17, inner, cnt, spacing=math.sqrt(inner.area / cnt) * 0.46,
+                          hmin=8.0, hmax=14.5, rmin=2.8, rmax=4.8, conifer=0.2)
     return h, poly
 
 
 def main():
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     out = args[0] if args else os.path.join(REPO, "public", "models")
-    only = {int(a) for a in args[1:] if a.isdigit()}
+    only = set(args[1:])
     os.makedirs(out, exist_ok=True)
 
-    plots = {}
-    for f in os.listdir(os.path.join(REPO, "public", "data", "tiles")):
-        if not f.endswith(".json") or f == "index.json":
-            continue
-        d = json.load(open(os.path.join(REPO, "public", "data", "tiles", f), encoding="utf8"))
-        for p in d.get("plots", []):
-            if p.get("k") == "park" and (p.get("id") in OSM or p.get("id") in WOODED_PLOTS):
-                plots[p["id"]] = p
+    def load_plots(folder):
+        found = {}
+        if not os.path.isdir(folder):
+            return found
+        for f in os.listdir(folder):
+            if not f.endswith(".json") or f == "index.json":
+                continue
+            d = json.load(open(os.path.join(folder, f), encoding="utf8"))
+            for p in d.get("plots", []):
+                if p.get("k") == "park":
+                    found[p["id"]] = p
+        return found
+
+    bw = load_plots(os.path.join(REPO, "public", "data", "tiles"))
+    ld = load_plots(os.path.join(REPO, "public", "data", "london", "tiles"))
     built = 0
-    for pid in sorted(plots):
-        p = plots[pid]
-        if only and pid not in only:
-            continue
+    for pid in sorted(bw):
+        p = bw[pid]
         if not (OSM.get(pid) or pid in WOODED_PLOTS):
+            continue
+        if only and ("GROUPS" in only or str(pid) not in only):
             continue
         bpy.ops.wm.read_factory_settings(use_empty=True)
         try:
@@ -705,6 +880,25 @@ def main():
             import traceback
             traceback.print_exc()
             print("FAIL park", pid, e)
+    allplots = {**bw, **ld}
+    for name in GROUPS:
+        g = GROUPS[name]
+        if only and "GROUPS" not in only and name not in only and str(g["main"]) not in only:
+            continue
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        try:
+            h, poly = draw_group(name, g, allplots)
+            if len(h.bm.faces) == 0:
+                print("SKIP group", name)
+                continue
+            stem = ("lo_park_" if g.get("city") == "london" else "park_") + str(g["main"])
+            export(h, stem, allplots[g["main"]]["c"], out, GLOW_ON)
+            print("OK group", name, stem)
+            built += 1
+        except Exception as e:
+            import traceback
+            traceback.print_exc()
+            print("FAIL group", name, e)
     print("built", built)
 
 

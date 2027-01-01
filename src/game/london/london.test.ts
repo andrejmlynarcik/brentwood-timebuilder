@@ -136,10 +136,12 @@ describe("London", () => {
 
   it("has a file for every model, standing on its plot, and every model is reachable in the game", () => {
     expect(Object.keys(LONDON_MODELS).filter((k) => !k.startsWith("#")).sort()).toEqual(LANDMARKS.map((l) => l.id).sort());
-    expect(Object.keys(LONDON_MODELS).filter((k) => k.startsWith("#"))).toHaveLength(271);
+    // 271 public buildings, pubs and theatres plus the five named London parks (Hyde Park,
+    // The Regent's Park, Kensington Gardens, Hampstead Heath and Victoria Park).
+    expect(Object.keys(LONDON_MODELS).filter((k) => k.startsWith("#"))).toHaveLength(276);
     for (const [key, m] of Object.entries(GLB_MODELS)) {
       expect(existsSync(`public${m.url}`), m.url).toBe(true);
-      expect(m.url, key).toMatch(/^\/models\/lo_(pub_|tavern_|th_)?[a-z0-9]+\.glb$/);
+      expect(m.url, key).toMatch(/^\/models\/lo_(pub_|tavern_|th_|park_)?[a-z0-9]+\.glb$/);
       // 8-10 Moorgate (key #2158518) is one model over plots 2158518 and 2158520, so it stands at
       // the centroid of the two plots, not at the centre of the first alone.
       if (key === "#2158518")
