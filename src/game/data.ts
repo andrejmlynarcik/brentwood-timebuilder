@@ -5,6 +5,7 @@ import { withPub } from "./pubs";
 import { withFood } from "./food";
 import { withFuel } from "./fuel";
 import { withGarage } from "./garages";
+import { withWaste } from "./waste";
 import { landmarkById } from "./landmarks";
 import type { TileId } from "./grid";
 import type { PackedLamps } from "./lamps";
@@ -102,7 +103,11 @@ export function cityFrom(
 ): CityData {
   const plots = raw.plots.map((p, id) =>
     withFood(
-      withFuel(withDealer(withGarage(withPub({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h })))),
+      withFuel(
+        withDealer(
+          withWaste(withGarage(withPub({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h }))),
+        ),
+      ),
     ),
   );
   return {

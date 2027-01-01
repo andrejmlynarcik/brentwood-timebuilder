@@ -241,8 +241,8 @@ function Services(props: ServicesProps) {
         })}
       </ul>
       <p className="mt-3 text-xs text-muted-foreground">
-        Schools, surgeries, hospitals, council depots, fire, police and ambulance stations you build
-        on the map each give one free team.
+        Schools, surgeries, hospitals, council depots, waste and recycling companies, fire, police
+        and ambulance stations you build on the map each give one free team.
       </p>
       <CycleLanes {...props} />
     </>

@@ -249,7 +249,7 @@ Tick all of these before calling a town finished.
 - [ ] **All pubs** modelled, on the high street or not **[Andrej]**
 - [ ] **All car repair garages** listed as businesses and modelled **[Andrej]**
 - [ ] **The local football clubs**, in their real leagues **[Andrej]**
-- [ ] Car dealerships, petrol stations and drive-thrus to buy
+- [ ] Car dealerships, petrol stations, drive-thrus and waste companies to buy
 - [ ] Real bus, tram and train lines through it **[Andrej]**
 - [ ] Landmarks that follow section 5 **[Andrej]**
 - [ ] Schools, police, fire, ambulance and hospital buildings under a name the council recognises (section 9)
@@ -264,6 +264,7 @@ Map listings are full of closed firms and people's home addresses. List a busine
 | --------------- | ---------------------- | --------------------------------------- | ----------------------------------------------- |
 | Pubs            | Overture places        | CAMRA's pub register                    | `src/game/pubs.ts`                              |
 | Garages         | `tools/osm/garages.py` | gov.uk list of active MOT test stations | `src/game/garages.ts`                           |
+| Waste and recycling | Overture / OpenStreetMap | Environment Agency permits, council pages, company sites | `src/game/waste.ts` (Bratislava in `places.ts`) |
 | Dealerships     | `tools/osm/dealers.py` | Auto Trader, AA Cars and similar        | `src/game/dealers.ts`                           |
 | Petrol stations | Overture               | The government's Fuel Finder prices     | `src/game/fuel.ts`                              |
 | Drive-thrus     | Overture               | The chain's own page says it has a lane | `src/game/food.ts`                              |
@@ -332,7 +333,8 @@ The player takes over a building's shop, picks a price level, hires staff and re
 - Taking over costs 1.5 × what the building cost. Two refits cost 2 × and 3 ×, and raise capacity to 1.4 and 1.8. Half the money comes back when it is let again.
 - Income = customers served × spend − stock − wages. Customers served is the smaller of those who come and those the staff can serve.
 - Each kind of business has its own crowd, so garages and shops don't compete for customers. **[Choice]**
-- An unnamed shop can open as any ordinary trade. Garages, dealers, petrol stations, drive-thrus and bakeries need their own site.
+- An unnamed shop can open as any ordinary trade. Garages, dealers, petrol stations, drive-thrus, waste and recycling companies and bakeries need their own site.
+- Waste and recycling companies collect contracts from homes and businesses at a regular charge. Each one you build also gives the council one free garbage team, like a council depot.
 
 | `TUNING` | Customer spends | Goes on stock | Served per worker a day | Wage a day |
 | -------- | --------------- | ------------- | ----------------------- | ---------- |
@@ -341,6 +343,7 @@ The player takes over a building's shop, picks a price level, hires staff and re
 | `dealer` | 10,000          | 96%           | 1                       | 120        |
 | `fuel`   | 40              | 90%           | 60                      | 40         |
 | `drive`  | 9               | 40%           | 30                      | 40         |
+| `waste`  | 175             | 45%           | 5                       | 110        |
 
 ### Transport
 
@@ -368,7 +371,7 @@ Figures are in `COUNCIL` and `SERVICES` in `src/game/council.ts`. **[Andrej]** a
 
 - The base score is 22. Enough shops add up to 8, green space up to 6, cycle lanes up to 8, and football 0.7 for each level of the best club. Each pound of tax above 12 costs 1.6 points.
 - If garbage isn't paid for, it stays and stinks, and drives residents and shoppers away. **[Andrej]**
-- A real service building gives one free team. It is recognised **by name** through `building` in `SERVICES`, which knows English names only. Give each school site one named building, so that it counts once. **[Tech]**
+- A real service building gives one free team. It is recognised **by name** through `building` in `SERVICES`, which knows English names only. Give each school site one named building, so that it counts once. A waste or recycling company plot (`waste.ts`) also gives the garbage service one free team once built. **[Tech]**
 
 ### Cycle lanes
 

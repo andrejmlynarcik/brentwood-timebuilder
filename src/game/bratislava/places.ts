@@ -416,6 +416,12 @@ export const BRATISLAVA_BAKERIES: Record<number, string> = {
   1011855: "Cukráreň Rím",
 };
 
+/** Waste collection and recycling companies (odpadové hospodárstvo). */
+export const BRATISLAVA_WASTE: Record<number, string> = {
+  1042099: "OLO",
+  1071421: "Špep likvidácia odpadu",
+};
+
 /** Petrol stations, each on its canopy, or on its shop where the map has no canopy. */
 export const BRATISLAVA_FUEL: Record<number, string> = {
   1005153: "AS 24",

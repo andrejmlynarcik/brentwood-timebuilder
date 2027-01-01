@@ -4,6 +4,7 @@ import {
   Car,
   CarTaxiFront,
   Fuel,
+  Recycle,
   Sandwich,
   Hammer,
   MapPin,
@@ -61,7 +62,8 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
   const dealers = running("dealer");
   const stations = running("fuel");
   const drives = running("drive");
-  const others = garages + dealers + stations + drives;
+  const wastes = running("waste");
+  const others = garages + dealers + stations + drives + wastes;
   const crowd = (b: Business) => Math.round(books.crowds[b].wanted).toLocaleString("en-GB");
   const lines = BUS_ROUTES.map((r) => ({ r, stops: openStops(r, holdings.tiles) }));
   const inReach = lines.filter(({ r, stops }) => stops > 0 || holdings.buses[r.no]);
@@ -174,12 +176,14 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
                 ` ${count(Math.round(books.crowds.fuel.come), "driver")} a day fill up, and your petrol ${stations === 1 ? "station has" : "stations have"} room for ${crowd("fuel")}.`}
               {drives > 0 &&
                 ` ${count(Math.round(books.crowds.drive.come), "car")} a day stop for a meal, and your ${drives === 1 ? "drive-thru has" : "drive-thrus have"} room for ${crowd("drive")}.`}
+              {wastes > 0 &&
+                ` ${count(Math.round(books.crowds.waste.come), "contract")} a day need waste collected, and your ${wastes === 1 ? "waste company has" : "waste companies have"} room for ${crowd("waste")}.`}
             </p>
             {books.shops.length === 0 ? (
               <Note>
                 You do not run any shops yet. Build a shop, a car repair garage, a car dealership, a
-                petrol station or a drive-thru, then tap it on the map to buy the business from its
-                tenant.
+                petrol station, a drive-thru or a waste and recycling company, then tap it on the map
+                to buy the business from its tenant.
               </Note>
             ) : (
               <ul className="mt-4 space-y-2">
@@ -197,6 +201,8 @@ export default function Portfolio({ game, nameOf, onShop, onTile, onRank, say, o
                           <Fuel className="size-5" />
                         ) : r.plot.drive ? (
                           <Sandwich className="size-5" />
+                        ) : r.plot.waste ? (
+                          <Recycle className="size-5" />
                         ) : (
                           <Store className="size-5" />
                         )

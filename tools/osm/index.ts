@@ -9,6 +9,7 @@ import { withDealer } from "../../src/game/dealers";
 import { withFood } from "../../src/game/food";
 import { withFuel } from "../../src/game/fuel";
 import { withGarage } from "../../src/game/garages";
+import { withWaste } from "../../src/game/waste";
 import { withBoat } from "../../src/game/boats";
 import { withPub } from "../../src/game/pubs";
 import { tileColRow, tileIdAt } from "../../src/game/grid";
@@ -51,7 +52,11 @@ const inTile = <T>(items: T[], at: (t: T) => LL) => {
 const basePlots = inTile(
   base.plots.map((p, id) =>
     withFood(
-      withFuel(withDealer(withGarage(withPub({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h })))),
+      withFuel(
+        withDealer(
+          withWaste(withGarage(withPub({ ...p, id, h: landmarkById(p.lm)?.height ?? p.h }))),
+        ),
+      ),
     ),
   ),
   (p) => p.c,
@@ -104,7 +109,13 @@ const tiles = files.map((id): TileInfo => {
   const plots = [
     ...(basePlots.get(id) ?? []),
     ...file.plots.map((p) =>
-      withLandmark(withFood(withFuel(withDealer(withGarage(withBoat(withPub(withName(p)))))))),
+      withLandmark(
+        withFood(
+          withFuel(
+            withDealer(withWaste(withGarage(withBoat(withPub(withName(p)))))),
+          ),
+        ),
+      ),
     ),
   ];
   const count = (k: Plot["k"]) => plots.filter((p) => p.k === k).length;

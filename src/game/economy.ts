@@ -96,6 +96,16 @@ export const TUNING = {
     wage: 40, // pounds a day
     cars: { passersBy: 400, perPerson: 1 }, // cars a day in the whole town that stop for a meal
   },
+  /** Waste and recycling companies: regular collection contracts, low margins after disposal. */
+  waste: {
+    contractsPerM2: 0.03, // contracts a day a waste company attracts, by floor area
+    leastM2: 250, // a small depot still runs a collection round
+    spend: 175, // pounds a contract pays at normal prices
+    disposalShare: 0.45, // share of that spent on disposal, landfill tax and fuel
+    servedPerStaff: 5, // contracts one collector can serve in a day
+    wage: 110, // pounds a day
+    contracts: { passersBy: 60, perPerson: 0.12 }, // contracts a day in the whole town
+  },
   /** How much of the rent on shops, offices and the like follows how full the homes are. */
   tenantShare: 0.5,
   shoppers: { passersBy: 1000, perPerson: 5, perBus: 400, perTrain: 2500 },
@@ -133,6 +143,7 @@ export type Trade =
   | "dealer"
   | "fuel"
   | "drive"
+  | "waste"
   | "bakery"
   | "services"
   | "goods";
@@ -199,6 +210,11 @@ export const TRADES: Record<Trade, TradeInfo> = {
     hint: "Drivers here go for the cheap menu, and won't wait in a long queue.",
     appeal: { low: 1.9, normal: 1, high: 0.5 },
   },
+  waste: {
+    label: "Waste and recycling",
+    hint: "Households and businesses switch hauliers when the price is wrong.",
+    appeal: { low: 1.4, normal: 1, high: 0.6 },
+  },
   bakery: {
     label: "Bakery",
     hint: "Neighbours here come for warm rolls, and more of them when the rolls are cheap.",
@@ -237,11 +253,21 @@ const TRADE_WORDS: [Trade, RegExp][] = [
   ],
 ];
 /** The kinds of business there are. Each has a crowd of customers that the others don't share. */
-export const BUSINESSES = ["shop", "garage", "dealer", "fuel", "drive"] as const;
+export const BUSINESSES = ["shop", "garage", "dealer", "fuel", "drive", "waste"] as const;
 export type Business = (typeof BUSINESSES)[number];
-type Sort = Pick<Plot, "garage" | "dealer" | "fuel" | "drive">;
+type Sort = Pick<Plot, "garage" | "dealer" | "fuel" | "drive" | "waste">;
 export const businessOf = (p: Sort): Business =>
-  p.garage ? "garage" : p.dealer ? "dealer" : p.fuel ? "fuel" : p.drive ? "drive" : "shop";
+  p.garage
+    ? "garage"
+    : p.dealer
+      ? "dealer"
+      : p.fuel
+        ? "fuel"
+        : p.drive
+          ? "drive"
+          : p.waste
+            ? "waste"
+            : "shop";
 
 export const tradeOf = (p: Pick<Plot, "n" | "pub" | "bakery"> & Sort): Trade => {
   const b = businessOf(p);
@@ -286,6 +312,13 @@ export const CUSTOMERS: Record<Business, Customers> = {
     perM2: TUNING.drive.carsPerM2,
     leastM2: 0,
     stockShare: TUNING.drive.foodShare,
+    price: PRICE_FACTOR,
+  },
+  waste: {
+    ...TUNING.waste,
+    perM2: TUNING.waste.contractsPerM2,
+    leastM2: TUNING.waste.leastM2,
+    stockShare: TUNING.waste.disposalShare,
     price: PRICE_FACTOR,
   },
 };
@@ -477,6 +510,8 @@ export function tally(
     if (p.k === "park") t.parkArea += p.a;
     const service = p.lm === "school" ? "school" : p.k === "park" ? null : serviceOf(p.n);
     if (service) t.stations[service]++;
+    // A waste or recycling company the player has built also keeps one garbage team on the road.
+    if (p.waste) t.stations.garbage++;
   }
   return t;
 }
@@ -614,6 +649,7 @@ export function report(
     dealer: { come: from(TUNING.dealer.buyers), wanted: room("dealer") },
     fuel: { come: from(TUNING.fuel.drivers), wanted: room("fuel") },
     drive: { come: from(TUNING.drive.cars), wanted: room("drive") },
+    waste: { come: from(TUNING.waste.contracts), wanted: room("waste") },
   };
   const busyAt = (b: Business) => enough(crowds[b].come, crowds[b].wanted);
   const shops = mine.map(({ shop, plot }) => runShop(plot, shop, busyAt(businessOf(plot))));
