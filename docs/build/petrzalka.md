@@ -184,7 +184,7 @@ bun tools/osm/carparks.ts
 Rerunning `lamps.ts` and `carparks.ts` for Bratislava shifted the bays in the car park in front
 of Strečnianska 18 (tile 8_5), so the red Toyota Yaris Cross in `src/game/parked.ts` and the
 coordinates in `src/game/reservedBays.test.ts` were moved to the new first bay
-([17.102669, 48.104488], heading 93.73°).
+([17.102755, 48.104484], heading 93.73°).
 
 ## Terrace blocks across Petržalka (December 2026, second pass)
 
@@ -269,7 +269,7 @@ podiums) that threw parts of the roof terrace up to 47 m outside the real outlin
 street and neighbouring plots. The whole roof terrace is now laid out in each podium's own
 long-axis frame and scaled to its actual length and width, so it stays inside the outline. All 14
 podium GLBs were rebuilt; Bratislava derived data was rerun (24,462 lamps, 93,635 bays in 4,574
-of 4,908 car parks) and the reserved Yaris bay at Stre?nianska 18 is at [17.102669, 48.104488]
+of 4,908 car parks) and the reserved Yaris bay at Stre?nianska 18 is at [17.102755, 48.104484]
 (heading 93.73).
 
 
@@ -285,3 +285,12 @@ Checked against the latest Google Street View on Budat?nska (viewed January 2027
   windows carrying a set-back white/grey tower of about ten storeys with rows of recessed loggias
   and blue vertical accent strips. The first draft's all-glass generic office with a huge roof
   sign was not this building. Rebuilt `ba_1005262.glb`.
+
+
+## Budat?nska toward Tesco (January 2027)
+The 19 remaining panel-block plots between NB?/Baluarte and OC Gal?ria/Tesco were added to the
+terrace-slab list in `sustekova.py` and built one by one from the captured Street View panoramas:
+1007676, 1007673, 1007671, 1007669, 1007670, 1007672, 1005254, 1005249, 1005261, 1005255,
+1005251, 1005250, 1005239, 1005253, 1005240, 1005313, 1005318, 1005321, 1005324. Registry 2,063
+models; Bratislava data rerun (93,622 bays in 4,574 of 4,908 car parks; reserved Yaris bay at
+[17.102755, 48.104484]).

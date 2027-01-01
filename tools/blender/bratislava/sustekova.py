@@ -52,6 +52,12 @@ for _row in (
 ):
     for _i, _pid in enumerate(_row):
         SLABS[_pid] = _i
+# Budatinska street toward Tesco (January 2027 Street View pass): the remaining panel blocks
+# between NB?/Baluarte and OC Gal?ria / Tesco.
+for _i, _pid in enumerate((1007676, 1007673, 1007671, 1007669, 1007670, 1007672, 1005254, 1005249,
+                           1005261, 1005255, 1005251, 1005250, 1005239, 1005253, 1005240, 1005313, 1005318, 1005321, 1005324)):
+    SLABS.setdefault(_pid, _i)
+
 PODIUMS = {
     1014081: "sustekova_se", 1014079: "sustekova_sw", 1014182: "sustekova_nw_a", 1014183: "sustekova_nw_b",
     1014186: "sustekova_ne",
