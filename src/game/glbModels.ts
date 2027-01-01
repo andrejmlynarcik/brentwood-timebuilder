@@ -8482,6 +8482,92 @@ const BRENTWOOD: Record<string, GlbModel> = {
   "#127495": { url: "/models/ukgov_127495.glb", at: [0.408402, 51.582195], rotation: 0 },
   // Crown Buildings
   "#67951": { url: "/models/ukgov_67951.glb", at: [0.186363, 51.58103], rotation: 0 },
+  // ---- Brentwood-area parks, drawn from Street View and the mapped park features (tools/blender/brentwood/parks.py) ----
+  // South Weald Cricket Club
+  "#23796": { url: "/models/park_23796.glb", at: [0.280062, 51.628733], rotation: 0 },
+  // park
+  "#23801": { url: "/models/park_23801.glb", at: [0.279582, 51.629910], rotation: 0 },
+  // Little Warley Common
+  "#27800": { url: "/models/park_27800.glb", at: [0.301243, 51.590549], rotation: 0 },
+  // Little Warley Common
+  "#27822": { url: "/models/park_27822.glb", at: [0.300586, 51.592482], rotation: 0 },
+  // Warley Gap
+  "#27827": { url: "/models/park_27827.glb", at: [0.300326, 51.595077], rotation: 0 },
+  // Warley Gap
+  "#27846": { url: "/models/park_27846.glb", at: [0.299920, 51.596876], rotation: 0 },
+  // Warley Playing Fields
+  "#27931": { url: "/models/park_27931.glb", at: [0.299928, 51.603621], rotation: 0 },
+  // North Thorndon Country Park
+  "#27932": { url: "/models/park_27932.glb", at: [0.300336, 51.602190], rotation: 0 },
+  // Warley Playing Fields
+  "#28070": { url: "/models/park_28070.glb", at: [0.301918, 51.605083], rotation: 0 },
+  // Little Warley Common
+  "#29698": { url: "/models/park_29698.glb", at: [0.302717, 51.590209], rotation: 0 },
+  // North Thorndon Country Park
+  "#29749": { url: "/models/park_29749.glb", at: [0.306716, 51.598579], rotation: 0 },
+  // Brentwood Acres Park
+  "#29755": { url: "/models/park_29755.glb", at: [0.302693, 51.598904], rotation: 0 },
+  // North Thorndon Country Park
+  "#29759": { url: "/models/park_29759.glb", at: [0.306332, 51.602310], rotation: 0 },
+  // Warley Playing Fields
+  "#29762": { url: "/models/park_29762.glb", at: [0.302689, 51.603715], rotation: 0 },
+  // North Thorndon Country Park
+  "#29768": { url: "/models/park_29768.glb", at: [0.306577, 51.605733], rotation: 0 },
+  // North Thorndon Country Park
+  "#30718": { url: "/models/park_30718.glb", at: [0.314178, 51.594824], rotation: 0 },
+  // North Thorndon Country Park
+  "#30721": { url: "/models/park_30721.glb", at: [0.316269, 51.594318], rotation: 0 },
+  // North Thorndon Country Park
+  "#30735": { url: "/models/park_30735.glb", at: [0.313730, 51.597677], rotation: 0 },
+  // North Thorndon Country Park
+  "#30737": { url: "/models/park_30737.glb", at: [0.310730, 51.598163], rotation: 0 },
+  // North Thorndon Country Park
+  "#30739": { url: "/models/park_30739.glb", at: [0.316259, 51.597689], rotation: 0 },
+  // North Thorndon Country Park
+  "#30749": { url: "/models/park_30749.glb", at: [0.310233, 51.602198], rotation: 0 },
+  // North Thorndon Country Park
+  "#31303": { url: "/models/park_31303.glb", at: [0.321261, 51.593810], rotation: 0 },
+  // North Thorndon Country Park
+  "#31307": { url: "/models/park_31307.glb", at: [0.317420, 51.594011], rotation: 0 },
+  // North Thorndon Country Park
+  "#31321": { url: "/models/park_31321.glb", at: [0.321173, 51.597744], rotation: 0 },
+  // North Thorndon Country Park
+  "#31324": { url: "/models/park_31324.glb", at: [0.317398, 51.597750], rotation: 0 },
+  // North Thorndon Country Park
+  "#31336": { url: "/models/park_31336.glb", at: [0.321557, 51.601947], rotation: 0 },
+  // North Thorndon Country Park
+  "#31355": { url: "/models/park_31355.glb", at: [0.323316, 51.605755], rotation: 0 },
+  // North Thorndon Country Park
+  "#32819": { url: "/models/park_32819.glb", at: [0.326625, 51.589880], rotation: 0 },
+  // North Thorndon Country Park
+  "#32841": { url: "/models/park_32841.glb", at: [0.325857, 51.593360], rotation: 0 },
+  // North Thorndon Country Park
+  "#32857": { url: "/models/park_32857.glb", at: [0.325933, 51.597588], rotation: 0 },
+  // North Thorndon Country Park
+  "#32858": { url: "/models/park_32858.glb", at: [0.329743, 51.597543], rotation: 0 },
+  // North Thorndon Country Park
+  "#32872": { url: "/models/park_32872.glb", at: [0.325993, 51.602379], rotation: 0 },
+  // North Thorndon Country Park
+  "#32874": { url: "/models/park_32874.glb", at: [0.329704, 51.601692], rotation: 0 },
+  // North Thorndon Country Park
+  "#32891": { url: "/models/park_32891.glb", at: [0.325529, 51.605838], rotation: 0 },
+  // North Thorndon Country Park
+  "#34732": { url: "/models/park_34732.glb", at: [0.331726, 51.597716], rotation: 0 },
+  // North Thorndon Country Park
+  "#34746": { url: "/models/park_34746.glb", at: [0.332236, 51.601070], rotation: 0 },
+  // King George's Playing Fields
+  "#56978": { url: "/models/park_56978.glb", at: [0.163738, 51.586952], rotation: 0 },
+  // King George's Playing Fields
+  "#60373": { url: "/models/park_60373.glb", at: [0.166697, 51.584409], rotation: 0 },
+  // Warley Hall Wood
+  "#115472": { url: "/models/park_115472.glb", at: [0.308887, 51.576583], rotation: 0 },
+  // Warley Hall Wood
+  "#115487": { url: "/models/park_115487.glb", at: [0.307390, 51.577658], rotation: 0 },
+  // Warley Hall Wood
+  "#116654": { url: "/models/park_116654.glb", at: [0.310215, 51.575786], rotation: 0 },
+  // Warley Hall Wood
+  "#116656": { url: "/models/park_116656.glb", at: [0.310783, 51.574164], rotation: 0 },
+  // ---- end Brentwood-area parks
 };
 export const GLB_MODELS = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_MODELS, london: LONDON_MODELS });
 
