@@ -15,6 +15,8 @@ export interface Model {
   beams?: THREE.BufferGeometry;
   /** A whole vehicle with one texture, whose alpha says where the paint is: see carModels.ts. */
   skin?: { geometry: THREE.BufferGeometry; map: THREE.Texture };
+  /** People, who all share one picture. */
+  people?: THREE.BufferGeometry;
   /** Colours every part of a copy, not only the paint. */
   tintAll?: boolean;
 }
@@ -1068,76 +1070,6 @@ const REGULAR_CAB: CarShape = {
     add.trim("#f5c518", ...add.pair([2.05, 0.66, 0.925], [0.3, 0.22, 0.02]));
   },
 };
-
-/** Swing angles of the limbs in the four frames of the stride: [left leg, right leg, left arm, right arm]. */
-const WALK_FRAMES: [number, number, number, number][] = [
-  [0.52, -0.42, -0.5, 0.42],
-  [0.08, -0.08, -0.1, 0.1],
-  [-0.42, 0.52, 0.42, -0.5],
-  [-0.08, 0.08, 0.1, -0.1],
-];
-const SKIN = "#d9a17a";
-const HAIR = "#3b2d22";
-const TROUSERS = "#27313d";
-const SHOE = "#1c1d1f";
-
-/** A box hanging from a pivot at `at` and swung about it (positive swings the foot or hand forward). */
-function limb(at: V3, size: V3, angle: number, drop = 0): THREE.BufferGeometry {
-  return new THREE.BoxGeometry(size[0], size[1], size[2])
-    .translate(0, -size[1] / 2, 0)
-    .rotateZ(angle)
-    .translate(at[0], at[1] - drop, at[2]);
-}
-
-/**
- * A person walking, in one of the four frames of the stride (0: left leg forward, 1: passing,
- * 2: right leg forward, 3: passing). Legs and arms swing from the hips and shoulders, the shoe
- * and hand follow the end of each limb, and the body rises a little on the passing frames.
- * The coat, shoulders and sleeves take the walker's colour (paint); trousers, shoes, hands, head
- * and hair are trim. About 1.72 m tall, facing +X.
- */
-export function buildWalker(frame = 0): Model {
-  const [legL, legR, armL, armR] = WALK_FRAMES[((frame % 4) + 4) % 4]!;
-  const hip = 0.9;
-  const shoulder = 1.43;
-  const bob = frame % 2 === 1 ? 0.025 : 0;
-  const leg = (z: number, a: number) => limb([0, hip, z], [0.17, 0.84, 0.16], a);
-  const shoe = (z: number, a: number) => limb([0.055, hip - 0.76, z], [0.27, 0.1, 0.155], a, 0.05);
-  const sleeve = (z: number, a: number) =>
-    limb([0, shoulder + bob, z], [0.115, 0.54, 0.115], a, 0.2);
-  const hand = (z: number, a: number) =>
-    limb([0, shoulder + bob, z], [0.075, 0.11, 0.075], a, 0.72);
-  const coat = [
-    block([0, 1.06 + bob, 0], [0.25, 0.34, 0.38]), // coat skirt
-    block([0, 1.31 + bob, 0], [0.27, 0.22, 0.43]), // chest
-    block([0, 1.44 + bob, 0], [0.25, 0.06, 0.46]), // shoulders
-    sleeve(0.275, armL),
-    sleeve(-0.275, armR),
-  ];
-  const trim = [
-    coloured(leg(0.105, legL), TROUSERS),
-    coloured(leg(-0.105, legR), TROUSERS),
-    coloured(shoe(0.105, legL), SHOE),
-    coloured(shoe(-0.105, legR), SHOE),
-    coloured(hand(0.275, armL), SKIN),
-    coloured(hand(-0.275, armR), SKIN),
-    coloured(new THREE.CylinderGeometry(0.05, 0.055, 0.1, 8).translate(0, 1.5 + bob, 0), SKIN),
-    coloured(
-      new THREE.SphereGeometry(0.112, 10, 8).scale(1.06, 1, 0.95).translate(0.012, 1.615 + bob, 0),
-      SKIN,
-    ),
-    coloured(
-      new THREE.SphereGeometry(0.12, 10, 6, 0, Math.PI * 2, 0, Math.PI * 0.55)
-        .scale(1.04, 1.02, 1)
-        .translate(0, 1.62 + bob, 0),
-      HAIR,
-    ),
-  ];
-  return {
-    paint: mergeGeometries(coat.map((g) => coloured(g, "#ffffff"))),
-    trim: mergeGeometries(trim),
-  };
-}
 
 export const CAB_MODELS = [
   {
