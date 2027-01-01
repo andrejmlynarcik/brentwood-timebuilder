@@ -87,6 +87,17 @@ export async function loadTransport(): Promise<Transport | null> {
   return null;
 }
 
+/** The Underground lines in the open air, if this city has any (tools/osm/underground.py). */
+export async function loadUnderground(): Promise<RailwayData[]> {
+  if (CITY.id === "bratislava") return [];
+  try {
+    const res = await fetchWarm(`/${CITY.data}/underground.json`);
+    return res.ok ? ((await res.json()) as RailwayData[]) : [];
+  } catch {
+    return []; // decoration, like the rest of the traffic
+  }
+}
+
 export interface Raw {
   roads: [number, [number, number][], string?][];
   rail: [number, number][][];
