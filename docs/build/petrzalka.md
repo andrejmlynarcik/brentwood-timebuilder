@@ -287,6 +287,13 @@ Checked against the latest Google Street View on Budat?nska (viewed January 2027
   sign was not this building. Rebuilt `ba_1005262.glb`.
 
 
+## Budat?nska toward Tesco (January 2027)
+The 19 remaining panel-block plots between NB?/Baluarte and OC Gal?ria/Tesco were added to the
+terrace-slab list in `sustekova.py` and built one by one from the captured Street View panoramas:
+1007676, 1007673, 1007671, 1007669, 1007670, 1007672, 1005254, 1005249, 1005261, 1005255,
+1005251, 1005250, 1005239, 1005253, 1005240, 1005313, 1005318, 1005321, 1005324. Registry 2,079 models; Bratislava data rerun (93,604 bays in 4,574 of 4,908 car parks; reserved Yaris bay at
+[17.102669, 48.104488]).
+
 ## Additional terrace slabs and AAA AUTO (January 2027)
 The terrace generator in `sustekova.py` was extended to 17 more mapped address plots: Bohrova 3/5
 (1005834, 1005832), Blagoevova 22/24 (1015416, 1015424), Fedinova 2/4 (1008040), Gessayova 43

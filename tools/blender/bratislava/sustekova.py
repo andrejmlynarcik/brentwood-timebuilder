@@ -52,6 +52,10 @@ for _row in (
 ):
     for _i, _pid in enumerate(_row):
         SLABS[_pid] = _i
+    for _i, _pid in enumerate(_row):
+        SLABS[_pid] = _i
+
+
 # More Petr?alka terrace slabs requested by Andrej (January 2027), mapped from the OSM address
 # points to their plot ids. Znievska 13/15/17/19 are already the 1007732/36/41/45 row above.
 for _row in (
