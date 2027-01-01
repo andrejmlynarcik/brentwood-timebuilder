@@ -12,6 +12,7 @@ import sys
 
 import bpy
 from mathutils import Vector
+from shapely.geometry.polygon import orient
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
@@ -23,7 +24,8 @@ from sustekova import COLOURS as SCOLS, GLOW, hsh, plot_shape  # noqa: E402
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 OUT = os.path.join(REPO, "public", "models")
 ONLY = None
-COLS = {**SCOLS, "Accent": "d98a4a", "Cafe": "6d4c3d", "Canvas": "e9e1d0", "GlassBlue": "9db8c6", "Board": "f4f1e9"}
+COLS = {**SCOLS, "Accent": "d98a4a", "Cafe": "6d4c3d", "Canvas": "e9e1d0", "GlassBlue": "9db8c6", "Board": "f4f1e9",
+        "NbuBlue": "1f3d6b", "NbuBlueDk": "162d4d", "NbuBlueLt": "2e5a94"}
 GLOW_ON = {**GLOW, "Letters": 0.16}
 
 # plot id -> (kind, name / extra)
@@ -129,97 +131,151 @@ def low_block(h, s, name="", z=None):
 
 
 def baluarte(h, s):
-    """Café Baluarte at Budatínska 75: a low glazed café pavilion with a dark fascia and name, canvas
-    awning, pavement terrace with tables, chairs and parasols under the panel blocks."""
+    """Cafe Baluarte at Budatinska 75, from the 2026 Street View on Budatinska: a compact
+    single-storey kiosk pavilion with a dark flat roof and overhang, a dark fascia band with green
+    BALUARTE CAFE letters, a rust-brown vertical-slat side wall with a small notice board and a
+    white-framed kiosk front with windows, service hatch and glass door. The cream awning and
+    parasol terrace of the first draft are not there."""
     p = plan(s, least=0.2)
-    Z = 3.6
-    h.shell("Wall", p, 0, Z)
+    Z = 3.25
+    h.shell("Cafe", p, 0, Z)
     walls = h.walls(p)
+    main = max(walls, key=lambda q: q.len)
     for w in walls:
-        if w.len < 1.0:
+        if w.len < 0.8:
             continue
-        h.pane("Plinth", w, 0, w.len, 0, 0.3, 0.06)
-        h.pane("Frame", w, 0.25, w.len - 0.25, 0.4, Z - 0.75, 0.06)
-        h.pane("ShopCool", w, 0.4, w.len - 0.4, 0.55, Z - 0.9, 0.09)
-        nm = max(2, round(w.len / 1.5))
-        for i in range(nm + 1):
-            s_ = 0.4 + (w.len - 0.8) * i / nm
-            h.pane("Frame", w, s_ - 0.05, s_ + 0.05, 0.55, Z - 0.9, 0.12)
-        h.pane("Cafe", w, 0, w.len, Z - 0.9, Z, 0.16)
-    w = max(walls, key=lambda q: q.len)
-    h.pane("Board", w, w.len * 0.15, w.len * 0.85, Z - 0.72, Z - 0.16, 0.2)
-    h.text(w, w.len / 2, Z - 0.64, 0.42, "BALUARTE", "Cafe", 0.24, most=w.len * 0.62)
-    # canvas awning over the front and the terrace
-    c = p.representative_point()
-    h.face("Canvas", [w.p(0.2, Z - 0.05, 0.15), w.p(w.len - 0.2, Z - 0.05, 0.15), w.p(w.len - 0.2, 2.55, 2.4), w.p(0.2, 2.55, 2.4)], (w.n.x, w.n.y, 0.5))
-    mid = w.o + w.a * (w.len / 2) + w.n * 2.5
-    h.box("Pave", mid.x - 3.4, mid.x + 3.4, mid.y - 1.3, mid.y + 1.3, 0.08, 0.13)
-    for k, (ox, oy) in enumerate(((-2.2, -0.55), (0.0, 0.55), (2.2, -0.45), (2.5, 0.75))):
-        tx, ty = mid.x + ox, mid.y + oy
-        h.prism("Steel", h.ngon(6, 0.05, tx, ty), 0.13, 0.78)
-        h.prism("WoodLt", h.ngon(12, 0.42, tx, ty), 0.78, 0.84)
-        for a in (0.4, 2.2, 4.2):
-            cxx, cyy = tx + 0.75 * math.cos(a), ty + 0.75 * math.sin(a)
-            h.prism("Cafe", h.ngon(8, 0.2, cxx, cyy), 0.13, 0.56)
-            h.prism("WoodDk", h.ngon(8, 0.24, cxx, cyy), 0.56, 0.62)
-    for px, py, col in ((mid.x - 2.7, mid.y - 0.9, "Canvas"), (mid.x + 2.7, mid.y + 0.9, "Accent")):
-        h.prism("Steel", h.ngon(6, 0.04, px, py), 0.13, 2.35)
-        h.cone(col, [(px + 1.25 * math.cos(2 * math.pi * j / 10), py + 1.25 * math.sin(2 * math.pi * j / 10), 2.0) for j in range(10)], (px, py, 2.55))
-    h.lid("Roof", p, Z)
-    h.ring("Trim", p.exterior.coords[:], 0, 0.25, Z - 0.02, Z + 0.42)
+        h.pane("Plinth", w, 0, w.len, 0, 0.35, 0.07)
+        h.pane("Dark", w, 0, w.len, Z - 0.74, Z, 0.14)
+        if w is main:
+            continue
+        # dark brown vertical slats on the side/rear walls
+        k = max(1, round(w.len / 0.4))
+        for i in range(k):
+            s0, s1 = w.len * i / k, w.len * (i + 1) / k
+            h.pane("DoorDk" if i % 2 else "Cafe", w, s0 + 0.025, max(s0 + 0.05, s1 - 0.025), 0.35, Z - 0.76, 0.05 + 0.015 * (i % 2))
+        if w.len > 4.2:
+            h.pane("Trim", w, w.len * 0.32, w.len * 0.68, 1.15, 2.15, 0.12)
+            h.pane("GlassDk", w, w.len * 0.32 + 0.08, w.len * 0.68 - 0.08, 1.23, 2.07, 0.15)
+    # main front: rust-brown slat wall on the left, white kiosk front on the right
+    w = main
+    bw = w.len
+    a0, b0 = 0.15, max(1.8, bw * 0.42)
+    h.pane("Cafe", w, a0, b0, 0.35, Z - 0.76, 0.16)
+    k = max(2, round((b0 - a0) / 0.34))
+    for i in range(1, k):
+        ss = a0 + (b0 - a0) * i / k
+        h.pane("DoorDk", w, ss - 0.024, ss + 0.024, 0.35, Z - 0.76, 0.19)
+    # white notice board / menu on the brown wall
+    n0, n1 = a0 + (b0 - a0) * 0.18, a0 + (b0 - a0) * 0.48
+    h.pane("Board", w, n0, n1, 1.1, 2.05, 0.22)
+    h.pane("SignBlue", w, n0 + 0.12, n1 - 0.12, 1.3, 1.86, 0.25)
+    # white kiosk front
+    kb0, kb1 = b0 + 0.12, bw - 0.15
+    h.pane("Canvas", w, kb0, kb1, 0.35, Z - 0.76, 0.16)
+    if kb1 - kb0 > 3.0:
+        # wide service window on the left and glazed door on the right
+        dw = min(1.1, (kb1 - kb0) * 0.3)
+        h.pane("Frame", w, kb0 + 0.25, kb1 - dw - 0.35, 0.75, 2.35, 0.22)
+        h.pane("GlassDk", w, kb0 + 0.35, kb1 - dw - 0.45, 0.85, 2.25, 0.25)
+        xm = (kb0 + 0.35 + kb1 - dw - 0.45) / 2
+        h.pane("Frame", w, xm - 0.04, xm + 0.04, 0.85, 2.25, 0.28)
+        # serving hatch at the left part
+        h.pane("Dark", w, kb0 + 0.55, kb0 + (kb1 - dw - kb0) * 0.44, 1.3, 2.0, 0.28)
+        # glass door
+        h.pane("Frame", w, kb1 - dw, kb1 - 0.2, 0.35, 2.45, 0.22)
+        h.pane("GlassDk", w, kb1 - dw + 0.1, kb1 - 0.3, 0.45, 2.35, 0.25)
+        h.pane("Steel", w, kb1 - dw * 0.55, kb1 - dw * 0.55 + 0.08, 1.05, 1.45, 0.29)
+    # dark fascia and green BALUARTE CAFE lettering
+    h.pane("Dark", w, 0, bw, Z - 0.78, Z - 0.04, 0.22)
+    h.text(w, bw / 2, Z - 0.69, 0.42, "BALUARTE CAFE", "SignGreen", 0.27, most=min(bw - 0.6, 5.2))
+    # flat dark roof with a small overhang
+    rp = p.buffer(0.55)
+    if rp.is_empty or rp.geom_type != "Polygon":
+        rp = p
+    h.prism("Dark", [tuple(q) for q in list(rp.exterior.coords)[:-1]], Z - 0.22, Z + 0.08)
+    h.ring("Trim", list(p.exterior.coords)[:-1], 0.0, 0.16, Z + 0.08, Z + 0.24)
+
 
 
 def nbu(h, s):
-    """Národný bezpečnostný úrad (Budatínska 30): a modern stone-and-glass office block with
-    vertical fins, entrance canopy, flagpole and the office's name on the front."""
-    p = plan(s, least=0.2)
-    Z = float(s.get("h") or 25.2) - 0.4
-    h.shell("Wall", p, 0, Z)
-    walls = h.walls(p)
-    G = 4.6
-    NF = max(3, round((Z - G) / 3.2))
-    F = (Z - G) / NF
-    for w in walls:
-        if w.len < 1.2:
-            continue
-        h.pane("Plinth", w, 0, w.len, 0, 0.6, 0.07)
-        h.pane("ShopCool", w, 0.4, w.len - 0.4, 0.7, G - 0.7, 0.08)
-        for i in range(1, max(2, round(w.len / 3.4))):
-            s_ = w.len * i / max(2, round(w.len / 4.0))
-            h.pane("Frame", w, s_ - 0.08, s_ + 0.08, 0.7, G - 0.7, 0.11)
-        h.pane("Trim", w, 0, w.len, G - 0.7, G - 0.1, 0.26)
-        for f in range(NF):
-            z0 = G + f * F
-            h.pane("Glass" if f % 2 else "GlassDk", w, 0.35, w.len - 0.35, z0 + 0.7, z0 + F - 0.55, 0.06)
-            nm = max(2, round(w.len / 1.9))
-            for i in range(nm + 1):
-                s_ = 0.35 + (w.len - 0.7) * i / nm
-                h.pane("Frame", w, s_ - 0.05, s_ + 0.05, z0 + 0.65, z0 + F - 0.5, 0.1)
-            h.pane("Wall2", w, 0, w.len, z0, z0 + 0.7, 0.1)
-        for i in range(max(2, round(w.len / 5.5)) + 1):
-            s_ = min(w.len - 0.15, max(0.15, w.len * i / max(2, round(w.len / 5.5))))
-            h.pane("Trim", w, s_ - 0.25, s_ + 0.25, G, Z - 0.4, 0.15)
-        h.pane("Trim", w, 0, w.len, Z - 0.5, Z, 0.2)
-    w = max(walls, key=lambda q: q.len)
-    sc = w.len / 2
-    hw = min(2.6, w.len * 0.16)
-    h.pane("Dark", w, sc - hw, sc + hw, 0.1, 3.6, 0.2)
-    h.pane("GlassBlue", w, sc - hw + 0.25, sc + hw - 0.25, 0.25, 3.45, 0.24)
-    h.pane("Frame", w, sc - 0.07, sc + 0.07, 0.25, 3.45, 0.27)
-    h.pane("Trim", w, sc - hw - 1.4, sc + hw + 1.4, 3.65, 4.1, 1.1)
-    if w.len > 16:
-        wide = min(w.len - 4, 20.0)
-        h.pane("Board", w, sc - wide / 2, sc + wide / 2, Z - 2.3, Z - 1.25, 0.22)
-        h.text(w, sc, Z - 2.16, 0.88, "NÁRODNÝ BEZPEČNOSTNÝ ÚRAD", "SignBlue", 0.28, most=wide - 1.0)
-    h.ring("Trim", p.exterior.coords[:], 0, 0.35, Z - 0.05, Z + 0.6)
-    h.lid("Roof", p, Z)
+    """National Security Authority (Budatinska 30), from the 2026 Street View: a dark-blue panelled
+    three-storey podium with long white-framed ribbon windows, carrying a set-back white/grey
+    apartment-style tower of about ten more storeys with rows of recessed loggias and blue vertical
+    accent strips. The first draft's all-glass generic office with a huge roof sign was not this
+    building."""
+    p = plan(s, least=0.25)
     c, u, long, wide = axes(p)
-    for k, (i, j) in enumerate(((0.2, 0.1), (-0.2, -0.12), (0.0, 0.2))):
-        q = c + u * (long * i) + Vector((-u.y, u.x)) * (wide * j)
-        h.block("Vent", (q.x, q.y), u, 4.0, 2.4, Z, Z + 1.2)
-    fp = c - u * (long * 0.34) + Vector((-u.y, u.x)) * (wide * 0.2)
-    h.box("Metal", fp.x - 0.06, fp.x + 0.06, fp.y - 0.06, fp.y + 0.06, Z, Z + 5.5)
-    h.box("Board", fp.x, fp.x + 1.5, fp.y - 0.02, fp.y + 0.02, Z + 4.5, Z + 5.4)
+    Zp = 10.6
+    Zt = max(37.2, float(s.get("h") or 25.2) + 11.0)
+    # dark blue podium
+    h.shell("NbuBlue", p, 0, Zp)
+    pw = h.walls(p)
+    main = max(pw, key=lambda q: q.len)
+    for w in pw:
+        if w.len < 1.0:
+            continue
+        h.pane("NbuBlueDk", w, 0, w.len, 0, 0.5, 0.07)
+        h.pane("NbuBlueDk", w, 0, w.len, Zp - 0.32, Zp, 0.12)
+        kk = max(1, round(w.len / 2.4))
+        for i in range(1, kk):
+            ss = w.len * i / kk
+            h.pane("NbuBlueDk", w, ss - 0.03, ss + 0.03, 0.5, Zp - 0.32, 0.05)
+        for f, z0 in enumerate((2.0, 4.95, 7.9)):
+            z1 = z0 + 1.55
+            h.pane("Frame", w, 0.3, w.len - 0.3, z0 - 0.08, z1 + 0.08, 0.09)
+            npan = max(2, round((w.len - 0.6) / 3.0))
+            seg = (w.len - 0.6) / npan
+            for i in range(npan):
+                a = 0.3 + i * seg
+                b = a + seg
+                h.pane("ShopCool" if (i + f) % 3 else "GlassBlue", w, a + 0.06, b - 0.06, z0, z1, 0.12)
+            for i in range(1, npan):
+                ss = 0.3 + i * seg
+                h.pane("NbuBlueDk", w, ss - 0.05, ss + 0.05, z0 - 0.05, z1 + 0.05, 0.15)
+    h.lid("Roof", p, Zp)
+    h.ring("Trim", p.exterior.coords[:], 0, 0.26, Zp - 0.05, Zp + 0.45)
+    # set-back white tower on the podium
+    tp = p.buffer(-5.5)
+    if tp.is_empty or tp.geom_type != "Polygon":
+        tp = p.buffer(-2.5)
+    if tp.is_empty or tp.geom_type != "Polygon":
+        tp = p
+    tp = orient(tp, 1.0)
+    h.shell("Wall", tp, Zp, Zt)
+    tw = h.walls(tp)
+    nf = max(7, round((Zt - Zp - 1.0) / 2.75))
+    fh = (Zt - Zp - 0.9) / nf
+    for w in tw:
+        if w.len < 0.8:
+            continue
+        h.pane("Wall2", w, 0, w.len, Zp, Zp + 0.55, 0.07)
+        # blue vertical accent strips near the corners / one side
+        h.pane("NbuBlue", w, 0.0, min(1.5, w.len * 0.2), Zp, Zt - 0.55, 0.1)
+        h.pane("NbuBlue", w, max(0.0, w.len - 1.0), w.len, Zp, Zt - 0.55, 0.1)
+        for f in range(nf):
+            z0 = Zp + 0.7 + f * fh
+            z1 = z0 + fh * 0.62
+            nb = max(2, round(w.len / 4.6))
+            bw = (w.len - 1.2) / nb
+            for i in range(nb):
+                a = 0.6 + i * bw
+                b = a + bw
+                h.pane("Frame", w, a + 0.25, b - 0.25, z0, z1, 0.09)
+                h.pane("GlassDk" if (i + f) % 3 else "Glass", w, a + 0.35, b - 0.35, z0 + 0.1, z1 - 0.08, 0.12)
+                if (i + int(w.len)) % 2 == 0:
+                    h.pane("Wall2", w, a + 0.18, b - 0.18, z0 - 0.08, z0 + 0.28, 0.18)
+                h.pane("Frame", w, (a + b) / 2 - 0.04, (a + b) / 2 + 0.04, z0 + 0.1, z1 - 0.08, 0.15)
+        for s_ in (0.22, w.len - 0.22):
+            h.pane("Trim", w, s_ - 0.17, s_ + 0.17, Zp, Zt - 0.4, 0.2)
+        h.pane("Trim", w, 0, w.len, Zt - 0.55, Zt + 0.05, 0.22)
+    h.lid("Roof", tp, Zt)
+    h.ring("Trim", tp.exterior.coords[:], 0, 0.28, Zt - 0.05, Zt + 0.5)
+    # roof plant and antenna
+    c0 = tp.representative_point()
+    for k, (dx, dy) in enumerate(((-3.2, 2.0), (2.4, -2.0))):
+        h.box("Vent", c0.x + dx - 2.0, c0.x + dx + 2.0, c0.y + dy - 1.3, c0.y + dy + 1.3, Zt, Zt + 1.5)
+    h.box("Metal", c0.x - 0.07, c0.x + 0.07, c0.y - 0.07, c0.y + 0.07, Zt, Zt + 4.2)
+
 
 
 def main():

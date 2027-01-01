@@ -184,7 +184,7 @@ bun tools/osm/carparks.ts
 Rerunning `lamps.ts` and `carparks.ts` for Bratislava shifted the bays in the car park in front
 of Strečnianska 18 (tile 8_5), so the red Toyota Yaris Cross in `src/game/parked.ts` and the
 coordinates in `src/game/reservedBays.test.ts` were moved to the new first bay
-([17.102755, 48.104484], heading 93.73°).
+([17.102669, 48.104488], heading 93.73°).
 
 ## Terrace blocks across Petržalka (December 2026, second pass)
 
@@ -269,5 +269,19 @@ podiums) that threw parts of the roof terrace up to 47 m outside the real outlin
 street and neighbouring plots. The whole roof terrace is now laid out in each podium's own
 long-axis frame and scaled to its actual length and width, so it stays inside the outline. All 14
 podium GLBs were rebuilt; Bratislava derived data was rerun (24,462 lamps, 93,635 bays in 4,574
-of 4,908 car parks) and the reserved Yaris bay at Stre?nianska 18 is at [17.102755, 48.104484]
+of 4,908 car parks) and the reserved Yaris bay at Stre?nianska 18 is at [17.102669, 48.104488]
 (heading 93.73).
+
+
+## Street View review: Baluarte and NBU on Budat?nska (January 2027)
+
+Checked against the latest Google Street View on Budat?nska (viewed January 2027, reference only):
+- **Caf? Baluarte (1007675)** is a compact single-storey kiosk pavilion with a dark flat roof and
+  overhang, a dark fascia with green **BALUARTE CAFE** letters, a rust-brown vertical-slat wall
+  with a white notice board and a white-framed kiosk front with windows, serving hatch and glass
+  door. The cream canvas awning, parasols and table terrace of the first draft are not there and
+  were removed. Rebuilt `ba_1007675.glb`.
+- **NB? (1005262)** is a dark-blue panelled three-storey podium with long white-framed ribbon
+  windows carrying a set-back white/grey tower of about ten storeys with rows of recessed loggias
+  and blue vertical accent strips. The first draft's all-glass generic office with a huge roof
+  sign was not this building. Rebuilt `ba_1005262.glb`.

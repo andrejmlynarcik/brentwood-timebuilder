@@ -19,7 +19,7 @@ import { lampsIn } from "@/game/lamps";
 import { unpackTile } from "@/game/packTile";
 import { previewLand } from "@/game/previewLand";
 import { pickGround, pickTiles, tilesAtZoom, type TileData } from "@/game/tileLoader";
-import { LAST_TOWN_ID, glbModelFor } from "@/game/glbModels";
+import { GLB_PLOT_ALIASES, LAST_TOWN_ID, glbModelFor } from "@/game/glbModels";
 import { tapParts } from "./houses/build";
 import type { HouseLayer } from "./houses/houseLayer";
 import { TRAM } from "@/game/traffic";
@@ -318,6 +318,12 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         /** Plots on tiles loaded later can have a model too; they join the list when drawn. */
         const hasGlb = (p: DrawnPlot): boolean => {
           if (glbPlots.has(p.id)) return true;
+          // A plot covered by another plot's GLB (the other half of 8-10 Moorgate) gets the low
+          // plinth and no ordinary building, so the GLB's entrance is visible and clickable.
+          if (GLB_PLOT_ALIASES[p.id] !== undefined) {
+            glbPlots.add(p.id);
+            return true;
+          }
           const model = p.id > LAST_TOWN_ID ? glbModelFor(p) : undefined;
           if (!model) return false;
           glbPlots.add(p.id);
@@ -1151,8 +1157,10 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           applied.current = want;
           houses?.setBuilt(want);
           street?.showForecourts();
-          for (const { plotId } of glbModels)
-            glbRef.current?.setVisible(plotId, built.has(plotId) || want.has(plotId));
+          for (const { plotId } of glbModels) {
+            const aliasUp = Object.entries(GLB_PLOT_ALIASES).some(([extra, base]) => Number(base) === plotId && (built.has(Number(extra)) || want.has(Number(extra))));
+            glbRef.current?.setVisible(plotId, built.has(plotId) || want.has(plotId) || aliasUp);
+          }
           showHidden();
         };
         const drawLanes = () => set("lanes", laneFeatures());
