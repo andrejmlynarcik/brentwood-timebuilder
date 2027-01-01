@@ -34,7 +34,7 @@ import { BUS_ROUTES, BUS_STOPS, typesOn, type BusRoute } from "@/game/buses";
 import { tileCentre, type TileId } from "@/game/grid";
 import { FORECOURTS, carsForSale } from "@/game/forecourts";
 import { PARKED } from "@/game/parked";
-import { WALK_MOST, createPeople, stepPeople, walkerPoses, type Walker } from "@/game/people";
+import { STRIDE_FRAMES, createPeople, stepPeople, walkerPoses, type Walker } from "@/game/people";
 import { OTHERS, TAXI, bayLines, setCabs, type Taxis } from "@/game/taxis";
 import { ROAD_HALF_M, headAspect, type Aspect } from "@/game/signals";
 import type { Placed, VehicleLayer } from "./vehicleLayer";
@@ -227,6 +227,8 @@ const lifted = (p: Pose, v: Vehicle): Pose & { z: number; climb: number } => {
   stood.set(v, at.z);
   return { ...p, ...at };
 };
+const walkerModel = (who: number, frame: number) => `walker-${who}-${frame}`;
+const SAME_WALKERS = 64; // of one character in one frame of the stride; WALK_MOST share 112
 const PAINT_MAX_M = 0.05;
 const LABEL_MAX_M = 2; // labels are drawn on the ground, so one far below its bus is left out
 
@@ -544,37 +546,27 @@ export function addStreet(
     }
     lotTypes.forEach((t, i) => models?.place(t.id, cars[i] ?? []));
   };
+  let characters = 0; // none until their models have loaded
   /** Pedestrians on the pavements near the view, fewer at night. */
-  const WALK_WEAR = [
-    "#2f4a6a",
-    "#8a2f2f",
-    "#3d6b4a",
-    "#c9a24a",
-    "#5a5f66",
-    "#7a4b8a",
-    "#d97a3a",
-    "#e8e2d4",
-  ];
   const showPeople = () => {
-    if (!models || !sim || !people) return;
+    if (!models || !sim || !people || !characters) return;
     const share = 0.35 + 0.65 * trafficShare(hourOf(getClock()));
     const view = map.getBounds();
     const [mx, my] = [14 / KX, 14 / KY];
     const [w, e] = [view.getWest() - mx, view.getEast() + mx];
     const [s, n] = [view.getSouth() - my, view.getNorth() + my];
     const origin = sim.graph.origin;
-    const lists: Placed[][] = [[], [], [], []];
+    const lists = Array.from({ length: characters }, () =>
+      Array.from({ length: STRIDE_FRAMES + 1 }, (): Placed[] => []),
+    );
     for (const p of walkerPoses(sim.graph, people, share)) {
       const c: LL = [origin[0] + p.m[0] / KX, origin[1] + p.m[1] / KY];
       if (c[0] < w || c[0] > e || c[1] < s || c[1] > n || !isOpen(c)) continue;
-      lists[p.frame]?.push({
-        c,
-        ux: p.ux,
-        uy: p.uy,
-        tint: WALK_WEAR[p.look % WALK_WEAR.length] ?? "#5a5f66",
-      });
+      lists[p.look % characters]?.[p.frame]?.push({ c, ux: p.ux, uy: p.uy });
     }
-    lists.forEach((list, f) => models?.place(`walker-${f}`, list));
+    lists.forEach((frames, who) =>
+      frames.forEach((list, f) => models?.place(walkerModel(who, f), list)),
+    );
   };
   /** One generic shelter at every bus, trolleybus and tram stop near the view, on open land. */
   const showStops = () => {
@@ -696,7 +688,6 @@ export function addStreet(
       layer.addModel("astragtc", m.buildAstraGtc(), PARKED.length);
       layer.addModel("voyager", m.buildVoyager(), PARKED.length);
       layer.addModel("yariscross", m.buildYarisCross(), PARKED.length);
-      for (let f = 0; f < 4; f++) layer.addModel(`walker-${f}`, m.buildWalker(f), WALK_MOST);
       for (const t of m.LOT_CARS) layer.addModel(t.id, t.build(), IN_CAR_PARKS);
       layer.addModel("garbage", m.buildGarbage(), HEAPS);
       layer.addModel("signal", m.buildSignalPost(), allPosts.length);
@@ -717,6 +708,21 @@ export function addStreet(
       showCarParks();
       showLitter();
       layer.setDarkness(dark);
+      // The people come in a file of their own, and the streets don't wait for them.
+      void import("./walkers")
+        .then((w) => w.loadWalkers())
+        .then(({ people: shapes, picture }) => {
+          if (stopped) return;
+          layer.setPeoplePicture(picture);
+          shapes.forEach((frames, who) =>
+            frames.forEach((shape, f) =>
+              layer.addModel(walkerModel(who, f), { people: shape }, SAME_WALKERS),
+            ),
+          );
+          characters = shapes.length;
+          showPeople();
+        })
+        .catch(() => undefined);
     });
 
   const setDarkness = (d: number) => {

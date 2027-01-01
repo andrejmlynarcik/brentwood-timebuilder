@@ -22,6 +22,8 @@ export interface VehicleLayer extends CustomLayerInterface {
   addModel: (id: string, model: Model, max: number) => void;
   /** Places the copies of a model; any earlier copies are replaced. */
   place: (id: string, copies: Placed[]) => void;
+  /** The picture that every model's `people` part is painted with. */
+  setPeoplePicture: (picture: THREE.Texture) => void;
   /** 0 by day, 1 at night: paint dims and lamps come on. */
   setDarkness: (d: number) => void;
 }
@@ -56,7 +58,8 @@ export function createVehicleLayer(
   });
   const beams = glow.clone(); // headlight pools, which daylight hides completely
   beams.opacity = 0;
-  const materials = { paint, glass, trim, lamps, glow, beams };
+  const people = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
+  const materials = { paint, glass, trim, lamps, glow, beams, people };
 
   const o = Mercator.fromLngLat(origin, 0);
   const s = o.meterInMercatorCoordinateUnits();
@@ -89,6 +92,7 @@ export function createVehicleLayer(
           m.dispose();
         }
       for (const m of Object.values(materials)) m.dispose();
+      people.map?.dispose();
       renderer?.dispose();
       renderer = null;
     },
@@ -139,6 +143,10 @@ export function createVehicleLayer(
         if (m.instanceColor) m.instanceColor.needsUpdate = true;
       }
       map.triggerRepaint();
+    },
+    setPeoplePicture(picture) {
+      people.map = picture;
+      people.needsUpdate = true;
     },
     setDarkness(d) {
       sky.intensity = 2.2 * (1 - 0.72 * d);

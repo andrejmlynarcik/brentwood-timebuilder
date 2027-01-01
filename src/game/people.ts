@@ -17,7 +17,7 @@ export interface Walker {
   side: 1 | -1; // which pavement
   off: number; // metres from the middle of the road
   speed: number;
-  look: number; // settles the coat colour
+  look: number; // settles which of the characters this is
   step: number; // metres walked since set off, for the stride frame
 }
 
@@ -26,12 +26,13 @@ export interface WalkerPose {
   ux: number;
   uy: number;
   look: number;
-  /** 0 to 3: the frame of the stride (legs and arms swinging); 1 when standing still. */
+  /** The frame of the stride, from 0; STRIDE_FRAMES when standing still. */
   frame: number;
 }
 
-/** One frame of the stride for each 0.34 m walked: two steps make the four frames. */
-export const STRIDE_FRAME_M = 0.34;
+/** One frame of the stride for each 0.17 m walked: two steps make the eight frames. */
+export const STRIDE_FRAME_M = 0.17;
+export const STRIDE_FRAMES = 8;
 
 /** A small deterministic random number generator, so every device shows the same walkers. */
 function random(seed: number): () => number {
@@ -124,7 +125,8 @@ export function walkerPoses(g: Graph, people: Walker[], share = 1): WalkerPose[]
     const ux = (b[0] - a[0]) / w.len;
     const uy = (b[1] - a[1]) / w.len;
     const d = w.side * w.off;
-    const frame = w.step === 0 ? 1 : Math.floor(w.step / STRIDE_FRAME_M) % 4;
+    const frame =
+      w.step === 0 ? STRIDE_FRAMES : Math.floor(w.step / STRIDE_FRAME_M + w.look) % STRIDE_FRAMES; // not all in step
     out.push({
       m: [a[0] + ux * w.t - uy * d, a[1] + uy * w.t + ux * d],
       ux,
