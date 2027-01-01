@@ -293,7 +293,7 @@ Bratislava's lists are all in `src/game/bratislava/places.ts` and `leagues.ts`; 
 4. Make its folder `src/game/<city>/` with landmarks, facts, leagues, photos and places, and add it to every `ofCity(...)`. TypeScript points out each one that is missing.
 5. Choose the start tiles so that the main street or square lies on land the player owns from the beginning.
 6. Give it generic buildings in its own country's style.
-7. Add it to the `city` check in `tools/account/schema.sql` and in the live account database, or its towns can't be saved online. **[Tech]**
+7. Its towns must sync to the live account from the day it goes live. Add it to the `city` check in `tools/account/schema.sql` (a test fails until you do), make the same change in the live account database once Andrej approves it, and check the live rule afterwards. Merging alone does not change the live database. **[Andrej]**
 8. Copy the tests in `src/game/bratislava/`. They must set `CITY` before importing anything.
 9. Players travel between cities by a flight between the airports, both ways. **[Andrej]**
 
@@ -412,6 +412,7 @@ A business that is only a new sort of shop, such as the bakery, needs a trade in
 - `readSave()` in `src/game/save.ts` reads every older save and drops what no longer fits. A new field needs a default there and a test with an old save. Never change a save key. **[Tech]**
 - Before anything replaces a town, a copy is kept: go through `restoreTowns()` or `keepBeforeReset()`. **[Tech]**
 - Players can save to a file, keep named copies in the browser, and sign in with Google to keep a town online. **[Andrej]**
+- Every new town always syncs to the live account. A new city is not finished until the live database accepts it: see step 7 of [A new city](#a-new-city). **[Andrej]**
 - The browser's save is the one the game runs on. If the town was played on two devices, the player chooses, and the other is kept as a copy. **[Choice]**
 - Accounts use the game's own Supabase project, not Lovable's. Test `tools/account/schema.sql` on a local Postgres, never on the live database. **[Tech]**
 
