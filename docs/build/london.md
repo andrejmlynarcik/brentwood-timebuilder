@@ -75,7 +75,8 @@ December 2026 east to Poplar, Blackwall, Canary Wharf and the Isle of Dogs.
   dealer, garage, fuel, food-drive, pub, boat, plot-name and parked lists (`ofCity` entries are
   empty for London). Roads, rail lines and 11 TfL bus routes, stations, traffic signals, lamps,
   car parks, hidden spots, 97 landmark models, 120 public-building models, 140 theatre models,
-  8-10 Moorgate and the ten pubs round it (368 `lo_*.glb`) are all in place.
+  8-10 Moorgate and the ten pubs round it, five named park models, and 362 hand-built buildings
+  along the main roads of the City of London (735 `lo_*.glb`, 24.9 MB compressed) are all in place.
 
 ## Travel scene
 
@@ -119,8 +120,9 @@ skipping.
 ## Models (`public/models/lo_*.glb`)
 
 **97 landmark models, 120 public-building models, 140 theatre models, 8-10 Moorgate with its
-lobby and 10 City pubs** (368 `lo_*.glb`, 13.3 MB compressed), all drawn from the London tile
-plots and heights with `tools/blender/london/`:
+lobby, 10 City pubs, five named park models and 362 buildings along the City of London's main
+roads** (735 `lo_*.glb`, 24.9 MB compressed), all drawn from the London tile plots and heights
+with `tools/blender/london/`:
 
 - `landmark_specs.py` — which plot/kind/name each of the 97 landmarks uses, bridge centres and
   rotations.
@@ -184,7 +186,8 @@ plots and heights with `tools/blender/london/`:
   above-parapet ribs were removed. Site plans and card plots are unchanged.
 - `skygarden.py` — 20 Fenchurch Street (plot 2165028): see below.
 - `canarywharf.py` — the 13 Canary Wharf and Isle of Dogs models (see below).
-- `register.py` — writes `src/game/london/models.ts` from the specs and plot centres:
+- `city_roads.py` and `city_roads.json` ? the 362 buildings along the City of London main roads as `lo_city_<plot>.glb` (see below).
+- `register.py` ? writes `src/game/london/models.ts` from the specs and plot centres:
   `LONDON_MODELS[id] = { url, at, rotation }`. Bridge landmarks use a riverside plot for their
   card/`at`, while the model itself stands at the bridge centre in `models.ts`.
 
@@ -297,6 +300,64 @@ tile outline and height as `lo_pub_<plot>.glb`, keyed `"#<plot>"` in `models.ts`
   a lantern, a hanging sign on a brass bracket, cornice and parapet, and roof plant. 847-2,314
   triangles, 14-29 KB compressed. Names and styles from OpenStreetMap and the latest Street
   View pictures (reference only).
+
+### Buildings along the City of London's main roads (362 models, `city_roads.py`)
+
+Every unmodelled plot fronting a class-0 main road inside the City of London boundary has its own
+detailed model, `lo_city_<plot>.glb`, keyed `"#<plot>"` in `src/game/london/models.ts` and listed
+with its style, wall/trim/roof/board colours and fascia name in `tools/blender/london/city_roads.json`.
+The set covers 55 named main roads (Fleet Street, Moorgate, Bishopsgate, Cannon Street, Queen
+Victoria Street, London Wall, Cornhill, Eastcheap, Gresham Street, Ludgate Hill, Cheapside, King
+William Street, Leadenhall Street, Upper and Lower Thames Streets, Newgate Street, West Smithfield,
+Middlesex Street, Sun Street, Eldon Street, etc.): **362 plots** after excluding the Monument and
+plots already carrying a landmark, public-building, theatre, pub, park or Moorgate model. Each
+model stands on its real tile outline at the plot centre with rotation 0; the tile heights were
+used except where the Street View showed a taller or lower building (for example The Law Society
+18.5 m and C. Hoare & Co 15 m). The 362 GLBs total **6.4 MB compressed** (6-158 KB each).
+
+The look of every building was checked against the latest Google Street View imagery (viewed
+January 2027, reference only; no Street View or Mapillary picture is saved or shipped) by facing
+each plot from its nearest main-road panorama, then the colours, storeys, roof shape, shopfront
+and visible fascia name were recorded in `city_roads.json`. The main styles are:
+
+- **City stone offices** (112 `office_stone` + 23 `office_glass` + 8 `office_clad` + 18
+  `office_brick`): Portland-stone and grey-stone grid blocks with recessed glazed bays, stone
+  piers and cornices; glass curtain-wall offices with per-bay panes in two blues/teals, mullions,
+  spandrels and roof plant; metal-clad and brick blocks; flat roofs with air-handling units,
+  skylights and roof-top plant rooms.
+- **Stone and brick shop rows** (122 `shop_stone`, 21 `shop_brick`): Portland-stone, stucco or
+  red/stock-brick upper storeys with sash or arched windows, string courses and cornices, over
+  traditional or modern shopfronts with stall risers, big windows, recessed doors, fascia boards
+  and the real names read from the Street View (e.g. Pret A Manger, Leon, Wasabi, Specsavers,
+  HSBC, NatWest, Sainsbury's Local, Greggs, Nando's, Honi Poke, Blank Street Coffee). Unnamed
+  plots have blank fascias rather than invented names.
+- **Pubs and bars** (18 `pub`): red-brick, stone or rendered Victorian and modern pub fronts with
+  dark timber or painted ground storeys, big windows, fascia boards, hanging signs, lanterns and
+  chimneys; includes Ye Olde Cock Tavern, Ye Olde Cheshire Cheese, The Tipperary, The Viaduct
+  Tavern, The Old Bell, The Sugar Loaf, Sweetings, The Bishops Finger, The Counting House, The
+  Astronomer, Woodin's Shades, Red Lion and East India Arms.
+- **Kiosks and small units** (18 `kiosk`): low single-storey kiosks and street units (Krispy
+  Kreme, Black Sheep Coffee, Buns from Home, Piccolo Bar, Snappy Snaps, etc.) on their real
+  small outlines.
+- **Hand-built specials** (12 `special` + 10 churches): The Old Bank of England and C. Hoare & Co
+  (grand stone banks with rusticated arches, giant pilasters and balustrades), The Counting
+  House (stone banking hall with pub front), The Blackfriar (dark brick Arts & Crafts pub),
+  Middle Temple Gatehouse (brick and stone Tudor gateway with battlemented parapet and pointed
+  arch), Prince Henry's Room (jettied timber-framed Tudor front), The Law Society, GPO King
+  Edward's Building, City of London School, Wax Chandlers' Hall, Innholders' Hall, The Mermaid,
+  City of London School's Gothic brick boundary wall, and the City churches of St Magnus the
+  Martyr, St Mary Woolnoth, St Michael Cornhill, St Peter-upon-Cornhill, St Lawrence Jewry, All
+  Hallows on the Wall, St James Garlickhythe, St Thomas the Apostle and St Michael Paternoster
+  Royal (Gothic or classical stone/brick bodies with tracery windows, buttresses or pilasters,
+  battlemented parapets and towers/spires).
+
+Guesses and simplifications: the building outlines are the game's OSM/Overture plots; rear
+elevations, courtyards and interiors are simplified; tiles whose Street View was blocked (for
+example by a bus, van, scaffolding or hoarding) keep the general style and colour of the visible
+storeys rather than an invented sign; the tower positions, exact window counts and some roof
+details of the churches and big offices are approximate summaries of the Street View. The two
+construction hoardings (Red House and 76-80 Bishopsgate / Snow Hill) are modelled as the plain
+shells seen behind them.
 
 ### Canary Wharf and the Isle of Dogs (13 models, `canarywharf.py`)
 
@@ -462,8 +523,8 @@ Building changes:
 - Other buildings in London are drawn by the procedural British house shader from their tile
   outlines, with the architectural-area looks of `londonAreas.ts` (`docs/build/london-looks.md`);
   the 97 landmarks, 120 public buildings (hospitals, health centres, government and civic
-  buildings) and 140 theatres have GLBs, while universities, schools and the remaining ordinary
-  buildings do not.
+  buildings), 140 theatres and the 362 buildings along the City of London's main roads have GLBs,
+  while outer-borough universities, schools and the remaining ordinary buildings do not.
 
 ## Landmarks, stories and photos
 
@@ -521,16 +582,16 @@ file.
 
 ## Tests and checks
 
-- `src/game/london/london.test.ts` (15 tests): city id/save/left-hand traffic, 580-tile grid
+- `src/game/london/london.test.ts` (18 tests): city id/save/left-hand traffic, 580-tile grid
   and reachability, real plot ids from 2,000,000, roads/rail/stations, 97 landmarks on real
   plots with models/cards/photos/stories and no duplicates, unique model files, tile landmark
   counts, 120 public-building models (58 health, 62 government) on their own plots, 140 theatre
-  models on their plots, the four great playhouses' interior nodes, door materials and
-  `INTERIOR_VIEWS` cameras, the ten Moorgate pubs and 8-10 Moorgate's lobby,
-  11 TfL bus routes with stops/drives that plan over the roads, meshopt compression on every
-  GLB (368), the Sky Garden interior node/door materials and camera entry, and the 21 bridges
-  (ordered west to east along the river, each at its bridge centre with a riverside card plot
-  and a bearing rotation).
+  models on their plots, the 362 City main-road building models on their own plots, the four
+  great playhouses' interior nodes, door materials and `INTERIOR_VIEWS` cameras, the ten
+  Moorgate pubs and 8-10 Moorgate's lobby, 11 TfL bus routes with stops/drives that plan over
+  the roads, meshopt compression on every GLB (735), the Sky Garden interior node/door
+  materials and camera entry, and the 21 bridges (ordered west to east along the river, each at
+  its bridge centre with a riverside card plot and a bearing rotation).
 - `Travel.test.tsx`: six city pairs, train vs flight sheet, both directions, single `onEnd`,
   the boarding / journey / offboarding acts and their status lines, the warm-up badge, the
   grace for unfinished map files, and landing on time without Cache Storage.
