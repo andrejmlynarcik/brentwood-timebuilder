@@ -17,8 +17,6 @@ import {
   partPoses,
   vehiclePose,
   roadsNear,
-  buildGraph,
-  type Graph,
   type LL,
   type Pose,
   type RawNetwork,
@@ -28,31 +26,34 @@ import {
   type Vehicle,
 } from "@/game/traffic";
 import { smellOf } from "@/game/council";
-import { roadHeight } from "@/game/bridges";
+import { onGround, roadHeight } from "@/game/bridges";
 import { CITY } from "@/game/city";
 import { CAR_KINDS, PARKABLE, carFor } from "@/game/carFleet";
-import { KERB_BAY_M, type Bay } from "@/game/carParks";
+import { HALF_CAR, KERB_BAY_M, type Bay } from "@/game/carParks";
 import { hourOf, parkedShare, trafficShare } from "@/game/daylight";
 import { BUS_ROUTES, BUS_STOPS, typesOn, type BusRoute } from "@/game/buses";
 import { tileCentre, type TileId } from "@/game/grid";
 import { FORECOURTS, carsForSale } from "@/game/forecourts";
 import { PARKED } from "@/game/parked";
 import {
-  CAR_FREE_OFFSET_M,
   STRIDE_FRAMES,
   WALK_FAR_M,
   WALK_MOST,
   WALK_NEAR_M,
   createCrowd,
   gatherCrowd,
+  moveCrowd,
+  onPlatform,
   stepPeople,
+  waitingAt,
   walkerPoses,
-  type Crowd,
+  type WalkerPose,
 } from "@/game/people";
+import { ROAD_M, buildPavements, zebrasOf, type Pavements, type Street } from "@/game/pavements";
+import { FAST } from "@/game/cycling";
 import { OTHERS, TAXI, bayLines, setCabs, type Taxis } from "@/game/taxis";
 import { SIGN_KINDS, loadSigns, signsIn, type PackedSigns } from "@/game/roadSigns";
-import { ROAD_M } from "./roadModel";
-import { headAspect, type Aspect } from "@/game/signals";
+import { aspectAt, type Aspect, headAspect } from "@/game/signals";
 import type { Placed, VehicleLayer } from "./vehicleLayer";
 import type { Model } from "./vehicleModels";
 import { nearOpen } from "./landLayer";
@@ -231,7 +232,6 @@ function furnish(street: StreetData, lamps: Placed[]) {
   return { fixed, points, lamps };
 }
 
-
 /** True when a platform outline lies on a drivable street (map roads of class 0, 1 or 2).
  * Underground platforms are mapped at street level in OpenStreetMap and must not be drawn
  * as blocks standing on the road. */
@@ -242,12 +242,22 @@ function platformOnRoad(g: LL[], roads: TileData["roads"]): boolean {
   const inside = (x: number, y: number) => {
     let hit = false;
     for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
-      const [xi, yi] = poly[i]!, [xj, yj] = poly[j]!;
+      const [xi, yi] = poly[i]!,
+        [xj, yj] = poly[j]!;
       if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
     }
     return hit;
   };
-  const cross = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number, dx: number, dy: number) => {
+  const cross = (
+    ax: number,
+    ay: number,
+    bx: number,
+    by: number,
+    cx: number,
+    cy: number,
+    dx: number,
+    dy: number,
+  ) => {
     const d1 = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
     const d2 = (bx - ax) * (dy - ay) - (by - ay) * (dx - ax);
     const d3 = (dx - cx) * (ay - cy) - (dy - cy) * (ax - cx);
@@ -257,16 +267,21 @@ function platformOnRoad(g: LL[], roads: TileData["roads"]): boolean {
   for (const [cls, line] of roads) {
     if (cls > 2 || line.length < 2) continue;
     for (let i = 1; i < line.length; i++) {
-      const [x0, y0] = [(line[i - 1]![0] - ox) * KX, (line[i - 1]![1] - oy) * KY] as [number, number];
+      const [x0, y0] = [(line[i - 1]![0] - ox) * KX, (line[i - 1]![1] - oy) * KY] as [
+        number,
+        number,
+      ];
       const [x1, y1] = [(line[i]![0] - ox) * KX, (line[i]![1] - oy) * KY] as [number, number];
       const len = Math.hypot(x1 - x0, y1 - y0);
       const n = Math.max(1, Math.ceil(len));
       for (let k = 1; k <= n; k++) {
-        const x = x0 + ((x1 - x0) * k) / n, y = y0 + ((y1 - y0) * k) / n;
+        const x = x0 + ((x1 - x0) * k) / n,
+          y = y0 + ((y1 - y0) * k) / n;
         if (inside(x, y)) return true;
       }
       for (let j = 0; j < poly.length; j++) {
-        const [ax, ay] = poly[j]!, [bx, by] = poly[(j + 1) % poly.length]!;
+        const [ax, ay] = poly[j]!,
+          [bx, by] = poly[(j + 1) % poly.length]!;
         if (cross(x0, y0, x1, y1, ax, ay, bx, by)) return true;
       }
     }
@@ -314,8 +329,37 @@ const lifted = (p: Pose, v: Vehicle): Pose & { z: number; climb: number } => {
 };
 const walkerModel = (who: number, frame: number) => `walker-${who}-${frame}`;
 const SAME_WALKERS = 64; // of one character in one frame of the stride; WALK_MOST share 112 of them
+const PAVE_AGAIN_M = 120; // how far the view moves before the pavements are worked out again
+const SHELTER_M: LL = [1.65, 0.8]; // half a bus shelter with its sign and bin
+const PLATFORM_M = 1; // the height of a station platform
+/** Names a street by its ends, in network.json as on the tiles. */
+const streetKey = (line: LL[]) =>
+  [line[0]!, line[line.length - 1]!].flatMap((c) => c.map((x) => Math.round(x * 1e6))).join();
 const PAINT_MAX_M = 0.05;
 const LABEL_MAX_M = 2; // labels are drawn on the ground, so one far below its bus is left out
+
+/** The way the road nearest to a stop runs, which its shelter stands along. */
+function streetAt(graph: Traffic["graph"], c: LL): { ux: number; uy: number } {
+  const x = (c[0] - graph.origin[0]) * KX;
+  const y = (c[1] - graph.origin[1]) * KY;
+  let [ux, uy] = [1, 0];
+  let best = Infinity;
+  for (const [from, edge] of roadsNear(graph, [x, y], 25)) {
+    const p = graph.pos[from] as LL;
+    const q = graph.pos[edge.to] as LL;
+    const [dx, dy] = [q[0] - p[0], q[1] - p[1]];
+    const len = Math.hypot(dx, dy);
+    if (len < 0.5) continue;
+    const f = Math.max(0, Math.min(1, ((x - p[0]) * dx + (y - p[1]) * dy) / (len * len)));
+    const d = Math.hypot(p[0] + dx * f - x, p[1] + dy * f - y);
+    if (d < best) {
+      best = d;
+      ux = dx / len;
+      uy = dy / len;
+    }
+  }
+  return { ux, uy };
+}
 
 const lonLat = (origin: LL, m: LL): LL => [origin[0] + m[0] / KX, origin[1] + m[1] / KY];
 
@@ -343,8 +387,11 @@ export function addStreet(
   const { fixed, points } = furnish(street, []);
 
   let sim: Traffic | null = null;
-  /** The people on the pavements, and those on streets without traffic. */
-  const crowds: { graph: Graph; crowd: Crowd }[] = [];
+  const crowd = createCrowd();
+  /** The pavements around the view, and the people who stand waiting there. */
+  let pavements: Pavements | null = null;
+  let waiting: (WalkerPose & { z?: number })[] = [];
+  let busyStreets = new Set<string>(); // those without traffic but with many shops
   // Stop lines on the approach side, and the pack's stripes where people cross.
   const marks: Feature[] = [];
   const paintMarks = ({ signals, origin }: Traffic["graph"]) => {
@@ -628,6 +675,71 @@ export function addStreet(
     }
     PARKABLE.forEach((k, i) => models?.place(lotModel(k.id), cars[i] ?? []));
   };
+  let pavedFor = "";
+  let pavedAt: LL = [0, 0];
+  /** The pavements around a place, made again when it or the land in view has changed enough. */
+  const paveAround = (c: LL): Pavements => {
+    const { graph } = sim as Traffic;
+    const metresTo = ([x, y]: LL) => Math.hypot((x - c[0]) * KX, (y - c[1]) * KY);
+    const key = [...carTiles()].sort().join();
+    if (pavements && key === pavedFor && metresTo(pavedAt) < PAVE_AGAIN_M) return pavements;
+    pavedFor = key;
+    pavedAt = c;
+    const reach = WALK_FAR_M + PAVE_AGAIN_M;
+    const streets: Street[] = [];
+    const add = (cls: number, line: LL[], name?: string) => {
+      if (cls > 2) return;
+      const fast = FAST.test(name ?? "") || (cls === 0 && !name); // as motorways have none
+      const busy = busyStreets.has(streetKey(line));
+      for (const part of onGround(line, cls))
+        for (let i = 1; i < part.length; i++) {
+          const [a, b] = [part[i - 1] as LL, part[i] as LL];
+          const half = Math.hypot((a[0] - b[0]) * KX, (a[1] - b[1]) * KY) / 2;
+          if (metresTo([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]) - half < reach)
+            streets.push({ cls, line: [a, b], fast, busy });
+        }
+    };
+    for (const r of data.roads) add(r.cls, r.line, r.name);
+    const tiles = nearTiles();
+    for (const t of tiles) for (const [cls, line, name] of t.roads) add(cls, line, name);
+    const zebras = zebrasOf(graph).filter((z) => metresTo(z.at) < reach);
+    const spots = new Map<string, LL>(); // both ways of one stop often share a place
+    for (const { c: stop } of BUS_STOPS.values())
+      if (metresTo(stop) < reach)
+        spots.set(`${Math.round(stop[0] * 1e5)}_${Math.round(stop[1] * 1e5)}`, stop);
+    const close = (ring: LL[]) => ring.some((p) => metresTo(p) < reach);
+    const platforms = [...fixed, ...tiles.flatMap((t) => furnishTile(t, data.roads).fixed)]
+      .flatMap(({ properties, geometry: g }) =>
+        properties["b"] === 0 && g.type === "Polygon" ? [g.coordinates[0] as LL[]] : [],
+      )
+      .filter(close);
+    const solid = [
+      ...[data.oldPlots, ...tiles.map((t) => t.plots)].flatMap((plots) =>
+        plots.flatMap((p) => (p.k !== "park" && close(p.g) ? [p.g] : [])),
+      ),
+      // Roads run over the water on bridges, which have no place for people yet.
+      ...[data.water, ...tiles.map((t) => t.water)].flat(),
+      ...platforms,
+      ...[...spots.values()].map((stop) => {
+        const { ux, uy } = streetAt(graph, stop);
+        return rect(stop, ux, uy, ...SHELTER_M);
+      }),
+      ...PARKED.map(({ c: car, heading }) => {
+        const a = (heading * Math.PI) / 180;
+        return rect(car, Math.sin(a), Math.cos(a), ...HALF_CAR);
+      }),
+    ];
+    const now = buildPavements(streets, zebras, graph.origin, solid);
+    if (pavements) moveCrowd(pavements, now, crowd);
+    pavements = now;
+
+    const toM = ([x, y]: LL): LL => [(x - now.origin[0]) * KX, (y - now.origin[1]) * KY];
+    waiting = [
+      ...[...spots.values()].flatMap((stop) => waitingAt(now, toM(stop))),
+      ...platforms.flatMap((g) => onPlatform(g.map(toM)).map((p) => ({ ...p, z: PLATFORM_M }))),
+    ];
+    return now;
+  };
   /** Brings people to the streets around the middle of the view. */
   const gather = () => {
     if (!sim || map.getZoom() < 14.5) return;
@@ -636,20 +748,15 @@ export function addStreet(
     const pixel = (360 * KX) / (512 * 2 ** map.getZoom()); // metres
     const across = Math.max(clientWidth, clientHeight) * pixel;
     const reach = Math.min(WALK_FAR_M, Math.max(WALK_NEAR_M, across * 1.2));
-    let room = WALK_MOST;
-    crowds.forEach(({ graph, crowd }, i) => {
-      const { origin } = graph;
-      const at: LL = [(lng - origin[0]) * KX, (lat - origin[1]) * KY];
-      const most = Math.floor(room / (crowds.length - i)); // what one leaves, the next may have
-      gatherCrowd(graph, crowd, at, reach, (m) => isOpen(lonLat(origin, m)), most);
-      room -= crowd.people.length;
-    });
+    const paved = paveAround([lng, lat]);
+    const at: LL = [(lng - paved.origin[0]) * KX, (lat - paved.origin[1]) * KY];
+    gatherCrowd(paved, crowd, at, reach, (m) => isOpen(lonLat(paved.origin, m)));
     showPeople();
   };
   let characters = 0; // none until their models have loaded
   /** Pedestrians on the pavements near the view, fewer at night. */
   const showPeople = () => {
-    if (!models || !sim || !characters) return;
+    if (!models || !pavements || !characters) return;
     const share = 0.35 + 0.65 * trafficShare(hourOf(getClock()));
     const view = map.getBounds();
     const [mx, my] = [14 / KX, 14 / KY];
@@ -658,12 +765,14 @@ export function addStreet(
     const lists = Array.from({ length: characters }, () =>
       Array.from({ length: STRIDE_FRAMES + 1 }, (): Placed[] => []),
     );
-    for (const { graph, crowd } of crowds)
-      for (const p of walkerPoses(graph, crowd.people, share)) {
-        const c = lonLat(graph.origin, p.m);
-        if (c[0] < w || c[0] > e || c[1] < s || c[1] > n || !isOpen(c)) continue;
-        lists[p.look % characters]?.[p.frame]?.push({ c, ux: p.ux, uy: p.uy });
-      }
+    const draw = ({ m, ux, uy, look, frame, z }: (typeof waiting)[0]) => {
+      const c = lonLat(origin, m);
+      if (c[0] < w || c[0] > e || c[1] < s || c[1] > n || !isOpen(c)) return;
+      lists[look % characters]?.[frame]?.push({ c, ux, uy, ...(z ? { z } : {}) });
+    };
+    const { origin } = pavements;
+    for (const p of walkerPoses(pavements, crowd.people, share)) draw(p);
+    for (const p of waiting) if (p.look % 100 < share * 100) draw(p);
     lists.forEach((frames, who) =>
       frames.forEach((list, f) => models?.place(walkerModel(who, f), list)),
     );
@@ -685,24 +794,7 @@ export function addStreet(
       const key = `${Math.round(c[0] * 1e5)}_${Math.round(c[1] * 1e5)}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      const x = (c[0] - graph.origin[0]) * KX;
-      const y = (c[1] - graph.origin[1]) * KY;
-      let [ux, uy] = [1, 0];
-      let best = Infinity;
-      for (const [from, edge] of roadsNear(graph, [x, y], 25)) {
-        const p = graph.pos[from] as LL;
-        const q = graph.pos[edge.to] as LL;
-        const [dx, dy] = [q[0] - p[0], q[1] - p[1]];
-        const len = Math.hypot(dx, dy);
-        if (len < 0.5) continue;
-        const f = Math.max(0, Math.min(1, ((x - p[0]) * dx + (y - p[1]) * dy) / (len * len)));
-        const d = Math.hypot(p[0] + dx * f - x, p[1] + dy * f - y);
-        if (d < best) {
-          best = d;
-          ux = dx / len;
-          uy = dy / len;
-        }
-      }
+      const { ux, uy } = streetAt(graph, c);
       // The same blue stop sign in both cities, set along the street it serves.
       list.push({ c, ux, uy, tint: "#2f6fb2" });
     }
@@ -931,13 +1023,8 @@ export function addStreet(
   const start = (net: RawNetwork) => {
     if (stopped || sim) return;
     sim = createTraffic(networkFrom(net), { cars: 0, buses: false });
-    if (net.walks?.length) {
-      const graph = buildGraph(
-        networkFrom({ roads: net.walks, signals: [], exits: [], drives: {} }),
-      );
-      crowds.push({ graph, crowd: createCrowd(CAR_FREE_OFFSET_M) });
-    }
-    crowds.push({ graph: sim.graph, crowd: createCrowd() });
+    const walks = networkFrom({ roads: net.walks ?? [], signals: [], exits: [], drives: {} }).roads;
+    busyStreets = new Set(walks.flatMap((r) => (r.cls === 0 ? [streetKey(r.line)] : [])));
     const { signals, origin } = sim.graph;
     paintMarks(sim.graph);
     allPosts = signals.heads.flatMap((h, head) =>
@@ -965,6 +1052,12 @@ export function addStreet(
     cancelAnimationFrame(raf);
   };
 
+  /** Whether the cars at a zebra are held from now until someone is across. */
+  const mayCross = (site: number, seconds: number) => {
+    const { graph, t } = sim as Traffic;
+    const lights = graph.signals.sites[site];
+    return !!lights && [0, seconds].every((s) => aspectAt(lights, 0, t + s) === "red");
+  };
   let last = performance.now();
   let drawn = 0;
   const tick = (now: number) => {
@@ -975,7 +1068,7 @@ export function addStreet(
     const hour = hourOf(getClock());
     const share = trafficShare(hour);
     stepTraffic(sim, dt, share);
-    for (const { graph, crowd } of crowds) stepPeople(graph, crowd.people, dt);
+    if (pavements) stepPeople(pavements, crowd.people, dt, mayCross);
     if (now - drawn < 40 || map.getZoom() < 14.5) return;
     drawn = now;
     showSignals();
