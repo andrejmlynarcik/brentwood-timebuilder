@@ -105,7 +105,7 @@ theatre building** (distinct plot), not one per company.
 
 **London - `tools/blender/london/theatres.py` + `theatres_list.py` (140 models, `lo_th_<plot>.glb`).**
 One model for each distinct theatre plot that has its own building, keyed `"#<plot>"` by
-`register.py` (271 `#`-keyed models now: 120 public buildings, 10 Moorgate pubs, 1 Moorgate and
+`register.py` (299 `#`-keyed models now: 143 public buildings, 10 Moorgate pubs, 1 Moorgate and
 140 theatres). The 24 venues that are only a room inside a host building (theatres in hotels, pubs,
 churches, stations, shops and department stores) stay with their host, and the landmark plots
 (Royal Albert Hall, Royal Festival Hall, Royal Opera House, National Theatre, Globe, Theatre

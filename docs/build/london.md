@@ -75,7 +75,7 @@ December 2026 east to Poplar, Blackwall, Canary Wharf and the Isle of Dogs.
 - London football clubs/leagues (`src/game/london/leagues.ts` is empty), plus the optional
   dealer, garage, fuel, food-drive, pub, boat, plot-name and parked lists (`ofCity` entries are
   empty for London). Roads, rail lines and 11 TfL bus routes, stations, traffic signals, lamps,
-  car parks, hidden spots, 97 landmark models, 120 public-building models, 140 theatre models,
+  car parks, hidden spots, 100 landmark models, 143 public-building models, 140 theatre models,
   8-10 Moorgate and the ten pubs round it (394 `lo_*.glb`) are all in place.
 
 ## Travel scene
@@ -119,7 +119,7 @@ skipping.
 
 ## Models (`public/models/lo_*.glb`)
 
-**100 landmark models, 120 public-building models, 140 theatre models, 8-10 Moorgate with its
+**100 landmark models, 143 public-building models, 140 theatre models, 8-10 Moorgate with its
 lobby and 10 City pubs** (394 `lo_*.glb`, 13.3 MB compressed), all drawn from the London tile
 plots and heights with `tools/blender/london/`:
 
