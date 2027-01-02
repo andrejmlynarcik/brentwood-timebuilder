@@ -139,12 +139,14 @@ describe("London", () => {
 
   it("has a file for every model, standing on its plot, and every model is reachable in the game", () => {
     expect(Object.keys(LONDON_MODELS).filter((k) => !k.startsWith("#")).sort()).toEqual(LANDMARKS.map((l) => l.id).sort());
-    // 271 public buildings, pubs and theatres plus the five named London parks (Hyde Park,
-    // The Regent's Park, Kensington Gardens, Hampstead Heath and Victoria Park).
-    expect(Object.keys(LONDON_MODELS).filter((k) => k.startsWith("#"))).toHaveLength(299);
+    // 294 public buildings (including Greenwich's university courts and high street), pubs and
+    // theatres, the five named London parks (Hyde Park, The Regent's Park, Kensington Gardens,
+    // Hampstead Heath and Victoria Park), and the 362 hand-built buildings along the main roads
+    // of the City of London.
+    expect(Object.keys(LONDON_MODELS).filter((k) => k.startsWith("#"))).toHaveLength(661);
     for (const [key, m] of Object.entries(GLB_MODELS)) {
       expect(existsSync(`public${m.url}`), m.url).toBe(true);
-      expect(m.url, key).toMatch(/^\/models\/lo_(pub_|tavern_|th_|park_)?[a-z0-9]+\.glb$/);
+      expect(m.url, key).toMatch(/^\/models\/lo_(pub_|tavern_|th_|park_|city_)?[a-z0-9]+\.glb$/);
       // 8-10 Moorgate (key #2158518) is one model over plots 2158518 and 2158520, so it stands at
       // the centroid of the two plots, not at the centre of the first alone.
       if (key === "#2158518")
@@ -191,6 +193,23 @@ describe("London", () => {
     }
   });
 
+
+  it("models the buildings along the City of London's main roads on their own plots", () => {
+    const city = Object.entries(GLB_MODELS).filter(
+      ([k, m]) => k.startsWith("#") && m.url.includes("/lo_city_"),
+    );
+    expect(city).toHaveLength(362);
+    for (const [key, m] of city) {
+      const id = Number(key.slice(1));
+      const p = plots.get(id);
+      expect(p, key).toBeDefined();
+      expect(m.url, key).toBe(`/models/lo_city_${id}.glb`);
+      expect(m.at, key).toEqual(p!.c);
+      expect(m.rotation, key).toBe(0);
+      expect(existsSync(`public${m.url}`), key).toBe(true);
+      expect(glbModelFor(withLandmark(p!)), key).toBe(m);
+    }
+  });
 
   it("models all 21 Thames bridges at their bridge centres, turned along the river crossings", () => {
     // every road, rail and foot crossing of the Thames inside the London tiles, west to east
