@@ -375,6 +375,33 @@ describe("Bratislava", () => {
     }
   });
 
+  it("models the remaining roadside objects along Petrzalka's main roads", () => {
+    // Every unmodelled frontage plot along the class-0 main roads in Petrzalka (low garages,
+    // kiosks, shops, houses, offices, panel blocks, the Romanova parking deck and the Mamateyova
+    // passage), built by tools/blender/bratislava/petrzalka_roads.py.
+    const ids = [
+      1000031, 1000034, 1001452, 1001458, 1001461, 1001462, 1001463, 1003196, 1003286, 1003550,
+      1003793, 1003832, 1005183, 1005211, 1005213, 1005358, 1005359, 1005360, 1005362, 1005428,
+      1005456, 1005555, 1005557, 1005571, 1005575, 1005577, 1005580, 1005602, 1005646, 1005676,
+      1005693, 1005702, 1005703, 1005708, 1005790, 1005801, 1005840, 1005880, 1007497, 1007498,
+      1007500, 1007502, 1007560, 1007888, 1007975, 1008032, 1008093, 1008200, 1008201, 1008217,
+      1008272, 1008281, 1008282, 1008318, 1008358, 1010118, 1010119, 1010139, 1010142, 1010165,
+      1010318, 1010338, 1010341, 1010422, 1010601, 1010617, 1010619, 1012044, 1012236, 1012237,
+      1012240, 1012287, 1012288, 1012301, 1012350, 1012466, 1012505, 1013674, 1013740, 1013792,
+      1013794, 1013797, 1013816, 1013828, 1013833, 1013838, 1013839, 1013841, 1013843, 1014050,
+      1014071, 1014090, 1014141, 1014156, 1014187, 1015206, 1015208, 1015279, 1015293, 1015393,
+      1015429, 1015435, 1015494, 1015500,
+    ];
+    expect(ids).toHaveLength(104);
+    for (const id of ids) {
+      expect(plots.has(id), String(id)).toBe(true);
+      const model = GLB_MODELS[`#${id}`];
+      expect(model, String(id)).toBeDefined();
+      expect(model!.url, String(id)).toBe(`/models/ba_${id}.glb`);
+      expect(existsSync(`public${model!.url}`), String(id)).toBe(true);
+    }
+  });
+
   it("has OLO and Špep waste companies that can be bought and run", () => {
     for (const id of Object.keys(BRATISLAVA_WASTE).map(Number)) {
       const p = withWaste(plots.get(id)!);
