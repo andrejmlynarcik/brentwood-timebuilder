@@ -239,6 +239,7 @@ Lights stand where the map has real signals. Their timings are invented for the 
 ## 7. Street lamps, car parks and other scenery
 
 - **Lamps** never stand in a building, a park, water, a road or on rails. They light every area by a rule, not by chance. **[Andrej]** Gaps are 26 to 32 m among shops, 34 to 45 m in towns and 80 to 120 m in the country, on alternate sides (`src/game/lampPlanner.ts`). **[Choice]**
+- **Every road, junction and lamp post uses the road pack** ("Road Modular"), in every town and every new one. **[Andrej]** It is wrapped along the real streets and needs no files per town (`roadModel.ts`, `tools/roads/build_pack.py`). Its author must stay on the Credits screen. **[Tech]**
 - **Car parks** are full of cars by day and quieter at night. **[Andrej]** About 90% full from 10:00 to 15:00 and 14% in the small hours; at most 900 cars are drawn at once. **[Choice]** Multi-storey and underground car parks are left out.
 - **Cars that never move** are listed in `src/game/parked.ts`. They must not block a road, a building or a lamp.
 - **Lit ornaments on houses** are listed in `src/game/decorations.ts`, not built into the model. They are dark by day and glow at night. **[Andrej]**

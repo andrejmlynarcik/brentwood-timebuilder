@@ -114,11 +114,12 @@ export function flyoverChecks(least: Limits) {
       let triangles = 0;
       let most = 0;
       for (const { solid, edge, road, mask } of buildFlyovers(all).values()) {
-        for (const at of [solid.at, edge, road, mask]) {
+        for (const at of [solid.at, edge.at, road.at, mask]) {
           expect(at.every(Number.isFinite)).toBe(true);
           expect(at.length % 9).toBe(0);
         }
-        const here = (solid.at.length + edge.length + road.length + mask.length) / 9;
+        for (const { at, uv } of [edge, road]) expect(uv.length / 2).toBe(at.length / 3);
+        const here = (solid.at.length + edge.at.length + road.at.length + mask.length) / 9;
         triangles += here;
         most = Math.max(most, here);
       }
