@@ -1161,6 +1161,42 @@ export const LONDON_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 14,
     fact: "The United Kingdom's largest inland fish market moved here from Old Billingsgate in the City in 1982, to a site off Trafalgar Way at the eastern end of the North Dock of the West India Docks.",
   },
+  // Greenwich universities; photo: Wikimedia Commons (File:University_buildings,_Stockwell_Street_(1)_-_geograph.org.uk_-_4276944.jpg)
+  {
+    id: "stockwellstreet",
+    plot: 2228825,
+    name: "University of Greenwich, Stockwell Street",
+    place: "Greenwich",
+    at: [-0.008352, 51.480039],
+    era: "2014",
+    cost: 3500,
+    height: 12,
+    fact: "The University of Greenwich's Stockwell Street building opened in September 2014, designed by Heneghan Peng Architects within the Maritime Greenwich World Heritage Site. It houses the main university library and the schools of architecture, landscape and creative professions behind a limestone facade of alternating wide and narrow bands, and its stepped roof terraces form one of Europe's largest teaching green roofs.",
+  },
+  // Greenwich universities; photo: Wikimedia Commons (File:St_Alfege_Church_2,_Greenwich,_London,_UK_-_Diliff.jpg)
+  {
+    id: "stalfege",
+    plot: 2228688,
+    name: "St Alfege Church",
+    place: "Greenwich",
+    at: [-0.009678, 51.480498],
+    era: "1712 to 1718",
+    cost: 3000,
+    height: 34,
+    fact: "St Alfege Church was rebuilt in 1712-1718 to a design by Nicholas Hawksmoor after the medieval church collapsed in a storm. Its tower and spire rise over the market town centre, and it remembers Alfege, Archbishop of Canterbury, killed in Greenwich in 1012; Thomas Tallis was buried here and Henry VIII is said to have been baptised in the earlier church.",
+  },
+  // Greenwich universities; photo: Wikimedia Commons (File:Old_Royal_Naval_College,_Greenwich_-_geograph.org.uk_-_3826148.jpg)
+  {
+    id: "oldroyalnavalcollege",
+    plot: 2229057,
+    name: "Old Royal Naval College (King William Court)",
+    place: "Greenwich",
+    at: [-0.005822, 51.482604],
+    era: "1696 to 1712",
+    cost: 6000,
+    height: 18,
+    fact: "The Royal Hospital for Seamen at Greenwich was built from 1696 to designs by Christopher Wren, with buildings by Nicholas Hawksmoor and John Vanbrugh, on the site of the Tudor Palace of Placentia. Since 1999 Queen Anne, Queen Mary and King William Courts have housed the University of Greenwich, while Trinity Laban Conservatoire occupies King Charles Court; the Painted Hall and Chapel remain open to the public.",
+  },
   // canarywharf.com/portfolio-and-places/retail and waitrose.com; Wikimedia Commons photo
   // "London - Canada Place at Canary Wharf (1).jpg" by Fred Romero (2002 building, Zeidler
   // Roberts and Chapman Taylor).

@@ -90,7 +90,7 @@ describe("London", () => {
 
   it("has its landmarks on real plots, each with a model, a story and a photo of its own", () => {
     expect(LANDMARKS).toEqual(LONDON_LANDMARKS);
-    expect(LANDMARKS).toHaveLength(125);
+    expect(LANDMARKS).toHaveLength(128);
     expect(new Set(LANDMARKS.map((l) => l.id)).size).toBe(LANDMARKS.length);
     expect(repeats(LONDON_LANDMARKS.map((l) => l.plot))).toEqual([]);
     for (const l of LONDON_LANDMARKS) {
@@ -139,10 +139,11 @@ describe("London", () => {
 
   it("has a file for every model, standing on its plot, and every model is reachable in the game", () => {
     expect(Object.keys(LONDON_MODELS).filter((k) => !k.startsWith("#")).sort()).toEqual(LANDMARKS.map((l) => l.id).sort());
-    // 271 public buildings, pubs and theatres, the five named London parks (Hyde Park,
-    // The Regent's Park, Kensington Gardens, Hampstead Heath and Victoria Park), and the 362
-    // hand-built buildings along the main roads of the City of London.
-    expect(Object.keys(LONDON_MODELS).filter((k) => k.startsWith("#"))).toHaveLength(638);
+    // 294 public buildings (including Greenwich's university courts and high street), pubs and
+    // theatres, the five named London parks (Hyde Park, The Regent's Park, Kensington Gardens,
+    // Hampstead Heath and Victoria Park), and the 362 hand-built buildings along the main roads
+    // of the City of London.
+    expect(Object.keys(LONDON_MODELS).filter((k) => k.startsWith("#"))).toHaveLength(661);
     for (const [key, m] of Object.entries(GLB_MODELS)) {
       expect(existsSync(`public${m.url}`), m.url).toBe(true);
       expect(m.url, key).toMatch(/^\/models\/lo_(pub_|tavern_|th_|park_|city_)?[a-z0-9]+\.glb$/);
@@ -173,7 +174,7 @@ describe("London", () => {
 
   it("models London's hospitals, health centres and government buildings on their own plots", () => {
     const pubs = Object.entries(GLB_MODELS).filter(([k, m]) => k.startsWith("#") && m.url.includes("/lo_pub_"));
-    expect(pubs).toHaveLength(120);
+    expect(pubs).toHaveLength(143);
     for (const [key, m] of pubs) {
       const id = Number(key.slice(1));
       const p = plots.get(id);

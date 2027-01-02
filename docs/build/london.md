@@ -25,7 +25,7 @@ December 2026 east to Poplar, Blackwall, Canary Wharf and the Isle of Dogs.
   `index.ts` adds the British building style (`style: "british"`, see `src/components/game/houses`)
   and left-hand traffic (`hand: 1`).
 - **Files:** `index.json`, `network.json` (45,081 roads, 6,138 signals), `lamps.json` (75,600),
-  `carparks.json` (39,978 bays in 2,833 of 3,030 parks), `search.json` (39,180 names, 125 landmarks, 178 stations),
+  `carparks.json` (39,978 bays in 2,833 of 3,030 parks), `search.json` (39,180 names, 128 landmarks, 178 stations),
   `tiles/*.json`.
 - **East extension (December 2026):** after regenerating the tiles and network for the wider
   box, 16 bus stops that were missing now exist (Poplar, Blackwall, Bow, Deptford Bridge), so
@@ -66,18 +66,19 @@ December 2026 east to Poplar, Blackwall, Canary Wharf and the Isle of Dogs.
 
 ### Not yet in the London data
 
-- London **universities and schools** are still drawn by the ordinary British house shader, now
-  with the architectural-area looks of `londonAreas.ts` (not hand-modelled in a London batch yet).
+- Most London **universities and schools** are still drawn by the ordinary British house shader,
+  now with the architectural-area looks of `londonAreas.ts`; Greenwich's university buildings and
+  high street now have hand-made models (see below).
   The City, West End, Kensington, South Bank, inner boroughs, western riverside, Canary Wharf and
   outer suburbs also give the ordinary London houses and blocks the look of their area; see
   `docs/build/london-looks.md`.
 - London football clubs/leagues (`src/game/london/leagues.ts` is empty), plus the optional
   dealer, garage, fuel, food-drive, pub, boat, plot-name and parked lists (`ofCity` entries are
   empty for London). Roads, rail lines and 11 TfL bus routes, stations, traffic signals, lamps,
-  car parks, hidden spots, 125 landmark models, 120 public-building models, 140 theatre models,
-  8-10 Moorgate and the ten pubs round it, five named park models, Canada Place and all 27 London
-  water boat stops, and 362 hand-built buildings along the main roads of the City of London
-  (763 `lo_*.glb`, 26.7 MB compressed) are all in place.
+  car parks, hidden spots, 128 landmark models, 143 public-building models, 140 theatre models,
+  8-10 Moorgate and the ten pubs round it, five named park models, Canada Place, all 27 London
+  water boat stops, Greenwich's university and high-street models, and 362 hand-built buildings
+  along the main roads of the City of London (789 `lo_*.glb`, 27.6 MB compressed) are all in place.
 
 ## Travel scene
 
@@ -120,12 +121,13 @@ skipping.
 
 ## Models (`public/models/lo_*.glb`)
 
-**125 landmark models (including Canada Place and the 27 London water boat stops), 120
-public-building models, 140 theatre models, 8-10 Moorgate with its lobby, 10 City pubs, five
-named park models and 362 buildings along the City of London's main roads** (763 `lo_*.glb`,
-26.7 MB compressed), all drawn from the London tile plots and heights with `tools/blender/london/`:
+**128 landmark models (including Canada Place, the 27 London water boat stops and Greenwich's
+Stockwell Street, St Alfege and Old Royal Naval College), 143 public-building models, 140 theatre
+models, 8-10 Moorgate with its lobby, 10 City pubs, five named park models and 362 buildings
+along the City of London's main roads** (789 `lo_*.glb`, 27.6 MB compressed), all drawn from the
+London tile plots and heights with `tools/blender/london/`:
 
-- `landmark_specs.py` — which plot/kind/name each of the 125 landmarks uses, bridge centres and
+- `landmark_specs.py` — which plot/kind/name each of the 128 landmarks uses, bridge centres and
   rotations.
 - `theatres_list.py` and `theatres.py` — the 140 London theatre buildings on their own plots
   (seven styles: westend, brick, modern, deco, hall, small, openair; see `docs/build/theatres.md`), keyed
@@ -521,6 +523,16 @@ All 27 passenger water stops inside the London map are now landmarks with models
 
 Each model has a floating pontoon deck on its real footprint, railings, lamps, life rings, a name board, a style-appropriate passenger canopy (barrel arch, pitched tent, enclosed cruise pavilion, flat roof, green-roofed shelters, Tower's domes, or a small canal landing) and a moored River Bus catamaran, river cruiser or narrowboat. Landmark cards sit on the nearest unnamed small riverside plot (like the bridges), with the model standing at the pier itself. All 27 have Wikimedia Commons photos (26 CC BY-SA 2.0 Geograph photos and one public-domain Canary Wharf Pier photo), credited in `src/game/london/photos.ts`; stories were checked against thamesclippers.com, visitbratislava/lod.sk, canal operator pages and local history.
 
+#### Greenwich town centre, high street and universities (January 2027)
+
+`tools/blender/london/greenwich.py` adds hand-made models for Greenwich town centre, all inside tiles 28_3/28_4 and 27_3:
+
+- **Stockwell Street Library and architecture school** (plot 2228825, landmark `stockwellstreet`, `lo_stockwellstreet.glb`): the University of Greenwich's 2014 Heneghan Peng building, with limestone wide/narrow bands, recessed glass bays, projecting angled fins, a porous glazed ground floor, stepped green roof terraces, planters and glass balustrades. Story and design checked against Heneghan Peng, Open House, RIBA Journal, Dezeen and Guardian articles.
+- **St Alfege Church** (plot 2228688, landmark `stalfege`, `lo_stalfege.glb`): Hawksmoor's 1712-1718 Portland-stone church with giant pilasters, round-headed windows, balustrade, pedimented portico, slate roof and a 34 m west tower with clock, belfry, pinnacles and spire.
+- **Old Royal Naval College** (plot 2229057, landmark `oldroyalnavalcollege`, `lo_oldroyalnavalcollege.glb`) and four further university courts as custom public models: Queen Mary Court (`#2229059`), Queen Anne Court (`#2229058`), Dreadnought Building (`#2229055`) and Faculty of Music / King Charles Court (`#2229056`). The Baroque stone blocks have giant pilasters, arched and sash windows, deep cornices, balustraded parapets, a pediment and a stone cupola with lead dome.
+- **Greenwich high street** (23 custom `lo_pub_<plot>.glb` buildings): Greenwich Picturehouse, The Mitre Hotel, Trafalgar Tavern, The Old Brewery, The Ship, Marks & Spencer, Superdrug, Sainsbury's Local, Aldi, Boots, Pret a Manger, Oxfam Bookshop, The Admiral Hardy, Coach and Horses, Bill's, Bar du Musee, Screwfix, ibis London Greenwich and El Alquimista. Each has a real shopfront, fascia sign, upper sash or glazed bays, cornice, slate roof and chimneys (or the style's cinema/picturehouse, tavern, brewery, hotel or modern frontage). Greenwich Theatre was already a custom theatre model (`lo_th_2228884.glb`).
+- **Photos and credits:** Stockwell Street by Stephen Craven (CC BY-SA 2.0), St Alfege by Diliff (CC BY-SA 3.0), Old Royal Naval College by Oliver Dixon (CC BY-SA 2.0), all from Wikimedia Commons.
+
 ### Guesses and simplifications
 
 - Building outlines and most heights come from the Overture tiles; plots often have a generic
@@ -537,13 +549,14 @@ Each model has a floating pontoon deck on its real footprint, railings, lamps, l
   surveyed. The lantern roof and open terrace are approximations of the real crown.
 - Other buildings in London are drawn by the procedural British house shader from their tile
   outlines, with the architectural-area looks of `londonAreas.ts` (`docs/build/london-looks.md`);
-  the 125 landmarks, 120 public buildings (hospitals, health centres, government and civic
-  buildings), 140 theatres and the 362 buildings along the City of London's main roads have GLBs,
-  while outer-borough universities, schools and the remaining ordinary buildings do not.
+  the 128 landmarks, 143 public buildings (hospitals, health centres, government and civic
+  buildings, plus Greenwich's university courts and high street), 140 theatres and the 362
+  buildings along the City of London's main roads have GLBs, while outer-borough universities,
+  schools and the remaining ordinary buildings do not.
 
 ## Landmarks, stories and photos
 
-`src/game/london/landmarks.ts` lists **125 landmarks**, each on its existing tile plot with a
+`src/game/london/landmarks.ts` lists **128 landmarks**, each on its existing tile plot with a
 unique id, name, place, year/era, cost, height and a checked story (sources are in the comment
 above each entry, mostly English Wikipedia articles checked in December 2026). Costs range from
 1,700 (the smaller Thames bridges) to 8,000 (The Shard). They cover Westminster and the river
@@ -561,7 +574,7 @@ Square, 8 Canada Square, 25 Canada Square, One Churchill Place, 10 Upper Bank St
 Bank Street, 1 West India Quay, Crossrail Place, Canary Wharf DLR and Underground stations, the
 Museum of London Docklands and Billingsgate Market).
 
-Photos are 125 JPEGs in `src/assets/places/london/<id>.jpg` (13.8 MB total; the ten bridge
+Photos are 128 JPEGs in `src/assets/places/london/<id>.jpg` (13.8 MB total; the ten bridge
 photos at 1280 px and the 13 Canary Wharf photos at 900 px), all from
 Wikimedia Commons and credited in `src/game/london/photos.ts` with author, licence and the
 Commons file page. Licences are CC BY 4.0/2.0, CC BY-SA 4.0/3.0/2.0, CC0 or public domain; 23
@@ -598,9 +611,9 @@ file.
 ## Tests and checks
 
 - `src/game/london/london.test.ts` (18 tests): city id/save/left-hand traffic, 580-tile grid
-  and reachability, real plot ids from 2,000,000, roads/rail/stations, 125 landmarks on real
+  and reachability, real plot ids from 2,000,000, roads/rail/stations, 128 landmarks on real
   plots with models/cards/photos/stories and no duplicates, unique model files, tile landmark
-  counts, 120 public-building models (58 health, 62 government) on their own plots, 140 theatre
+  counts, 143 public-building models (58 health, 62 government plus 23 Greenwich high-street/university models) on their own plots, 140 theatre
   models on their plots, the 362 City main-road building models on their own plots, the four
   great playhouses' interior nodes, door materials and `INTERIOR_VIEWS` cameras, the ten
   Moorgate pubs and 8-10 Moorgate's lobby, 11 TfL bus routes with stops/drives that plan over
