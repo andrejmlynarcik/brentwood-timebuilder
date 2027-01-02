@@ -1,7 +1,7 @@
 // Checks the pedestrians: every walker keeps to a pavement of a walkable street, moves at walking
 // pace, turns at junctions and is never on a bus-only stretch; fewer are out at night.
 import { describe, expect, it } from "vitest";
-import { WALK_OFFSET_M, createPeople, stepPeople, walkerPoses } from "./people";
+import { STRIDE_FRAMES, WALK_OFFSET_M, createPeople, stepPeople, walkerPoses } from "./people";
 import type { Edge, Graph, LL } from "./traffic";
 
 /** A town square of four streets with a bus-only diagonal. */
@@ -96,17 +96,17 @@ describe("pedestrians", () => {
 
   it("swing their legs and arms through the frames of the stride as they walk", () => {
     const walkers = createPeople(g, 11, 50);
-    expect(walkerPoses(g, walkers).every((p) => p.frame === 1)).toBe(true); // standing still on the first look
+    expect(walkerPoses(g, walkers).every((p) => p.frame === STRIDE_FRAMES)).toBe(true); // standing still on the first look
     const seen = new Set<number>();
     for (let i = 0; i < 200; i++) {
       stepPeople(g, walkers, 0.15);
       for (const p of walkerPoses(g, walkers)) {
         expect(p.frame).toBeGreaterThanOrEqual(0);
-        expect(p.frame).toBeLessThanOrEqual(3);
+        expect(p.frame).toBeLessThan(STRIDE_FRAMES);
         seen.add(p.frame);
       }
     }
-    expect([...seen].sort()).toEqual([0, 1, 2, 3]);
+    expect([...seen].sort()).toEqual([0, 1, 2, 3, 4, 5, 6, 7]);
   });
 
   it("are fewer out at night than by day", () => {
