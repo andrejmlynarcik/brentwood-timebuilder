@@ -46,7 +46,8 @@ EXTRA = dict(
     PanelRose="c99696", GraffitiOrange="de7a2b", GraffitiRed="c84732", GraffitiYellow="e2b63a",
     ConcreteLight="cfd0ca", Parking="8f9392", Pillar="bdbdb5", PanelTeal="79a79c",
     Salmon="c4675c", PanelHoney="b7a27a", PubBurgundy="7a2a2e", Concrete="a9aaa4",
-    GlassSky="9fc0d4", BrickBrown="7a4a3b", GlassTeal="4f7b86",
+    GlassSky="9fc0d4", BrickBrown="7a4a3b", GlassTeal="4f7b86", Gold="d5aa42",
+    DarkFrame="23282c",
 )
 GLOW2 = {**GLOW, "Letters": 0.16, "Warm": 0.85, "Shop": 0.18, "ShopCool": 0.2, "ShopWarm": 0.2,
          "SignOrange": 0.05, "SignRed": 0.05, "SignYellow": 0.06, "SignGreen": 0.05,

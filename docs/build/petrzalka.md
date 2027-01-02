@@ -339,34 +339,34 @@ Both give the council one free garbage team once built and earn from waste-colle
 
 All remaining unmodelled objects directly fronting a class-0 main road inside the Petr?alka
 district boundary are now hand-built models: **104 plots**, each a `ba_<plot>.glb` keyed
-`"#<plot>"` in `src/game/bratislava/models.ts` (registry **2,168 models**). The set covers every
-unmodelled plot whose outline comes within 15 m of a main-road centreline or whose centroid is
-within 22 m, along 22 main-road lines ? Pan?nska cesta, Rusovsk? cesta, Bratsk?, Kutl?kova,
+`"#<plot>"` in `src/game/bratislava/models.ts` (registry **2,212 models**). The set covers every
+unmodelled plot whose outline comes within 20 m of a main-road centreline or whose centroid is
+within 22 m, along 23 main-road lines ? Pan?nska cesta, Rusovsk? cesta, Bratsk?, Kutl?kova,
 Mamateyova, Vy?ehradsk?, Jant?rov? cesta, Viedensk? cesta, Einsteinova, Betliarska, Osusk?ho,
 Dolnozemsk? cesta, Jir?skova, Romanova, Most SNP, N?mestie hrani?iarov, Furdekova, Paj?t?nska,
-Krasovsk?ho, ?ustekova, Bos?kova and the unnamed class-0 road segments around Dvory, Dra?diak,
+Krasovsk?ho, ?ustekova, Bos?kova, Budat?nska and the unnamed class-0 road segments around Dvory, Dra?diak,
 Kop?any, Incheba, L?ky and Lido.
 
-The 104 models total **1.28 MB compressed** and were built with
+The 148 models total **2.26 MB compressed** and were built with
 `tools/blender/bratislava/petrzalka_roads.py` from the real tile outlines and Google Street View
 imagery (viewed January 2027, reference only; no Street View or Mapillary picture is saved or
 shipped). Each building's style, walls, trim, roof, doors, shopfront, sign and visible fascia
 name were recorded in `tools/blender/bratislava/petrzalka_roads.json`:
 
-- **Low flat-roof objects** (50 `low`): garages with roller doors, technical buildings with
+- **Low flat-roof objects** (61 `low`): garages with roller doors, technical buildings with
   their `TS-?` labels (TS-1120, TS-1403, TS-1554, TS-1757, TS-1877, TS 650), workshop sheds,
   small utility boxes and low service buildings in white, cream, grey, green, brick and wood
   colours as seen in Street View. The garages on Pan?nska cesta have blue doors; the low
   buildings on Rusovsk? cesta and Jant?rov? cesta carry red roof edges/trim.
-- **Kiosks and small shops** (14 `kiosk`, 5 `shop`): the kiosk row at N?mestie hrani?iarov and
+- **Kiosks and small shops** (15 `kiosk`, 10 `shop`): the kiosk row at N?mestie hrani?iarov and
   Osusk?ho (white/yellow kiosks with red and blue fascias), the wooden Kutl?kova kiosk, the
   newsstand-style kiosks, OMV on Einsteinova, and the low shops and pavilions along Mamateyova,
   Bos?kova and Einsteinova.
-- **Family houses and garden buildings** (14 `house`): the old low houses along Viedensk? cesta
+- **Family houses and garden buildings** (16 `house`): the old low houses along Viedensk? cesta
   (Kapitulsk? dvor / Star? Petr?alka), Rusovsk? cesta, Pan?nska cesta and the garden houses
   around Kutl?kova and Dra?diak, with cream, yellow, green and pink render and red or grey
   pitched roofs and chimneys.
-- **Commercial, office and civic buildings** (12 `office`): the long mint-green panel office at
+- **Commercial, office and civic buildings** (25 `office`): the long mint-green panel office at
   1008217; the long pale-green ribbon-window factories on Bratsk? cesta; the grey-and-white
   ribbon block on Pan?nska cesta; the honey perforated-metal DORSIS commercial building
   (1005577, 22.4 m); the glass VZP building (1008201, 27.5 m); the Kraj supermarket
@@ -376,7 +376,7 @@ name were recorded in `tools/blender/bratislava/petrzalka_roads.json`:
   pastries/bakery Kv?skov building on ?ustekova (1014071, cream walls, red tiled roof and
   "KVASOK TRADICNA PEKAREN" sign); the Mamateyova retail building (1015293, cream wall, orange
   band, shop arcade and canopy).
-- **Renovated panel blocks** (7 `panel`): the pink-and-white panel row on Vy?ehradsk?
+- **Renovated panel blocks** (19 `panel`): the pink-and-white panel row on Vy?ehradsk?
   (1007498, 1007500, 1007502), the white block with orange/red/yellow graffiti base and
   panels (1008272), the beige panel block with ground-floor shop arcade ERWIN/RAJ (1008093),
   the tall cream/colour-panel block with graffiti base and external stair (1010142, 46.4 m),
@@ -394,4 +394,34 @@ without inventing signs. The parking deck cars, roof plant and interior of the p
 simplified; shop signs are limited to the fascia names legible in Street View or the OpenStreetMap
 names, and blank fascias are left blank rather than invented.
 
-Derived Bratislava data rerun after the batch: 24,462 lamps, 1,387 hidden spots, 474 forecourt cars and 93,602 bays in 4,574 of 4,908 car parks. The reserved bay in front of Stre?nianska 18 moved back to [17.102755, 48.104484] (heading 93.73); `src/game/parked.ts` and `src/game/reservedBays.test.ts` were updated to it.
+
+### Set-back frontage objects added in the continuation (January 2027)
+
+The follow-up pass added the **44** remaining frontage objects whose footprints lie 15?20 m from
+the main-road centreline, bringing the batch to 148 models. Among them are the larger names the
+first pass left out:
+
+- **EINPARK Offices** (1005862, Einsteinova, 23.7 m): dark grey granite/glass office base and
+  blue-glass curtain wall with EINPARK entrance sign.
+- **Atrium** (1010749) and the RAVAK/glass block (1010733) on Einsteinova (23.0?30.3 m): fully
+  glazed curtain-wall shopping/office blocks with dark fascia, white mullions and canopy, RAVAK
+  red fascia sign.
+- **Vysok? ?kola mana?mentu / City University** (1005454, Pan?nska cesta, 16.2 m): grey and
+  white panel ribbon building with blue side accents and ground-floor CARSEN/shop fronts.
+- **Dom kult?ry Zrkadlov? H?j** (1010403, Romanova, 10.7 m): white/grey banded cultural centre
+  with large glazed entrance, red columns/sign and DOM KULTURY fascia.
+- **Zimn? ?tadi?n HC Petr?alka 2010** (1015306, Mamateyova, 7.3 m): large low arena volume
+  behind its tree screen, white/grey ribbon walls and blue-framed glazing.
+- **MONACO** (1000027, Viedensk? cesta, 7.2 m): the red-and-gold casino/restaurant with grey
+  pitched roof, gold-trimmed red bays and MONACO lettering.
+- **PEK SNACK Ovsi?te** (1015285), **Select** (1005567, the OMV station shop), **Fresh corner**
+  (1008213), **Viva** (1010693, dark grey pavilion with wood-slat bands), **Kraj**-style shops
+  and garages, plus the modern glass corner block 1013677, the 1970s-80s panel row on
+  Vy?ehradsk?/Romanova/Pan?nska/Budat?nska and the low houses and garages of Star? Petr?alka.
+
+The continuation follows the same Street View review (January 2027, reference only) and the same
+guesses: hidden buildings behind trees/screens keep their plot volume and visible colours, and
+blank fascias stay blank. The 44 new GLBs add **0.98 MB** compressed (total 2.26 MB for 148
+models).
+
+Derived Bratislava data rerun after the batch: 24,462 lamps, 1,387 hidden spots, 474 forecourt cars and 93,602 bays in 4,574 of 4,908 car parks. The reserved bay in front of Stre?nianska 18 ended back at [17.102669, 48.104488] (heading 93.73), matching `src/game/parked.ts` and `src/game/reservedBays.test.ts`.

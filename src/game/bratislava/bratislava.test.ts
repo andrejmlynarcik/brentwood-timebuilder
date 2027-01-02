@@ -376,9 +376,10 @@ describe("Bratislava", () => {
   });
 
   it("models the remaining roadside objects along Petrzalka's main roads", () => {
-    // Every unmodelled frontage plot along the class-0 main roads in Petrzalka (low garages,
-    // kiosks, shops, houses, offices, panel blocks, the Romanova parking deck and the Mamateyova
-    // passage), built by tools/blender/bratislava/petrzalka_roads.py.
+    // Every unmodelled frontage plot along the class-0 main roads in Petrzalka whose outline
+    // comes within 20 m of the centreline (or centroid within 22 m): low garages, kiosks,
+    // shops, houses, offices, panel blocks, the Romanova parking deck, the Mamateyova passage
+    // and the set-back named buildings such as VSEM, EINPARK, Atrium and Dom kultury.
     const ids = [
       1000031, 1000034, 1001452, 1001458, 1001461, 1001462, 1001463, 1003196, 1003286, 1003550,
       1003793, 1003832, 1005183, 1005211, 1005213, 1005358, 1005359, 1005360, 1005362, 1005428,
@@ -390,9 +391,13 @@ describe("Bratislava", () => {
       1012240, 1012287, 1012288, 1012301, 1012350, 1012466, 1012505, 1013674, 1013740, 1013792,
       1013794, 1013797, 1013816, 1013828, 1013833, 1013838, 1013839, 1013841, 1013843, 1014050,
       1014071, 1014090, 1014141, 1014156, 1014187, 1015206, 1015208, 1015279, 1015293, 1015393,
-      1015429, 1015435, 1015494, 1015500,
+      1015429, 1015435, 1015494, 1015500, 1012529, 1014160, 1013677, 1013751, 1013808, 1015285,
+      1015306, 1000027, 1001466, 1003804, 1003812, 1003823, 1003827, 1003828, 1003833, 1003190,
+      1005682, 1005698, 1005791, 1005862, 1005239, 1005303, 1005454, 1005465, 1005470, 1005471,
+      1005567, 1008213, 1008273, 1008316, 1007494, 1007495, 1007496, 1007579, 1007878, 1010693,
+      1010733, 1010749, 1010350, 1010353, 1010394, 1010403, 1010425, 1010426,
     ];
-    expect(ids).toHaveLength(104);
+    expect(ids).toHaveLength(148);
     for (const id of ids) {
       expect(plots.has(id), String(id)).toBe(true);
       const model = GLB_MODELS[`#${id}`];
