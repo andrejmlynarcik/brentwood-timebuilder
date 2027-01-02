@@ -41,6 +41,20 @@ for f in sorted(glob.glob(os.path.join(REPO, "public", "models", "lo_pub_*.glb")
     x, y = plots[pid]["c"]
     rows.append(f'  {json.dumps("#" + stem)}: at({json.dumps("pub_" + stem)}, {x}, {y}, 0),\n')
 
+# Buildings along the main roads of the City of London (city_roads.py) as lo_city_<plot>.glb,
+# keyed "#<plot>" at their plot centre.
+for f in sorted(glob.glob(os.path.join(REPO, "public", "models", "lo_city_*.glb"))):
+    stem = os.path.basename(f)[len("lo_city_") : -len(".glb")]
+    if not stem.isdigit():
+        raise SystemExit(f"bad city model name: {f}")
+    pid = int(stem)
+    if pid not in plots:
+        raise SystemExit(f"city model {f} has no plot {pid}")
+    if pid in landmark_plots:
+        raise SystemExit(f"city model {f} stands on landmark plot {pid}")
+    x, y = plots[pid]["c"]
+    rows.append(f'  {json.dumps("#" + stem)}: at({json.dumps("city_" + stem)}, {x}, {y}, 0),\n')
+
 # The pubs round 8-10 Moorgate, drawn by moorgate_pubs.py as lo_tavern_<plot>.glb, keyed "#<plot>".
 for f in sorted(glob.glob(os.path.join(REPO, "public", "models", "lo_tavern_*.glb"))):
     stem = os.path.basename(f)[len("lo_tavern_") : -len(".glb")]
