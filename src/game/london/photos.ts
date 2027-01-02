@@ -94,6 +94,34 @@ import westindiaquay1 from "@/assets/places/london/westindiaquay1.jpg";
 import crossrailplace from "@/assets/places/london/crossrailplace.jpg";
 import canarywharfdlr from "@/assets/places/london/canarywharfdlr.jpg";
 import canarywharfstation from "@/assets/places/london/canarywharfstation.jpg";
+import canadaplace from "@/assets/places/london/canadaplace.jpg";
+import putneypier from "@/assets/places/london/putneypier.jpg";
+import wandsworthrq from "@/assets/places/london/wandsworthrq.jpg";
+import stmaryswandsworth from "@/assets/places/london/stmaryswandsworth.jpg";
+import chelseaharbour from "@/assets/places/london/chelseaharbour.jpg";
+import cadoganpier from "@/assets/places/london/cadoganpier.jpg";
+import batterseapowerpier from "@/assets/places/london/batterseapowerpier.jpg";
+import vauxhallpier from "@/assets/places/london/vauxhallpier.jpg";
+import millbankpier from "@/assets/places/london/millbankpier.jpg";
+import londoneyepier from "@/assets/places/london/londoneyepier.jpg";
+import westminsterpier from "@/assets/places/london/westminsterpier.jpg";
+import embankmentpier from "@/assets/places/london/embankmentpier.jpg";
+import blackfriarspier from "@/assets/places/london/blackfriarspier.jpg";
+import banksidepier from "@/assets/places/london/banksidepier.jpg";
+import londonbridgecitypier from "@/assets/places/london/londonbridgecitypier.jpg";
+import towerpier from "@/assets/places/london/towerpier.jpg";
+import canarywharfpier from "@/assets/places/london/canarywharfpier.jpg";
+import rotherhithepier from "@/assets/places/london/rotherhithepier.jpg";
+import greenlandpier from "@/assets/places/london/greenlandpier.jpg";
+import masthouseterracepier from "@/assets/places/london/masthouseterracepier.jpg";
+import greenwichpier from "@/assets/places/london/greenwichpier.jpg";
+import festivalpier from "@/assets/places/london/festivalpier.jpg";
+import stkatharinespier from "@/assets/places/london/stkatharinespier.jpg";
+import wappingpier from "@/assets/places/london/wappingpier.jpg";
+import jasonstrip from "@/assets/places/london/jasonstrip.jpg";
+import londonwaterbuss from "@/assets/places/london/londonwaterbuss.jpg";
+import londonwaterbusc from "@/assets/places/london/londonwaterbusc.jpg";
+import jennywren from "@/assets/places/london/jennywren.jpg";
 import museumdocklands from "@/assets/places/london/museumdocklands.jpg";
 import billingsgatemarket from "@/assets/places/london/billingsgatemarket.jpg";
 import stockwellstreet from "@/assets/places/london/stockwellstreet.jpg";
@@ -625,5 +653,145 @@ export const LONDON_PHOTOS: Record<string, Photo> = {
     url: oldroyalnavalcollege,
     credit: "Oliver Dixon, CC BY-SA 2.0",
     page: "https://commons.wikimedia.org/wiki/File:Old_Royal_Naval_College,_Greenwich_-_geograph.org.uk_-_3826148.jpg",
+  },
+  canadaplace: {
+    url: canadaplace,
+    credit: "Fred Romero, CC BY 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:London_-_Canada_Place_at_Canary_Wharf_(1).jpg",
+  },
+  putneypier: {
+    url: putneypier,
+    credit: "Alexander P Kapp, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Putney_Pier,_Putney_Bridge_-_geograph.org.uk_-_2265134.jpg",
+  },
+  wandsworthrq: {
+    url: wandsworthrq,
+    credit: "Nigel Cox, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:River_Thames_at_Wandsworth_(2)_-_geograph.org.uk_-_825401.jpg",
+  },
+  stmaryswandsworth: {
+    url: stmaryswandsworth,
+    credit: "Stephen McKay, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Plantation_Wharf_Pier_-_geograph.org.uk_-_7321244.jpg",
+  },
+  chelseaharbour: {
+    url: chelseaharbour,
+    credit: "N Chadwick, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Chelsea_Harbour_Pier_-_geograph.org.uk_-_7334444.jpg",
+  },
+  cadoganpier: {
+    url: cadoganpier,
+    credit: "Martin Addison, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Cadogan_Pier_-_geograph.org.uk_-_4300015.jpg",
+  },
+  batterseapowerpier: {
+    url: batterseapowerpier,
+    credit: "Mr Ignavy, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Battersea_Power_Station_Pier_-_geograph.org.uk_-_8110609.jpg",
+  },
+  vauxhallpier: {
+    url: vauxhallpier,
+    credit: "N Chadwick, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:St_George_Wharf_Pier_-_geograph.org.uk_-_5304130.jpg",
+  },
+  millbankpier: {
+    url: millbankpier,
+    credit: "N Chadwick, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Millbank_Millennium_Pier_-_geograph.org.uk_-_5310371.jpg",
+  },
+  londoneyepier: {
+    url: londoneyepier,
+    credit: "N Chadwick, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:London_Eye_Pier_-_geograph.org.uk_-_3376124.jpg",
+  },
+  westminsterpier: {
+    url: westminsterpier,
+    credit: "Mike Pennington, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Westminster_Pier_from_Westminster_Bridge_-_geograph.org.uk_-_4428023.jpg",
+  },
+  embankmentpier: {
+    url: embankmentpier,
+    credit: "N Chadwick, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Embankment_Pier_-_geograph.org.uk_-_5999442.jpg",
+  },
+  blackfriarspier: {
+    url: blackfriarspier,
+    credit: "Jim Osley, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Blackfriars_,_pier,_Blackfriars_Railway_Bridge_-_geograph.org.uk_-_8224200.jpg",
+  },
+  banksidepier: {
+    url: banksidepier,
+    credit: "N Chadwick, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Bankside_Pier_-_geograph.org.uk_-_3677568.jpg",
+  },
+  londonbridgecitypier: {
+    url: londonbridgecitypier,
+    credit: "N Chadwick, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:London_Bridge_City_Pier_-_geograph.org.uk_-_2248447.jpg",
+  },
+  towerpier: {
+    url: towerpier,
+    credit: "Lewis Clarke, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:London_,_Tower_Hamlets_-_Tower_Millennium_Pier_-_geograph.org.uk_-_4068232.jpg",
+  },
+  canarywharfpier: {
+    url: canarywharfpier,
+    credit: "Stephennt, Public domain",
+    page: "https://commons.wikimedia.org/wiki/File:Canary_Wharf_Pier.jpg",
+  },
+  rotherhithepier: {
+    url: rotherhithepier,
+    credit: "Dylan Moore, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Rotherhithe_Pier_-_geograph.org.uk_-_8427308.jpg",
+  },
+  greenlandpier: {
+    url: greenlandpier,
+    credit: "Derek Harper, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Greenland_Pier_-_geograph.org.uk_-_2394467.jpg",
+  },
+  masthouseterracepier: {
+    url: masthouseterracepier,
+    credit: "David Martin, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Masthouse_Terrace_Pier_-_geograph.org.uk_-_6165645.jpg",
+  },
+  greenwichpier: {
+    url: greenwichpier,
+    credit: "Lewis Clarke, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:London_,_Royal_Borough_of_Greenwich_-_Greenwich_Pier_-_geograph.org.uk_-_4068063.jpg",
+  },
+  festivalpier: {
+    url: festivalpier,
+    credit: "Alan Hunt, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Festival_Pier,_London_-_geograph.org.uk_-_4787906.jpg",
+  },
+  stkatharinespier: {
+    url: stkatharinespier,
+    credit: "N Chadwick, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:St_Katharine_Pier_-_geograph.org.uk_-_5995539.jpg",
+  },
+  wappingpier: {
+    url: wappingpier,
+    credit: "Colin Smith, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Wapping_Pier_-_geograph.org.uk_-_2584454.jpg",
+  },
+  jasonstrip: {
+    url: jasonstrip,
+    credit: "Jaggery, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Jason's_Trip_narrowboat,_Little_Venice,_London_-_geograph.org.uk_-_3137057.jpg",
+  },
+  londonwaterbuss: {
+    url: londonwaterbuss,
+    credit: "Jaggery, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Little_Venice_waterbus,_London_-_geograph.org.uk_-_3137027.jpg",
+  },
+  londonwaterbusc: {
+    url: londonwaterbusc,
+    credit: "Oxyman, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Camden_Lock_Waterbus_Stop_-_geograph.org.uk_-_1006886.jpg",
+  },
+  jennywren: {
+    url: jennywren,
+    credit: "Robert Lamb, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Side_view_of_the_Jenny_Wren_-_geograph.org.uk_-_1707173.jpg",
   },
 };

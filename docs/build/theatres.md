@@ -105,7 +105,7 @@ theatre building** (distinct plot), not one per company.
 
 **London - `tools/blender/london/theatres.py` + `theatres_list.py` (140 models, `lo_th_<plot>.glb`).**
 One model for each distinct theatre plot that has its own building, keyed `"#<plot>"` by
-`register.py` (661 `#`-keyed models now: 143 public buildings, 10 Moorgate pubs, 1 Moorgate and
+`register.py` (661 `#`-keyed models now: 143 public buildings, 10 Moorgate pubs, 1 Moorgate,
 140 theatres, 5 parks and 362 City main-road buildings). The 24 venues that are only a room inside a host building (theatres in hotels, pubs,
 churches, stations, shops and department stores) stay with their host, and the landmark plots
 (Royal Albert Hall, Royal Festival Hall, Royal Opera House, National Theatre, Globe, Theatre
@@ -201,7 +201,7 @@ meshopt` only** (never `optimize`), with camera entries in `INTERIOR_VIEWS` in
    slate roof with lantern and chimneys. **New landmark** (`theatreroyaldrurylane`, plot 2126479):
    card photo `src/assets/places/london/theatreroyaldrurylane.jpg` by Andy Roberts, CC BY 2.0
    (Wikimedia Commons, 2007), checked story (opened 10 October 1812, Benjamin Dean Wyatt; theatre
-   site since 1663; ?60m Haworth Tompkins restoration reopened 2021). London now has **100 landmarks**.
+   site since 1663; ?60m Haworth Tompkins restoration reopened 2021). London now has **128 landmarks**.
 5. **Slovak National Theatre - new building** (`ba_newtheatre.glb`, plot 1014374, keyed
    `"newtheatre"`, `NewTheatreInterior`, `INTERIOR_VIEWS[1014374]`): the modern opera auditorium with
    light oak walls and stage frame, dark red seats on stalls and two white balconies with oak panel
@@ -214,9 +214,9 @@ meshopt` only** (never `optimize`), with camera entries in `INTERIOR_VIEWS` in
 
 ### Data, tests, docs
 
-- London `index.ts` (580 tiles, 233,034 plots, 100 landmarks), `search.ts`, `lamps.ts`, `hidden.ts`,
+- London `index.ts` (580 tiles, 233,034 plots, 128 landmarks), `search.ts`, `lamps.ts`, `hidden.ts`,
   `forecourts.ts` and `carparks.ts` rerun; Bratislava `register.py` run (2,012 models after merging main's PR #115).
-- `london.test.ts` (100 landmarks, 661 `#` models, 140 theatre models, four great playhouse
+- `london.test.ts` (128 landmarks, 661 `#` models, 140 theatre models, four great playhouse
   interiors, URL pattern); `bratislava.test.ts` (12 theatre models, new SND inside and door
   materials, camera view).
 - Street View note: designs follow the latest Mapillary street-level pictures (viewed December
