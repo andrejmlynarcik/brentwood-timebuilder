@@ -426,6 +426,25 @@ shopfronts and signage.
 GLB sizes after the revamp (meshopt): 27 KB (Billingsgate) to 171 KB (40 Bank Street), with
 Crossrail Place at 110 KB and HSBC at 76 KB.
 
+#### Canary Wharf detail pass (January 2027)
+
+The eight skyscraper models were rebuilt again with much denser, real geometry after a review of close-up renders:
+
+- **Root cause found:** shapely's negative `.buffer()` (and `intersection()`/`difference()` pieces) returned clockwise rings, so `h.shell` and `outer()` faced inward and every curtain-wall pane, fin, spandrel and band offset outward by `d` ended up *inside* the shell, invisible. A `ccw()` helper now orients every polygon anticlockwise before use.
+- **New `tower_skin` helper:** per-bay glass panes in two/three tones, projecting spandrels with shadow gaps, transoms, continuous mullions, optional wider piers, projecting fins, belt courses, louvred mechanical floors and dark corner strips.
+- **Upgraded `fine_podium`:** dentilled cornice, deeper pilasters with plinths and caps, shopfronts with frames, transoms, doors, striped fabric awnings, projecting glass entrance canopy (`portico`) on slim posts, entrance step, and roof plant.
+- **Upgraded `glass_block`:** podium blocks now have per-bay glazing, transoms, mullions and belt bands instead of single bands.
+
+Building changes:
+- **One Canada Square** (6,003 -> 17,523 triangles, 168 KB): per-bay curtain wall (bay 2.05 m, 51 floors), projecting white fins every third bay, belt courses every eight floors, stepped/louvred collar and three tiers, roof-border railing posts, 20-course pyramid with seams and hip ribs, lantern, mast, cross-arm and red flag.
+- **HSBC** (7,749 -> 17,665 triangles, 171 KB): projecting white sunshade shelf every floor, chrome fins every second bay, transoms, roof parapet edge trim, roof walkway rail and antennas, solar arrays and louvred plant rows, updated HSBC signs.
+- **Citi** (2,689 -> 14,313 triangles, 145 KB): per-bay glazing, dark corner strips with silver edges, fins, belts, louvred plant floor under the crown, two crown beams, glass balustrade with posts, louvred screens with cross rails, taller corner stanchions, more roof plant and citi sign.
+- **One Churchill Place** (5,847 -> 13,619 triangles, 133 KB): per-bay glazing, white bands, fins, dark corners with frame strips, belts, enhanced atrium skylight grid and cross beams, condenser rows, railing, hatches and BARCLAYS board with frame.
+- **10 Upper Bank Street** (5,415 -> 16,965 triangles, 169 KB): tower per-bay curtain wall, white fins, belts every third floor, portico and awnings at the base, roof railing, extra corner chillers and mast; podium blocks with per-bay glazing, terrace railings, planters, pergola/skylight boxes, trees and deck.
+- **25 Bank Street** (3,614 -> 12,418 triangles, 126 KB): tower per-bay glazing with fins, belts, louvred plant floor, roof railing, plant boxes, mast and J.P. Morgan board; podium planters, railings and hatches; low river wing with louvres.
+- **40 Bank Street** (18,458 -> 29,830 triangles, 267 KB): deeper stone piers, paired recessed windows with stone surrounds, mullions and sills, dentilled cornice, stone portico, cylindrical corner piers with glazing slots, detailed roof plant frame and masts.
+- **1 West India Quay** (3,392 -> 11,198 triangles, 112 KB): per-bay curved glazing, projecting white balcony ribbons with glass balustrades every floor, slim columns, portico, glazed top storey with rails, roof skylights with frames, vents and mast/flag.
+
 ### Guesses and simplifications
 
 - Building outlines and most heights come from the Overture tiles; plots often have a generic

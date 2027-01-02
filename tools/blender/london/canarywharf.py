@@ -75,6 +75,19 @@ class Frame:
         return w
 
 
+def ccw(p):
+    """A shapely polygon (or pieces) with anticlockwise exterior, so outward is out."""
+    from shapely.geometry.polygon import orient as _orient
+    if p.is_empty:
+        return p
+    if p.geom_type == "Polygon":
+        return _orient(p, 1.0)
+    if p.geom_type == "MultiPolygon":
+        from shapely.geometry import MultiPolygon as _MP
+        return _MP([_orient(g, 1.0) for g in p.geoms])
+    return p
+
+
 def face2(h, mat, pts, out=(0.0, 0.0, 1.0)):
     """A flat panel seen from both sides."""
     h.face(mat, list(pts), out)
@@ -111,7 +124,7 @@ def shaft(h, s, H, inset=4.0, mat="GlassBlue", band="Frame", spandrel=None, G=9.
     """A glass tower shaft cut from the plot outline: alternating glass floors, light bands,
     mullions and a cornice at the top."""
     p0 = plan(s, least=0.2)
-    p = p0.buffer(-inset)
+    p = ccw(p0.buffer(-inset))
     if p.is_empty or p.geom_type != "Polygon" or p.area < 250:
         p = p0
     h.shell(mat, p, 0, H)
@@ -277,41 +290,194 @@ def pyramid_roof(h, f, half_a, half_b, z0, z_apex, mat="Metal", band="White", ti
     return base, apex
 
 
+
+def portico(h, w, mid, G, wide=5.4, proj=1.8, wall="StoneDk", base_mat="Stone", trim="Trim"):
+    """A projecting main entrance on a podium wall: stone piers, glazed double doors and transom,
+    glass canopy on slim posts, entrance step and a tall glazed surround."""
+    s0, s1 = mid - wide / 2, mid + wide / 2
+    # tall recessed glazed surround
+    h.pane(base_mat, w, s0 - 0.55, s1 + 0.55, 0.0, G - 1.15, 0.2)
+    h.pane("Dark", w, s0, s1, 0.18, G - 1.35, 0.24)
+    h.pane("Frame", w, s0 + 0.1, s1 - 0.1, 0.3, 3.15, 0.28)
+    h.pane("GlassDk", w, s0 + 0.2, mid - 0.07, 0.42, 3.03, 0.32)
+    h.pane("GlassDk", w, mid + 0.07, s1 - 0.2, 0.42, 3.03, 0.32)
+    h.pane("ShopCool", w, s0 + 0.34, mid - 0.2, 1.5, 2.94, 0.37)
+    h.pane("ShopCool", w, mid + 0.2, s1 - 0.34, 1.5, 2.94, 0.37)
+    h.pane("Frame", w, mid - 0.07, mid + 0.07, 0.4, 3.05, 0.4)
+    h.pane("Frame", w, s0 + 0.1, s1 - 0.1, 3.15, 3.35, 0.34)
+    # fanlight / transom grid above the doors
+    h.pane("Frame", w, s0 + 0.12, s1 - 0.12, 3.35, G - 1.42, 0.3)
+    h.pane("GlassBlue", w, s0 + 0.24, s1 - 0.24, 3.47, G - 1.54, 0.34)
+    nt = max(2, round(wide / 1.1))
+    for i in range(nt + 1):
+        ss = s0 + 0.24 + (wide - 0.48) * i / nt
+        h.pane("Frame", w, max(s0 + 0.12, ss - 0.05), min(s1 - 0.12, ss + 0.05), 3.4, G - 1.45, 0.38)
+    h.pane("Frame", w, s0 + 0.22, s1 - 0.22, 4.55, 4.68, 0.38)
+    # flanking stone piers with plinth and cap
+    for ss in (s0 - 0.85, s1 + 0.15):
+        h.pane(base_mat, w, ss, ss + 0.7, 0.0, G - 1.2, 0.55)
+        h.pane(trim, w, ss - 0.07, ss + 0.77, 0.0, 0.55, 0.62)
+        h.pane(trim, w, ss - 0.07, ss + 0.77, G - 1.55, G - 1.2, 0.64)
+    # glass canopy slab on two slim posts
+    zc = 4.05
+    h.pane(trim, w, s0 - 0.75, s1 + 0.75, zc, zc + 0.24, proj + 0.2)
+    h.pane("GlassBlue", w, s0 - 0.55, s1 + 0.55, zc + 0.24, zc + 0.34, proj + 0.05)
+    h.pane("Frame", w, s0 - 0.68, s0 - 0.53, zc - 0.08, zc + 0.34, proj + 0.16)
+    h.pane("Frame", w, s1 + 0.53, s1 + 0.68, zc - 0.08, zc + 0.34, proj + 0.16)
+    for ss in (s0 - 0.45, s1 + 0.45):
+        h.pane("Steel", w, ss - 0.09, ss + 0.09, 0.18, zc, proj)
+        h.pane("Steel", w, ss - 0.16, ss + 0.16, 0.18, 0.42, proj + 0.08)
+    # entrance step and a stone mat
+    h.face(base_mat, [w.p(s0 - 0.9, 0.18, 0.0), w.p(s1 + 0.9, 0.18, 0.0), w.p(s1 + 0.9, 0.18, proj + 0.65), w.p(s0 - 0.9, 0.18, proj + 0.65)], (0, 0, 1))
+    h.face(base_mat, [w.p(s0 - 0.9, 0.0, proj + 0.65), w.p(s1 + 0.9, 0.0, proj + 0.65), w.p(s1 + 0.9, 0.18, proj + 0.65), w.p(s0 - 0.9, 0.18, proj + 0.65)], (w.n.x, w.n.y, 0))
+    h.face(wall, [w.p(s0 - 0.6, 0.05, 0.0), w.p(s1 + 0.6, 0.05, 0.0), w.p(s1 + 0.6, 0.05, proj + 0.3), w.p(s0 - 0.6, 0.05, proj + 0.3)], (0, 0, 1))
+
+
+def tower_skin(h, w, z0, z1, nf, bay=2.5, glass_a="GlassBlue", glass_b="Glass", alt="GlassDk",
+               spandrel="Frame", glass_frac=0.72, spandrel_d=0.24, glass_d=0.06, shadow=True,
+               mullion="Frame", mullion_w=0.1, mullion_d=0.26,
+               transom=None, transom_frac=0.5, transom_h=0.08, transom_d=0.2,
+               piers_every=0, pier_w=0.5, pier_mat="Frame", pier_d=0.38,
+               fins_every=0, fin_mat="White", fin_w=0.28, fin_d=0.58,
+               belts=0, belt_mat="White", belt_h=0.3, belt_d=0.5,
+               mech_floors=(), mech_mat="DarkBlue", mech_d=0.16,
+               corner_w=0.0, corner_mat="GlassDk", corner_d=0.12,
+               shade_every=3, x0=0.0, x1=None):
+    """A detailed curtain wall on one wall: per-bay glass panes in two or three tones inside a
+    projecting frame of spandrels, transoms, continuous mullions, piers, fins and belt courses,
+    with optional louvred mechanical floors and dark corner strips."""
+    x1 = w.len if x1 is None else x1
+    L = x1 - x0
+    if L < 0.4:
+        return
+    nb = max(2, round(L / bay))
+    bw = L / nb
+    fh = (z1 - z0) / nf
+    c0, c1 = x0, x0 + corner_w
+    c2, c3 = x1 - corner_w, x1
+    gx0 = x0 + corner_w if corner_w else x0
+    gx1 = x1 - corner_w if corner_w else x1
+    for f in range(nf):
+        zb = z0 + f * fh
+        if f in mech_floors:
+            h.pane(mech_mat, w, gx0, gx1, zb + 0.1, zb + fh - 0.12, mech_d)
+            for k in range(1, 4):
+                zz = zb + (fh - 0.22) * k / 4 + 0.1
+                h.pane("Metal", w, gx0, gx1, zz - 0.05, zz + 0.05, mech_d + 0.1)
+            nb2 = max(2, round((gx1 - gx0) / (bay * 0.7)))
+            for i in range(nb2 + 1):
+                ss = gx0 + (gx1 - gx0) * i / nb2
+                h.pane("Frame", w, max(gx0, ss - 0.07), min(gx1, ss + 0.07), zb, zb + fh, mech_d + 0.16)
+            continue
+        zg1 = zb + fh * glass_frac
+        for i in range(nb):
+            a = gx0 + (gx1 - gx0) * i / nb + 0.02
+            b = gx0 + (gx1 - gx0) * (i + 1) / nb - 0.02
+            tone = glass_a if ((i // 2 + f) % 2 == 0) else glass_b
+            if shade_every and (i * 5 + f * 3) % shade_every == 0:
+                tone = alt
+            h.pane(tone, w, a, b, zb + 0.07, zg1, glass_d)
+        h.pane(spandrel, w, gx0, gx1, zg1, zb + fh, spandrel_d)
+        if shadow:
+            h.pane("Dark", w, gx0, gx1, zg1 - 0.06, zg1 + 0.02, glass_d + 0.055)
+        if transom:
+            zt_ = zb + 0.07 + (zg1 - zb - 0.07) * transom_frac
+            h.pane(transom, w, gx0, gx1, zt_ - transom_h / 2, zt_ + transom_h / 2, transom_d)
+    # continuous vertical mullions every bay
+    if mullion:
+        for i in range(nb + 1):
+            ss = gx0 + (gx1 - gx0) * i / nb
+            h.pane(mullion, w, max(gx0, ss - mullion_w / 2), min(gx1, ss + mullion_w / 2), z0, z1, mullion_d)
+    # wider piers / fins every few bays
+    if piers_every:
+        np_ = nb // piers_every
+        for i in range(np_ + 1):
+            ss = gx0 + (gx1 - gx0) * min(nb, i * piers_every) / nb
+            h.pane(pier_mat, w, max(gx0, ss - pier_w / 2), min(gx1, ss + pier_w / 2), z0, z1, pier_d)
+    if fins_every:
+        nfin = max(1, nb // fins_every)
+        for i in range(nfin + 1):
+            ss = gx0 + (gx1 - gx0) * min(nb, i * fins_every) / nb
+            h.pane(fin_mat, w, max(gx0, ss - fin_w / 2), min(gx1, ss + fin_w / 2), z0, z1, fin_d)
+    if belts:
+        for k in range(0, nf + 1, belts):
+            zz = z0 + k * fh
+            h.pane(belt_mat, w, gx0, gx1, zz - belt_h / 2, zz + belt_h / 2, belt_d)
+    if corner_w:
+        h.pane(corner_mat, w, c0, c1, z0, z1, corner_d)
+        h.pane(corner_mat, w, c2, c3, z0, z1, corner_d)
+
+
 def fine_podium(h, s, G=10.0, wall="StoneDk", base_mat="Stone", shop=True, piers=0.42, cornice=0.55, colonnade=False):
-    """Stone podium with a colonnade of piers, transomed shopfronts, deep cornice and roof terrace."""
+    """Stone podium with a colonnade of piers, transomed shopfronts, striped awnings, dentilled
+    deep cornice, a projecting glass entrance canopy and rooftop terrace edge."""
     p = plan(s, least=0.2)
     h.shell(wall, p, 0, G)
     walls = outer(h, p)
-    for w in walls:
+    for wi, w in enumerate(walls):
         if w.len < 1.0:
             continue
-        h.pane(base_mat, w, 0, w.len, 0, 0.85, 0.09)
-        h.pane("Dark", w, 0, w.len, G - 0.9, G - 0.1, 0.07)
+        # base and plinth moulding
+        h.pane(base_mat, w, 0, w.len, 0, 0.86, 0.12)
+        h.pane("Trim", w, -0.06, w.len + 0.06, 0.86, 1.0, 0.2)
+        # dark recess under the cornice and dentil blocks
+        h.pane("Dark", w, 0, w.len, G - 1.05, G - 0.18, 0.07)
+        nd = max(2, round(w.len / 1.15))
+        for i in range(nd):
+            ss = (i + 0.5) * w.len / nd
+            h.pane(base_mat if i % 2 else wall, w, max(0.05, ss - 0.24), min(w.len - 0.05, ss + 0.24), G - 0.78, G - 0.38, 0.36)
+        h.pane("Trim", w, -0.15, w.len + 0.15, G - 1.08, G - cornice, 0.36)
+        h.pane(wall, w, -0.3, w.len + 0.3, G - cornice, G - 0.1, 0.6)
+        h.pane("Trim", w, -0.38, w.len + 0.38, G - 0.1, G + 0.18, 0.74)
+        # shopfront bays
         n = max(1, round(w.len / 5.0))
-        if shop:
-            for i in range(n):
-                a, b = w.len * i / n + piers * 0.7, w.len * (i + 1) / n - piers * 0.7
-                h.pane("Frame", w, a - 0.12, b + 0.12, 1.15, G - 1.55, 0.09)
-                h.pane("ShopCool" if i % 2 else "Shop", w, a, b, 1.25, G - 1.62, 0.12)
-                h.pane("Frame", w, (a + b) / 2 - 0.06, (a + b) / 2 + 0.06, 1.25, G - 1.62, 0.16)
-                h.pane("Frame", w, a, b, G - 1.85, G - 1.7, 0.16)
+        for i in range(n):
+            a, b = w.len * i / n + piers * 0.75, w.len * (i + 1) / n - piers * 0.75
+            if shop:
+                h.pane("Frame", w, a - 0.13, b + 0.13, 1.12, G - 1.55, 0.1)
+                h.pane("ShopCool" if (i + wi) % 2 else "Shop", w, a, b, 1.24, G - 1.62, 0.15)
+                h.pane("Frame", w, a, b, G - 2.32, G - 2.14, 0.19)
+                mid = (a + b) / 2
+                h.pane("Frame", w, mid - 0.055, mid + 0.055, 1.24, G - 1.62, 0.2)
+                # transom line and occasional door
+                if i % 3 == 1:
+                    h.pane("Dark", w, mid - 0.58, mid + 0.58, 0.16, 2.35, 0.17)
+                    h.pane("GlassDk", w, mid - 0.48, mid + 0.48, 0.26, 2.26, 0.21)
+                    h.pane("Frame", w, mid - 0.04, mid + 0.04, 0.26, 2.26, 0.24)
+                # striped fabric awning over every third bay
                 if i % 3 == 0:
-                    h.pane("Awning", w, a, b, G - 1.72, G - 1.58, 0.36)
-        else:
-            for i in range(n):
-                a, b = w.len * i / n + 0.8, w.len * (i + 1) / n - 0.8
+                    h.pane("Awning", w, a, b, G - 1.98, G - 1.78, 0.42)
+                    na = max(2, round((b - a) / 0.85))
+                    for k in range(0, na, 2):
+                        p0_ = a + (b - a) * k / na
+                        p1_ = a + (b - a) * min(na, k + 1) / na
+                        h.pane("Trim", w, p0_, p1_, G - 1.98, G - 1.78, 0.44)
+                    h.pane("Awning", w, a, b, G - 2.12, G - 1.98, 0.2)
+            else:
                 h.pane(base_mat, w, a, b, 1.3, G - 1.5, 0.08)
-                h.pane("GlassDk", w, (a + b) / 2 - 0.7, (a + b) / 2 + 0.7, 2.2, G - 2.0, 0.11)
+                h.pane("GlassDk", w, (a + b) / 2 - 0.8, (a + b) / 2 + 0.8, 2.1, G - 2.0, 0.12)
+                h.pane("Frame", w, (a + b) / 2 - 0.06, (a + b) / 2 + 0.06, 2.1, G - 2.0, 0.16)
+        # piers with plinth blocks and caps
+        pd = 0.42 if colonnade else 0.28
         for i in range(n + 1):
             ss = w.len * i / n
-            h.pane("Trim" if colonnade else wall, w, max(0.2, ss - piers / 2), min(w.len - 0.2, ss + piers / 2), 0.85, G - 0.85,
-                   0.3 if colonnade else 0.2)
-        h.pane("Trim", w, -0.15, w.len + 0.15, G - 1.05, G - cornice, 0.32)
-        h.pane(wall, w, -0.3, w.len + 0.3, G - cornice, G - 0.1, 0.55)
-        h.pane("Trim", w, -0.35, w.len + 0.35, G - 0.1, G + 0.15, 0.68)
+            h.pane("Trim" if colonnade else wall, w, max(0.15, ss - piers / 2), min(w.len - 0.15, ss + piers / 2), 1.0, G - 0.95, pd)
+            h.pane(base_mat, w, max(0.12, ss - piers / 2 - 0.08), min(w.len - 0.12, ss + piers / 2 + 0.08), 0.86, 1.14, pd + 0.09)
+            h.pane("Trim", w, max(0.12, ss - piers / 2 - 0.07), min(w.len - 0.12, ss + piers / 2 + 0.07), G - 1.28, G - 1.02, pd + 0.09)
+    # main entrance portico on the longest wall (and on the second for large podiums)
+    ranked = sorted(walls, key=lambda q: q.len, reverse=True)
+    for wi_, w in enumerate(ranked[: 2 if ranked and ranked[0].len > 45 else 1]):
+        if w.len < 14:
+            continue
+        portico(h, w, w.len / 2, G, wall=wall, base_mat=base_mat)
+    # roof slab, parapet and a few terrace planters / rooflights
     flat_roof(h, p, G + 0.15, rim=0.55, material="Roof")
+    c0 = p.representative_point()
+    for k, (dx, dy, w_, d_, hh) in enumerate(((0.0, 0.0, 3.2, 2.0, 0.8), (-4.0, 2.0, 2.0, 1.4, 0.55))):
+        x, y = c0.x + dx, c0.y + dy
+        h.box("Vent" if k else "Duct", x - w_ / 2, x + w_ / 2, y - d_ / 2, y + d_ / 2, G + 0.15, G + 0.15 + hh)
+        h.box("Metal", x - w_ / 2 - 0.08, x + w_ / 2 + 0.08, y - d_ / 2 - 0.08, y + d_ / 2 + 0.08, G + 0.15 + hh, G + 0.27 + hh)
     return p, walls
-
 
 
 # ------------------------------------------------------------------ roof and massing helpers (aerial revamp)
@@ -322,7 +488,7 @@ def clip(p, f, a0, a1, b0, b1):
     if q.is_empty:
         return []
     gs = [q] if q.geom_type == "Polygon" else [g for g in getattr(q, "geoms", []) if g.geom_type == "Polygon"]
-    return [g for g in gs if g.area > 1.5]
+    return [ccw(g) for g in gs if g.area > 1.5]
 
 
 def white_rim(h, p, z, mat="White", rim=1.4, thick=0.45):
@@ -412,34 +578,34 @@ def bush(h, x, y, z, r=1.0, mat="Leaf"):
 
 def glass_block(h, poly, z1, G=0.0, wall="StoneDk", glass="GlassBlue", alt="Glass", band="Frame", floor=3.8,
                 bay=3.0, parapet="White", top="Roof", shop=True, rim=1.1, thick=0.4):
-    """A mid-rise block on polygon poly: glazed horizontal bands, stone base, roof and parapet."""
+    """A mid-rise block on polygon poly: stone shopfront base, per-bay glazed floors with
+    transoms and mullions, projecting belt bands, parapet and roof."""
     if poly.is_empty:
         return
     h.shell(wall, poly, 0, z1)
     walls = outer(h, poly)
     if G > 0.0:
-        for w in walls:
+        for wi, w in enumerate(walls):
             if w.len < 1.2:
                 continue
-            h.pane("Stone", w, 0, w.len, 0, 0.8, 0.08)
+            h.pane("Stone", w, 0, w.len, 0, 0.85, 0.1)
+            h.pane("Trim", w, 0, w.len, 0.85, 1.0, 0.18)
             if shop:
-                h.pane("ShopCool", w, 0.6, w.len - 0.6, 1.4, min(G - 1.0, z1 - 0.8), 0.1)
-            h.pane("Trim", w, -0.15, w.len + 0.15, min(G - 0.9, z1 - 0.6), min(G - 0.2, z1 - 0.1), 0.3)
-    nf = max(1, round((z1 - G) / floor))
-    fh = (z1 - G) / nf
+                h.pane("ShopCool", w, 0.6, w.len - 0.6, 1.4, z1 - 0.8, 0.12)
+                n = max(1, round(w.len / 4.2))
+                for i in range(n + 1):
+                    ss = 0.6 + (w.len - 1.2) * i / n
+                    h.pane("Frame", w, max(0.3, ss - 0.18), min(w.len - 0.3, ss + 0.18), 1.4, z1 - 0.8, 0.18)
+            h.pane("Trim", w, -0.18, w.len + 0.18, min(G - 0.9, z1 - 0.6), min(G - 0.2, z1 - 0.1), 0.38)
+    nf = max(1, round((z1 - G - 0.45) / floor))
     for w in walls:
         if w.len < 1.2:
             continue
-        for f in range(nf):
-            z0 = G + f * fh
-            h.pane(glass if f % 2 == 0 else alt, w, 0, w.len, z0 + fh * 0.22, z0 + fh * 0.86, 0.06)
-            h.pane(band, w, 0, w.len, z0 + fh * 0.86, z0 + fh * 0.98, 0.1)
-            h.pane(band, w, 0, w.len, z0, z0 + fh * 0.12, 0.12)
-        bayn = max(1, round(w.len / bay))
-        for i in range(bayn + 1):
-            ss = w.len * i / bayn
-            h.pane("Frame", w, max(0.0, ss - 0.08), min(w.len, ss + 0.08), G, z1 - 0.4, 0.14)
-        h.pane(parapet, w, 0, w.len, z1 - 0.5, z1 + 0.25, 0.34)
+        tower_skin(h, w, G, z1 - 0.45, nf, bay=bay, glass_a=glass, glass_b=alt, alt="GlassDk",
+                   spandrel=band, glass_frac=0.74, spandrel_d=0.18, glass_d=0.06, mullion="Frame",
+                   mullion_w=0.08, mullion_d=0.2, transom="Frame", transom_h=0.06, transom_d=0.2,
+                   belts=3, belt_mat=band, belt_h=0.22, belt_d=0.32, corner_w=0.0, shade_every=5)
+        h.pane(parapet, w, 0, w.len, z1 - 0.55, z1 + 0.25, 0.36)
     h.lid(top, poly, z1)
     white_rim(h, poly, z1, mat=parapet, rim=rim, thick=thick)
 
@@ -457,17 +623,18 @@ def grid_roof(h, f, mat_glass, mat_line, a0, a1, b0, b1, z, na=8, nb=4, line_w=0
 
 # ------------------------------------------------------------------ the tall towers
 def canada_square(h, s):
-    """One Canada Square (1991, 235 m): square stainless-steel and glass tower on a colonnaded
-    podium, dense mullion grid on dark glass, a louvred collar, a lattice pyramid with bright hip
-    ribs and panel courses inside a flat roof border, floodlit lantern, mast and red flag. Aerial
-    view (January 2027): the shaft fills most of the plot (inset 3 m), the pyramid sits inside a
-    ~2 m flat metal border, and the pyramid faces are lined with horizontal courses."""
+    """One Canada Square (1991, 235 m): stainless-steel and glass tower on a colonnaded stone
+    podium with shopfronts, awnings and a projecting glass entrance canopy. The shaft has a dense
+    per-bay curtain wall of dark glass, silver spandrels, white mullions, projecting fins every
+    third bay and belt courses every eight floors, stainless corner piers; a louvred collar, three
+    stepped tiers, a flat metal roof border, and a lattice pyramid with 20 horizontal courses,
+    seams, four bright hip ribs, floodlit lantern, mast and red flag."""
     H = float(s.get("h") or 235.0)
     p0 = plan(s, least=0.2)
     G = 11.0
     fine_podium(h, s, G=G, wall="StoneDk", base_mat="Stone", piers=0.5, cornice=0.6)
     top = H - 32.0
-    p = p0.buffer(-3.0)
+    p = ccw(p0.buffer(-3.0))
     if p.is_empty or p.geom_type != "Polygon" or p.area < 250:
         p = p0
     h.shell("GlassDk", p, G + 0.15, top)
@@ -476,39 +643,48 @@ def canada_square(h, s):
     for w in walls:
         if w.len < 1.2:
             continue
-        curtain(h, w, G + 0.15, top, nf, bay=2.2, glass="GlassBlue", alt="GlassDk", spandrel="Metal", mullion="White",
-                mullion_w=0.22, glass_frac=0.6, d=0.06, m_d=0.28, s_d=0.16)
-        fins(h, w, G + 0.15, top, step=6.9, mat="White", wide=0.34, d=0.62)
-        for k in range(0, nf + 1, 8):
-            zz = G + 0.15 + k * (top - G - 0.15) / nf
-            h.pane("White", w, 0, w.len, zz - 0.2, zz + 0.1, 0.46)
-        h.pane("White", w, 0, w.len, top - 1.0, top + 0.2, 0.55)
+        tower_skin(h, w, G + 0.15, top, nf, bay=2.05, glass_a="GlassBlue", glass_b="Glass", alt="GlassDk",
+                   spandrel="Metal", glass_frac=0.62, spandrel_d=0.22, glass_d=0.07, mullion="White",
+                   mullion_w=0.16, mullion_d=0.34, transom="Frame", transom_h=0.07, transom_d=0.3,
+                   fins_every=3, fin_mat="White", fin_w=0.38, fin_d=0.78, belts=8, belt_mat="White",
+                   belt_h=0.26, belt_d=0.58, corner_w=0.55, corner_mat="Metal", corner_d=0.28, shade_every=4)
+        h.pane("White", w, 0, w.len, top - 1.0, top + 0.25, 0.62)
     c, u, v, L, W = rect_of(p, 0)
     f = Frame(c, u, L, W)
-    corner_piers(h, f, G + 0.15, top + 0.2, size=1.7, mat="Metal", d=0.36)
+    corner_piers(h, f, G + 0.15, top + 0.25, size=1.9, mat="Metal", d=0.48)
     # louvred collar and stepped tiers carrying the pyramid
     col = 1.1
-    f.prism(h, "Metal", -L / 2 - col, L / 2 + col, -W / 2 - col, W / 2 + col, top + 0.2, top + 2.2)
+    f.prism(h, "Metal", -L / 2 - col, L / 2 + col, -W / 2 - col, W / 2 + col, top + 0.25, top + 2.25)
     for w in (f.side_wall(h, -L / 2 - col, L / 2 + col, W / 2 + col), f.side_wall(h, -L / 2 - col, L / 2 + col, -W / 2 - col),
               f.end_wall(h, L / 2 + col, -W / 2 - col, W / 2 + col), f.end_wall(h, -L / 2 - col, -W / 2 - col, W / 2 + col)):
-        slats(h, w, top + 0.35, 1.65, mat="White", n=3, d=0.1)
-    f.prism(h, "White", -L / 2 - col - 0.25, L / 2 + col + 0.25, -W / 2 - col - 0.25, W / 2 + col + 0.25, top + 2.2, top + 2.8)
-    f.prism(h, "Metal", -L / 2 + 0.9, L / 2 - 0.9, -W / 2 + 0.9, W / 2 - 0.9, top + 2.8, top + 4.6)
-    f.prism(h, "White", -L / 2 + 1.7, L / 2 - 1.7, -W / 2 + 1.7, W / 2 - 1.7, top + 4.6, top + 6.0)
+        slats(h, w, top + 0.4, 1.65, mat="White", n=3, d=0.11)
+        slats(h, w, top + 0.45, 1.55, mat="Metal", n=5, d=0.16)
+    f.prism(h, "White", -L / 2 - col - 0.25, L / 2 + col + 0.25, -W / 2 - col - 0.25, W / 2 + col + 0.25, top + 2.25, top + 2.85)
+    f.prism(h, "Metal", -L / 2 + 0.9, L / 2 - 0.9, -W / 2 + 0.9, W / 2 - 0.9, top + 2.85, top + 4.65)
+    for w in (f.side_wall(h, -L / 2 + 0.9, L / 2 - 0.9, W / 2 - 0.9), f.side_wall(h, -L / 2 + 0.9, L / 2 - 0.9, -W / 2 + 0.9),
+              f.end_wall(h, L / 2 - 0.9, -W / 2 + 0.9, W / 2 - 0.9), f.end_wall(h, -L / 2 + 0.9, -W / 2 + 0.9, W / 2 - 0.9)):
+        slats(h, w, top + 3.0, 1.4, mat="White", n=4, d=0.1)
+    f.prism(h, "White", -L / 2 + 1.7, L / 2 - 1.7, -W / 2 + 1.7, W / 2 - 1.7, top + 4.65, top + 6.15)
+    f.prism(h, "Metal", -L / 2 + 2.2, L / 2 - 2.2, -W / 2 + 2.2, W / 2 - 2.2, top + 6.15, top + 6.9)
     # flat roof border round the pyramid
-    z_b = top + 6.0
+    z_b = top + 6.9
     zb_out = 2.0
-    f.prism(h, "Metal", -L / 2 + zb_out, L / 2 - zb_out, -W / 2 + zb_out, W / 2 - zb_out, top + 6.0, z_b)
     hp_a, hp_b = L / 2 - 4.4, W / 2 - 4.4
     apex_z = H - 1.6
     roof_face(h, f, "Metal", -hp_a - 0.25, hp_a + 0.25, -hp_b - 0.25, hp_b + 0.25, z_b + 0.04)
-    # border panel seams and parapet
     for k in (-1, 1):
         strip_f(h, f, "Frame", [(k * hp_a, hp_b), (k * hp_a, W / 2 - zb_out)], z_b + 0.07, 0.16)
         strip_f(h, f, "Frame", [(k * hp_a, -hp_b), (k * hp_a, -W / 2 + zb_out)], z_b + 0.07, 0.16)
         strip_f(h, f, "Frame", [(hp_a, k * hp_b), (L / 2 - zb_out, k * hp_b)], z_b + 0.07, 0.16)
         strip_f(h, f, "Frame", [(-hp_a, k * hp_b), (-L / 2 + zb_out, k * hp_b)], z_b + 0.07, 0.16)
-    h.ring("White", f.rect(-L / 2 + zb_out, L / 2 - zb_out, -W / 2 + zb_out, W / 2 - zb_out), 0, 0.32, z_b - 0.05, z_b + 0.7)
+    h.ring("White", f.rect(-L / 2 + zb_out, L / 2 - zb_out, -W / 2 + zb_out, W / 2 - zb_out), 0, 0.32, z_b - 0.05, z_b + 0.72)
+    # roof post rail and small vent boxes on the border
+    for sa in (-1, 1):
+        for sb in (-1, 1):
+            for k in range(4):
+                aa = sa * (L / 2 - zb_out - 0.4 - k * (L / 2 - hp_a - zb_out - 0.4) / 3)
+                q0 = f.p(aa, sb * (W / 2 - zb_out - 0.3), z_b)
+                h.box("Steel", q0[0] - 0.05, q0[0] + 0.05, q0[1] - 0.05, q0[1] + 0.05, z_b + 0.65, z_b + 1.25)
     # the lattice pyramid: stainless faces, 20 horizontal courses, seam lines and bright hip ribs
     base = [f.p(-hp_a, -hp_b, z_b), f.p(hp_a, -hp_b, z_b), f.p(hp_a, hp_b, z_b), f.p(-hp_a, hp_b, z_b)]
     apex = f.p(0, 0, apex_z)
@@ -543,6 +719,7 @@ def canada_square(h, s):
     f.prism(h, "Flood", -1.9, 1.9, -1.9, 1.9, apex_z - 1.4, apex_z + 1.4)
     f.prism(h, "Trim", -2.3, 2.3, -2.3, 2.3, apex_z + 1.4, apex_z + 1.9)
     h.box("Steel", c.x - 0.17, c.x + 0.17, c.y - 0.17, c.y + 0.17, apex_z + 1.9, H + 14.0)
+    h.box("Steel", c.x - 0.6, c.x + 0.6, c.y - 0.06, c.y + 0.06, apex_z + 3.0, apex_z + 3.12)
     a = f.p(0, 0.2, 0)
     face2(h, "SignRed", [(a[0], a[1], H + 13.0), (a[0] + v.x * 3.4, a[1] + v.y * 3.4, H + 11.4),
                          (a[0] + v.x * 3.4, a[1] + v.y * 3.4, H + 10.4), (a[0], a[1], H + 12.0)], (u.x, u.y, 0.0))
@@ -550,39 +727,31 @@ def canada_square(h, s):
 
 
 def hsbc(h, s):
-    """8 Canada Square (HSBC, 2002, 200 m): rounded-corner glass tower wrapped in white sunshade
-    shelves every floor with chrome fins, a thick white roof parapet, rooftop solar arrays, rows
-    of louvred plant boxes along both roof edges, and the HSBC name near the top (aerial view,
-    January 2027; the earlier twin roof towers and masts are not on the roof)."""
+    """8 Canada Square (HSBC, 2002, 200 m): rounded-corner glass tower wrapped in a projecting
+    white sunshade shelf on every floor, chrome mullions and fins, a thick white roof parapet,
+    rooftop solar arrays, louvred plant boxes along both roof edges, lift-overrun plant and corner
+    equipment, and the HSBC name near the top."""
     H = float(s.get("h") or 200.0)
     p0 = plan(s, least=0.2)
     G = 10.5
     fine_podium(h, s, G=G, wall="StoneDk", base_mat="Stone", piers=0.45)
-    p = p0.buffer(-1.0)
+    p = ccw(p0.buffer(-1.0))
     if p.is_empty or p.geom_type != "Polygon":
         p = p0
     top = H - 3.8
     h.shell("GlassDk", p, G + 0.15, top)
     walls = outer(h, p)
     nf = max(30, round((top - G - 0.15) / 3.96))
-    fh = (top - G - 0.15) / nf
     for w in walls:
         if w.len < 1.2:
             continue
-        for k in range(nf):
-            z0 = G + 0.15 + k * fh
-            h.pane("GlassBlue" if k % 2 else "Glass", w, 0, w.len, z0 + 0.12, z0 + fh * 0.72, 0.06)
-            h.pane("White", w, 0, w.len, z0 + fh * 0.72, z0 + fh * 0.9, 0.12)
-            h.pane("White", w, 0, w.len, z0 + fh * 0.86, z0 + fh * 0.95, 0.55)
-            h.pane("Frame", w, 0, w.len, z0 + fh * 0.95, z0 + fh, 0.2)
-            h.pane("GlassDk", w, 0, w.len, z0 + fh * 0.95 + 0.05, z0 + fh, 0.24)
-        bay = max(2, round(w.len / 2.3))
-        for i in range(bay + 1):
-            ss = w.len * i / bay
-            h.pane("Frame", w, max(0.0, ss - 0.07), min(w.len, ss + 0.07), G + 0.15, top, 0.16)
-        fins(h, w, G + 0.15, top, step=5.2, mat="Frame", wide=0.22, d=0.38)
-        h.pane("White", w, 0, w.len, top - 3.2, top + 0.1, 0.5)
-    # thick white roof parapet
+        tower_skin(h, w, G + 0.15, top, nf, bay=2.15, glass_a="GlassBlue", glass_b="Glass", alt="GlassDk",
+                   spandrel="White", glass_frac=0.7, spandrel_d=0.68, glass_d=0.07, mullion="Frame",
+                   mullion_w=0.08, mullion_d=0.32, transom="Frame", transom_h=0.07, transom_d=0.36,
+                   fins_every=2, fin_mat="Frame", fin_w=0.24, fin_d=0.56, corner_w=0.45, corner_mat="Frame",
+                   corner_d=0.34, shade_every=4)
+        h.pane("White", w, 0, w.len, top - 3.4, top + 0.15, 0.56)
+        h.pane("Frame", w, 0, w.len, top - 3.6, top - 3.4, 0.42)
     zr = top
     h.lid("Roof", p, zr)
     white_rim(h, p, zr, mat="White", rim=1.7, thick=2.1)
@@ -605,49 +774,48 @@ def hsbc(h, s):
         f.prism(h, "Duct" if hh > 1.5 else "Vent", aa - ww / 2, aa + ww / 2, bb - dd / 2, bb + dd / 2, zr, zr + hh)
         f.prism(h, "Metal", aa - ww / 2 - 0.1, aa + ww / 2 + 0.1, bb - dd / 2 - 0.1, bb + dd / 2 + 0.1, zr + hh, zr + hh + 0.12)
     louvre_unit(h, f, -L / 2 + 2.4, -L / 2 + 4.8, -W / 2 + 12.0, -1.0, zr, hgt=1.0, mat="Frame", panel="ShopCool", slats=3)
+    # roof walkway and railing round the plant, with small antennas
+    roof_rect(h, f, "Metal", -L / 2 + 2.3, L / 2 - 2.3, -W / 2 + 2.3, W / 2 - 2.3, zr + 1.72, w=0.14)
+    for aa in (-16.0, 16.0):
+        q0 = f.p(aa, 0.0, 0)
+        h.box("Steel", q0[0] - 0.07, q0[0] + 0.07, q0[1] - 0.07, q0[1] + 0.07, zr + 1.7, zr + 4.2)
     # the HSBC name near the top on the two main faces
     wanted = sorted(walls, key=lambda q: q.len, reverse=True)[:2]
     for w in wanted:
-        h.text(w, w.len * 0.5, top - 15.0, 3.1, "HSBC", "White", 0.3, most=min(w.len - 8, 15.0))
+        h.text(w, w.len * 0.5, top - 15.0, 3.1, "HSBC", "White", 0.36, most=min(w.len - 8, 15.0))
     label(h, outer(h, p0), "8 CANADA SQUARE", G - 2.0, 0.8, frac=0.3)
 
 
 def citi(h, s):
-    """25 Canada Square (Citigroup Centre, 2001, 200 m): blue-grey glass tower with dense silver
-    white bands, dark vertical corner strips, and an open rooftop crown frame around a flat
-    stone-brown roof terrace with white border lines, glass balustrade, louvred plant screens and
-    the red citi sign. Aerial view (January 2027): the roof is a flat terrace inside an open
-    rectangular crown of white posts and beams, not a set of leaning fins."""
+    """25 Canada Square (Citigroup Centre, 2001, 200 m): blue-grey glass tower with per-bay panes,
+    dense white floor bands, dark vertical corner strips with silver edges, projecting fins, belt
+    courses, louvred plant floors near the crown; an open rooftop crown frame with white posts,
+    beams, louvred screens and corner stanchions round a flat roof terrace with white border lines,
+    glass balustrade, plant boxes and the red citi sign."""
     H = float(s.get("h") or 200.0)
     p0 = plan(s, least=0.2)
     G = 10.5
     fine_podium(h, s, G=G, wall="StoneDk", base_mat="Stone", piers=0.45)
     zr = H - 9.0
-    p = p0.buffer(-2.5)
+    p = ccw(p0.buffer(-2.5))
     if p.is_empty or p.geom_type != "Polygon":
         p = p0
     h.shell("GlassDk", p, G + 0.15, zr)
     walls = outer(h, p)
     nf = max(20, round((zr - G - 0.15) / 3.9))
-    fh = (zr - G - 0.15) / nf
     for w in walls:
         if w.len < 1.2:
             continue
-        h.pane("GlassDk", w, 0, 1.2, G + 0.15, zr, 0.14)
-        h.pane("GlassDk", w, w.len - 1.2, w.len, G + 0.15, zr, 0.14)
-        h.pane("Frame", w, 0.9, 1.7, G + 0.15, zr, 0.32)
-        h.pane("Frame", w, w.len - 1.7, w.len - 0.9, G + 0.15, zr, 0.32)
-        for k in range(nf):
-            z0 = G + 0.15 + k * fh
-            h.pane("GlassBlue" if k % 2 == 0 else "Glass", w, 0, w.len, z0 + 0.06, z0 + fh * 0.72, 0.06)
-            h.pane("White", w, 0, w.len, z0 + fh * 0.72, z0 + fh * 0.9, 0.24)
-            h.pane("Frame", w, 0, w.len, z0 + fh * 0.9, z0 + fh * 0.96, 0.16)
-        bay = max(2, round(w.len / 2.6))
-        for i in range(bay + 1):
-            ss = w.len * i / bay
-            h.pane("Frame", w, max(0.0, ss - 0.08), min(w.len, ss + 0.08), G + 0.15, zr, 0.15)
-        fins(h, w, G + 0.15, zr, step=8.4, mat="Frame", wide=0.2, d=0.42)
-        h.pane("White", w, 0, w.len, zr - 1.0, zr + 0.35, 0.5)
+        tower_skin(h, w, G + 0.15, zr, nf, bay=2.35, glass_a="GlassBlue", glass_b="Glass", alt="GlassDk",
+                   spandrel="White", glass_frac=0.72, spandrel_d=0.26, glass_d=0.07, mullion="Frame",
+                   mullion_w=0.085, mullion_d=0.28, transom="Frame", transom_h=0.07, transom_d=0.3,
+                   fins_every=4, fin_mat="Frame", fin_w=0.24, fin_d=0.56, belts=10, belt_mat="White",
+                   belt_h=0.28, belt_d=0.5, mech_floors=(nf - 2,), mech_mat="DarkBlue", mech_d=0.18,
+                   corner_w=1.25, corner_mat="GlassDk", corner_d=0.2, shade_every=3)
+        # silver edges of the dark corner strips
+        h.pane("Frame", w, 1.05, 1.42, G + 0.15, zr, 0.36)
+        h.pane("Frame", w, w.len - 1.42, w.len - 1.05, G + 0.15, zr, 0.36)
+        h.pane("White", w, 0, w.len, zr - 1.0, zr + 0.35, 0.55)
     # roof terrace and open crown frame
     c, u, v, L, W = rect_of(p, 0)
     f = Frame(c, u, L, W)
@@ -661,67 +829,75 @@ def citi(h, s):
     for w in walls:
         if w.len < 1.2:
             continue
+        # glass balustrade with posts and top rail
         h.pane("Net", w, 0.2, w.len - 0.2, zr + 0.1, zr + 1.15, 0.08)
         h.pane("Frame", w, 0.15, w.len - 0.15, zr + 1.15, zr + 1.3, 0.16)
-        h.pane("Frame", w, 0, w.len, zr + 3.0, zr + 3.24, 0.3)
-        h.pane("White", w, 0, w.len, H - 0.75, H - 0.15, 0.4)
-        h.pane("White", w, 0, w.len, H + 0.35, H + 0.62, 0.34)
-        n = max(2, round(w.len / 3.8))
+        nb_ = max(3, round(w.len / 2.6))
+        for i in range(nb_ + 1):
+            ss = 0.2 + (w.len - 0.4) * i / nb_
+            h.pane("Frame", w, ss - 0.04, ss + 0.04, zr + 0.1, zr + 1.25, 0.14)
+        # two crown beams
+        h.pane("Frame", w, 0, w.len, zr + 1.95, zr + 2.12, 0.34)
+        h.pane("Frame", w, 0, w.len, zr + 3.0, zr + 3.24, 0.34)
+        h.pane("White", w, 0, w.len, H - 0.75, H - 0.15, 0.44)
+        h.pane("White", w, 0, w.len, H + 0.35, H + 0.62, 0.38)
+        n = max(2, round(w.len / 3.4))
         for i in range(n + 1):
             ss = w.len * i / n
-            h.pane("White", w, max(0.0, ss - 0.15), min(w.len, ss + 0.15), zr, H + 0.6, 0.3)
+            ws = 0.18 if i not in (0, n) else 0.34
+            h.pane("White", w, max(0.0, ss - ws), min(w.len, ss + ws), zr, H + 0.6, 0.3 if i not in (0, n) else 0.42)
         if w.len > (L + W) * 0.45:
-            h.pane("Panel", w, w.len * 0.12, w.len * 0.88, zr + 0.45, zr + 2.7, 0.14)
-            nl = max(2, round(w.len * 0.76 / 3.0))
+            h.pane("Panel", w, w.len * 0.1, w.len * 0.9, zr + 0.45, zr + 2.7, 0.14)
+            nl = max(2, round(w.len * 0.8 / 2.6))
             for i in range(nl + 1):
-                ss = w.len * (0.12 + 0.76 * i / nl)
-                h.pane("Frame", w, ss - 0.07, ss + 0.07, zr + 0.45, zr + 2.7, 0.19)
+                ss = w.len * (0.1 + 0.8 * i / nl)
+                h.pane("Frame", w, ss - 0.07, ss + 0.07, zr + 0.45, zr + 2.7, 0.2)
+            for zz in (zr + 0.9, zr + 1.5, zr + 2.1):
+                h.pane("Frame", w, w.len * 0.1, w.len * 0.9, zz, zz + 0.07, 0.17)
     for da in (-1, 1):
         for db in (-1, 1):
             a0, b0 = da * (L / 2 - 0.2), db * (W / 2 - 0.2)
-            f.prism(h, "White", a0 - 0.45, a0 + 0.45, b0 - 0.45, b0 + 0.45, zr, H + 1.6)
+            f.prism(h, "White", a0 - 0.45, a0 + 0.45, b0 - 0.45, b0 + 0.45, zr, H + 1.70)
+            f.prism(h, "Frame", a0 - 0.58, a0 + 0.58, b0 - 0.58, b0 + 0.58, H + 1.70, H + 1.95)
     for (aa, bb, ww, dd, hh) in ((-ia + 4.5, ib - 4.0, 5.0, 4.0, 1.5), (ia - 5.0, ib - 5.0, 4.2, 3.4, 1.3),
-                                  (ia - 6.0, -ib + 8.0, 5.0, 4.0, 1.6), (-ia + 5.0, -ib + 5.0, 3.6, 3.0, 1.1)):
+                                  (ia - 6.0, -ib + 8.0, 5.0, 4.0, 1.6), (-ia + 5.0, -ib + 5.0, 3.6, 3.0, 1.1),
+                                  (-2.0, ib - 3.2, 4.0, 2.6, 1.2), (4.0, -ib + 3.6, 3.0, 2.4, 1.0)):
         f.prism(h, "Vent", aa - ww / 2, aa + ww / 2, bb - dd / 2, bb + dd / 2, zr, zr + hh)
+        f.prism(h, "Metal", aa - ww / 2 - 0.08, aa + ww / 2 + 0.08, bb - dd / 2 - 0.08, bb + dd / 2 + 0.08, zr + hh, zr + hh + 0.12)
     w = max(walls, key=lambda q: q.len)
-    h.pane("DarkBlue", w, w.len / 2 - 7.5, w.len / 2 + 7.5, zr - 18.5, zr - 11.0, 0.34)
-    h.text(w, w.len / 2, zr - 17.3, 5.0, "citi", "SignRed", 0.42, most=min(w.len - 8, 11.0))
+    h.pane("DarkBlue", w, w.len / 2 - 7.5, w.len / 2 + 7.5, zr - 18.5, zr - 11.0, 0.4)
+    h.text(w, w.len / 2, zr - 17.3, 5.0, "citi", "SignRed", 0.48, most=min(w.len - 8, 11.0))
     label(h, outer(h, p0), "25 CANADA SQUARE", G - 2.0, 0.8, frac=0.55)
 
 
 def churchill(h, s):
-    """One Churchill Place (Barclays, 2005, 156 m): glass tower with dense white floor bands and
-    a flat roof (aerial view, January 2027): a wildflower/sedum bed on the north half, a big
-    glazed atrium skylight on the south half, rows of white condenser units with circular fans,
-    perimeter plant and a white parapet, plus the BARCLAYS name near the top."""
+    """One Churchill Place (Barclays, 2005, 156 m): glass tower with a dense grid of white floor
+    bands, chrome mullions, projecting fins and dark corner strips; a flat roof (aerial view,
+    January 2027) with white parapet, wildflower/sedum bed on the north half, a big glazed atrium
+    skylight on the south half, rows of white condenser units with circular fans, perimeter plant
+    and railing, plus the BARCLAYS name near the top."""
     H = float(s.get("h") or 156.0)
     p0 = plan(s, least=0.2)
     G = 11.0
     fine_podium(h, s, G=G, wall="StoneDk", base_mat="Stone", piers=0.45)
     zr = H - 0.8
-    p = p0.buffer(-4.5)
+    p = ccw(p0.buffer(-4.5))
     if p.is_empty or p.geom_type != "Polygon":
         p = p0
     h.shell("GlassDk", p, G + 0.15, zr)
     walls = outer(h, p)
     nf = max(18, round((zr - G - 0.15) / 4.1))
-    fh = (zr - G - 0.15) / nf
     for w in walls:
         if w.len < 1.2:
             continue
-        h.pane("GlassDk", w, 0, 1.0, G + 0.15, zr, 0.13)
-        h.pane("GlassDk", w, w.len - 1.0, w.len, G + 0.15, zr, 0.13)
-        for k in range(nf):
-            z0 = G + 0.15 + k * fh
-            h.pane("GlassBlue" if k % 2 == 0 else "Glass", w, 0, w.len, z0 + 0.06, z0 + fh * 0.74, 0.06)
-            h.pane("White", w, 0, w.len, z0 + fh * 0.74, z0 + fh * 0.92, 0.3)
-            h.pane("Frame", w, 0, w.len, z0 + fh * 0.92, z0 + fh, 0.16)
-        bay = max(2, round(w.len / 2.9))
-        for i in range(bay + 1):
-            ss = w.len * i / bay
-            h.pane("Frame", w, max(0.0, ss - 0.09), min(w.len, ss + 0.09), G + 0.15, zr, 0.16)
-        fins(h, w, G + 0.15, zr, step=6.2, mat="Frame", wide=0.2, d=0.34)
-        h.pane("White", w, 0, w.len, zr - 1.1, zr + 0.35, 0.5)
+        tower_skin(h, w, G + 0.15, zr, nf, bay=2.55, glass_a="GlassBlue", glass_b="Glass", alt="GlassDk",
+                   spandrel="White", glass_frac=0.74, spandrel_d=0.34, glass_d=0.07, mullion="Frame",
+                   mullion_w=0.09, mullion_d=0.3, transom="Frame", transom_h=0.07, transom_d=0.32,
+                   fins_every=2, fin_mat="Frame", fin_w=0.22, fin_d=0.5, belts=9, belt_mat="White",
+                   belt_h=0.28, belt_d=0.52, corner_w=0.85, corner_mat="GlassDk", corner_d=0.17, shade_every=4)
+        h.pane("Frame", w, 0.72, 1.02, G + 0.15, zr, 0.34)
+        h.pane("Frame", w, w.len - 1.02, w.len - 0.72, G + 0.15, zr, 0.34)
+        h.pane("White", w, 0, w.len, zr - 1.1, zr + 0.35, 0.55)
     h.lid("Roof", p, zr)
     white_rim(h, p, zr, mat="White", rim=1.5, thick=0.5)
     c, u, v, L, W = rect_of(p, 0)
@@ -735,7 +911,10 @@ def churchill(h, s):
         for sb in (-1, 1):
             q0 = f.p(aa, sb * B, zr)
             h.box("Metal", q0[0] - 0.06, q0[0] + 0.06, q0[1] - 0.06, q0[1] + 0.06, zr, zr + 1.15)
-    # north half: wildflower / sedum bed
+        q0 = f.p(aa, B, zr + 1.15)
+        q1 = f.p(aa, -B, zr + 1.15)
+        h.box("Metal", min(q0[0], q1[0]) - 0.04, max(q0[0], q1[0]) + 0.04, min(q0[1], q1[1]) - 0.04, max(q0[1], q1[1]) + 0.04, zr + 1.15, zr + 1.24)
+    # north half: wildflower / sedum bed with hatch boxes and shrubs
     roof_face(h, f, "Trim", 9.0, 27.5, -20.0, 20.0, zr + 0.08)
     roof_face(h, f, "Green", 9.7, 26.8, -19.3, 19.3, zr + 0.12)
     roof_face(h, f, "Leaf", 11.0, 18.5, -13.0, 12.0, zr + 0.16)
@@ -743,6 +922,9 @@ def churchill(h, s):
     for (aa, bb) in ((12.0, -4.0), (20.5, 6.0), (16.0, 11.0), (23.0, -10.0)):
         q0 = f.p(aa, bb, zr)
         bush(h, q0[0], q0[1], zr + 0.15, r=1.1, mat="Leaf" if (int(aa) % 2) else "Thatch")
+    for (aa, bb) in ((13.0, 14.0), (24.5, -2.0)):
+        q0 = f.p(aa, bb, zr)
+        h.box("Lead", q0[0] - 0.8, q0[0] + 0.8, q0[1] - 0.6, q0[1] + 0.6, zr + 0.15, zr + 0.55)
     # south half: big glazed atrium skylight with white grid
     roof_face(h, f, "Frame", -25.0, 3.5, -14.5, 12.5, zr + 0.08)
     roof_face(h, f, "Dark", -24.2, 2.7, -13.7, 11.7, zr + 0.11)
@@ -750,7 +932,13 @@ def churchill(h, s):
     for (aa, bb) in ((-23.8, -13.3), (-23.8, 11.3), (2.3, -13.3), (2.3, 11.3)):
         q0 = f.p(aa, bb, zr)
         h.box("White", q0[0] - 0.3, q0[0] + 0.3, q0[1] - 0.3, q0[1] + 0.3, zr, zr + 0.95)
-    # rows of condenser units with circular fans between bed and skylight and along the sides
+    for aa_ in (-23.8, -18.8, -13.8, -8.8, -3.8, 2.3):
+        q0 = f.p(aa_, 0, zr + 0.05)
+        h.box("White", q0[0] - 0.16, q0[0] + 0.16, q0[1] - 14.2, q0[1] + 12.0, zr, zr + 0.72)
+    for bb_ in (-13.3, -8.0, -2.7, 2.6, 7.9, 11.3):
+        q0 = f.p(0, bb_, zr + 0.05)
+        h.box("White", q0[0] - 25.0, q0[0] + 3.4, q0[1] - 0.14, q0[1] + 0.14, zr + 0.55, zr + 0.78)
+    # condenser units with circular fans
     for bb in (-15.0, -7.5, 0.0, 7.5, 15.0):
         fan_unit(h, f, 6.2, bb, zr, w=4.8, d=2.6, hgt=1.25, fans=2, along="a", body="Frame")
     for aa in (-24.0, -15.0):
@@ -765,18 +953,19 @@ def churchill(h, s):
     q0 = f.p(27.0, -7.0, zr)
     h.box("Blue", q0[0] - 1.3, q0[0] + 1.3, q0[1] - 1.8, q0[1] + 1.8, zr, zr + 1.6)
     w = max(walls, key=lambda q: q.len)
-    h.pane("DarkBlue", w, w.len * 0.34, w.len * 0.66, zr - 17.5, zr - 13.8, 0.34)
-    h.text(w, w.len / 2, zr - 16.9, 2.9, "BARCLAYS", "White", 0.42, most=min(w.len * 0.3, 16.0))
+    h.pane("DarkBlue", w, w.len * 0.34, w.len * 0.66, zr - 17.5, zr - 13.8, 0.4)
+    h.pane("Frame", w, w.len * 0.335, w.len * 0.665, zr - 17.7, zr - 17.5, 0.46)
+    h.pane("Frame", w, w.len * 0.335, w.len * 0.665, zr - 13.8, zr - 13.6, 0.46)
+    h.text(w, w.len / 2, zr - 16.9, 2.9, "BARCLAYS", "White", 0.48, most=min(w.len * 0.3, 16.0))
     label(h, outer(h, p0), "ONE CHURCHILL PLACE", G - 2.0, 0.8, frac=0.3)
 
 
 def upperbank(h, s):
-    """10 Upper Bank Street (Clifford Chance, 2003, 151 m): from the aerial view (January 2027)
-    the tower stands on the northern part of the plot, its flat roof carrying two rows of white
-    chillers either side of a long bronze plant penthouse; south of it a stepped riverside
-    podium: a glazed atrium roof, a gravel terrace with five skylights, a lower wing with a white
-    tensile canopy and timber deck, and a low glass-roofed wing on the river."""
-    from shapely.ops import unary_union
+    """10 Upper Bank Street (Clifford Chance, 2003, 151 m): tower on the northern part of the plot
+    with a dense per-bay curtain wall, white fins, three-floor belt courses and a portico; flat
+    roof with bronze plant penthouse, 22 chiller units and louvred skylights; stepped riverside
+    podium with glazed atrium roof, gravel terrace with five skylights, timber deck, white tensile
+    canopy, trees and a low river wing with a glass roof strip (aerial and Street View, Jan 2027)."""
     H = float(s.get("h") or 151.0)
     p0 = plan(s, least=0.2)
     c0, u0, _v, L0, W0 = rect_of(p0)
@@ -795,44 +984,52 @@ def upperbank(h, s):
     tp = clip(p0, f0, 28, 70, -58, 58)
     for q in tp:
         h.shell("StoneDk", q, 0, G)
-        for w in outer(h, q):
+        bwalls = outer(h, q)
+        for w in bwalls:
             if w.len < 1.2:
                 continue
-            h.pane("Stone", w, 0, w.len, 0, 0.8, 0.08)
-            h.pane("ShopCool", w, 0.6, w.len - 0.6, 1.4, G - 1.2, 0.1)
-            ns = max(1, round(w.len / 4.6))
+            h.pane("Stone", w, 0, w.len, 0, 0.85, 0.1)
+            h.pane("ShopCool", w, 0.6, w.len - 0.6, 1.5, G - 1.35, 0.12)
+            ns = max(1, round(w.len / 4.4))
             for i in range(ns + 1):
                 ss = 0.6 + (w.len - 1.2) * i / ns
-                h.pane("Frame", w, max(0.3, ss - 0.18), min(w.len - 0.3, ss + 0.18), 1.4, G - 1.2, 0.16)
-            h.pane("Trim", w, -0.15, w.len + 0.15, G - 1.0, G - 0.35, 0.42)
+                h.pane("Frame", w, max(0.3, ss - 0.2), min(w.len - 0.3, ss + 0.2), 1.5, G - 1.35, 0.18)
+            for i in range(ns):
+                a = w.len * i / ns + 0.75
+                b = w.len * (i + 1) / ns - 0.75
+                h.pane("Frame", w, a, b, G - 2.55, G - 2.36, 0.2)
+                if i % 3 == 0:
+                    h.pane("Awning", w, a, b, G - 2.25, G - 2.05, 0.55)
+            h.pane("Trim", w, -0.15, w.len + 0.15, G - 1.05, G - 0.4, 0.46)
+            h.pane("Trim", w, -0.25, w.len + 0.25, G - 0.4, G + 0.1, 0.66)
+        if bwalls:
+            wmax = max(bwalls, key=lambda z: z.len)
+            portico(h, wmax, wmax.len / 2, G, wide=6.0, proj=2.1)
         zr = H - 0.6
         h.shell("GlassDk", q, G + 0.12, zr)
         wl = outer(h, q)
         nf = max(18, round((zr - G - 0.12) / 3.9))
-        fh = (zr - G - 0.12) / nf
         for w in wl:
             if w.len < 1.2:
                 continue
-            for k in range(nf):
-                z0 = G + 0.12 + k * fh
-                h.pane("GlassBlue" if k % 2 == 0 else "Glass", w, 0, w.len, z0 + 0.05, z0 + fh * 0.72, 0.06)
-                h.pane("Frame", w, 0, w.len, z0 + fh * 0.72, z0 + fh * 0.96, 0.11)
-                if k % 3 == 0:
-                    h.pane("White", w, 0, w.len, z0 + fh * 0.78, z0 + fh * 0.9, 0.34)
-            bay = max(2, round(w.len / 2.2))
-            for i in range(bay + 1):
-                ss = w.len * i / bay
-                h.pane("Frame", w, max(0.0, ss - 0.07), min(w.len, ss + 0.07), G + 0.12, zr, 0.15)
-            fins(h, w, G + 0.12, zr, step=4.4, mat="White", wide=0.3, d=0.48)
-            h.pane("White", w, 0, w.len, zr - 0.9, zr + 0.35, 0.5)
+            tower_skin(h, w, G + 0.12, zr, nf, bay=2.1, glass_a="GlassBlue", glass_b="Glass", alt="GlassDk",
+                       spandrel="Frame", glass_frac=0.72, spandrel_d=0.18, glass_d=0.07, mullion="White",
+                       mullion_w=0.085, mullion_d=0.28, transom="Frame", transom_h=0.065, transom_d=0.24,
+                       fins_every=2, fin_mat="White", fin_w=0.32, fin_d=0.64, belts=3, belt_mat="White",
+                       belt_h=0.23, belt_d=0.46, mech_floors=(nf - 2,), mech_mat="DarkBlue", mech_d=0.18,
+                       corner_w=0.4, corner_mat="Frame", corner_d=0.22, shade_every=4)
+            h.pane("White", w, 0, w.len, zr - 0.95, zr + 0.4, 0.56)
         h.lid("Roof", q, zr)
-        white_rim(h, q, zr, mat="White", rim=1.3, thick=0.45)
+        white_rim(h, q, zr, mat="White", rim=1.35, thick=0.48)
         cq, uq, _vq, Lq, Wq = rect_of(q, 0)
         fq = Frame(cq, uq, Lq, Wq)
         A, B = Lq / 2, Wq / 2
         # bronze plant penthouse along the roof centre with chiller rows either side
         fq.prism(h, "Bronze", -3.0, 3.0, -14.0, 14.0, zr, zr + 3.0)
         fq.prism(h, "Trim", -3.25, 3.25, -14.4, 14.4, zr + 3.0, zr + 3.25)
+        for sb in (-1, 1):
+            sw = fq.side_wall(h, -3.0, 3.0, sb * 3.0)
+            slats(h, sw, zr + 0.5, 2.2, mat="Bronze", n=4, d=0.08)
         for k in range(5):
             bb = -16.0 + k * 8.0
             fan_unit(h, fq, 8.6, bb, zr, w=6.0, d=2.7, hgt=1.3, fans=3, along="b", body="Frame")
@@ -842,15 +1039,32 @@ def upperbank(h, s):
                 fan_unit(h, fq, aa, bb, zr, w=5.0, d=2.6, hgt=1.3, fans=2, along="b", body="Frame")
         louvre_unit(h, fq, -A + 4.0, -A + 7.5, -12.0, 12.0, zr, hgt=1.0, mat="Frame", panel="ShopCool", slats=4)
         louvre_unit(h, fq, A - 6.5, A - 4.0, -10.0, 10.0, zr, hgt=1.0, mat="Frame", panel="ShopCool", slats=4)
+        for (aa, bb) in ((-A + 4.5, -B + 8.0), (A - 4.5, -B + 8.0), (-A + 4.5, B - 8.0), (A - 4.5, B - 8.0)):
+            fan_unit(h, fq, aa, bb, zr, w=3.0, d=2.6, hgt=1.1, fans=2, along="a", body="Frame")
+        roof_rect(h, fq, "Metal", -A + 2.0, A - 2.0, -B + 2.0, B - 2.0, zr + 1.62, w=0.14)
+        q0 = fq.p(A - 12.0, B - 5.0, zr)
+        h.box("Steel", q0[0] - 0.07, q0[0] + 0.07, q0[1] - 0.07, q0[1] + 0.07, zr + 1.6, zr + 5.0)
+        q0 = fq.p(A - 12.0, B - 5.0, zr + 5.0)
+        h.box("Flood", q0[0] - 0.14, q0[0] + 0.14, q0[1] - 0.14, q0[1] + 0.14, zr + 5.0, zr + 5.2)
     # podium roofs (absolute plot-frame coordinates)
-    grid_roof(h, f0, "GlassDk", "Frame", 8.5, 25.5, -26.0, 26.0, 34.16, na=8, nb=20, line_w=0.2)
+    grid_roof(h, f0, "GlassDk", "Frame", 8.5, 25.5, -26.0, 26.0, 34.16, na=8, nb=20, line_w=0.22)
     for sb in (-1, 1):
         roof_face(h, f0, "Path", 8.5, 25.5, sb * 26.0, sb * 34.0, 34.08)
+        for k in range(8):
+            q0 = f0.p(8.5 + k * 17.0 / 7, sb * 27.0, 34.08)
+            h.box("White", q0[0] - 0.25, q0[0] + 0.25, q0[1] - 0.25, q0[1] + 0.25, 34.08, 35.2)
+        for zz in (34.6, 35.15):
+            q0 = f0.p(8.5, sb * 27.0, zz); q1 = f0.p(25.5, sb * 27.0, zz)
+            h.box("White", min(q0[0], q1[0]), max(q0[0], q1[0]), min(q0[1], q1[1]) - 0.05, max(q0[1], q1[1]) + 0.05, zz, zz + 0.09)
     roof_face(h, f0, "Path", 25.5, 27.9, -34.0, 34.0, 34.08)
     roof_face(h, f0, "Path", 6.0, 8.5, -34.0, 34.0, 34.08)
     for bc in (-20.0, -12.0, -4.0, 4.0, 12.0):
         roof_face(h, f0, "Bronze", -8.4, 2.4, bc - 2.5, bc + 2.5, 24.1)
         louvre_unit(h, f0, -7.4, 1.4, bc - 1.8, bc + 1.8, 24.16, hgt=0.55, mat="Frame", panel="ShopCool", slats=4)
+    for k in range(6):
+        q0 = f0.p(-11.0, -30.0 + k * 11.5, 24.1)
+        h.box("Frame", q0[0] - 1.3, q0[0] + 1.3, q0[1] - 1.0, q0[1] + 1.0, 24.1, 24.8)
+        h.box("Vent", q0[0] - 1.1, q0[0] + 1.1, q0[1] - 0.8, q0[1] + 0.8, 24.8, 24.92)
     # lower wing: timber deck, white hipped tensile canopy, shrubs and two trees
     roof_face(h, f0, "Wood", -34.5, -29.0, -28.0, 26.0, 16.08)
     ca, cb, hw, hd, zc = -22.0, 0.0, 8.5, 8.0, 16.1
@@ -858,11 +1072,19 @@ def upperbank(h, s):
            f0.p(ca + hw, cb + hd, zc + 0.4), f0.p(ca - hw, cb + hd, zc + 0.4)]
     ridge0, ridge1 = f0.p(ca - hw * 0.45, cb, zc + 3.0), f0.p(ca + hw * 0.45, cb, zc + 3.0)
     h.solid("White", pts + [ridge0, ridge1], [(0, 1, 4), (1, 2, 5, 4), (2, 3, 5), (3, 0, 4, 5), (0, 3, 2, 1)])
+    for k in range(3):
+        aa = ca - 3.5 + k * 3.5
+        q0 = f0.p(aa, cb - hd, zc + 0.5); q1 = f0.p(aa, cb + hd, zc + 0.5)
+        h.box("Frame", q0[0] - 0.16, q0[0] + 0.16, min(q0[1], q1[1]) + 0.4, max(q0[1], q1[1]) - 0.4, zc + 0.4, zc + 0.55)
     for db in (-24.0, 24.0):
         q0 = f0.p(-22.0, db, 16.08)
         bush(h, q0[0], q0[1], 16.08, r=1.3, mat="Leaf")
+    for db in (-16.0, -8.0, 8.0, 16.0):
+        q0 = f0.p(-32.5, db, 16.08)
+        h.box("Wood", q0[0] - 1.2, q0[0] + 1.2, q0[1] - 0.8, q0[1] + 0.8, 16.08, 16.5)
+        h.box("Leaf", q0[0] - 1.0, q0[0] + 1.0, q0[1] - 0.6, q0[1] + 0.6, 16.5, 16.85)
     for da in (-11.5, 11.5):
-        q0 = f0.p(-36.5 + 0.0, da, 11.08) if False else f0.p(da, -28.0, 16.08)
+        q0 = f0.p(da, -28.0, 16.08)
         tree(h, q0[0], q0[1], 16.08, high=3.0, r=1.1)
     for da in (-12.0, 12.0):
         q0 = f0.p(da, 27.0, 24.08)
@@ -873,10 +1095,11 @@ def upperbank(h, s):
 
 
 def bank25(h, s):
-    """25 Bank Street (J.P. Morgan, 2003, 153 m): glass tower with dense white floor bands on the
-    north part of the plot, flat roof with a row of eight white skylight/plant boxes and chillers
-    (aerial view, January 2027); a large beige-roofed podium to the south and west with skylights
-    and hatches, a glazed roof strip beside the tower, and a low louvred wing on the river."""
+    """25 Bank Street (J.P. Morgan, 2003, 153 m): glass tower with a per-bay curtain wall, white
+    floor bands, chrome mullions, projecting fins, belt courses and louvred plant floors near the
+    crown, on the north part of the plot; flat roof with eight white skylight/plant boxes, chiller
+    rows and a J.P. Morgan sign; beige-roofed podium with skylights, hatches and railings, a
+    glazed roof strip beside the tower, and a low louvred wing on the river (aerial, Jan 2027)."""
     from shapely.ops import unary_union
     H = float(s.get("h") or 153.0)
     p0 = plan(s, least=0.2)
@@ -897,12 +1120,13 @@ def bank25(h, s):
             for k in range(5):
                 z0 = 0.6 + k * 2.2
                 h.pane("GlassDk", w, 0.4, w.len - 0.4, z0, z0 + 1.2, 0.08)
-                h.pane("White", w, 0, w.len, z0 + 1.25, z0 + 1.6, 0.22)
-            h.pane("White", w, 0, w.len, 11.4, 12.2, 0.34)
+                h.pane("White", w, 0, w.len, z0 + 1.25, z0 + 1.6, 0.24)
+                h.pane("Frame", w, 0, w.len, z0 + 1.2, z0 + 1.28, 0.12)
+            h.pane("White", w, 0, w.len, 11.4, 12.2, 0.36)
         h.lid("Path", q, 12.0)
         white_rim(h, q, 12.0, mat="White", rim=1.0, thick=0.4)
     cut = unary_union([g.buffer(0) for g in tp + gp + sw]) if (tp or gp or sw) else None
-    rest = p0.difference(cut) if cut is not None else p0
+    rest = ccw(p0.difference(cut)) if cut is not None else p0
     parts = [rest] if rest.geom_type == "Polygon" else [g for g in getattr(rest, "geoms", []) if g.geom_type == "Polygon"]
     for q in parts:
         if q.area < 1.5:
@@ -912,41 +1136,46 @@ def bank25(h, s):
     # tower
     for q in tp:
         h.shell("StoneDk", q, 0, G)
-        for w in outer(h, q):
+        bwalls = outer(h, q)
+        for w in bwalls:
             if w.len < 1.2:
                 continue
-            h.pane("Stone", w, 0, w.len, 0, 0.8, 0.08)
-            h.pane("ShopCool", w, 0.6, w.len - 0.6, 1.4, G - 1.2, 0.1)
-            ns = max(1, round(w.len / 4.6))
+            h.pane("Stone", w, 0, w.len, 0, 0.85, 0.1)
+            h.pane("ShopCool", w, 0.6, w.len - 0.6, 1.5, G - 1.3, 0.12)
+            ns = max(1, round(w.len / 4.4))
             for i in range(ns + 1):
                 ss = 0.6 + (w.len - 1.2) * i / ns
-                h.pane("Frame", w, max(0.3, ss - 0.18), min(w.len - 0.3, ss + 0.18), 1.4, G - 1.2, 0.16)
-            h.pane("Trim", w, -0.15, w.len + 0.15, G - 1.0, G - 0.35, 0.42)
+                h.pane("Frame", w, max(0.3, ss - 0.2), min(w.len - 0.3, ss + 0.2), 1.5, G - 1.3, 0.18)
+            for i in range(ns):
+                a = w.len * i / ns + 0.75
+                b = w.len * (i + 1) / ns - 0.75
+                h.pane("Frame", w, a, b, G - 2.45, G - 2.27, 0.2)
+                if i % 3 == 0:
+                    h.pane("Awning", w, a, b, G - 2.15, G - 1.95, 0.55)
+            h.pane("Trim", w, -0.15, w.len + 0.15, G - 1.02, G - 0.4, 0.46)
+            h.pane("Trim", w, -0.25, w.len + 0.25, G - 0.4, G + 0.1, 0.68)
+        if bwalls:
+            wmax = max(bwalls, key=lambda z: z.len)
+            portico(h, wmax, wmax.len / 2, G, wide=5.8, proj=2.0)
         zr = H - 1.0
         h.shell("GlassDk", q, G + 0.12, zr)
         wl = outer(h, q)
         nf = max(18, round((zr - G - 0.12) / 3.9))
-        fh = (zr - G - 0.12) / nf
         for w in wl:
             if w.len < 1.2:
                 continue
-            for k in range(nf):
-                z0 = G + 0.12 + k * fh
-                h.pane("GlassBlue" if k % 2 == 0 else "Glass", w, 0, w.len, z0 + 0.05, z0 + fh * 0.74, 0.06)
-                h.pane("White", w, 0, w.len, z0 + fh * 0.74, z0 + fh * 0.9, 0.26)
-                h.pane("Frame", w, 0, w.len, z0 + fh * 0.9, z0 + fh * 0.97, 0.15)
-            bay = max(2, round(w.len / 2.4))
-            for i in range(bay + 1):
-                ss = w.len * i / bay
-                h.pane("Frame", w, max(0.0, ss - 0.08), min(w.len, ss + 0.08), G + 0.12, zr, 0.15)
-            fins(h, w, G + 0.12, zr, step=6.0, mat="Frame", wide=0.2, d=0.36)
-            h.pane("White", w, 0, w.len, zr - 0.9, zr + 0.38, 0.5)
+            tower_skin(h, w, G + 0.12, zr, nf, bay=2.25, glass_a="GlassBlue", glass_b="Glass", alt="GlassDk",
+                       spandrel="White", glass_frac=0.74, spandrel_d=0.3, glass_d=0.07, mullion="Frame",
+                       mullion_w=0.08, mullion_d=0.29, transom="Frame", transom_h=0.065, transom_d=0.3,
+                       fins_every=3, fin_mat="Frame", fin_w=0.24, fin_d=0.54, belts=8, belt_mat="White",
+                       belt_h=0.26, belt_d=0.5, mech_floors=(nf - 2,), mech_mat="DarkBlue", mech_d=0.17,
+                       corner_w=0.5, corner_mat="Frame", corner_d=0.26, shade_every=4)
+            h.pane("White", w, 0, w.len, zr - 0.9, zr + 0.4, 0.54)
         h.lid("Path", q, zr)
         white_rim(h, q, zr, mat="White", rim=1.4, thick=0.5)
         cq, uq, _vq, Lq, Wq = rect_of(q, 0)
         ft = Frame(cq, uq, Lq, Wq)
         A, B = Lq / 2, Wq / 2
-        # eight white plant/skylight boxes along the south edge of the roof
         for k in range(8):
             bb = -B + 8.0 + k * (2 * B - 16.0) / 7.0
             louvre_unit(h, ft, A - 13.5, A - 4.5, bb - 1.9, bb + 1.9, zr, hgt=1.25, mat="Frame", panel="ShopCool", slats=3)
@@ -956,10 +1185,22 @@ def bank25(h, s):
             fan_unit(h, ft, aa, bb, zr, w=3.0, d=3.0, hgt=1.2, fans=2, along="a", body="Frame")
         q0 = ft.p(A - 20.0, 0.0, zr)
         h.box("Blue", q0[0] - 1.6, q0[0] + 1.6, q0[1] - 2.2, q0[1] + 2.2, zr, zr + 1.1)
+        roof_rect(h, ft, "Metal", -A + 2.6, A - 2.6, -B + 2.6, B - 2.6, zr + 1.75, w=0.14)
+        for bb in (-B + 4.0, B - 4.0):
+            for k in range(7):
+                q0 = ft.p(-A + 5.0 + k * (2 * A - 10.0) / 6.0, bb, zr + 1.8)
+                h.box("Steel", q0[0] - 0.06, q0[0] + 0.06, q0[1] - 0.06, q0[1] + 0.06, zr, zr + 2.6)
+        q0 = ft.p(-A + 12.0, B - 8.0, zr)
+        h.box("Duct", q0[0] - 2.0, q0[0] + 2.0, q0[1] - 1.4, q0[1] + 1.4, zr, zr + 1.2)
+        q0 = ft.p(-A + 4.0, 0.0, zr)
+        h.box("Steel", q0[0] - 0.08, q0[0] + 0.08, q0[1] - 0.08, q0[1] + 0.08, zr + 1.8, zr + 5.2)
+        q0 = ft.p(-A + 4.0, 0.0, zr + 5.2)
+        h.box("Flood", q0[0] - 0.14, q0[0] + 0.14, q0[1] - 0.14, q0[1] + 0.14, zr + 5.2, zr + 5.4)
         w = max(wl, key=lambda z: z.len)
-        h.text(w, w.len / 2, zr - 13.5, 2.4, "J.P. Morgan", "White", 0.36, most=min(w.len - 8, 16.0))
-    # podium roofs: glazed strip beside the tower, skylights and hatches
-    grid_roof(h, f0, "ShopCool", "Frame", -13.0, -4.5, -26.0, 10.0, 30.14, na=4, nb=14, line_w=0.22)
+        h.pane("DarkBlue", w, w.len / 2 - 8.6, w.len / 2 + 8.6, zr - 11.8, zr - 8.4, 0.36)
+        h.text(w, w.len / 2, zr - 11.2, 2.4, "J.P. Morgan", "White", 0.42, most=min(w.len - 8, 16.0))
+    # podium roofs: glazed strip beside the tower, skylights, hatches, railings and planters
+    grid_roof(h, f0, "ShopCool", "Frame", -13.0, -4.5, -26.0, 10.0, 30.14, na=4, nb=14, line_w=0.24)
     louvre_unit(h, f0, 8.0, 22.0, -16.0, -12.0, 24.14, hgt=0.6, mat="Frame", panel="ShopCool", slats=4)
     louvre_unit(h, f0, -34.0, -26.0, -37.0, -29.0, 24.14, hgt=0.7, mat="Frame", panel="GlassDk", slats=3)
     for (aa, bb, ww, dd) in ((2.0, -24.0, 2.2, 2.8), (14.0, -34.0, 2.6, 2.2), (18.0, 18.0, 2.4, 2.2), (28.0, 10.0, 3.0, 2.4),
@@ -967,67 +1208,123 @@ def bank25(h, s):
                               (4.0, 20.0, 2.0, 2.0), (20.0, -20.0, 2.0, 2.4)):
         f0.prism(h, "Frame", aa - ww / 2, aa + ww / 2, bb - dd / 2, bb + dd / 2, 24.0, 24.7)
         f0.prism(h, "Vent", aa - ww / 2 + 0.25, aa + ww / 2 - 0.25, bb - dd / 2 + 0.25, bb + dd / 2 - 0.25, 24.7, 24.82)
+    for k in range(9):
+        q0 = f0.p(4.0, -36.0 + k * 8.5, 24.0)
+        h.box("Path", q0[0] - 1.5, q0[0] + 1.5, q0[1] - 1.0, q0[1] + 1.0, 24.0, 24.38)
+        h.box("Leaf", q0[0] - 1.3, q0[0] + 1.3, q0[1] - 0.8, q0[1] + 0.8, 24.38, 24.55)
+    for k in range(7):
+        q0 = f0.p(-38.0, -34.0 + k * 11.5, 24.0)
+        h.box("White", q0[0] - 0.25, q0[0] + 0.25, q0[1] - 0.25, q0[1] + 0.25, 24.0, 25.1)
+    for zz in (24.45, 25.05):
+        q0 = f0.p(-38.0, -36.0, zz); q1 = f0.p(-38.0, 36.0, zz)
+        h.box("White", min(q0[0], q1[0]) - 0.05, max(q0[0], q1[0]) + 0.05, min(q0[1], q1[1]), max(q0[1], q1[1]), zz, zz + 0.08)
     label(h, outer(h, p0), "25 BANK STREET", G - 2.0, 0.8, frac=0.5)
 
 
 def bank40(h, s):
-    """40 Bank Street (2003, 153 m): a cream stone tower with a regular grid of paired windows
-    between stone piers, rounded cylindrical corner piers with white bands, and a flat roof with
-    rows of white chiller units and a central framed plant enclosure (aerial view, January 2027;
-    the facade is stone-coloured, not blue glass)."""
+    """40 Bank Street (2003, 153 m): cream stone tower with a regular grid of paired windows
+    between deep stone piers, projecting sills and lintels, recessed dark glass, rounded
+    cylindrical corner piers with white bands, a dentilled cornice, a stone-entrance portico, and
+    a flat roof with rows of white chillers, walkways, a framed bronze/duct plant enclosure and
+    masts (aerial and photos, January 2027)."""
     H = float(s.get("h") or 153.0)
     p0 = plan(s, least=0.2)
     G = 10.5
-    p = p0.buffer(-1.0)
+    p = ccw(p0.buffer(-1.0))
     if p.is_empty or p.geom_type != "Polygon":
         p = p0
     zr = H - 1.0
     h.shell("StoneDk", p, 0, G)
-    for w in outer(h, p):
+    bwalls = outer(h, p)
+    for wi, w in enumerate(bwalls):
         if w.len < 1.2:
             continue
-        h.pane("Stone", w, 0, w.len, 0, 0.85, 0.09)
-        h.pane("ShopCool", w, 0.7, w.len - 0.7, 1.5, G - 1.4, 0.1)
-        ns = max(1, round(w.len / 4.8))
+        h.pane("Stone", w, 0, w.len, 0, 0.9, 0.12)
+        h.pane("Trim", w, -0.06, w.len + 0.06, 0.9, 1.02, 0.2)
+        h.pane("ShopCool", w, 0.7, w.len - 0.7, 1.55, G - 1.5, 0.12)
+        ns = max(1, round(w.len / 4.6))
         for i in range(ns + 1):
             ss = 0.7 + (w.len - 1.4) * i / ns
-            h.pane("Cream", w, max(0.3, ss - 0.3), min(w.len - 0.3, ss + 0.3), 1.5, G - 1.4, 0.18)
-        h.pane("Trim", w, -0.2, w.len + 0.2, G - 1.1, G - 0.3, 0.42)
-    h.shell("Cream", p, G + 0.15, zr)
+            h.pane("Cream", w, max(0.3, ss - 0.32), min(w.len - 0.3, ss + 0.32), 1.55, G - 1.5, 0.22)
+            h.pane("Trim", w, max(0.25, ss - 0.4), min(w.len - 0.25, ss + 0.4), 1.0, 1.3, 0.28)
+            h.pane("Trim", w, max(0.25, ss - 0.4), min(w.len - 0.25, ss + 0.4), G - 1.75, G - 1.45, 0.28)
+        for i in range(ns):
+            a = w.len * i / ns + 0.85
+            b = w.len * (i + 1) / ns - 0.85
+            if i % 3 == 1:
+                mid = (a + b) / 2
+                h.pane("Dark", w, mid - 0.7, mid + 0.7, 0.16, 2.5, 0.16)
+                h.pane("GlassDk", w, mid - 0.58, mid + 0.58, 0.28, 2.38, 0.2)
+                h.pane("Frame", w, mid - 0.04, mid + 0.04, 0.28, 2.38, 0.24)
+            else:
+                h.pane("Frame", w, a, b, 1.9, G - 1.8, 0.16)
+                h.pane("ShopCool" if i % 2 else "Shop", w, a + 0.08, b - 0.08, 2.0, G - 1.88, 0.2)
+                h.pane("Frame", w, (a + b) / 2 - 0.05, (a + b) / 2 + 0.05, 2.0, G - 1.88, 0.24)
+        nd = max(2, round(w.len / 1.15))
+        for i in range(nd):
+            ss = (i + 0.5) * w.len / nd
+            h.pane("Cream" if i % 2 else "StoneDk", w, max(0.05, ss - 0.24), min(w.len - 0.05, ss + 0.24), G - 0.85, G - 0.42, 0.38)
+        h.pane("Trim", w, -0.15, w.len + 0.15, G - 1.12, G - 0.6, 0.4)
+        h.pane("StoneDk", w, -0.3, w.len + 0.3, G - 0.6, G - 0.12, 0.62)
+        h.pane("Trim", w, -0.38, w.len + 0.38, G - 0.12, G + 0.18, 0.76)
+    if bwalls:
+        wmax = max(bwalls, key=lambda z: z.len)
+        portico(h, wmax, wmax.len / 2, G, wide=5.6, proj=2.0, wall="Cream", base_mat="Stone")
+    h.shell("Cream", p, G + 0.18, zr)
     walls = outer(h, p)
-    nf = max(18, round((zr - G - 0.15) / 3.85))
-    fh = (zr - G - 0.15) / nf
+    nf = max(18, round((zr - G - 0.18) / 3.85))
+    fh = (zr - G - 0.18) / nf
     for w in walls:
         if w.len < 1.2:
             continue
-        bay = max(2, round(w.len / 2.9))
+        bay = max(2, round(w.len / 3.35))
         bw = w.len / bay
         for k in range(nf):
-            z0 = G + 0.15 + k * fh
+            z0 = G + 0.18 + k * fh
             z1 = z0 + fh
-            h.pane("Stone", w, 0, w.len, z0, z0 + 0.28, 0.1)
-            zw0, zw1 = z0 + fh * 0.24, z1 - fh * 0.16
+            h.pane("Stone", w, 0, w.len, z0, z0 + 0.3, 0.13)
+            h.pane("Cream", w, 0, w.len, z0 + 0.3, z0 + 0.48, 0.18)
+            zw0, zw1 = z0 + fh * 0.27, z1 - fh * 0.17
             for i in range(bay):
                 sc = (i + 0.5) * bw
-                hw_ = bw * 0.27
-                h.pane("Frame", w, sc - hw_ - 0.09, sc + hw_ + 0.09, zw0 - 0.08, zw1 + 0.08, 0.1)
-                h.pane("GlassDk" if (k + i) % 4 else "GlassBlue", w, sc - hw_, sc + hw_, zw0, zw1, 0.14)
+                hw_ = bw * 0.25
+                h.pane("Stone", w, sc - hw_ - 0.14, sc + hw_ + 0.14, zw0 - 0.12, zw1 + 0.12, 0.14)
+                h.pane("GlassDk" if (k + i) % 4 else "GlassBlue", w, sc - hw_, sc + hw_, zw0, zw1, 0.22)
+                h.pane("Frame", w, sc - 0.035, sc + 0.035, zw0, zw1, 0.26)
+                h.pane("Trim", w, sc - hw_ - 0.22, sc + hw_ + 0.22, zw0 - 0.18, zw0 - 0.06, 0.32)
         for i in range(bay + 1):
             ss = w.len * i / bay
-            h.pane("Cream", w, max(0.0, ss - 0.28), min(w.len, ss + 0.28), G + 0.15, zr, 0.3)
-        h.pane("White", w, 0, w.len, zr - 1.1, zr + 0.4, 0.5)
+            h.pane("Cream", w, max(0.0, ss - 0.3), min(w.len, ss + 0.3), G + 0.18, zr, 0.36)
+            h.pane("Cream", w, max(0.0, ss - 0.2), min(w.len, ss + 0.2), G + 0.18, zr, 0.45)
+        h.pane("White", w, 0, w.len, zr - 1.2, zr + 0.35, 0.56)
+        h.pane("Trim", w, 0, w.len, zr - 1.38, zr - 1.2, 0.46)
     c, u, v, L, W = rect_of(p, 0)
     f = Frame(c, u, L, W)
     for sa in (-1, 1):
         for sb in (-1, 1):
             x, y, _ = f.p(sa * (L / 2 - 0.8), sb * (W / 2 - 0.8), 0)
-            ring = h.ngon(12, 2.1, x, y)
-            h.prism("Cream", ring, 0, zr + 0.3)
-            h.prism("StoneDk", h.ngon(12, 2.25, x, y), 0, G)
+            ring = h.ngon(14, 2.1, x, y)
+            h.prism("Cream", ring, 0, zr + 0.35)
+            h.prism("StoneDk", h.ngon(14, 2.28, x, y), 0, G)
+            h.prism("Trim", h.ngon(14, 2.34, x, y), G - 0.28, G + 0.15)
             for k in range(nf + 1):
-                zz = G + 0.15 + k * fh
-                h.prism("White", h.ngon(12, 2.26, x, y), zz - 0.15, zz + 0.16)
-            h.prism("White", h.ngon(12, 2.3, x, y), zr - 0.4, zr + 0.55)
+                zz = G + 0.18 + k * fh
+                h.prism("White", h.ngon(14, 2.28, x, y), zz - 0.16, zz + 0.17)
+            h.prism("White", h.ngon(14, 2.34, x, y), zr - 0.4, zr + 0.6)
+            # dark vertical glazing strip on the outward face of each corner pier
+            ox, oy = x - c.x, y - c.y
+            d_ = math.hypot(ox, oy) or 1
+            ox, oy = ox / d_, oy / d_
+            tx, ty = -oy, ox
+            for k in range(nf):
+                z0 = G + 0.18 + k * fh + fh * 0.28
+                z1 = G + 0.18 + (k + 1) * fh - fh * 0.2
+                cx, cy = x + ox * 2.18, y + oy * 2.18
+                h.solid("GlassDk", [(cx - tx * 0.32, cy - ty * 0.32, z0), (cx + tx * 0.32, cy + ty * 0.32, z0),
+                                    (cx + tx * 0.32, cy + ty * 0.32, z1), (cx - tx * 0.32, cy - ty * 0.32, z1),
+                                    (cx - tx * 0.3, cy - ty * 0.3, z0), (cx + tx * 0.3, cy + ty * 0.3, z0),
+                                    (cx + tx * 0.3, cy + ty * 0.3, z1), (cx - tx * 0.3, cy - ty * 0.3, z1)],
+                        [(0, 1, 2, 3), (4, 7, 6, 5), (0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0)])
     h.lid("Path", p, zr)
     white_rim(h, p, zr, mat="White", rim=1.4, thick=0.5)
     A, B = L / 2 - 2.6, W / 2 - 2.6
@@ -1038,79 +1335,117 @@ def bank40(h, s):
         fan_unit(h, f, aa, -B + 4.0, zr, w=5.4, d=2.8, hgt=1.3, fans=2, along="a", body="Frame")
     for (aa, bb) in ((-A + 4.0, 0.0), (A - 4.0, 0.0)):
         fan_unit(h, f, aa, bb, zr, w=2.8, d=4.0, hgt=1.3, fans=2, along="b", body="Frame")
+    # central framed plant enclosure with louvre sides and bronze ducts
     roof_rect(h, f, "Metal", -10.0, 10.0, -4.0, 6.0, zr + 3.05, w=0.32)
-    for aa in (-10.0, -3.3, 3.3, 10.0):
+    roof_rect(h, f, "Frame", -10.0, 10.0, -4.0, 6.0, zr + 2.0, w=0.12)
+    for aa in (-10.0, -6.6, -3.3, 0.0, 3.3, 6.6, 10.0):
         for bb in (-4.0, 1.0, 6.0):
             q0 = f.p(aa, bb, zr)
-            h.box("Metal", q0[0] - 0.08, q0[0] + 0.08, q0[1] - 0.08, q0[1] + 0.08, zr, zr + 3.1)
+            h.box("Metal", q0[0] - 0.09, q0[0] + 0.09, q0[1] - 0.09, q0[1] + 0.09, zr, zr + 3.1)
+    for sb in (-1, 1):
+        sw = f.side_wall(h, -10.0, 10.0, sb * 3.0 + (1.0 if sb > 0 else 0.0))
+        slats(h, sw, zr + 0.6, 2.2, mat="Metal", n=5, d=0.16)
     f.prism(h, "Duct", -8.5, -2.0, -2.4, 4.4, zr, zr + 1.5)
     f.prism(h, "Bronze", -8.3, -2.2, -2.2, 1.0, zr + 1.5, zr + 2.2)
     f.prism(h, "Bronze", -6.0, 8.5, 0.2, 4.2, zr, zr + 1.8)
     f.prism(h, "Duct", -7.0, 6.0, 1.0, 3.0, zr + 1.8, zr + 2.4)
+    for (aa, bb) in ((A - 4.0, B - 9.0), (-A + 4.0, -B + 9.0)):
+        q0 = f.p(aa, bb, zr)
+        h.box("Vent", q0[0] - 1.4, q0[0] + 1.4, q0[1] - 1.1, q0[1] + 1.1, zr, zr + 1.0)
+        h.box("Metal", q0[0] - 1.25, q0[0] + 1.25, q0[1] - 0.95, q0[1] + 0.95, zr + 1.0, zr + 1.12)
+    roof_rect(h, f, "Metal", -A + 2.0, A - 2.0, -B + 2.0, B - 2.0, zr + 1.6, w=0.14)
+    for aa in (-A + 3.0, A - 3.0):
+        q0 = f.p(aa, 0.0, zr)
+        h.box("Steel", q0[0] - 0.08, q0[0] + 0.08, q0[1] - 0.08, q0[1] + 0.08, zr + 1.6, zr + 5.4)
+        q0 = f.p(aa, 0.0, zr + 5.4)
+        h.box("Flood", q0[0] - 0.15, q0[0] + 0.15, q0[1] - 0.15, q0[1] + 0.15, zr + 5.4, zr + 5.6)
     label(h, outer(h, p0), "40 BANK STREET", G - 2.0, 0.8, frac=0.5)
 
 
 def westindia(h, s):
-    """1 West India Quay (2004, 111 m): from the aerial view and Commons photos (January 2027) the
-    plot is the single crescent-shaped residential tower only: a curved glass facade wrapped in
-    white balcony ribbons every floor, a glazed top storey under a projecting curved white roof
-    slab, and a flat gravel roof with two white triangular skylights. No brick hotel wing stands
-    on this plot."""
+    """1 West India Quay (2004, 111 m): the single crescent-shaped residential tower: curved glass
+    facade with per-bay panes and projecting white balcony ribbons every floor with glass
+    balustrades, a glazed top storey with white columns under a projecting curved white roof slab,
+    and a flat gravel roof with two white triangular skylights, vents and a mast."""
     H = float(s.get("h") or 111.0)
     p0 = plan(s, least=0.2)
     G = 7.6
     zr = H - 4.2
     p = p0
     h.shell("StoneDk", p, 0, G)
-    for w in outer(h, p):
+    bwalls = outer(h, p)
+    for w in bwalls:
         if w.len < 1.0:
             continue
-        h.pane("Stone", w, 0, w.len, 0, 0.8, 0.08)
-        h.pane("ShopCool", w, 0.5, w.len - 0.5, 1.5, G - 1.5, 0.1)
-        nb = max(1, round(w.len / 4.2))
+        h.pane("Stone", w, 0, w.len, 0, 0.8, 0.1)
+        h.pane("ShopCool", w, 0.5, w.len - 0.5, 1.5, G - 1.5, 0.12)
+        nb = max(1, round(w.len / 4.0))
         for i in range(nb + 1):
             ss = 0.5 + (w.len - 1.0) * i / nb
-            h.pane("Frame", w, max(0.2, ss - 0.16), min(w.len - 0.2, ss + 0.16), 1.5, G - 1.5, 0.16)
-        h.pane("White", w, -0.5, w.len + 0.5, G - 1.3, G - 0.25, 0.75)
-        h.pane("Trim", w, 0, w.len, G - 0.25, G + 0.15, 0.35)
-    flat_roof(h, p, G + 0.15, rim=0.35, material="Roof")
-    h.shell("GlassDk", p, G + 0.15, zr)
+            h.pane("Frame", w, max(0.2, ss - 0.16), min(w.len - 0.2, ss + 0.16), 1.5, G - 1.5, 0.18)
+        for i in range(nb):
+            a = w.len * i / nb + 0.7
+            b = w.len * (i + 1) / nb - 0.7
+            if i % 3 == 0:
+                h.pane("Awning", w, a, b, G - 2.15, G - 1.95, 0.5)
+        h.pane("White", w, -0.5, w.len + 0.5, G - 1.32, G - 0.32, 0.85)
+        h.pane("Trim", w, -0.55, w.len + 0.55, G - 0.32, G + 0.16, 0.9)
+    if bwalls:
+        wmax = max(bwalls, key=lambda z: z.len)
+        portico(h, wmax, wmax.len * 0.55, G, wide=4.8, proj=1.7)
+    flat_roof(h, p, G + 0.16, rim=0.35, material="Roof")
+    h.shell("GlassDk", p, G + 0.16, zr)
     walls = h.walls(p)
-    nf = max(18, round((zr - G - 0.15) / 3.15))
-    fh = (zr - G - 0.15) / nf
+    nf = max(18, round((zr - G - 0.16) / 3.15))
     for w in walls:
         if w.len < 0.8:
             continue
+        tower_skin(h, w, G + 0.16, zr, nf, bay=1.75, glass_a="GlassBlue", glass_b="Glass", alt="GlassDk",
+                   spandrel="White", glass_frac=0.72, spandrel_d=0.5, glass_d=0.08, mullion="Frame",
+                   mullion_w=0.06, mullion_d=0.2, transom="Frame", transom_h=0.05, transom_d=0.18,
+                   corner_w=0.0, shade_every=6)
+        # glass balustrade on every white balcony ribbon
+        fh = (zr - G - 0.16) / nf
         for k in range(nf):
-            z0 = G + 0.15 + k * fh
-            h.pane("GlassBlue" if k % 2 == 0 else "Glass", w, 0, w.len, z0 + 0.08, z0 + fh * 0.72, 0.06)
-            h.pane("White", w, 0, w.len, z0 + fh * 0.72, z0 + fh * 0.98, 0.36)
-            h.pane("Frame", w, 0, w.len, z0 + fh * 0.66, z0 + fh * 0.72, 0.22)
-        bay = max(1, round(w.len / 2.0))
-        for i in range(bay + 1):
-            ss = w.len * i / bay
-            h.pane("Frame", w, max(0.0, ss - 0.07), min(w.len, ss + 0.07), G + 0.15, zr, 0.16)
-        h.pane("White", w, 0, w.len, zr - 0.6, zr + 0.4, 0.5)
+            z0 = G + 0.16 + k * fh
+            zb = z0 + fh * 0.72
+            h.pane("Net", w, 0, w.len, zb + 0.02, zb + 0.62, 0.44)
+            h.pane("Frame", w, 0, w.len, zb + 0.62, zb + 0.69, 0.47)
+        nb = max(1, round(w.len / 1.75))
+        for i in range(0, nb + 1, 3):
+            ss = w.len * i / nb
+            h.pane("Frame", w, max(0.0, ss - 0.05), min(w.len, ss + 0.05), G + 0.16, zr, 0.32)
+        h.pane("White", w, 0, w.len, zr - 0.65, zr + 0.42, 0.58)
     # glazed top storey under the projecting curved white roof slab
-    h.shell("GlassBlue", p, zr + 0.4, H - 0.6)
+    h.shell("GlassBlue", p, zr + 0.42, H - 0.6)
     for w in walls:
         if w.len < 0.8:
             continue
-        h.pane("GlassDk", w, 0, w.len, zr + 0.5, H - 0.7, 0.08)
-        ncol = max(1, round(w.len / 3.2))
+        h.pane("GlassDk", w, 0, w.len, zr + 0.52, H - 0.7, 0.1)
+        ncol = max(1, round(w.len / 3.0))
         for i in range(ncol + 1):
             ss = w.len * i / ncol
-            h.pane("White", w, max(0.0, ss - 0.16), min(w.len, ss + 0.16), zr + 0.4, H - 0.6, 0.2)
-        h.pane("Frame", w, 0, w.len, zr + 2.4, zr + 2.62, 0.16)
+            h.pane("White", w, max(0.0, ss - 0.16), min(w.len, ss + 0.16), zr + 0.42, H - 0.6, 0.24)
+        h.pane("Frame", w, 0, w.len, zr + 2.35, zr + 2.58, 0.18)
+        h.pane("White", w, 0, w.len, H - 1.05, H - 0.62, 0.26)
     h.lid("Roof", p, H - 0.6)
-    h.ring("White", p.exterior.coords[:], -1.15, 0.45, H - 0.75, H - 0.25)
-    h.ring("Trim", p.exterior.coords[:], -0.2, 0.4, H - 0.25, H + 0.05)
+    h.ring("White", p.exterior.coords[:], -1.2, 0.45, H - 0.78, H - 0.25)
+    h.ring("Trim", p.exterior.coords[:], -0.25, 0.4, H - 0.25, H + 0.06)
     c, u, v, L, W = rect_of(p, 0)
     f = Frame(c, u, L, W)
     for tri in (((-20.0, -4.0), (-3.0, 4.0), (-12.0, 0.0)), ((6.0, -4.0), (22.0, 4.0), (14.0, 0.0))):
         h.prism("White", [(f.p(a, b, 0)[0], f.p(a, b, 0)[1]) for a, b in tri], H - 0.55, H + 0.75)
+        for (a, b) in tri:
+            q = f.p(a, b, 0)
+            h.box("Frame", q[0] - 0.22, q[0] + 0.22, q[1] - 0.22, q[1] + 0.22, H - 0.55, H + 0.8)
     for (aa, bb, ww, dd) in ((-24.0, 2.0, 3.6, 2.4), (18.0, -2.0, 3.0, 2.2), (0.0, 4.0, 2.6, 2.0)):
         f.prism(h, "Vent", aa - ww / 2, aa + ww / 2, bb - dd / 2, bb + dd / 2, H - 0.6, H + 0.5)
+        f.prism(h, "Metal", aa - ww / 2 - 0.08, aa + ww / 2 + 0.08, bb - dd / 2 - 0.08, bb + dd / 2 + 0.08, H + 0.5, H + 0.62)
+    q0 = f.p(L / 2 - 4.0, 0.0, 0)
+    h.box("Steel", q0[0] - 0.08, q0[0] + 0.08, q0[1] - 0.08, q0[1] + 0.08, H - 0.5, H + 5.0)
+    q0 = f.p(L / 2 - 4.0, 0.0, 0)
+    face2(h, "SignRed", [(q0[0], q0[1], H + 4.7), (q0[0] + 2.2, q0[1] + 0.5, H + 4.0),
+                         (q0[0] + 2.2, q0[1] + 0.5, H + 3.4), (q0[0], q0[1], H + 4.0)], (0, 1, 0))
     label(h, outer(h, p0), "1 WEST INDIA QUAY", G - 1.6, 0.7, frac=0.72)
 
 
