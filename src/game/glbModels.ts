@@ -8597,6 +8597,42 @@ const BRENTWOOD: Record<string, GlbModel> = {
   // Grove Farm recycling centre and scrapyard, Brook Street. Built from the January 2027
   // Street View and satellite views (reference only) in tools/blender/waste/grovefarm.py.
   "#22005": { url: "/models/wa_22005.glb", at: [0.258403, 51.609027], rotation: 0 },
+  // Remaining buildings along Ongar Road, east section (17 plots), drawn from current Street View
+  // and satellite references (January 2027, reference only) by tools/blender/ongar3/build_ongar3.py.
+  // 1726 Ongar Road - 1930s buff-brick semi (bay, arched porch); Street View reference Jan 2027 (tools/blender/ongar3).
+  "#1726": { url: "/models/og3_1726.glb", at: [0.300068, 51.626183], rotation: 0 },
+  // 1727 Ongar Road - 1930s buff-brick semi (bay, arched porch); Street View reference Jan 2027 (tools/blender/ongar3).
+  "#1727": { url: "/models/og3_1727.glb", at: [0.300229, 51.626073], rotation: 0 },
+  // 1728 Ongar Road - 1930s buff-brick semi (bay, arched porch); Street View reference Jan 2027 (tools/blender/ongar3).
+  "#1728": { url: "/models/og3_1728.glb", at: [0.300361, 51.625968], rotation: 0 },
+  // 1729 Ongar Road - 1930s buff-brick semi (bay, arched porch); Street View reference Jan 2027 (tools/blender/ongar3).
+  "#1729": { url: "/models/og3_1729.glb", at: [0.300472, 51.625845], rotation: 0 },
+  // Brentwood Lock & Safe Co ltd, Ongar Road; Street View reference Jan 2027 (tools/blender/ongar3).
+  "#1693": { url: "/models/og3_1693.glb", at: [0.301200, 51.625223], rotation: 0 },
+  // Ongar Road cottage (about 1694); Street View reference Jan 2027 (tools/blender/ongar3).
+  "#1694": { url: "/models/og3_1694.glb", at: [0.301545, 51.624585], rotation: 0 },
+  // Ongar Road cottage (about 1695); Street View reference Jan 2027 (tools/blender/ongar3).
+  "#1695": { url: "/models/og3_1695.glb", at: [0.301716, 51.624494], rotation: 0 },
+  // Ongar Road cottage (about 1696); Street View reference Jan 2027 (tools/blender/ongar3).
+  "#1696": { url: "/models/og3_1696.glb", at: [0.301892, 51.624365], rotation: 0 },
+  // Ongar Road cottage (about 1697); Street View reference Jan 2027 (tools/blender/ongar3).
+  "#1697": { url: "/models/og3_1697.glb", at: [0.301859, 51.624388], rotation: 0 },
+  // Ongar Road cottage (about 1698); Street View reference Jan 2027 (tools/blender/ongar3).
+  "#1698": { url: "/models/og3_1698.glb", at: [0.301826, 51.624423], rotation: 0 },
+  // Ongar Road cottage (about 1699); Street View reference Jan 2027 (tools/blender/ongar3).
+  "#1699": { url: "/models/og3_1699.glb", at: [0.301794, 51.624448], rotation: 0 },
+  // Ongar Road cottage (about 1700); Street View reference Jan 2027 (tools/blender/ongar3).
+  "#1700": { url: "/models/og3_1700.glb", at: [0.301970, 51.624325], rotation: 0 },
+  // Ongar Road cottage (about 1701); Street View reference Jan 2027 (tools/blender/ongar3).
+  "#1701": { url: "/models/og3_1701.glb", at: [0.302004, 51.624298], rotation: 0 },
+  // Endways Court, Ongar Road; Street View reference Jan 2027 (tools/blender/ongar3).
+  "#574": { url: "/models/og3_574.glb", at: [0.302546, 51.624307], rotation: 0 },
+  // Pinney Talfourd Solicitors, 78 Ongar Road; Street View reference Jan 2027 (tools/blender/ongar3).
+  "#770": { url: "/models/og3_770.glb", at: [0.302900, 51.623370], rotation: 0 },
+  // Ongar Road long flat-roofed commercial building; Street View reference Jan 2027 (tools/blender/ongar3).
+  "#771": { url: "/models/og3_771.glb", at: [0.303043, 51.623960], rotation: 0 },
+  // Ongar Road Fish and Chips (193 Ongar Road); Street View reference Jan 2027 (tools/blender/ongar3).
+  "#769": { url: "/models/og3_769.glb", at: [0.303715, 51.623192], rotation: 0 },
 };
 export const GLB_MODELS = ofCity({ brentwood: BRENTWOOD, bratislava: BRATISLAVA_MODELS, london: LONDON_MODELS });
 
