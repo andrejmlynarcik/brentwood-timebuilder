@@ -1,5 +1,6 @@
 // Attribution for the map data and the reference photos behind the 3D models.
 import { EA_LIDAR_CREDIT, GLB_MODELS } from "./glbModels";
+import { SIGN_CREDIT } from "./roadSigns";
 import { S7_CREDIT, TRAIN_CREDIT } from "./trains";
 
 const PEOPLE_CREDIT =
@@ -9,6 +10,7 @@ const PEOPLE_CREDIT =
 export const MODEL_CREDITS: string[] = [
   ...new Set([
     TRAIN_CREDIT,
+    SIGN_CREDIT,
     PEOPLE_CREDIT,
     S7_CREDIT,
     EA_LIDAR_CREDIT,

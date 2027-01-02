@@ -36,6 +36,7 @@ import { FORECOURTS, carsForSale } from "@/game/forecourts";
 import { PARKED } from "@/game/parked";
 import { STRIDE_FRAMES, createPeople, stepPeople, walkerPoses, type Walker } from "@/game/people";
 import { OTHERS, TAXI, bayLines, setCabs, type Taxis } from "@/game/taxis";
+import { SIGN_KINDS, loadSigns, signsIn, type PackedSigns } from "@/game/roadSigns";
 import { ROAD_HALF_M, headAspect, type Aspect } from "@/game/signals";
 import type { Placed, VehicleLayer } from "./vehicleLayer";
 import type { Model } from "./vehicleModels";
@@ -69,6 +70,9 @@ const LIT: Record<Aspect, boolean[]> = {
 };
 const CARS = 160;
 const FOR_SALE = 200; // of each model, outside the dealerships near the view
+const SIGNS = 400; // of each kind, near the view
+const SIGNS_ZOOM = 16; // from further away they are too small to see
+const SIGN_SCALE = 1.4; // a little larger than life, like the traffic lights
 const IN_CAR_PARKS = 900; // cars drawn at once, those nearest the middle of the view
 const FULLNESS_STEPS = 40; // how finely the car parks fill and empty over the day
 const FLAGS = ["#c8202c", "#1d4f9f", "#e8a317", "#2f8f57", "#f3f4f4"];
@@ -608,6 +612,38 @@ export function addStreet(
     }
     models.place("stop", list);
   };
+  let signs: PackedSigns | null = null;
+  const showSigns = () => {
+    if (!models || !signs) return;
+    const lists = new Map(SIGN_KINDS.map((kind): [string, Placed[]] => [kind, []]));
+    if (map.getZoom() >= SIGNS_ZOOM) {
+      const view = map.getBounds();
+      // Half a view more on each side, so that a short pan finds them standing.
+      const mx = (view.getEast() - view.getWest()) / 2;
+      const my = (view.getNorth() - view.getSouth()) / 2;
+      const [w, e] = [view.getWest() - mx, view.getEast() + mx];
+      const [s, n] = [view.getSouth() - my, view.getNorth() + my];
+      for (const tile of carTiles())
+        for (const { kind, c, heading } of signsIn(signs, tile)) {
+          if (c[0] < w || c[0] > e || c[1] < s || c[1] > n || !isOpen(c)) continue;
+          const a = (heading * Math.PI) / 180;
+          lists.get(kind)?.push({ c, ux: Math.sin(a), uy: Math.cos(a) });
+        }
+    }
+    for (const [kind, list] of lists) models.place(`sign-${kind}`, list);
+  };
+  const addSigns = async (layer: VehicleLayer) => {
+    const [{ loadRoadSigns }, packed] = await Promise.all([
+      import("./roadSignModels"),
+      loadSigns(),
+    ]);
+    const meshes = await loadRoadSigns(SIGN_SCALE);
+    if (stopped) return;
+    for (const mesh of meshes) layer.addMesh(`sign-${mesh.name}`, mesh, SIGNS);
+    signs = packed;
+    layer.setDarkness(dark);
+    showSigns();
+  };
   // People arrive and leave all day, also when nothing else on the streets moves.
   const comings = setInterval(() => {
     const now = Math.round(parkedShare(hourOf(getClock())) * FULLNESS_STEPS);
@@ -615,6 +651,7 @@ export function addStreet(
   }, 500);
   map.on("moveend", showCarParks);
   map.on("moveend", showStops);
+  map.on("moveend", showSigns);
   /** Cars for sale outside the dealerships that stand, with a flag at the end of each row. */
   let forSale = "";
   const showForecourts = (always = false) => {
@@ -704,6 +741,7 @@ export function addStreet(
       showParked();
       showPeople();
       showStops();
+      void addSigns(layer).catch(() => undefined); // the streets do without them
       showForecourts(true);
       showCarParks();
       showLitter();
@@ -771,6 +809,7 @@ export function addStreet(
     showCarParks();
     showPeople();
     showStops();
+    showSigns();
     if (litter) showLitter();
     showTraffic();
   };
@@ -803,6 +842,7 @@ export function addStreet(
     clearInterval(comings);
     map.off("moveend", showCarParks);
     map.off("moveend", showStops);
+    map.off("moveend", showSigns);
     cancelAnimationFrame(raf);
   };
 
