@@ -56,3 +56,5 @@ The flats blocks, bungalows and surgeries were then rebuilt the same way with
 (flats, surgeries), porches, a small gable window on the flats blocks, blank
 sign panels on the surgeries, and bungalows with side-gable roofs and plain
 slate ends.
+
+The remaining east-section frontage buildings on Ongar Road (plots 1726-1729, 1693, 1694-1701, 574, 769, 770, 771) are documented in `tools/blender/ongar3-sources.md` and built by `tools/blender/ongar3/build_ongar3.py`.
