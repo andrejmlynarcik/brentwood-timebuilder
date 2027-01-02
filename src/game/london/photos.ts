@@ -96,6 +96,9 @@ import canarywharfdlr from "@/assets/places/london/canarywharfdlr.jpg";
 import canarywharfstation from "@/assets/places/london/canarywharfstation.jpg";
 import museumdocklands from "@/assets/places/london/museumdocklands.jpg";
 import billingsgatemarket from "@/assets/places/london/billingsgatemarket.jpg";
+import stockwellstreet from "@/assets/places/london/stockwellstreet.jpg";
+import stalfege from "@/assets/places/london/stalfege.jpg";
+import oldroyalnavalcollege from "@/assets/places/london/oldroyalnavalcollege.jpg";
 
 import type { Photo } from "../media";
 
@@ -607,5 +610,20 @@ export const LONDON_PHOTOS: Record<string, Photo> = {
     url: billingsgatemarket,
     credit: "Jorge Royan, CC BY-SA 3.0",
     page: "https://commons.wikimedia.org/wiki/File:London_-_Billingsgate_Fish_Market_-_3190.jpg",
+  },
+  stockwellstreet: {
+    url: stockwellstreet,
+    credit: "Stephen Craven, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:University_buildings,_Stockwell_Street_(1)_-_geograph.org.uk_-_4276944.jpg",
+  },
+  stalfege: {
+    url: stalfege,
+    credit: "Diliff, CC BY-SA 3.0",
+    page: "https://commons.wikimedia.org/wiki/File:St_Alfege_Church_2,_Greenwich,_London,_UK_-_Diliff.jpg",
+  },
+  oldroyalnavalcollege: {
+    url: oldroyalnavalcollege,
+    credit: "Oliver Dixon, CC BY-SA 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Old_Royal_Naval_College,_Greenwich_-_geograph.org.uk_-_3826148.jpg",
   },
 };
