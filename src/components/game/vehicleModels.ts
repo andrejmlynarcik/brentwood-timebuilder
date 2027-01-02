@@ -1,6 +1,6 @@
-// Small 3D models built in code: four cars shaped after ones common on Essex roads, five
-// that only park, two cabs, a UK traffic light, and a heap of garbage bags. Metres, Y up, +X forward, +Z to the right, standing on Y = 0.
+// Small 3D models built in code: the cars that only park (parked.ts), two cabs, a UK traffic light, and a heap of garbage bags. Metres, Y up, +X forward, +Z to the right, standing on Y = 0.
 import * as THREE from "three";
+import { CAR_SCALE } from "@/game/carFleet";
 import { CITY } from "@/game/city";
 import { mergeGeometries, toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import lampPost from "./lampPost.json";
@@ -14,6 +14,8 @@ export interface Model {
   glow?: THREE.BufferGeometry;
   /** Like glow, but only after dark. */
   beams?: THREE.BufferGeometry;
+  /** A whole vehicle with one texture, whose alpha says where the paint is: see carModels.ts. */
+  skin?: { geometry: THREE.BufferGeometry; map: THREE.Texture };
   /** People, who all share one picture. */
   people?: THREE.BufferGeometry;
   /** Colours every part of a copy, not only the paint. */
@@ -29,15 +31,19 @@ const ALLOY = "#b9bec4";
 const CHROME = "#cfd4d8";
 const HEADLIGHT = "#f4f8ff";
 const TAIL = "#d3121b";
-const PLATE_FRONT = "#f7f7f2";
-const PLATE_REAR = "#f5c518";
 
-// Drawn a little larger than life, so that shapes and lights read from above.
-const CAR_SCALE = 1.2;
 const SIGNAL_SCALE = 1.4;
 
-function grown(model: Model, by: number): Model {
-  for (const part of [model.paint, model.glass, model.trim, model.lamps, model.glow, model.beams])
+export function grown(model: Model, by: number): Model {
+  for (const part of [
+    model.skin?.geometry,
+    model.paint,
+    model.glass,
+    model.trim,
+    model.lamps,
+    model.glow,
+    model.beams,
+  ])
     part?.scale(by, by, by);
   return model;
 }
@@ -113,8 +119,43 @@ interface Adders {
   ) => THREE.BufferGeometry[];
 }
 
-/** `plainly` leaves out what cannot be seen from a car park away: see buildLotCars. */
-function buildCar(c: CarShape, plainly = false): Model {
+export const PLATE = {
+  front: "#f7f7f2",
+  rear: "#f5c518",
+  slovak: "#f4f5f1",
+  blue: "#1a4fa3",
+  ink: BLACK,
+};
+
+/** The number plates of a car, each part with its colour, given where the middles of them are. */
+export function numberPlates(
+  front: [x: number, y: number],
+  rear: [x: number, y: number],
+): [colour: string, g: THREE.BufferGeometry][] {
+  const plate = ([x, y]: [number, number]) => block([x, y, 0], [0.02, 0.11, 0.52]);
+  if (CITY.id !== "bratislava")
+    return [
+      [PLATE.front, plate(front)],
+      [PLATE.rear, plate(rear)],
+    ];
+  // Slovak plates: white at both ends, a blue band on the left and black characters, BA 123XY.
+  return ([front, rear] as const).flatMap(([x, y], end) => {
+    const nx = end ? -1 : 1;
+    const X = x + nx * 0.013; // just proud of the plate face
+    const z = (s: number) => nx * (0.26 - s); // the plate's left edge as seen from outside
+    const characters = Array.from({ length: 7 }, (_, i) => {
+      const s = 0.09 + i * 0.054 + (i >= 2 ? 0.014 : 0) + (i >= 5 ? 0.014 : 0);
+      return block([X + nx * 0.003, y, z(s)], [0.01, 0.066, 0.03]);
+    });
+    return [
+      [PLATE.slovak, plate([x, y])],
+      [PLATE.blue, block([X, y, z(0.03)], [0.008, 0.098, 0.045])],
+      ...characters.map((g): [string, THREE.BufferGeometry] => [PLATE.ink, g]),
+    ] as [string, THREE.BufferGeometry][];
+  });
+}
+
+function buildCar(c: CarShape): Model {
   const half = c.length / 2;
   const w = c.width / 2;
   const tris = { paint: [] as number[], glass: [] as number[], dark: [] as number[] };
@@ -134,14 +175,7 @@ function buildCar(c: CarShape, plainly = false): Model {
   ]);
   for (const line of [c.top, c.belt]) for (const [x] of line) cuts.add(x);
   for (const x of [...c.screen, ...c.rear, ...c.windows.flat()]) cuts.add(x);
-  let xs = [...cuts].sort((a, b) => a - b);
-  if (plainly) {
-    // Slices closer together than this are smoothed into one, but not where glass begins or ends.
-    const kept = new Set([0, c.length, ...c.screen, ...c.rear, ...c.windows.flat()]);
-    xs = xs.filter(
-      (x, i) => kept.has(x) || (i % 2 === 0 && ![...kept].some((k) => Math.abs(k - x) < 0.2)),
-    );
-  }
+  const xs = [...cuts].sort((a, b) => a - b);
   const narrow: Line = [
     [0, 1 - c.noseRound],
     [0.05, 1 - c.noseRound * 0.62],
@@ -245,18 +279,6 @@ function buildCar(c: CarShape, plainly = false): Model {
           .translate(-X, -r * 0.94, 0)
           .rotateZ(Math.PI)
           .translate(X, r * 0.94, 0);
-      if (plainly) {
-        trim.push(
-          coloured(disc(r, 0.2, 0.012, 10), TYRE),
-          coloured(
-            new THREE.CircleGeometry(r * 0.68, 8)
-              .rotateY(side > 0 ? 0 : Math.PI)
-              .translate(X, r, face + side * 0.026),
-            "#8d9398",
-          ),
-        );
-        continue;
-      }
       trim.push(
         coloured(arch, c.cladding ? "#2a2c2e" : BLACK),
         coloured(disc(r, 0.2, 0.012), TYRE),
@@ -328,42 +350,30 @@ function buildCar(c: CarShape, plainly = false): Model {
   add.paint(
     ...add.pair([mirrorAt, valueAt(c.belt, mirrorAt) + 0.05, w + 0.015], [0.12, 0.13, 0.26]),
   );
-  if (CITY.id === "bratislava") {
-    // Slovak plates: white at both ends, a blue band on the left and black characters, BA 123XY.
-    const white = "#f4f5f1",
-      blue = "#1a4fa3",
-      ink = "#16181a";
-    for (const [x, nx, z0] of [
-      [-0.012, 1, c.sill + 0.24],
-      [c.length + 0.012, -1, c.sill + 0.42],
-    ] as const) {
-      add.trim(white, add.one([x, z0, 0], [0.02, 0.11, 0.52]));
-      const X = half - x + nx * 0.013; // just proud of the plate face
-      const z = (s: number) => (nx > 0 ? 0.26 - s : -0.26 + s); // the plate's left edge as seen from outside
-      add.trim(blue, block([X, z0, z(0.03)], [0.008, 0.098, 0.045]));
-      for (let i = 0; i < 7; i++) {
-        const s = 0.09 + i * 0.054 + (i >= 2 ? 0.014 : 0) + (i >= 5 ? 0.014 : 0);
-        add.trim(ink, block([X + nx * 0.003, z0, z(s)], [0.01, 0.066, 0.03]));
-      }
-    }
-  } else {
-    add.trim(PLATE_FRONT, add.one([-0.012, c.sill + 0.24, 0], [0.02, 0.11, 0.52]));
-    add.trim(PLATE_REAR, add.one([c.length + 0.012, c.sill + 0.42, 0], [0.02, 0.11, 0.52]));
-  }
+  for (const [colour, g] of numberPlates(
+    [half + 0.012, c.sill + 0.24],
+    [-half - 0.012, c.sill + 0.42],
+  ))
+    add.trim(colour, g);
 
   return grown(
     {
       paint: mergeGeometries(paint),
       glass: skin(tris.glass),
-      trim: mergeGeometries(plainly ? [...trim, ...lamps] : trim),
-      ...(lamps.length && !plainly ? { lamps: mergeGeometries(lamps), beams: beam(half) } : {}), // else parked
+      trim: mergeGeometries(trim),
+      ...(lamps.length ? { lamps: mergeGeometries(lamps), beams: beam(half) } : {}), // else parked
     },
     CAR_SCALE,
   );
 }
 
 /** Fades from the first vertex, the middle of a round shape, to nothing at its edge. */
-function fade(g: THREE.BufferGeometry, r: number, green: number, b: number): THREE.BufferGeometry {
+export function fade(
+  g: THREE.BufferGeometry,
+  r: number,
+  green: number,
+  b: number,
+): THREE.BufferGeometry {
   const shade = new Float32Array(g.getAttribute("position").count * 3);
   shade.set([r, green, b], 0);
   g.deleteAttribute("uv");
@@ -376,53 +386,6 @@ export function beam(nose: number): THREE.BufferGeometry {
   const pool = new THREE.CircleGeometry(1, 20).rotateX(-Math.PI / 2).scale(4.2, 1, 1.5);
   return fade(pool.translate(nose + 3.6, 0.05, 0), 0.3, 0.27, 0.18);
 }
-
-/** A small hatchback in the manner of a Ford Fiesta. */
-const FORD: CarShape = {
-  length: 4.05,
-  width: 1.74,
-  axles: [0.8, 3.29],
-  wheel: 0.31,
-  top: [
-    [0, 0.7],
-    [0.14, 0.78],
-    [0.45, 0.88],
-    [1.02, 1.0],
-    [1.78, 1.42],
-    [2.15, 1.47],
-    [2.8, 1.46],
-    [3.45, 1.38],
-    [3.88, 1.0],
-    [4.0, 0.92],
-    [4.05, 0.8],
-  ],
-  belt: [
-    [0, 0.8],
-    [1.0, 0.9],
-    [3.6, 1.02],
-    [4.05, 0.9],
-  ],
-  screen: [1.02, 1.78],
-  rear: [3.45, 3.88],
-  windows: [
-    [1.42, 2.28],
-    [2.36, 3.2],
-  ],
-  sill: 0.17,
-  noseRound: 0.3,
-  roofHalf: 0.72,
-  face: ({ trim, lamp, wrap, pair, one }) => {
-    trim(BLACK, one([-0.004, 0.55, 0], [0.03, 0.17, 0.92]), one([0.0, 0.3, 0], [0.03, 0.12, 1.1]));
-    trim(
-      CHROME,
-      one([-0.018, 0.63, 0], [0.02, 0.018, 0.9]),
-      one([-0.018, 0.55, 0], [0.02, 0.014, 0.88]),
-    );
-    lamp(HEADLIGHT, ...wrap(0, [0.56, 0.67], 0.5, [0.72, 0.78]));
-    lamp(TAIL, ...wrap(3.8, [0.68, 0.88], 4.05, [0.54, 0.74]));
-    trim(BLACK, one([4.045, 0.33, 0], [0.03, 0.14, 1.1]));
-  },
-};
 
 /** A long estate in the manner of a Skoda Octavia. */
 const SKODA: CarShape = {
@@ -475,116 +438,6 @@ const SKODA: CarShape = {
       ...pair([4.692, 0.72, 0.62], [0.03, 0.1, 0.26]),
     );
     trim(CHROME, ...pair([3.1, 1.46, 0.6], [2.0, 0.05, 0.04]));
-  },
-};
-
-/** A smooth electric saloon in the manner of a Tesla Model 3: no grille, all-glass roof. */
-const TESLA: CarShape = {
-  length: 4.69,
-  width: 1.85,
-  axles: [0.84, 3.72],
-  wheel: 0.335,
-  top: [
-    [0, 0.58],
-    [0.1, 0.68],
-    [0.4, 0.79],
-    [1.0, 0.9],
-    [1.25, 0.95],
-    [2.1, 1.38],
-    [2.5, 1.44],
-    [3.0, 1.4],
-    [3.6, 1.24],
-    [4.1, 1.05],
-    [4.5, 1.0],
-    [4.65, 0.94],
-    [4.69, 0.8],
-  ],
-  belt: [
-    [0, 0.7],
-    [1.2, 0.88],
-    [4.0, 0.98],
-    [4.69, 0.92],
-  ],
-  screen: [1.25, 2.1],
-  rear: [2.95, 4.1],
-  windows: [
-    [1.6, 2.6],
-    [2.66, 3.5],
-  ],
-  sill: 0.14,
-  noseRound: 0.34,
-  roofHalf: 0.7,
-  glassRoof: true,
-  face: ({ trim, lamp, wrap, pair, one }) => {
-    trim(BLACK, one([0.0, 0.27, 0], [0.03, 0.09, 1.0]), one([4.68, 0.27, 0], [0.04, 0.14, 1.3]));
-    lamp(HEADLIGHT, ...wrap(0.04, [0.49, 0.55], 0.55, [0.66, 0.73]));
-    lamp(
-      TAIL,
-      ...wrap(4.35, [0.8, 0.88], 4.69, [0.64, 0.76]),
-      ...pair([4.692, 0.73, 0.62], [0.03, 0.06, 0.28]),
-    );
-  },
-};
-
-/** A square-shouldered SUV in the manner of a Toyota RAV4. */
-const TOYOTA: CarShape = {
-  length: 4.6,
-  width: 1.86,
-  axles: [0.92, 3.61],
-  wheel: 0.37,
-  top: [
-    [0, 0.92],
-    [0.08, 1.0],
-    [0.4, 1.07],
-    [1.15, 1.14],
-    [1.78, 1.6],
-    [2.1, 1.68],
-    [3.3, 1.68],
-    [4.0, 1.62],
-    [4.42, 1.18],
-    [4.55, 1.08],
-    [4.6, 0.95],
-  ],
-  belt: [
-    [0, 0.98],
-    [1.1, 1.06],
-    [4.2, 1.14],
-    [4.6, 1.05],
-  ],
-  screen: [1.15, 1.78],
-  rear: [4.0, 4.42],
-  windows: [
-    [1.48, 2.4],
-    [2.47, 3.3],
-    [3.42, 3.8],
-  ],
-  sill: 0.24,
-  noseRound: 0.16,
-  roofHalf: 0.78,
-  blackRoof: true,
-  cladding: true,
-  face: ({ trim, lamp, wrap, pair, one }) => {
-    trim(
-      BLACK,
-      one([-0.004, 0.76, 0], [0.03, 0.2, 1.0]),
-      one([-0.004, 0.5, 0], [0.03, 0.22, 1.24]),
-    );
-    trim(
-      "#8d9398",
-      one([-0.012, 0.34, 0], [0.03, 0.06, 1.0]),
-      one([4.61, 0.4, 0], [0.03, 0.08, 0.9]),
-    );
-    lamp(
-      HEADLIGHT,
-      ...wrap(0, [0.77, 0.88], 0.4, [0.86, 0.96]),
-      ...pair([-0.004, 0.82, 0.64], [0.03, 0.09, 0.2]),
-    );
-    lamp(
-      TAIL,
-      ...wrap(4.3, [0.93, 1.05], 4.6, [0.8, 0.92]),
-      ...pair([4.602, 0.86, 0.6], [0.03, 0.09, 0.34]),
-    );
-    trim("#8d9398", ...pair([2.8, 1.67, 0.64], [1.9, 0.05, 0.04]));
   },
 };
 
@@ -1234,56 +1087,6 @@ export const CAB_MODELS = [
     black: false,
     build: () => buildCar(REGULAR_CAB),
     colours: ["#eef0ef", "#b9c0c6"],
-  },
-];
-
-export interface CarType {
-  id: string;
-  build: () => Model;
-  /** Paint colours, commonest first. */
-  colours: string[];
-}
-
-export const CAR_TYPES: CarType[] = [
-  {
-    id: "ford",
-    build: () => buildCar(FORD),
-    colours: ["#1f56a8", "#b3202a", "#eef0ef", "#2a2d31", "#8c949b"],
-  },
-  {
-    id: "skoda",
-    build: () => buildCar(SKODA),
-    colours: ["#7d868d", "#eef0ef", "#23364f", "#2f5b45", "#202224"],
-  },
-  {
-    id: "tesla",
-    build: () => buildCar(TESLA),
-    colours: ["#f3f4f4", "#a8141f", "#3a3f45", "#1b1d20", "#27456f"],
-  },
-  {
-    id: "toyota",
-    build: () => buildCar(TOYOTA),
-    colours: ["#d9dcdc", "#7e2a2c", "#5d6a5b", "#2f4a66", "#3a3d40"],
-  },
-];
-
-/** The same cars with their lights off and far fewer triangles, to fill the car parks with. */
-const PALE = "#eef0ef";
-export const LOT_CARS: CarType[] = [
-  ...[FORD, SKODA, TESLA, TOYOTA].map((shape, i) => ({
-    id: `lot-${CAR_TYPES[i]?.id}`,
-    build: () => buildCar(shape, true),
-    colours: CAR_TYPES[i]?.colours ?? [],
-  })),
-  {
-    id: "lot-a1",
-    build: () => buildCar(A1, true),
-    colours: [PALE, "#16181a", "#a3a9ae", "#b3202a", "#3f6fa8"],
-  },
-  {
-    id: "lot-troc",
-    build: () => buildCar(TROC, true),
-    colours: ["#6d757b", PALE, "#1f3f66", "#202224", "#b7bcbf"],
   },
 ];
 

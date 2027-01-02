@@ -30,6 +30,20 @@ export interface VehicleLayer extends CustomLayerInterface {
   setDarkness: (d: number) => void;
 }
 
+/** Shows a texture as it is, except where its alpha says paint, which takes the copy's colour. */
+export function skinMaterial(map: THREE.Texture): THREE.Material {
+  const material = new THREE.MeshPhongMaterial({ map, shininess: 70, specular: 0x333333 });
+  material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      "#include <color_fragment>",
+      `float bare = clamp(diffuseColor.a * 2.0 - 1.0, 0.0, 1.0);
+      diffuseColor = vec4(diffuseColor.rgb * mix(vColor.rgb, vec3(1.0), bare), 1.0);`,
+    );
+  };
+  material.customProgramCacheKey = () => "vehicle-skin";
+  return material;
+}
+
 export function createVehicleLayer(
   map: MlMap,
   Mercator: MercatorCtor,
@@ -76,6 +90,7 @@ export function createVehicleLayer(
 
   const pictured = new Set<THREE.MeshLambertMaterial>();
   const models = new Map<string, { meshes: THREE.InstancedMesh[]; max: number }>();
+  const skins = new Map<THREE.Texture, THREE.Material>();
   const camera = new THREE.Camera();
   const mvp = new THREE.Matrix4();
   const at = new THREE.Matrix4();
@@ -98,6 +113,10 @@ export function createVehicleLayer(
           m.dispose();
         }
       for (const m of Object.values(materials)) m.dispose();
+      for (const [map, m] of skins) {
+        map.dispose();
+        m.dispose();
+      }
       for (const m of pictured) {
         m.map?.dispose();
         m.dispose();
@@ -114,20 +133,30 @@ export function createVehicleLayer(
       renderer.render(scene, camera);
     },
     addModel(modelId, model, max) {
-      const meshes = (Object.keys(materials) as (keyof typeof materials)[]).flatMap((part) => {
-        const geometry = model[part];
-        if (!geometry) return [];
-        const mesh = new THREE.InstancedMesh(geometry, materials[part], max);
+      const meshes: THREE.InstancedMesh[] = [];
+      const add = (geometry: THREE.BufferGeometry, material: THREE.Material, tinted: boolean) => {
+        const mesh = new THREE.InstancedMesh(geometry, material, max);
         mesh.count = 0;
+        mesh.visible = false; // until it is placed
         mesh.frustumCulled = false; // the camera matrix holds everything, so culling cannot work
-        if (part === "paint" || model.tintAll)
+        if (tinted)
           mesh.instanceColor = new THREE.InstancedBufferAttribute(
             new Float32Array(max * 3).fill(1),
             3,
           );
         scene.add(mesh);
-        return [mesh];
-      });
+        meshes.push(mesh);
+      };
+      for (const part of Object.keys(materials) as (keyof typeof materials)[]) {
+        const geometry = model[part];
+        if (geometry) add(geometry, materials[part], part === "paint" || !!model.tintAll);
+      }
+      if (model.skin) {
+        const { geometry, map: image } = model.skin;
+        let material = skins.get(image);
+        if (!material) skins.set(image, (material = skinMaterial(image)));
+        add(geometry, material, true);
+      }
       models.set(modelId, { meshes, max });
     },
     addMesh(modelId, { geometry, material }, max) {
