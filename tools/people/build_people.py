@@ -3,7 +3,11 @@ their rest pose, in metres, feet on the ground and facing +X, sharing one pictur
 
     python3 tools/people/build_people.py <citizen pack .glb> /tmp/people.glb
     npx --yes @gltf-transform/cli webp /tmp/people.glb /tmp/people2.glb --quality 85
-    npx --yes @gltf-transform/cli meshopt /tmp/people2.glb public/models/people.glb
+    npx --yes @gltf-transform/cli weld /tmp/people2.glb /tmp/people3.glb
+    npx --yes @gltf-transform/cli simplify /tmp/people3.glb /tmp/people4.glb --ratio 0.5 --error 0.01
+    npx --yes @gltf-transform/cli meshopt /tmp/people4.glb public/models/people.glb
+
+Half the triangles are left out because hundreds of people can be in view on a phone.
 
 The walk is worked out in the game (src/components/game/walkers.ts). Needs numpy and pillow.
 Source: https://sketchfab.com/3d-models/citizen-npc-pack-1-character-lowpoly-mobile-711ee48bcf80426bbf98ad01e1b9da1c

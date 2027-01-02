@@ -9,6 +9,7 @@ const PEOPLE_URL = "/models/people.glb";
 /** Who wears a skirt: it has to stretch between the legs where trousers part. */
 const SKIRTS = new Set([1, 4, 6, 8, 12]);
 const HEM = 0.5;
+const PEOPLE_SCALE = 1.2; // a little larger than life, as the cars are (CAR_SCALE)
 
 /** One leg through the stride, from its heel landing: hip forward, knee bent, toe up (radians). */
 const LEG: [number, number, number][] = [
@@ -148,7 +149,9 @@ export async function loadWalkers() {
       rest.setAttribute(name, to);
     }
     rest.applyMatrix4(mesh.matrixWorld);
-    return Array.from({ length: STRIDE_FRAMES + 1 }, (_, f) => poseWalker(rest, who, f));
+    return Array.from({ length: STRIDE_FRAMES + 1 }, (_, f) =>
+      poseWalker(rest, who, f).scale(PEOPLE_SCALE, PEOPLE_SCALE, PEOPLE_SCALE),
+    );
   });
   return { people, picture: (meshes[0]!.material as THREE.MeshStandardMaterial).map! };
 }

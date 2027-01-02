@@ -74,7 +74,10 @@ export function createVehicleLayer(
   });
   const beams = glow.clone(); // headlight pools, which daylight hides completely
   beams.opacity = 0;
-  const people = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide });
+  const people = new THREE.MeshLambertMaterial({
+    side: THREE.DoubleSide,
+    emissiveIntensity: 0,
+  });
   const materials = { paint, glass, trim, lamps, glow, beams, people };
 
   const o = Mercator.fromLngLat(origin, 0);
@@ -200,12 +203,14 @@ export function createVehicleLayer(
       map.triggerRepaint();
     },
     setPeoplePicture(picture) {
-      people.map = picture;
+      people.map = people.emissiveMap = picture;
+      people.emissive.set(0xffffff);
       people.needsUpdate = true;
     },
     setDarkness(d) {
       sky.intensity = 2.2 * (1 - 0.72 * d);
       sun.intensity = 1.8 * (1 - d);
+      people.emissiveIntensity = 0.3 * d; // or dark clothes cannot be seen on a dark street
       glow.opacity = 0.2 + 0.8 * d;
       beams.opacity = d;
       for (const m of pictured) m.emissiveIntensity = 0.55 * d;
