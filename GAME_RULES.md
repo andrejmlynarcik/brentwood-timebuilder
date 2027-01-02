@@ -233,6 +233,7 @@ Lights stand where the map has real signals. Their timings are invented for the 
 ### Trains and taxis
 
 - Brentwood has the Elizabeth line **[Andrej]**: a nine-car Class 345 on the real tracks between Romford and Shenfield. Trains skip land that isn't open.
+- Every London Underground line runs the S7 train, in London and to Upminster on the Brentwood map. The Elizabeth line keeps its own train. **[Andrej]** They are seen only where the line is in the open air, and run from the first day; a train bought in London adds one to a line. **[Choice]**
 - Other operators' trains, and all trains in Bratislava, are not made yet.
 - Black cabs and ordinary cabs wait near the station. The rank is a business that earns only with cars bought and drivers hired. **[Andrej]**
 
