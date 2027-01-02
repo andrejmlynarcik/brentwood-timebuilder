@@ -1,0 +1,206 @@
+[
+ {
+  "plot": 1726,
+  "name": "1726 Ongar Road - 1930s buff-brick semi (bay, arched porch)",
+  "file": "og3_1726.glb",
+  "at": [
+   0.300068,
+   51.626183
+  ],
+  "rotation": 0,
+  "description": "1930s semi-detached house, buff brick, two-storey bay and arched porch",
+  "source": "streetview"
+ },
+ {
+  "plot": 1727,
+  "name": "1727 Ongar Road - 1930s buff-brick semi (bay, arched porch)",
+  "file": "og3_1727.glb",
+  "at": [
+   0.300229,
+   51.626073
+  ],
+  "rotation": 0,
+  "description": "1930s semi-detached house, buff brick, two-storey bay and arched porch",
+  "source": "streetview"
+ },
+ {
+  "plot": 1728,
+  "name": "1728 Ongar Road - 1930s buff-brick semi (bay, arched porch)",
+  "file": "og3_1728.glb",
+  "at": [
+   0.300361,
+   51.625968
+  ],
+  "rotation": 0,
+  "description": "1930s semi-detached house, buff brick, two-storey bay and arched porch",
+  "source": "streetview"
+ },
+ {
+  "plot": 1729,
+  "name": "1729 Ongar Road - 1930s buff-brick semi (bay, arched porch)",
+  "file": "og3_1729.glb",
+  "at": [
+   0.300472,
+   51.625845
+  ],
+  "rotation": 0,
+  "description": "1930s semi-detached house, buff brick, two-storey bay and arched porch",
+  "source": "streetview"
+ },
+ {
+  "plot": 1693,
+  "name": "Brentwood Lock & Safe Co ltd",
+  "file": "og3_1693.glb",
+  "at": [
+   0.3012,
+   51.625223
+  ],
+  "rotation": 0,
+  "description": "single-storey white-rendered workshop with brown tiled roof, shop windows, dark door and orange CALL OUT signs",
+  "source": "streetview"
+ },
+ {
+  "plot": 1694,
+  "name": "Ongar Road cottage (about 1694)",
+  "file": "og3_1694.glb",
+  "at": [
+   0.301545,
+   51.624585
+  ],
+  "rotation": 0,
+  "description": "pebbledash-rendered two-storey cottage, slate roof and central chimney",
+  "source": "streetview"
+ },
+ {
+  "plot": 1695,
+  "name": "Ongar Road cottage (about 1695)",
+  "file": "og3_1695.glb",
+  "at": [
+   0.301716,
+   51.624494
+  ],
+  "rotation": 0,
+  "description": "cream rendered two-storey end cottage, slate roof and porch",
+  "source": "streetview"
+ },
+ {
+  "plot": 1696,
+  "name": "Ongar Road cottage (about 1696)",
+  "file": "og3_1696.glb",
+  "at": [
+   0.301892,
+   51.624365
+  ],
+  "rotation": 0,
+  "description": "white-rendered two-storey cottage with arched porch",
+  "source": "streetview"
+ },
+ {
+  "plot": 1697,
+  "name": "Ongar Road cottage (about 1697)",
+  "file": "og3_1697.glb",
+  "at": [
+   0.301859,
+   51.624388
+  ],
+  "rotation": 0,
+  "description": "red-brick two-storey cottage, slate roof and sash windows",
+  "source": "streetview"
+ },
+ {
+  "plot": 1698,
+  "name": "Ongar Road cottage (about 1698)",
+  "file": "og3_1698.glb",
+  "at": [
+   0.301826,
+   51.624423
+  ],
+  "rotation": 0,
+  "description": "stock-brick two-storey cottage, slate roof and slab porch",
+  "source": "streetview"
+ },
+ {
+  "plot": 1699,
+  "name": "Ongar Road cottage (about 1699)",
+  "file": "og3_1699.glb",
+  "at": [
+   0.301794,
+   51.624448
+  ],
+  "rotation": 0,
+  "description": "cream rendered two-storey cottage, slate roof and sash windows",
+  "source": "streetview"
+ },
+ {
+  "plot": 1700,
+  "name": "Ongar Road cottage (about 1700)",
+  "file": "og3_1700.glb",
+  "at": [
+   0.30197,
+   51.624325
+  ],
+  "rotation": 0,
+  "description": "red-brick two-storey cottage, slate roof and slab porch",
+  "source": "streetview"
+ },
+ {
+  "plot": 1701,
+  "name": "Ongar Road cottage (about 1701)",
+  "file": "og3_1701.glb",
+  "at": [
+   0.302004,
+   51.624298
+  ],
+  "rotation": 0,
+  "description": "cream rendered two-storey end cottage with arched porch",
+  "source": "streetview"
+ },
+ {
+  "plot": 574,
+  "name": "Endways Court",
+  "file": "og3_574.glb",
+  "at": [
+   0.302546,
+   51.624307
+  ],
+  "rotation": 0,
+  "description": "two-storey brown-brick residential court with a cream rendered section, hipped slate roof, white windows and four doors with slab canopies",
+  "source": "streetview"
+ },
+ {
+  "plot": 770,
+  "name": "Pinney Talfourd Solicitors",
+  "file": "og3_770.glb",
+  "at": [
+   0.3029,
+   51.62337
+  ],
+  "rotation": 0,
+  "description": "two-storey flat-roofed office block, ivory/grey walls, blue-glazed ribbon windows, entrance canopy, rooflights and roof plant",
+  "source": "streetview"
+ },
+ {
+  "plot": 771,
+  "name": "Ongar Road long flat-roofed commercial building",
+  "file": "og3_771.glb",
+  "at": [
+   0.303043,
+   51.62396
+  ],
+  "rotation": 0,
+  "description": "two-storey flat-roofed commercial/industrial building, light-grey walls, long rows of industrial windows, loading shutters, rows of roof lights and a dark pavement hoarding",
+  "source": "streetview"
+ },
+ {
+  "plot": 769,
+  "name": "Ongar Road Fish and Chips",
+  "file": "og3_769.glb",
+  "at": [
+   0.303715,
+   51.623192
+  ],
+  "rotation": 0,
+  "description": "two-storey white-painted brick fish bar with navy fascia, white-framed shop windows, menu boards, dark glazed door, FISH BAR sign and sash windows",
+  "source": "streetview"
+ }
+]

@@ -72,6 +72,7 @@ export interface Edge {
   cls: number;
   wrongWay?: boolean; // against a one-way road
   busOnly?: boolean; // or closed to cars because parked ones stand on it
+  site?: number; // on pavements only: a zebra, and the lights that stop the cars for it
 }
 
 export interface Graph {
@@ -142,6 +143,21 @@ export function* roadsNear(g: Pick<Graph, "near">, p: LL, r: number): Generator<
       yield* g.near.get(squareAt(x, y)) ?? [];
 }
 
+/** Files a stretch of road by the squares it runs through, for roadsNear to find. */
+export function fileRoad(by: Graph["near"], a: LL, b: LL, road: [from: number, edge: Edge]): void {
+  const steps = Math.ceil(road[1].len / (SQUARE_M / 2));
+  let last = -1;
+  for (let k = 0; k <= steps; k++) {
+    const f = k / (steps || 1);
+    const square = squareAt(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f);
+    if (square === last) continue;
+    last = square;
+    const there = by.get(square);
+    if (there) there.push(road);
+    else by.set(square, [road]);
+  }
+}
+
 export function buildGraph(net: Network): Graph {
   const origin: LL = net.roads[0]?.line[0] ?? [0, 0];
   const toM = (p: LL): LL => [(p[0] - origin[0]) * KX, (p[1] - origin[1]) * KY];
@@ -162,22 +178,8 @@ export function buildGraph(net: Network): Graph {
   };
   const near: Graph["near"] = new Map();
   const tracks: Graph["near"] = new Map();
-  const file = (from: number, e: Edge) => {
-    const by = e.cls === TRAM ? tracks : near;
-    const a = pos[from] as LL;
-    const b = pos[e.to] as LL;
-    const steps = Math.ceil(e.len / (SQUARE_M / 2));
-    let last = -1;
-    for (let k = 0; k <= steps; k++) {
-      const f = k / steps;
-      const square = squareAt(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f);
-      if (square === last) continue;
-      last = square;
-      const there = by.get(square);
-      if (there) there.push([from, e]);
-      else by.set(square, [[from, e]]);
-    }
-  };
+  const file = (from: number, e: Edge) =>
+    fileRoad(e.cls === TRAM ? tracks : near, pos[from] as LL, pos[e.to] as LL, [from, e]);
   const parked = PARKED.map((p) => toM(p.c));
   /** Whether a parked car stands on the stretch between two points. */
   const taken = (a: LL, b: LL, len: number) =>

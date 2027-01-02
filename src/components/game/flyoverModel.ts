@@ -13,8 +13,9 @@ import {
 } from "@/game/flyovers";
 import { tileIdAt, type TileId } from "@/game/grid";
 import { KX, KY, TRAM, type LL } from "@/game/traffic";
+import { EDGE_M, ROAD_M } from "@/game/pavements";
 import { Builder, type Part } from "./bridgeModel";
-import { EDGE_M, PAVEMENT_U, ROAD_M, pictureLength, type Flat } from "./roadModel";
+import { PAVEMENT_U, pictureLength, type Flat } from "./roadModel";
 
 const VERGE_M = 0.7; // beside a sunken road, as in flyovers.py
 const DECK_M = 0.8; // how thick a bridge is

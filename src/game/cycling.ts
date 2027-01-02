@@ -17,7 +17,7 @@ export const LANE_M = 1.4;
 const SIGN_GAP_M = 45; // between the bicycles painted on a lane
 const LEAST_M = 50; // less street than this is no use to a cyclist
 /** Roads too fast for a cycle lane at the kerb. Motorways and slip roads have no name on the map. */
-const FAST = /bypass|arterial|motorway/i;
+export const FAST = /bypass|arterial|motorway/i;
 
 export interface Street {
   cls: number;
