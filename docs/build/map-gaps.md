@@ -61,3 +61,7 @@ Guesses and notes:
   `reservedBays.test.ts` used its new centre 17.102669, 48.104488; after the 31 December 2026
   model batches replanned the car parks it returned to 17.102755, 48.104484, and those two files
   were set back to that centre.
+
+
+## Platforms drawn on roads removed (January 2027)
+Some London Underground and other station platforms are mapped at street level in OpenStreetMap on top of drivable roads (Oxford Circus, Victoria, Euston, Tottenham Court Road and many others). The street layer drew them as raised blocks on the carriageway. Platforms whose outline meets a drivable street (road class 0-2) are now left out: the generator `tools/osm/tiles.py` skips them, the tile files were cleaned (250 London, 3 Brentwood-tile and 3 Bratislava-tile platforms removed) and `streetLayer.ts` filters them again at runtime. Derived data rerun: Brentwood 37,635 lamps; London 75,628 lamps, 1,361 hidden spots, 39,999 car park bays in 2,834 of 3,030 car parks; Bratislava 24,462 lamps, 93,611 bays in 4,574 of 4,908 car parks, reserved Yaris bay at [17.102669, 48.104488] (updated in `parked.ts` and `reservedBays.test.ts`).
