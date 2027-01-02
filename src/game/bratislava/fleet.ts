@@ -34,6 +34,8 @@ export const STOCK = {
 
 export type StockId = keyof typeof STOCK;
 
+export const isTrolleybus = (id: StockId) => /^(tr\d|tns|trollino)/.test(id);
+
 /** The types on each line: its first vehicle is of the first type, and so on round the list. */
 export const LINE_STOCK: Record<string, StockId[]> = {
   "1": ["t29", "k2s"],

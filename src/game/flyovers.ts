@@ -167,6 +167,22 @@ export function flyoverHeight(c: LL, ux: number, uy: number, cls: number, was?: 
   return out;
 }
 
+const inRing = ([x, y]: LL, ring: LL[]) => {
+  let hit = false;
+  ring.forEach(([xi, yi], i) => {
+    const [xj, yj] = ring[(i || ring.length) - 1] as LL;
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+  });
+  return hit;
+};
+/** Whether something below the ground here is in a tunnel, and not in an open cutting. */
+export function isRoofed(c: LL): boolean {
+  const p: LL = [(c[0] - FLYOVER_ORIGIN[0]) * KX, (c[1] - FLYOVER_ORIGIN[1]) * KY];
+  return (packed?.masks ?? []).some(
+    ([ground, ...holes]) => ground && inRing(p, ground) && !holes.some((h) => inRing(p, h)),
+  );
+}
+
 /** Whether there are flyovers near any part of a line, to save looking closer. */
 export function flyoversNear(line: LL[]): boolean {
   if (!squares.size) return false;

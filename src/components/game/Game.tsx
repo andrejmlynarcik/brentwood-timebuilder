@@ -49,8 +49,9 @@ import {
   type DayPart,
 } from "@/game/daylight";
 import { TownChoice } from "./AccountPanel";
-import CityMap, { type CityMapHandle } from "./CityMap";
+import CityMap, { type CityMapHandle, type RideView } from "./CityMap";
 import Portfolio from "./Portfolio";
+import { BusSheet, RideBar } from "./Ride";
 import Saves from "./Saves";
 import Search from "./Search";
 import ShopSheet from "./ShopSheet";
@@ -63,6 +64,7 @@ import Town, { type TownTab } from "./Town";
 import { Sheet, money, shortMoney } from "./parts";
 import { cameBack } from "@/game/account";
 import { keepBeforeReset } from "@/game/backups";
+import type { Bus } from "@/game/buses";
 import type { CityData } from "@/game/data";
 import { useCity } from "@/game/useCity";
 import { CITIES, CITY, type City, type CityId } from "@/game/city";
@@ -219,6 +221,8 @@ function Play({ data, openLand, onTravel }: PlayProps) {
     if (found) mapRef.current?.focus(found.c, zoomFor(found), FLY_MS);
   }, [found]);
   const [rankOpen, setRankOpen] = useState(false);
+  const [bus, setBus] = useState<Bus | null>(null);
+  const [ride, setRide] = useState<RideView | null>(null);
   const [shopId, setShopId] = useState<number | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -253,6 +257,11 @@ function Play({ data, openLand, onTravel }: PlayProps) {
     setFarLandmark(null);
     setShopId(null);
     setRankOpen(false);
+    setBus(null);
+  };
+  const onBusTap = (b: Bus) => {
+    closeSheets();
+    setBus(b);
   };
   const openTravel = () => {
     closeSheets();
@@ -423,7 +432,10 @@ function Play({ data, openLand, onTravel }: PlayProps) {
   const storiesTotal = LANDMARKS.length + TOWN_FACTS.length;
 
   return (
-    <main className="relative h-dvh overflow-hidden bg-background">
+    <main
+      className="relative h-dvh overflow-hidden bg-background"
+      data-riding={ride ? "" : undefined}
+    >
       <CityMap
         ref={mapRef}
         data={data}
@@ -442,10 +454,20 @@ function Play({ data, openLand, onTravel }: PlayProps) {
         onTileTap={onTileTap}
         onFarLandmark={onFarLandmark}
         onRankTap={openRank}
+        onBusTap={onBusTap}
+        onRide={setRide}
         getClock={game.getClock}
         onInteriorChange={setInterior}
-        found={insidePlot ? null : found}
+        found={insidePlot || ride ? null : found}
       />
+
+      {ride && (
+        <RideBar
+          ride={ride}
+          onAhead={() => mapRef.current?.lookAhead()}
+          onLeave={() => mapRef.current?.ride(null)}
+        />
+      )}
 
       {insidePlot && (
         <div className="pointer-events-none absolute inset-x-0 bottom-24 z-20 p-3">
@@ -551,8 +573,8 @@ function Play({ data, openLand, onTravel }: PlayProps) {
               CITY.id
             ]
           }{" "}
-          is yours. Tap a dashed plot to build on it, and every building pays you rent each day. Save up to run your own shops
-          and to buy the land next door.
+          is yours. Tap a dashed plot to build on it, and every building pays you rent each day.
+          Save up to run your own shops and to buy the land next door.
         </p>
       )}
 
@@ -772,6 +794,17 @@ function Play({ data, openLand, onTravel }: PlayProps) {
           cash={game.money}
           onBuy={() => buyLand(offer)}
           onClose={() => setTileId(null)}
+        />
+      )}
+
+      {bus && (
+        <BusSheet
+          bus={bus}
+          onRide={() => {
+            setBus(null);
+            mapRef.current?.ride(bus);
+          }}
+          onClose={() => setBus(null)}
         />
       )}
 
@@ -1036,9 +1069,10 @@ function Play({ data, openLand, onTravel }: PlayProps) {
               <Rule title="6. Buses, trains and taxis">
                 {CITY.id === "bratislava" &&
                   "The city's own trams, trolleybuses and buses run on your land from the start. "}
-                When your portfolio is worth {money(TUNING.bus.unlockWorth)} you can buy buses for
-                the real bus lines that call on your land, and opening more of the map brings more
-                of them. They earn more the more of their stops are on your land. Trains unlock at{" "}
+                Tap a bus, trolleybus or tram to ride along in the driver's seat. When your
+                portfolio is worth {money(TUNING.bus.unlockWorth)} you can buy buses for the real
+                bus lines that call on your land, and opening more of the map brings more of them.
+                They earn more the more of their stops are on your land. Trains unlock at{" "}
                 {money(TUNING.train.unlockWorth)}, once you have built the station. On the station's
                 tile you can also buy the taxi rank for {money(TAXI.rank)}. It earns money once you
                 have bought cars and hired a driver for each.
@@ -1048,9 +1082,9 @@ function Play({ data, openLand, onTravel }: PlayProps) {
                 schools, police, ambulances, firefighters and garbage collectors on the Town screen.
                 Garbage that nobody is paid to collect piles up and stinks; building a recycling
                 centre or buying a waste company also puts a free garbage team on the road. You can
-                also build cycle lanes there, which raise the town score for good. A town with a good score fills its
-                homes, which brings more rent, tax, shoppers and football fans. In a badly run town
-                people move away.
+                also build cycle lanes there, which raise the town score for good. A town with a
+                good score fills its homes, which brings more rent, tax, shoppers and football fans.
+                In a badly run town people move away.
               </Rule>
               <Rule title="8. Vote">
                 At {COUNCIL.electionsAt.toLocaleString("en-GB")} people the town holds an election

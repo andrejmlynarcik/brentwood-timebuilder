@@ -283,6 +283,45 @@
   border-bottom: 0;
 }
 
+/* Inside a building or on a ride, the map's pins are hidden. */
+[data-covered] .maplibregl-marker {
+  display: none;
+}
+/* On a ride there is only the city, and Ride.tsx. What was open waits until the player gets off. */
+main[data-riding] > :not([data-map], [data-ride]) {
+  display: none;
+}
+
+/* The lamps of a tunnel coming by. */
+.tunnel-rib {
+  position: absolute;
+  inset: 20% 0;
+  border: 3px solid #ffd98a;
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0;
+  box-shadow: 0 0 24px #ffd98a80;
+  animation: tunnel-rib 3.2s cubic-bezier(0.8, 0, 1, 0.6) infinite backwards;
+}
+.rib-1 {
+  animation-delay: 0.8s;
+}
+.rib-2 {
+  animation-delay: 1.6s;
+}
+.rib-3 {
+  animation-delay: 2.4s;
+}
+@keyframes tunnel-rib {
+  from {
+    transform: scale(0.04);
+    opacity: 0.2;
+  }
+  to {
+    transform: scale(3.4);
+    opacity: 1;
+  }
+}
+
 /* Sunrise and sunset: a warm wash over the map, faded in and out by the game clock. */
 .sky-glow {
   background: linear-gradient(to bottom, #ff7f50, #ffb35c 55%, #ffd89a);

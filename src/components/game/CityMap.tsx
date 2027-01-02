@@ -7,7 +7,7 @@ import { CITY } from "@/game/city";
 import { vehiclesOut } from "@/game/economy";
 import { loadTransport, loadUnderground, type CityData } from "@/game/data";
 import { RANK_AT, RANK_TILE, type Taxis } from "@/game/taxis";
-import { loadFlyovers, setFlyovers } from "@/game/flyovers";
+import { isRoofed, loadFlyovers, setFlyovers } from "@/game/flyovers";
 import { tileBounds, tileIdAt, type TileId } from "@/game/grid";
 import { PLACED_LANDMARKS, landmarkById } from "@/game/landmarks";
 import { LANE_M, laneSigns, laneStreets } from "@/game/cycling";
@@ -23,6 +23,7 @@ import { GLB_PLOT_ALIASES, LAST_TOWN_ID, glbModelFor } from "@/game/glbModels";
 import { tapParts } from "./houses/build";
 import type { HouseLayer } from "./houses/houseLayer";
 import { TRAM } from "@/game/traffic";
+import type { Bus } from "@/game/buses";
 import type { BridgeLayer } from "./bridgeLayer";
 import type { FlyoverLayer } from "./flyoverLayer";
 import type { RoadLayer } from "./roadLayer";
@@ -31,6 +32,8 @@ import { addStreet, type StreetLife } from "./streetLayer";
 import type { TrainLife } from "./trainLayer";
 import { DAY as C, startDaylight, type Daylight } from "./dayLayer";
 import { litOf, nightOf } from "./colour";
+import { landInView } from "./groundView";
+import { startRideCamera, type RideCamera } from "./rideCamera";
 import {
   fogLayers,
   landBounds,
@@ -50,6 +53,22 @@ export interface CityMapHandle {
   centre: () => [number, number] | null;
   /** Leave a building interior if the player is in one. */
   leaveInterior: () => void;
+  /** Puts the player in the driver's seat of a bus, trolleybus or tram, or lets them off. */
+  ride: (bus: Bus | null) => void;
+  /** Turns the passenger's head back to the road. */
+  lookAhead: () => void;
+}
+
+/** What a passenger is told. */
+export interface RideView {
+  bus: Bus;
+  nextStop: string | undefined;
+  /** Between two stretches of land that are shown. */
+  away: boolean;
+  /** In a tunnel, where there is nothing to see. */
+  dark: boolean;
+  /** Not looking at the road. */
+  turned: boolean;
 }
 
 interface Props {
@@ -77,6 +96,9 @@ interface Props {
   /** A landmark on land that is not the player's. */
   onFarLandmark: (landmarkId: string) => void;
   onRankTap: () => void;
+  onBusTap: (bus: Bus) => void;
+  /** Called when something changes for the passenger, and with null when the ride is over. */
+  onRide: (ride: RideView | null) => void;
   /** Game days played so far, read every frame for the time of day. */
   getClock: () => number;
   /** Called when the player enters or leaves a building interior (plot id, or null outside). */
@@ -84,6 +106,19 @@ interface Props {
   /** A search result to put a pin on. A street is painted along its length as well. */
   found: Found | null;
 }
+
+const GESTURES = [
+  "dragPan",
+  "dragRotate",
+  "scrollZoom",
+  "touchZoomRotate",
+  "touchPitch",
+  "doubleClickZoom",
+  "boxZoom",
+  "keyboard",
+] as const;
+const BREATH_MS = 120; // between two jobs of redrawing during a ride
+const UNDERGROUND_M = -1; // a road this low is in a cutting or a tunnel
 
 const isBuilt = ["boolean", ["feature-state", "built"], false];
 const roadWidth = (m: number) => [
@@ -173,6 +208,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     onTileTap,
     onFarLandmark,
     onRankTap,
+    onBusTap,
+    onRide,
     getClock,
     onInteriorChange,
     found,
@@ -200,6 +237,12 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   hiddenTapRef.current = onHiddenTap;
   const rankTapRef = useRef(onRankTap);
   rankTapRef.current = onRankTap;
+  const busTapRef = useRef(onBusTap);
+  busTapRef.current = onBusTap;
+  const onRideRef = useRef(onRide);
+  onRideRef.current = onRide;
+  const rideRef = useRef<RideCamera | null>(null);
+  const lookRef = useRef<() => (() => void)[]>(() => []);
   const tileTapRef = useRef(onTileTap);
   tileTapRef.current = onTileTap;
   const farLandmarkRef = useRef(onFarLandmark);
@@ -230,6 +273,77 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
 
+  /** Locks the map's gestures and hides its labels and pins, for a view of another kind. */
+  const coverMap = (m: MlMap) => {
+    for (const g of GESTURES) m[g].disable();
+    const labels = (m.getStyle()?.layers ?? [])
+      .filter((l) => l.type === "symbol" && l.layout?.visibility !== "none")
+      .map((l) => l.id);
+    hiddenLabels.current = labels;
+    for (const id of labels) m.setLayoutProperty(id, "visibility", "none");
+    m.getContainer().dataset["covered"] = "";
+  };
+  const uncoverMap = (m: MlMap) => {
+    for (const g of GESTURES) m[g].enable();
+    for (const id of hiddenLabels.current) m.setLayoutProperty(id, "visibility", "visible");
+    hiddenLabels.current = [];
+    delete m.getContainer().dataset["covered"];
+  };
+
+  /** Starts a ride, or ends the one going on. */
+  const ride = (bus: Bus | null) => {
+    const m = mapRef.current;
+    const { street } = lifeRef.current;
+    if (!m || !street || interiorRef.current !== null) return;
+    if (rideRef.current) {
+      const camera = rideRef.current;
+      rideRef.current = null;
+      street.ride(null);
+      uncoverMap(m);
+      camera.stop();
+      onRideRef.current(null);
+    }
+    if (!bus) return;
+    let view: RideView = { bus, nextStop: undefined, away: false, dark: false, turned: false };
+    const tell = (news: Partial<RideView>) => {
+      const next = { ...view, ...news };
+      const keys = Object.keys(news) as (keyof RideView)[];
+      if (keys.every((k) => view[k] === next[k])) return;
+      view = next;
+      onRideRef.current(view);
+    };
+    coverMap(m);
+    const todo: (() => void)[] = [];
+    let jobs: ReturnType<typeof setTimeout> | undefined;
+    const camera: RideCamera = startRideCamera(
+      m,
+      () => {
+        // The jobs are spread out, so that the ride does not stand still for all of them at once.
+        clearTimeout(jobs);
+        todo.push(...lookRef.current());
+        const work = () => {
+          if (rideRef.current !== camera) return;
+          todo.shift()?.();
+          if (todo.length) jobs = setTimeout(work, BREATH_MS);
+        };
+        work();
+      },
+      (turned) => tell({ turned }),
+    );
+    rideRef.current = camera;
+    camera.setDarkness(darkRef.current);
+    street.ride(bus, {
+      looksBack: camera.looksBack,
+      onGone: () => ride(null),
+      follow: (nose, seconds, nextStop) => {
+        if (!nose) return tell({ away: true });
+        camera.follow(nose, seconds);
+        tell({ away: false, dark: nose.z < UNDERGROUND_M && isRoofed(nose.c), nextStop });
+      },
+    });
+    onRideRef.current(view);
+  };
+
   /** Swap between the map view and a building interior; locks map gestures while inside. */
   const leaveInterior = useRef<() => void>(() => {});
   leaveInterior.current = () => {
@@ -239,16 +353,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     interiorRef.current = null;
     const m = mapRef.current;
     if (m) {
-      m.dragPan.enable();
-      m.scrollZoom.enable();
-      m.touchZoomRotate.enable();
-      m.boxZoom.enable();
-      m.keyboard.enable();
-      for (const id of hiddenLabels.current) m.setLayoutProperty(id, "visibility", "visible");
-      hiddenLabels.current = [];
-      markers.current.forEach((mk) => {
-        mk.getElement().style.display = "";
-      });
+      uncoverMap(m);
       const cv = m.getCanvas();
       cv.style.cursor = "";
       m.triggerRepaint();
@@ -262,20 +367,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
     if (!glb || !m) return;
     if (!glb.enter(plotId)) return;
     interiorRef.current = plotId;
-    m.dragPan.disable();
-    m.scrollZoom.disable();
-    m.touchZoomRotate.disable();
-    m.boxZoom.disable();
-    m.keyboard.disable();
-    // The interior is a full-screen three.js view: hide map labels and pins over it.
-    const labels = (m.getStyle()?.layers ?? [])
-      .filter((l) => l.type === "symbol" && l.layout?.visibility !== "none")
-      .map((l) => l.id);
-    hiddenLabels.current = labels;
-    for (const id of labels) m.setLayoutProperty(id, "visibility", "none");
-    markers.current.forEach((mk) => {
-      mk.getElement().style.display = "none";
-    });
+    coverMap(m); // the interior is a full-screen three.js view
     const cv = m.getCanvas();
     cv.style.cursor = "";
     m.triggerRepaint();
@@ -290,6 +382,8 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
       return c ? [c.lng, c.lat] : null;
     },
     leaveInterior: () => leaveInterior.current(),
+    ride,
+    lookAhead: () => rideRef.current?.lookAhead(),
   }));
 
   useEffect(() => {
@@ -444,7 +538,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         let ground = new Set<TileId>();
         /** Picks the tiles to draw the ground of. True if they changed. */
         const lookGround = (afresh = false): boolean => {
-          const v = map?.getBounds();
+          const v = map && landInView(map);
           const view = v
             ? { w: v.getWest(), s: v.getSouth(), e: v.getEast(), n: v.getNorth() }
             : tileBounds(tileIdAt(START) ?? CITY.startTiles[0] ?? "");
@@ -850,7 +944,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         };
 
         map.on("click", (e) => {
-          if (!map) return;
+          if (!map || rideRef.current) return;
           // Interior mode: only the exit object responds; otherwise the click is swallowed.
           if (interiorRef.current !== null) {
             const it = glbRef.current?.pick(e.point);
@@ -867,6 +961,11 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           const exact = map.queryRenderedFeatures(e.point, { layers: ["buildings"] });
           const secret = hiddenAt(e.point, exact[0]?.id);
           if (secret) return hiddenTapRef.current(secret);
+          const tapped = street?.busAt(e.point);
+          const wall = tapped && [...near].flatMap(plotsOf).find((p) => p.id === exact[0]?.id);
+          // Lower on the screen is nearer to the camera.
+          if (tapped && !(wall && isStanding(wall) && map.project(wall.c).y > tapped.y))
+            return busTapRef.current(tapped.bus);
           const ground: [number, number] = [e.lngLat.lng, e.lngLat.lat];
           // Land that is only being looked at answers as land, not as plots to build on.
           const mine = (id: unknown) => {
@@ -919,7 +1018,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         // Show a pointer cursor over clickable entrance / exit objects.
         map.on("mousemove", (e) => {
           const cv = map?.getCanvas();
-          if (!cv) return;
+          if (!cv || rideRef.current) return;
           const it = glbRef.current?.pick(e.point);
           const want = it ? "pointer" : "";
           if (cv.style.cursor !== want) cv.style.cursor = want;
@@ -1033,6 +1132,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
                 bridges?.setDarkness(d);
                 flyovers?.setDarkness(d);
                 roads?.setDarkness(d);
+                rideRef.current?.setDarkness(d);
                 darkRef.current = d;
               },
               onLit: (share) => {
@@ -1197,7 +1297,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           set("car-park-bays", bayFeatures());
           set("reserved-bays", reservedFeatures());
         };
-        const drawNear = () => {
+        const drawPlots = () => {
           set("car-park-bays", bayFeatures());
           set("reserved-bays", reservedFeatures());
           set("plots", fc(plotFeatures()));
@@ -1205,8 +1305,14 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           showHouses();
           set("road-names", roadNames());
           drawLanes();
+        };
+        const drawStreet = () => {
           street?.refresh();
           day?.refresh();
+        };
+        const drawNear = () => {
+          drawPlots();
+          drawStreet();
         };
         const drawGround = () => {
           set("water", waterFeatures());
@@ -1215,13 +1321,20 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
           set("rail", railFeatures());
           flyovers?.show(ground);
         };
-        map.on("moveend", () => {
+        /** What has to be drawn again now that the view has moved, one job after the other. */
+        lookRef.current = () => {
           const newNear = lookNear();
           const newGround = lookGround();
-          if (newGround) drawGround();
-          roads?.show(ground);
-          if (newNear || newGround) drawNear();
-          loadPreview();
+          const redraw = newNear || newGround;
+          return [
+            ...(newGround ? [drawGround] : []),
+            () => roads?.show(ground),
+            ...(redraw ? [drawPlots, drawStreet] : [() => rideRef.current && street?.look()]),
+            loadPreview,
+          ];
+        };
+        map.on("moveend", () => {
+          if (!rideRef.current) for (const job of lookRef.current()) job();
         });
         redrawLand.current = () => {
           if (!map) return;
@@ -1259,9 +1372,11 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
       markers.current.clear();
       applied.current = new Set();
       interiorRef.current = null;
+      rideRef.current = null;
       glbRef.current = null;
       lifeRef.current = { street: null, trains: null };
       redrawLand.current = () => {};
+      lookRef.current = () => [];
       redrawLanes.current = () => {};
       syncBuilt.current = () => {};
       map?.remove();
@@ -1347,7 +1462,7 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
   }, [trains, ready]);
 
   return (
-    <div className="absolute inset-0" data-map-ready={ready ? "" : undefined}>
+    <div className="absolute inset-0" data-map data-map-ready={ready ? "" : undefined}>
       <div ref={el} className="h-full w-full" />
       <div
         ref={sky}
