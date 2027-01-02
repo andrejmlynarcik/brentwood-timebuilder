@@ -201,6 +201,49 @@ function furnish(street: StreetData, lamps: LL[]) {
   return { fixed, points };
 }
 
+
+/** True when a platform outline lies on a drivable street (map roads of class 0, 1 or 2).
+ * Underground platforms are mapped at street level in OpenStreetMap and must not be drawn
+ * as blocks standing on the road. */
+function platformOnRoad(g: LL[], roads: TileData["roads"]): boolean {
+  if (g.length < 3 || !roads.length) return false;
+  const [ox, oy] = g[0] as LL;
+  const poly = g.map(([lon, lat]) => [(lon - ox) * KX, (lat - oy) * KY] as [number, number]);
+  const inside = (x: number, y: number) => {
+    let hit = false;
+    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+      const [xi, yi] = poly[i]!, [xj, yj] = poly[j]!;
+      if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
+    }
+    return hit;
+  };
+  const cross = (ax: number, ay: number, bx: number, by: number, cx: number, cy: number, dx: number, dy: number) => {
+    const d1 = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax);
+    const d2 = (bx - ax) * (dy - ay) - (by - ay) * (dx - ax);
+    const d3 = (dx - cx) * (ay - cy) - (dy - cy) * (ax - cx);
+    const d4 = (dx - cx) * (by - cy) - (dy - cy) * (bx - cx);
+    return ((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0));
+  };
+  for (const [cls, line] of roads) {
+    if (cls > 2 || line.length < 2) continue;
+    for (let i = 1; i < line.length; i++) {
+      const [x0, y0] = [(line[i - 1]![0] - ox) * KX, (line[i - 1]![1] - oy) * KY] as [number, number];
+      const [x1, y1] = [(line[i]![0] - ox) * KX, (line[i]![1] - oy) * KY] as [number, number];
+      const len = Math.hypot(x1 - x0, y1 - y0);
+      const n = Math.max(1, Math.ceil(len));
+      for (let k = 1; k <= n; k++) {
+        const x = x0 + ((x1 - x0) * k) / n, y = y0 + ((y1 - y0) * k) / n;
+        if (inside(x, y)) return true;
+      }
+      for (let j = 0; j < poly.length; j++) {
+        const [ax, ay] = poly[j]!, [bx, by] = poly[(j + 1) % poly.length]!;
+        if (cross(x0, y0, x1, y1, ax, ay, bx, by)) return true;
+      }
+    }
+  }
+  return false;
+}
+
 /** The same for a tile. The lamps of the old town come with its tiles too. */
 const furnished = new WeakMap<TileData, ReturnType<typeof furnish>>();
 function furnishTile(t: TileData) {
@@ -210,7 +253,9 @@ function furnishTile(t: TileData) {
     const street: StreetData = {
       ...EMPTY_STREET,
       stops: (s.stops ?? []).map(([lon, lat, name]) => ({ c: [lon, lat], name })),
-      platforms: (s.platforms ?? []).map((p) => ({ ...p, roof: p.roof === 1 })),
+      platforms: (s.platforms ?? [])
+        .filter((p) => !platformOnRoad(p.g as LL[], t.roads ?? []))
+        .map((p) => ({ ...p, roof: p.roof === 1 })),
       station: s.station ?? null,
     };
     done = furnish(street, t.lamps ?? []);

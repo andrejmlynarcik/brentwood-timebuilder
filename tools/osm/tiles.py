@@ -454,6 +454,17 @@ for k, p in new_plots:
     tiles[k]["plots"].append(p)
 
 # --- Bus stops, traffic lights, lamps, stations ----------------------------------------------
+# Platforms mapped on top of a drivable street (mostly Underground platforms at surface in OSM) are skipped.
+drivable_tree = STRtree([
+    geom(s) for s in segments
+    if s["subtype"] == "road" and s["class"] in CLASS and CLASS[s["class"]] <= 2 and s["subclass"] not in SKIP_SUB
+])
+
+
+def on_drivable_road(g):
+    return len(drivable_tree.query(g.buffer(0.5), predicate="intersects")) > 0
+
+
 POINTS = {"bus_stop": "stops", "traffic_signals": "signals", "street_lamp": "lamps"}
 known = {k: [m_point(*s[:2]) for s in street[k]] for k in POINTS.values()}
 known_trees = {k: STRtree(v) for k, v in known.items()}
@@ -468,7 +479,7 @@ for i in layer("infrastructure"):
     elif cls == "platform" and "Polygon" in g.geom_type and dict(i["source_tags"] or []).get("railway") == "platform":
         tags = dict(i["source_tags"])
         k = tile_at(g.centroid)
-        if k and not g.intersects(complete):
+        if k and not g.intersects(complete) and not on_drivable_road(g):
             tiles[k]["street"]["platforms"].append(
                 {"ref": tags.get("ref", ""), "roof": 1 if tags.get("shelter") == "yes" else 0, "g": ring(polygons(g)[0])}
             )
