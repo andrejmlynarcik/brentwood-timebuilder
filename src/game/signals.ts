@@ -121,7 +121,7 @@ function group(items: number[], near: (a: number, b: number) => boolean): number
 }
 
 /** Walks back from a node, starting towards `via`, to where the stop line is. */
-function stopLine(g: Net, node: number, via: number, back: number) {
+export function stopLine(g: Net, node: number, via: number, back: number) {
   let at = node;
   let to = via;
   let left = back;

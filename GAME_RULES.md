@@ -206,6 +206,12 @@ A landmark needs all of these, in every city **[Andrej]**:
 
 Lights stand where the map has real signals. Their timings are invented for the game: 14 s of green at a junction, 22 s at a crossing with 8 s to walk, 3 s of amber and 2 s of red with amber (`src/game/signals.ts`). **[Choice]**
 
+### Road signs
+
+- Every road sign comes from the pack Andrej supplied (`public/models/roadsigns.glb`). Every new town, district or expansion gets its signs from `bun tools/osm/roadsigns.ts`. **[Andrej]**
+- Where they stand is worked out from the roads, not surveyed: `src/game/roadSignPlanner.ts`. The pack has no give way sign, so side streets get STOP signs, more than there really are. **[Choice]**
+- Speed limits are 30, 60 and 70 round Brentwood and 50 and 90 round Bratislava. London has none, because the pack has no good sign for its 20 mph. **[Choice]**
+
 ### Flyovers, tunnels and bridges
 
 - Where roads, trams or railways cross **without a junction**, one passes over or under the other. **[Andrej]**
@@ -441,6 +447,7 @@ bun tools/osm/hidden.ts
 bun tools/osm/forecourts.ts
 python3 tools/osm/carparks.py <folder>
 bun tools/osm/carparks.ts
+bun tools/osm/roadsigns.ts
 bun tools/osm/search.ts
 ```
 
@@ -450,11 +457,11 @@ bun tools/osm/search.ts
 | ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
 | A name in `plotNames.ts`                                      | `index.ts`, `search.ts`                                                                                |
 | A landmark, garage, dealer, petrol station, pub or drive-thru | `index.ts`, `search.ts`; for a dealer also `forecourts.ts`                                             |
-| A model added or replaced                                     | `signs.py` if it is listed there, then `lamps.ts`, `hidden.ts`, `forecourts.ts`, `carparks.ts`         |
+| A model added or replaced                                     | `signs.py` if it is listed there, then `lamps.ts`, `hidden.ts`, `forecourts.ts`, `carparks.ts`, `roadsigns.ts` |
 | A price or rent of plots (`rules.ts`) or of a landmark        | `index.ts`                                                                                             |
 | A bus or tram line                                            | `network.py`, `drives.ts`, `walks.ts`, and for Bratislava `bridges.py`; then `flyovers.py` and everything after it |
 | `extra_plots.json`                                            | `tiles.py`, then everything after it                                                                   |
-| `parked.ts`                                                   | `carparks.ts`                                                                                          |
+| `parked.ts`                                                   | `carparks.ts`, `roadsigns.ts`                                                                          |
 | Signs in `tools/signs/`                                       | `signs.py`, `search.ts`                                                                                |
 
 A new `hidden.ts` run moves the hidden houses of saved towns. What was found stays found.
