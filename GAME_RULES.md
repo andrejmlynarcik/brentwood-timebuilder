@@ -197,7 +197,7 @@ A landmark needs all of these, in every city **[Andrej]**:
 - Every vehicle obeys the lights and queues through `limits()` in `traffic.ts`. A new kind of vehicle needs no light rules of its own. **[Tech]**
 - Traffic follows the hour: busiest at 08:00 and 17:00, nearly empty at night (`src/game/daylight.ts`). **[Choice]**
 - Cars drive only on land that is shown, near the view. **[Tech]**
-- **People walk the streets in every town.** Pedestrians walk the pavements of every mapped road in both cities and in every new district or expansion (`src/game/people.ts`, drawn by `streetLayer.ts`): they keep to one side of the road, walk at walking pace, turn at junctions, never use bus-only stretches, and are fewer at night. They are the 14 characters of Andrej's citizen pack (`public/models/people.glb`, built by `tools/people/build_people.py`), which `walkers.ts` poses for the walk. Every new town, district or expansion must have them as soon as it has streets. **[Andrej]**
+- **People walk the streets in every town.** Pedestrians walk the pavements of every mapped road in both cities and in every new district or expansion (`src/game/people.ts`, drawn by `streetLayer.ts`): they keep to one side of the road, walk at walking pace, turn at junctions, never use bus-only stretches, and are fewer at night. The pavements are busy, most of all along main roads, around wherever the player is looking, with never more than 450 people at once for the sake of phones (`WALK_PER_KM`, `WALK_MOST`). Streets without cars, such as Panská or Oxford Street, have them too (`tools/osm/walks.ts`). They are the 14 characters of Andrej's citizen pack (`public/models/people.glb`, built by `tools/people/build_people.py`), which `walkers.ts` poses for the walk. Every new town, district or expansion must have them as soon as it has streets. **[Andrej]**
 - **Public transport stops are modelled in every city and district.** One generic stop model (`buildStop` in `vehicleModels.ts`: a small glass shelter with roof, bench, route board, bin and blue stop sign) is copied to every bus, trolleybus and tram stop of every line on shown land, set along its street; no stop gets a bespoke model. **[Andrej]**
 - Cars resemble real makes such as Ford, Skoda, Tesla and Toyota by shape only, without badges. **[Andrej]**
 - No main road runs through a building. A test checks Bratislava. If the map has such a building, find out why: the usual answers are a raised road, a passage or a mistake in the map.
@@ -222,7 +222,7 @@ Lights stand where the map has real signals. Their timings are invented for the 
 - Every London double-decker is a New Routemaster **[Andrej]**, on every double-decker line in London **[Choice]**.
 - Bratislava: vehicles are the operator's real types, and each line runs the types it really has. **[Andrej]** Types are in `src/game/bratislava/fleet.ts`; a new line needs a row in `LINE_STOCK`.
 - Bratislava runs its lines free of charge from the first day, and only vehicles the player has bought earn. In Brentwood a line runs once the player buys a bus. **[Choice]**
-- After a change run `network.py` and then `drives.ts`, always both. **[Tech]**
+- After a change run `network.py` and then `drives.ts` and `walks.ts`, always all three. **[Tech]**
 
 ### Trains and taxis
 
@@ -432,6 +432,7 @@ bun tools/osm/index.ts
 python3 tools/osm/bratislava/lines.py <folder> <folder for replies>   # Bratislava only, when the map has grown
 python3 tools/osm/network.py <folder>
 bun tools/osm/drives.ts
+bun tools/osm/walks.ts
 bun tools/osm/index.ts                              # again: it counts the stops of the new lines
 python3 tools/osm/bratislava/bridges.py <folder>    # Bratislava only
 python3 tools/osm/flyovers.py <folder>
@@ -451,7 +452,7 @@ bun tools/osm/search.ts
 | A landmark, garage, dealer, petrol station, pub or drive-thru | `index.ts`, `search.ts`; for a dealer also `forecourts.ts`                                             |
 | A model added or replaced                                     | `signs.py` if it is listed there, then `lamps.ts`, `hidden.ts`, `forecourts.ts`, `carparks.ts`         |
 | A price or rent of plots (`rules.ts`) or of a landmark        | `index.ts`                                                                                             |
-| A bus or tram line                                            | `network.py`, `drives.ts`, and for Bratislava `bridges.py`; then `flyovers.py` and everything after it |
+| A bus or tram line                                            | `network.py`, `drives.ts`, `walks.ts`, and for Bratislava `bridges.py`; then `flyovers.py` and everything after it |
 | `extra_plots.json`                                            | `tiles.py`, then everything after it                                                                   |
 | `parked.ts`                                                   | `carparks.ts`                                                                                          |
 | Signs in `tools/signs/`                                       | `signs.py`, `search.ts`                                                                                |
