@@ -7,10 +7,9 @@ import type { CustomLayerInterface, Map as MlMap } from "maplibre-gl";
 import * as THREE from "three";
 import { FLYOVER_ORIGIN, type Flyovers } from "@/game/flyovers";
 import type { TileId } from "@/game/grid";
-import { mix } from "./colour";
-import { DAY, NIGHT } from "./dayLayer";
 import { buildFlyovers, type FlyoverPart } from "./flyoverModel";
 import { metresOnMap, type MercatorCtor } from "./metresOnMap";
+import { roadPictures, roadTint } from "./roadLayer";
 
 export interface FlyoverLayer extends CustomLayerInterface {
   /** Shows the parts on these tiles. */
@@ -36,11 +35,12 @@ export function createFlyoverLayer(
     polygonOffsetUnits: -4 * n,
     side: THREE.DoubleSide,
   });
+  const { road } = roadPictures(() => map.triggerRepaint());
   const materials = {
     mask: new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide }),
     solid: new THREE.MeshLambertMaterial({ vertexColors: true }),
-    edge: new THREE.MeshBasicMaterial(over(1)),
-    road: new THREE.MeshBasicMaterial(over(2)),
+    edge: new THREE.MeshBasicMaterial({ map: road, ...over(1) }),
+    road: new THREE.MeshBasicMaterial({ map: road, ...over(2) }),
   };
   const { base, meshOf } = metresOnMap(Mercator, FLYOVER_ORIGIN);
 
@@ -55,8 +55,8 @@ export function createFlyoverLayer(
     };
     if (part.mask.length) add(meshOf({ at: part.mask }, materials.mask), -1);
     if (part.solid.at.length) add(meshOf(part.solid, materials.solid), 0);
-    if (part.edge.length) add(meshOf({ at: part.edge }, materials.edge), 1);
-    if (part.road.length) add(meshOf({ at: part.road }, materials.road), 2);
+    if (part.edge.at.length) add(meshOf(part.edge, materials.edge), 1);
+    if (part.road.at.length) add(meshOf(part.road, materials.road), 2);
     scene.add(group);
     return group;
   };
@@ -67,8 +67,8 @@ export function createFlyoverLayer(
   const setDarkness = (d: number) => {
     sky.intensity = 2.2 * (1 - 0.84 * d);
     sun.intensity = 1.6 * (1 - d);
-    materials.edge.color.set(mix(DAY.roadEdge, NIGHT.roadEdge, d));
-    materials.road.color.set(mix(DAY.road, NIGHT.road, d));
+    materials.edge.color.copy(roadTint(d));
+    materials.road.color.copy(roadTint(d));
     map.triggerRepaint();
   };
   setDarkness(0);
@@ -84,6 +84,7 @@ export function createFlyoverLayer(
     onRemove() {
       scene.traverse((x) => x instanceof THREE.Mesh && x.geometry.dispose());
       for (const m of Object.values(materials)) m.dispose();
+      road.dispose();
       renderer?.dispose();
       renderer = null;
     },

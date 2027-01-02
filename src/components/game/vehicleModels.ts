@@ -3,6 +3,7 @@ import * as THREE from "three";
 import { CAR_SCALE } from "@/game/carFleet";
 import { CITY } from "@/game/city";
 import { mergeGeometries, toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import lampPost from "./lampPost.json";
 
 /** Geometry by material: see vehicleLayer.ts. Paint takes the colour of each copy. */
 export interface Model {
@@ -1195,6 +1196,20 @@ export function buildGarbage(): Model {
  * and a tall stop pole with a blue sign (paint, tinted per copy). +X runs along the road; the open
  * front faces +Z.
  */
+/** The lamp post of the road pack, its arm forward. tools/roads/build_pack.py makes the file. */
+export function buildLampPost(): Model {
+  const shape = (at: number[]) => {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.BufferAttribute(new Float32Array(at), 3));
+    g.computeVertexNormals();
+    return g;
+  };
+  return {
+    trim: coloured(shape(lampPost.post), "#a3a7a8"),
+    lamps: coloured(shape(lampPost.glass), "#ffe9a8"),
+  };
+}
+
 export function buildStop(): Model {
   const STEEL = "#4e555a";
   const CONCRETE = "#b8b5ac";

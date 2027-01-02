@@ -13,14 +13,15 @@ export const DAY = {
   parkEmpty: "#e6e3c4",
   park: "#93b874",
   wood: "#6f9a5c",
-  road: "#fffaf0",
-  roadEdge: "#8a7a5c",
+  road: "#444545",
+  roadEdge: "#8e877a",
   lane: "#3f9a68",
   laneEdge: "#fffaf0",
   path: "#b3a482",
   carPark: "#d3cdbf",
   bay: "#fffdf6",
   rail: "#4a4640",
+  ties: "#9a917f",
   ink: "#3a342a",
   landmarkEmpty: "#f3da86",
   fog: "#c9bfa6",
@@ -35,14 +36,15 @@ export const NIGHT: Palette = {
   parkEmpty: "#212b35",
   park: "#2c4735",
   wood: "#233b2c",
-  road: "#3b4359",
-  roadEdge: "#11151f",
+  road: "#2a2d37",
+  roadEdge: "#5c5c63",
   lane: "#1f5a40",
   laneEdge: "#6b748c",
   path: "#4a5268",
   carPark: "#2b3246",
   bay: "#6b748c",
   rail: "#0c0f16",
+  ties: "#3a4050",
   ink: "#dde1ee",
   landmarkEmpty: "#6d6030",
   fog: "#0f1420",
@@ -146,7 +148,7 @@ export function startDaylight(map: MlMap, o: Options): Daylight {
       set(`lane-edges-${cls}`, "line-color", c.laneEdge);
     }
     set("rail", "line-color", c.rail);
-    set("rail-ties", "line-color", c.paper);
+    set("rail-ties", "line-color", c.ties);
     set("buildings", "fill-extrusion-color", [
       "case",
       isBuilt,
@@ -162,7 +164,7 @@ export function startDaylight(map: MlMap, o: Options): Daylight {
     ]);
     set("plot-lines", "line-color", ["case", ["==", ["get", "k"], "landmark"], c.ink, c.plotLine]);
     set("road-names", "text-color", c.ink);
-    set("road-names", "text-halo-color", c.road);
+    set("road-names", "text-halo-color", c.paper);
     set("fog", "fill-color", c.fog);
     set("tiles-for-sale", "fill-color", c.fog);
     set("tiles-for-sale-line", "line-color", c.fogLine);

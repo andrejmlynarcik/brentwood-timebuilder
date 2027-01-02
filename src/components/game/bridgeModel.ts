@@ -6,6 +6,7 @@
 import { BRIDGES, BRIDGE_ORIGIN, type Bridge, type BridgeId, type Way } from "@/game/bridges";
 import { tileIdAt, type TileId } from "@/game/grid";
 import { KX, KY } from "@/game/traffic";
+import lampPost from "./lampPost.json";
 
 type V3 = [number, number, number];
 
@@ -27,11 +28,11 @@ const COLOURS: Record<BridgeId, { deck: string; steel: string; rail: string; pie
   apollo: { deck: "#e4e8ea", steel: "#f4f6f6", rail: "#3568ad", pier: "#cfcdc6" },
   pristavny: { deck: "#c6bfae", steel: "#aaa28d", rail: "#8f8a7c", pier: "#b7af9d" },
 };
-const ROAD = "#efe9db";
-const LINE = "#a59a80";
+const ROAD = "#4b4c4d"; // the asphalt and paint of the road pack
+const LINE = "#cfc8b6";
 const PATH = "#d8c9ac";
 const TRACK = "#4a4640";
-const POLE = "#6b6f70";
+const POLE = "#a3a7a8";
 const LAMP = "#ffe9a8";
 
 const STEP_M = 8;
@@ -52,6 +53,22 @@ export class Builder {
       this.tiles.set(id, part);
     }
     this.part = part;
+  }
+
+  /** The lamp post of the road pack, its arm reaching towards a place. */
+  lampPost(foot: V3, towards: V3) {
+    const [x, y] = [towards[0] - foot[0], towards[1] - foot[1]];
+    const len = Math.hypot(x, y) || 1;
+    const [ux, uy] = [x / len, y / len];
+    for (const [shape, part, colour] of [
+      [lampPost.post, this.part.solid, POLE],
+      [lampPost.glass, this.part.lamps, LAMP],
+    ] as const)
+      for (let i = 0; i + 2 < shape.length; i += 3) {
+        const [on = 0, up = 0, right = 0] = shape.slice(i, i + 3);
+        part.at.push(foot[0] + ux * on + uy * right, foot[1] + uy * on - ux * right, foot[2] + up);
+        if (i % 9 === 0) part.colours.push(colour);
+      }
   }
 
   /** A body with six flat sides: four corners at one end, and the same four at the other. */
@@ -285,33 +302,14 @@ function deck(m: Builder, b: Bridge) {
     }
     if (mid - lamp > LAMP_GAP_M) {
       lamp = mid;
-      const sides = b.id === "stary" ? [b.half - 0.5, 0.5 - b.half] : [0.01];
-      const path = b.id === "stary" && (mid < p0 || mid > p1);
-      for (const off of path ? [] : sides) {
-        const tall = b.id === "stary" ? 4.5 : 9;
-        m.bar(at(mid, off, z(mid)), at(mid, off, z(mid) + tall), 0.2, 0.2, POLE);
-        if (b.id === "stary")
-          m.bar(
-            at(mid - 0.4, off, z(mid) + tall),
-            at(mid + 0.4, off, z(mid) + tall),
-            0.8,
-            0.35,
-            LAMP,
-            true,
-          );
-        else {
-          m.bar(at(mid, -2.4, z(mid) + tall), at(mid, 2.4, z(mid) + tall), 0.16, 0.16, POLE);
-          for (const side of [1, -1])
-            m.bar(
-              at(mid, side * 2, z(mid) + tall - 0.15),
-              at(mid, side * 3.4, z(mid) + tall - 0.15),
-              0.6,
-              0.22,
-              LAMP,
-              true,
-            );
+      // Over the walkways of Starý most, and back to back in the middle of the others.
+      const tram = b.id === "stary";
+      const off = tram ? b.half - 0.5 : 0.01;
+      if (!tram || (mid >= p0 && mid <= p1))
+        for (const side of [1, -1]) {
+          const foot = at(mid, side * off, z(mid));
+          m.lampPost(foot, at(mid, tram ? 0 : side * 9, z(mid)));
         }
-      }
     }
   });
   // Broken white lines between the lanes of the roads themselves.
