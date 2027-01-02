@@ -20,6 +20,8 @@ export interface Placed {
 export interface VehicleLayer extends CustomLayerInterface {
   /** Registers a model and how many copies of it can be shown at once. */
   addModel: (id: string, model: Model, max: number) => void;
+  /** Registers a finished mesh with a picture of its own, such as a road sign. */
+  addMesh: (id: string, mesh: THREE.Mesh, max: number) => void;
   /** Places the copies of a model; any earlier copies are replaced. */
   place: (id: string, copies: Placed[]) => void;
   /** The picture that every model's `people` part is painted with. */
@@ -69,6 +71,7 @@ export function createVehicleLayer(
     .scale(new THREE.Vector3(s, -s, s))
     .multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2));
 
+  const pictured = new Set<THREE.MeshLambertMaterial>();
   const models = new Map<string, { meshes: THREE.InstancedMesh[]; max: number }>();
   const camera = new THREE.Camera();
   const mvp = new THREE.Matrix4();
@@ -92,6 +95,10 @@ export function createVehicleLayer(
           m.dispose();
         }
       for (const m of Object.values(materials)) m.dispose();
+      for (const m of pictured) {
+        m.map?.dispose();
+        m.dispose();
+      }
       people.map?.dispose();
       renderer?.dispose();
       renderer = null;
@@ -119,6 +126,25 @@ export function createVehicleLayer(
         return [mesh];
       });
       models.set(modelId, { meshes, max });
+    },
+    addMesh(modelId, { geometry, material }, max) {
+      const { map: picture } = material as THREE.MeshStandardMaterial;
+      let paper = [...pictured].find((m) => m.map === picture);
+      if (!paper) {
+        // Signs throw the light of headlamps back, so their picture stays readable after dark.
+        paper = new THREE.MeshLambertMaterial({
+          map: picture,
+          emissive: 0xffffff,
+          emissiveMap: picture,
+          emissiveIntensity: 0,
+        });
+        pictured.add(paper);
+      }
+      const mesh = new THREE.InstancedMesh(geometry, paper, max);
+      mesh.count = 0;
+      mesh.frustumCulled = false;
+      scene.add(mesh);
+      models.set(modelId, { meshes: [mesh], max });
     },
     place(modelId, copies) {
       const entry = models.get(modelId);
@@ -153,6 +179,7 @@ export function createVehicleLayer(
       sun.intensity = 1.8 * (1 - d);
       glow.opacity = 0.2 + 0.8 * d;
       beams.opacity = d;
+      for (const m of pictured) m.emissiveIntensity = 0.55 * d;
       map.triggerRepaint();
     },
   };
