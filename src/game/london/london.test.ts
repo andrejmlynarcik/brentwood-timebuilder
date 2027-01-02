@@ -90,7 +90,7 @@ describe("London", () => {
 
   it("has its landmarks on real plots, each with a model, a story and a photo of its own", () => {
     expect(LANDMARKS).toEqual(LONDON_LANDMARKS);
-    expect(LANDMARKS).toHaveLength(97);
+    expect(LANDMARKS).toHaveLength(98);
     expect(new Set(LANDMARKS.map((l) => l.id)).size).toBe(LANDMARKS.length);
     expect(repeats(LONDON_LANDMARKS.map((l) => l.plot))).toEqual([]);
     for (const l of LONDON_LANDMARKS) {

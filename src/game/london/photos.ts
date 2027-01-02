@@ -94,6 +94,7 @@ import westindiaquay1 from "@/assets/places/london/westindiaquay1.jpg";
 import crossrailplace from "@/assets/places/london/crossrailplace.jpg";
 import canarywharfdlr from "@/assets/places/london/canarywharfdlr.jpg";
 import canarywharfstation from "@/assets/places/london/canarywharfstation.jpg";
+import canadaplace from "@/assets/places/london/canadaplace.jpg";
 import museumdocklands from "@/assets/places/london/museumdocklands.jpg";
 import billingsgatemarket from "@/assets/places/london/billingsgatemarket.jpg";
 
@@ -607,5 +608,10 @@ export const LONDON_PHOTOS: Record<string, Photo> = {
     url: billingsgatemarket,
     credit: "Jorge Royan, CC BY-SA 3.0",
     page: "https://commons.wikimedia.org/wiki/File:London_-_Billingsgate_Fish_Market_-_3190.jpg",
+  },
+  canadaplace: {
+    url: canadaplace,
+    credit: "Fred Romero, CC BY 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:London_-_Canada_Place_at_Canary_Wharf_(1).jpg",
   },
 };

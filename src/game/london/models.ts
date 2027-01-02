@@ -106,6 +106,7 @@ export const LONDON_MODELS: Record<string, GlbModel> = {
   "canarywharfstation": at("canarywharfstation", -0.019504, 51.503592, 0),
   "museumdocklands": at("museumdocklands", -0.023859, 51.507605, 0),
   "billingsgatemarket": at("billingsgatemarket", -0.014237, 51.506383, 0),
+  "canadaplace": at("canadaplace", -0.016231, 51.504582, 0),
   "#2001204": at("pub_2001204", -0.234045, 51.491854, 0),
   "#2001643": at("pub_2001643", -0.231807, 51.492425, 0),
   "#2002854": at("pub_2002854", -0.231628, 51.510709, 0),

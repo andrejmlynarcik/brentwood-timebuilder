@@ -112,4 +112,5 @@ SPECS = {
     "canarywharfstation": dict(plot=2224767, kind="cw_tube", height=13),
     "museumdocklands": dict(plot=2216869, kind="cw_museum", height=13),
     "billingsgatemarket": dict(plot=2224813, kind="cw_billingsgate", height=14),
+    "canadaplace": dict(plot=2224797, kind="cw_canadaplace", height=25),
 }

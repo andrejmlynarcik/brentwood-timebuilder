@@ -1161,4 +1161,18 @@ export const LONDON_LANDMARKS: (Landmark & { plot: number })[] = [
     height: 14,
     fact: "The United Kingdom's largest inland fish market moved here from Old Billingsgate in the City in 1982, to a site off Trafalgar Way at the eastern end of the North Dock of the West India Docks.",
   },
+  // canarywharf.com/portfolio-and-places/retail and waitrose.com; Wikimedia Commons photo
+  // "London - Canada Place at Canary Wharf (1).jpg" by Fred Romero (2002 building, Zeidler
+  // Roberts and Chapman Taylor).
+  {
+    id: "canadaplace",
+    plot: 2224797,
+    name: "Canada Place",
+    place: "Canary Wharf",
+    at: [-0.016231, 51.504582],
+    era: "2002",
+    cost: 4500,
+    height: 25,
+    fact: "Opened in 2002 at 16-19 Canada Square to designs by Zeidler Roberts and Chapman Taylor, Canada Place is the largest of Canary Wharf's shopping malls and runs beneath Canada Square Park. Its Waitrose & Partners store is the chain's flagship, Third Space has one of Europe's largest health clubs above it, and three levels of parking lie below ground. The roof is a meadow around a circular glazed drum, flanked by sawtooth glass skylights.",
+  },
 ];
