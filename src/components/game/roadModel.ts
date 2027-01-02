@@ -3,6 +3,7 @@
 // run together at junctions like the pack's crossroads. Lines are painted on the main and named
 // roads only, and stop where another road joins. Points are metres from FLYOVER_ORIGIN.
 import { FLYOVER_ORIGIN } from "@/game/flyovers";
+import { EDGE_M, ROAD_M } from "@/game/pavements";
 import { KX, KY, type LL, type RoadIn } from "@/game/traffic";
 
 /** Triangles on the ground: x, y, z for each corner, and its place in the picture. */
@@ -19,9 +20,6 @@ export interface RoadShapes {
   stops: Flat;
 }
 
-/** Half the width of each class of road as the flat map draws it, with its pavement and without. */
-export const EDGE_M = [3.47, 2.43, 1.39, 1.6];
-export const ROAD_M = [2.71, 1.9, 1.08, 0];
 /** Across the picture of the road: where the pavement ends, and the middle line begins. */
 export const PAVEMENT_U = 0.11;
 const MIDDLE_U = 0.45;

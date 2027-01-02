@@ -4,7 +4,8 @@ import { describe, expect, it } from "vitest";
 import { FLYOVER_ORIGIN } from "@/game/flyovers";
 import { KX, KY, type LL, type RoadIn } from "@/game/traffic";
 import lampPost from "./lampPost.json";
-import { ROAD_M, buildRoads, givingWay, setback } from "./roadModel";
+import { ROAD_M } from "@/game/pavements";
+import { buildRoads, givingWay, setback } from "./roadModel";
 
 const at = (x: number, y: number): LL => [FLYOVER_ORIGIN[0] + x / KX, FLYOVER_ORIGIN[1] + y / KY];
 const main: RoadIn = { cls: 0, line: [at(0, 100), at(50, 100), at(100, 100)] };
