@@ -489,6 +489,11 @@ for t in [] if not SLOVAK else told["lines"]:
             firsts.add(there[0])
             lasts.add(there[-1])
     if not trips:
+        # A short line with only two or three stops on the map still gets its one stretch.
+        longest = max(ways_, key=len, default=[])
+        if len(longest) >= 2:
+            trips.append(longest)
+    if not trips:
         continue
     far = max(t["ways"], key=lambda w: len(w["stops"]))
     lines.append({
