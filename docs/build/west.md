@@ -159,8 +159,9 @@ Still left out (to be honest about GAME_RULES.md §8):
 
 - **Football grounds:** FK Dúbravka and the other western clubs in `leagues.ts` still have no named
   ground or entry in `CLUBS` (`football.ts`); the east districts have the same gap.
-- **Bus line 36** (too few on-map stops) and the exact vehicle types on the new lines, which use
-  the common DPB types for each kind pending imhd.sk daily records.
+- The exact vehicle types on the newer lines (including line 36, now included) use the common DPB
+  types for each kind pending imhd.sk daily records; all Bratislava lines are now listed in
+  `docs/build/bratislava-lines.md`.
 - **Council services:** schools and churches in the west are named in Slovak on the tiles, so the
   council's English-name list does not count them (existing known limitation).
 - Bars and restaurants inside hotels, malls, offices or other businesses are not modelled as pubs;

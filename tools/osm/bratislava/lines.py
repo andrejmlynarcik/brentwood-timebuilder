@@ -9,10 +9,9 @@ from shapely import wkb
 
 src, cache = sys.argv[1], sys.argv[2]
 API = "https://www.openstreetmap.org/api/0.6"
-# Lines that run in the Old Town or in Petržalka by day; night lines and those that only end at
-# its edge are left out.
-TRAMS = {"1", "3", "4", "9"}
-BUSES = set("20 21 23 25 26 29 30 31 32 35 36 37 39 40 42 43 44 45 47 50 60 61 63 70 71 72 78 80 83 84 87 88 90 91 92 93 94 95 98 99 129 147 192".split())
+# OSM node ids of stops that carry the day lines 20, 23, 26, 27 and 36 but are not among the
+# named HUBS in the current Overture extract (their relations cache keeps every DPB line).
+EXTRA_NODES = ("1461718152", "3187518436", "3187518443", "3243857564", "768180012", "779876449", "979062240", "979062274")
 # Stops that between them see every one of those lines.
 HUBS = {
     "Hlavná stanica", "Hodžovo nám.", "Zochova", "Most SNP", "Poštová", "Farského", "Jungmannova", "Centrum",
@@ -46,13 +45,12 @@ for i in pq.read_table(f"{src}/infrastructure.parquet").to_pylist():
         hubs.setdefault(name, []).append(ref[1:])
 
 routes = {}
-for ids in hubs.values():
-    for node in ids[:3]:
-        for e in get(f"node/{node}/relations.json"):
-            t = e["tags"]
-            wanted = TRAMS if t.get("route") == "tram" else BUSES if t.get("route") in ("bus", "trolleybus") else ()
-            if t.get("ref") in wanted and "Bratisla" in t.get("network", ""):
-                routes[e["id"]] = e
+nodes = [node for ids in hubs.values() for node in ids[:3]] + list(EXTRA_NODES)
+for node in nodes:
+    for e in get(f"node/{node}/relations.json"):
+        t = e["tags"]
+        if t.get("route") in ("tram", "bus", "trolleybus") and t.get("ref") and "Bratisla" in t.get("network", ""):
+            routes[e["id"]] = e
 
 lines, stops, tracks = {}, {}, {}
 for e in sorted(routes.values(), key=lambda e: e["id"]):
@@ -77,8 +75,13 @@ for e in sorted(routes.values(), key=lambda e: e["id"]):
                 tracks[m["ref"]] = [nodes[n] for n in ways[m["ref"]]["nodes"]]
     line = lines.setdefault(t["ref"], {"no": t["ref"], "kind": t["route"], "ways": []})
     line["ways"].append({"from": t.get("from"), "to": t.get("to"), "stops": codes})
+def line_key(l):
+    no = l["no"]
+    return (l["kind"] != "tram", 0 if no.isdigit() else 1, int(no) if no.isdigit() else 0, no)
+
+
 json.dump(
-    {"stops": stops, "tracks": [tracks[i] for i in sorted(tracks)], "lines": sorted(lines.values(), key=lambda l: (l["kind"] != "tram", int(l["no"])))},
+    {"stops": stops, "tracks": [tracks[i] for i in sorted(tracks)], "lines": sorted(lines.values(), key=line_key)},
     open("tools/osm/bratislava/lines.json", "w"), ensure_ascii=False, separators=(",", ":"),
 )
 for l in lines.values():
