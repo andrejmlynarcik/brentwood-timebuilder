@@ -348,10 +348,10 @@ Krasovsk?ho, ?ustekova, Bos?kova, Budat?nska and the unnamed class-0 road segmen
 Kop?any, Incheba, L?ky and Lido.
 
 The 148 models total **2.26 MB compressed** and were built with
-`tools/blender/bratislava/petrzalka_roads.py` from the real tile outlines and Google Street View
+`tools/blender/bratislava/bratislava_roads.py` from the real tile outlines and Google Street View
 imagery (viewed January 2027, reference only; no Street View or Mapillary picture is saved or
 shipped). Each building's style, walls, trim, roof, doors, shopfront, sign and visible fascia
-name were recorded in `tools/blender/bratislava/petrzalka_roads.json`:
+name were recorded in `tools/blender/bratislava/bratislava_roads.json`:
 
 - **Low flat-roof objects** (61 `low`): garages with roller doors, technical buildings with
   their `TS-?` labels (TS-1120, TS-1403, TS-1554, TS-1757, TS-1877, TS 650), workshop sheds,
@@ -424,4 +424,52 @@ guesses: hidden buildings behind trees/screens keep their plot volume and visibl
 blank fascias stay blank. The 44 new GLBs add **0.98 MB** compressed (total 2.26 MB for 148
 models).
 
-Derived Bratislava data rerun after the batch: 24,462 lamps, 1,387 hidden spots, 474 forecourt cars and 93,602 bays in 4,574 of 4,908 car parks. The reserved bay in front of Stre?nianska 18 ended back at [17.102669, 48.104488] (heading 93.73), matching `src/game/parked.ts` and `src/game/reservedBays.test.ts`.
+Derived Bratislava data rerun after the batch: 24,462 lamps, 1,387 hidden spots, 474 forecourt cars and 93,602 bays in 4,574 of 4,908 car parks. The reserved bay in front of Stre?nianska 18 ended at [17.102755, 48.104484] (heading 93.73), matching `src/game/parked.ts` and `src/game/reservedBays.test.ts`.
+
+
+## Remaining roadside shops, offices and services across all Bratislava districts (January 2027)
+
+After Petr?alka, the same main-road review was extended to the whole Bratislava map. The generator
+`tools/blender/bratislava/bratislava_roads.py` (renamed from `petrzalka_roads.py`) and its manifest
+`bratislava_roads.json` now hold **561 plots**: the 148 Petr?alka objects above plus **413**
+remaining non-residential roadside objects along class-0 main roads in all Bratislava districts.
+Registry is now **2,625 models**.
+
+### Scope and the rules followed
+
+- **Included:** every unmodelled plot of kind `shop`, `civic` or `generic` whose outline comes
+  within 20 m of a class-0 main-road centreline (or centroid within 22 m) anywhere in Bratislava:
+  **413 plots across 44 areas and 90 road labels** (141 with an OpenStreetMap name, 133 with a
+  fascia label, the rest left blank). They are 274 commercial/office/civic blocks (ribbon-window,
+  grid-window and glass-curtain-wall styles), 92 low shops and **47 low flat-roof service/garage
+  objects**.
+- **Left to the standard shader, as GAME_RULES.md requires:** ordinary family houses
+  (`home`, `y = v`), concrete panel blocks (`y = p`/`t`), and the tiny garden/road sheds
+  (`small`, mostly 10?30 m?, height 3?4.4 m) that are drawn by `slovak.ts` and `slovakAreas.ts`.
+  This is why the 413 are not every frontage plot in the city: the custom GLBs cover the
+  non-residential roadside objects, not the thousands of houses and panel blocks the standard
+  looks already draw. (The first 148 Petr?alka plots were requested as all remaining objects and
+  include the named special structures there: the parking deck, the road passage, renovated
+  panel blocks and the small kiosks/garages.)
+- **Sources:** every plot was faced from the nearest Street View panorama (captured as temporary
+  thumbnails, viewed January 2027, reference only; no Street View or Mapillary picture is saved,
+  committed or shipped). Outlines and heights are the Bratislava tiles/Overture; building type
+  (`kind`, `y`) comes from the map data. The manifest records per plot the style, walls, trim,
+  roof, glazing, shopfront and fascia label. Named places (Westend Gate, Westend Plazza,
+  Tatracentrum, Euroveum, Hotel Tatra, River Park 1/2, Twin City, Zwirn 2, Slovensk? sporite??a,
+  Kerametal BC, Hurbanove kas?rne, Karma, Star? M?siar, Dom kult?ry Dev?n, Malaga Shop, etc.)
+  follow the visible massing/colours of their Street View; unnamed plots have blank fascias.
+- **Guesses and simplifications:** facade rhythms, exact floor counts, roof plant and shop
+  layouts are representative summaries; where Street View was blocked by vehicles, trees or
+  fencing the plot's map height, kind and the visible dominant colour set the style. One huge
+  Kapitulsk? dvor compound (plot 1060683, 64,803 m?, h 9) is a white ribbon-window building on
+  its large mapped footprint, not a surveyed elevation.
+
+### Derived data after the full batch
+
+Bratislava data was rerun: `index.ts`, `search.ts`, `lamps.ts` (**24,459 lamps**), `hidden.ts`
+(**1,387** hidden spots), `forecourts.ts` (474 cars) and `carparks.ts` (**93,581 bays in 4,573 of
+4,908 car parks**). The reserved bay in front of Stre?nianska 18 ended at
+**[17.102755, 48.104484]** (heading 93.73), matching `src/game/parked.ts` and
+`src/game/reservedBays.test.ts`. All 413 new GLBs are meshopt-compressed: **9.64 MB** (3.6?283.8
+KB each); the 561-model batch totals 11.9 MB.

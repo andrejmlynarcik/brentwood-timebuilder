@@ -1,14 +1,17 @@
-"""Remaining roadside objects along the main roads of Petrzalka, Bratislava: the low garages,
-kiosks, shops, service buildings, houses and larger commercial/office blocks that still stood in
+"""Remaining roadside objects along the main roads of all Bratislava districts: the low garages,
+kiosks, shops, service buildings and larger commercial/office/civic blocks that still stood in
 the standard shader, drawn from the real tile outlines and the latest Google Street View
 (reference only, viewed January 2027). Each plot gets one ba_<plot>.glb keyed "#<plot>".
+Ordinary family houses, concrete panel blocks and tiny outbuildings keep the standard shader
+looks as GAME_RULES.md requires; the first 148 Petr?alka objects include the named special
+structures (parking deck, passage, renovated panel blocks).
 
-Run: blender --background --python tools/blender/bratislava/petrzalka_roads.py -- <raw folder> [plot ids...]
+Run: blender --background --python tools/blender/bratislava/bratislava_roads.py -- <raw folder> [plot ids...]
 Then compress each raw ba_<plot>.glb with gltf-transform optimize --compress meshopt into
 public/models and run tools/blender/bratislava/register.py.
 
 The per-building style, colours, roof, doors, shopfront and visible fascia name are recorded in
-petrzalka_roads.json; the builders below turn them into low-poly Bratislava buildings on the real
+bratislava_roads.json; the builders below turn them into low-poly Bratislava buildings on the real
 plot outlines.
 """
 import json
@@ -47,7 +50,7 @@ EXTRA = dict(
     ConcreteLight="cfd0ca", Parking="8f9392", Pillar="bdbdb5", PanelTeal="79a79c",
     Salmon="c4675c", PanelHoney="b7a27a", PubBurgundy="7a2a2e", Concrete="a9aaa4",
     GlassSky="9fc0d4", BrickBrown="7a4a3b", GlassTeal="4f7b86", Gold="d5aa42",
-    DarkFrame="23282c",
+    DarkFrame="23282c", Cream="ece2cb", Beige="e0d6c2", GlassNavy="2c4861",
 )
 GLOW2 = {**GLOW, "Letters": 0.16, "Warm": 0.85, "Shop": 0.18, "ShopCool": 0.2, "ShopWarm": 0.2,
          "SignOrange": 0.05, "SignRed": 0.05, "SignYellow": 0.06, "SignGreen": 0.05,
@@ -159,7 +162,7 @@ def shopfront(h, w, spec, z0=0.45, z1=2.9, front=True):
     # plinth and glazing bays
     h.pane(stall, w, 0.15, w.len - 0.15, z0, z0 + 0.42, 0.11)
     h.pane(frame, w, 0.12, w.len - 0.12, z0 - 0.06, z1 + 0.08, 0.09)
-    nb = max(1, round((w.len - 0.3) / (2.7 if w.len > 3 else 1.8)))
+    nb = max(1, min(24, round((w.len - 0.3) / (2.7 if w.len > 3 else 1.8))))
     bay = (w.len - 0.3) / nb
     door_set = False
     for i in range(nb):
@@ -216,7 +219,7 @@ def draw_low(h, s, spec):
         h.pane("Plinth", w, 0, w.len, 0, 0.32, 0.07)
         front = w in fronts
         if front and w.len > 3.6 and spec.get("doors", "roller") == "roller":
-            n = max(1, int((w.len - 0.3) / 3.0))
+            n = max(1, min(20, int((w.len - 0.3) / 3.0)))
             bay = (w.len - 0.3) / n
             for i in range(n):
                 a, b = 0.15 + i * bay + 0.1, 0.15 + (i + 1) * bay - 0.1
@@ -339,9 +342,10 @@ def draw_shop(h, s, spec):
     else:
         flat_roof(h, p, H, 0.48, mat=spec.get("roof", "Roof"), trim=trim)
         roof_units(h, p, H, pid, n=2 if H > 5 else 1)
-        if spec.get("canopy"):
+        cv = spec.get("canopy")
+        if cv:
             wf = max(fronts, key=lambda q: q.len)
-            h.pane(spec.get("canopy"), wf, 0.2, wf.len - 0.2, G + 0.12, G + 0.26, 0.85)
+            h.pane(cv if isinstance(cv, str) else trim, wf, 0.2, wf.len - 0.2, G + 0.12, G + 0.26, 0.85)
 
 
 def draw_office(h, s, spec):
@@ -365,7 +369,7 @@ def draw_office(h, s, spec):
         front = w in fronts
         if front and w.len > 2.0:
             if spec.get("shopstyle") == "roller":
-                n = max(1, int((w.len - 0.3) / 3.0))
+                n = max(1, min(20, int((w.len - 0.3) / 3.0)))
                 bay = (w.len - 0.3) / n
                 for i in range(n):
                     a, b = 0.15 + i * bay + 0.1, 0.15 + (i + 1) * bay - 0.1
@@ -403,7 +407,7 @@ def draw_office(h, s, spec):
                         continue
                     h.pane("Frame", w, 0.22, w.len - 0.22, z0 - 0.09, z1 + 0.09, 0.11)
                     h.pane(glass if (f + pid) % 3 else glass2, w, 0.32, w.len - 0.32, z0, z1, 0.14)
-                    nb = max(2, round(w.len / 2.6))
+                    nb = max(2, min(30, round(w.len / 2.6)))
                     for i in range(1, nb):
                         ss = 0.32 + (w.len - 0.64) * i / nb
                         h.pane("Frame", w, ss - 0.06, ss + 0.06, z0, z1, 0.18)
@@ -411,7 +415,7 @@ def draw_office(h, s, spec):
             elif style == "glass":
                 nf = max(1, round((top - G) / 3.1))
                 fh = (top - G) / nf
-                nb = max(2, round(w.len / 2.4))
+                nb = max(2, min(16 if H > 60 else 28, round(w.len / 2.4)))
                 bay = w.len / nb
                 for f in range(nf):
                     z0 = G + f * fh + 0.3
@@ -442,7 +446,7 @@ def draw_office(h, s, spec):
                         continue
                     if spec.get("bands", True) and f > 0:
                         h.pane(spec.get("band", "PanelDk"), w, 0, w.len, G + f * fh - 0.1, G + f * fh + 0.07, 0.09)
-                    nb = max(2, round(w.len / 3.0))
+                    nb = max(2, min(32, round(w.len / 3.0)))
                     for i in range(nb):
                         sc = (i + 0.5) * w.len / nb
                         framed_window(h, w, sc, min(0.78, w.len / nb * 0.3), z0, z1, trim=spec.get("surround", trim), glass=glass if (i + f) % 3 else glass2)
@@ -595,7 +599,7 @@ def draw_panel(h, s, spec):
                 if z1 - z0 < 0.6:
                     continue
                 h.pane(spec.get("spandrel", "PanelGrey" if wall != "PanelWhite" else "PanelWhite"), w, 0, w.len, G + f * fh - 0.07, G + f * fh + 0.07, 0.075)
-                nb = max(2, round(w.len / 2.9))
+                nb = max(2, min(30, round(w.len / 2.9)))
                 for i in range(nb):
                     sc = (i + 0.5) * w.len / nb
                     half = min(0.78, w.len / nb * 0.3)
@@ -762,7 +766,7 @@ def main():
     if len(args) > 1:
         ONLY = set(int(x) for x in args[1:])
     os.makedirs(OUT, exist_ok=True)
-    manifest = json.load(open(os.path.join(HERE, "petrzalka_roads.json"), encoding="utf8"))
+    manifest = json.load(open(os.path.join(HERE, "bratislava_roads.json"), encoding="utf8"))
     specs = manifest["plots"] if isinstance(manifest, dict) else manifest
     for spec in specs:
         pid = spec["plot"]
