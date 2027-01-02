@@ -105,6 +105,7 @@ export interface RawNetwork {
   signals: LL[];
   exits: LL[];
   drives: Record<string, RawDrive[]>;
+  walks?: number[][]; // streets without traffic, for people: see tools/osm/walks.ts
 }
 
 export const networkFrom = (raw: RawNetwork): Network => ({
