@@ -62,7 +62,7 @@ const TRAIL_M = 22; // how much road behind is remembered, for the rear axle
 const TURN_SPEED = 4.5; // m/s round a sharp corner
 export const VEHICLE_LEN_M = { car: 5.6, cab: 5.8, bus: 11.2 };
 /** The lengths of the parts a vehicle bends between, front first. */
-const partsOf = (v: Vehicle): number[] =>
+export const partsOf = (v: Vehicle): number[] =>
   v.run?.stock ? STOCK[v.run.stock].parts : [v.size ?? VEHICLE_LEN_M[v.kind]];
 export const lengthOf = (v: Vehicle) => partsOf(v).reduce((m, l) => m + l, 0);
 
@@ -283,6 +283,7 @@ export interface Traffic {
   isOpen: (node: number) => boolean;
   tileOf: (node: number) => TileId | null;
   rank: Rank | null; // the taxi rank, on networks that have it
+  ridden?: Bus | null; // the one the player rides along on, which runs at any hour
   cars: CarArea | null; // null: cars drive the whole network
   t: number;
   rand: () => number;
@@ -748,5 +749,7 @@ export function activeVehicles(sim: Traffic, share: number): Vehicle[] {
   let seen = 0;
   // Buses go by rank, not order, so none vanishes mid-road when another leaves the map. Cabs work
   // day and night.
-  return sim.vehicles.filter((v) => (v.run ? v.tint < buses : v.kind !== "car" || seen++ < cars));
+  return sim.vehicles.filter((v) =>
+    v.run ? v.tint < buses || v === sim.ridden?.vehicle : v.kind !== "car" || seen++ < cars,
+  );
 }

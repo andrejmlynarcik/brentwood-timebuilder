@@ -12,6 +12,7 @@ import type {
 } from "three";
 import { hourOf } from "@/game/daylight";
 import type { LL } from "@/game/traffic";
+import { landInView } from "./groundView";
 import { CITY } from "@/game/city";
 import {
   S7,
@@ -153,7 +154,7 @@ export async function addTrains(
   const full = new THREE.Matrix4();
   /** Places every car and says whether any of them is in view. */
   const place = (): boolean => {
-    const view = map.getBounds();
+    const view = landInView(map);
     const [w, s_, e, n] = [view.getWest(), view.getSouth(), view.getEast(), view.getNorth()];
     const inView = ([x, y]: LL) =>
       x > w - VIEW_EDGE && x < e + VIEW_EDGE && y > s_ - VIEW_EDGE && y < n + VIEW_EDGE;

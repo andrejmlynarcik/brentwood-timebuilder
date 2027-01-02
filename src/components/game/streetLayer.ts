@@ -15,6 +15,7 @@ import {
   setCarArea,
   stepTraffic,
   partPoses,
+  partsOf,
   vehiclePose,
   roadsNear,
   type LL,
@@ -24,6 +25,7 @@ import {
   type Traffic,
   midRoad,
   type Vehicle,
+  TRAM,
 } from "@/game/traffic";
 import { smellOf } from "@/game/council";
 import { onGround, roadHeight } from "@/game/bridges";
@@ -31,7 +33,7 @@ import { CITY } from "@/game/city";
 import { CAR_KINDS, PARKABLE, carFor } from "@/game/carFleet";
 import { HALF_CAR, KERB_BAY_M, type Bay } from "@/game/carParks";
 import { hourOf, parkedShare, trafficShare } from "@/game/daylight";
-import { BUS_ROUTES, BUS_STOPS, typesOn, type BusRoute } from "@/game/buses";
+import { BUS_ROUTES, BUS_STOPS, typesOn, type Bus, type BusRoute } from "@/game/buses";
 import { tileCentre, type TileId } from "@/game/grid";
 import { FORECOURTS, carsForSale } from "@/game/forecourts";
 import { PARKED } from "@/game/parked";
@@ -56,7 +58,9 @@ import { SIGN_KINDS, loadSigns, signsIn, type PackedSigns } from "@/game/roadSig
 import { aspectAt, type Aspect, headAspect } from "@/game/signals";
 import type { Placed, VehicleLayer } from "./vehicleLayer";
 import type { Model } from "./vehicleModels";
+import { isLow, landInView } from "./groundView";
 import { nearOpen } from "./landLayer";
+import type { Nose } from "./rideCamera";
 import { dayNight, mix, nightOf } from "./colour";
 
 const BUS = "#c8102e";
@@ -131,8 +135,24 @@ const box = (
   geometry: { type: "Polygon", coordinates: [rect(c, pose?.ux ?? 1, pose?.uy ?? 0, half, halfW)] },
 });
 
+/** What carries the player along. */
+export interface Passenger {
+  /** The front of the vehicle has moved on. Null while it is away from open land. */
+  follow: (nose: Nose | null, seconds: number, nextStop: string | undefined) => void;
+  /** Whether the vehicle itself would be in the picture. */
+  looksBack: () => boolean;
+  /** The line no longer runs. */
+  onGone: () => void;
+}
+
 export interface StreetLife {
   stop: () => void;
+  /** Draws what stands and walks near the view again, after it has moved. */
+  look: () => void;
+  /** The bus, trolleybus or tram under a finger on the screen, and how far down the screen. */
+  busAt: (p: { x: number; y: number }) => { bus: Bus; y: number } | null;
+  /** Keeps a passenger on this vehicle, or lets them off. */
+  ride: (bus: Bus | null, passenger?: Passenger) => void;
   /** 0 by day, 1 at night: lamps glow and street furniture darkens. */
   setDarkness: (d: number) => void;
   /** Puts traffic on the roads, once they have loaded. */
@@ -150,6 +170,10 @@ export interface StreetLife {
   /** Garbage left in the streets, 0 to 1: heaps of bags beside the lamps, and their smell. */
   setLitter: (share: number) => void;
 }
+
+const AWAY_ON_BOARD_S = 1.5; // passengers skip land that isn't shown
+const FINGER_PX = 20;
+const RIDE_REACH_M = 220; // how far along the street people are seen from a vehicle
 
 /** A fixed number from 0 to 1 for a place, so a heap stays where it is while others come and go. */
 const chance = ([lon, lat]: LL) => {
@@ -331,6 +355,8 @@ const walkerModel = (who: number, frame: number) => `walker-${who}-${frame}`;
 const SAME_WALKERS = 64; // of one character in one frame of the stride; WALK_MOST share 112 of them
 const PAVE_AGAIN_M = 120; // how far the view moves before the pavements are worked out again
 const SHELTER_M: LL = [1.65, 0.8]; // half a bus shelter with its sign and bin
+const SHELTER_MOVE_M = 6; // at most, to get out of the road
+const TRACK_M = 1.5; // half the width of a tram, with a little room
 const PLATFORM_M = 1; // the height of a station platform
 /** Names a street by its ends, in network.json as on the tiles. */
 const streetKey = (line: LL[]) =>
@@ -359,6 +385,41 @@ function streetAt(graph: Traffic["graph"], c: LL): { ux: number; uy: number } {
     }
   }
   return { ux, uy };
+}
+
+/**
+ * Where the shelter of a stop stands. Many stops are mapped on the road or the track itself, and
+ * those move to the side, where nothing drives through them. Null if there is no room.
+ */
+export function shelterAt(
+  graph: Traffic["graph"],
+  c: LL,
+): { c: LL; ux: number; uy: number } | null {
+  const p: LL = [(c[0] - graph.origin[0]) * KX, (c[1] - graph.origin[1]) * KY];
+  const lines = [graph.near, graph.tracks].flatMap((near) =>
+    [...roadsNear({ near }, p, 20)].map(([from, e]) => ({
+      a: graph.pos[from] as LL,
+      b: graph.pos[e.to] as LL,
+      clear: (e.cls === TRAM ? TRACK_M : (ROAD_M[e.cls] ?? 1)) + SHELTER_M[1],
+    })),
+  );
+  const off = (q: LL, { a, b }: (typeof lines)[0]) => {
+    const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+    const f = ((q[0] - a[0]) * dx + (q[1] - a[1]) * dy) / (dx * dx + dy * dy || 1);
+    const t = Math.max(0, Math.min(1, f));
+    return Math.hypot(a[0] + dx * t - q[0], a[1] + dy * t - q[1]);
+  };
+  const isClear = (q: LL) => lines.every((l) => off(q, l) >= l.clear);
+  if (isClear(p)) return { c, ...streetAt(graph, c) };
+  const { a, b } = lines.reduce((best, l) => (off(p, l) < off(p, best) ? l : best));
+  const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  const [ux, uy] = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
+  for (let d = 0.5; d <= SHELTER_MOVE_M; d += 0.5)
+    for (const side of [d, -d]) {
+      const q: LL = [p[0] + uy * side, p[1] - ux * side];
+      if (isClear(q)) return { c: lonLat(graph.origin, q), ux, uy };
+    }
+  return null;
 }
 
 const lonLat = (origin: LL, m: LL): LL => [origin[0] + m[0] / KX, origin[1] + m[1] / KY];
@@ -653,7 +714,7 @@ export function addStreet(
     const cars = PARKABLE.map((): Placed[] => []);
     if (map.getZoom() >= 14.5) {
       const share = fullness / FULLNESS_STEPS;
-      const view = map.getBounds();
+      const view = landInView(map);
       const [mx, my] = [KERB_BAY_M / KX, KERB_BAY_M / KY]; // for a car half in view
       const [w, e] = [view.getWest() - mx, view.getEast() + mx];
       const [s, n] = [view.getSouth() - my, view.getNorth() + my];
@@ -674,6 +735,13 @@ export function addStreet(
       }
     }
     PARKABLE.forEach((k, i) => models?.place(lotModel(k.id), cars[i] ?? []));
+  };
+  const shelters = new Map<LL, ReturnType<typeof shelterAt>>();
+  /** The place of a stop's shelter, worked out once. */
+  const shelter = (stop: LL) => {
+    let at = shelters.get(stop);
+    if (at === undefined) shelters.set(stop, (at = shelterAt((sim as Traffic).graph, stop)));
+    return at;
   };
   let pavedFor = "";
   let pavedAt: LL = [0, 0];
@@ -720,9 +788,9 @@ export function addStreet(
       // Roads run over the water on bridges, which have no place for people yet.
       ...[data.water, ...tiles.map((t) => t.water)].flat(),
       ...platforms,
-      ...[...spots.values()].map((stop) => {
-        const { ux, uy } = streetAt(graph, stop);
-        return rect(stop, ux, uy, ...SHELTER_M);
+      ...[...spots.values()].flatMap((stop) => {
+        const at = shelter(stop);
+        return at ? [rect(at.c, at.ux, at.uy, ...SHELTER_M)] : [];
       }),
       ...PARKED.map(({ c: car, heading }) => {
         const a = (heading * Math.PI) / 180;
@@ -735,7 +803,7 @@ export function addStreet(
 
     const toM = ([x, y]: LL): LL => [(x - now.origin[0]) * KX, (y - now.origin[1]) * KY];
     waiting = [
-      ...[...spots.values()].flatMap((stop) => waitingAt(now, toM(stop))),
+      ...[...spots.values()].flatMap((stop) => waitingAt(now, toM(shelter(stop)?.c ?? stop))),
       ...platforms.flatMap((g) => onPlatform(g.map(toM)).map((p) => ({ ...p, z: PLATFORM_M }))),
     ];
     return now;
@@ -747,7 +815,9 @@ export function addStreet(
     const { clientWidth, clientHeight } = map.getCanvas();
     const pixel = (360 * KX) / (512 * 2 ** map.getZoom()); // metres
     const across = Math.max(clientWidth, clientHeight) * pixel;
-    const reach = Math.min(WALK_FAR_M, Math.max(WALK_NEAR_M, across * 1.2));
+    const reach = isLow(map)
+      ? RIDE_REACH_M
+      : Math.min(WALK_FAR_M, Math.max(WALK_NEAR_M, across * 1.2));
     const paved = paveAround([lng, lat]);
     const at: LL = [(lng - paved.origin[0]) * KX, (lat - paved.origin[1]) * KY];
     gatherCrowd(paved, crowd, at, reach, (m) => isOpen(lonLat(paved.origin, m)));
@@ -758,7 +828,7 @@ export function addStreet(
   const showPeople = () => {
     if (!models || !pavements || !characters) return;
     const share = 0.35 + 0.65 * trafficShare(hourOf(getClock()));
-    const view = map.getBounds();
+    const view = landInView(map);
     const [mx, my] = [14 / KX, 14 / KY];
     const [w, e] = [view.getWest() - mx, view.getEast() + mx];
     const [s, n] = [view.getSouth() - my, view.getNorth() + my];
@@ -780,11 +850,10 @@ export function addStreet(
   /** One generic shelter at every bus, trolleybus and tram stop near the view, on open land. */
   const showStops = () => {
     if (!models || !sim) return;
-    const view = map.getBounds();
+    const view = landInView(map);
     const [mx, my] = [45 / KX, 45 / KY];
     const [w, e] = [view.getWest() - mx, view.getEast() + mx];
     const [s, n] = [view.getSouth() - my, view.getNorth() + my];
-    const { graph } = sim;
     const seen = new Set<string>();
     const list: Placed[] = [];
     for (const stop of BUS_STOPS.values()) {
@@ -794,9 +863,9 @@ export function addStreet(
       const key = `${Math.round(c[0] * 1e5)}_${Math.round(c[1] * 1e5)}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      const { ux, uy } = streetAt(graph, c);
+      const at = shelter(c);
       // The same blue stop sign in both cities, set along the street it serves.
-      list.push({ c, ux, uy, tint: "#2f6fb2" });
+      if (at) list.push({ ...at, tint: "#2f6fb2" });
     }
     models.place("stop", list);
   };
@@ -805,7 +874,7 @@ export function addStreet(
     if (!models || !signs) return;
     const lists = new Map(SIGN_KINDS.map((kind): [string, Placed[]] => [kind, []]));
     if (map.getZoom() >= SIGNS_ZOOM) {
-      const view = map.getBounds();
+      const view = landInView(map);
       // Half a view more on each side, so that a short pan finds them standing.
       const mx = (view.getEast() - view.getWest()) / 2;
       const my = (view.getNorth() - view.getSouth()) / 2;
@@ -840,10 +909,18 @@ export function addStreet(
   const strays = setInterval(() => {
     if (!document.hidden) gather(); // for those who have walked out of reach
   }, 5000);
-  map.on("moveend", showCarParks);
-  map.on("moveend", showStops);
-  map.on("moveend", gather);
-  map.on("moveend", showSigns);
+  const look = () => {
+    showCarParks();
+    showStops();
+    gather();
+    showSigns();
+  };
+  let ridden: Bus | null = null;
+  let passenger: Passenger | undefined;
+  const onMoved = () => {
+    if (!ridden) look(); // a ride moves the map at every frame, and says itself when to look
+  };
+  map.on("moveend", onMoved);
   /** Cars for sale outside the dealerships that stand, with a flag at the end of each row. */
   let forSale = "";
   const showForecourts = (always = false) => {
@@ -1045,10 +1122,7 @@ export function addStreet(
     stopped = true;
     clearInterval(comings);
     clearInterval(strays);
-    map.off("moveend", showCarParks);
-    map.off("moveend", showStops);
-    map.off("moveend", gather);
-    map.off("moveend", showSigns);
+    map.off("moveend", onMoved);
     cancelAnimationFrame(raf);
   };
 
@@ -1057,6 +1131,54 @@ export function addStreet(
     const { graph, t } = sim as Traffic;
     const lights = graph.signals.sites[site];
     return !!lights && [0, seconds].every((s) => aspectAt(lights, 0, t + s) === "red");
+  };
+  const busAt: StreetLife["busAt"] = (p) => {
+    if (!sim || still || map.getZoom() < 14.5) return null;
+    const perMetre = (512 * 2 ** map.getZoom()) / (360 * KX); // pixels
+    const reach = Math.max(FINGER_PX, 1.6 * perMetre);
+    // A vehicle is drawn above the ground it stands on.
+    const up = 1.5 * perMetre * Math.sin((map.getPitch() * Math.PI) / 180);
+    const out = new Set(activeVehicles(sim, trafficShare(hourOf(getClock()))));
+    let best: ReturnType<StreetLife["busAt"]> = null;
+    let nearest = reach;
+    for (const bus of sim.buses) {
+      const v = bus.vehicle;
+      if (!v || !out.has(v)) continue;
+      const parts = partsOf(v);
+      partPoses(sim, v).forEach(({ c, ux, uy }, i) => {
+        if (!isOpen(c)) return;
+        for (const along of [-0.4, 0, 0.4]) {
+          const d = along * (parts[i] ?? 0);
+          const q = map.project([c[0] + (ux * d) / KX, c[1] + (uy * d) / KY]);
+          const off = Math.hypot(q.x - p.x, q.y - up - p.y);
+          if (off < nearest) {
+            nearest = off;
+            best = { bus, y: q.y };
+          }
+        }
+      });
+    }
+    return best;
+  };
+  /** Takes the passenger to where their vehicle is now. */
+  const carry = (on: Traffic, bus: Bus, seconds: number) => {
+    if (!on.buses.includes(bus)) return passenger?.onGone();
+    const v = bus.vehicle;
+    const p = v && partPoses(on, v)[0];
+    if (!v || !p || !isOpen(p.c)) {
+      bus.away = Math.min(bus.away, AWAY_ON_BOARD_S);
+      return passenger?.follow(null, seconds, undefined);
+    }
+    const { c, ux, uy, z, climb } = lifted(p, v);
+    const half = (partsOf(v)[0] ?? 0) / 2;
+    const nose: LL = [c[0] + (ux * half) / KX, c[1] + (uy * half) / KY];
+    const stop = v.run?.trip.halts[v.run.halt]?.stop.name;
+    passenger?.follow({ c: nose, ux, uy, z: z + climb * half, climb }, seconds, stop);
+  };
+  const ride: StreetLife["ride"] = (bus, by) => {
+    ridden = bus;
+    passenger = by;
+    if (sim) sim.ridden = bus;
   };
   let last = performance.now();
   let drawn = 0;
@@ -1069,14 +1191,18 @@ export function addStreet(
     const share = trafficShare(hour);
     stepTraffic(sim, dt, share);
     if (pavements) stepPeople(pavements, crowd.people, dt, mayCross);
-    if (now - drawn < 40 || map.getZoom() < 14.5) return;
+    if (now - drawn < (ridden ? 28 : 40) || (!ridden && map.getZoom() < 14.5)) return;
+    const seconds = Math.min(0.1, (now - drawn) / 1000);
     drawn = now;
+    if (ridden) carry(sim, ridden, seconds);
+    const unseen = passenger?.looksBack() ? ridden?.vehicle : null;
     showSignals();
     const numbers: Feature[] = [];
     const buses = new Map(busModels.map((id): [string, Placed[]] => [id, []]));
     const showBus = (id: string, p: Placed) => buses.get(id)?.push(p);
     const cars = CAR_KINDS.map((): Placed[] => []);
     for (const v of activeVehicles(sim, share)) {
+      if (v === unseen) continue;
       if (v.kind === "cab") continue; // drawn below, with those at the rank
       const p = lifted(vehiclePose(sim, v), v);
       if (!isOpen(p.c)) continue;
@@ -1118,6 +1244,9 @@ export function addStreet(
   return {
     start,
     stop,
+    look,
+    busAt,
+    ride,
     setDarkness,
     refresh,
     showForecourts,
