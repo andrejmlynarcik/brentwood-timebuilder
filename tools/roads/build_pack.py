@@ -44,7 +44,12 @@ def straight(x0, x1):
     for a, b, h in rows:
         out.paste(atlas.crop((x0, a, x1, b)).resize((LONG, h), Image.LANCZOS), (0, y))
         y += h
-    return out.transpose(Image.ROTATE_90)
+    # The pack's double middle line is orange; Andrej wants it white, as in Britain and Slovakia.
+    # Lifting green and blue to red turns orange into white and leaves the grey asphalt alone.
+    px = np.array(out)
+    mid = px[ACROSS // 2 - 16 : ACROSS // 2 + 16]
+    np.maximum(mid, mid[:, :, :1], out=mid)
+    return Image.fromarray(px).transpose(Image.ROTATE_90)
 
 
 plain, manhole, old = straight(439, 650), straight(4, 217), straight(222, 433)
