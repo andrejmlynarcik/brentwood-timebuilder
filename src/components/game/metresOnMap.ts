@@ -16,7 +16,10 @@ export function metresOnMap(Mercator: MercatorCtor, origin: LL) {
     .multiply(new THREE.Matrix4().makeRotationX(Math.PI / 2));
 
   // A metre of the map data is not quite a metre of the map's projection, so go through lon and lat.
-  const meshOf = ({ at, colours }: Pick<Part, "at"> & Partial<Part>, material: THREE.Material) => {
+  const meshOf = (
+    { at, colours, uv }: Pick<Part, "at"> & Partial<Part> & { uv?: number[] },
+    material: THREE.Material,
+  ) => {
     const position = new Float32Array(at.length);
     for (let i = 0; i < at.length; i += 3) {
       const lon = origin[0] + (at[i] ?? 0) / KX;
@@ -26,6 +29,7 @@ export function metresOnMap(Mercator: MercatorCtor, origin: LL) {
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.BufferAttribute(position, 3));
+    if (uv) g.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(uv), 2));
     if (colours) {
       const paints = new Map<string, THREE.Color>();
       const colour = new Float32Array(at.length);

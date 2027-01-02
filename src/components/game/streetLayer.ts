@@ -50,7 +50,8 @@ import {
 } from "@/game/people";
 import { OTHERS, TAXI, bayLines, setCabs, type Taxis } from "@/game/taxis";
 import { SIGN_KINDS, loadSigns, signsIn, type PackedSigns } from "@/game/roadSigns";
-import { ROAD_HALF_M, headAspect, type Aspect } from "@/game/signals";
+import { ROAD_M } from "./roadModel";
+import { headAspect, type Aspect } from "@/game/signals";
 import type { Placed, VehicleLayer } from "./vehicleLayer";
 import type { Model } from "./vehicleModels";
 import { nearOpen } from "./landLayer";
@@ -70,8 +71,6 @@ const BUS_COLOURS: Record<BusRoute["operator"], string> = {
   DPB: "#d0161f",
 };
 const RAILWAY = CITY.id === "brentwood" ? "#6950a1" : CITY.id === "london" ? "#c8102e" : "#1f4e8c"; // the Elizabeth line, or ŽSR
-const POLE = "#4a4640";
-const LAMP_HEAD = "#ffe9a8";
 // Red, amber and green lenses, lit and unlit, and which are lit for each thing a light shows.
 const LENS_LIT = ["#ff2a1c", "#ffa812", "#1fe07a"];
 const LENS_OFF = ["#3a100d", "#3a290c", "#0c2e1c"];
@@ -88,12 +87,15 @@ const SIGNS_ZOOM = 16; // from further away they are too small to see
 const SIGN_SCALE = 1.4; // a little larger than life, like the traffic lights
 const IN_CAR_PARKS = 900; // cars drawn at once, those nearest the middle of the view
 const FULLNESS_STEPS = 40; // how finely the car parks fill and empty over the day
+const STRIPE_M = 0.6; // from one stripe of a crossing to the next
 const FLAGS = ["#c8202c", "#1d4f9f", "#e8a317", "#2f8f57", "#f3f4f4"];
 const HEAPS = 400; // of garbage bags
 const HEAPS_AT_WORST = 0.7; // share of the lamps with a heap beside them
 const SMELL = "#8fa62a";
-const MARKING = "#6f6552"; // the daytime road is cream, so its paint has to be dark
-const MARKING_NIGHT = "#c9cede";
+const MARKING = "#cfc8b6"; // the paint of the road pack, as ROAD_PAINT in roadLayer.ts
+const MARKING_NIGHT = "#6b7189";
+const LAMPS = 2500; // posts near the view
+const LAMP_REACH_M = 2.28; // from the foot of a lamp post to under its light
 
 type Feature = {
   type: "Feature";
@@ -126,12 +128,6 @@ const box = (
   properties: { b, t, col, ncol: nightOf(col) },
   geometry: { type: "Polygon", coordinates: [rect(c, pose?.ux ?? 1, pose?.uy ?? 0, half, halfW)] },
 });
-
-/** Lamp heads and other lights keep their colour after dark. */
-const glowing = (f: Feature): Feature => {
-  f.properties["ncol"] = f.properties["col"] ?? "";
-  return f;
-};
 
 export interface StreetLife {
   stop: () => void;
@@ -174,16 +170,32 @@ function shrink(g: LL[], f: number): LL[] {
   return g.map((p): LL => [x + (p[0] - x) * f, y + (p[1] - y) * f]);
 }
 
-/** Lamps, bus stops, platforms and station signs, as solid shapes and as points for the labels. */
-function furnish(street: StreetData, lamps: LL[]) {
+/** The way from a lamp to the middle of the nearest road, which its arm reaches over. */
+function overRoad(c: LL, roads: LL[][]): { ux: number; uy: number } {
+  let best = { d: Infinity, ux: 1, uy: 0 };
+  for (const line of roads)
+    for (let i = 1; i < line.length; i++) {
+      const [a, b] = [line[i - 1] as LL, line[i] as LL];
+      const [ax, ay] = [(a[0] - c[0]) * KX, (a[1] - c[1]) * KY];
+      const [dx, dy] = [(b[0] - a[0]) * KX, (b[1] - a[1]) * KY];
+      const t = Math.min(1, Math.max(0, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+      const [x, y] = [ax + dx * t, ay + dy * t];
+      const d = Math.hypot(x, y);
+      if (d > 0.1 && d < best.d) best = { d, ux: x / d, uy: y / d };
+    }
+  return best;
+}
+
+/** Bus stops, platforms and station signs, as solid shapes and as points for the labels. */
+function furnish(street: StreetData, lamps: Placed[]) {
   const fixed: Feature[] = [];
   const points: Feature[] = [];
-  for (const c of lamps) {
-    fixed.push(box(c, 0.14, 0, 5.2, POLE), glowing(box(c, 0.45, 5.2, 5.6, LAMP_HEAD)));
+  for (const { c, ux, uy } of lamps) {
+    const head: LL = [c[0] + (ux * LAMP_REACH_M) / KX, c[1] + (uy * LAMP_REACH_M) / KY];
     points.push({
       type: "Feature",
       properties: { k: "lamp" },
-      geometry: { type: "Point", coordinates: c },
+      geometry: { type: "Point", coordinates: head },
     });
   }
   for (const s of street.stops) {
@@ -215,12 +227,12 @@ function furnish(street: StreetData, lamps: LL[]) {
       },
       geometry: { type: "Point", coordinates: street.station.c },
     });
-  return { fixed, points };
+  return { fixed, points, lamps };
 }
 
 /** The same for a tile. The lamps of the old town come with its tiles too. */
 const furnished = new WeakMap<TileData, ReturnType<typeof furnish>>();
-function furnishTile(t: TileData) {
+function furnishTile(t: TileData, oldRoads: CityData["roads"]) {
   let done = furnished.get(t);
   if (!done) {
     const s = t.street ?? {};
@@ -230,7 +242,17 @@ function furnishTile(t: TileData) {
       platforms: (s.platforms ?? []).map((p) => ({ ...p, roof: p.roof === 1 })),
       station: s.station ?? null,
     };
-    done = furnish(street, t.lamps ?? []);
+    const lamps = t.lamps ?? [];
+    const near = ([x, y]: LL) =>
+      lamps.some((l) => Math.abs(l[0] - x) < 0.003 && Math.abs(l[1] - y) < 0.002);
+    const roads = [
+      ...t.roads.flatMap(([cls, line]) => (cls < 3 ? [line] : [])),
+      ...oldRoads.flatMap((r) => (r.cls < 3 && r.line.some(near) ? [r.line] : [])),
+    ];
+    done = furnish(
+      street,
+      lamps.map((c) => ({ c, ...overRoad(c, roads) })),
+    );
     furnished.set(t, done);
   }
   return done;
@@ -277,7 +299,7 @@ export function addStreet(
   let sim: Traffic | null = null;
   /** The people on the pavements, and those on streets without traffic. */
   const crowds: { graph: Graph; crowd: Crowd }[] = [];
-  // Stop lines on the approach side, and studs either side of where people cross.
+  // Stop lines on the approach side, and the pack's stripes where people cross.
   const marks: Feature[] = [];
   const paintMarks = ({ signals, origin }: Traffic["graph"]) => {
     const mark = (m: LL, ux: number, uy: number, along: number, across: number, cls = 0) => {
@@ -293,7 +315,7 @@ export function addStreet(
       });
     };
     for (const h of signals.heads) {
-      const w = (ROAD_HALF_M[h.cls] ?? 1.5) / 2;
+      const w = (ROAD_M[h.cls] ?? 1.5) / 2;
       mark([h.line[0] - h.uy * w, h.line[1] + h.ux * w], h.ux, h.uy, 0.16, w - 0.15, h.cls);
     }
     const rank = sim?.rank;
@@ -309,24 +331,24 @@ export function addStreet(
     }
     for (const c of signals.sites) {
       if (c.kind !== "crossing") continue;
-      const w = ROAD_HALF_M[c.cls] ?? 1.5;
-      for (const row of [-1.4, 1.4])
-        for (let k = -w + 0.3; k < w; k += 0.6)
-          mark(
-            [c.centre[0] + c.ux * row - c.uy * k, c.centre[1] + c.uy * row + c.ux * k],
-            c.ux,
-            c.uy,
-            0.09,
-            0.09,
-            c.cls,
-          );
+      const half = ROAD_M[c.cls] ?? 1.5;
+      for (let k = -half + STRIPE_M / 2; k < half; k += STRIPE_M)
+        mark(
+          [c.centre[0] - c.uy * k, c.centre[1] + c.ux * k],
+          c.ux,
+          c.uy,
+          1.4,
+          STRIPE_M / 4,
+          c.cls,
+        );
     }
   };
 
   // Platforms (marked "edge") may reach a little past the player's land, like the trains.
   const isNear = nearOpen(isOpen);
+  const nearby = () => nearTiles().map((t) => furnishTile(t, data.roads));
   const furniture = () => {
-    const near = nearTiles().map(furnishTile);
+    const near = nearby();
     const open = (all: Feature[]) =>
       all.filter((f) => (f.properties["edge"] ? isNear : isOpen)(firstPoint(f)));
     return Object.entries({
@@ -391,7 +413,8 @@ export function addStreet(
       type: "fill",
       source: "street-marks",
       minzoom: 16,
-      paint: { "fill-color": MARKING },
+      // Not quite opaque, or MapLibre draws it before the road surfaces, which then cover it.
+      paint: { "fill-color": MARKING, "fill-opacity": 0.99 },
     },
     "buildings", // under everything that stands up
   );
@@ -486,20 +509,18 @@ export function addStreet(
       );
     }
   };
+  const showLamps = () =>
+    models?.place(
+      "lamp-post",
+      nearby().flatMap((t) => t.lamps),
+    );
   let litter = 0;
   const showLitter = () => {
-    const lamps = litter
-      ? nearTiles()
-          .flatMap((t) => furnishTile(t).points)
-          .filter((f) => isMine(firstPoint(f)))
-      : [];
+    const lamps = litter ? nearby().flatMap((t) => t.lamps) : [];
     const heaps = lamps
-      .filter(
-        (f) => f.properties["k"] === "lamp" && chance(firstPoint(f)) < litter * HEAPS_AT_WORST,
-      )
+      .filter(({ c }) => isMine(c) && chance(c) < litter * HEAPS_AT_WORST)
       .slice(0, HEAPS)
-      .map((f): Placed => {
-        const c = firstPoint(f);
+      .map(({ c }): Placed => {
         const a = chance([c[1], c[0]]) * 2 * Math.PI;
         const [ux, uy] = [Math.cos(a), Math.sin(a)];
         return { c: [c[0] + (ux * 0.9) / KX, c[1] + (uy * 0.9) / KY], ux, uy };
@@ -762,6 +783,7 @@ export function addStreet(
       layer.addModel("voyager", m.buildVoyager(), PARKED.length);
       layer.addModel("yariscross", m.buildYarisCross(), PARKED.length);
       for (const t of m.LOT_CARS) layer.addModel(t.id, t.build(), IN_CAR_PARKS);
+      layer.addModel("lamp-post", m.buildLampPost(), LAMPS);
       layer.addModel("garbage", m.buildGarbage(), HEAPS);
       layer.addModel("signal", m.buildSignalPost(), allPosts.length);
       layer.addModel("stop", m.buildStop(), BUS_STOPS.size);
@@ -780,6 +802,7 @@ export function addStreet(
       void addSigns(layer).catch(() => undefined); // the streets do without them
       showForecourts(true);
       showCarParks();
+      showLamps();
       showLitter();
       layer.setDarkness(dark);
       // The people come in a file of their own, and the streets don't wait for them.
@@ -846,6 +869,7 @@ export function addStreet(
     gather();
     showStops();
     showSigns();
+    showLamps();
     if (litter) showLitter();
     showTraffic();
   };
