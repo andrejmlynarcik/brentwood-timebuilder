@@ -5,7 +5,7 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { BRIDGES, onGround } from "@/game/bridges";
 import { CITY } from "@/game/city";
 import { vehiclesOut } from "@/game/economy";
-import { loadTransport, type CityData } from "@/game/data";
+import { loadTransport, loadUnderground, type CityData } from "@/game/data";
 import { RANK_AT, RANK_TILE, type Taxis } from "@/game/taxis";
 import { loadFlyovers, setFlyovers } from "@/game/flyovers";
 import { tileBounds, tileIdAt, type TileId } from "@/game/grid";
@@ -1068,13 +1068,14 @@ const CityMap = forwardRef<CityMapHandle, Props>(function CityMap(
         {
           const m = map;
           m.once("load", () => {
-            void Promise.all([import("./trainLayer"), transport])
-              .then(([{ addTrains }, t]) =>
-                t?.railway
+            void Promise.all([import("./trainLayer"), transport, loadUnderground()])
+              .then(([{ addTrains }, t, underground]) =>
+                t?.railway || underground.length
                   ? addTrains(
                       m,
                       ml.MercatorCoordinate,
-                      t.railway,
+                      t?.railway,
+                      underground,
                       "plot-lines",
                       getClock,
                       () => cancelled,

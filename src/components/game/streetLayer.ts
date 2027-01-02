@@ -17,6 +17,8 @@ import {
   partPoses,
   vehiclePose,
   roadsNear,
+  buildGraph,
+  type Graph,
   type LL,
   type Pose,
   type RawNetwork,
@@ -34,7 +36,18 @@ import { BUS_ROUTES, BUS_STOPS, typesOn, type BusRoute } from "@/game/buses";
 import { tileCentre, type TileId } from "@/game/grid";
 import { FORECOURTS, carsForSale } from "@/game/forecourts";
 import { PARKED } from "@/game/parked";
-import { STRIDE_FRAMES, createPeople, stepPeople, walkerPoses, type Walker } from "@/game/people";
+import {
+  CAR_FREE_OFFSET_M,
+  STRIDE_FRAMES,
+  WALK_FAR_M,
+  WALK_MOST,
+  WALK_NEAR_M,
+  createCrowd,
+  gatherCrowd,
+  stepPeople,
+  walkerPoses,
+  type Crowd,
+} from "@/game/people";
 import { OTHERS, TAXI, bayLines, setCabs, type Taxis } from "@/game/taxis";
 import { SIGN_KINDS, loadSigns, signsIn, type PackedSigns } from "@/game/roadSigns";
 import { ROAD_M } from "./roadModel";
@@ -254,7 +267,7 @@ const lifted = (p: Pose, v: Vehicle): Pose & { z: number; climb: number } => {
   return { ...p, ...at };
 };
 const walkerModel = (who: number, frame: number) => `walker-${who}-${frame}`;
-const SAME_WALKERS = 64; // of one character in one frame of the stride; WALK_MOST share 112
+const SAME_WALKERS = 64; // of one character in one frame of the stride; WALK_MOST share 112 of them
 const PAINT_MAX_M = 0.05;
 const LABEL_MAX_M = 2; // labels are drawn on the ground, so one far below its bus is left out
 
@@ -284,7 +297,8 @@ export function addStreet(
   const { fixed, points } = furnish(street, []);
 
   let sim: Traffic | null = null;
-  let people: Walker[] | null = null;
+  /** The people on the pavements, and those on streets without traffic. */
+  const crowds: { graph: Graph; crowd: Crowd }[] = [];
   // Stop lines on the approach side, and the pack's stripes where people cross.
   const marks: Feature[] = [];
   const paintMarks = ({ signals, origin }: Traffic["graph"]) => {
@@ -571,24 +585,42 @@ export function addStreet(
     }
     lotTypes.forEach((t, i) => models?.place(t.id, cars[i] ?? []));
   };
+  /** Brings people to the streets around the middle of the view. */
+  const gather = () => {
+    if (!sim || map.getZoom() < 14.5) return;
+    const { lng, lat } = map.getCenter();
+    const { clientWidth, clientHeight } = map.getCanvas();
+    const pixel = (360 * KX) / (512 * 2 ** map.getZoom()); // metres
+    const across = Math.max(clientWidth, clientHeight) * pixel;
+    const reach = Math.min(WALK_FAR_M, Math.max(WALK_NEAR_M, across * 1.2));
+    let room = WALK_MOST;
+    crowds.forEach(({ graph, crowd }, i) => {
+      const { origin } = graph;
+      const at: LL = [(lng - origin[0]) * KX, (lat - origin[1]) * KY];
+      const most = Math.floor(room / (crowds.length - i)); // what one leaves, the next may have
+      gatherCrowd(graph, crowd, at, reach, (m) => isOpen(lonLat(origin, m)), most);
+      room -= crowd.people.length;
+    });
+    showPeople();
+  };
   let characters = 0; // none until their models have loaded
   /** Pedestrians on the pavements near the view, fewer at night. */
   const showPeople = () => {
-    if (!models || !sim || !people || !characters) return;
+    if (!models || !sim || !characters) return;
     const share = 0.35 + 0.65 * trafficShare(hourOf(getClock()));
     const view = map.getBounds();
     const [mx, my] = [14 / KX, 14 / KY];
     const [w, e] = [view.getWest() - mx, view.getEast() + mx];
     const [s, n] = [view.getSouth() - my, view.getNorth() + my];
-    const origin = sim.graph.origin;
     const lists = Array.from({ length: characters }, () =>
       Array.from({ length: STRIDE_FRAMES + 1 }, (): Placed[] => []),
     );
-    for (const p of walkerPoses(sim.graph, people, share)) {
-      const c: LL = [origin[0] + p.m[0] / KX, origin[1] + p.m[1] / KY];
-      if (c[0] < w || c[0] > e || c[1] < s || c[1] > n || !isOpen(c)) continue;
-      lists[p.look % characters]?.[p.frame]?.push({ c, ux: p.ux, uy: p.uy });
-    }
+    for (const { graph, crowd } of crowds)
+      for (const p of walkerPoses(graph, crowd.people, share)) {
+        const c = lonLat(graph.origin, p.m);
+        if (c[0] < w || c[0] > e || c[1] < s || c[1] > n || !isOpen(c)) continue;
+        lists[p.look % characters]?.[p.frame]?.push({ c, ux: p.ux, uy: p.uy });
+      }
     lists.forEach((frames, who) =>
       frames.forEach((list, f) => models?.place(walkerModel(who, f), list)),
     );
@@ -670,8 +702,12 @@ export function addStreet(
     const now = Math.round(parkedShare(hourOf(getClock())) * FULLNESS_STEPS);
     if (now !== fullness && !document.hidden) showCarParks();
   }, 500);
+  const strays = setInterval(() => {
+    if (!document.hidden) gather(); // for those who have walked out of reach
+  }, 5000);
   map.on("moveend", showCarParks);
   map.on("moveend", showStops);
+  map.on("moveend", gather);
   map.on("moveend", showSigns);
   /** Cars for sale outside the dealerships that stand, with a flag at the end of each row. */
   let forSale = "";
@@ -830,7 +866,7 @@ export function addStreet(
     showPosts();
     showParked();
     showCarParks();
-    showPeople();
+    gather();
     showStops();
     showSigns();
     showLamps();
@@ -844,7 +880,13 @@ export function addStreet(
   const start = (net: RawNetwork) => {
     if (stopped || sim) return;
     sim = createTraffic(networkFrom(net), { cars: 0, buses: false });
-    people = createPeople(sim.graph, 20261230);
+    if (net.walks?.length) {
+      const graph = buildGraph(
+        networkFrom({ roads: net.walks, signals: [], exits: [], drives: {} }),
+      );
+      crowds.push({ graph, crowd: createCrowd(CAR_FREE_OFFSET_M) });
+    }
+    crowds.push({ graph: sim.graph, crowd: createCrowd() });
     const { signals, origin } = sim.graph;
     paintMarks(sim.graph);
     allPosts = signals.heads.flatMap((h, head) =>
@@ -864,8 +906,10 @@ export function addStreet(
   const stop = () => {
     stopped = true;
     clearInterval(comings);
+    clearInterval(strays);
     map.off("moveend", showCarParks);
     map.off("moveend", showStops);
+    map.off("moveend", gather);
     map.off("moveend", showSigns);
     cancelAnimationFrame(raf);
   };
@@ -880,7 +924,7 @@ export function addStreet(
     const hour = hourOf(getClock());
     const share = trafficShare(hour);
     stepTraffic(sim, dt, share);
-    if (people) stepPeople(sim.graph, people, dt);
+    for (const { graph, crowd } of crowds) stepPeople(graph, crowd.people, dt);
     if (now - drawn < 40 || map.getZoom() < 14.5) return;
     drawn = now;
     showSignals();

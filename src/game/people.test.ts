@@ -1,8 +1,53 @@
 // Checks the pedestrians: every walker keeps to a pavement of a walkable street, moves at walking
 // pace, turns at junctions and is never on a bus-only stretch; fewer are out at night.
 import { describe, expect, it } from "vitest";
-import { STRIDE_FRAMES, WALK_OFFSET_M, createPeople, stepPeople, walkerPoses } from "./people";
+import {
+  STRIDE_FRAMES,
+  WALK_OFFSET_M,
+  WALK_FAR_M,
+  WALK_MOST,
+  createCrowd,
+  gatherCrowd,
+  stepPeople,
+  walkerPoses,
+} from "./people";
 import type { Edge, Graph, LL } from "./traffic";
+
+/** Every road is filed under every square of the map near it, as buildGraph does for shorter ones. */
+function graphOf(pos: LL[], adj: Edge[][]): Graph {
+  const all = adj.flatMap((list, from) => list.map((e): [number, Edge] => [from, e]));
+  const near: Graph["near"] = new Map();
+  for (const [from, e] of all) {
+    const [a, b] = [pos[from]!, pos[e.to]!];
+    const steps = Math.ceil(e.len / 20);
+    const squares = new Set<number>();
+    for (let i = 0; i <= steps; i++) {
+      const [x, y] = [a[0] + ((b[0] - a[0]) * i) / steps, a[1] + ((b[1] - a[1]) * i) / steps];
+      squares.add((Math.floor(x / 40) + 5000) * 10000 + Math.floor(y / 40) + 5000);
+    }
+    for (const q of squares) near.set(q, [...(near.get(q) ?? []), [from, e]]);
+  }
+  return {
+    pos,
+    origin: [17.1, 48.15],
+    adj,
+    signals: {} as Graph["signals"],
+    exits: [],
+    near,
+    tracks: new Map(),
+  };
+}
+
+/** One straight street of 100 m stretches, 4 km long. */
+function longStreet(): Graph {
+  const pos = Array.from({ length: 41 }, (_, i): LL => [i * 100, 0]);
+  const adj = pos.map((_, i) =>
+    [i - 1, i + 1]
+      .filter((to) => to >= 0 && to <= 40)
+      .map((to): Edge => ({ to, len: 100, cls: 1 })),
+  );
+  return graphOf(pos, adj);
+}
 
 /** A town square of four streets with a bus-only diagonal. */
 function square(): Graph {
@@ -26,15 +71,7 @@ function square(): Graph {
   link(0, 2, 2, true); // the bus-only short cut across the square
   link(1, 4, 2);
   link(2, 4, 2);
-  return {
-    pos,
-    origin: [17.1, 48.15],
-    adj,
-    signals: {} as Graph["signals"],
-    exits: [],
-    near: new Map(),
-    tracks: new Map(),
-  };
+  return graphOf(pos, adj);
 }
 
 const distToSeg = (p: LL, a: LL, b: LL) => {
@@ -47,7 +84,12 @@ const distToSeg = (p: LL, a: LL, b: LL) => {
 
 describe("pedestrians", () => {
   const g = square();
-  const people = createPeople(g, 7, 200);
+  const gathered = (graph: Graph, at: LL, seed = 7) => {
+    const crowd = createCrowd(WALK_OFFSET_M, seed);
+    gatherCrowd(graph, crowd, at, WALK_FAR_M, () => true);
+    return crowd;
+  };
+  const { people } = gathered(g, [50, 50]);
 
   it("walk the streets of every town, on one side of the road", () => {
     expect(people.length).toBeGreaterThan(10);
@@ -95,7 +137,7 @@ describe("pedestrians", () => {
   });
 
   it("swing their legs and arms through the frames of the stride as they walk", () => {
-    const walkers = createPeople(g, 11, 50);
+    const walkers = gathered(g, [50, 50], 11).people;
     expect(walkerPoses(g, walkers).every((p) => p.frame === STRIDE_FRAMES)).toBe(true); // standing still on the first look
     const seen = new Set<number>();
     for (let i = 0; i < 200; i++) {
@@ -111,5 +153,57 @@ describe("pedestrians", () => {
 
   it("are fewer out at night than by day", () => {
     expect(walkerPoses(g, people, 0.35).length).toBeLessThan(walkerPoses(g, people, 1).length);
+  });
+
+  it("keep around the place the player looks at, and never grow past the limit", () => {
+    const street = longStreet();
+    const crowd = gathered(street, [1000, 0]);
+    const reach = WALK_FAR_M + 200; // a stretch counts when any of it is near
+    for (const x of [1000, 1100, 3000]) {
+      gatherCrowd(street, crowd, [x, 0], WALK_FAR_M, () => true);
+      expect(crowd.people.length).toBeGreaterThan(30);
+      expect(crowd.people.length).toBeLessThanOrEqual(WALK_MOST);
+      for (const p of walkerPoses(street, crowd.people))
+        expect(Math.abs(p.m[0] - x)).toBeLessThan(reach);
+    }
+  });
+
+  it("come in from the side when the map moves a little", () => {
+    const street = longStreet();
+    const crowd = gathered(street, [1000, 0]);
+    const before = new Set(crowd.people);
+    gatherCrowd(street, crowd, [1100, 0], WALK_FAR_M, () => true);
+    const added = crowd.people.filter((w) => !before.has(w));
+    expect(added.length).toBeGreaterThan(0);
+    for (const p of walkerPoses(street, added)) expect(p.m[0]).toBeGreaterThan(1300);
+  });
+
+  it("stay off land that isn't shown", () => {
+    const crowd = createCrowd();
+    gatherCrowd(longStreet(), crowd, [1000, 0], WALK_FAR_M, ([x]) => x < 1000);
+    expect(crowd.people.length).toBeGreaterThan(0);
+    for (const w of crowd.people) expect(Math.min(w.from, w.to)).toBeLessThan(10);
+    gatherCrowd(longStreet(), crowd, [1000, 0], WALK_FAR_M, () => false);
+    expect(crowd.people).toEqual([]);
+  });
+
+  it("fill a main road more than a side street, also after walking for a while", () => {
+    const { pos } = longStreet();
+    const both = [...pos, ...pos.map(([x]): LL => [x, 200])]; // a main road and a street beside it
+    const adj = both.map((_, i) => {
+      const [row, k] = [Math.floor(i / 41), i % 41];
+      const along = [k - 1, k + 1].filter((n) => n >= 0 && n <= 40);
+      return [
+        ...along.map((n): Edge => ({ to: row * 41 + n, len: 100, cls: row })),
+        { to: (1 - row) * 41 + k, len: 200, cls: 1 },
+      ];
+    });
+    const g = graphOf(both, adj);
+    const { people } = gathered(g, [1000, 100]);
+    const onMain = () => people.filter((w) => w.from < 41 && w.to < 41).length;
+    const beside = () => people.filter((w) => w.from >= 41 && w.to >= 41).length;
+    expect(onMain()).toBeGreaterThan(beside() * 1.8);
+    for (let i = 0; i < 600; i++) stepPeople(g, people, 1);
+    expect(onMain()).toBeGreaterThan(beside());
   });
 });

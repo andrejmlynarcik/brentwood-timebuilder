@@ -3,8 +3,8 @@ import { describe, expect, it } from "vitest";
 import { tileIdAt } from "./grid";
 import { KX, KY, type LL } from "./traffic";
 import {
+  CLASS_345,
   TOP_SPEED,
-  TRAIN_LEN,
   carPoses,
   createRailway,
   inService,
@@ -15,6 +15,8 @@ import {
   type Railway,
   type RailwayData,
 } from "./trains";
+
+const TRAIN_LEN = CLASS_345.len;
 
 const data = JSON.parse(readFileSync("public/data/network.json", "utf8")).railway as RailwayData;
 const STEP = 0.1;

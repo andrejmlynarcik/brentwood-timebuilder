@@ -1,4 +1,5 @@
-// The Elizabeth line from Harold Wood to Shenfield. Pure TypeScript: no React, no map imports.
+// The Elizabeth line from Harold Wood to Shenfield, and the London Underground where it runs in the
+// open air. Pure TypeScript: no React, no map imports.
 // Trains run on the real tracks and call at the real platforms: at Harold Wood and Brentwood 4
 // towards Shenfield and 3 towards London, and at Shenfield 5, where they turn round. (The main
 // line beside it, and the branch to Billericay, belong to other trains.)
@@ -8,11 +9,34 @@ import { KX, KY, type LL } from "./traffic";
 export const TRAIN_CREDIT =
   'Elizabeth line train model based on <a href="https://commons.wikimedia.org/wiki/File:Elizabeth_Line_Class_345_at_Reading_(cropped).jpg" target="_blank" rel="noreferrer">a 2026 photo by David Maj</a>, CC BY 4.0, and <a href="https://commons.wikimedia.org/wiki/File:Unit_345007_at_Shenfield_7th_July_2017_01.jpg" target="_blank" rel="noreferrer">a 2017 photo by Sunil060902</a>, CC BY-SA 4.0';
 
-/** Class 345, nose to tail: metres over the body ends of each of the nine cars. */
-export const CAR_LENGTHS = [23.615, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 23.615];
-export const TRAIN_LEN = CAR_LENGTHS.reduce((a, b) => a + b, 0);
-/** From the middle of a car to the middle of each bogie. */
-const PIVOT_M = 7.9;
+/** The model every Underground train is made from. */
+export const S7_CREDIT =
+  'London Underground trains: <a href="https://sketchfab.com/3d-models/bombardier-s7-stock-london-underground-a719cfbf1ded43f8bb163acd1e60034d" target="_blank" rel="noreferrer">Bombardier S7 Stock London Underground</a> by GrimPhoenix, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>, simplified for the game';
+
+/** A kind of train. */
+export interface Stock {
+  /** Nose to tail: metres over the body ends of each car. */
+  cars: number[];
+  len: number;
+  /** From the middle of a car to the middle of each bogie. */
+  pivot: number;
+  /** From the middle of the track to the edge of a platform. */
+  clear: number;
+}
+const stock = (cars: number[], pivot: number, clear: number): Stock => ({
+  cars,
+  len: cars.reduce((a, b) => a + b, 0),
+  pivot,
+  clear,
+});
+/** The Elizabeth line: nine cars, 1.39 m either side of the track. */
+export const CLASS_345 = stock(
+  [23.615, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 22.5, 23.615],
+  7.9,
+  1.42,
+);
+/** Every Underground line: seven cars, 1.48 m either side. */
+export const S7 = stock([17.745, 16.04, 16.04, 16.04, 16.04, 16.04, 17.745], 5.3, 1.51);
 
 export const TOP_SPEED = 27; // m/s, about 60 mph
 const ACCEL = 0.9; // m/s², speeding up and braking
@@ -26,11 +50,18 @@ const LAST_TRAIN_H = 1.5;
 const FIRST_TRAIN_H = 4.75;
 export const inService = (hour: number) => hour < LAST_TRAIN_H || hour >= FIRST_TRAIN_H;
 
-/** network.json: both tracks from west to east, and the platform each way at each station. */
+/**
+ * network.json and underground.json: both tracks side by side in the direction `down` is driven,
+ * and the platform each way at each station.
+ */
 export interface RailwayData {
   down: LL[]; // to Shenfield
   up: LL[]; // to London
   stations: { name: string; down: LL[]; up: LL[] }[];
+  /** Whether trains come back from the last platform. If not, both ends lead off the map. */
+  turns?: boolean;
+  /** Where each track is below ground, from one mouth to the other. */
+  tunnels?: { down: [LL, LL][]; up: [LL, LL][] };
 }
 
 /** One of the two tracks, in the direction it is driven. */
@@ -43,6 +74,8 @@ export interface Line {
   stops: { name: string; at: number }[];
   /** Where it shares the platform track at Shenfield with the other line. */
   shared: [from: number, to: number];
+  /** The stretches below ground. */
+  tunnels: [from: number, to: number][];
 }
 
 export interface Train {
@@ -57,6 +90,8 @@ export interface Train {
 }
 
 export interface Railway {
+  stock: Stock;
+  turns: boolean;
   lines: Line[]; // to Shenfield, then to London
   trains: Train[];
   /** Where a nose may be for part of the train to be on open land, in the order driven. */
@@ -93,7 +128,6 @@ const distances = (pts: LL[]) => {
 };
 
 const RAIL_STEP_M = 8;
-const PLATFORM_CLEAR_M = 1.42; // track centre to platform edge; a car is 1.39 m either side
 const STATION_REACH_M = 160; // platforms lie within this of their middle
 const TRACKS_CLEAR_M = 3.5; // between track centres
 const SAME_TRACK_M = 2.2; // closer than this they are one track, or meeting at points
@@ -122,7 +156,7 @@ function alongside(a: LL[], b: LL[]): number[] {
  * to each other for a full-width train. This smooths the bends and eases them apart, except
  * near points, where they belong together.
  */
-function easeApart(tracks: [Track, Track]): void {
+function easeApart(tracks: [Track, Track], clear: number): void {
   const push = (p: LL, away: LL, d: number, by: number) => {
     if (by <= 0 || d === 0) return;
     p[0] += ((p[0] - away[0]) / d) * by;
@@ -159,16 +193,17 @@ function easeApart(tracks: [Track, Track]): void {
         }
         for (const { g } of platforms[k]?.[i] ?? []) {
           const e = nearestOn(p, g);
-          push(p, e.q, e.d, PLATFORM_CLEAR_M - e.d);
+          push(p, e.q, e.d, clear - e.d);
         }
       }
     });
 }
 
 /** Where the nose stands when the middle of the train is level with the middle of the platform. */
-const noseAt = (stop: Line["stops"][number]) => stop.at + TRAIN_LEN / 2;
+const noseAt = (rail: Railway, stop: Line["stops"][number]) => stop.at + rail.stock.len / 2;
 
-export function createRailway(data: RailwayData): Railway {
+export function createRailway(data: RailwayData, stock = CLASS_345): Railway {
+  const turns = data.turns ?? true;
   const origin: LL = data.down[0] ?? [0, 0];
   const toM = (p: LL): LL => [(p[0] - origin[0]) * KX, (p[1] - origin[1]) * KY];
   const track = (way: "down" | "up"): Track => ({
@@ -183,7 +218,7 @@ export function createRailway(data: RailwayData): Railway {
     }),
   });
   const tracks: [Track, Track] = [track("down"), track("up")];
-  easeApart(tracks);
+  easeApart(tracks, stock.clear);
   tracks[1].pts.reverse();
   tracks[1].platforms.reverse();
   const names = data.stations.map((s) => s.name);
@@ -193,26 +228,34 @@ export function createRailway(data: RailwayData): Railway {
     const terminus = platforms[k ? 0 : platforms.length - 1]?.mid ?? [0, 0];
     // The two lines share the rails from the points before the terminus to its buffers.
     const together = pts.flatMap((p, i) =>
+      turns &&
       Math.hypot(p[0] - terminus[0], p[1] - terminus[1]) < 600 &&
       nearestOn(p, other.pts).d < SAME_TRACK_M
         ? [cum[i] ?? 0]
         : [],
     );
+    const along = (p: LL) => {
+      const { i, f } = nearestOn(p, pts);
+      const before = cum[i - 1] ?? 0;
+      return before + ((cum[i] ?? 0) - before) * f;
+    };
     return {
       pts,
       origin,
       cum,
       total: cum[cum.length - 1] ?? 0,
       stops: platforms.map(({ mid }, n) => {
-        const { i, f } = nearestOn(mid, pts);
-        const before = cum[i - 1] ?? 0;
         const name = names[k ? names.length - 1 - n : n] ?? "";
-        return { name, at: before + ((cum[i] ?? 0) - before) * f };
+        return { name, at: along(mid) };
       }),
       shared: [Math.min(...together), Math.max(...together)],
+      tunnels: (data.tunnels?.[k ? "up" : "down"] ?? []).map(([a, b]) => {
+        const [x, y] = [along(toM(a)), along(toM(b))];
+        return [Math.min(x, y), Math.max(x, y)];
+      }),
     };
   });
-  const rail: Railway = { lines, trains: [], spans: [] };
+  const rail: Railway = { stock, turns, lines, trains: [], spans: [] };
   setTrainLand(rail, () => true);
   return rail;
 }
@@ -228,7 +271,7 @@ export function setTrainLand(rail: Railway, isOpen: (c: LL) => boolean): void {
       if (!isOpen([l.origin[0] + p[0] / KX, l.origin[1] + p[1] / KY])) return;
       const at = l.cum[i] ?? 0;
       if (!last || at - last.to > MERGE_M) spans.push((last = { line, from: at, to: at }));
-      last.to = at + TRAIN_LEN;
+      last.to = at + rail.stock.len;
     });
   });
   rail.spans = spans;
@@ -243,8 +286,8 @@ const spanAt = (rail: Railway, line: number, s: number) =>
   rail.spans.findIndex((x) => x.line === line && x.from <= s && s <= x.to);
 
 /** The first stop a train with its nose here can still call at. */
-const stopAfter = (l: Line, s: number) => {
-  const next = l.stops.findIndex((x) => noseAt(x) > s);
+const stopAfter = (rail: Railway, l: Line, s: number) => {
+  const next = l.stops.findIndex((x) => noseAt(rail, x) > s);
   return next < 0 ? l.stops.length : next;
 };
 
@@ -254,38 +297,56 @@ const isClear = (rail: Railway, line: number, s: number, but?: Train) =>
       o !== but &&
       o.out &&
       o.line === line &&
-      o.s > s - TRAIN_LEN &&
-      o.s - TRAIN_LEN < s + ENTRY_CLEAR_M,
+      o.s > s - rail.stock.len &&
+      o.s - rail.stock.len < s + ENTRY_CLEAR_M,
   );
 
-/** Changes how many trains there are. A new one is about to pull in at Brentwood if it can be. */
+/**
+ * Changes how many trains there are. A new one is about to pull in at Brentwood if it can be; those
+ * of the Underground start spread out along their line.
+ */
 export function setTrains(rail: Railway, count: number, hour: number): void {
   rail.trains.length = Math.min(rail.trains.length, count);
   while (rail.trains.length < count) {
     const k = rail.trains.length;
     const line = k % 2;
     const l = rail.lines[line] as Line;
-    const next = l.stops.findIndex((s) => s.name === "Brentwood");
+    const home = l.stops.findIndex((s) => s.name === "Brentwood");
+    const share = ((k >> 1) + 0.5) / Math.ceil(count / 2);
+    // Not at a platform where trains turn round: one that has just come in may be standing there.
+    const clear = line && rail.turns ? 1 : 0;
+    const next = home < 0 ? Math.max(clear, Math.floor(l.stops.length * share)) : home;
     const stop = l.stops[next];
-    const s = stop ? noseAt(stop) - (line ? 1500 : 600) : -1;
+    const s = stop ? noseAt(rail, stop) - (home < 0 ? 150 : line ? 1500 : 600) : -1;
     const span = Math.max(
       spanAt(rail, line, s),
       rail.spans.findIndex((x) => x.line === line),
       0,
     );
-    const out = k < 2 && inService(hour) && spanAt(rail, line, s) >= 0 && isClear(rail, line, s);
+    const out =
+      (k < 2 || home < 0) &&
+      inService(hour) &&
+      spanAt(rail, line, s) >= 0 &&
+      isClear(rail, line, s);
     const away = out ? 0 : 5 + 60 * (k >> 1);
     rail.trains.push({ line, span, out, away, s, v: TOP_SPEED, wait: 0, next: Math.max(0, next) });
   }
 }
 
+const TRACK_PER_TRAIN_M = 1800;
+/** How many trains an Underground line has before the player buys any: the same number each way. */
+export const undergroundTrains = (rail: Railway): number =>
+  2 * Math.max(1, Math.round((rail.lines[0]?.total ?? 0) / TRACK_PER_TRAIN_M));
+
 /** Puts the trains at platforms, for people who ask for reduced motion. */
 export function parkTrains(rail: Railway): void {
   const at = rail.lines.flatMap((l, line) =>
     l.stops.flatMap((stop, next) => {
-      const s = noseAt(stop);
+      const s = noseAt(rail, stop);
       // One train at Shenfield, not one on top of the other.
-      return spanAt(rail, line, s) < 0 || (line === 1 && next === 0) ? [] : [{ line, s, next }];
+      return spanAt(rail, line, s) < 0 || (rail.turns && line === 1 && next === 0)
+        ? []
+        : [{ line, s, next }];
     }),
   );
   const first = ({ line, next }: { line: number; next: number }) =>
@@ -302,9 +363,17 @@ function enter(rail: Railway, tr: Train, hour: number): void {
   const span = rail.spans[tr.span];
   const l = span && rail.lines[span.line];
   if (!span || !l || !inService(hour) || !isClear(rail, span.line, span.from, tr)) return;
-  const next = stopAfter(l, span.from);
+  // Where trains turn round, the one in the platform has to leave first.
+  const points = rail.lines[0]?.shared[0] ?? Infinity;
+  if (
+    span.line === 1 &&
+    span.from < l.shared[1] &&
+    rail.trains.some((o) => o.out && o.line === 0 && o.s > points - APART_M)
+  )
+    return;
+  const next = stopAfter(rail, l, span.from);
   const stop = l.stops[next];
-  const room = stop ? noseAt(stop) - span.from : Infinity;
+  const room = stop ? noseAt(rail, stop) - span.from : Infinity;
   const v = Math.min(TOP_SPEED, Math.sqrt(2 * ACCEL * room));
   Object.assign(tr, { line: span.line, out: true, s: span.from, v, wait: 0, next });
 }
@@ -327,14 +396,16 @@ function roomAhead(rail: Railway, tr: Train): number {
   let room = Infinity;
   for (const o of rail.trains) {
     if (o === tr || !o.out) continue;
-    if (o.line === tr.line && o.s > tr.s) room = Math.min(room, o.s - TRAIN_LEN - APART_M - tr.s);
-    // One train at a time beyond the points at Shenfield.
+    if (o.line === tr.line && o.s > tr.s)
+      room = Math.min(room, o.s - rail.stock.len - APART_M - tr.s);
+    // One train at a time beyond the points where trains turn round.
     const points = l.shared[0] - APART_M;
     if (
       tr.line === 0 &&
       tr.s <= points &&
-      o.line === 1 &&
-      o.s - TRAIN_LEN < (rail.lines[1]?.shared[1] ?? 0)
+      (o.line === 1
+        ? o.s - rail.stock.len < (rail.lines[1]?.shared[1] ?? 0)
+        : o.s > Math.max(tr.s, l.shared[0]))
     )
       room = Math.min(room, points - tr.s);
   }
@@ -351,12 +422,12 @@ export function stepRailway(rail: Railway, dt: number, hour: number): void {
     const l = rail.lines[tr.line] as Line;
     if (tr.wait > 0) {
       tr.wait -= dt;
-      if (tr.wait > 0 || tr.line === 1 || tr.next < l.stops.length) continue;
+      if (tr.wait > 0 || tr.line === 1 || tr.next < l.stops.length || !rail.turns) continue;
       // The end of the line: the driver walks through, and the tail becomes the nose.
       const back = rail.lines[1] as Line;
       const from = back.stops[0];
       if (!from) continue;
-      Object.assign(tr, { line: 1, s: noseAt(from), v: 0, wait: DWELL_S / 2, next: 1 });
+      Object.assign(tr, { line: 1, s: noseAt(rail, from), v: 0, wait: DWELL_S / 2, next: 1 });
       tr.span = Math.max(0, spanAt(rail, 1, tr.s));
       continue;
     }
@@ -364,11 +435,11 @@ export function stepRailway(rail: Railway, dt: number, hour: number): void {
     tr.v = Math.min(TOP_SPEED, tr.v + ACCEL * dt, brakeTo(room));
     const stop = l.stops[tr.next];
     if (stop) {
-      const left = noseAt(stop) - tr.s;
+      const left = noseAt(rail, stop) - tr.s;
       // Never faster than the brakes can handle; the last centimetres are at a crawl.
       if (room > left) tr.v = Math.min(tr.v, Math.max(0.3, brakeTo(left)));
       if (left <= tr.v * dt) {
-        tr.s = noseAt(stop);
+        tr.s = noseAt(rail, stop);
         tr.v = 0;
         tr.next++;
         tr.wait = DWELL_S;
@@ -376,7 +447,7 @@ export function stepRailway(rail: Railway, dt: number, hour: number): void {
       }
     }
     tr.s += Math.min(tr.v * dt, Math.max(0, room));
-    if (tr.s >= Math.min(rail.spans[tr.span]?.to ?? 0, l.total + TRAIN_LEN)) leave(rail, tr);
+    if (tr.s >= Math.min(rail.spans[tr.span]?.to ?? 0, l.total + rail.stock.len)) leave(rail, tr);
   }
 }
 
@@ -399,22 +470,24 @@ function pointAt(l: Pick<Line, "pts" | "cum">, s: number): LL {
 
 /**
  * Where each car of a train is. A car sits on its two bogies, so it cuts across curves the way
- * a real one does; cars beyond the ends of the track are left out.
+ * a real one does; cars beyond the ends of the track or in a tunnel are left out.
  */
 export function carPoses(rail: Railway, tr: Train): CarPose[] {
   const l = rail.lines[tr.line];
   if (!l || !tr.out) return [];
   const out: CarPose[] = [];
   let back = 0;
-  CAR_LENGTHS.forEach((len, i) => {
+  const { cars, pivot } = rail.stock;
+  cars.forEach((len, i) => {
     const mid = tr.s - (back + len / 2);
     back += len;
-    if (mid - PIVOT_M < 0 || mid + PIVOT_M > l.total) return;
-    const a = pointAt(l, mid + PIVOT_M);
-    const b = pointAt(l, mid - PIVOT_M);
+    if (mid - pivot < 0 || mid + pivot > l.total) return;
+    if (l.tunnels.some(([from, to]) => from < mid && mid < to)) return;
+    const a = pointAt(l, mid + pivot);
+    const b = pointAt(l, mid - pivot);
     const d = Math.hypot(a[0] - b[0], a[1] - b[1]) || 1;
     out.push({
-      kind: i === 0 ? "front" : i === CAR_LENGTHS.length - 1 ? "rear" : i === 1 ? "panto" : "mid",
+      kind: i === 0 ? "front" : i === cars.length - 1 ? "rear" : i === 1 ? "panto" : "mid",
       c: [l.origin[0] + (a[0] + b[0]) / 2 / KX, l.origin[1] + (a[1] + b[1]) / 2 / KY],
       ux: (a[0] - b[0]) / d,
       uy: (a[1] - b[1]) / d,
