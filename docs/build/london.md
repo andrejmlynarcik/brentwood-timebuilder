@@ -25,7 +25,7 @@ December 2026 east to Poplar, Blackwall, Canary Wharf and the Isle of Dogs.
   `index.ts` adds the British building style (`style: "british"`, see `src/components/game/houses`)
   and left-hand traffic (`hand: 1`).
 - **Files:** `index.json`, `network.json` (45,081 roads, 6,138 signals), `lamps.json` (75,600),
-  `carparks.json` (39,978 bays in 2,833 of 3,030 parks), `search.json` (39,180 names, 97 landmarks, 178 stations),
+  `carparks.json` (39,978 bays in 2,833 of 3,030 parks), `search.json` (39,180 names, 125 landmarks, 178 stations),
   `tiles/*.json`.
 - **East extension (December 2026):** after regenerating the tiles and network for the wider
   box, 16 bus stops that were missing now exist (Poplar, Blackwall, Bow, Deptford Bridge), so
@@ -74,9 +74,10 @@ December 2026 east to Poplar, Blackwall, Canary Wharf and the Isle of Dogs.
 - London football clubs/leagues (`src/game/london/leagues.ts` is empty), plus the optional
   dealer, garage, fuel, food-drive, pub, boat, plot-name and parked lists (`ofCity` entries are
   empty for London). Roads, rail lines and 11 TfL bus routes, stations, traffic signals, lamps,
-  car parks, hidden spots, 97 landmark models, 120 public-building models, 140 theatre models,
-  8-10 Moorgate and the ten pubs round it, five named park models, and 362 hand-built buildings
-  along the main roads of the City of London (735 `lo_*.glb`, 24.9 MB compressed) are all in place.
+  car parks, hidden spots, 125 landmark models, 120 public-building models, 140 theatre models,
+  8-10 Moorgate and the ten pubs round it, five named park models, Canada Place and all 27 London
+  water boat stops, and 362 hand-built buildings along the main roads of the City of London
+  (763 `lo_*.glb`, 26.7 MB compressed) are all in place.
 
 ## Travel scene
 
@@ -119,12 +120,12 @@ skipping.
 
 ## Models (`public/models/lo_*.glb`)
 
-**97 landmark models, 120 public-building models, 140 theatre models, 8-10 Moorgate with its
-lobby, 10 City pubs, five named park models and 362 buildings along the City of London's main
-roads** (735 `lo_*.glb`, 24.9 MB compressed), all drawn from the London tile plots and heights
-with `tools/blender/london/`:
+**125 landmark models (including Canada Place and the 27 London water boat stops), 120
+public-building models, 140 theatre models, 8-10 Moorgate with its lobby, 10 City pubs, five
+named park models and 362 buildings along the City of London's main roads** (763 `lo_*.glb`,
+26.7 MB compressed), all drawn from the London tile plots and heights with `tools/blender/london/`:
 
-- `landmark_specs.py` — which plot/kind/name each of the 97 landmarks uses, bridge centres and
+- `landmark_specs.py` — which plot/kind/name each of the 125 landmarks uses, bridge centres and
   rotations.
 - `theatres_list.py` and `theatres.py` — the 140 London theatre buildings on their own plots
   (seven styles: westend, brick, modern, deco, hall, small, openair; see `docs/build/theatres.md`), keyed
@@ -506,6 +507,20 @@ Building changes:
 - **40 Bank Street** (18,458 -> 29,830 triangles, 267 KB): deeper stone piers, paired recessed windows with stone surrounds, mullions and sills, dentilled cornice, stone portico, cylindrical corner piers with glazing slots, detailed roof plant frame and masts.
 - **1 West India Quay** (3,392 -> 11,198 triangles, 112 KB): per-bay curved glazing, projecting white balcony ribbons with glass balustrades every floor, slim columns, portico, glazed top storey with rails, roof skylights with frames, vents and mast/flag.
 
+#### Canada Place (January 2027)
+
+Plot 2224797 (OSM `building=retail`, 25 m, 99 x 72 m, the unnamed Waitrose/Third Space building east of Canada Square Park) is now the **Canada Place** landmark, model `lo_canadaplace.glb` (15,441 raw triangles, 147 KB meshopt), drawn by `tools/blender/london/canadaplace.py`. Aerial and Street View references (January 2027) show its oval-ended plan: a teal fritted-glass block with a dark plinth, horizontal metal grille band, steel bracket fins, roof-edge lattice truss, glazed west Waitrose canopy on slanted struts, high arched slatted glass wall on the curved east frontage, sawtooth skylight bands north and south, meadow beds and the central circular drum with a glazed west half, white ribbed east half and white lantern. Landmark photo: Fred Romero, CC BY 2.0 (Commons, "London - Canada Place at Canary Wharf (1).jpg").
+
+#### Water boat stops (January 2027)
+
+All 27 passenger water stops inside the London map are now landmarks with models drawn by `tools/blender/london/piers.py` from OpenStreetMap pier outlines (`pier_shapes.json`) and Google satellite/Street View references (January 2027):
+
+- **Thames Clippers / River Bus (20):** Putney, Wandsworth Riverside Quarter, St Mary's Wandsworth (Plantation Wharf), Chelsea Harbour, Cadogan, Battersea Power Station, Vauxhall (St George Wharf), Millbank Millennium, London Eye Waterloo, Westminster, Embankment, Blackfriars, Bankside, London Bridge City, Tower Millennium, Canary Wharf, Rotherhithe, Greenland, Masthouse Terrace and Greenwich piers.
+- **Cruise / historic piers (3):** Festival Pier, St Katharine's Pier and Wapping Pier.
+- **Regent's Canal (4):** Jason's Trip, London Waterbus at Little Venice and Camden Lock, and Jenny Wren Canal Cruises at Camden.
+
+Each model has a floating pontoon deck on its real footprint, railings, lamps, life rings, a name board, a style-appropriate passenger canopy (barrel arch, pitched tent, enclosed cruise pavilion, flat roof, green-roofed shelters, Tower's domes, or a small canal landing) and a moored River Bus catamaran, river cruiser or narrowboat. Landmark cards sit on the nearest unnamed small riverside plot (like the bridges), with the model standing at the pier itself. All 27 have Wikimedia Commons photos (26 CC BY-SA 2.0 Geograph photos and one public-domain Canary Wharf Pier photo), credited in `src/game/london/photos.ts`; stories were checked against thamesclippers.com, visitbratislava/lod.sk, canal operator pages and local history.
+
 ### Guesses and simplifications
 
 - Building outlines and most heights come from the Overture tiles; plots often have a generic
@@ -522,13 +537,13 @@ Building changes:
   surveyed. The lantern roof and open terrace are approximations of the real crown.
 - Other buildings in London are drawn by the procedural British house shader from their tile
   outlines, with the architectural-area looks of `londonAreas.ts` (`docs/build/london-looks.md`);
-  the 97 landmarks, 120 public buildings (hospitals, health centres, government and civic
+  the 125 landmarks, 120 public buildings (hospitals, health centres, government and civic
   buildings), 140 theatres and the 362 buildings along the City of London's main roads have GLBs,
   while outer-borough universities, schools and the remaining ordinary buildings do not.
 
 ## Landmarks, stories and photos
 
-`src/game/london/landmarks.ts` lists **97 landmarks**, each on its existing tile plot with a
+`src/game/london/landmarks.ts` lists **125 landmarks**, each on its existing tile plot with a
 unique id, name, place, year/era, cost, height and a checked story (sources are in the comment
 above each entry, mostly English Wikipedia articles checked in December 2026). Costs range from
 1,700 (the smaller Thames bridges) to 8,000 (The Shard). They cover Westminster and the river
@@ -546,7 +561,7 @@ Square, 8 Canada Square, 25 Canada Square, One Churchill Place, 10 Upper Bank St
 Bank Street, 1 West India Quay, Crossrail Place, Canary Wharf DLR and Underground stations, the
 Museum of London Docklands and Billingsgate Market).
 
-Photos are 97 JPEGs in `src/assets/places/london/<id>.jpg` (13.8 MB total; the ten bridge
+Photos are 125 JPEGs in `src/assets/places/london/<id>.jpg` (13.8 MB total; the ten bridge
 photos at 1280 px and the 13 Canary Wharf photos at 900 px), all from
 Wikimedia Commons and credited in `src/game/london/photos.ts` with author, licence and the
 Commons file page. Licences are CC BY 4.0/2.0, CC BY-SA 4.0/3.0/2.0, CC0 or public domain; 23
@@ -583,7 +598,7 @@ file.
 ## Tests and checks
 
 - `src/game/london/london.test.ts` (18 tests): city id/save/left-hand traffic, 580-tile grid
-  and reachability, real plot ids from 2,000,000, roads/rail/stations, 97 landmarks on real
+  and reachability, real plot ids from 2,000,000, roads/rail/stations, 125 landmarks on real
   plots with models/cards/photos/stories and no duplicates, unique model files, tile landmark
   counts, 120 public-building models (58 health, 62 government) on their own plots, 140 theatre
   models on their plots, the 362 City main-road building models on their own plots, the four
